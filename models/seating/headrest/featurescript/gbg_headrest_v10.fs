@@ -783,8 +783,12 @@ function tenonBackChamfer(context is Context, id is Id, mast is Query, hd is Id,
     {
         if (blendOnce(context, id + ("e" ~ e), edges[e], 0.5, true))
             continue;
-        const mid = evEdgeTangentLine(context, { "edge" : edges[e], "parameter" : 0.5 }).origin / millimeter - vector(0, CY, zc);
-        const at = "edge at pad-frame (x " ~ roundToPrecision(mid[0], 1) ~ ", y " ~ roundToPrecision(mid[1], 1) ~ ", z " ~ roundToPrecision(mid[2], 1) ~ ")";
+        var at = "edge " ~ e;
+        try silent
+        {
+            const mid = evEdgeTangentLine(context, { "edge" : edges[e], "parameter" : 0.5 }).origin / millimeter - vector(0, CY, zc);
+            at = "edge at pad-frame (x " ~ roundToPrecision(mid[0], 1) ~ ", y " ~ roundToPrecision(mid[1], 1) ~ ", z " ~ roundToPrecision(mid[2], 1) ~ ")";
+        }
         notes = append(notes, (blendOnce(context, id + ("f" ~ e), edges[e], 0.3, true) ? "0.3 only: " : "none: ") ~ at);
     }
     if (size(notes) > 0)
@@ -852,7 +856,7 @@ function podLift(context is Context, id is Id, scopeId is Id, s is number)
 {
     // v1.2b-3: the first version failed in Onshape at every step.  Changes: the slab outline is a dense Ø150 circle round the
     // pod (was a 4-point rectangle = a 4-control-point periodic spline wall), every step's keep is offset by -LIFT_G0 (step 1 was -0.02:
-    // its wall sat 0.02 inside the band's own wall = near-coincident faces), and each failing op's message goes into the skipped list.
+    // its wall sat 0.02 inside the band's own wall = near-coincident faces), and the stage a step failed at goes into the skipped list.
     const uc = -s * (BTN_ANG + 5) * PI / 180 * R;
     const slabUZ = circlePts(uc, 2, 75, 48);
     for (var j = 1; j <= LIFT_STEPS; j += 1)
@@ -860,27 +864,24 @@ function podLift(context is Context, id is Id, scopeId is Id, s is number)
         const w = 0.3 + LIFT_STEP * j;  const g = LIFT_STEP * (j - 1) - LIFT_G0;   // keep walls at -0.15 / 0.11 / 0.37 / 0.63: never within 0.1 of the band's own wall (g = 0)
         const jid = id + ("j" ~ j);
         var liftStage = "slab";
-        var err = "";
-        try
+        var stepDone = false;
+        try silent      // NOT a plain try: an op failing inside a plain try/catch still flags the feature ERROR (7827e56: 0 parts)
         {
             bentSolid(context, jid + "slab", slabUZ, function(z, ad) { return rOut(z, ad) - 3; }, function(z, ad) { return rOut(z, ad) + w; }, 3, 3);
-            if (size(evaluateQuery(context, solids(context, jid + "slab"))) != 1) throw regenError("slab: " ~ size(evaluateQuery(context, solids(context, jid + "slab"))) ~ " solids");
+            if (size(evaluateQuery(context, solids(context, jid + "slab"))) != 1) throw regenError("slab not one solid");
             liftStage = "keep";
             bentSolid(context, jid + "keep", podFootprint(s, g), function(z, ad) { return rOut(z, ad) - 4; }, function(z, ad) { return rOut(z, ad) + 2; }, 3, 3);
-            if (size(evaluateQuery(context, solids(context, jid + "keep"))) != 1) throw regenError("keep: " ~ size(evaluateQuery(context, solids(context, jid + "keep"))) ~ " solids");
+            if (size(evaluateQuery(context, solids(context, jid + "keep"))) != 1) throw regenError("keep not one solid");
             liftStage = "slab - keep";
             opBoolean(context, jid + "cut", { "tools" : solids(context, jid + "keep"), "targets" : solids(context, jid + "slab"), "operationType" : BooleanOperationType.SUBTRACTION });
             liftStage = "pod - slab";
             const podBodies = qSubtraction(solids(context, scopeId), solids(context, id));
             if (size(evaluateQuery(context, podBodies)) == 0) throw regenError("no pod body to lift");
             opBoolean(context, jid + "sub", { "tools" : solids(context, jid + "slab"), "targets" : podBodies, "operationType" : BooleanOperationType.SUBTRACTION });
+            stepDone = true;
         }
-        catch (e)
-        {
-            err = toString(e);
-        }
-        if (err != "")
-            skipped(context, "pod lift step " ~ j ~ " at " ~ liftStage ~ ": " ~ err);
+        if (!stepDone)
+            skipped(context, "pod lift step " ~ j ~ " failed at " ~ liftStage);
         const leftovers = qUnion([qCreatedBy(jid + "slab", EntityType.BODY), qCreatedBy(jid + "keep", EntityType.BODY)]);   // only this step's tools
         if (size(evaluateQuery(context, leftovers)) > 0)
             opDeleteBodies(context, jid + "del", { "entities" : leftovers });
@@ -1242,7 +1243,8 @@ export const gbgHeadrestReceiver = defineFeature(function(context is Context, id
         }
         if (size(evaluateQuery(context, tb)) != 1) throw regenError("No top_back part found: select it");
         var rxStage = "start";
-        try
+        var rxDone = false;
+        try silent      // see podLift: a plain try/catch would still flag the feature ERROR and roll the fallback back
         {
             rxStage = "receiver tools";
             const t = receiverTools(context, id + "rx");
@@ -1259,12 +1261,13 @@ export const gbgHeadrestReceiver = defineFeature(function(context is Context, id
             const after = size(evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.SOLID)));
             if (after != before) skipped(context, "solid body count changed " ~ before ~ " -> " ~ after);
             reportSkipped(context, id, merged);
+            rxDone = true;
         }
-        catch (e)
+        if (!rxDone)
         {
             // never fail silently and never leave top_back without a socket if it can be helped: report the error on the part
             // (DESCRIPTION, readable through GET .../parts) and fall back to a plain socket cut in top_back
-            const msg = "receiver error at " ~ rxStage ~ ": " ~ toString(e);
+            const msg = "receiver failed at " ~ rxStage;
             const tbPoint = reclineXf() * v3(-50, 134, 330);                 // inside top_back, outside every receiver body
             const leftovers = qSubtraction(qCreatedBy(id + "rx", EntityType.BODY), qContainsPoint(qEverything(EntityType.BODY), tbPoint));   // only bodies this feature created, never top_back
             if (size(evaluateQuery(context, leftovers)) > 0)
