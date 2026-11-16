@@ -776,7 +776,23 @@ function tenonBackChamfer(context is Context, id is Id, mast is Query, hd is Id,
         if (size(evaluateQuery(context, other)) == 1 && size(evaluateQuery(context, qIntersection([other, ledge]))) == 0)
             edges = append(edges, e);
     }
-    finishEdges(context, id, qUnion(edges), 0.5, true, "tenon back-face outline chamfer 0.5");
+    if (blendOnce(context, id + "all", qUnion(edges), 0.5, true))
+        return;
+    var notes = [];
+    for (var e = 0; e < size(edges); e += 1)
+    {
+        if (blendOnce(context, id + ("e" ~ e), edges[e], 0.5, true))
+            continue;
+        const mid = evEdgeTangentLine(context, { "edge" : edges[e], "parameter" : 0.5 }).origin / millimeter - vector(0, CY, zc);
+        const at = "edge at pad-frame (x " ~ roundToPrecision(mid[0], 1) ~ ", y " ~ roundToPrecision(mid[1], 1) ~ ", z " ~ roundToPrecision(mid[2], 1) ~ ")";
+        notes = append(notes, (blendOnce(context, id + ("f" ~ e), edges[e], 0.3, true) ? "0.3 only: " : "none: ") ~ at);
+    }
+    if (size(notes) > 0)
+    {
+        var txt = "tenon back-face chamfer 0.5, " ~ size(notes) ~ " of " ~ size(edges) ~ " edges";
+        for (var k = 0; k < size(notes); k += 1) txt = txt ~ " [" ~ notes[k] ~ "]";
+        skipped(context, txt);
+    }
 }
 
 // =============================================== BUTTON POD / BLANK (PAD frame) ===============================================
@@ -817,7 +833,7 @@ const K_WS = 13;                 // PVC lock screws: mm back from the collar mou
 const WS_ANG = [90, 1, -50];     // deg round the bore: +90 top, ~0 outward side (away from the pad; 1 deg = the Python mesh export), -50 below the side (v1.2b; at -60 its seat flare left a thin ridge against pod screw 2)
 const WS_SEAT = 13.3;  const WS_CB = 4.0;  const WS_CH = 0.5;   // flat Ø8 seat radius from the bore axis, seat radius, hole-mouth chamfer
 const WS_FL = 2.75;  // 45 deg rim flare from WS_SEAT + 0.25 up to WS_SEAT + 3.0 (the hull stands 0.7-2.3 mm over the seats within r5.5, most on the -60 deg seat at yaw 20/28: a 1.85 flare left a lip)
-const LIFT_STEPS = 4;  const LIFT_STEP = 0.26;
+const LIFT_STEPS = 4;  const LIFT_STEP = 0.26;  const LIFT_G0 = 0.15;
 // pod footprint on the pad (u, z) = hull of the pocket / exit / 2 screw-seat circles (Python headrest_POD11.footprint), grown by g
 function podFootprint(s is number, g is number) returns array
 {
@@ -834,24 +850,38 @@ function podFootprint(s is number, g is number) returns array
 // Feature Studio (no feature specs, no notices -> 0 parts in every Part Studio using it), 2026-11-16.
 function podLift(context is Context, id is Id, scopeId is Id, s is number)
 {
-    const ua = -(s * BTN_ANG + 45) * PI / 180 * R;  const ub = -(s * BTN_ANG - 45) * PI / 180 * R;
-    const slabUZ = [[min(ua, ub), -55], [max(ua, ub), -55], [max(ua, ub), 60], [min(ua, ub), 60]];
+    // v1.2b-3: the first version failed in Onshape at every step.  Changes: the slab outline is a dense Ø150 circle round the
+    // pod (was a 4-point rectangle = a 4-control-point periodic spline wall), every step's keep is offset by -LIFT_G0 (step 1 was -0.02:
+    // its wall sat 0.02 inside the band's own wall = near-coincident faces), and each failing op's message goes into the skipped list.
+    const uc = -s * (BTN_ANG + 5) * PI / 180 * R;
+    const slabUZ = circlePts(uc, 2, 75, 48);
     for (var j = 1; j <= LIFT_STEPS; j += 1)
     {
-        const w = 0.3 + LIFT_STEP * j;  const g = j == 1 ? -0.02 : LIFT_STEP * (j - 1);
+        const w = 0.3 + LIFT_STEP * j;  const g = LIFT_STEP * (j - 1) - LIFT_G0;   // keep walls at -0.15 / 0.11 / 0.37 / 0.63: never within 0.1 of the band's own wall (g = 0)
         const jid = id + ("j" ~ j);
-        var ok = false;
-        try silent
+        var liftStage = "slab";
+        var err = "";
+        try
         {
             bentSolid(context, jid + "slab", slabUZ, function(z, ad) { return rOut(z, ad) - 3; }, function(z, ad) { return rOut(z, ad) + w; }, 3, 3);
+            if (size(evaluateQuery(context, solids(context, jid + "slab"))) != 1) throw regenError("slab: " ~ size(evaluateQuery(context, solids(context, jid + "slab"))) ~ " solids");
+            liftStage = "keep";
             bentSolid(context, jid + "keep", podFootprint(s, g), function(z, ad) { return rOut(z, ad) - 4; }, function(z, ad) { return rOut(z, ad) + 2; }, 3, 3);
+            if (size(evaluateQuery(context, solids(context, jid + "keep"))) != 1) throw regenError("keep: " ~ size(evaluateQuery(context, solids(context, jid + "keep"))) ~ " solids");
+            liftStage = "slab - keep";
             opBoolean(context, jid + "cut", { "tools" : solids(context, jid + "keep"), "targets" : solids(context, jid + "slab"), "operationType" : BooleanOperationType.SUBTRACTION });
-            opBoolean(context, jid + "sub", { "tools" : solids(context, jid + "slab"), "targets" : qSubtraction(solids(context, scopeId), solids(context, id)), "operationType" : BooleanOperationType.SUBTRACTION });
-            ok = true;
+            liftStage = "pod - slab";
+            const podBodies = qSubtraction(solids(context, scopeId), solids(context, id));
+            if (size(evaluateQuery(context, podBodies)) == 0) throw regenError("no pod body to lift");
+            opBoolean(context, jid + "sub", { "tools" : solids(context, jid + "slab"), "targets" : podBodies, "operationType" : BooleanOperationType.SUBTRACTION });
         }
-        if (!ok)
-            skipped(context, "pod underside lift step " ~ j ~ " of " ~ LIFT_STEPS ~ " (feather edge may remain)");
-        const leftovers = qUnion([qCreatedBy(jid + "slab", EntityType.BODY), qCreatedBy(jid + "keep", EntityType.BODY)]);   // leftovers only if a step failed
+        catch (e)
+        {
+            err = toString(e);
+        }
+        if (err != "")
+            skipped(context, "pod lift step " ~ j ~ " at " ~ liftStage ~ ": " ~ err);
+        const leftovers = qUnion([qCreatedBy(jid + "slab", EntityType.BODY), qCreatedBy(jid + "keep", EntityType.BODY)]);   // only this step's tools
         if (size(evaluateQuery(context, leftovers)) > 0)
             opDeleteBodies(context, jid + "del", { "entities" : leftovers });
     }

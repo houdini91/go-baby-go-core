@@ -175,7 +175,8 @@ def seat_cuts(yaw):
                 ya(30, SEAT_CB + SEAT_FL - 0.03, SEAT_CB + SEAT_FL - 0.03, yf + hr + SEAT_FL - 0.05)]
     return out
 CSK_M3_R = 3.25
-LIFT_STEPS, LIFT_STEP = 4, 0.26
+LIFT_STEPS, LIFT_STEP = 4, 0.26   # NOTE: the .fs offsets its step walls by -0.15 (LIFT_G0: B-rep coincidence); here the
+                                  # v1.2 mesh offsets stay (-0.02 / 0.26 / 0.52 / 0.78): -0.15 made the manifold mesh non-watertight
 _LC = []
 def lift_cuts():
     """v1.2: outside the footprint the underside is lifted to 1.3 mm over the pad in 4 x 0.25 mm steps (= a 45 deg chamfer):
