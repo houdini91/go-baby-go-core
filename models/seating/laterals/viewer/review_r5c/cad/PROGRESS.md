@@ -265,3 +265,12 @@ NEXT, in order:
   D1 (original edges excluded): 90 edges >= 10 deg per side: teeth/boss convex + junction edges, catch-notch edges (z 206-210),
   socket back-end loop (t 10.3, L 182), roof/mouth-top edges (t -8, z 300-304), M5-hole break-through edges (d 2.1).
   -> FS: D1 rounds pass (all those edges, R2 -> R1.5, countersink edges excluded = covered by the DIN 7991 head/cap). Run 3.
+- RUN 3 (D1 rounds pass, R2/R1.5): WARNING "D1 rounds: 20 of 82 edges could not take R1.5": socket back-end loop (t 10.3,
+  L 182; the teeth/bosses end at t' 9, only 1.35 in front of the back wall -> no room for R1.5 there), boss junction/end
+  edges (t 6 z 258), tooth edges (t 6.4 / 9, z 283; 158 deg = tooth meets the wedge-tapered wall), knife edges 166-177 deg
+  (notch top plane vs the curved floor at z 210.2; outer wall d 19.6 t -6 z 213-215).
+- Lead additions (mid-run): roof 5.82 -> fix without the inner face; F2b print audit (wing upright) + F3b wing clearances;
+  W2 counterbores = owner's, report only. ACCEPTANCE.md (lead's F2b/F3b edit) committed with this.
+- FS for run 4: ROOF_T0 5 -> 6 (teardrop roof starts 1 mm further back: roof-front wall +1); notch box top +3 above the floor
+  (no knife edge); teeth embedded 3 (not 1) into the wall; pin bores teardropped (point up); countersink zone = d' > wall + 4;
+  printAudit (F2b) + fitReport (F3b) in the check run.

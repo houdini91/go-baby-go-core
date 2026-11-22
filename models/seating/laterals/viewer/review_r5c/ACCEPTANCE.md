@@ -51,7 +51,9 @@ Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design 
 ## F. Production readiness
 - [ ] F1 Part numbers (§8 scheme, new r5c suffix) engraved on a hidden face where printable; the same numbers in the BOM, print guide, file names and review page.
 - [ ] F2 Print orientation per part: wing upright, support-free inside the socket (45°/teardrop roofs, bridges ≤ 11, the tooth's underside chamfered); plug/arm on its side, never on the tongue's tip; small parts flat. Overhang check per part.
-- [ ] F3 Test coupon part: a socket slice + plug end, with the catch, springs and tooth, to tune 0.25/0.35 and the click before the full wing.
+- [ ] F2b Print audit per part in its print orientation: every downward-facing surface ≥ 45° from horizontal or a teardrop/pointed roof (socket roof, side-teeth undersides, cam-boss undersides, catch-notch roof, pin holes, spring pockets, rod bore, button channel), bridges ≤ 11 mm, no internal support needed anywhere it can't be removed. Report the worst angle per part.
+- [ ] F3 Test coupon part: a socket slice + plug end, with the catch, springs and tooth, to tune 0.25/0.35 and the click before the full wing. Include a clearance ladder (plug at 0.25 / 0.35 / 0.45 per side) and label each step.
+- [ ] F3b Tolerance table: every sliding or press fit (plug/socket, lip, catch/pocket, button/bore, rod/bore, springs/pockets, nut pockets, crush ribs, cap fits) with its nominal clearance or interference, and the as-built value measured in CAD.
 - [ ] F4 BOM: printed parts with material, springs (one listing), M5×20 ×2 + nuts, carbon pins, epoxy. Flag which items are bought (owner adds to the cart; we never do) and which are from stock (screws).
 - [ ] F5 Rod cutting gauge updated for every carbon length; STL + PNG regenerated.
 - [ ] F6 STLs of every part, exported per part number.

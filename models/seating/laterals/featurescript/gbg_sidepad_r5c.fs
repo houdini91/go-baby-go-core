@@ -42,7 +42,7 @@ const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
 const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
 const LIP_R = 3.0;
-const SOCK_T0 = -30.0;  const ROOF_T0 = 5.0;                  // socket loft starts in front of the bulged face; teardrop roof starts 5 behind the mouth
+const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;                  // socket loft starts in front of the bulged face; teardrop roof starts 5 behind the mouth
 const PIN_L = 29.0;                                             // Ø2 tenon pins
 // ---------------- arm (v1.1 path) ----------------
 const TAPER_T = -14.0;  const DC = 9.4;  const YEND = 35.0;
@@ -634,7 +634,7 @@ function plugBody(context is Context, id is Id, t0 is number, grow is number, te
 function toothBody(context is Context, id is Id, wall is number, dir is number, grow is number)
 {
     const p = TOOTH[4] + grow;  const z0 = TOOTH[2] - grow;  const z1 = TOOTH[3] + grow;
-    const pts = [[wall - dir * 1.0, z1], [wall + dir * p, z1], [wall + dir * p, z0 + p], [wall, z0], [wall - dir * 1.0, z0]];
+    const pts = [[wall - dir * 3.0, z1], [wall + dir * p, z1], [wall + dir * p, z0 + p], [wall, z0], [wall - dir * 3.0, z0]];   // 3 into the wall: reaches the wedge-tapered wall at t' 1..4
     const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(Q(0, TOOTH[0] - grow, 0) * millimeter, -dirT(), dirD()) });
     for (var i = 0; i < size(pts); i += 1)
     {
@@ -1009,7 +1009,7 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     opDeleteBodies(context, id + "rbd", { "entities" : rayB });
     opTransform(context, id + "pts", { "bodies" : tool, "transform" : shearS() });
     // catch notch in the floor (seated pose), 0.2 per side
-    const notch = sBox(context, id + "cn", CATCH[0] - 0.2, CATCH[1] + 0.2, CATCH[2] - 0.2, CATCH[3] + 0.2, XZ[0] - XCLR - CATCH[4] - 0.2, XZ[0] - XCLR + 0.5);
+    const notch = sBox(context, id + "cn", CATCH[0] - 0.2, CATCH[1] + 0.2, CATCH[2] - 0.2, CATCH[3] + 0.2, XZ[0] - XCLR - CATCH[4] - 0.2, XZ[0] - XCLR + 3.0);   // top 3 above the floor: walls cut the curved floor cleanly (no knife edge)
     // inserts (teeth + bosses), sheared
     const ins = wingInserts(context, id + "ins", 0.0);
     opTransform(context, id + "inss", { "bodies" : ins, "transform" : shearS() });
@@ -1227,12 +1227,77 @@ function webChecks(context is Context, built is Query, orig is Query, sx is numb
     for (var i = 0; i < min(8, size(cl)); i += 1) out = out ~ " (" ~ cl[i].s ~ ")";
     return out;
 }
+// F2b (wing, upright print, +z up): worst overhang (surface angle from horizontal) of every downward-facing non-original face
+// round the socket, per group; and the count of samples under 45 deg.
+function printAudit(context is Context, built is Query, orig is Query, sx is number) returns string
+{
+    const of = qOwnedByBody(orig, EntityType.FACE);
+    var g = {};
+    for (var f in evaluateQuery(context, qOwnedByBody(built, EntityType.FACE)))
+    {
+        const bb = evBox3d(context, { "topology" : f });
+        if (bb.maxCorner[2] / millimeter < 195 || bb.minCorner[2] / millimeter > 315) continue;
+        for (var i = 0; i <= 8; i += 1) for (var j = 0; j <= 8; j += 1)
+        {
+            var tp = undefined;
+            try silent { tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 8, j / 8) }); }
+            if (tp == undefined || tp.normal[2] > -0.02) continue;
+            const q = sP(tp.origin, sx);
+            if (q[0] < -1 || q[0] > 30 || q[1] < -16 || q[1] > 12 || q[2] < 195 || q[2] > 315) continue;
+            if (evDistance(context, { "side0" : f, "side1" : tp.origin }).distance > 1e-4 * millimeter) continue;
+            if (evDistance(context, { "side0" : of, "side1" : tp.origin }).distance < 1e-4 * millimeter) continue;   // original face
+            const a = acos(min(1, -tp.normal[2])) / degree;
+            const side = q[0] < 6 || q[0] > 16;
+            var k = "other";
+            if (q[0] > XD[1] + XCLR - 0.5 && abs(q[1] - PIN_T) < 7 && (abs(q[2] - PIN_Z[0]) < 7 || abs(q[2] - PIN_Z[1]) < 7)) k = "pin holes";
+            else if (side && q[1] > 0 && q[1] < 10.5 && q[2] > 275 && q[2] < 291) k = "teeth";
+            else if (side && (q[1] - BOSS[0]) * (q[1] - BOSS[0]) + (q[2] - BOSS[1]) * (q[2] - BOSS[1]) < 25) k = "bosses";
+            else if (q[2] < XZ[0] + 3.5 && q[0] > CATCH[0] - 1 && q[0] < CATCH[1] + 1 && q[1] > CATCH[2] - 1 && q[1] < CATCH[3] + 1) k = "catch notch";
+            else if (q[1] < T_FRONT + ROOF_T0) k = "mouth/lip";
+            else if (q[2] > 255) k = "socket roof";
+            if (g[k] == undefined) g[k] = [99, "", 0, 0];
+            g[k][3] += 1;
+            if (a < 45) g[k][2] += 1;
+            if (a < g[k][0]) g[k] = [a, sStr(q), g[k][2], g[k][3]];
+        }
+    }
+    var out = "F2b downward faces (worst angle from horizontal, samples < 45 / all):";
+    for (var k in ["socket roof", "teeth", "bosses", "catch notch", "pin holes", "mouth/lip", "other"])
+        if (g[k] != undefined) out = out ~ " " ~ k ~ " " ~ r1(g[k][0]) ~ " deg at " ~ g[k][1] ~ " (" ~ g[k][2] ~ "/" ~ g[k][3] ~ ");";
+    return out;
+}
+// F3b (wing side): socket clearances as built, by rays inside the cavity: width (d) and height (z) vs the plug (17 x 90),
+// catch notch d/t span vs the catch (11 x 6).
+function cavRay(context is Context, built is Query, sx is number, q is array, dir is Vector) returns number
+{
+    const p = QS(q[0], q[1], q[2]);
+    const pw = vector(sx * p[0], p[1], p[2]) * millimeter;
+    const dw = normalize(vector(sx * dir[0], dir[1], dir[2]));
+    const h = evRaycast(context, { "entities" : qOwnedByBody(built, EntityType.FACE), "ray" : line(pw, dw) });
+    return size(h) == 0 ? -1 : h[0].distance / millimeter;
+}
+function fitReport(context is Context, built is Query, sx is number) returns string
+{
+    var out = "F3b socket (plug 17 x 90, XCLR " ~ XCLR ~ "/side, wedge " ~ WEDGE ~ "): width d at z 240 / height z at d 11:";
+    for (var tt in [-12.0, -8.0, -4.0, 0.0, 4.0, 7.0, 9.5])
+    {
+        const w = cavRay(context, built, sx, [11, tt, 240], dirD()) + cavRay(context, built, sx, [11, tt, 240], -dirD());
+        const h = cavRay(context, built, sx, [11, tt, 255], vector(0, 0, 1)) + cavRay(context, built, sx, [11, tt, 255], vector(0, 0, -1));
+        out = out ~ " t" ~ tt ~ ": " ~ roundToPrecision(w, 2) ~ " / " ~ roundToPrecision(h, 2) ~ " (plug hw there " ~ roundToPrecision(2 * (sockHW(tt) - XCLR), 2) ~ ");";
+    }
+    const cz = XZ[0] - XCLR - 1.5;
+    const nd = cavRay(context, built, sx, [11, 5, cz], dirD()) + cavRay(context, built, sx, [11, 5, cz], -dirD());
+    const nt = cavRay(context, built, sx, [11, 5, cz], dirT()) + cavRay(context, built, sx, [11, 5, cz], -dirT());
+    const nz = cavRay(context, built, sx, [11, 5, cz], vector(0, 0, -1));
+    out = out ~ " notch d " ~ roundToPrecision(nd, 2) ~ " (catch " ~ (CATCH[1] - CATCH[0]) ~ ") t " ~ roundToPrecision(nt, 2) ~ " (catch " ~ (CATCH[3] - CATCH[2]) ~ ") floor " ~ roundToPrecision(nz + 1.5, 2) ~ " below the socket floor (drop " ~ CATCH[4] ~ ");";
+    return out;
+}
 // D1: edges of the built wing in the change zone (S d' > -1.5, t' < 37, z 195..345) with a dihedral >= 10 deg, minus the
 // edges lying on the ORIGINAL wing's edges (untouched) and the pin countersink edges on the outer face (filled by the DIN 7991
 // head / flush cap). Returns { "edges", "csk", "onOrig", "tot" }.
 function isCskPt(q is array) returns boolean
 {
-    return q[0] > XD[1] + XCLR + 1.0 && abs(q[1] - PIN_T) < 7 && (abs(q[2] - PIN_Z[0]) < 7 || abs(q[2] - PIN_Z[1]) < 7);
+    return q[0] > XD[1] + XCLR + 4.0 && abs(q[1] - PIN_T) < 7 && (abs(q[2] - PIN_Z[0]) < 7 || abs(q[2] - PIN_Z[1]) < 7);
 }
 function sharpEdges(context is Context, built is Query, orig is Query, sx is number) returns map
 {
@@ -1877,7 +1942,9 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         skSolve(sk);
         opRevolve(context, id + ("h" ~ i), { "entities" : qSketchRegion(id + ("s" ~ i)), "axis" : line(cw * millimeter, ax), "angleForward" : 2 * PI * radian });
         opDeleteBodies(context, id + ("sd" ~ i), { "entities" : qCreatedBy(id + ("s" ~ i), EntityType.BODY) });
-        tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("h" ~ i))]]);
+        // F2b: teardrop roof on the bore (prints upright, no flat ceiling)
+        tdHole(context, id + ("td" ~ i), cw + ax * R, cw + ax * (so + 0.5), rh, vector(0, 0, 1));
+        tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("h" ~ i)), solids(context, id + ("td" ~ i) + "ex")]]);
     }
     setVariable(context, "gbgPins", info);
     opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : wing, "operationType" : BooleanOperationType.SUBTRACTION });
@@ -2227,6 +2294,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                     info = info ~ sideL(s) ~ " D1 audit: " ~ sharpAudit(context, w2[0], orig, s) ~ "; ";
                     info = info ~ sideL(s) ~ " D5 walls: " ~ socketWalls(context, w2[0], s, sid) ~ "; ";
                     info = info ~ sideL(s) ~ " " ~ webChecks(context, w2[0], orig, s) ~ "; ";
+                    info = info ~ sideL(s) ~ " " ~ printAudit(context, w2[0], orig, s) ~ " ";
+                    info = info ~ sideL(s) ~ " " ~ fitReport(context, w2[0], s) ~ " ";
                     const wb = evBox3d(context, { "topology" : w2[0] });
                     info = info ~ sideL(s) ~ " wing |x| max " ~ r1(max(abs(wb.minCorner[0]), abs(wb.maxCorner[0])) / millimeter) ~ "; ";
                 }
