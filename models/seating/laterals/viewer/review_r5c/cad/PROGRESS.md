@@ -74,3 +74,11 @@ Spec: viewer/exhaust/ (index.html, gen_xi.py, xi_strength.py, xi.json, check_fea
   from the z186 hole; (6) UNION with 'targets' failed -> plain tools union.
 - Debug stops (left side): after bulge 398258 mm3, after socket 349567, after notch + teeth + bosses 349871: all booleans pass.
   Full build: 'Error regenerating' in the rounds (lip / bulge crossing) -> next.
+- Socket rebuilt (lead review point 1): no pose unions. The socket is ONE loft of stadium sections through the exact 2D side
+  envelope of the moving plug (+0.35), sampled over 60 poses (straight push sh 60 -> 12 in 4 mm steps along the plug's OWN tilted
+  axis = no ridges in phase A; push+rotate 24 steps; pure rotation 18 steps), stations every 2 mm in t'; teardrop roof loft from
+  5 mm behind the mouth (the mouth stays a plain stadium). Push direction = the plug axis in phase A (slide along
+  (cos phi, sin phi)), so the phase-A envelope is exact; phases B are sampled at 0.25 deg / 0.5 mm. A8 on the built mesh: todo.
+- Wing X full build, both sides, NO warnings (2026-11-22 ~17:40): cheek cut back to the plain blade (d' >= 17, t' < 16, z 207-276),
+  bulge union, bulge crossing rounded R4 (10 edges/side), socket, catch notch, side teeth + bosses, mouth lip rounded (7 edges,
+  R1.5 as a group: below the spec R3 -> per-edge R3 next). Fixed on the way: sideL() missing (part-number helpers added).
