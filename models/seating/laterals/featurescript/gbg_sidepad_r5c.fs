@@ -17,6 +17,7 @@ export enum SidePadTilt { annotation { "Name" : "0 deg" } T0, annotation { "Name
 export enum SidePadFoam { annotation { "Name" : "5 mm" } F5, annotation { "Name" : "10 mm" } F10, annotation { "Name" : "20 mm (standard)" } F20, annotation { "Name" : "30 mm" } F30 }
 export enum SidePadMode { annotation { "Name" : "Kit on" } ON, annotation { "Name" : "Kit off, blank cap fitted" } OFF_CAP, annotation { "Name" : "Kit off, notch open" } OFF_OPEN }
 export enum SidePadView { annotation { "Name" : "Fitted on the chair" } FITTED, annotation { "Name" : "Print layout (one side) + latch coupon" } PRINT, annotation { "Name" : "All parts and variants (grid)" } ALL }
+export enum XStop { annotation { "Name" : "Full build" } FULL, annotation { "Name" : "Debug: tools only" } TOOLS, annotation { "Name" : "Debug: stop after the bulge" } BULGE, annotation { "Name" : "Debug: stop after the socket" } SOCKET, annotation { "Name" : "Debug: stop after the notch" } NOTCH, annotation { "Name" : "Debug: stop before the rounds" } INSERTS }
 export enum SidePadCheck { annotation { "Name" : "Off" } OFF, annotation { "Name" : "Left side (40 settings)" } LEFT, annotation { "Name" : "Right side (40 settings)" } RIGHT }
 
 // ---------------- chair / wing-tip frame (v1.1) ----------------
@@ -31,15 +32,15 @@ const XD = [-1.5, 15.5];  const XZ = [210.0, 300.0];  const XT_END = 10.0;     /
 const XDC = 7.0;  const XA = 8.5;  const XZC = 255.0;
 const PIV = [-15.27, 304.0];                                    // pitch axis (along d'): t', z (just in front of the mouth's top)
 const PHI0 = -15.0;  const PHI_ROT = -9.0;  const S_CAM = 12.0; // start tilt (nose up); push ends at PHI_ROT; push length
-const NB1 = 8;  const NB2 = 7;                                  // poses: push + rotate, pure rotation
+const NB1 = 2;  const NB2 = 3;                                  // poses: push + rotate (3 deg / 6 mm apart), pure rotation (3 deg apart): finer steps make near-coincident faces the boolean kernel rejects
 const XCLR = 0.35;  const LIPC = 0.25;  const WEDGE = 1.5;  const WEDGE_L = 6.0;
 const BOSS = [6.0, 255.0, 3.0, 2.5];                            // cam boss: t', z, r, proud of the wall
 const BOSS_CLR = 0.25;
 const TOOTH = [1.0, 9.0, 278.0, 288.0, 3.5];                    // side teeth: t' 1-9, z 278-288, 3.5 proud, 45 deg underside
 const TOOTH_CLR = 0.25;
 const CATCH = [1.5, 12.5, 2.0, 8.0, 3.0];                       // catch: d' 1.5-12.5, t' 2-8, drops 3.0 below the plug floor
-const BULGE = 7.5;  const BULGE_Z = [189.5, 350.0];
-const BULGE_ST = [189.5, 192.0, 195.0, 199.0, 204.0, 209.5, 216.0, 226.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 328.0, 338.0, 350.0];
+const BULGE = 7.5;  const BULGE_Z = [199.0, 350.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
+const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 328.0, 338.0, 350.0];
 const LIP_R = 3.0;
 const PIN_L = 29.0;                                             // Ø2 tenon pins
 // ---------------- arm (v1.1 path) ----------------
@@ -536,7 +537,7 @@ function roundEdges(context is Context, id is Id, edges is array, what is string
 // =============================================== WING: MOUNT X (closed exhaust socket) ===============================================
 // Built on the LEFT wing body (the right side passes a mirrored copy and mirrors the result back).
 //   1 plain-blade REFERENCE (rays only): the cheek, the old pocket W1 and the old M5 clamp pockets filled with the wing's own
-//     sections (z 195 outboard of d' 7, z 240 inboard of d' 7.5).
+//     sections (z 198 outboard of d' 7, z 240 inboard of d' 7.5).
 //   2 BULGE: one loft through horizontal stations; each profile = the reference section sampled by rays, offset outward by
 //     B(z) * w(d', t') (gen_xi.py: <= 7.5 per side, faired over z 189.5-209.5 and 305-350, fading behind the front on the inner side
 //     by t' 16 and on the outer side by t' 32). It replaces an L-shaped tip region {t' <= 17} u {d' >= 10, t' <= 32} that stays
@@ -545,7 +546,7 @@ function roundEdges(context is Context, id is Id, edges is array, what is string
 //     teardrop roof (45 deg) on the tool so the pocket ceiling prints upright; rolled lip R LIP_R on the mouth.
 //   4 TEETH + BOSSES added back as solids (45 deg undersides, R1.5 edges); CATCH NOTCH in the floor.
 function ss5(x is number) returns number { const u = min(1, max(0, x)); return u * u * u * (u * (6 * u - 15) + 10); }
-function bulgeB(z is number) returns number { return BULGE * ss5((z - BULGE_Z[0]) / 20.0) * ss5((BULGE_Z[1] - z) / 45.0); }
+function bulgeB(z is number) returns number { return BULGE * ss5((z - BULGE_Z[0]) / 15.0) * ss5((BULGE_Z[1] - z) / 45.0); }
 function bulgeW(d is number, t is number) returns number
 {
     const a = ss5((16.0 - t) / 16.0);
@@ -602,7 +603,9 @@ function plugBody(context is Context, id is Id, t0 is number, grow is number, te
             "derivativeInfo" : [{ "profileIndex" : 0, "vector" : dirT(), "magnitude" : 1, "tangentToPlane" : false }] });
     opDeleteBodies(context, id + "dsk", { "entities" : qUnion([qCreatedBy(id + "s0", EntityType.BODY), qCreatedBy(id + "s1", EntityType.BODY), qCreatedBy(id + "s2", EntityType.BODY)]) });
     const parts = qUnion([solids(context, id + "ex"), solids(context, id + "lf")]);
+    stage(context, "plugBody union");
     opBoolean(context, id + "u", { "tools" : parts, "operationType" : BooleanOperationType.UNION });
+    stage(context, "plugBody rear round");
     const b = one(context, parts, "plug body");
     const rearE = qAdjacent(qCapEntity(id + "lf", CapType.END, EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE);
     var got = 0;
@@ -685,9 +688,24 @@ function bulgeProfile(context is Context, id is Id, ref is Query, z is number) r
         const a = clean[max(i - 1, 0)];  const b = clean[min(i + 1, size(clean) - 1)];
         const tv = normalize(vector(b[0] - a[0], b[1] - a[1]));
         const nv = vector(tv[1], -tv[0]);                  // outward for a counter-clockwise walk in (d', t')
-        const e = (i == 0 || i == size(clean) - 1) ? 0 : B * bulgeW(clean[i][0], clean[i][1]);
+        const e = (i == 0 || i == size(clean) - 1) ? -BULGE_IN : B * bulgeW(clean[i][0], clean[i][1]) - BULGE_IN;   // inset where the bulge fades: a clean crossing, rounded after the union
         off = append(off, [clean[i][0] + e * nv[0], clean[i][1] + e * nv[1]]);
     }
+    // diagnostics: self-crossings of the offset polyline (closed through the interior corners)
+    var poly = concatenateArrays([off, [[10.0, 32.0], [10.0, 17.0]]]);
+    var nx = 0;
+    for (var i = 0; i < size(poly); i += 1) for (var j = i + 2; j < size(poly); j += 1)
+    {
+        if (i == 0 && j == size(poly) - 1) continue;
+        const a = poly[i];  const b = poly[(i + 1) % size(poly)];  const c = poly[j];  const d = poly[(j + 1) % size(poly)];
+        const d1 = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);  const d2 = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
+        const d3 = (d[0] - c[0]) * (a[1] - c[1]) - (d[1] - c[1]) * (a[0] - c[0]);  const d4 = (d[0] - c[0]) * (b[1] - c[1]) - (d[1] - c[1]) * (b[0] - c[0]);
+        if (d1 * d2 < 0 && d3 * d4 < 0) nx += 1;
+    }
+    var mnT = 99;  var mxT = -99;  var mnD = 99;  var mxD = -99;
+    for (var q in clean) { mnT = min(mnT, q[1]); mxT = max(mxT, q[1]); mnD = min(mnD, q[0]); mxD = max(mxD, q[0]); }
+    var dg = "";  try silent { dg = getVariable(context, "gbgBulge"); }
+    setVariable(context, "gbgBulge", dg ~ "z" ~ z ~ ": n " ~ size(clean) ~ " x " ~ nx ~ " d " ~ r1(mnD) ~ ".." ~ r1(mxD) ~ " t " ~ r1(mnT) ~ ".." ~ r1(mxT) ~ "; ");
     const sk = newSketchOnPlane(context, id, { "sketchPlane" : plane(v3(0, 0, z), vector(0, 0, 1), vector(1, 0, 0)) });
     var sp = [];
     for (var p in off) { const w = QS(p[0], p[1], z); sp = append(sp, vector(w[0], w[1]) * millimeter); }
@@ -707,7 +725,7 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     const bOut = sBox(context, id + "bout", 7.0, 40.0, -20.0, 30.0, 197.0, 281.0);
     opBoolean(context, id + "refc", { "tools" : bOut, "targets" : ref, "operationType" : BooleanOperationType.SUBTRACTION });
     const lm = measureLean(context, wing);
-    const p195 = sectionPrism(context, id + "p195", wing, 195.0, [7.0, 40.0, -20.0, 30.0], 196.9, 281.1, lm.v);
+    const p195 = sectionPrism(context, id + "p195", wing, 198.0, [7.0, 40.0, -20.0, 30.0], 196.9, 281.1, lm.v);   // plain blade (below the cheek, z 207+)
     keepOnly(context, id + "p195k", p195, 7.0, 40.0, -20.0, 30.0, 196.9, 281.1, true);
     const p240 = sectionPrism(context, id + "p240", wing, 240.0, [-14.0, 7.5, T_FRONT - 1.0, 17.0], 218.0, 270.0, lm.v);
     keepOnly(context, id + "p240k", p240, -14.0, 7.5, T_FRONT - 1.0, 17.0, 218.0, 270.0, true);
@@ -716,7 +734,12 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     // ---- 2 bulge loft through the stations ----
     stage(context, "wingX: bulge profiles");
     var profs = [];
-    for (var i = 0; i < size(BULGE_ST); i += 1) profs = append(profs, bulgeProfile(context, id + ("bp" ~ i), refB, BULGE_ST[i]));
+    for (var i = 0; i < size(BULGE_ST); i += 1)
+    {
+        stage(context, "bulge profile z " ~ BULGE_ST[i]);
+        try { profs = append(profs, bulgeProfile(context, id + ("bp" ~ i), refB, BULGE_ST[i])); }
+        catch (e) { throw regenError("bulge profile at z " ~ BULGE_ST[i] ~ ": " ~ toString(e)); }
+    }
     stage(context, "wingX: bulge loft");
     try { opLoft(context, id + "bl", { "profileSubqueries" : profs, "bodyType" : ToolBodyType.SOLID }); }
     catch (e) { throw regenError("Side Pad X: bulge loft failed (" ~ size(profs) ~ " stations)"); }
@@ -730,15 +753,18 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     // ---- 3 socket tool: the posed plug + XCLR, teardrop roof ----
     stage(context, "wingX: socket tool");
     const poses = motionPoses();
-    var tools = [];
+    var acc = undefined;
     for (var i = 0; i < size(poses); i += 1)
     {
+        stage(context, "wingX: socket pose " ~ i ~ " body");
         const b = plugBody(context, id + ("pt" ~ i), -90.0, XCLR, true);
         opTransform(context, id + ("ptx" ~ i), { "bodies" : b, "transform" : poseT(poses[i][0], poses[i][1]) });
-        tools = append(tools, b);
+        if (acc == undefined) { acc = b; continue; }
+        stage(context, "wingX: socket union " ~ i ~ " (phi " ~ roundToPrecision(poses[i][0], 2) ~ ", sh " ~ roundToPrecision(poses[i][1], 2) ~ ")");
+        opBoolean(context, id + ("ptu" ~ i), { "tools" : qUnion([acc, b]), "operationType" : BooleanOperationType.UNION });
+        acc = one(context, qUnion([acc, b]), "socket tool");
     }
-    opBoolean(context, id + "ptu", { "tools" : qUnion(tools), "operationType" : BooleanOperationType.UNION });
-    const tool = qBodyType(qUnion(tools), BodyType.SOLID);
+    const tool = acc;
     opTransform(context, id + "pts", { "bodies" : tool, "transform" : shearS() });
     // catch notch in the floor (seated pose), 0.2 per side
     const notch = sBox(context, id + "cn", CATCH[0] - 0.2, CATCH[1] + 0.2, CATCH[2] - 0.2, CATCH[3] + 0.2, XZ[0] - XCLR - CATCH[4] - 0.2, XZ[0] - XCLR + 0.5);
@@ -768,6 +794,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
     {
         annotation { "Name" : "Remove the modelled wing print supports (support_left/right_wing)", "Default" : true }
         definition.dropSupports is boolean;
+        annotation { "Name" : "Build", "Default" : XStop.FULL }
+        definition.stop is XStop;
     }
     {
         setVariable(context, "gbgSkipped", "");
@@ -803,6 +831,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 src = copyOf(context, sid + "src", wing);
                 opTransform(context, sid + "srcx", { "bodies" : src, "transform" : mirX() });
             }
+            const dbg = definition.stop != XStop.FULL;
+            if (dbg && s < 0) continue;
             var t = {};
             try { t = wingX(context, sid + "x", src); }
             catch (e) { throw regenError("Side Pad Wing X failed at " ~ stageOf(context) ~ ": " ~ toString(e)); }
@@ -811,23 +841,54 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 opDeleteBodies(context, sid + "dsrc", { "entities" : src });
                 opTransform(context, sid + "tm", { "bodies" : qUnion([t.bulge, t.remove, t.socket, t.notch, t.inserts]), "transform" : mirX() });
             }
-            const steps = [["remove", t.remove, BooleanOperationType.SUBTRACTION], ["bulge", t.bulge, BooleanOperationType.UNION],
+            if (definition.stop == XStop.TOOLS)
+            {
+                var vol = "";
+                for (var b in evaluateQuery(context, qBodyType(t.bulge, BodyType.SOLID))) vol = vol ~ r1(evVolume(context, { "entities" : b }) / millimeter ^ 3) ~ " ";
+                opDeleteBodies(context, sid + "ddr", { "entities" : t.remove });
+                name(context, t.bulge, "DEBUG bulge loft");  name(context, t.socket, "DEBUG socket tool");  name(context, t.inserts, "DEBUG inserts");  name(context, t.notch, "DEBUG notch");
+                var bd = "";  try silent { bd = getVariable(context, "gbgBulge"); }
+                reportFeatureInfo(context, id, "DEBUG: bulge loft volumes " ~ vol ~ "; socket bodies " ~ size(evaluateQuery(context, qBodyType(t.socket, BodyType.SOLID))) ~ " | " ~ bd);
+                return;
+            }
+            opDeleteBodies(context, sid + "drem", { "entities" : t.remove });
+            const steps = [["bulge", t.bulge, BooleanOperationType.UNION],
                            ["socket", t.socket, BooleanOperationType.SUBTRACTION], ["catch notch", t.notch, BooleanOperationType.SUBTRACTION],
                            ["teeth + bosses", t.inserts, BooleanOperationType.UNION]];
-            for (var k = 0; k < size(steps); k += 1)
+            var wq = wing;
+            const nSteps = definition.stop == XStop.BULGE ? 1 : (definition.stop == XStop.SOCKET ? 2 : (definition.stop == XStop.NOTCH ? 3 : size(steps)));
+            for (var k = 0; k < nSteps; k += 1)
             {
                 stage(context, "wing X " ~ steps[k][0]);
-                const w0 = evaluateQuery(context, qContainsPoint(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), pw));
-                if (size(w0) != 1) throw regenError("Side Pad Wing X: wing lost before " ~ steps[k][0]);
+                var err = "";
                 try
                 {
-                    if (steps[k][2] == BooleanOperationType.UNION) opBoolean(context, sid + ("b" ~ k), { "tools" : qUnion([w0[0], steps[k][1]]), "operationType" : BooleanOperationType.UNION });
-                    else opBoolean(context, sid + ("b" ~ k), { "tools" : steps[k][1], "targets" : w0[0], "operationType" : BooleanOperationType.SUBTRACTION });
+                    if (steps[k][2] == BooleanOperationType.UNION) opBoolean(context, sid + ("b" ~ k), { "tools" : qUnion([wq, steps[k][1]]), "operationType" : BooleanOperationType.UNION });
+                    else opBoolean(context, sid + ("b" ~ k), { "tools" : steps[k][1], "targets" : wq, "operationType" : BooleanOperationType.SUBTRACTION });
                 }
-                catch (e) { throw regenError("Side Pad Wing X: " ~ steps[k][0] ~ " boolean failed"); }
+                catch (e) { err = toString(e); }
+                if (err != "") throw regenError("Side Pad Wing X: " ~ steps[k][0] ~ " boolean failed: " ~ err);
+                if (steps[k][2] == BooleanOperationType.UNION) wq = one(context, qUnion([wq, steps[k][1]]), "wing after " ~ steps[k][0]);
+                if (size(evaluateQuery(context, qBodyType(wq, BodyType.SOLID))) != 1) throw regenError("Side Pad Wing X: the wing is not one solid after " ~ steps[k][0]);
             }
-            const w2 = evaluateQuery(context, qContainsPoint(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), pw));
-            if (size(w2) != 1) throw regenError("Side Pad Wing X: the wing split into pieces");
+            if (dbg)
+            {
+                for (var k = nSteps; k < size(steps); k += 1) opDeleteBodies(context, sid + ("dleft" ~ k), { "entities" : steps[k][1] });
+                reportFeatureInfo(context, id, "DEBUG stopped after " ~ steps[nSteps - 1][0] ~ ": wing volume " ~ r1(evVolume(context, { "entities" : wq }) / millimeter ^ 3));
+                return;
+            }
+            const w2 = [wq];
+            // the bulge's crossing with the blade where it fades out: one concave edge loop, rounded R BULGE_FIL (smaller with a warning)
+            var cross = [];
+            for (var e in evaluateQuery(context, qIntersection([qOwnedByBody(wq, EntityType.EDGE), qAdjacent(qCreatedBy(sid + "x" + "bl", EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE)])))
+                if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONCAVE) cross = append(cross, e);
+            var cr = 0;
+            for (var rr in [BULGE_FIL, 3.0, 2.0, 1.5])
+                if (cr == 0 && size(cross) > 0 && attempt(context, sid + ("bx" ~ round(rr * 10)), function(fid) { opFillet(context, fid + "f", { "entities" : qUnion(cross), "radius" : rr * millimeter }); }))
+                    cr = rr;
+            if (size(cross) > 0 && cr == 0) warn(context, sideL(s) ~ " bulge crossing round failed (" ~ size(cross) ~ " edges)");
+            else if (cr > 0 && cr < BULGE_FIL) warn(context, sideL(s) ~ " bulge crossing round only R" ~ cr);
+            info = info ~ sideL(s) ~ ": bulge crossing " ~ size(cross) ~ " edges R" ~ cr ~ "; ";
             // rolled lip on the mouth
             const lip = lipEdges(context, w2[0], s);
             var lr = 0;
@@ -843,4 +904,4 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
         try silent { msg = getVariable(context, "gbgSkipped"); }
         if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg);
         else reportFeatureInfo(context, id, info);
-    }, { "dropSupports" : true });
+    }, { "dropSupports" : true, "stop" : XStop.FULL });

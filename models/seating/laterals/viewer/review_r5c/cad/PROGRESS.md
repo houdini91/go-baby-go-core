@@ -63,3 +63,14 @@ Spec: viewer/exhaust/ (index.html, gen_xi.py, xi_strength.py, xi.json, check_fea
   pure rotation (flank 25 deg off square at the teeth, escape = rotation, held by the catch). p 3.5 x hz 10 x Lt 8 at z 283:
   corner teeth 3.29-3.33 x fuse, catch 2.04-2.05 x, plug 2.68 x, wing dent 1.68 x first-gives (lean 1.36-1.37); mu 0.1-0.3.
   p 3 x 8 x 6: teeth 2.38-2.42 x. -> building p 3.5 x hz 10 x Lt 8.
+- Onshape build loop: local FS served to the Feature Studio tab by a loopback CORS server (fetch + Ace setValue + Commit);
+  Feature Studio 1 on sidepads-r5c-x holds gbg_sidepad_r5c.fs; Part Studio 1: r5 'GbG Side Pad Wing (chair) 1' and
+  'GbG Side Pad v1 1' SUPPRESSED, 'GbG Side Pad Wing X (chair) 1' added at the end.
+- Wing X debugging, fixed: (1) section prism below its plane (EXTRUDE_FAILED) -> section at z 198; (2) socket tool union of
+  poses 0.75 deg / 1.5 mm apart -> BOOLEAN_INVALID -> poses 3 deg / 6 mm apart (NB1 2, NB2 3; rotation scallops < 0.05 mm,
+  the seated pose is exact); (3) probe point inside the tools -> the wing tracked by query; (4) remove-L + loft union left
+  slivers -> no removal, loft inset 0.4 where the bulge fades (clean crossing, rounded after); (5) loft stations below z 199 have
+  no plain inner face (the wing meets the arm rest) -> bulge from z 199, 15 mm fade (spec: 189.5 / 20 mm) = DEVIATION, further
+  from the z186 hole; (6) UNION with 'targets' failed -> plain tools union.
+- Debug stops (left side): after bulge 398258 mm3, after socket 349567, after notch + teeth + bosses 349871: all booleans pass.
+  Full build: 'Error regenerating' in the rounds (lip / bulge crossing) -> next.
