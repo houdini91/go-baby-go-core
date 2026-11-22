@@ -42,7 +42,7 @@ const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
 const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
 const LIP_R = 3.0;
-const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;  const ROOF_RR = 2.0;                  // socket loft starts in front of the bulged face; teardrop roof starts 5 behind the mouth
+const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;  const ROOF_RR = 2.0;   // socket loft starts in front of the bulged face; teardrop roof ramps up from ROOF_T0 behind the mouth over ROOF_RAMP, ridge R ROOF_RR
 const PIN_L = 29.0;                                             // Ø2 tenon pins
 // ---------------- arm (v1.1 path) ----------------
 const TAPER_T = -14.0;  const DC = 9.4;  const YEND = 35.0;
@@ -1392,8 +1392,8 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
     const cb = s0.cb;  const nh = s0.nh;  const cen = s0.cen;
     if (size(cb) != 2 || nh < 2) throw regenError("W2 fill: expected 2 counterbores (R7.5) + 2 holes (r2.65) near the socket, found " ~ size(cb) ~ " + " ~ nh);
     // Each counterbore pocket = the R7.5 cylinder + a V channel (two planes) + its floor; the M5 hole runs on from the floor.
-    // Pocket faces by flood fill from the counterbore across edges, stopping at the child-side face (largest neighbour) and at
-    // the hole (r2.65). Route 1: delete the pocket + hole faces and HEAL (the child-side surface continues across). Route 2 if
+    // Pocket faces by flood fill from the counterbore across edges, bounded by an S box round the pocket (stops at the child-side
+    // face and the other big faces) and at the hole (r2.65). Route 1: delete the pocket + hole faces and HEAL (the child-side surface continues across). Route 2 if
     // the heal fails: enclose (pocket faces + a G1 fill patch on the child-side opening + a flat cap on the hole) -> solid,
     // + a r2.9 hole filler, unioned. The route taken is reported (gbgW2info).
     var routes = "";
@@ -1405,12 +1405,6 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
         var c = undefined;  var bz = 1e9;
         for (var m = 0; m < size(sk.cb); m += 1) if (abs(sk.cen[m][1] - cen[k][1]) < bz) { bz = abs(sk.cen[m][1] - cen[k][1]);  c = sk.cb[m]; }
         if (c == undefined || bz > 2) throw regenError("W2 fill: counterbore " ~ k ~ " (z " ~ r1(cen[k][1]) ~ ") not found again");
-        var fi = undefined;  var ar = 0;
-        for (var f in evaluateQuery(context, qAdjacent(c, AdjacencyType.EDGE, EntityType.FACE)))
-        {
-            const A = evArea(context, { "entities" : f }) / millimeter ^ 2;
-            if (A > ar) { ar = A;  fi = f; }
-        }
         const holes = qUnion(del);
         var pocket = [c];  var front = [c];  var holeF = [];  var nOut = 0;  var outD = "";
         for (var it = 0; it < 6 && size(front) > 0; it += 1)
@@ -1820,7 +1814,7 @@ const ROD = [11.0, 214.5, 2.0, -30.5, 4.5];                      // rod: d', z, 
 const CATCH_Z = [207.0, 218.5];                                 // catch block z at the lock (3.0 below the plug floor)
 const SPR = [6.0, 0.6, 16.0, 1.18];  const SPR_R = 3.25;  const CATCH_SPR_L = 14.5;   // the ONE spring: OD 6 x 0.6, free 16, k 1.18
 const RET_Z = [240.0, 254.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
-const PIN_ER = 1.5;  const PIN_ANG = 3.0;  const PIN_T = -7.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
+const PIN_T = -7.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
 
@@ -2120,8 +2114,8 @@ function PQt(d is number, z is number, dt is number) returns Vector
     const w = XD[1] + XCLR;
     return Q(w, PIN_T + dt, z) + a * ((d - w) / dot(a, dirD()));
 }
-// static-pin holes: ONE revolve per pin = the Ø5.5 hole + its rounded entry on the socket wall (R PIN_ER arc that crosses the wall
-// at PIN_ANG and runs on into the socket: no fillet op), plus the DIN 7991 countersink on the outer face. Axis = pinAxis.
+// static-pin holes: ONE revolve per pin = the Ø5.5 hole from inside the socket (entry edge rounded R1.5 by the pin-edge rounds
+// pass), teardrop roof, plus the DIN 7991 countersink on the outer face. Axis = pinAxis.
 function pinHoles(context is Context, id is Id, wing is Query, sx is number)
 {
     var tools = [];
@@ -2140,7 +2134,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         const ca = cw + ax * (so - CSK_H);  const cb = cw + ax * (so + 0.5);
         fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
         // hole + rounded entry, revolved
-        const rh = M5_CLEAR / 2;  const R = PIN_ER;
+        const rh = M5_CLEAR / 2;
         const x0 = -0.25;
         const up = normalize(cross(ax, vector(0, 0, 1)));
         const sk = newSketchOnPlane(context, id + ("s" ~ i), { "sketchPlane" : plane(cw * millimeter, up, ax) });
@@ -2496,7 +2490,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 const lr2 = lr;
                 stage(context, "pin hole edges");
                 const pe = pinEdges(context, w2[0], s);
-                const pe2 = realEdges(context, pe, sideL(s) ~ " pin hole entries (R" ~ PIN_ER ~ " trumpet)", s);
+                const pe2 = realEdges(context, pe, sideL(s) ~ " pin hole entries", s);
                 const pr = size(pe2) > 0 ? roundEdgesR(context, sid + "pine", pe2, sideL(s) ~ " pin hole edges (socket side)", s, [1.5]) : 0;
 
                 info = info ~ sideL(s) ~ ": pin hole edges R" ~ pr ~ "; ";
