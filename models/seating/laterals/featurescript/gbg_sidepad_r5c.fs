@@ -819,7 +819,7 @@ function stadiumT2(context is Context, id is Id, t is number, a is number, hz is
 // wing's front face t' measured at that point (ray). lipG is a circle R LIP_R that crosses the front face at LIP_ANG to the
 // face's plane and runs on straight in front of it, so the lip has no edge to fillet (the crossing angle is measured after).
 const LIP_N = 48;  const LIP_ANG = 5.0;  const LIP_TILT = 3.5;   // lip radius per point: the largest of LIP_RS whose crossing sits where the face tilts <= LIP_TILT deg
-const LIP_RS = [3.0, 2.5, 2.0, 1.5];
+const LIP_RS = [3.0, 2.5, 2.0, 1.5];  const LIP_PIN_R = 2.0;
 function lipG(u is number, R is number) returns number
 {
     const us = R * cos(LIP_ANG * degree);
@@ -869,7 +869,8 @@ function socketToolSmooth(context is Context, id is Id, rayBody is Query) return
             if (h1 == undefined || h2 == undefined) throw regenError("socket lip: no front face at perimeter point " ~ k ~ " (d " ~ r1(p[0]) ~ " z " ~ r1(p[1]) ~ ")");
             const tilt = atan2(h2[1] - h1[1], 0.5) / degree;      // + = the face turns rearward going outward
             worst = tilt;
-            if (tilt <= LIP_TILT || R == LIP_RS[size(LIP_RS) - 1]) { got = h1[1];  gr = R; }
+            const nearPin = p[2] > 0.5 && (abs(p[1] - PIN_Z[0]) < 8 || abs(p[1] - PIN_Z[1]) < 8) && R > LIP_PIN_R;   // keep the lip clear of the pin holes (t' -9)
+            if (!nearPin && (tilt <= LIP_TILT || R == LIP_RS[size(LIP_RS) - 1])) { got = h1[1];  gr = R; }
         }
         if (worst > LIP_TILT) tiltInfo = tiltInfo ~ " k" ~ k ~ ":" ~ r1(worst);
         tf = append(tf, got);  rk = append(rk, gr);  tmin = min(tmin, got);  tmax = max(tmax, got);
@@ -895,7 +896,7 @@ function socketToolSmooth(context is Context, id is Id, rayBody is Query) return
     for (var r in rm) { rmin = min(rmin, r);  rmax = max(rmax, r); }
     setVariable(context, "gbgLip", "lip R " ~ roundToPrecision(rmin, 2) ~ ".." ~ roundToPrecision(rmax, 2) ~ (tiltInfo == "" ? "" : "; tilt > " ~ LIP_TILT ~ " even at R1.5:" ~ tiltInfo));
     var ts = [];
-    for (var t = tmin - 0.2; t < tmax + LIP_RS[0] + 0.3; t += 0.25) ts = append(ts, t);
+    for (var t = tmin - 0.2; t < tmax + LIP_RS[0] + 0.3; t += 0.15) ts = append(ts, t);
     for (var t = ceil((tmax + LIP_RS[0] + 1.5) / 2.0) * 2.0; t < XT_END + c - 0.01; t += 2.0) ts = append(ts, t);
     ts = append(ts, XT_END + c - 0.05);
     var profs = [];  var roof = [];  var info = "lip tf " ~ r1(tmin) ~ ".." ~ r1(tmax) ~ "; ";
@@ -1038,10 +1039,10 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
         for (var rr in rs)
             if (got == 0 && attempt(context, id + ("e" ~ k ~ "_" ~ round(rr * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : e, "radius" : rr * millimeter }); }))
                 got = rr;
-        if (got == 0) { failed += 1;  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(m.l) ~ ")"; } else minR = min(minR, got);
+        if (got == 0) { failed += 1;  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(m.l) ~ " dihedral " ~ r1(edgeDihedral(context, e)) ~ ")"; } else minR = min(minR, got);
     }
-    if (failed > 0) warn(context, what ~ ": " ~ failed ~ " of " ~ size(edges) ~ " edges could not take R" ~ rs[size(rs) - 1] ~ ":" ~ where);
-    else if (minR < rs[0]) warn(context, what ~ " only R" ~ minR ~ " on some edges");
+    if (failed > 0) { var lp = "";  try silent { lp = getVariable(context, "gbgLip") ~ "; " ~ getVariable(context, "gbgPins"); }  warn(context, what ~ ": " ~ failed ~ " of " ~ size(edges) ~ " edges could not take R" ~ rs[size(rs) - 1] ~ ":" ~ where ~ " [" ~ lp ~ "]"); }
+    else if (minR < rs[0]) { var pv = "";  try silent { pv = getVariable(context, "gbgSeams"); }  setVariable(context, "gbgSeams", pv ~ what ~ ": R" ~ minR ~ ".." ~ rs[0] ~ " (all >= R" ~ rs[size(rs) - 1] ~ "); "); }
     return failed > 0 ? 0 : minR;
 }
 // D3b: points sampled on the ORIGINAL wing's inner (child-side) faces (S d' < -2, t' -16..60, z 180..360), distance to the
@@ -1089,6 +1090,20 @@ function realEdges(context is Context, edges is array, what is string, sx is num
     if (seams != "") setVariable(context, "gbgSeams", prev ~ what ~ ": " ~ (size(edges) - size(out)) ~ " seams <10 deg, not rounded:" ~ seams ~ "; ");
     return out;
 }
+// the pin holes' circular edge on the socket wall (centre at d' = the wall, t' PIN_T, z PIN_Z)
+function isPinEdge(context is Context, e is Query, sx is number) returns boolean
+{
+    const bb = evBox3d(context, { "topology" : e });
+    const c = (bb.minCorner + bb.maxCorner) / 2 / millimeter;
+    const q = toS(vector(sx * c[0], c[1], c[2]));
+    return abs(q[1] - PIN_T) < 1.0 && (abs(q[2] - PIN_Z[0]) < 1.0 || abs(q[2] - PIN_Z[1]) < 1.0) && abs(q[0] - (XD[1] + XCLR)) < 1.5;
+}
+function pinEdges(context is Context, wing is Query, sx is number) returns array
+{
+    var out = [];
+    for (var e in evaluateQuery(context, qOwnedByBody(wing, EntityType.EDGE))) if (isPinEdge(context, e, sx)) out = append(out, e);
+    return out;
+}
 // rolled lip: convex edges of the wing at the mouth (in front of t' T_FRONT + 3, around the socket's mouth region)
 function lipEdges(context is Context, wing is Query, sx is number) returns array
 {
@@ -1097,6 +1112,7 @@ function lipEdges(context is Context, wing is Query, sx is number) returns array
     {
         const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
         const q = toS(vector(sx * o[0], o[1], o[2]));
+        if (isPinEdge(context, e, sx)) continue;
         if (q[1] < T_FRONT + 3.0 && q[1] > T_FRONT - BULGE - 4.0 && q[0] > XD[0] - 3 && q[0] < XD[1] + 9 && q[2] > 200.5 && q[2] < XZ[1] + 22
             && evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) out = append(out, e);
     }
@@ -1332,7 +1348,7 @@ const ROD = [11.0, 214.5, 2.0, -30.5, 4.5];                      // rod: d', z, 
 const CATCH_Z = [207.0, 218.5];                                 // catch block z at the lock (3.0 below the plug floor)
 const SPR = [6.0, 0.6, 16.0, 1.18];  const SPR_R = 3.25;  const CATCH_SPR_L = 14.5;   // the ONE spring: OD 6 x 0.6, free 16, k 1.18
 const RET_Z = [240.0, 254.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
-const PIN_T = -9.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
+const PIN_ER = 1.5;  const PIN_T = -9.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
 
@@ -1619,10 +1635,27 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         const h = evRaycast(context, { "entities" : wing, "ray" : line(vector(sx * o[0], o[1], o[2]) * millimeter, vector(-sx * dirD()[0], -dirD()[1], 0)) });
         if (size(h) == 0) throw regenError("Side Pad Wing X: no outer face at the pin z " ~ z);
         const d = 60.0 - h[0].distance / millimeter;
+        { var pv = "";  try silent { pv = getVariable(context, "gbgPins"); }  setVariable(context, "gbgPins", pv ~ "pin z" ~ z ~ ": outer face d' " ~ r1(d) ~ " (hole wall " ~ r1(d - CSK_H - (XD[1] + XCLR)) ~ " after the countersink); "); }
         const a = QS(d - CSK_H, PIN_T, z);  const b = QS(d + 0.5, PIN_T, z);  const c = QS(XDC, PIN_T, z);
         fCone(context, id + ("k" ~ i), { "bottomCenter" : vector(sx * a[0], a[1], a[2]) * millimeter, "topCenter" : vector(sx * b[0], b[1], b[2]) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
         cylAx(context, id + ("h" ~ i), vector(sx * b[0], b[1], b[2]), vector(sx * c[0], c[1], c[2]), M5_CLEAR / 2);
-        tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("h" ~ i))]]);
+        // rounded hole entry on the socket wall as geometry (R PIN_ER trumpet, crosses the wall at LIP_ANG; no fillet op)
+        const w0 = XD[1] + XCLR;
+        const ax = normalize(vector(sx * dirD()[0], dirD()[1], 0));
+        var cs = [];  var k = 0;
+        for (var x = -0.2; x <= PIN_ER + 0.01; x += 0.1)
+        {
+            const r = M5_CLEAR / 2 + lipG(PIN_ER - x, PIN_ER);
+            const pc = QS(w0 + x, PIN_T, z);
+            const sk = newSketchOnPlane(context, id + ("ts" ~ i ~ "_" ~ k), { "sketchPlane" : plane(vector(sx * pc[0], pc[1], pc[2]) * millimeter, ax) });
+            skCircle(sk, "c", { "center" : vector(0, 0) * millimeter, "radius" : r * millimeter });
+            skSolve(sk);
+            cs = append(cs, qSketchRegion(id + ("ts" ~ i ~ "_" ~ k)));
+            k += 1;
+        }
+        opLoft(context, id + ("t" ~ i), { "profileSubqueries" : cs, "bodyType" : ToolBodyType.SOLID });
+        for (var j = 0; j < k; j += 1) opDeleteBodies(context, id + ("tsd" ~ i ~ "_" ~ j), { "entities" : qCreatedBy(id + ("ts" ~ i ~ "_" ~ j), EntityType.BODY) });
+        tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("h" ~ i)), solids(context, id + ("t" ~ i))]]);
     }
     opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : wing, "operationType" : BooleanOperationType.SUBTRACTION });
 }
@@ -1945,6 +1978,12 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 stage(context, "lip round");
                 const lr = size(lip) > 0 ? roundEdgesR(context, sid + "lipe", lip, sideL(s) ~ " mouth edges round", s, [LIP_R, 2.5, 2.0, 1.5]) : 0;
                 const lr2 = lr;
+                stage(context, "pin hole edges");
+                const pe = pinEdges(context, w2[0], s);
+                const pe2 = realEdges(context, pe, sideL(s) ~ " pin hole entries (R" ~ PIN_ER ~ " trumpet)", s);
+                const pr = size(pe2) > 0 ? roundEdgesR(context, sid + "pine", pe2, sideL(s) ~ " pin hole edges (socket side)", s, [1.5]) : 0;
+
+                info = info ~ sideL(s) ~ ": pin hole edges R" ~ pr ~ "; ";
                 if (definition.d3b)
                 {
                     stage(context, "D3b inner face check");

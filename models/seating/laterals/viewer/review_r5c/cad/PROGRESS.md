@@ -178,3 +178,8 @@ Part Studio tab -> wait ~90 s -> hover the feature row for the notice. Each wing
   -> per-point radius: largest of 3/2.5/2/1.5 where the face tilt <= 3.5 deg, smoothed round the perimeter.
 - D3b check added to the Wing X feature (toggle): samples the original wing's inner faces (S d' < -2, t' -16..60, z 180..360,
   15 x 15 uv per face, trimmed points dropped), exact B-rep distance to the built wing's faces.
+- Run 2 (per-point lip R, 0.25 stations): mouth lip clean on L (R 2..3 per point); R inner long edge >= 10 deg. Pin-hole socket
+  edges excluded from the lip set and rounded on their own: fail R1.5 on BOTH sides (dihedral 93 deg, hole wall 4.6-4.7 after
+  the countersink; not the lip: R side holes are clear of it). Note: on R these were silently unrounded before (not selected).
+- Run 3: lip stations 0.15 apart; pin-hole entry as geometry too (R1.5 trumpet loft of circles on the hole axis, crossing the wall
+  at 5 deg, from 0.2 inside the socket to tangency 1.5 into the wall). Remaining 'only R x' (all >= 1.5) are notes, not warnings.
