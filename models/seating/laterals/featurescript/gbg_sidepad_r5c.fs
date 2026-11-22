@@ -706,7 +706,7 @@ function bulgeProfile(context is Context, id is Id, ref is Query, z is number) r
     for (var p in off) { const w = QS(p[0], p[1], z); sp = append(sp, vector(w[0], w[1]) * millimeter); }
     skFitSpline(sk, "sp", { "points" : sp });
     // close through the wing's interior (clear of the inner face and strap slit S1)
-    const cl = [[13.0, 34.0], [8.0, 10.0], [6.0, -10.0]];
+    const cl = [[7.0, 30.0], [5.0, 10.0], [5.0, -10.0]];   // S1's front edge t' = 19.1 + 1.31 (d' + 4): >= 3.5 behind this path
     var prev = sp[size(sp) - 1];
     for (var i = 0; i < size(cl); i += 1)
     {
