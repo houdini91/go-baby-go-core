@@ -241,3 +241,9 @@ NEXT, in order:
    lifted by the floor pushes the button in (orange) and the notch drop returns it flush, press 8-12 N; rod z 214.5 accepted.
    Kit pin/nut features already follow pinAxisF()/PQ() (wall normal). Check nut hex (z 222, corner r 4.6) vs rod (z 214.5, Ø4).
  4.. A8, F8, B3, coupon/overhang/F1/gauge/STLs/shots/docs, remove unused FS code, rename FS 'GbG Side Pads r5c', version 'r5c X'.
+
+## Session 5 (CAD lane 4) 2026-11-22 -- D5 / D1 only
+- FS: new toggle 'D5/D1/web checks (no D3b/D4)' (fast check run). D5 sampler skips teeth/boss/notch faces (created by
+  x.ins / x.cn + their S boxes) and reports, per zone minimum, the ray direction (S) + the face it hit (type + S box).
+  webChecks: exact evDistance socket-cavity faces (x.sock + x.cn) -> S1 / S2 / hole column / z186 + every cylinder r < 9.
+  D1 audit excludes edges whose midpoint lies on an original-wing edge (< 1e-4). Check run started.

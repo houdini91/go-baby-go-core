@@ -1085,60 +1085,154 @@ function faceDeviation(context is Context, orig is Query, built is Query, sx is 
     return nf ~ " faces, " ~ n ~ " pts, max " ~ roundToPrecision(mx, 4) ~ " mm" ~ (at == "" ? "" : " at " ~ at);
 }
 // D5: wall thickness round the socket: sample the built wing's faces inside the socket box (S d' 1.5..23.5, t' -16..10.6,
-// z 205..313), ray from each point into the material (against the face normal) to the first exit; min per zone.
-function socketWalls(context is Context, built is Query, sx is number) returns string
+// z 205..313), ray from each point into the material (against the face normal) to the first exit; min per zone. The faces of
+// the teeth, cam bosses and catch notch are features, not walls: skipped (by creating op and by their S boxes). Each zone's
+// minimum reports the ray direction (S) and the face it hit (type, S box).
+function sP(p is Vector, sx is number) returns array { const o = p / millimeter;  return toS(vector(sx * o[0], o[1], o[2])); }
+function sStr(q is array) returns string { return "d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]); }
+function faceKind(context is Context, f is Query) returns string
+{
+    var k = "other";
+    try silent
+    {
+        const sd = evSurfaceDefinition(context, { "face" : f });
+        if (sd is Plane) k = "plane";
+        else if (sd is Cylinder) k = "cyl r" ~ roundToPrecision(sd.radius / millimeter, 2);
+        else if (sd is Cone) k = "cone";
+        else if (sd is Torus) k = "torus";
+    }
+    return k;
+}
+function faceSBox(context is Context, f is Query, sx is number) returns string
+{
+    const bb = evBox3d(context, { "topology" : f });
+    var lo = [1e9, 1e9, 1e9];  var hi = [-1e9, -1e9, -1e9];
+    for (var cx in [bb.minCorner[0], bb.maxCorner[0]]) for (var cy in [bb.minCorner[1], bb.maxCorner[1]]) for (var cz in [bb.minCorner[2], bb.maxCorner[2]])
+    {
+        const q = sP(vector(cx, cy, cz), sx);
+        for (var i = 0; i < 3; i += 1) { lo[i] = min(lo[i], q[i]);  hi[i] = max(hi[i], q[i]); }
+    }
+    return "d " ~ r1(lo[0]) ~ ".." ~ r1(hi[0]) ~ " t " ~ r1(lo[1]) ~ ".." ~ r1(hi[1]) ~ " z " ~ r1(lo[2]) ~ ".." ~ r1(hi[2]);
+}
+function featPt(q is array) returns boolean
+{
+    const side = q[0] < 6 || q[0] > 16;
+    if (side && q[1] > 0.5 && q[1] < 9.5 && q[2] > 277 && q[2] < 289) return true;                 // side teeth
+    if (side && (q[1] - BOSS[0]) * (q[1] - BOSS[0]) + (q[2] - BOSS[1]) * (q[2] - BOSS[1]) < 3.6 * 3.6) return true;   // cam bosses
+    return q[0] > CATCH[0] - 0.6 && q[0] < CATCH[1] + 0.6 && q[1] > CATCH[2] - 0.6 && q[1] < CATCH[3] + 0.6 && q[2] < XZ[0] - XCLR + 0.8;   // catch notch
+}
+function socketWalls(context is Context, built is Query, sx is number, sid is Id) returns string
 {
     var zmin = { "inner" : [99, ""], "outer" : [99, ""], "floor" : [99, ""], "roof" : [99, ""], "lower third" : [99, ""], "rear" : [99, ""] };
-    for (var f in evaluateQuery(context, qOwnedByBody(built, EntityType.FACE)))
+    const feat = qUnion([qCreatedBy(sid + "x" + "ins", EntityType.FACE), qCreatedBy(sid + "x" + "cn", EntityType.FACE)]);
+    const allF = qOwnedByBody(built, EntityType.FACE);
+    var nSkip = 0;
+    for (var f in evaluateQuery(context, allF))
     {
         const bb = evBox3d(context, { "topology" : f });
-        const c = (bb.minCorner + bb.maxCorner) / 2 / millimeter;
-        const qc = toS(vector(sx * c[0], c[1], c[2]));
         if (bb.maxCorner[2] / millimeter < 205 || bb.minCorner[2] / millimeter > 313) continue;
+        if (size(evaluateQuery(context, qIntersection([f, feat]))) > 0) { nSkip += 1;  continue; }
+        const nb = qUnion([f, qAdjacent(f, AdjacencyType.EDGE, EntityType.FACE)]);
         for (var i = 0; i <= 12; i += 1) for (var j = 0; j <= 12; j += 1)
         {
             var tp = undefined;
             try silent { tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 12, j / 12) }); }
             if (tp == undefined) continue;
-            const o = tp.origin / millimeter;
-            const q = toS(vector(sx * o[0], o[1], o[2]));
+            const q = sP(tp.origin, sx);
             if (q[0] < 1.5 || q[0] > 23.5 || q[1] < -16 || q[1] > 10.6 || q[2] < 205 || q[2] > 313) continue;
+            if (featPt(q)) continue;
             if (evDistance(context, { "side0" : f, "side1" : tp.origin }).distance > 1e-4 * millimeter) continue;
             const nIn = -tp.normal;
-            const hits = evRaycast(context, { "entities" : qOwnedByBody(built, EntityType.FACE), "ray" : line(tp.origin + nIn * 0.02 * millimeter, nIn) });
-            var w = -1;
+            const hits = evRaycast(context, { "entities" : allF, "ray" : line(tp.origin + nIn * 0.02 * millimeter, nIn) });
+            var w = -1;  var hit = undefined;
             for (var hh in hits)                                   // first exit through a face that is not this face or its neighbour (corners)
-                if (w < 0 && size(evaluateQuery(context, qIntersection([hh.entity, qUnion([f, qAdjacent(f, AdjacencyType.EDGE, EntityType.FACE)])]))) == 0)
-                    w = hh.distance / millimeter + 0.02;
+                if (w < 0 && size(evaluateQuery(context, qIntersection([hh.entity, nb]))) == 0) { w = hh.distance / millimeter + 0.02;  hit = hh; }
             if (w < 0) continue;
             var zone = "rear";
             if (q[1] < 9.5) zone = q[0] < 6 ? "inner" : (q[0] > 16 ? "outer" : (q[2] < 255 ? "floor" : "roof"));
-            const where = "d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]);
-            if (w < zmin[zone][0]) zmin[zone] = [w, where];
-            if (q[2] < 240 && (zone == "inner" || zone == "outer") && w < zmin["lower third"][0]) zmin["lower third"] = [w, where];
+            const lo3 = q[2] < 240 && (zone == "inner" || zone == "outer");
+            if (w < zmin[zone][0] || (lo3 && w < zmin["lower third"][0]))
+            {
+                const q2 = sP(tp.origin + nIn * millimeter, sx);
+                const dS = [q2[0] - q[0], q2[1] - q[1], q2[2] - q[2]];
+                const where = sStr(q) ~ " ray [" ~ roundToPrecision(dS[0], 2) ~ "," ~ roundToPrecision(dS[1], 2) ~ "," ~ roundToPrecision(dS[2], 2) ~ "] hit " ~ sStr(sP(hit.intersection, sx)) ~ " on " ~ faceKind(context, hit.entity) ~ " [" ~ faceSBox(context, hit.entity, sx) ~ "]";
+                if (w < zmin[zone][0]) zmin[zone] = [w, where];
+                if (lo3 && w < zmin["lower third"][0]) zmin["lower third"] = [w, where];
+            }
         }
     }
-    var out = "";
+    var out = "(skipped " ~ nSkip ~ " feature faces) ";
     for (var k in ["inner", "outer", "floor", "roof", "rear", "lower third"]) out = out ~ k ~ " " ~ roundToPrecision(zmin[k][0], 2) ~ " (" ~ zmin[k][1] ~ "), ";
     return out;
 }
-// D1 audit: edges of the built wing in the change zone (S d' > -1.5, t' < 37, z 195..345) whose dihedral is >= 10 deg after
-// all rounds (a rounded edge leaves only tangent seams). Returns the count and the first few positions.
-function sharpAudit(context is Context, built is Query, sx is number) returns string
+// webs: exact distance from the socket cavity (socket tool + catch notch faces) to the wing's own holes and slits:
+// S1 (world |x| 115.55..118.55), S2 (98.15..101.15), hole column (|x| 75.5, r 1.65), z186 hole, and every cylinder r < 9.
+function webChecks(context is Context, built is Query, sx is number, sid is Id) returns string
 {
-    var n = 0;  var where = "";  var tot = 0;
+    const allF = qOwnedByBody(built, EntityType.FACE);
+    const cav = qIntersection([allF, qUnion([qCreatedBy(sid + "x" + "sock", EntityType.FACE), qCreatedBy(sid + "x" + "cn", EntityType.FACE)])]);
+    const nCav = size(evaluateQuery(context, cav));
+    if (nCav == 0) return "webs: NO cavity faces found (createdBy lost) -> COULD NOT LOOK";
+    var s1 = [];  var s2 = [];  var hc = [];  var h186 = [];  var cyl = [];
+    for (var f in evaluateQuery(context, qSubtraction(allF, cav)))
+    {
+        const bb = evBox3d(context, { "topology" : f });
+        const x0 = min(sx * bb.minCorner[0], sx * bb.maxCorner[0]) / millimeter;  const x1 = max(sx * bb.minCorner[0], sx * bb.maxCorner[0]) / millimeter;
+        const zc = (bb.minCorner[2] + bb.maxCorner[2]) / 2 / millimeter;  const zs = (bb.maxCorner[2] - bb.minCorner[2]) / millimeter;
+        if (x0 > 115.3 && x1 < 118.8 && zs > 10) s1 = append(s1, f);
+        if (x0 > 97.9 && x1 < 101.4 && zs > 10) s2 = append(s2, f);
+        var r = 99;
+        try silent { const sd = evSurfaceDefinition(context, { "face" : f });  if (sd is Cylinder) r = sd.radius / millimeter; }
+        {
+            if (r < 9)
+            {
+                if (abs((x0 + x1) / 2 - 75.5) < 3 && r < 2.2) hc = append(hc, f);
+                else if (abs(zc - 186.6) < 3 && r < 2.2) h186 = append(h186, f);
+                else cyl = append(cyl, f);
+            }
+        }
+    }
+    var out = "webs (cavity " ~ nCav ~ " faces): ";
+    for (var g in [["S1", s1], ["S2", s2], ["hole column", hc], ["z186", h186]])
+    {
+        if (size(g[1]) == 0) { out = out ~ g[0] ~ " NOT FOUND; ";  continue; }
+        const d = evDistance(context, { "side0" : cav, "side1" : qUnion(g[1]) });
+        out = out ~ g[0] ~ " (" ~ size(g[1]) ~ " faces) min " ~ roundToPrecision(d.distance / millimeter, 2) ~ " cavity " ~ sStr(sP(d.sides[0].point, sx)) ~ " -> " ~ sStr(sP(d.sides[1].point, sx)) ~ "; ";
+    }
+    var cl = [];
+    for (var f in cyl)
+    {
+        const d = evDistance(context, { "side0" : cav, "side1" : f });
+        cl = append(cl, { "d" : d.distance / millimeter, "s" : faceKind(context, f) ~ " [" ~ faceSBox(context, f, sx) ~ "] min " ~ roundToPrecision(d.distance / millimeter, 2) ~ " at " ~ sStr(sP(d.sides[1].point, sx)) });
+    }
+    cl = sort(cl, function(a, b) { return a.d - b.d; });
+    out = out ~ "other cylinders r<9 (" ~ size(cl) ~ ", closest 8):";
+    for (var i = 0; i < min(8, size(cl)); i += 1) out = out ~ " (" ~ cl[i].s ~ ")";
+    return out;
+}
+// D1 audit: edges of the built wing in the change zone (S d' > -1.5, t' < 37, z 195..345) whose dihedral is >= 10 deg after
+// all rounds (a rounded edge leaves only tangent seams), minus the edges lying on the ORIGINAL wing's edges (untouched).
+function sharpAudit(context is Context, built is Query, orig is Query, sx is number) returns string
+{
+    var n = 0;  var where = "";  var tot = 0;  var onOrig = 0;
+    const oe = qOwnedByBody(orig, EntityType.EDGE);
     for (var e in evaluateQuery(context, qOwnedByBody(built, EntityType.EDGE)))
     {
         var tl = undefined;  try silent { tl = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }); }
         if (tl == undefined) continue;                     // degenerate edge (no tangent)
-        const o = tl.origin / millimeter;
-        const q = toS(vector(sx * o[0], o[1], o[2]));
+        const q = sP(tl.origin, sx);
         if (q[0] <= -1.5 || q[1] >= 37 || q[2] < 195 || q[2] > 345) continue;
         tot += 1;
+        if (evDistance(context, { "side0" : oe, "side1" : tl.origin }).distance < 1e-4 * millimeter) { onOrig += 1;  continue; }
         var a = 0;  try silent { a = edgeDihedral(context, e); }
-        if (a >= 10) { n += 1;  if (n <= 8) where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " " ~ r1(a) ~ " deg L " ~ r1(evLength(context, { "entities" : e }) / millimeter) ~ ")"; }
+        if (a >= 10)
+        {
+            n += 1;
+            var cv = "?";  try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX ? "vex" : "cav"; }
+            if (n <= 40) where = where ~ " (" ~ sStr(q) ~ " " ~ r1(a) ~ " deg " ~ cv ~ " L " ~ r1(evLength(context, { "entities" : e }) / millimeter) ~ ")";
+        }
     }
-    return tot ~ " edges in the zone, " ~ n ~ " with dihedral >= 10:" ~ where;
+    return tot ~ " edges in the zone, " ~ onOrig ~ " on original edges, " ~ n ~ " others with dihedral >= 10:" ~ where;
 }
 // keep the edges whose dihedral is >= 10 deg; the others are seams (not edges): recorded with their angle, not rounded
 function realEdges(context is Context, edges is array, what is string, sx is number) returns array
@@ -1961,6 +2055,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
         definition.rLip is boolean;
         annotation { "Name" : "D3b check: inner face vs the original wing", "Default" : false }
         definition.d3b is boolean;
+        annotation { "Name" : "D5/D1/web checks (no D3b/D4)", "Default" : false }
+        definition.d5 is boolean;
     }
     {
         setVariable(context, "gbgSkipped", "");
@@ -1990,7 +2086,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             const hit = evaluateQuery(context, qContainsPoint(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), pw));
             if (size(hit) != 1) throw regenError("Side Pad Wing X: could not find the " ~ (s > 0 ? "left" : "right") ~ " wing (found " ~ size(hit) ~ " bodies)");
             const wing = hit[0];
-            const orig = definition.d3b ? copyOf(context, sid + "orig", wing) : qNothing();
+            const orig = (definition.d3b || definition.d5) ? copyOf(context, sid + "orig", wing) : qNothing();
             var src = wing;
             if (s < 0)
             {
@@ -2080,13 +2176,17 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 const pr = size(pe2) > 0 ? roundEdgesR(context, sid + "pine", pe2, sideL(s) ~ " pin hole edges (socket side)", s, [1.5]) : 0;
 
                 info = info ~ sideL(s) ~ ": pin hole edges R" ~ pr ~ "; ";
-                if (definition.d3b)
+                if (definition.d3b || definition.d5)
                 {
-                    stage(context, "D3b inner face check");
-                    info = info ~ sideL(s) ~ " D3b inner face vs original: " ~ faceDeviation(context, orig, w2[0], s, "inner") ~ "; ";
-                    info = info ~ sideL(s) ~ " D4 rest of the wing vs original: " ~ faceDeviation(context, orig, w2[0], s, "rest") ~ "; ";
-                    info = info ~ sideL(s) ~ " D1 audit: " ~ sharpAudit(context, w2[0], s) ~ "; ";
-                    info = info ~ sideL(s) ~ " D5 walls: " ~ socketWalls(context, w2[0], s) ~ "; ";
+                    stage(context, "checks");
+                    if (definition.d3b)
+                    {
+                        info = info ~ sideL(s) ~ " D3b inner face vs original: " ~ faceDeviation(context, orig, w2[0], s, "inner") ~ "; ";
+                        info = info ~ sideL(s) ~ " D4 rest of the wing vs original: " ~ faceDeviation(context, orig, w2[0], s, "rest") ~ "; ";
+                    }
+                    info = info ~ sideL(s) ~ " D1 audit: " ~ sharpAudit(context, w2[0], orig, s) ~ "; ";
+                    info = info ~ sideL(s) ~ " D5 walls: " ~ socketWalls(context, w2[0], s, sid) ~ "; ";
+                    info = info ~ sideL(s) ~ " " ~ webChecks(context, w2[0], s, sid) ~ "; ";
                     const wb = evBox3d(context, { "topology" : w2[0] });
                     info = info ~ sideL(s) ~ " wing |x| max " ~ r1(max(abs(wb.minCorner[0]), abs(wb.maxCorner[0])) / millimeter) ~ "; ";
                     opDeleteBodies(context, sid + "origd", { "entities" : orig });
@@ -2106,7 +2206,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             var so = "";  try silent { so = getVariable(context, "gbgLip") ~ " | " ~ getVariable(context, "gbgSocket"); }
             reportFeatureInfo(context, id, info ~ " | " ~ sm ~ " | " ~ so);
         }
-    }, { "dropSupports" : true, "stop" : XStop.FULL, "rCross" : true, "rLip" : true, "d3b" : false });
+    }, { "dropSupports" : true, "stop" : XStop.FULL, "rCross" : true, "rLip" : true, "d3b" : false, "d5" : false });
 
 
 function dropOf(a is SidePadArm) returns number { return a == SidePadArm.SHORT ? DROPS[0] : DROPS[1]; }
