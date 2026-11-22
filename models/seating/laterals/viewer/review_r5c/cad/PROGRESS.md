@@ -292,3 +292,25 @@ NEXT, in order:
   back wall: a merged boss would become a rib and change the cam; the plug's cam groove is generated from BOSS -> kit lane
   re-runs A8); tooth underside 45 deg carried into the wall; notch box top at XZ0 + 8 (no ceiling).
 - 23:36 RUN 6 (W2 fill + teeth/boss/notch changes, D3b + D5 toggles ON) regenerating for ~20 min, no result yet.
+
+## HANDOFF (session 5 end, lane 4) -- read this first
+State: branch laterals-r5c-x @ HEAD (all committed). Onshape sidepads-r5c-x 'Feature Studio 1' = this FS (run-6 code).
+Wing X dialog has TWO check toggles now: 'D3b check' (D3b + D4, slow) and 'D5/D1/web checks' (D1 audit, D5 walls with ray +
+hit face, webs, F2b printAudit, F3b fitReport, W2 patch fairness). Leave both OFF except for a check run.
+Warnings now carry the full info after '|INFO|' (hover the row). Window was 1288 wide: page coords = CSS px x 0.763.
+Settled this session (numbers in the RUN 1-5 lines above):
+- The 2.11 'inner lower third' = the original W2 M5 counterbore floor (R7.5, child side, z 227.8; the z 260.7 one gives 2.2);
+  their Ø5.3 holes broke into the socket. OWNER 2026-11-22: fill both (D3c) -> FS fillW2 (delete-face heal, before all else).
+- Webs: S1 11.24 (PASS >= 6), S2 31.4, hole column 61.0, z186 16.19.
+- D5 (pre-fill): outer ex-pins 6.98, floor 21.67, rear 7.62, pin-bore to front face 4.01 (pin rule >= 3); ROOF 5.74 at
+  (d 12.7 t -8 z 302.1) OPEN (ROOF_T0 5 -> 6 did not help; the thin spot is the swept cavity top just behind the mouth,
+  ray -t to the front face at t -13.7). Next: thicken the front locally above the mouth (z 298-308, d 6-18) or cut the
+  pose envelope top there; do not touch the inner face.
+- D1: teeth merged into the back wall (TOOTH t' 1 -> 11.35), bosses moved to t' 3.35 (4.0 short of the back wall): why =
+  a merged boss turns the cam pin into a rib (changes the cam); a merged tooth is stronger than a 1.35 gap; both feed the
+  plug recesses/grooves through TOOTH/BOSS -> kit lane MUST re-run A8 and the teeth >= 2x fuse strength check.
+  Rounds pass = roundEdgesR [2, 1.5] on every non-original >= 10 deg edge in the change zone (countersink cone edges
+  d' > wall + 4 excluded = covered by the DIN 7991 head/cap).
+NEXT (in order): 1 read run 6 (or re-run with both toggles): W2 fill ok? D3b max outside patches = 0, patch edges < 10 deg,
+  D4 rest 0, D5 inner lower third >= 6, D1 failures left (expected: knife edges at the outer wall d 19.6 t -6 z 213-218 =
+  unexplained, look at them in a screenshot), F2b worst angles, F3b widths. 2 roof wall >= 6. 3 zero warnings. 4 kit.
