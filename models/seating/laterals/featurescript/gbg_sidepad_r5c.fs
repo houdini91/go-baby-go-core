@@ -814,23 +814,108 @@ function stadiumT2(context is Context, id is Id, t is number, a is number, hz is
     skSolve(sk);
     return qSketchRegion(id);
 }
-// the socket: ONE loft of stadium sections through the side envelope of the moving plug (+ XCLR), plus a teardrop roof loft
-// that starts ROOF_T0 behind the mouth (the mouth itself stays a plain stadium). UNSHEARED; returns the tool bodies.
-function socketToolSmooth(context is Context, id is Id) returns Query
+// rolled lip as geometry (lead decision 2026-11-22): the socket loft's sections are closed splines through LIP_N points of
+// the stadium (same arc-length fraction at every station); every point grows outward by lipG(u), u = tf + LIP_R - t, with tf the
+// wing's front face t' measured at that point (ray). lipG is a circle R LIP_R that crosses the front face at LIP_ANG to the
+// face's plane and runs on straight in front of it, so the lip has no edge to fillet (the crossing angle is measured after).
+const LIP_N = 48;  const LIP_ANG = 5.0;  const LIP_TILT = 3.5;   // lip radius per point: the largest of LIP_RS whose crossing sits where the face tilts <= LIP_TILT deg
+const LIP_RS = [3.0, 2.5, 2.0, 1.5];
+function lipG(u is number, R is number) returns number
+{
+    const us = R * cos(LIP_ANG * degree);
+    if (u <= 0) return 0;
+    if (u <= us) return R - sqrt(R * R - u * u);
+    const gs = R - sqrt(R * R - us * us);  const k = us / sqrt(R * R - us * us);
+    return gs + k * (u - us);
+}
+// stadium perimeter point at arc-length fraction f: [d', z, nd, nz] (outward normal), half-width a, z range z0..z1
+function stadiumPt(f is number, a is number, z0 is number, z1 is number) returns array
+{
+    const zc = (z0 + z1) / 2;  const c = (z1 - z0) / 2 - a;
+    const L = 4 * c + 2 * PI * a;
+    var s = (f - floor(f)) * L;
+    if (s < c) return [XDC + a, zc + s, 1, 0];                                    // outer side, from the middle up
+    s -= c;
+    if (s < PI * a) { const th = s / a;  return [XDC + a * cos(th * radian), zc + c + a * sin(th * radian), cos(th * radian), sin(th * radian)]; }
+    s -= PI * a;
+    if (s < 2 * c) return [XDC - a, zc + c - s, -1, 0];
+    s -= 2 * c;
+    if (s < PI * a) { const th = PI + s / a;  return [XDC + a * cos(th * radian), zc - c + a * sin(th * radian), cos(th * radian), sin(th * radian)]; }
+    s -= PI * a;
+    return [XDC + a, zc - c + s, 1, 0];
+}
+// the socket: ONE loft of sections through the side envelope of the moving plug (+ XCLR), the rolled lip in the same loft,
+// plus a teardrop roof loft that starts ROOF_T0 behind the mouth. UNSHEARED; returns the tool bodies. rayBody = the wing as it
+// will be before the socket cut (cheek cut + bulge), for the front-face positions.
+function socketToolSmooth(context is Context, id is Id, rayBody is Query) returns Query
 {
     const c = XCLR;
     const side = [[-70.0, XZ[0] - c], [XT_END - WEDGE_L, XZ[0] - c], [XT_END + c, XZ[0] + WEDGE - c], [XT_END + c, XZ[1] - WEDGE + c], [XT_END - WEDGE_L, XZ[1] + c], [-70.0, XZ[1] + c]];
     const poses = finePoses();
+    // front face t' at each perimeter point, grown by LIP_R, of the mouth stadium
+    const e0 = envelopeAt(side, poses, true, T_FRONT);
+    if (e0 == undefined) throw regenError("socket: no envelope at the mouth");
+    const a0 = sockHW(T_FRONT);
+    var tf = [];  var rk = [];  var tmin = 1e9;  var tmax = -1e9;  var tiltInfo = "";
+    for (var k = 0; k < LIP_N; k += 1)
+    {
+        const p = stadiumPt(k / LIP_N, a0, e0[0], e0[1]);
+        var got = undefined;  var gr = 0;  var worst = 0;
+        for (var R in LIP_RS)
+        {
+            if (got != undefined) continue;
+            const h1 = rayS(context, rayBody, p[0] + R * p[2], -60.0, p[1] + R * p[3], 0, 1);
+            const h2 = rayS(context, rayBody, p[0] + (R + 0.5) * p[2], -60.0, p[1] + (R + 0.5) * p[3], 0, 1);
+            if (h1 == undefined || h2 == undefined) throw regenError("socket lip: no front face at perimeter point " ~ k ~ " (d " ~ r1(p[0]) ~ " z " ~ r1(p[1]) ~ ")");
+            const tilt = atan2(h2[1] - h1[1], 0.5) / degree;      // + = the face turns rearward going outward
+            worst = tilt;
+            if (tilt <= LIP_TILT || R == LIP_RS[size(LIP_RS) - 1]) { got = h1[1];  gr = R; }
+        }
+        if (worst > LIP_TILT) tiltInfo = tiltInfo ~ " k" ~ k ~ ":" ~ r1(worst);
+        tf = append(tf, got);  rk = append(rk, gr);  tmin = min(tmin, got);  tmax = max(tmax, got);
+    }
+    // smooth the radius round the perimeter: a running minimum (+-2) then two 3-point averages
+    var rm = [];
+    for (var k = 0; k < LIP_N; k += 1) { var m = 99;  for (var j = -2; j <= 2; j += 1) m = min(m, rk[(k + j + LIP_N) % LIP_N]);  rm = append(rm, m); }
+    for (var pass = 0; pass < 2; pass += 1)
+    {
+        var sm = [];
+        for (var k = 0; k < LIP_N; k += 1) sm = append(sm, (rm[(k + LIP_N - 1) % LIP_N] + rm[k] + rm[(k + 1) % LIP_N]) / 3);
+        rm = sm;
+    }
+    // tf at the smoothed radius
+    tmin = 1e9;  tmax = -1e9;
+    for (var k = 0; k < LIP_N; k += 1)
+    {
+        const p = stadiumPt(k / LIP_N, a0, e0[0], e0[1]);
+        const h = rayS(context, rayBody, p[0] + rm[k] * p[2], -60.0, p[1] + rm[k] * p[3], 0, 1);
+        tf[k] = h[1];  tmin = min(tmin, h[1]);  tmax = max(tmax, h[1]);
+    }
+    var rmin = 99;  var rmax = 0;
+    for (var r in rm) { rmin = min(rmin, r);  rmax = max(rmax, r); }
+    setVariable(context, "gbgLip", "lip R " ~ roundToPrecision(rmin, 2) ~ ".." ~ roundToPrecision(rmax, 2) ~ (tiltInfo == "" ? "" : "; tilt > " ~ LIP_TILT ~ " even at R1.5:" ~ tiltInfo));
     var ts = [];
-    for (var t = SOCK_T0; t < XT_END + c - 0.01; t += 2.0) ts = append(ts, t);
+    for (var t = tmin - 0.2; t < tmax + LIP_RS[0] + 0.3; t += 0.25) ts = append(ts, t);
+    for (var t = ceil((tmax + LIP_RS[0] + 1.5) / 2.0) * 2.0; t < XT_END + c - 0.01; t += 2.0) ts = append(ts, t);
     ts = append(ts, XT_END + c - 0.05);
-    var profs = [];  var roof = [];  var info = "";
+    var profs = [];  var roof = [];  var info = "lip tf " ~ r1(tmin) ~ ".." ~ r1(tmax) ~ "; ";
     for (var i = 0; i < size(ts); i += 1)
     {
         const e = envelopeAt(side, poses, true, ts[i]);
         if (e == undefined) throw regenError("socket: no envelope at t' " ~ ts[i]);
         const a = sockHW(ts[i]);
-        profs = append(profs, stadiumTZ(context, id + ("s" ~ i), ts[i], a, e[0], e[1]));
+        const sk = newSketchOnPlane(context, id + ("s" ~ i), { "sketchPlane" : plane(Q(XDC, ts[i], 0) * millimeter, -dirT(), dirD()) });
+        var sp = [];
+        for (var k = 0; k < LIP_N; k += 1)
+        {
+            const p = stadiumPt(k / LIP_N, a, e[0], e[1]);
+            const g = lipG(tf[k] + rm[k] - ts[i], rm[k]);
+            sp = append(sp, vector(p[0] + g * p[2] - XDC, p[1] + g * p[3]) * millimeter);
+        }
+        sp = append(sp, sp[0]);
+        skFitSpline(sk, "sp", { "points" : sp });
+        skSolve(sk);
+        profs = append(profs, qSketchRegion(id + ("s" ~ i)));
         if (ts[i] >= T_FRONT + ROOF_T0)
         {
             const zc = e[1] - a;  const k = a * sqrt(0.5);
@@ -843,7 +928,7 @@ function socketToolSmooth(context is Context, id is Id) returns Query
             skSolve(sk);
             roof = append(roof, qSketchRegion(id + ("r" ~ i)));
         }
-        if (i % 4 == 0) info = info ~ "t" ~ r1(ts[i]) ~ ":" ~ r1(e[0]) ~ ".." ~ r1(e[1]) ~ " ";
+        if (i % 6 == 0) info = info ~ "t" ~ r1(ts[i]) ~ ":" ~ r1(e[0]) ~ ".." ~ r1(e[1]) ~ " ";
     }
     setVariable(context, "gbgSocket", info);
     opLoft(context, id + "lf", { "profileSubqueries" : profs, "bodyType" : ToolBodyType.SOLID });
@@ -853,6 +938,25 @@ function socketToolSmooth(context is Context, id is Id) returns Query
     opDeleteBodies(context, id + "dsk", { "entities" : qUnion(sks) });
     opBoolean(context, id + "u", { "tools" : qUnion([solids(context, id + "lf"), solids(context, id + "rf")]), "operationType" : BooleanOperationType.UNION });
     return qBodyType(qUnion([solids(context, id + "lf"), solids(context, id + "rf")]), BodyType.SOLID);
+}
+// largest angle (deg) between the two faces' normals along an edge (5 samples): < 10 = a seam, not an edge
+function edgeDihedral(context is Context, e is Query) returns number
+{
+    const fs = evaluateQuery(context, qAdjacent(e, AdjacencyType.EDGE, EntityType.FACE));
+    if (size(fs) != 2) return 180;
+    var mx = 0;
+    for (var u in [0.1, 0.3, 0.5, 0.7, 0.9])
+    {
+        const p = evEdgeTangentLine(context, { "edge" : e, "parameter" : u }).origin;
+        var n = [];
+        for (var f in fs)
+        {
+            const d = evDistance(context, { "side0" : f, "side1" : p });
+            n = append(n, evFaceTangentPlane(context, { "face" : f, "parameter" : d.sides[0].parameter }).normal);
+        }
+        mx = max(mx, acos(max(-1, min(1, dot(n[0], n[1])))) / degree);
+    }
+    return mx;
 }
 
 export function wingX(context is Context, id is Id, wing is Query) returns map
@@ -893,7 +997,15 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     opDeleteBodies(context, id + "refd", { "entities" : refB });
     // ---- 3 socket tool: the posed plug + XCLR, teardrop roof ----
     stage(context, "wingX: socket tool");
-    const tool = socketToolSmooth(context, id + "sock");
+    const cheek = sBox(context, id + "chk", 17.0, 40.0, -20.0, 16.0, 207.0, 276.0);
+    const rb = copyOf(context, id + "rb", wing);
+    const rbc = copyOf(context, id + "rbc", cheek);
+    const rbb = copyOf(context, id + "rbb", solids(context, id + "bl"));
+    opBoolean(context, id + "rbs", { "tools" : rbc, "targets" : rb, "operationType" : BooleanOperationType.SUBTRACTION });
+    opBoolean(context, id + "rbu", { "tools" : qUnion([rb, rbb]), "operationType" : BooleanOperationType.UNION });
+    const rayB = one(context, qUnion([rb, rbb]), "lip ray body");
+    const tool = socketToolSmooth(context, id + "sock", rayB);
+    opDeleteBodies(context, id + "rbd", { "entities" : rayB });
     opTransform(context, id + "pts", { "bodies" : tool, "transform" : shearS() });
     // catch notch in the floor (seated pose), 0.2 per side
     const notch = sBox(context, id + "cn", CATCH[0] - 0.2, CATCH[1] + 0.2, CATCH[2] - 0.2, CATCH[3] + 0.2, XZ[0] - XCLR - CATCH[4] - 0.2, XZ[0] - XCLR + 0.5);
@@ -902,7 +1014,6 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     opTransform(context, id + "inss", { "bodies" : ins, "transform" : shearS() });
     // the old cheek (clamp flap, nut pocket, old pocket's outer wall) stands up to 24.6 proud: cut back to the plain blade
     // before the bulge goes on (the bulge refills the blade there)
-    const cheek = sBox(context, id + "chk", 17.0, 40.0, -20.0, 16.0, 207.0, 276.0);
     return { "bulge" : solids(context, id + "bl"), "socket" : tool, "notch" : notch, "inserts" : ins, "cheek" : cheek };
 }
 // round edges with the largest radius from rs that works: all at once, then edge by edge (longest first); every edge that
@@ -932,6 +1043,51 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
     if (failed > 0) warn(context, what ~ ": " ~ failed ~ " of " ~ size(edges) ~ " edges could not take R" ~ rs[size(rs) - 1] ~ ":" ~ where);
     else if (minR < rs[0]) warn(context, what ~ " only R" ~ minR ~ " on some edges");
     return failed > 0 ? 0 : minR;
+}
+// D3b: points sampled on the ORIGINAL wing's inner (child-side) faces (S d' < -2, t' -16..60, z 180..360), distance to the
+// built wing's boundary (exact B-rep distance). Returns "n points, max mm, at".
+function innerFaceDeviation(context is Context, orig is Query, built is Query, sx is number) returns string
+{
+    const bf = qOwnedByBody(built, EntityType.FACE);
+    var n = 0;  var mx = 0;  var at = "";
+    var nf = 0;
+    for (var f in evaluateQuery(context, qOwnedByBody(orig, EntityType.FACE)))
+    {
+        const bb = evBox3d(context, { "topology" : f });
+        const lo = bb.minCorner / millimeter;  const hi = bb.maxCorner / millimeter;
+        var dmin = 1e9;
+        for (var cx in [lo[0], hi[0]]) for (var cy in [lo[1], hi[1]]) for (var cz in [lo[2], hi[2]]) dmin = min(dmin, toS(vector(sx * cx, cy, cz))[0]);
+        if (dmin >= -2 || hi[2] < 180 || lo[2] > 360) continue;
+        nf += 1;
+        for (var i = 0; i <= 14; i += 1) for (var j = 0; j <= 14; j += 1)
+        {
+            const tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 14, j / 14) });
+            const o = tp.origin / millimeter;
+            const q = toS(vector(sx * o[0], o[1], o[2]));
+            if (q[0] >= -2 || q[1] < -16 || q[1] > 60 || q[2] < 180 || q[2] > 360) continue;
+            if (evDistance(context, { "side0" : f, "side1" : tp.origin }).distance > 1e-4 * millimeter) continue;   // outside the face's trim
+            const d = evDistance(context, { "side0" : bf, "side1" : tp.origin }).distance / millimeter;
+            n += 1;
+            if (d > mx) { mx = d;  at = "d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]); }
+        }
+    }
+    return nf ~ " faces, " ~ n ~ " pts, max " ~ roundToPrecision(mx, 4) ~ " mm" ~ (at == "" ? "" : " at " ~ at);
+}
+// keep the edges whose dihedral is >= 10 deg; the others are seams (not edges): recorded with their angle, not rounded
+function realEdges(context is Context, edges is array, what is string, sx is number) returns array
+{
+    var out = [];  var seams = "";
+    for (var e in edges)
+    {
+        const a = edgeDihedral(context, e);
+        if (a >= 10) { out = append(out, e); continue; }
+        const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
+        const q = toS(vector(sx * o[0], o[1], o[2]));
+        seams = seams ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(evLength(context, { "entities" : e }) / millimeter) ~ " max " ~ r1(a) ~ " deg)";
+    }
+    var prev = "";  try silent { prev = getVariable(context, "gbgSeams"); }
+    if (seams != "") setVariable(context, "gbgSeams", prev ~ what ~ ": " ~ (size(edges) - size(out)) ~ " seams <10 deg, not rounded:" ~ seams ~ "; ");
+    return out;
 }
 // rolled lip: convex edges of the wing at the mouth (in front of t' T_FRONT + 3, around the socket's mouth region)
 function lipEdges(context is Context, wing is Query, sx is number) returns array
@@ -1674,6 +1830,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
         definition.rCross is boolean;
         annotation { "Name" : "Round the mouth lip", "Default" : true }
         definition.rLip is boolean;
+        annotation { "Name" : "D3b check: inner face vs the original wing", "Default" : false }
+        definition.d3b is boolean;
     }
     {
         setVariable(context, "gbgSkipped", "");
@@ -1703,6 +1861,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             const hit = evaluateQuery(context, qContainsPoint(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), pw));
             if (size(hit) != 1) throw regenError("Side Pad Wing X: could not find the " ~ (s > 0 ? "left" : "right") ~ " wing (found " ~ size(hit) ~ " bodies)");
             const wing = hit[0];
+            const orig = definition.d3b ? copyOf(context, sid + "orig", wing) : qNothing();
             var src = wing;
             if (s < 0)
             {
@@ -1754,6 +1913,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                     var cross = [];
                     if (definition.rCross) for (var e in evaluateQuery(context, qIntersection([qOwnedByBody(wq, EntityType.EDGE), qAdjacent(qCreatedBy(sid + "x" + "bl", EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE)])))
                         if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONCAVE) cross = append(cross, e);
+                    stage(context, "crossing dihedrals");
+                    cross = realEdges(context, cross, sideL(s) ~ " bulge crossing", s);
                     stage(context, "crossing round");
                     const cr = size(cross) > 0 ? roundEdgesR(context, sid + "bx", cross, sideL(s) ~ " bulge crossing round", s, [BULGE_FIL, 3.0, 2.0, 1.5]) : 0;
                     info = info ~ sideL(s) ~ ": bulge crossing " ~ size(cross) ~ " edges R" ~ cr ~ "; ";
@@ -1777,23 +1938,35 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 const w2 = [wq];
                 // rolled lip on the mouth
                 stage(context, "lip edges");
-                const lip = definition.rLip ? lipEdges(context, w2[0], s) : [];
+                // the lip itself is geometry (socket loft); what is left at the mouth: seams (< 10 deg) recorded, real edges rounded
+                const lip0 = definition.rLip ? lipEdges(context, w2[0], s) : [];
+                stage(context, "lip dihedrals");
+                const lip = realEdges(context, lip0, sideL(s) ~ " mouth", s);
                 stage(context, "lip round");
-                const lr = size(lip) > 0 ? roundGroup(context, sid + "lip", lip, [LIP_R, 2.5, 2.0, 1.5]) : 0;
-                var lr2 = lr;
-                if (size(lip) > 0 && lr == 0) lr2 = roundEdgesR(context, sid + "lipe", lip, sideL(s) ~ " mouth lip round", s, [1.5]);   // uniform R1.5, edge by edge
-                if (size(lip) == 0 && definition.rLip) warn(context, sideL(s) ~ " mouth lip: no edges found");
+                const lr = size(lip) > 0 ? roundEdgesR(context, sid + "lipe", lip, sideL(s) ~ " mouth edges round", s, [LIP_R, 2.5, 2.0, 1.5]) : 0;
+                const lr2 = lr;
+                if (definition.d3b)
+                {
+                    stage(context, "D3b inner face check");
+                    info = info ~ sideL(s) ~ " D3b inner face vs original: " ~ innerFaceDeviation(context, orig, w2[0], s) ~ "; ";
+                    opDeleteBodies(context, sid + "origd", { "entities" : orig });
+                }
                 stage(context, "name");
                 name(context, w2[0], (s > 0 ? "left_wing" : "right_wing") ~ " (reprint GBG-SP-WG-" ~ sideL(s) ~ "-r5c)");
-                info = info ~ sideL(s) ~ ": lip R" ~ lr2 ~ (lr == 0 ? " edge by edge" : "") ~ " (" ~ size(lip) ~ " edges); ";
+                info = info ~ sideL(s) ~ ": lip = loft R" ~ LIP_R ~ "; mouth edges " ~ size(lip0) ~ " (" ~ size(lip) ~ " real, R" ~ lr2 ~ "); ";
             }
             catch (e) { throw regenError("Side Pad Wing X post-processing failed at " ~ stageOf(context) ~ ": " ~ toString(e)); }
         }
         var msg = "";
         try silent { msg = getVariable(context, "gbgSkipped"); }
         if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg);
-        else reportFeatureInfo(context, id, info);
-    }, { "dropSupports" : true, "stop" : XStop.FULL, "rCross" : true, "rLip" : true });
+        else
+        {
+            var sm = "";  try silent { sm = getVariable(context, "gbgSeams"); }
+            var so = "";  try silent { so = getVariable(context, "gbgLip") ~ " | " ~ getVariable(context, "gbgSocket"); }
+            reportFeatureInfo(context, id, info ~ " | " ~ sm ~ " | " ~ so);
+        }
+    }, { "dropSupports" : true, "stop" : XStop.FULL, "rCross" : true, "rLip" : true, "d3b" : false });
 
 
 function dropOf(a is SidePadArm) returns number { return a == SidePadArm.SHORT ? DROPS[0] : DROPS[1]; }

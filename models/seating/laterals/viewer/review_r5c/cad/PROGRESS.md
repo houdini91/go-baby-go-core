@@ -166,3 +166,15 @@ NEXT, in order:
 Loop: python3 scratchpad/fsserve/serve.py (port 4399) -> Feature Studio tab: ace setValue(fetch) -> click Commit (top bar,
 x~364 y~43 at 1288 wide) -> check the Commit tool has class 'disabled' (= committed; an '*' on the tab = not committed) ->
 Part Studio tab -> wait ~90 s -> hover the feature row for the notice. Each wing regen takes ~1.5 min.
+
+## Session 4 (CAD lane 3) 2026-11-22
+- Lead decisions received: drop-in button channel + crush-rib plug; two-way rod/catch coupling for the tell; rod z 214.5 ok;
+  lip as geometry (~R3, never < R1.5); near-tangent seams: dihedral < 10 deg = not an edge (record), >= 10 must round.
+- Lip as geometry: the socket loft's sections are now closed splines (48 pts per station, same arc-length fraction) grown by a
+  circle R (per point) that crosses the measured front face at 5 deg and runs on in front; stations 0.25 apart through the lip.
+  edgeDihedral() (5 samples, face normals) + realEdges(): edges < 10 deg are recorded with their angle and not rounded.
+  First run (uniform R3, 6 deg): crossing warnings gone (recorded as seams); mouth: outer long edge (d 22.8, on the bulged nose
+  corner where the face turns rearward) >= 10 deg and would not round; pin-hole edges (L, t' -11.7) failed R1.5.
+  -> per-point radius: largest of 3/2.5/2/1.5 where the face tilt <= 3.5 deg, smoothed round the perimeter.
+- D3b check added to the Wing X feature (toggle): samples the original wing's inner faces (S d' < -2, t' -16..60, z 180..360,
+  15 x 15 uv per face, trimmed points dropped), exact B-rep distance to the built wing's faces.
