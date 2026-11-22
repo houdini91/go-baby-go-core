@@ -40,3 +40,19 @@ Spec: viewer/exhaust/ (index.html, gen_xi.py, xi_strength.py, xi.json, check_fea
 - Fix candidate (beak_fix_tooth.py, beak_fix_tooth.json): no beak; a 13-wide tooth hanging 3-5 mm from the ceiling at t' 3-9,
   the plug top gets the tooth's swept recess. Phase A: 0.0 mm3 at every sh for 3, 4 and 5 mm teeth; phase B overlap starts at
   phi -6 (3 mm) / -7.5 (4 mm) / -10.5 (5 mm) and reaches 108 / 178 / 252 mm3 at the seat = the recess to cut.
+- ACCEPTANCE.md (2b236ee, manager) now replaces the done list; my commits are below it on laterals-r5c-x (no rebase needed).
+- TOOTH STRENGTH (xt_strength.py -> xt_strength.json, log xt_strength.log; xi_strength.py contact model with the pull-out patch
+  moved to the tooth's catching face t' 9, z 300.3-h..300.3; baseline xi_strength.py reproduces 570 / 348 N, hook 190 / 292 N).
+  Wing tooth root = a layer plane (wing upright) -> bending across layers. Corner margin vs the 348 N fuse (target >= 2.0):
+    w x h      across-layer 20 MPa (assumed 0.5 x 40)   along-layer 40 MPa (method value, optimistic)
+    13 x 4     0.89                                     1.77
+    13 x 5     1.04                                     2.08
+    15 x 4     0.99                                     1.97
+    15 x 5     1.14                                     2.27
+    17 x 4     1.07                                     2.14
+    17 x 5     1.21                                     2.42   (17 = the full socket width: not buildable in the rounded plug top)
+  Lean margins are higher (1.31-1.85 / 2.62-3.70). Does NOT reach 2x under an across-layer allowable -> STOP per manager (a).
+- Kinematics finding: any rotate-in hook gets its pull-out face from the SWEPT path, not a square face. For the ceiling tooth the
+  tooth moves down-forward in the plug frame at ~22 deg at the seat, so the material behind its catching face is swept away:
+  straight pull-out rides a ~22 deg incline (normal ~2.7 F, mostly into the ceiling and the plug onto the floor). The mock's
+  beak/ledge has the same property (~29 deg). A truly square catch needs the cam to END with a pure rotation (no push).
