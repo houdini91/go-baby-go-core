@@ -206,3 +206,38 @@ Part Studio tab -> wait ~90 s -> hover the feature row for the notice. Each wing
   Wing |x| max 161.6 (both). D4 first pass flagged 0.1485 at d 0.3 t -14.3 z 221.5 = the lip (zone limit was d' > 1.5; lip
   reaches d' -0.85) -> zone fixed to d' > -1.2, re-run. D5 first pass gave 0.1-0.27 = corner artefacts (ray exiting through the
   neighbour face) -> neighbour faces skipped, re-run. D1 audit (edges >= 10 deg in the change zone) added.
+- CHECK RUN (pins at t' -7, guarded checks; ~12 min regen with the toggle on), Wing X row NOT red = no warnings:
+  D3b L/R: 135 faces, 8297 pts, max 0 mm (PASS). D4 'rest' L/R: 245 faces, ~25.9k pts, max 0 mm (S1/S2, teardrop, hole column,
+  z186 hole untouched; PASS). Wing |x| max 161.6. Pin entries: no real edges left (seams only).
+  D5 raw (both sides): inner 1.55 (d 2.6 t 1.5 z 278.6), outer 1.72 (d 18.2 t 6.1 z 278.2), floor 4.92 (d 15.9 t 2.5 z 206.5),
+  roof 4.49 (d 14.9 t 3.3 z 287.5), rear 7.62, lower third 2.11 (d 2.2 t 3.3 z 222.4). The 1.55/1.72 sit ON the side teeth
+  (t' 1-9, z 278-288): the ray crosses the tooth, not the wall -> the sampler must skip tooth/boss/notch faces. The 2.11 at
+  (d 2.2 t 3.3 z 222.4) is on the inner wall in the lower third: UNEXPLAINED (inner face should be ~6 away) -> either a ray into
+  a hole/slit of the original wing (hole column / S1?) = a real thin web, or an artefact. MUST be resolved before D5/D4-web.
+  D1 audit raw: 173 edges in the zone, 110 >= 10 deg, e.g. (d 9.7/10.7 t 36.9 z 236.9, 60 deg, L 68), many 90-deg edges at d' ~0
+  (t' -7.6..7.9, z 224-261, L 2.6-35). These are most likely ORIGINAL wing edges (D4 = 0 says the original is untouched there)
+  -> the audit must exclude edges lying on the original wing's edges (evDistance(mid, orig edges) < 1e-4) before it means anything.
+  'D3b check' toggle switched OFF again afterwards (keeps the regen ~2 min).
+
+## HANDOFF (session 4 end, context limit) -- read this first
+State: branch laterals-r5c-x @ HEAD (all committed). Onshape sidepads-r5c-x 'Feature Studio 1' = this FS (committed);
+Part Studio 1 'GbG Side Pad Wing X (chair) 1' builds both sides with NO warnings (toggle 'D3b check' off).
+Done this session: (1) wing warnings -> 0 (lip as loft geometry with per-point R 2..3 from the measured face tilt; seam rule
+<10 deg recorded; pin holes = revolve on the wall-normal axis with an R1.5 entry run-out; pins moved to t' -7 by the lead).
+(2) D3b PASS 0 mm both sides (B-rep, not mesh). D4 untouched-rest PASS 0 mm. |x| wing 161.6.
+Browser loop notes: page coordinates = CSS px x 0.74 (innerWidth 1689 vs screenshot 1250). The FIRST click on Commit after
+setValue often does not commit: click again until the Commit tool has class 'disabled', and verify with
+ace.edit(...).getValue().includes('<new token>') after a reload. Feature list row: scroll the list container to the bottom by JS,
+row at screen ~(100, 590); hover -> tooltip (warnings/errors); double-click -> dialog, info text in document.body.innerText
+(replace [=&;?] before returning it, or the tool blocks the output).
+NEXT, in order:
+ 1 D5 sampler: skip faces of the teeth/bosses/notch (qCreatedBy(sid + "x" + "ins"...) or by S box t' 0.5..9.5 z 277..289 and
+   the bosses at t' 6 z 255 r 3) and re-run; explain the 2.11 at (d 2.2 t 3.3 z 222.4) (ray direction + hit face position).
+   S1 web: report the min distance socket-tool -> S1 faces explicitly (evDistance between the socket faces and the S1 slit faces).
+ 2 D1 audit: exclude edges lying on the original wing's edges; then every remaining edge >= 10 deg must be rounded (expect: catch
+   notch edges in the floor, teeth/boss edges, countersink rims on the outer face -- the rims are filled by the DIN 7991 head/cap).
+ 3 Kit (unchanged plan from session 3) + lead decisions not yet built: button drop-in channel under the collar closed by a printed
+   crush-rib plug; two-way rod<->catch coupling (rod tip in an inclined slot / captured 45 deg T-cam in the catch) so the catch
+   lifted by the floor pushes the button in (orange) and the notch drop returns it flush, press 8-12 N; rod z 214.5 accepted.
+   Kit pin/nut features already follow pinAxisF()/PQ() (wall normal). Check nut hex (z 222, corner r 4.6) vs rod (z 214.5, Ø4).
+ 4.. A8, F8, B3, coupon/overhang/F1/gauge/STLs/shots/docs, remove unused FS code, rename FS 'GbG Side Pads r5c', version 'r5c X'.
