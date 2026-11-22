@@ -1747,7 +1747,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 if (err != "") throw regenError("Side Pad Wing X: " ~ steps[k][0] ~ " boolean failed: " ~ err);
                 if (steps[k][2] == BooleanOperationType.UNION) wq = one(context, qUnion([wq, steps[k][1]]), "wing after " ~ steps[k][0]);
                 if (size(evaluateQuery(context, qBodyType(wq, BodyType.SOLID))) != 1) throw regenError("Side Pad Wing X: the wing is not one solid after " ~ steps[k][0]);
-                if (k == 0 && !dbg)
+                if (k == size(steps) - 1 && !dbg)
                 {
                     // the bulge's crossing with the blade where it fades out: one concave edge loop, rounded R BULGE_FIL (smaller with a warning)
                     stage(context, "crossing edges");
@@ -1780,11 +1780,12 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 const lip = definition.rLip ? lipEdges(context, w2[0], s) : [];
                 stage(context, "lip round");
                 const lr = size(lip) > 0 ? roundGroup(context, sid + "lip", lip, [LIP_R, 2.5, 2.0, 1.5]) : 0;
-                if (size(lip) > 0 && lr == 0) warn(context, sideL(s) ~ " mouth lip: no radius >= 1.5 takes all " ~ size(lip) ~ " edges");
+                var lr2 = lr;
+                if (size(lip) > 0 && lr == 0) lr2 = roundEdgesR(context, sid + "lipe", lip, sideL(s) ~ " mouth lip round", s, [1.5]);   // uniform R1.5, edge by edge
                 if (size(lip) == 0 && definition.rLip) warn(context, sideL(s) ~ " mouth lip: no edges found");
                 stage(context, "name");
                 name(context, w2[0], (s > 0 ? "left_wing" : "right_wing") ~ " (reprint GBG-SP-WG-" ~ sideL(s) ~ "-r5c)");
-                info = info ~ sideL(s) ~ ": lip R" ~ lr ~ " (" ~ size(lip) ~ " edges); ";
+                info = info ~ sideL(s) ~ ": lip R" ~ lr2 ~ (lr == 0 ? " edge by edge" : "") ~ " (" ~ size(lip) ~ " edges); ";
             }
             catch (e) { throw regenError("Side Pad Wing X post-processing failed at " ~ stageOf(context) ~ ": " ~ toString(e)); }
         }
