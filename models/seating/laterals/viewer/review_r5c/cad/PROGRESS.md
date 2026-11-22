@@ -183,3 +183,11 @@ Part Studio tab -> wait ~90 s -> hover the feature row for the notice. Each wing
   the countersink; not the lip: R side holes are clear of it). Note: on R these were silently unrounded before (not selected).
 - Run 3: lip stations 0.15 apart; pin-hole entry as geometry too (R1.5 trumpet loft of circles on the hole axis, crossing the wall
   at 5 deg, from 0.2 inside the socket to tangency 1.5 into the wall). Remaining 'only R x' (all >= 1.5) are notes, not warnings.
+- Run 4/5 (pin holes, 3 attempts -> stop iterating): plain fillet R1.5 fails (dihedral 93); loft-of-circles trumpet on a
+  horizontal axis crosses the leaned (3.2 deg) wall at up to 47 deg; revolve (hole + R1.5 entry arc + 3 deg run-out) on the
+  WALL-NORMAL axis: the rear/sides now blend as seams; ONE edge per hole stays (t' -12.6, dihedral 46-49, both sides): the
+  entry (reach t' -13.2 at the wall) overlaps the lip run-out (lip ends t' ~ -12.1 near the pins). Cannot pass at t' -9 without
+  changing an agreed item -> OPEN for the owner: (1) pins at t' -7 (2 mm rearward; entry clears the lip), (2) keep -9 and
+  accept the 46 deg crossing without a round (D1 deviation, inside the socket mouth, 3 mm behind the face).
+  NB kit TODO: the pin axis is now the wall normal (3.2 deg off horizontal): the kit's pin/nut features must follow.
+- Mouth lip: clean on both sides (lip R 2..3 per point; seams only). Bulge crossing: seams only (recorded).

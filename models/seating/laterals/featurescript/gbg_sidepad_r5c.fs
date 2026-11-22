@@ -1348,7 +1348,7 @@ const ROD = [11.0, 214.5, 2.0, -30.5, 4.5];                      // rod: d', z, 
 const CATCH_Z = [207.0, 218.5];                                 // catch block z at the lock (3.0 below the plug floor)
 const SPR = [6.0, 0.6, 16.0, 1.18];  const SPR_R = 3.25;  const CATCH_SPR_L = 14.5;   // the ONE spring: OD 6 x 0.6, free 16, k 1.18
 const RET_Z = [240.0, 254.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
-const PIN_ER = 1.5;  const PIN_T = -9.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
+const PIN_ER = 1.5;  const PIN_ANG = 3.0;  const PIN_T = -9.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
 
@@ -1625,38 +1625,54 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
              "carbon" : carbon, "xe" : xe, "zp" : zp, "dO" : dO };
 }
 // the wing's pin holes (both positions): 90 deg countersink Ø10.4 + Ø5.5 through the outer wall into the socket. sx = side.
+// pin axis: the socket wall's normal (the wall leans 3.2 deg; a horizontal axis would make the 1.5 entry arc cross the wall
+// up to ~0.24 off its tangent point = up to ~33 deg). The kit's pin/nut features must use the same axis (TODO in the kit:
+// unshear(pinAxis) in the S-as-F construction frame instead of dirD).
+function pinAxis(sx is number) returns Vector
+{
+    const wn = normalize(cross(dirT(), tzS()));
+    const n = wn[0] * AXH[0] + wn[1] * AXH[1] < 0 ? -wn : wn;        // pointing outboard (+d')
+    return normalize(vector(sx * n[0], n[1], n[2]));
+}
+// static-pin holes: ONE revolve per pin = the Ø5.5 hole + its rounded entry on the socket wall (R PIN_ER arc that crosses the wall
+// at PIN_ANG and runs on into the socket: no fillet op), plus the DIN 7991 countersink on the outer face. Axis = pinAxis.
 function pinHoles(context is Context, id is Id, wing is Query, sx is number)
 {
     var tools = [];
+    var info = "";
     for (var i = 0; i < 2; i += 1)
     {
         const z = PIN_Z[i];
-        const o = QS(60.0, PIN_T, z);
-        const h = evRaycast(context, { "entities" : wing, "ray" : line(vector(sx * o[0], o[1], o[2]) * millimeter, vector(-sx * dirD()[0], -dirD()[1], 0)) });
+        const ax = pinAxis(sx);
+        const cS = QS(XD[1] + XCLR, PIN_T, z);
+        const cw = vector(sx * cS[0], cS[1], cS[2]);                        // on the socket wall (mm)
+        const h = evRaycast(context, { "entities" : wing, "ray" : line((cw + ax * 40) * millimeter, -ax) });
         if (size(h) == 0) throw regenError("Side Pad Wing X: no outer face at the pin z " ~ z);
-        const d = 60.0 - h[0].distance / millimeter;
-        { var pv = "";  try silent { pv = getVariable(context, "gbgPins"); }  setVariable(context, "gbgPins", pv ~ "pin z" ~ z ~ ": outer face d' " ~ r1(d) ~ " (hole wall " ~ r1(d - CSK_H - (XD[1] + XCLR)) ~ " after the countersink); "); }
-        const a = QS(d - CSK_H, PIN_T, z);  const b = QS(d + 0.5, PIN_T, z);  const c = QS(XDC, PIN_T, z);
-        fCone(context, id + ("k" ~ i), { "bottomCenter" : vector(sx * a[0], a[1], a[2]) * millimeter, "topCenter" : vector(sx * b[0], b[1], b[2]) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
-        cylAx(context, id + ("h" ~ i), vector(sx * b[0], b[1], b[2]), vector(sx * c[0], c[1], c[2]), M5_CLEAR / 2);
-        // rounded hole entry on the socket wall as geometry (R PIN_ER trumpet, crosses the wall at LIP_ANG; no fillet op)
-        const w0 = XD[1] + XCLR;
-        const ax = normalize(vector(sx * dirD()[0], dirD()[1], 0));
-        var cs = [];  var k = 0;
-        for (var x = -0.2; x <= PIN_ER + 0.01; x += 0.1)
-        {
-            const r = M5_CLEAR / 2 + lipG(PIN_ER - x, PIN_ER);
-            const pc = QS(w0 + x, PIN_T, z);
-            const sk = newSketchOnPlane(context, id + ("ts" ~ i ~ "_" ~ k), { "sketchPlane" : plane(vector(sx * pc[0], pc[1], pc[2]) * millimeter, ax) });
-            skCircle(sk, "c", { "center" : vector(0, 0) * millimeter, "radius" : r * millimeter });
-            skSolve(sk);
-            cs = append(cs, qSketchRegion(id + ("ts" ~ i ~ "_" ~ k)));
-            k += 1;
-        }
-        opLoft(context, id + ("t" ~ i), { "profileSubqueries" : cs, "bodyType" : ToolBodyType.SOLID });
-        for (var j = 0; j < k; j += 1) opDeleteBodies(context, id + ("tsd" ~ i ~ "_" ~ j), { "entities" : qCreatedBy(id + ("ts" ~ i ~ "_" ~ j), EntityType.BODY) });
-        tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("h" ~ i)), solids(context, id + ("t" ~ i))]]);
+        const so = 40 - h[0].distance / millimeter;                         // outer face along the axis from the wall
+        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(so - CSK_H) ~ " after the countersink); ";
+        // countersink cone
+        const ca = cw + ax * (so - CSK_H);  const cb = cw + ax * (so + 0.5);
+        fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
+        // hole + rounded entry, revolved
+        const rh = M5_CLEAR / 2;  const R = PIN_ER;
+        const us = R * cos(PIN_ANG * degree);  const gs = R - sqrt(R * R - us * us);  const kk = us / sqrt(R * R - us * us);
+        const x0 = -0.25;  const r0 = rh + gs + kk * (R - x0 - us);
+        const um = us / 2;
+        const up = normalize(cross(ax, vector(0, 0, 1)));
+        const sk = newSketchOnPlane(context, id + ("s" ~ i), { "sketchPlane" : plane(cw * millimeter, up, ax) });
+        const P = function(x, y) { return vector(x, y) * millimeter; };
+        skLineSegment(sk, "a", { "start" : P(x0, 0), "end" : P(x0, r0) });
+        skLineSegment(sk, "b", { "start" : P(x0, r0), "end" : P(R - us, rh + gs) });
+        skArc(sk, "c", { "start" : P(R - us, rh + gs), "mid" : P(R - um, rh + R - sqrt(R * R - um * um)), "end" : P(R, rh) });
+        skLineSegment(sk, "d", { "start" : P(R, rh), "end" : P(so + 0.5, rh) });
+        skLineSegment(sk, "e", { "start" : P(so + 0.5, rh), "end" : P(so + 0.5, 0) });
+        skLineSegment(sk, "f", { "start" : P(so + 0.5, 0), "end" : P(x0, 0) });
+        skSolve(sk);
+        opRevolve(context, id + ("h" ~ i), { "entities" : qSketchRegion(id + ("s" ~ i)), "axis" : line(cw * millimeter, ax), "angleForward" : 2 * PI * radian });
+        opDeleteBodies(context, id + ("sd" ~ i), { "entities" : qCreatedBy(id + ("s" ~ i), EntityType.BODY) });
+        tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("h" ~ i))]]);
     }
+    setVariable(context, "gbgPins", info);
     opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : wing, "operationType" : BooleanOperationType.SUBTRACTION });
 }
 // round a group of edges with the largest radius in rs that works on ALL of them at once (no per-edge mix); 0 = none worked
