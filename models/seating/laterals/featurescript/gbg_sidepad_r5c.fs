@@ -695,7 +695,7 @@ function bulgeProfile(context is Context, id is Id, ref is Query, z is number) r
     {
         const a = clean[max(i - 1, 0)];  const b = clean[min(i + 1, size(clean) - 1)];
         const tv = normalize(vector(b[0] - a[0], b[1] - a[1]));
-        const nv = vector(-tv[1], tv[0]);                  // outward normal for this walk (front -> corner -> outer face)
+        const nv = vector(tv[1], -tv[0]);                  // outward normal: the walk (front +d', then the outer face +t') is counter-clockwise
         const e = B * bulgeW(clean[i][0], clean[i][1]);
         off = append(off, [clean[i][0] + e - inset * nv[0], clean[i][1] - inset * nv[1]]);
     }
