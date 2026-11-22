@@ -291,3 +291,4 @@ NEXT, in order:
   wall (TOOTH t' 1 -> 11.35, merged; stronger, plug recess follows from TOOTH), BOSSES moved to t' 3.35 (end 4.0 short of the
   back wall: a merged boss would become a rib and change the cam; the plug's cam groove is generated from BOSS -> kit lane
   re-runs A8); tooth underside 45 deg carried into the wall; notch box top at XZ0 + 8 (no ceiling).
+- 23:36 RUN 6 (W2 fill + teeth/boss/notch changes, D3b + D5 toggles ON) regenerating for ~20 min, no result yet.

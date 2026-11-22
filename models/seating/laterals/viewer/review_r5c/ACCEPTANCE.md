@@ -33,6 +33,7 @@ Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design 
 - [ ] D3 Nothing on the child-side face that could affect seating, with or without the kit.
 - [ ] D3b The inner (child-side) wing face is identical to the original wing, flowing as before: max deviation ≤ 0.05 mm (mesh distance check, command). The bulge goes outboard only (owner, 2026-11-22).
 - [ ] D3b Inner (child-side) wing face identical to the original wing: max deviation of the built wing's inner face vs the original's (mesh distance, both sides) <= 0.05 mm, value + command recorded (owner 2026-11-22: all extra thickness outboard only).
+- [ ] D3c Old W2 M5 clamp-bolt holes (z 227.8 and 260.7) and their child-side R7.5 counterbores filled solid; the child-side face there is a smooth continuation of the original inner face (no dimple, no seam step, no edge >= 10 deg on the patches); D3b holds everywhere outside the two patches (owner, 2026-11-22).
 - [ ] D4 S1/S2, the teardrop, the hole column and the z186 hole are untouched; web to S1 ≥ 6 mm (measured).
 - [ ] D5 Wing walls around the socket measured (≥ 6 target; any thinner spot named with its value).
 - [ ] D6 Kit |x| ≤ 165 in every setting; thumb room to the car wall (x > 160) noted.
