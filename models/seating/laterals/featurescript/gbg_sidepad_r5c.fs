@@ -1134,6 +1134,17 @@ function faceKind(context is Context, f is Query) returns string
     }
     return k;
 }
+// does a world box (evBox3d) overlap the S-frame box b = [d0, d1, t0, t1, z0, z1]? (S box of the 8 corners)
+function boxMeetsS(bb is Box3d, sx is number, b is array) returns boolean
+{
+    var lo = [1e9, 1e9, 1e9];  var hi = [-1e9, -1e9, -1e9];
+    for (var cx in [bb.minCorner[0], bb.maxCorner[0]]) for (var cy in [bb.minCorner[1], bb.maxCorner[1]]) for (var cz in [bb.minCorner[2], bb.maxCorner[2]])
+    {
+        const q = sP(vector(cx, cy, cz), sx);
+        for (var i = 0; i < 3; i += 1) { lo[i] = min(lo[i], q[i]);  hi[i] = max(hi[i], q[i]); }
+    }
+    return hi[0] >= b[0] && lo[0] <= b[1] && hi[1] >= b[2] && lo[1] <= b[3] && hi[2] >= b[4] && lo[2] <= b[5];
+}
 function inBoxS(context is Context, f is Query, sx is number, b is array) returns boolean
 {
     const bb = evBox3d(context, { "topology" : f });
@@ -1172,6 +1183,7 @@ function socketWalls(context is Context, built is Query, sx is number, sid is Id
     {
         const bb = evBox3d(context, { "topology" : f });
         if (bb.maxCorner[2] / millimeter < 205 || bb.minCorner[2] / millimeter > 313) continue;
+        if (!boxMeetsS(bb, sx, [1.5, 23.5, -16, 10.6, 205, 313])) continue;          // speed: only faces that reach the socket box
         if (size(evaluateQuery(context, qIntersection([f, feat]))) > 0) { nSkip += 1;  continue; }
         const nb = qUnion([f, qAdjacent(f, AdjacencyType.EDGE, EntityType.FACE)]);
         for (var i = 0; i <= 12; i += 1) for (var j = 0; j <= 12; j += 1)
@@ -1278,6 +1290,7 @@ function printAudit(context is Context, built is Query, orig is Query, sx is num
     {
         const bb = evBox3d(context, { "topology" : f });
         if (bb.maxCorner[2] / millimeter < 195 || bb.minCorner[2] / millimeter > 315) continue;
+        if (!boxMeetsS(bb, sx, [-1, 30, -16, 12, 195, 315])) continue;               // speed
         for (var i = 0; i <= 8; i += 1) for (var j = 0; j <= 8; j += 1)
         {
             var tp = undefined;

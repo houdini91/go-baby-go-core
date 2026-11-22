@@ -339,3 +339,6 @@ NEXT (in order): 1 read run 6 (or re-run with both toggles): W2 fill ok? D3b max
 - Plain build after ridge/back-loop/trumpet fixes: 3 of 63 left (short ~2.5 arcs where the tooth top/bottom meet the tool-rounded
   back corner, t 10, z 278.5 / 288). roundEdgesR per-edge fallback now fillets with tangentPropagation (the chain wall -> corner
   round -> back wall). Plain build: status INFO, NO WARNINGS (F9 at plain build). Check run (D5 toggle) started via REST param edit.
+- Check run (D5 toggle ON, set in the dialog; the REST param POST hung without applying): > 60 min, server requests for this
+  Part Studio block (same hang as lane 4's run 6). FS: socketWalls / printAudit now skip faces whose S box misses the socket
+  box (the big child face etc. were sampled 169x with full raycasts) -> pushed when the queue clears.
