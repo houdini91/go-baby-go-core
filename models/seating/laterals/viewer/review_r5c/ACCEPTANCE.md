@@ -7,7 +7,7 @@ Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design 
 ## A. Mount X as agreed (owner, 2026-11-21/22)
 - [ ] A1 Closed socket: the wing stays whole. The mouth is an oval/stadium on the leading edge (the "exhaust"); there is no cut-through of the shell and no visible piece missing from the front.
 - [ ] A2 The internals start a few mm behind the mouth, so nothing mechanical is visible from the front or at a glance.
-- [ ] A3 Bulge ≤ 7.5 mm per side, faired (one smooth surface, no creases, no V at its ends), so it stays sleek.
+- [ ] A3 Bulge OUTBOARD only (parent side; up to ~15 mm), faired (one smooth surface, no creases, no V at its ends), so it stays sleek.
 - [ ] A4 Connect is one motion: push in from the front, the cam bosses/grooves turn it the last 15°, an audible click, and the tell sleeve hides.
 - [ ] A5 Release: press the r5b button, the return springs turn it back and nudge it 3 mm, pull it out. It never drops on its own.
 - [ ] A6 Internal guides: the throat centres the plug and the cams steer it, so blind one-hand connect works.
@@ -31,6 +31,7 @@ Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design 
 - [ ] D1 R ≥ 1.5 on every edge; no sharp parts.
 - [ ] D2 No pinch points: check the finger gap at the mouth lip during the 15° turn and at the button/pod while pressing.
 - [ ] D3 Nothing on the child-side face that could affect seating, with or without the kit.
+- [ ] D3b The inner (child-side) wing face is identical to the original wing, flowing as before: max deviation ≤ 0.05 mm (mesh distance check, command). The bulge goes outboard only (owner, 2026-11-22).
 - [ ] D4 S1/S2, the teardrop, the hole column and the z186 hole are untouched; web to S1 ≥ 6 mm (measured).
 - [ ] D5 Wing walls around the socket measured (≥ 6 target; any thinner spot named with its value).
 - [ ] D6 Kit |x| ≤ 165 in every setting; thumb room to the car wall (x > 160) noted.

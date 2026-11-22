@@ -117,3 +117,11 @@ end of the cam (lead decision; A4/A7 wording in ACCEPTANCE.md to update when the
   catch; the catch lifted by the floor does NOT pull the button in), so 'orange only when not latched' is not delivered by the
   mock geometry. Modelling the mock's mechanism in place now; both points go to the owner as OPEN with options.
   Rod raised to z 214.5 (mock 212.5 left 0.3 skin to the plug floor). r5 pad/depth/tenon copied; depth piece takes xs (D0-D3).
+- Kit draft committed (300b3a1), compiles in Onshape (lint only); Part Studio regen pending. OWNER PRIORITY CORRECTION received:
+  bulge must not touch the inner (child-side) face; inner face = original wing at every z; extra thickness outboard only (<= ~15).
+  Stopping kit work; measuring the original wing's section to re-place the socket outboard.
+- Outboard-only plan (wing_full.stl section, S frame): inner face d' max -3.9 over the socket depth (t' -14..10), -6.4..-7.5 at the
+  front; plain outer 12.9 (t' -12) .. 16 (t' 10). Socket +4.0 outboard (plug d' 2.5..19.5, socket 2.15..19.85: inner wall >= 6.05);
+  outboard bulge E 13.5 (<= 15) as a +d' translation of the front/outer side (weight 0 for d' < 3, so the front-face stretch and the
+  crossing sit inside the mouth / above-below it), fade t' 16..36 and z 199..214 / 305..350. Bulge is UNION ONLY (no L-region
+  removal): the inner face is never re-lofted, so it stays the original surface exactly. Collar front T_FRONT - 9 (no forward bulge).
