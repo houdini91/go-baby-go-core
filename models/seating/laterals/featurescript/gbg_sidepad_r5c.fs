@@ -34,9 +34,9 @@ const PIV = [-15.27, 304.0];                                    // pitch axis (a
 const PHI0 = -15.0;  const PHI_ROT = -9.0;  const S_CAM = 12.0; // start tilt (nose up); push ends at PHI_ROT; push length
 const NB1 = 2;  const NB2 = 3;                                  // poses: push + rotate (3 deg / 6 mm apart), pure rotation (3 deg apart): finer steps make near-coincident faces the boolean kernel rejects
 const XCLR = 0.35;  const LIPC = 0.25;  const WEDGE = 1.5;  const WEDGE_L = 6.0;
-const BOSS = [6.0, 255.0, 3.0, 2.5];                            // cam boss: t', z, r, proud of the wall
+const BOSS = [3.35, 255.0, 3.0, 2.5];                            // cam boss: t', z, r, proud of the wall (t' 3.35: ends 4.0 in front of the socket back wall, room for the R1.5 rounds; lane 4)
 const BOSS_CLR = 0.25;
-const TOOTH = [1.0, 9.0, 278.0, 288.0, 3.5];                    // side teeth: t' 1-9, z 278-288, 3.5 proud, 45 deg underside
+const TOOTH = [1.0, 11.35, 278.0, 288.0, 3.5];                    // side teeth: t' 1 -> into the socket back wall (merged, lane 4), z 278-288, 3.5 proud, 45 deg underside
 const TOOTH_CLR = 0.25;
 const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5-16.5, t' 2-8, drops 3.0 below the plug floor
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
@@ -634,7 +634,7 @@ function plugBody(context is Context, id is Id, t0 is number, grow is number, te
 function toothBody(context is Context, id is Id, wall is number, dir is number, grow is number)
 {
     const p = TOOTH[4] + grow;  const z0 = TOOTH[2] - grow;  const z1 = TOOTH[3] + grow;
-    const pts = [[wall - dir * 3.0, z1], [wall + dir * p, z1], [wall + dir * p, z0 + p], [wall, z0], [wall - dir * 3.0, z0]];   // 3 into the wall: reaches the wedge-tapered wall at t' 1..4
+    const pts = [[wall - dir * 3.0, z1], [wall + dir * p, z1], [wall + dir * p, z0 + p], [wall - dir * 3.0, z0 - 3.0]];   // 45 deg underside carried into the wall (no flat where the wall is tapered)   // 3 into the wall: reaches the wedge-tapered wall at t' 1..4
     const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(Q(0, TOOTH[0] - grow, 0) * millimeter, -dirT(), dirD()) });
     for (var i = 0; i < size(pts); i += 1)
     {
@@ -1009,7 +1009,7 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     opDeleteBodies(context, id + "rbd", { "entities" : rayB });
     opTransform(context, id + "pts", { "bodies" : tool, "transform" : shearS() });
     // catch notch in the floor (seated pose), 0.2 per side
-    const notch = sBox(context, id + "cn", CATCH[0] - 0.2, CATCH[1] + 0.2, CATCH[2] - 0.2, CATCH[3] + 0.2, XZ[0] - XCLR - CATCH[4] - 0.2, XZ[0] - XCLR + 3.0);   // top 3 above the floor: walls cut the curved floor cleanly (no knife edge)
+    const notch = sBox(context, id + "cn", CATCH[0] - 0.2, CATCH[1] + 0.2, CATCH[2] - 0.2, CATCH[3] + 0.2, XZ[0] - XCLR - CATCH[4] - 0.2, XZ[0] + 8.0);   // top above the curved floor everywhere: no knife edge, no ceiling (F2b)
     // inserts (teeth + bosses), sheared
     const ins = wingInserts(context, id + "ins", 0.0);
     opTransform(context, id + "inss", { "bodies" : ins, "transform" : shearS() });
@@ -1057,7 +1057,7 @@ function keepPt(mode is string, q is array) returns boolean
 function faceDeviation(context is Context, orig is Query, built is Query, sx is number, mode is string) returns string
 {
     const bf = qOwnedByBody(built, EntityType.FACE);
-    var n = 0;  var mx = 0;  var at = "";  var nf = 0;
+    var n = 0;  var mx = 0;  var at = "";  var nf = 0;  var np = 0;
     for (var f in evaluateQuery(context, qOwnedByBody(orig, EntityType.FACE)))
     {
         const bb = evBox3d(context, { "topology" : f });
@@ -1076,13 +1076,14 @@ function faceDeviation(context is Context, orig is Query, built is Query, sx is 
             const o = tp.origin / millimeter;
             const q = toS(vector(sx * o[0], o[1], o[2]));
             if (!keepPt(mode, q)) continue;
+            if (inW2Patch(context, q)) { np += 1;  continue; }       // D3c: the filled W2 patches are not 'original' any more
             if (evDistance(context, { "side0" : f, "side1" : tp.origin }).distance > 1e-4 * millimeter) continue;   // outside the face's trim
             const d = evDistance(context, { "side0" : bf, "side1" : tp.origin }).distance / millimeter;
             n += 1;
             if (d > mx) { mx = d;  at = "d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]); }
         }
     }
-    return nf ~ " faces, " ~ n ~ " pts, max " ~ roundToPrecision(mx, 4) ~ " mm" ~ (at == "" ? "" : " at " ~ at);
+    return nf ~ " faces, " ~ n ~ " pts, max " ~ roundToPrecision(mx, 4) ~ " mm" ~ (at == "" ? "" : " at " ~ at) ~ " (" ~ np ~ " samples on the W2 patches skipped)";
 }
 // D5: wall thickness round the socket: sample the built wing's faces inside the socket box (S d' 1.5..23.5, t' -16..10.6,
 // z 205..313), ray from each point into the material (against the face normal) to the first exit; min per zone. The faces of
@@ -1117,7 +1118,7 @@ function faceSBox(context is Context, f is Query, sx is number) returns string
 function featPt(q is array) returns boolean
 {
     const side = q[0] < 6 || q[0] > 16;
-    if (side && q[1] > 0.5 && q[1] < 9.5 && q[2] > 277 && q[2] < 289) return true;                 // side teeth
+    if (side && q[1] > 0.5 && q[1] < 10.4 && q[2] > 277 && q[2] < 289) return true;                 // side teeth
     if (side && (q[1] - BOSS[0]) * (q[1] - BOSS[0]) + (q[2] - BOSS[1]) * (q[2] - BOSS[1]) < 3.6 * 3.6) return true;   // cam bosses
     return q[0] > CATCH[0] - 0.6 && q[0] < CATCH[1] + 0.6 && q[1] > CATCH[2] - 0.6 && q[1] < CATCH[3] + 0.6 && q[2] < XZ[0] - XCLR + 0.8;   // catch notch
 }
@@ -1324,6 +1325,61 @@ function w2Report(context is Context, built is Query, orig is Query, sx is numbe
         out = out ~ " (r" ~ roundToPrecision(c[1], 2) ~ " z~" ~ r1(zc / max(1, n)) ~ " d' " ~ roundToPrecision(dlo, 2) ~ ".." ~ roundToPrecision(dhi, 2) ~ ", to the socket " ~ roundToPrecision(dc.distance / millimeter, 2) ~ ")";
     }
     return out;
+}
+// D3c (owner 2026-11-22): fill the two old W2 M5 clamp-bolt holes (cyl r 2.65) and their child-side R7.5 counterbores
+// (z 227.8 / 260.7): delete their faces (+ the counterbore floors) and HEAL, so the original inner face continues across.
+// The patch centres (S t', z) go to "gbgW2" (D3b/D4 skip the patches; the patch fairness is audited separately).
+function fillW2(context is Context, id is Id, wing is Query, sx is number)
+{
+    var del = [];  var cb = [];  var nh = 0;  var cen = [];
+    for (var f in evaluateQuery(context, qOwnedByBody(wing, EntityType.FACE)))
+    {
+        var r = 99;  try silent { const sd = evSurfaceDefinition(context, { "face" : f });  if (sd is Cylinder) r = sd.radius / millimeter; }
+        const isH = abs(r - 2.65) < 0.3;  const isC = abs(r - 7.5) < 0.4;
+        if (!isH && !isC) continue;
+        const bb = evBox3d(context, { "topology" : f });
+        const q = sP(evDistance(context, { "side0" : f, "side1" : (bb.minCorner + bb.maxCorner) / 2 }).sides[0].point, sx);
+        if (q[0] > 8 || q[1] < -12 || q[1] > 12 || q[2] < 215 || q[2] > 275) continue;
+        del = append(del, f);
+        if (isH) nh += 1;
+        if (isC) { cb = append(cb, f);  const c = sP((bb.minCorner + bb.maxCorner) / 2, sx);  cen = append(cen, [c[1], c[2]]); }
+    }
+    if (size(cb) != 2 || nh < 2) throw regenError("W2 fill: expected 2 counterbores (R7.5) + 2 holes (r2.65) near the socket, found " ~ size(cb) ~ " + " ~ nh);
+    for (var c in cb)                                         // the counterbore floors (small faces bounded by the R7.5 wall)
+        for (var f in evaluateQuery(context, qAdjacent(c, AdjacencyType.EDGE, EntityType.FACE)))
+        {
+            const bb = evBox3d(context, { "topology" : f });
+            const sz = (bb.maxCorner - bb.minCorner) / millimeter;
+            if (max(max(sz[0], sz[1]), sz[2]) < 15.6) del = append(del, f);
+        }
+    var err = "";
+    try { opDeleteFace(context, id + "df", { "deleteFaces" : qUnion(del), "includeFillet" : false, "capVoid" : false, "leaveOpen" : false }); }
+    catch (e) { err = toString(e); }
+    if (err != "") throw regenError("W2 fill: delete-face heal failed (" ~ size(del) ~ " faces): " ~ err);
+    setVariable(context, "gbgW2", cen);
+    var pv = "";  try silent { pv = getVariable(context, "gbgW2info"); }
+    setVariable(context, "gbgW2info", pv ~ "W2 fill " ~ (sx > 0 ? "L" : "R") ~ ": " ~ size(del) ~ " faces healed, patches at t/z " ~ r1(cen[0][0]) ~ "/" ~ r1(cen[0][1]) ~ ", " ~ r1(cen[1][0]) ~ "/" ~ r1(cen[1][1]) ~ "; ");
+}
+function inW2Patch(context is Context, q is array) returns boolean
+{
+    var cen = [];  try silent { cen = getVariable(context, "gbgW2"); }
+    for (var c in cen) if (q[0] < 1.5 && (q[1] - c[0]) * (q[1] - c[0]) + (q[2] - c[1]) * (q[2] - c[1]) < 9.0 * 9.0) return true;
+    return false;
+}
+// patch fairness: edges of the built wing on the filled patches (d' < 1.5, within 9 of a centre): count >= 10 deg, max dihedral
+function w2Fair(context is Context, built is Query, sx is number) returns string
+{
+    var n = 0;  var mx = 0;  var tot = 0;
+    for (var e in evaluateQuery(context, qOwnedByBody(built, EntityType.EDGE)))
+    {
+        var tl = undefined;  try silent { tl = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }); }
+        if (tl == undefined) continue;
+        if (!inW2Patch(context, sP(tl.origin, sx))) continue;
+        tot += 1;
+        var a = 0;  try silent { a = edgeDihedral(context, e); }
+        mx = max(mx, a);  if (a >= 10) n += 1;
+    }
+    return "W2 patches: " ~ tot ~ " edges on the patches, " ~ n ~ " >= 10 deg, max " ~ r1(mx) ~ " deg";
 }
 // D1: edges of the built wing in the change zone (S d' > -1.5, t' < 37, z 195..345) with a dihedral >= 10 deg, minus the
 // edges lying on the ORIGINAL wing's edges (untouched) and the pin countersink edges on the outer face (filled by the DIN 7991
@@ -2219,6 +2275,10 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             const hit = evaluateQuery(context, qContainsPoint(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), pw));
             if (size(hit) != 1) throw regenError("Side Pad Wing X: could not find the " ~ (s > 0 ? "left" : "right") ~ " wing (found " ~ size(hit) ~ " bodies)");
             const wing = hit[0];
+            if (definition.stop != XStop.FULL && s < 0) continue;
+            const orig = copyOf(context, sid + "orig", wing);   // D1 rounds skip the original edges; checks compare against it
+            // D3c (owner 2026-11-22): the old W2 M5 clamp-bolt holes + child-side counterbores filled, the inner face healed across
+            fillW2(context, sid + "w2", wing, s);
             var src = wing;
             if (s < 0)
             {
@@ -2226,8 +2286,6 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 opTransform(context, sid + "srcx", { "bodies" : src, "transform" : mirX() });
             }
             const dbg = definition.stop != XStop.FULL && definition.stop != XStop.LEFTFULL;
-            if (definition.stop != XStop.FULL && s < 0) continue;
-            const orig = copyOf(context, sid + "orig", wing);   // D1 rounds skip the original edges; checks compare against it
             var t = {};
             try { t = wingX(context, sid + "x", src); }
             catch (e) { throw regenError("Side Pad Wing X failed at " ~ stageOf(context) ~ ": " ~ toString(e)); }
@@ -2329,7 +2387,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                     info = info ~ sideL(s) ~ " " ~ webChecks(context, w2[0], orig, s) ~ "; ";
                     info = info ~ sideL(s) ~ " " ~ printAudit(context, w2[0], orig, s) ~ " ";
                     info = info ~ sideL(s) ~ " " ~ fitReport(context, w2[0], s) ~ " ";
-                    info = info ~ sideL(s) ~ " " ~ w2Report(context, w2[0], orig, s) ~ " ";
+                    info = info ~ sideL(s) ~ " " ~ w2Fair(context, w2[0], s) ~ "; ";
                     const wb = evBox3d(context, { "topology" : w2[0] });
                     info = info ~ sideL(s) ~ " wing |x| max " ~ r1(max(abs(wb.minCorner[0]), abs(wb.maxCorner[0])) / millimeter) ~ "; ";
                 }
@@ -2342,6 +2400,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
         }
         var msg = "";
         try silent { msg = getVariable(context, "gbgSkipped"); }
+        var w2i = "";  try silent { w2i = getVariable(context, "gbgW2info"); }
+        info = w2i ~ info;
         if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg ~ " |INFO| " ~ info);
         else
         {
@@ -2446,6 +2506,8 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
         }
         var msg = "";
         try silent { msg = getVariable(context, "gbgSkipped"); }
+        var w2i = "";  try silent { w2i = getVariable(context, "gbgW2info"); }
+        info = w2i ~ info;
         if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg ~ " |INFO| " ~ info);
         else reportFeatureInfo(context, id, info);
     }, { "side" : SidePadSide.BOTH, "arm" : SidePadArm.LONG, "kit" : SidePadKit.LOW, "padPos" : SidePadPadPos.LOWER, "depth" : SidePadDepth.D0, "tilt" : SidePadTilt.T0,

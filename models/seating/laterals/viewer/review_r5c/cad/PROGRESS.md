@@ -280,3 +280,14 @@ NEXT, in order:
   Pin-bore teardrop end caps (d 21.4 t -7.2 z 224.7/268.7, 90 deg) -> teardrop now starts inside the socket (x0). Knife edges
   at the outer wall d 19.6 t -6 z 213-218 (166-177 deg) still open. The check info was hidden by the warning -> warning now
   carries the info too. Run 5 started (W2 counterbore report added).
+- RUN 5 (L, same R): roof 5.74 at (d 12.7 t -8 z 302.1) -> ROOF_T0 6 did NOT help (the thin spot is the swept cavity top
+  just behind the mouth, not the roof start) = OPEN. inner by z 220/230/250/260: 2.11/2.13/2.22/2.24 (W2). Webs unchanged
+  (S1 11.24, S2 31.4, hole column 61, z186 16.19). F2b: roof 0 deg at (d 2.2 t -1 z 278) = tooth front-end round; teeth 0 deg
+  (d 3.3 t 7.1 z 278) = the tooth's embedded flat bottom exposed by the wedge taper; bosses 43.1 (d 3 t 7 z 251.8); notch 0 deg
+  (d 5.5 t 8.6 z 212.7) = notch box top below the curved floor; pin holes 3.2 (d 24.7 t -7.2 z 268.8, countersink/teardrop).
+- Lead/owner decisions: teeth/bosses gap = my call; OWNER: fill both W2 holes + counterbores (D3c). FS for run 6: fillW2 =
+  delete-face HEAL of the 2 hole + 2 counterbore + floor faces on the real wing before anything else (orig copy taken first);
+  D3b/D4 skip the patch samples (within 9 of each centre, counted), w2Fair = patch edges >= 10 deg; TEETH run into the back
+  wall (TOOTH t' 1 -> 11.35, merged; stronger, plug recess follows from TOOTH), BOSSES moved to t' 3.35 (end 4.0 short of the
+  back wall: a merged boss would become a rib and change the cam; the plug's cam groove is generated from BOSS -> kit lane
+  re-runs A8); tooth underside 45 deg carried into the wall; notch box top at XZ0 + 8 (no ceiling).
