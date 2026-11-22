@@ -39,8 +39,8 @@ const BOSS_CLR = 0.25;
 const TOOTH = [1.0, 9.0, 278.0, 288.0, 3.5];                    // side teeth: t' 1-9, z 278-288, 3.5 proud, 45 deg underside
 const TOOTH_CLR = 0.25;
 const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5-16.5, t' 2-8, drops 3.0 below the plug floor
-const BULGE = 13.5;  const BULGE_Z = [199.0, 350.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
-const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 328.0, 338.0, 350.0];
+const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
+const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
 const LIP_R = 3.0;
 const SOCK_T0 = -30.0;  const ROOF_T0 = 5.0;                  // socket loft starts in front of the bulged face; teardrop roof starts 5 behind the mouth
 const PIN_L = 29.0;                                             // Ø2 tenon pins
@@ -561,7 +561,7 @@ function foamMM(f is SidePadFoam) returns number { return f == SidePadFoam.F5 ? 
 //     teardrop roof (45 deg) on the tool so the pocket ceiling prints upright; rolled lip R LIP_R on the mouth.
 //   4 TEETH + BOSSES added back as solids (45 deg undersides, R1.5 edges); CATCH NOTCH in the floor.
 function ss5(x is number) returns number { const u = min(1, max(0, x)); return u * u * u * (u * (6 * u - 15) + 10); }
-function bulgeB(z is number) returns number { return BULGE * ss5((z - BULGE_Z[0]) / 15.0) * ss5((BULGE_Z[1] - z) / 45.0); }
+function bulgeB(z is number) returns number { return BULGE * ss5((z - BULGE_Z[0]) / 15.0) * ss5((BULGE_Z[1] - z) / 33.0); }
 // OUTBOARD ONLY (owner 2026-11-22): weight 0 for d' < 3 (the inner face and the front face inboard of the mouth stay the original
 // wing), full outboard of d' 8 and in front of t' 16, faded to 0 by t' 36 on the outer face. The shift is along +d' (a stretch of the
 // flat front face, a translation of the outer-front corner and the outer face).
