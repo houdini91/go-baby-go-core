@@ -42,7 +42,7 @@ const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
 const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
 const LIP_R = 3.0;
-const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;                  // socket loft starts in front of the bulged face; teardrop roof starts 5 behind the mouth
+const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;  const ROOF_RR = 2.0;                  // socket loft starts in front of the bulged face; teardrop roof starts 5 behind the mouth
 const PIN_L = 29.0;                                             // Ø2 tenon pins
 // ---------------- arm (v1.1 path) ----------------
 const TAPER_T = -14.0;  const DC = 9.4;  const YEND = 35.0;
@@ -941,7 +941,14 @@ function socketToolSmooth(context is Context, id is Id, rayBody is Query) return
     for (var j = 0; j <= 3; j += 1) sks = append(sks, qCreatedBy(id + ("rr" ~ j), EntityType.BODY));
     opDeleteBodies(context, id + "dsk", { "entities" : qUnion(sks) });
     opBoolean(context, id + "u", { "tools" : qUnion([solids(context, id + "lf"), solids(context, id + "rf")]), "operationType" : BooleanOperationType.UNION });
-    return qBodyType(qUnion([solids(context, id + "lf"), solids(context, id + "rf")]), BodyType.SOLID);
+    const tb = qBodyType(qUnion([solids(context, id + "lf"), solids(context, id + "rf")]), BodyType.SOLID);
+    // D1 (lane 5): the socket's back-end corner loop rounded on the TOOL (R1.5 concave in the cavity); the rounds pass after the
+    // cut could not take R1.5 where the merged teeth break that loop into short pieces
+    const backF = qCoincidesWithPlane(qOwnedByBody(tb, EntityType.FACE), plane(Q(XDC, XT_END + c - 0.05, 0) * millimeter, dirT()));
+    const backE = qAdjacent(backF, AdjacencyType.EDGE, EntityType.EDGE);
+    if (size(evaluateQuery(context, backF)) != 1 || !attempt(context, id + "bkr", function(sid) { opFillet(context, sid + "f", { "entities" : backE, "radius" : 1.5 * millimeter }); }))
+        warn(context, "socket tool back-end loop R1.5 failed (" ~ size(evaluateQuery(context, backF)) ~ " back faces, " ~ size(evaluateQuery(context, backE)) ~ " edges)");
+    return tb;
 }
 // teardrop roof section at t': pentagon above the stadium centre zc = top - a; f scales its top (1 = full 45 deg roof, apex a*sqrt2)
 function roofSection(context is Context, id is Id, t is number, e is array, a is number, f is number) returns Query
@@ -951,8 +958,14 @@ function roofSection(context is Context, id is Id, t is number, e is array, a is
     const sk = newSketchOnPlane(context, id, { "sketchPlane" : plane(Q(XDC, t, zc) * millimeter, -dirT(), dirD()) });
     skLineSegment(sk, "a", { "start" : vector(-k, yb) * millimeter, "end" : vector(k, yb) * millimeter });
     skLineSegment(sk, "b", { "start" : vector(k, yb) * millimeter, "end" : vector(k, yk) * millimeter });
-    skLineSegment(sk, "c", { "start" : vector(k, yk) * millimeter, "end" : vector(0, ya) * millimeter });
-    skLineSegment(sk, "d", { "start" : vector(0, ya) * millimeter, "end" : vector(-k, yk) * millimeter });
+    // ridge rounded R ROOF_RR in the section (D1; a sharp ridge that dies into the ramp cannot be filleted afterwards)
+    const phi = atan2(k, ya - yk);                                    // flank vs the vertical
+    const L = ROOF_RR / tan(phi);  const fl = sqrt(k * k + (ya - yk) * (ya - yk));
+    const tx = L * k / fl;  const ty = ya - L * (ya - yk) / fl;       // tangent point on the right flank
+    const ym = ya - ROOF_RR / sin(phi) + ROOF_RR;                     // arc top
+    skLineSegment(sk, "c", { "start" : vector(k, yk) * millimeter, "end" : vector(tx, ty) * millimeter });
+    skArc(sk, "ap", { "start" : vector(tx, ty) * millimeter, "mid" : vector(0, ym) * millimeter, "end" : vector(-tx, ty) * millimeter });
+    skLineSegment(sk, "d", { "start" : vector(-tx, ty) * millimeter, "end" : vector(-k, yk) * millimeter });
     skLineSegment(sk, "e", { "start" : vector(-k, yk) * millimeter, "end" : vector(-k, yb) * millimeter });
     skSolve(sk);
     return qSketchRegion(id);
@@ -1415,8 +1428,17 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
             front = nxt;
         }
         const pq = qUnion(pocket);
-        const pbox = faceSBox(context, pq, sx) ~ ", " ~ nOut ~ " neighbours outside the pocket box:" ~ outD;
-        if (size(pocket) > 8) throw regenError("W2 fill: pocket " ~ k ~ " flood fill ran away (" ~ size(pocket) ~ " faces, " ~ pbox ~ ")");
+        const pbox = faceSBox(context, pq, sx);
+        if (size(pocket) > 16)
+        {
+            var pl = "";
+            for (var f in pocket)
+            {
+                var r = "";  try silent { const sd = evSurfaceDefinition(context, { "face" : f });  if (sd is Cylinder) r = " r" ~ roundToPrecision(sd.radius / millimeter, 2); }
+                pl = pl ~ " {" ~ faceKind(context, f) ~ r ~ " A" ~ r1(evArea(context, { "entities" : f }) / millimeter ^ 2) ~ " " ~ faceSBox(context, f, sx) ~ "}";
+            }
+            throw regenError("W2 fill: pocket " ~ k ~ " flood fill ran away (" ~ size(pocket) ~ " faces, holes known " ~ size(del) ~ ":" ~ pl ~ "; outside:" ~ outD ~ ")");
+        }
         var ok = attempt(context, id + ("h" ~ k), function(sid) { opDeleteFace(context, sid + "df", { "deleteFaces" : qUnion([pq, qUnion(holeF)]), "includeFillet" : false, "capVoid" : false, "leaveOpen" : false }); });
         if (ok) { routes = routes ~ " pocket " ~ k ~ " (" ~ size(pocket) ~ " faces + " ~ size(holeF) ~ " hole faces, " ~ pbox ~ "): heal;";  continue; }
         // route 2: enclose
@@ -2119,16 +2141,15 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
         // hole + rounded entry, revolved
         const rh = M5_CLEAR / 2;  const R = PIN_ER;
-        const us = R * cos(PIN_ANG * degree);  const gs = R - sqrt(R * R - us * us);  const kk = us / sqrt(R * R - us * us);
-        const x0 = -0.25;  const r0 = rh + gs + kk * (R - x0 - us);
-        const um = us / 2;
+        const x0 = -0.25;
         const up = normalize(cross(ax, vector(0, 0, 1)));
         const sk = newSketchOnPlane(context, id + ("s" ~ i), { "sketchPlane" : plane(cw * millimeter, up, ax) });
         const P = function(x, y) { return vector(x, y) * millimeter; };
-        skLineSegment(sk, "a", { "start" : P(x0, 0), "end" : P(x0, r0) });
-        skLineSegment(sk, "b", { "start" : P(x0, r0), "end" : P(R - us, rh + gs) });
-        skArc(sk, "c", { "start" : P(R - us, rh + gs), "mid" : P(R - um, rh + R - sqrt(R * R - um * um)), "end" : P(R, rh) });
-        skLineSegment(sk, "d", { "start" : P(R, rh), "end" : P(so + 0.5, rh) });
+        // D1 (lane 5): NO trumpet: its near-flat run-out (r0 ~9 at x0) cut a 0.25-deep disk into the socket's curved bottom round
+        // (z 213-218 knife edges at d 19.6). Plain bore from inside the socket; the entry edge lies on the flat wall (bore bottom
+        // z 219.25 > round start 218.5) and gets R1.5 from the 'pin hole edges' rounds pass.
+        skLineSegment(sk, "a", { "start" : P(x0, 0), "end" : P(x0, rh) });
+        skLineSegment(sk, "d", { "start" : P(x0, rh), "end" : P(so + 0.5, rh) });
         skLineSegment(sk, "e", { "start" : P(so + 0.5, rh), "end" : P(so + 0.5, 0) });
         skLineSegment(sk, "f", { "start" : P(so + 0.5, 0), "end" : P(x0, 0) });
         skSolve(sk);

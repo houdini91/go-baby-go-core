@@ -329,3 +329,10 @@ NEXT (in order): 1 read run 6 (or re-run with both toggles): W2 fill ok? D3b max
   else G0 reported) + r2.9 hole filler. Pocket 0 (z 260.7) HEALS. Roof: ROOF_T0 6 did nothing because the roof sections sit
   on the 2-mm t grid (first roof section t -8 for ROOF_T0 5 and 6 alike) = a vertical step face (the D5 5.74 spot) -> roof
   ramp: 4 pentagon sections f 0.5 -> 1 at 1-mm steps from T_FRONT+ROOF_T0 (crown rises > 55 deg, no step).
+- W2 FILL WORKS (both sides): pocket z 260.7 = 6 faces + hole, pocket z 227.8 = 12 faces (cbore, rim round, floor, V channel
+  planes + rounds, a cone + 2 V planes at the hole) + hole: both HEAL (delete-face). Plain build then WARNING only: D1 rounds 7 of
+  70 per side failed: roof ridge (d 11 t 0.3 z 304, 90 deg: the ridge now dies into the ramp), back-wall corners above the
+  teeth (d 3.8 / 18.2, t 10.3, z 292.7, 90 deg), outer-wall knife edges (d 19.6-19.9, t -5.6..-6.5, z 213-218, 177/166/16/10 deg).
+  Knife-edge cause found: the pin-bore trumpet's run-out (3 deg off the wall plane, r0 ~9 at x0 -0.25) cut a 0.25-deep disk
+  into the socket's curved bottom round (round starts z 218.5; pin z 222). Fixes pushed: ridge rounded R2 in the roof sections;
+  socket tool back-end loop R1.5 on the tool; pin bore plain (no trumpet), entry edge R1.5 by the pin-edge rounds pass.
