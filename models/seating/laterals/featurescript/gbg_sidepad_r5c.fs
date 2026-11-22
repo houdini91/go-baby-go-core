@@ -1067,7 +1067,7 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
         const q = toS(vector(sx * o[0], o[1], o[2]));
         var got = 0;
         for (var rr in rs)
-            if (got == 0 && attempt(context, id + ("e" ~ k ~ "_" ~ round(rr * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : e, "radius" : rr * millimeter }); }))
+            if (got == 0 && attempt(context, id + ("e" ~ k ~ "_" ~ round(rr * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : e, "radius" : rr * millimeter, "tangentPropagation" : true }); }))
                 got = rr;
         if (got == 0) { failed += 1;  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(m.l) ~ " dihedral " ~ r1(edgeDihedral(context, e)) ~ ")"; } else minR = min(minR, got);
     }

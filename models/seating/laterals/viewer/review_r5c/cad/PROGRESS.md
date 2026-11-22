@@ -336,3 +336,6 @@ NEXT (in order): 1 read run 6 (or re-run with both toggles): W2 fill ok? D3b max
   Knife-edge cause found: the pin-bore trumpet's run-out (3 deg off the wall plane, r0 ~9 at x0 -0.25) cut a 0.25-deep disk
   into the socket's curved bottom round (round starts z 218.5; pin z 222). Fixes pushed: ridge rounded R2 in the roof sections;
   socket tool back-end loop R1.5 on the tool; pin bore plain (no trumpet), entry edge R1.5 by the pin-edge rounds pass.
+- Plain build after ridge/back-loop/trumpet fixes: 3 of 63 left (short ~2.5 arcs where the tooth top/bottom meet the tool-rounded
+  back corner, t 10, z 278.5 / 288). roundEdgesR per-edge fallback now fillets with tangentPropagation (the chain wall -> corner
+  round -> back wall). Plain build: status INFO, NO WARNINGS (F9 at plain build). Check run (D5 toggle) started via REST param edit.
