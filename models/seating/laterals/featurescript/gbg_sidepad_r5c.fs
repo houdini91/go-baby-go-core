@@ -1292,6 +1292,39 @@ function fitReport(context is Context, built is Query, sx is number) returns str
     out = out ~ " notch d " ~ roundToPrecision(nd, 2) ~ " (catch " ~ (CATCH[1] - CATCH[0]) ~ ") t " ~ roundToPrecision(nt, 2) ~ " (catch " ~ (CATCH[3] - CATCH[2]) ~ ") floor " ~ roundToPrecision(nz + 1.5, 2) ~ " below the socket floor (drop " ~ CATCH[4] ~ ");";
     return out;
 }
+// W2 report (owner item, measure only): the original wing's two M5 clamp-bolt holes + R7.5 counterbores (z 227.8, 260.7)
+// near the socket: counterbore depth and hole length along their axis (S d'), web counterbore floor -> socket, break-through.
+function w2Report(context is Context, built is Query, orig is Query, sx is number) returns string
+{
+    const allF = qOwnedByBody(built, EntityType.FACE);
+    const of = qOwnedByBody(orig, EntityType.FACE);
+    var cav = [];  var cyl = [];
+    for (var f in evaluateQuery(context, allF))
+    {
+        const bb = evBox3d(context, { "topology" : f });
+        const p = evDistance(context, { "side0" : f, "side1" : (bb.minCorner + bb.maxCorner) / 2 }).sides[0].point;
+        const q = sP(p, sx);
+        var r = 99;  try silent { const sd = evSurfaceDefinition(context, { "face" : f });  if (sd is Cylinder) r = sd.radius / millimeter; }
+        if ((abs(r - 7.5) < 0.4 || abs(r - 2.65) < 0.3) && q[0] < 8 && q[1] > -12 && q[1] < 12 && q[2] > 215 && q[2] < 275) { cyl = append(cyl, [f, r]);  continue; }
+        if (q[0] < 1 || q[0] > 21.5 || q[1] < -13.5 || q[1] > 12 || q[2] < 200 || q[2] > 312) continue;
+        if (evDistance(context, { "side0" : of, "side1" : p }).distance < 1e-4 * millimeter) continue;
+        cav = append(cav, f);
+    }
+    var out = "W2 holes:";
+    for (var c in cyl)
+    {
+        var dlo = 1e9;  var dhi = -1e9;  var zc = 0;  var n = 0;
+        for (var i = 0; i <= 10; i += 1) for (var j = 0; j <= 10; j += 1)
+        {
+            var tp = undefined;  try silent { tp = evFaceTangentPlane(context, { "face" : c[0], "parameter" : vector(i / 10, j / 10) }); }
+            if (tp == undefined || evDistance(context, { "side0" : c[0], "side1" : tp.origin }).distance > 1e-4 * millimeter) continue;
+            const q = sP(tp.origin, sx);  dlo = min(dlo, q[0]);  dhi = max(dhi, q[0]);  zc += q[2];  n += 1;
+        }
+        const dc = evDistance(context, { "side0" : qUnion(cav), "side1" : c[0] });
+        out = out ~ " (r" ~ roundToPrecision(c[1], 2) ~ " z~" ~ r1(zc / max(1, n)) ~ " d' " ~ roundToPrecision(dlo, 2) ~ ".." ~ roundToPrecision(dhi, 2) ~ ", to the socket " ~ roundToPrecision(dc.distance / millimeter, 2) ~ ")";
+    }
+    return out;
+}
 // D1: edges of the built wing in the change zone (S d' > -1.5, t' < 37, z 195..345) with a dihedral >= 10 deg, minus the
 // edges lying on the ORIGINAL wing's edges (untouched) and the pin countersink edges on the outer face (filled by the DIN 7991
 // head / flush cap). Returns { "edges", "csk", "onOrig", "tot" }.
@@ -1943,7 +1976,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         opRevolve(context, id + ("h" ~ i), { "entities" : qSketchRegion(id + ("s" ~ i)), "axis" : line(cw * millimeter, ax), "angleForward" : 2 * PI * radian });
         opDeleteBodies(context, id + ("sd" ~ i), { "entities" : qCreatedBy(id + ("s" ~ i), EntityType.BODY) });
         // F2b: teardrop roof on the bore (prints upright, no flat ceiling)
-        tdHole(context, id + ("td" ~ i), cw + ax * R, cw + ax * (so + 0.5), rh, vector(0, 0, 1));
+        tdHole(context, id + ("td" ~ i), cw + ax * x0, cw + ax * (so + 0.5), rh, vector(0, 0, 1));   // from inside the socket: no end cap in the bore
         tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("h" ~ i)), solids(context, id + ("td" ~ i) + "ex")]]);
     }
     setVariable(context, "gbgPins", info);
@@ -2296,6 +2329,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                     info = info ~ sideL(s) ~ " " ~ webChecks(context, w2[0], orig, s) ~ "; ";
                     info = info ~ sideL(s) ~ " " ~ printAudit(context, w2[0], orig, s) ~ " ";
                     info = info ~ sideL(s) ~ " " ~ fitReport(context, w2[0], s) ~ " ";
+                    info = info ~ sideL(s) ~ " " ~ w2Report(context, w2[0], orig, s) ~ " ";
                     const wb = evBox3d(context, { "topology" : w2[0] });
                     info = info ~ sideL(s) ~ " wing |x| max " ~ r1(max(abs(wb.minCorner[0]), abs(wb.maxCorner[0])) / millimeter) ~ "; ";
                 }
@@ -2308,7 +2342,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
         }
         var msg = "";
         try silent { msg = getVariable(context, "gbgSkipped"); }
-        if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg);
+        if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg ~ " |INFO| " ~ info);
         else
         {
             var sm = "";  try silent { sm = getVariable(context, "gbgSeams"); }
@@ -2412,7 +2446,7 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
         }
         var msg = "";
         try silent { msg = getVariable(context, "gbgSkipped"); }
-        if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg);
+        if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg ~ " |INFO| " ~ info);
         else reportFeatureInfo(context, id, info);
     }, { "side" : SidePadSide.BOTH, "arm" : SidePadArm.LONG, "kit" : SidePadKit.LOW, "padPos" : SidePadPadPos.LOWER, "depth" : SidePadDepth.D0, "tilt" : SidePadTilt.T0,
          "rArm" : SidePadArm.SHORT, "rKit" : SidePadKit.HIGH, "rPadPos" : SidePadPadPos.UPPER, "rDepth" : SidePadDepth.D0, "rTilt" : SidePadTilt.T0, "pins" : XPins.PINS,

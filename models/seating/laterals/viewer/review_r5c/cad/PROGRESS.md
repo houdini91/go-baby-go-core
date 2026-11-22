@@ -274,3 +274,9 @@ NEXT, in order:
 - FS for run 4: ROOF_T0 5 -> 6 (teardrop roof starts 1 mm further back: roof-front wall +1); notch box top +3 above the floor
   (no knife edge); teeth embedded 3 (not 1) into the wall; pin bores teardropped (point up); countersink zone = d' > wall + 4;
   printAudit (F2b) + fitReport (F3b) in the check run.
+- RUN 4: D1 rounds 17 of 87 could not take R1.5 (notch knife + tooth/wedge 158-deg edges GONE). Left: socket back-end loop
+  (t 10.3, L 182) + boss junction/end edges (t 6, z 252-258) + tooth back edges (t 9, z 283): ROOT CAUSE = teeth (t' 1-9) and
+  bosses (t' 3-9) end 1.35 in front of the socket back wall (t' 10.35): no room for two R1.5 rounds -> needs a decision.
+  Pin-bore teardrop end caps (d 21.4 t -7.2 z 224.7/268.7, 90 deg) -> teardrop now starts inside the socket (x0). Knife edges
+  at the outer wall d 19.6 t -6 z 213-218 (166-177 deg) still open. The check info was hidden by the warning -> warning now
+  carries the info too. Run 5 started (W2 counterbore report added).
