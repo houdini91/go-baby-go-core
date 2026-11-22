@@ -247,3 +247,10 @@ NEXT, in order:
   x.ins / x.cn + their S boxes) and reports, per zone minimum, the ray direction (S) + the face it hit (type + S box).
   webChecks: exact evDistance socket-cavity faces (x.sock + x.cn) -> S1 / S2 / hole column / z186 + every cylinder r < 9.
   D1 audit excludes edges whose midpoint lies on an original-wing edge (< 1e-4). Check run started.
+- RUN 1 (D5 toggle, both sides identical): inner 2.11 at (d 2.2 t 3.3 z 222.4), ray S [-1, 0, 0.06] (straight inboard along
+  -d'), exits at (d 0 t 3.3 z 222.5) on a PLANE spanning z 220.1..235.1 (= 2 x 7.5 round z 227.6) = the floor of the original
+  wing's lower W2 M5 counterbore (axis S (0, 0, 227.8), R7.5, opened from the child side). D1 list also shows the W2 M5 Ø5.5
+  holes breaking into the socket's inner wall (edges at d 2.1, t +-2.75, z 226-228 and z 259-261). -> REAL thin web (2.1),
+  an original inner-face feature. outer 4.01 (d 21.4 t -9.7 z 265.9) = pin-hole countersink to the front face (pin rule >= 3).
+  roof 5.82 (d 12 t -8 z 302.9, ray -t to the front face above the mouth top). floor 21.67, rear 7.62. Webs: cavity by
+  createdBy came back empty -> re-done by geometry (non-original faces in the socket box). Run 2 started.
