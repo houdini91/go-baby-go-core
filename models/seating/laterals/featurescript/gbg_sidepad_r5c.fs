@@ -1372,7 +1372,9 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
             if (A > ar) { ar = A;  fi = f; }
         }
         const pid = id + ("p" ~ k);
+        stage(context, "W2 plug " ~ k ~ " (hc " ~ (hc != undefined) ~ ", fi " ~ (fi != undefined) ~ ")");
         fCylinder(context, pid, { "topCenter" : base - a * 15 * millimeter, "bottomCenter" : base + a * 6 * millimeter, "radius" : 7.7 * millimeter });
+        stage(context, "W2 split " ~ k);
         opSplitPart(context, id + ("s" ~ k), { "targets" : qCreatedBy(pid, EntityType.BODY), "tool" : fi, "useTrimmed" : false });
         const pin = base + a * 3 * millimeter;
         var keep = [];  var drop = [];
@@ -1383,6 +1385,7 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
         fCylinder(context, id + ("h" ~ k), { "topCenter" : base, "bottomCenter" : base + a * 12 * millimeter, "radius" : 2.9 * millimeter });
         adds = concatenateArrays([adds, keep, [qCreatedBy(id + ("h" ~ k), EntityType.BODY)]]);
     }
+    stage(context, "W2 union");
     opBoolean(context, id + "u", { "tools" : qUnion(concatenateArrays([[wing], adds])), "operationType" : BooleanOperationType.UNION });
     setVariable(context, "gbgW2", cen);
     var pv = "";  try silent { pv = getVariable(context, "gbgW2info"); }
@@ -2274,6 +2277,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
         definition.d3b is boolean;
         annotation { "Name" : "D5/D1/web checks (no D3b/D4)", "Default" : false }
         definition.d5 is boolean;
+        annotation { "Name" : "D3c: fill the old W2 holes", "Default" : true }
+        definition.w2fill is boolean;
     }
     {
         setVariable(context, "gbgSkipped", "");
@@ -2306,7 +2311,12 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             if (definition.stop != XStop.FULL && s < 0) continue;
             const orig = copyOf(context, sid + "orig", wing);   // D1 rounds skip the original edges; checks compare against it
             // D3c (owner 2026-11-22): the old W2 M5 clamp-bolt holes + child-side counterbores filled, the inner face healed across
-            fillW2(context, sid + "w2", wing, s);
+            if (definition.w2fill)
+            {
+                try { fillW2(context, sid + "w2", wing, s); }
+                catch (e) { throw regenError("W2 fill failed at " ~ stageOf(context) ~ ": " ~ toString(e)); }
+            }
+            else setVariable(context, "gbgW2info", "D3c W2 fill OFF (WIP, owner wants it filled: see HANDOFF); ");
             var src = wing;
             if (s < 0)
             {
@@ -2437,7 +2447,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             var so = "";  try silent { so = getVariable(context, "gbgLip") ~ " | " ~ getVariable(context, "gbgSocket"); }
             reportFeatureInfo(context, id, info ~ " | " ~ sm ~ " | " ~ so);
         }
-    }, { "dropSupports" : true, "stop" : XStop.FULL, "rCross" : true, "rLip" : true, "d3b" : false, "d5" : false });
+    }, { "dropSupports" : true, "stop" : XStop.FULL, "rCross" : true, "rLip" : true, "d3b" : false, "d5" : false, "w2fill" : true });
 
 
 function dropOf(a is SidePadArm) returns number { return a == SidePadArm.SHORT ? DROPS[0] : DROPS[1]; }

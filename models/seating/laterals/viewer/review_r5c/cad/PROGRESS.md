@@ -315,3 +315,9 @@ NEXT (in order): 1 read run 6 (or re-run with both toggles): W2 fill ok? D3b max
   D4 rest 0, D5 inner lower third >= 6, D1 failures left (expected: knife edges at the outer wall d 19.6 t -6 z 213-218 =
   unexplained, look at them in a screenshot), F2b worst angles, F3b widths. 2 roof wall >= 6. 3 zero warnings. 4 kit.
 - 23:41 RUN 6 hung > 25 min with both check toggles on -> toggles switched OFF (D3b OFF). Plain build then failed: 'W2 fill: delete-face heal failed (10 faces) DIRECT_EDIT_DELETE_FACE_FAILED'. Attempt 2: per hole a R7.7 plug split by the UNTRIMMED surface of the surrounding child-side face (original face continued) + r2.9 hole filler, unioned. Run 7 (no checks) started.
+
+## Session 6 (CAD lane 5) 2026-11-22 -- wing finish
+- Synced to 68bdc02 (lane 4's attempt-2 plug fill). Onshape FS = HEAD; plain build ERROR 'Error regenerating' (no message).
+  Loopback server was dead -> restarted. FS push now by REST from the page (POST /api/featurestudios/.../e/7b16bad691ee16741c16ac96
+  with X-XSRF-TOKEN from the cookie, contents fetched from :4399) -> no Ace/Commit quirk. Status by GET .../partstudios/.../features.
+- FS: W2 fill toggle kept (default ON, for debugging), fill wrapped in try -> regenError with stage trail (W2 plug/split/union).
