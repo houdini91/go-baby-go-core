@@ -42,7 +42,7 @@ const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
 const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
 const LIP_R = 3.0;
-const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;                  // socket loft starts in front of the bulged face; teardrop roof starts 5 behind the mouth
+const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;                  // socket loft starts in front of the bulged face; teardrop roof starts 5 behind the mouth
 const PIN_L = 29.0;                                             // Ø2 tenon pins
 // ---------------- arm (v1.1 path) ----------------
 const TAPER_T = -14.0;  const DC = 9.4;  const YEND = 35.0;
@@ -917,17 +917,19 @@ function socketToolSmooth(context is Context, id is Id, rayBody is Query) return
         skFitSpline(sk, "sp", { "points" : sp });
         skSolve(sk);
         profs = append(profs, qSketchRegion(id + ("s" ~ i)));
-        if (ts[i] >= T_FRONT + ROOF_T0)
+        if (ts[i] >= T_FRONT + ROOF_T0 + ROOF_RAMP)
         {
-            const zc = e[1] - a;  const k = a * sqrt(0.5);
-            const sk = newSketchOnPlane(context, id + ("r" ~ i), { "sketchPlane" : plane(Q(XDC, ts[i], zc) * millimeter, -dirT(), dirD()) });
-            skLineSegment(sk, "a", { "start" : vector(-k, k * 0.5) * millimeter, "end" : vector(k, k * 0.5) * millimeter });
-            skLineSegment(sk, "b", { "start" : vector(k, k * 0.5) * millimeter, "end" : vector(k, k) * millimeter });
-            skLineSegment(sk, "c", { "start" : vector(k, k) * millimeter, "end" : vector(0, a * sqrt(2)) * millimeter });
-            skLineSegment(sk, "d", { "start" : vector(0, a * sqrt(2)) * millimeter, "end" : vector(-k, k) * millimeter });
-            skLineSegment(sk, "e", { "start" : vector(-k, k) * millimeter, "end" : vector(-k, k * 0.5) * millimeter });
-            skSolve(sk);
-            roof = append(roof, qSketchRegion(id + ("r" ~ i)));
+            if (size(roof) == 0)            // D5 (lane 5): no vertical step where the roof starts: a ramp of 3 sections in front of it,
+            {                               // the pentagon's top scaled f 0.5 (inside the stadium arch) -> 1 over ROOF_RAMP (> 45 deg)
+                for (var j = 0; j <= 3; j += 1)
+                {
+                    const tj = T_FRONT + ROOF_T0 + ROOF_RAMP * j / 3;
+                    const ej = envelopeAt(side, poses, true, tj);
+                    if (ej == undefined) throw regenError("socket roof ramp: no envelope at t' " ~ tj);
+                    roof = append(roof, roofSection(context, id + ("rr" ~ j), tj, ej, sockHW(tj), 0.5 + 0.5 * j / 3));   // f 0.5, 0.67, 0.83, 1 at 1 mm steps: the crown rises > 55 deg
+                }
+            }
+            roof = append(roof, roofSection(context, id + ("r" ~ i), ts[i], e, a, 1.0));
         }
         if (i % 6 == 0) info = info ~ "t" ~ r1(ts[i]) ~ ":" ~ r1(e[0]) ~ ".." ~ r1(e[1]) ~ " ";
     }
@@ -936,9 +938,24 @@ function socketToolSmooth(context is Context, id is Id, rayBody is Query) return
     opLoft(context, id + "rf", { "profileSubqueries" : roof, "bodyType" : ToolBodyType.SOLID });
     var sks = [];
     for (var i = 0; i < size(ts); i += 1) { sks = append(sks, qCreatedBy(id + ("s" ~ i), EntityType.BODY)); sks = append(sks, qCreatedBy(id + ("r" ~ i), EntityType.BODY)); }
+    for (var j = 0; j <= 3; j += 1) sks = append(sks, qCreatedBy(id + ("rr" ~ j), EntityType.BODY));
     opDeleteBodies(context, id + "dsk", { "entities" : qUnion(sks) });
     opBoolean(context, id + "u", { "tools" : qUnion([solids(context, id + "lf"), solids(context, id + "rf")]), "operationType" : BooleanOperationType.UNION });
     return qBodyType(qUnion([solids(context, id + "lf"), solids(context, id + "rf")]), BodyType.SOLID);
+}
+// teardrop roof section at t': pentagon above the stadium centre zc = top - a; f scales its top (1 = full 45 deg roof, apex a*sqrt2)
+function roofSection(context is Context, id is Id, t is number, e is array, a is number, f is number) returns Query
+{
+    const zc = e[1] - a;  const k = a * sqrt(0.5);
+    const yb = k * 0.5;  const yk = yb + f * (k - yb);  const ya = yb + f * (a * sqrt(2) - yb);
+    const sk = newSketchOnPlane(context, id, { "sketchPlane" : plane(Q(XDC, t, zc) * millimeter, -dirT(), dirD()) });
+    skLineSegment(sk, "a", { "start" : vector(-k, yb) * millimeter, "end" : vector(k, yb) * millimeter });
+    skLineSegment(sk, "b", { "start" : vector(k, yb) * millimeter, "end" : vector(k, yk) * millimeter });
+    skLineSegment(sk, "c", { "start" : vector(k, yk) * millimeter, "end" : vector(0, ya) * millimeter });
+    skLineSegment(sk, "d", { "start" : vector(0, ya) * millimeter, "end" : vector(-k, yk) * millimeter });
+    skLineSegment(sk, "e", { "start" : vector(-k, yk) * millimeter, "end" : vector(-k, yb) * millimeter });
+    skSolve(sk);
+    return qSketchRegion(id);
 }
 // largest angle (deg) between the two faces' normals along an edge (5 samples): < 10 = a seam, not an edge
 function edgeDihedral(context is Context, e is Query) returns number
@@ -1345,51 +1362,67 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
         if (isC) { cb = append(cb, f);  const c = sP((bb.minCorner + bb.maxCorner) / 2, sx);  cen = append(cen, [c[1], c[2]]); }
     }
     if (size(cb) != 2 || nh < 2) throw regenError("W2 fill: expected 2 counterbores (R7.5) + 2 holes (r2.65) near the socket, found " ~ size(cb) ~ " + " ~ nh);
-    // (delete-face heal failed on these: DIRECT_EDIT_DELETE_FACE_FAILED) -> plug per hole: a R7.7 cylinder on the counterbore
-    // axis SPLIT by the untrimmed surface of the surrounding child-side face (= the original face continued across), the
-    // material-side piece + a r2.9 hole filler unioned into the wing.
-    var adds = [];
+    // Each counterbore pocket = the R7.5 cylinder + a V channel (two planes) + its floor; the M5 hole runs on from the floor.
+    // Pocket faces by flood fill from the counterbore across edges, stopping at the child-side face (largest neighbour) and at
+    // the hole (r2.65). Route 1: delete the pocket + hole faces and HEAL (the child-side surface continues across). Route 2 if
+    // the heal fails: enclose (pocket faces + a G1 fill patch on the child-side opening + a flat cap on the hole) -> solid,
+    // + a r2.9 hole filler, unioned. The route taken is reported (gbgW2info).
+    var routes = "";
     for (var k = 0; k < 2; k += 1)
     {
+        stage(context, "W2 pocket " ~ k);
         const c = cb[k];
-        const cyl = evSurfaceDefinition(context, { "face" : c });
-        var a = cyl.coordSystem.zAxis;  const o = cyl.coordSystem.origin;
-        const cbb = evBox3d(context, { "topology" : c });  const cc = (cbb.minCorner + cbb.maxCorner) / 2;
-        var hc = undefined;  var best = 1e9;
-        for (var f in del)
-        {
-            var r = 99;  try silent { const sd = evSurfaceDefinition(context, { "face" : f });  if (sd is Cylinder) r = sd.radius / millimeter; }
-            if (abs(r - 2.65) >= 0.3) continue;
-            const hb = evBox3d(context, { "topology" : f });  const h = (hb.minCorner + hb.maxCorner) / 2;
-            if (norm(h - cc) < best) { best = norm(h - cc);  hc = h; }
-        }
-        const base = o + a * dot(cc - o, a);                 // counterbore centre on its axis
-        if (dot(hc - base, a) < 0) a = -a;                   // a -> into the material (towards the hole)
         var fi = undefined;  var ar = 0;
         for (var f in evaluateQuery(context, qAdjacent(c, AdjacencyType.EDGE, EntityType.FACE)))
         {
             const A = evArea(context, { "entities" : f }) / millimeter ^ 2;
             if (A > ar) { ar = A;  fi = f; }
         }
-        const pid = id + ("p" ~ k);
-        stage(context, "W2 plug " ~ k ~ " (hc " ~ (hc != undefined) ~ ", fi " ~ (fi != undefined) ~ ")");
-        fCylinder(context, pid, { "topCenter" : base - a * 15 * millimeter, "bottomCenter" : base + a * 6 * millimeter, "radius" : 7.7 * millimeter });
-        stage(context, "W2 split " ~ k);
-        opSplitPart(context, id + ("s" ~ k), { "targets" : qCreatedBy(pid, EntityType.BODY), "tool" : fi, "useTrimmed" : false });
-        const pin = base + a * 3 * millimeter;
-        var keep = [];  var drop = [];
-        for (var b in evaluateQuery(context, qUnion([qCreatedBy(pid, EntityType.BODY), qCreatedBy(id + ("s" ~ k), EntityType.BODY)])))
-            if (size(evaluateQuery(context, qContainsPoint(b, pin))) > 0) keep = append(keep, b); else drop = append(drop, b);
-        if (size(keep) != 1 || size(drop) < 1) throw regenError("W2 fill: plug " ~ k ~ " split gave " ~ size(keep) ~ " kept / " ~ size(drop) ~ " dropped pieces");
-        opDeleteBodies(context, id + ("d" ~ k), { "entities" : qUnion(drop) });
-        fCylinder(context, id + ("h" ~ k), { "topCenter" : base, "bottomCenter" : base + a * 12 * millimeter, "radius" : 2.9 * millimeter });
-        adds = concatenateArrays([adds, keep, [qCreatedBy(id + ("h" ~ k), EntityType.BODY)]]);
+        const holes = qUnion(del);
+        var pocket = [c];  var front = [c];  var holeF = [];
+        for (var it = 0; it < 6 && size(front) > 0; it += 1)
+        {
+            var nxt = [];
+            for (var g in front)
+                for (var f in evaluateQuery(context, qAdjacent(g, AdjacencyType.EDGE, EntityType.FACE)))
+                {
+                    if (size(evaluateQuery(context, qIntersection([f, fi]))) > 0) continue;
+                    if (size(evaluateQuery(context, qIntersection([f, qUnion(pocket)]))) > 0) continue;
+                    if (size(evaluateQuery(context, qIntersection([f, holes]))) > 0)
+                    { if (size(evaluateQuery(context, qIntersection([f, qUnion(holeF)]))) == 0) holeF = append(holeF, f);  continue; }
+                    pocket = append(pocket, f);  nxt = append(nxt, f);
+                }
+            front = nxt;
+        }
+        const pq = qUnion(pocket);
+        const pbox = faceSBox(context, pq, sx);
+        if (size(pocket) > 8) throw regenError("W2 fill: pocket " ~ k ~ " flood fill ran away (" ~ size(pocket) ~ " faces, " ~ pbox ~ ")");
+        var ok = attempt(context, id + ("h" ~ k), function(sid) { opDeleteFace(context, sid + "df", { "deleteFaces" : qUnion([pq, qUnion(holeF)]), "includeFillet" : false, "capVoid" : false, "leaveOpen" : false }); });
+        if (ok) { routes = routes ~ " pocket " ~ k ~ " (" ~ size(pocket) ~ " faces + " ~ size(holeF) ~ " hole faces, " ~ pbox ~ "): heal;";  continue; }
+        // route 2: enclose
+        const childE = qIntersection([qAdjacent(pq, AdjacencyType.EDGE, EntityType.EDGE), qAdjacent(fi, AdjacencyType.EDGE, EntityType.EDGE)]);
+        const holeE = qIntersection([qAdjacent(pq, AdjacencyType.EDGE, EntityType.EDGE), qAdjacent(qUnion(holeF), AdjacencyType.EDGE, EntityType.EDGE)]);
+        stage(context, "W2 enclose " ~ k ~ " (" ~ size(pocket) ~ " faces, child edges " ~ size(evaluateQuery(context, childE)) ~ ", hole edges " ~ size(evaluateQuery(context, holeE)) ~ ", " ~ pbox ~ ")");
+        opFillSurface(context, id + ("fc" ~ k), { "edgesG1" : childE });
+        opFillSurface(context, id + ("fh" ~ k), { "edgesG0" : holeE });
+        opExtractSurface(context, id + ("xp" ~ k), { "faces" : pq });
+        const sheets = qUnion([qCreatedBy(id + ("fc" ~ k), EntityType.BODY), qCreatedBy(id + ("fh" ~ k), EntityType.BODY), qCreatedBy(id + ("xp" ~ k), EntityType.BODY)]);
+        opEnclose(context, id + ("en" ~ k), { "entities" : sheets, "mergeResults" : true });
+        opDeleteBodies(context, id + ("ds" ~ k), { "entities" : qBodyType(sheets, BodyType.SHEET) });
+        // hole filler along the hole axis, from the floor cap 12 into the wing (the socket cut takes what is inside the cavity)
+        const hcyl = evSurfaceDefinition(context, { "face" : holeF[0] });
+        var ha = hcyl.coordSystem.zAxis;  const ho = hcyl.coordSystem.origin;
+        const hb = evBox3d(context, { "topology" : qCreatedBy(id + ("fh" ~ k), EntityType.FACE) });
+        const hcap = ho + ha * dot((hb.minCorner + hb.maxCorner) / 2 - ho, ha);
+        const pcb = evBox3d(context, { "topology" : c });
+        if (dot((pcb.minCorner + pcb.maxCorner) / 2 - hcap, ha) / millimeter > 0) ha = -ha;      // ha -> away from the pocket
+        fCylinder(context, id + ("hf" ~ k), { "topCenter" : hcap - ha * 0.5 * millimeter, "bottomCenter" : hcap + ha * 12 * millimeter, "radius" : 2.9 * millimeter });
+        opBoolean(context, id + ("u" ~ k), { "tools" : qUnion([wing, qCreatedBy(id + ("en" ~ k), EntityType.BODY), qCreatedBy(id + ("hf" ~ k), EntityType.BODY)]), "operationType" : BooleanOperationType.UNION });
+        routes = routes ~ " pocket " ~ k ~ " (" ~ size(pocket) ~ " faces, " ~ pbox ~ "): heal failed -> enclose + G1 fill patch + r2.9 hole filler;";
     }
-    stage(context, "W2 union");
-    opBoolean(context, id + "u", { "tools" : qUnion(concatenateArrays([[wing], adds])), "operationType" : BooleanOperationType.UNION });
     setVariable(context, "gbgW2", cen);
     var pv = "";  try silent { pv = getVariable(context, "gbgW2info"); }
-    setVariable(context, "gbgW2info", pv ~ "W2 fill " ~ (sx > 0 ? "L" : "R") ~ ": 2 plugs (split by the child-side surface), patches at t/z " ~ r1(cen[0][0]) ~ "/" ~ r1(cen[0][1]) ~ ", " ~ r1(cen[1][0]) ~ "/" ~ r1(cen[1][1]) ~ "; ");
+    setVariable(context, "gbgW2info", pv ~ "W2 fill " ~ (sx > 0 ? "L" : "R") ~ ":" ~ routes ~ " patches at t/z " ~ r1(cen[0][0]) ~ "/" ~ r1(cen[0][1]) ~ ", " ~ r1(cen[1][0]) ~ "/" ~ r1(cen[1][1]) ~ "; ");
 }
 function inW2Patch(context is Context, q is array) returns boolean
 {
