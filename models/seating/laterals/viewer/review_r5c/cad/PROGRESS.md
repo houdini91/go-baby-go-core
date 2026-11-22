@@ -293,7 +293,7 @@ NEXT, in order:
   re-runs A8); tooth underside 45 deg carried into the wall; notch box top at XZ0 + 8 (no ceiling).
 - 23:36 RUN 6 (W2 fill + teeth/boss/notch changes, D3b + D5 toggles ON) regenerating for ~20 min, no result yet.
 
-## HANDOFF (session 5 end, lane 4) -- read this first
+## HANDOFF (session 5 end, lane 4) -- SUPERSEDED by the lane-5 handoff at the end
 State: branch laterals-r5c-x @ HEAD (all committed). Onshape sidepads-r5c-x 'Feature Studio 1' = this FS (run-6 code).
 Wing X dialog has TWO check toggles now: 'D3b check' (D3b + D4, slow) and 'D5/D1/web checks' (D1 audit, D5 walls with ray +
 hit face, webs, F2b printAudit, F3b fitReport, W2 patch fairness). Leave both OFF except for a check run.
@@ -342,3 +342,28 @@ NEXT (in order): 1 read run 6 (or re-run with both toggles): W2 fill ok? D3b max
 - Check run (D5 toggle ON, set in the dialog; the REST param POST hung without applying): > 60 min, server requests for this
   Part Studio block (same hang as lane 4's run 6). FS: socketWalls / printAudit now skip faces whose S box misses the socket
   box (the big child face etc. were sampled 169x with full raycasts) -> pushed when the queue clears.
+- Onshape Part Studio requests stayed BLOCKED for > 3.5 h after the D5 check run was started from the dialog (features GET,
+  FS POST and param POST all hang; the param REST POST returned 500 after ~40 min; tab reload did not help). Lane stopped.
+
+## HANDOFF (session 6 end, lane 5) -- read this first
+State: git laterals-r5c-x @ HEAD, all committed. Onshape 'Feature Studio 1' = commit 15fd669 code (W2 heal, roof ramp + ridge
+R2, back-loop R1.5 on the tool, plain pin bore, tangent-propagated D1 rounds). NOT yet in Onshape: 7644867 (cleanup) and
+fcb739e (D5/F2b samplers skip faces outside the socket box = speed). The wing feature's 'D5/D1/web checks' toggle is ON in
+Onshape (set in the dialog for the check run that hung) -> FIRST turn it OFF once the Part Studio answers again, then push HEAD.
+Push without Ace/Commit: from the Part Studio tab, fetch :4399/fs, GET /api/featurestudios/d/<did>/w/<wid>/e/7b16bad691ee16741c16ac96
+for serializationVersion + sourceMicroversion, POST {contents, ...} there with header X-XSRF-TOKEN = cookie XSRF-TOKEN
+(200 in ~1 s when nothing regenerates). Feature status: GET .../partstudios/.../features -> featureStates[FvqOQ2joLEdjXpX_2].
+Message: scroll the feature list to the bottom, hover the row (~(110, 585) at width 1288), read document.body.innerText.
+Screenshots of the Onshape tab time out in this Chrome (renderer busy): work by text.
+RESULTS (plain build, both sides, commit 15fd669): status INFO = ZERO WARNINGS (F9 at plain build). D1: all 63 edges/side
+rounded R2/R1.5 (the outer-wall knife edges, the roof ridge, the back-wall corners above the teeth and the tooth/back-corner
+arcs are all gone). W2 (D3c): both pockets per side filled by delete-face HEAL (pocket z 260.7: 6 faces + hole; z 227.8:
+12 faces + hole; each = R7.5 arc + V channel + floor (+ rounds, cone at the hole)), patches at t/z -1.5/260.6 and -1.5/227.7.
+NOT MEASURED (check runs never finished): D3b/D4, W2 patch fairness, D5 (roof after the ramp, inner lower third after the
+fill), webs, F2b per feature, F3b. Expected: roof >= 6 (the 5.74 spot was the vertical cap of the first roof section at t -8;
+the ramp removes it); inner lower third ~6+ (the 2.1 webs were the counterbore floors, now filled).
+Changed for the kit lane: TOOTH/BOSS changed in lane 4 (teeth t' 1 -> 11.35 merged into the back wall, bosses t' 3.35) ->
+re-run A8 and the teeth >= 2x fuse check. Pin bores are now plain Ø5.5 + teardrop (no trumpet; PIN_ER/PIN_ANG removed).
+The socket back-end corner is now R1.5 (concave) in the cavity -> the plug's rear edge round (R3) still clears it.
+NEXT: 1 toggle OFF + push HEAD; 2 D5 check run alone (should be much faster now), then D3b alone; 3 F2b: tooth front-end
+spot, tooth embedded bottom, notch top, pin countersink (positions from the run-5 list) re-measured; 4 kit.
