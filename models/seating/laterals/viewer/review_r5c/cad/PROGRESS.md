@@ -28,3 +28,15 @@ Spec: viewer/exhaust/ (index.html, gen_xi.py, xi_strength.py, xi.json, check_fea
   'sidepads-v1 head (base for sidepads-r5c-x)'); the Create click was DENIED by the permission system (sidepads-v1 must stay
   untouched). Dialog cancelled, nothing created. Options for the manager/owner: (1) approve saving that one snapshot version on
   sidepads-v1 (no geometry change), or (2) the owner saves it, or (3) branch from the older V16 Main node (loses all r5 tabs).
+- 2026-11-22 15:20 (owner approval relayed by the manager): version 'sidepads-v1 head (base for sidepads-r5c-x)' saved on
+  sidepads-v1 (snapshot only). 15:21 branch 'sidepads-r5c-x' created from it: workspace
+  https://cad.onshape.com/documents/3dffc9f60676d33d64824a88/w/87ff4ead6b299bf583000662 . Main / sidepads-v1 otherwise untouched.
+- BEAK PATH CHECK (beak_path.py, beak_path.json; mock meshes xi_kit.stl / xi_wing.stl of 2026-11-22 12:19-12:22 in the main
+  checkout, mock mid-edit, gen_xi.py uncommitted). Phase A (tilted -15, slid in) the beak hits the socket ceiling at the mouth:
+  sh 35: 65 mm3, sh 30: 357, sh 25: 380, sh 20: 284, sh 16: 159 (all of it beak; plug body 0-2 mm3). Beak top along phase A
+  rises from z 302.0 (sh 12) to 307.7 (sh 34) against a ceiling at ~300.3: up to ~7 mm too high. The mock's tool only swept the
+  sh = 12 pose, so its wing shows no path. Phase B (cam) is clean for the beak. Seated pose: 38 mm3 plug-wing overlap in these
+  meshes (not the beak; the mock reports 0, so likely a mid-edit mesh mismatch, to recheck at the mock's commit).
+- Fix candidate (beak_fix_tooth.py, beak_fix_tooth.json): no beak; a 13-wide tooth hanging 3-5 mm from the ceiling at t' 3-9,
+  the plug top gets the tooth's swept recess. Phase A: 0.0 mm3 at every sh for 3, 4 and 5 mm teeth; phase B overlap starts at
+  phi -6 (3 mm) / -7.5 (4 mm) / -10.5 (5 mm) and reaches 108 / 178 / 252 mm3 at the seat = the recess to cut.
