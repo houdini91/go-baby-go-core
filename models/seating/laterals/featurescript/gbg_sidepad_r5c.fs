@@ -1045,27 +1045,35 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
     else if (minR < rs[0]) { var pv = "";  try silent { pv = getVariable(context, "gbgSeams"); }  setVariable(context, "gbgSeams", pv ~ what ~ ": R" ~ minR ~ ".." ~ rs[0] ~ " (all >= R" ~ rs[size(rs) - 1] ~ "); "); }
     return failed > 0 ? 0 : minR;
 }
-// D3b: points sampled on the ORIGINAL wing's inner (child-side) faces (S d' < -2, t' -16..60, z 180..360), distance to the
-// built wing's boundary (exact B-rep distance). Returns "n points, max mm, at".
-function innerFaceDeviation(context is Context, orig is Query, built is Query, sx is number) returns string
+// D3b / D4: points sampled on the ORIGINAL wing's faces (15 x 15 uv per face, trimmed points dropped) where keep(S point) holds,
+// exact B-rep distance to the built wing's faces. mode "inner": child side (S d' < -2, t' -16..60, z 180..360);
+// mode "rest": everything at z 175..365 outside the intended change zone (d' > 1.5 and t' < 37 and z 195..345 = bulge, socket,
+// lip, cheek, pins): S1/S2, the teardrop channel, the hole column and the z186 hole must be untouched.
+function keepPt(mode is string, q is array) returns boolean
+{
+    if (mode == "inner") return q[0] < -2 && q[1] >= -16 && q[1] <= 60 && q[2] >= 180 && q[2] <= 360;
+    return q[2] >= 175 && q[2] <= 365 && !(q[0] > 1.5 && q[1] < 37 && q[2] >= 195 && q[2] <= 345);
+}
+function faceDeviation(context is Context, orig is Query, built is Query, sx is number, mode is string) returns string
 {
     const bf = qOwnedByBody(built, EntityType.FACE);
-    var n = 0;  var mx = 0;  var at = "";
-    var nf = 0;
+    var n = 0;  var mx = 0;  var at = "";  var nf = 0;
     for (var f in evaluateQuery(context, qOwnedByBody(orig, EntityType.FACE)))
     {
         const bb = evBox3d(context, { "topology" : f });
         const lo = bb.minCorner / millimeter;  const hi = bb.maxCorner / millimeter;
-        var dmin = 1e9;
-        for (var cx in [lo[0], hi[0]]) for (var cy in [lo[1], hi[1]]) for (var cz in [lo[2], hi[2]]) dmin = min(dmin, toS(vector(sx * cx, cy, cz))[0]);
-        if (dmin >= -2 || hi[2] < 180 || lo[2] > 360) continue;
+        var any = false;
+        for (var cx in [lo[0], hi[0]]) for (var cy in [lo[1], hi[1]]) for (var cz in [lo[2], hi[2]]) if (keepPt(mode, toS(vector(sx * cx, cy, cz)))) any = true;
+        if (mode == "inner") { var dmin = 1e9;  for (var cx in [lo[0], hi[0]]) for (var cy in [lo[1], hi[1]]) for (var cz in [lo[2], hi[2]]) dmin = min(dmin, toS(vector(sx * cx, cy, cz))[0]);  any = dmin < -2 && hi[2] >= 180 && lo[2] <= 360; }
+        else any = hi[2] >= 175 && lo[2] <= 365;
+        if (!any) continue;
         nf += 1;
         for (var i = 0; i <= 14; i += 1) for (var j = 0; j <= 14; j += 1)
         {
             const tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 14, j / 14) });
             const o = tp.origin / millimeter;
             const q = toS(vector(sx * o[0], o[1], o[2]));
-            if (q[0] >= -2 || q[1] < -16 || q[1] > 60 || q[2] < 180 || q[2] > 360) continue;
+            if (!keepPt(mode, q)) continue;
             if (evDistance(context, { "side0" : f, "side1" : tp.origin }).distance > 1e-4 * millimeter) continue;   // outside the face's trim
             const d = evDistance(context, { "side0" : bf, "side1" : tp.origin }).distance / millimeter;
             n += 1;
@@ -1073,6 +1081,40 @@ function innerFaceDeviation(context is Context, orig is Query, built is Query, s
         }
     }
     return nf ~ " faces, " ~ n ~ " pts, max " ~ roundToPrecision(mx, 4) ~ " mm" ~ (at == "" ? "" : " at " ~ at);
+}
+// D5: wall thickness round the socket: sample the built wing's faces inside the socket box (S d' 1.5..23.5, t' -16..10.6,
+// z 205..313), ray from each point into the material (against the face normal) to the first exit; min per zone.
+function socketWalls(context is Context, built is Query, sx is number) returns string
+{
+    var zmin = { "inner" : [99, ""], "outer" : [99, ""], "floor" : [99, ""], "roof" : [99, ""], "lower third" : [99, ""], "rear" : [99, ""] };
+    for (var f in evaluateQuery(context, qOwnedByBody(built, EntityType.FACE)))
+    {
+        const bb = evBox3d(context, { "topology" : f });
+        const c = (bb.minCorner + bb.maxCorner) / 2 / millimeter;
+        const qc = toS(vector(sx * c[0], c[1], c[2]));
+        if (bb.maxCorner[2] / millimeter < 205 || bb.minCorner[2] / millimeter > 313) continue;
+        for (var i = 0; i <= 12; i += 1) for (var j = 0; j <= 12; j += 1)
+        {
+            const tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 12, j / 12) });
+            const o = tp.origin / millimeter;
+            const q = toS(vector(sx * o[0], o[1], o[2]));
+            if (q[0] < 1.5 || q[0] > 23.5 || q[1] < -16 || q[1] > 10.6 || q[2] < 205 || q[2] > 313) continue;
+            if (evDistance(context, { "side0" : f, "side1" : tp.origin }).distance > 1e-4 * millimeter) continue;
+            const nIn = -tp.normal;
+            const hits = evRaycast(context, { "entities" : built, "ray" : line(tp.origin + nIn * 0.02 * millimeter, nIn) });
+            if (size(hits) == 0) continue;
+            const w = hits[0].distance / millimeter + 0.02;
+            if (w < 0.1) continue;
+            var zone = "rear";
+            if (q[1] < 9.5) zone = q[0] < 6 ? "inner" : (q[0] > 16 ? "outer" : (q[2] < 255 ? "floor" : "roof"));
+            const where = "d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]);
+            if (w < zmin[zone][0]) zmin[zone] = [w, where];
+            if (q[2] < 240 && (zone == "inner" || zone == "outer") && w < zmin["lower third"][0]) zmin["lower third"] = [w, where];
+        }
+    }
+    var out = "";
+    for (var k in ["inner", "outer", "floor", "roof", "rear", "lower third"]) out = out ~ k ~ " " ~ roundToPrecision(zmin[k][0], 2) ~ " (" ~ zmin[k][1] ~ "), ";
+    return out;
 }
 // keep the edges whose dihedral is >= 10 deg; the others are seams (not edges): recorded with their angle, not rounded
 function realEdges(context is Context, edges is array, what is string, sx is number) returns array
@@ -1348,7 +1390,7 @@ const ROD = [11.0, 214.5, 2.0, -30.5, 4.5];                      // rod: d', z, 
 const CATCH_Z = [207.0, 218.5];                                 // catch block z at the lock (3.0 below the plug floor)
 const SPR = [6.0, 0.6, 16.0, 1.18];  const SPR_R = 3.25;  const CATCH_SPR_L = 14.5;   // the ONE spring: OD 6 x 0.6, free 16, k 1.18
 const RET_Z = [240.0, 254.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
-const PIN_ER = 1.5;  const PIN_ANG = 3.0;  const PIN_T = -9.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
+const PIN_ER = 1.5;  const PIN_ANG = 3.0;  const PIN_T = -7.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
 
@@ -1431,8 +1473,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         const d = pinFace(context, wing, PIN_Z[i]);
         dO = append(dO, d);
         const nd = d - PIN_LEN;
-        cylAx(context, K + ("ph" ~ i), Q(nd + 3.5, PIN_T, PIN_Z[i]), Q(XD[1] + 1.0, PIN_T, PIN_Z[i]), M5_CLEAR / 2);
-        hexRibs(context, K + ("nu" ~ i), vector(0, 0, 0) + Q((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_T, PIN_Z[i]), dirD(), M5_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0));
+        cylAx(context, K + ("ph" ~ i), PQ(nd + 3.5, PIN_Z[i]), PQ(XD[1] + 1.0, PIN_Z[i]), M5_CLEAR / 2);
+        hexRibs(context, K + ("nu" ~ i), vector(0, 0, 0) + PQ((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_Z[i]), pinAxisF(), M5_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0));
     }
     // pegs in the return spring pockets (the spring's end coil screws on: captive)
     for (var i = 0; i < 2; i += 1) cylAx(context, id + ("peg" ~ i), Q(XDC, RET_T0 - 0.2, RET_Z[i]), Q(XDC, RET_T0 + PEG_L, RET_Z[i]), PEG_R);
@@ -1595,15 +1637,15 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     for (var i = 0; i < 2; i += 1)
     {
         const z = PIN_Z[i];  const d = dO[i];  const nd = d - PIN_LEN;
-        fCone(context, id + ("sh" ~ i), { "bottomCenter" : v3(0, 0, 0) + Q(d - 2.7, PIN_T, z) * millimeter, "topCenter" : Q(d - 0.05, PIN_T, z) * millimeter, "bottomRadius" : 2.5 * millimeter, "topRadius" : 4.95 * millimeter });
-        cylAx(context, id + ("ss" ~ i), Q(nd, PIN_T, z), Q(d - 2.6, PIN_T, z), 2.5);
+        fCone(context, id + ("sh" ~ i), { "bottomCenter" : v3(0, 0, 0) + PQ(d - 2.7, z) * millimeter, "topCenter" : PQ(d - 0.05, z) * millimeter, "bottomRadius" : 2.5 * millimeter, "topRadius" : 4.95 * millimeter });
+        cylAx(context, id + ("ss" ~ i), PQ(nd, z), PQ(d - 2.6, z), 2.5);
         opBoolean(context, id + ("su" ~ i), { "tools" : qUnion([solids(context, id + ("sh" ~ i)), solids(context, id + ("ss" ~ i))]), "operationType" : BooleanOperationType.UNION });
-        hexPrism(context, id + ("nt" ~ i), vector(0, 0, 0) + Q(nd + NUT_T / 2, PIN_T, z), dirD(), M5_NUT_AF, NUT_T);
-        cylAx(context, id + ("nh" ~ i), Q(nd - 1, PIN_T, z), Q(nd + NUT_T + 1, PIN_T, z), 2.5);
+        hexPrism(context, id + ("nt" ~ i), vector(0, 0, 0) + PQ(nd + NUT_T / 2, z), pinAxisF(), M5_NUT_AF, NUT_T);
+        cylAx(context, id + ("nh" ~ i), PQ(nd - 1, z), PQ(nd + NUT_T + 1, z), 2.5);
         opBoolean(context, id + ("nx" ~ i), { "tools" : solids(context, id + ("nh" ~ i)), "targets" : solids(context, id + ("nt" ~ i)), "operationType" : BooleanOperationType.SUBTRACTION });
-        fCone(context, id + ("ck" ~ i), { "bottomCenter" : Q(d - CSK_H, PIN_T, z) * millimeter, "topCenter" : Q(d - 0.05, PIN_T, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });
-        cylAx(context, id + ("cm" ~ i), Q(d - CSK_H - 5.0, PIN_T, z), Q(d - CSK_H + 0.1, PIN_T, z), 2.6);
-        cylAx(context, id + ("cb" ~ i), Q(d - CSK_H - 4.5, PIN_T + 2.6, z), Q(d - CSK_H, PIN_T + 2.6, z), 0.3);
+        fCone(context, id + ("ck" ~ i), { "bottomCenter" : PQ(d - CSK_H, z) * millimeter, "topCenter" : PQ(d - 0.05, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });
+        cylAx(context, id + ("cm" ~ i), PQ(d - CSK_H - 5.0, z), PQ(d - CSK_H + 0.1, z), 2.6);
+        cylAx(context, id + ("cb" ~ i), PQt(d - CSK_H - 4.5, z, 2.6), PQt(d - CSK_H, z, 2.6), 0.3);
         opBoolean(context, id + ("cu" ~ i), { "tools" : qUnion([solids(context, id + ("ck" ~ i)), solids(context, id + ("cm" ~ i)), solids(context, id + ("cb" ~ i))]), "operationType" : BooleanOperationType.UNION });
         screws = append(screws, solids(context, id + ("sh" ~ i)));  nuts = append(nuts, solids(context, id + ("nt" ~ i)));  caps = append(caps, solids(context, id + ("ck" ~ i)));
     }
@@ -1633,6 +1675,20 @@ function pinAxis(sx is number) returns Vector
     const wn = normalize(cross(dirT(), tzS()));
     const n = wn[0] * AXH[0] + wn[1] * AXH[1] < 0 ? -wn : wn;        // pointing outboard (+d')
     return normalize(vector(sx * n[0], n[1], n[2]));
+}
+// the pin axis in the kit's construction frame (S-as-F, sheared after): unshear(pinAxis(1)); PQ(d, z) = the point on it whose
+// d' is d (optionally shifted dt along t'), through the wall point (XD[1] + XCLR, PIN_T, z)
+function pinAxisF() returns Vector
+{
+    const a = pinAxis(1);  const l = leanV();
+    return normalize(vector(a[0] - l[0] * a[2], a[1] - l[1] * a[2], a[2]));
+}
+function PQ(d is number, z is number) returns Vector { return PQt(d, z, 0); }
+function PQt(d is number, z is number, dt is number) returns Vector
+{
+    const a = pinAxisF();
+    const w = XD[1] + XCLR;
+    return Q(w, PIN_T + dt, z) + a * ((d - w) / dot(a, dirD()));
 }
 // static-pin holes: ONE revolve per pin = the Ø5.5 hole + its rounded entry on the socket wall (R PIN_ER arc that crosses the wall
 // at PIN_ANG and runs on into the socket: no fillet op), plus the DIN 7991 countersink on the outer face. Axis = pinAxis.
@@ -2003,7 +2059,11 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 if (definition.d3b)
                 {
                     stage(context, "D3b inner face check");
-                    info = info ~ sideL(s) ~ " D3b inner face vs original: " ~ innerFaceDeviation(context, orig, w2[0], s) ~ "; ";
+                    info = info ~ sideL(s) ~ " D3b inner face vs original: " ~ faceDeviation(context, orig, w2[0], s, "inner") ~ "; ";
+                    info = info ~ sideL(s) ~ " D4 rest of the wing vs original: " ~ faceDeviation(context, orig, w2[0], s, "rest") ~ "; ";
+                    info = info ~ sideL(s) ~ " D5 walls: " ~ socketWalls(context, w2[0], s) ~ "; ";
+                    const wb = evBox3d(context, { "topology" : w2[0] });
+                    info = info ~ sideL(s) ~ " wing |x| max " ~ r1(max(abs(wb.minCorner[0]), abs(wb.maxCorner[0])) / millimeter) ~ "; ";
                     opDeleteBodies(context, sid + "origd", { "entities" : orig });
                 }
                 stage(context, "name");

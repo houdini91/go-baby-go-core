@@ -191,3 +191,10 @@ Part Studio tab -> wait ~90 s -> hover the feature row for the notice. Each wing
   accept the 46 deg crossing without a round (D1 deviation, inside the socket mouth, 3 mm behind the face).
   NB kit TODO: the pin axis is now the wall normal (3.2 deg off horizontal): the kit's pin/nut features must follow.
 - Mouth lip: clean on both sides (lip R 2..3 per point; seams only). Bulge crossing: seams only (recorded).
+- LEAD DECISION (pins): option 1, pins at t' -7 (z 222/266 kept), countersink wall >= 3, clearances to rod/springs/catch kept,
+  kit pin/nut features on the wall-normal axis. Done in the FS: PIN_T -7; kit uses pinAxisF() = unshear(pinAxis) and PQ()/PQt()
+  points on that axis (plug hole, nut ribs, nut pocket, caps). To check in the kit build: nut hex corner (r 4.6) at z 222 vs
+  the Ø4 rod at z 214.5 (est. 0.9 gap).
+- Checks added (Wing X 'D3b check' toggle): D3b inner face; D4 'rest of the wing' (all original faces at z 175..365 outside the
+  intended change zone d' > 1.5 & t' < 37 & z 195..345) = S1/S2/teardrop/hole column/z186 untouched; D5 socket walls by zone
+  (ray from each socket-face sample into the material); wing |x| max.
