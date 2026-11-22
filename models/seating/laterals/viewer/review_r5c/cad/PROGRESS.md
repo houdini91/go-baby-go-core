@@ -82,3 +82,29 @@ Spec: viewer/exhaust/ (index.html, gen_xi.py, xi_strength.py, xi.json, check_fea
 - Wing X full build, both sides, NO warnings (2026-11-22 ~17:40): cheek cut back to the plain blade (d' >= 17, t' < 16, z 207-276),
   bulge union, bulge crossing rounded R4 (10 edges/side), socket, catch notch, side teeth + bosses, mouth lip rounded (7 edges,
   R1.5 as a group: below the spec R3 -> per-edge R3 next). Fixed on the way: sideL() missing (part-number helpers added).
+- Lip: per-edge rounding (group only at R3, then edge by edge R3 > 2.5 > 2 > 1.5): all mouth-lip edges round; some only R1.5
+  -> visible warning 'mouth lip round only R1.5 on some edges' (both sides). Bulge bottom station inset 1.0 (spline overshoot at the
+  inner front corner made a 2.6 mm sliver at z 198.8). Current Part Studio 1 state: Wing X feature, Full build, both sides,
+  1 warning (lip R1.5 on some edges). Everything else clean.
+
+## HANDOFF / NEXT (state at the end of this session)
+Built and committed: gbg_sidepad_r5c.fs = helpers + arm path (from r5) + part-number helpers + WING X feature (plain-blade
+reference, bulge loft z 199-350, cheek cut, R4 crossing, envelope-loft socket + teardrop roof, catch notch, side teeth 3.5 x 10 x 8
+on both walls at t' 1-9 z 278-288, Ø6 teardrop cam bosses at t' 6 z 255, rolled lip). Onshape: branch sidepads-r5c-x,
+'Feature Studio 1' (rename to 'GbG Side Pads r5c' still to do) holds the FS; Part Studio 1 has the r5 wing + kit features
+SUPPRESSED and 'GbG Side Pad Wing X (chair) 1' at the end.
+How to iterate: run the loopback server (scratchpad/fsserve/serve.py, port 4399, serves this worktree's .fs), then in the
+Feature Studio tab: fetch('http://127.0.0.1:4399/fs') -> ace.edit(...).setValue(text) -> click the 'Commit' tool; read feature
+notices from document.body.innerText while the feature dialog is open (debug 'Build' selector + round toggles in the dialog).
+NOT YET DONE (ACCEPTANCE.md lines):
+- Kit / carrier r5c (plug with cam grooves + tooth recesses as 2D envelopes via sweptPoly(..., fwd=false), collar on the lip
+  (wing shifted 0.25), button pod t' -27.5 z 244 crown d' 14, catch 11 x 6 + spring, Ø4 rod, 2x return springs z 240/254 Ø6.5,
+  M5x20 DIN 7991 x2 t' -9 z 222/266 + captive nuts + flush cone caps, r5b arm/tenon/depth/pad reused: copy r5 lines 925-1135
+  (tzPolyS, tenonCuts, pad, depth) and buildSide/nameSide/check/layouts, replace buildCarrier). 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c
+  with the identical plug + collar (HIGH = arm up from z 227); check the HIGH arm vs the button pod.
+- A8 posed-plug check at <= 1 mm / <= 1 deg (FS evCollision loop over finePoses + exported-mesh check).
+- D5 walls incl. the socket's lower third + S1 web there (lead point 2); D4 S1/z186 open; F8 full matrix (2 x LO/HI x 2 x 4 depths x
+  5 angles x 2 sides) as split check features; B3 strength re-run on as-built (xs_strength.py with built numbers; catch must stay >= 2.0).
+- Coupon part, overhang check, gauge, STLs, shots, docs (5c sections), version 'r5c X'.
+Deviations so far: bulge starts z 199 (spec 189.5); lip R1.5 on some edges (spec R~3); ceiling tooth -> 2 side teeth + pure-rotation
+end of the cam (lead decision; A4/A7 wording in ACCEPTANCE.md to update when the kit is built).

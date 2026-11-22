@@ -703,7 +703,8 @@ function bulgeProfile(context is Context, id is Id, ref is Query, z is number) r
         const a = clean[max(i - 1, 0)];  const b = clean[min(i + 1, size(clean) - 1)];
         const tv = normalize(vector(b[0] - a[0], b[1] - a[1]));
         const nv = vector(tv[1], -tv[0]);                  // outward for a counter-clockwise walk in (d', t')
-        const e = (i == 0 || i == size(clean) - 1) ? -BULGE_IN : B * bulgeW(clean[i][0], clean[i][1]) - BULGE_IN;   // inset where the bulge fades: a clean crossing, rounded after the union
+        const inset = z < BULGE_Z[0] + 0.5 ? 1.0 : BULGE_IN;                                  // bottom station: more inset (spline overshoot at the corners)
+        const e = (i == 0 || i == size(clean) - 1) ? -inset : B * bulgeW(clean[i][0], clean[i][1]) - inset;   // inset where the bulge fades: a clean crossing, rounded after the union
         off = append(off, [clean[i][0] + e * nv[0], clean[i][1] + e * nv[1]]);
     }
     // diagnostics: self-crossings of the offset polyline (closed through the interior corners)
@@ -920,9 +921,9 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
 // cannot take rs[last] is reported with its S-frame position (never skipped silently). Returns the smallest radius used or 0.
 function roundEdgesR(context is Context, id is Id, edges is array, what is string, sx is number, rs is array) returns number
 {
-    for (var rr in rs)
-        if (attempt(context, id + ("a" ~ round(rr * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(edges), "radius" : rr * millimeter }); }))
-            return rr;
+    const r0 = rs[0];
+    if (attempt(context, id + "a", function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(edges), "radius" : r0 * millimeter }); }))
+        return r0;
     var byLen = [];
     for (var e in edges) byLen = append(byLen, { "e" : e, "l" : evLength(context, { "entities" : e }) / millimeter });
     byLen = sort(byLen, function(a, b) { return b.l - a.l; });
@@ -952,7 +953,7 @@ function lipEdges(context is Context, wing is Query, sx is number) returns array
     {
         const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
         const q = toS(vector(sx * o[0], o[1], o[2]));
-        if (q[1] < T_FRONT + 3.0 && q[1] > T_FRONT - BULGE - 4.0 && q[0] > XD[0] - 9 && q[0] < XD[1] + 9 && q[2] > XZ[0] - 22 && q[2] < XZ[1] + 22
+        if (q[1] < T_FRONT + 3.0 && q[1] > T_FRONT - BULGE - 4.0 && q[0] > XD[0] - 9 && q[0] < XD[1] + 9 && q[2] > 200.5 && q[2] < XZ[1] + 22
             && evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) out = append(out, e);
     }
     return out;
