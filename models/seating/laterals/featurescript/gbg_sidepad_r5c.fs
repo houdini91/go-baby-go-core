@@ -1052,7 +1052,7 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
 function keepPt(mode is string, q is array) returns boolean
 {
     if (mode == "inner") return q[0] < -2 && q[1] >= -16 && q[1] <= 60 && q[2] >= 180 && q[2] <= 360;
-    return q[2] >= 175 && q[2] <= 365 && !(q[0] > 1.5 && q[1] < 37 && q[2] >= 195 && q[2] <= 345);
+    return q[2] >= 175 && q[2] <= 365 && !(q[0] > -1.2 && q[1] < 37 && q[2] >= 195 && q[2] <= 345);   // lip reaches d' -0.85
 }
 function faceDeviation(context is Context, orig is Query, built is Query, sx is number, mode is string) returns string
 {
@@ -1070,7 +1070,9 @@ function faceDeviation(context is Context, orig is Query, built is Query, sx is 
         nf += 1;
         for (var i = 0; i <= 14; i += 1) for (var j = 0; j <= 14; j += 1)
         {
-            const tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 14, j / 14) });
+            var tp = undefined;
+            try silent { tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 14, j / 14) }); }
+            if (tp == undefined) continue;
             const o = tp.origin / millimeter;
             const q = toS(vector(sx * o[0], o[1], o[2]));
             if (!keepPt(mode, q)) continue;
@@ -1095,16 +1097,20 @@ function socketWalls(context is Context, built is Query, sx is number) returns s
         if (bb.maxCorner[2] / millimeter < 205 || bb.minCorner[2] / millimeter > 313) continue;
         for (var i = 0; i <= 12; i += 1) for (var j = 0; j <= 12; j += 1)
         {
-            const tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 12, j / 12) });
+            var tp = undefined;
+            try silent { tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(i / 12, j / 12) }); }
+            if (tp == undefined) continue;
             const o = tp.origin / millimeter;
             const q = toS(vector(sx * o[0], o[1], o[2]));
             if (q[0] < 1.5 || q[0] > 23.5 || q[1] < -16 || q[1] > 10.6 || q[2] < 205 || q[2] > 313) continue;
             if (evDistance(context, { "side0" : f, "side1" : tp.origin }).distance > 1e-4 * millimeter) continue;
             const nIn = -tp.normal;
-            const hits = evRaycast(context, { "entities" : built, "ray" : line(tp.origin + nIn * 0.02 * millimeter, nIn) });
-            if (size(hits) == 0) continue;
-            const w = hits[0].distance / millimeter + 0.02;
-            if (w < 0.1) continue;
+            const hits = evRaycast(context, { "entities" : qOwnedByBody(built, EntityType.FACE), "ray" : line(tp.origin + nIn * 0.02 * millimeter, nIn) });
+            var w = -1;
+            for (var hh in hits)                                   // first exit through a face that is not this face or its neighbour (corners)
+                if (w < 0 && size(evaluateQuery(context, qIntersection([hh.entity, qUnion([f, qAdjacent(f, AdjacencyType.EDGE, EntityType.FACE)])]))) == 0)
+                    w = hh.distance / millimeter + 0.02;
+            if (w < 0) continue;
             var zone = "rear";
             if (q[1] < 9.5) zone = q[0] < 6 ? "inner" : (q[0] > 16 ? "outer" : (q[2] < 255 ? "floor" : "roof"));
             const where = "d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]);
@@ -1115,6 +1121,22 @@ function socketWalls(context is Context, built is Query, sx is number) returns s
     var out = "";
     for (var k in ["inner", "outer", "floor", "roof", "rear", "lower third"]) out = out ~ k ~ " " ~ roundToPrecision(zmin[k][0], 2) ~ " (" ~ zmin[k][1] ~ "), ";
     return out;
+}
+// D1 audit: edges of the built wing in the change zone (S d' > -1.5, t' < 37, z 195..345) whose dihedral is >= 10 deg after
+// all rounds (a rounded edge leaves only tangent seams). Returns the count and the first few positions.
+function sharpAudit(context is Context, built is Query, sx is number) returns string
+{
+    var n = 0;  var where = "";  var tot = 0;
+    for (var e in evaluateQuery(context, qOwnedByBody(built, EntityType.EDGE)))
+    {
+        const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
+        const q = toS(vector(sx * o[0], o[1], o[2]));
+        if (q[0] <= -1.5 || q[1] >= 37 || q[2] < 195 || q[2] > 345) continue;
+        tot += 1;
+        var a = 0;  try silent { a = edgeDihedral(context, e); }
+        if (a >= 10) { n += 1;  if (n <= 8) where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " " ~ r1(a) ~ " deg L " ~ r1(evLength(context, { "entities" : e }) / millimeter) ~ ")"; }
+    }
+    return tot ~ " edges in the zone, " ~ n ~ " with dihedral >= 10:" ~ where;
 }
 // keep the edges whose dihedral is >= 10 deg; the others are seams (not edges): recorded with their angle, not rounded
 function realEdges(context is Context, edges is array, what is string, sx is number) returns array
@@ -2061,6 +2083,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                     stage(context, "D3b inner face check");
                     info = info ~ sideL(s) ~ " D3b inner face vs original: " ~ faceDeviation(context, orig, w2[0], s, "inner") ~ "; ";
                     info = info ~ sideL(s) ~ " D4 rest of the wing vs original: " ~ faceDeviation(context, orig, w2[0], s, "rest") ~ "; ";
+                    info = info ~ sideL(s) ~ " D1 audit: " ~ sharpAudit(context, w2[0], s) ~ "; ";
                     info = info ~ sideL(s) ~ " D5 walls: " ~ socketWalls(context, w2[0], s) ~ "; ";
                     const wb = evBox3d(context, { "topology" : w2[0] });
                     info = info ~ sideL(s) ~ " wing |x| max " ~ r1(max(abs(wb.minCorner[0]), abs(wb.maxCorner[0])) / millimeter) ~ "; ";

@@ -198,3 +198,11 @@ Part Studio tab -> wait ~90 s -> hover the feature row for the notice. Each wing
 - Checks added (Wing X 'D3b check' toggle): D3b inner face; D4 'rest of the wing' (all original faces at z 175..365 outside the
   intended change zone d' > 1.5 & t' < 37 & z 195..345) = S1/S2/teardrop/hole column/z186 untouched; D5 socket walls by zone
   (ray from each socket-face sample into the material); wing |x| max.
+- MILESTONE (2026-11-22, Part Studio 1 @ sidepads-r5c-x, Wing X full build both sides, D3b toggle on): NO warnings (row not red).
+  Feature info: bulge crossing 4 real edges R4 per side; mouth: lip = loft, R 2..3 per point (tf -14.3..-13.8), 4 real mouth
+  edges R1.5..3, seams recorded (L/R identical): inner long (d -0.4) 8.1 deg, outer long (d 22.3) 5.7 deg, (d 19.8 t -11.5 z 222)
+  3.6 deg; pin entries at z266: 3.0 / 0 deg seams. Pins: wall 7.2/7.1 along the axis, 4.8/4.6 after the countersink (>= 3).
+  D3b (exact B-rep distance, FS faceDeviation 'inner', 15x15 uv per face): L 135 faces 8297 pts max 0 mm; R same -> PASS.
+  Wing |x| max 161.6 (both). D4 first pass flagged 0.1485 at d 0.3 t -14.3 z 221.5 = the lip (zone limit was d' > 1.5; lip
+  reaches d' -0.85) -> zone fixed to d' > -1.2, re-run. D5 first pass gave 0.1-0.27 = corner artefacts (ray exiting through the
+  neighbour face) -> neighbour faces skipped, re-run. D1 audit (edges >= 10 deg in the change zone) added.
