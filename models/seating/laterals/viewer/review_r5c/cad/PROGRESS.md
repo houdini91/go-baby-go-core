@@ -125,3 +125,44 @@ end of the cam (lead decision; A4/A7 wording in ACCEPTANCE.md to update when the
   outboard bulge E 13.5 (<= 15) as a +d' translation of the front/outer side (weight 0 for d' < 3, so the front-face stretch and the
   crossing sit inside the mouth / above-below it), fade t' 16..36 and z 199..214 / 305..350. Bulge is UNION ONLY (no L-region
   removal): the inner face is never re-lofted, so it stays the original surface exactly. Collar front T_FRONT - 9 (no forward bulge).
+- Outboard-only wing BUILDS both sides (commits 3518244..HEAD): bulge loft 16 stations z 199-338 (z 350 dropped: the wing narrows,
+  2 sketch regions there), union only, closing path through the blade at d' 7/5/5 (t' 30/10/-10; >= 3.5 in front of S1).
+  Fixes on the way: inset normal sign; closing point (13, 34) was outside the skin (outer face at t' 34-36 is d' ~10.5).
+  Feature notice now (both sides identical):
+    bulge crossing round: 2 of 5 edges cannot take R1.5: (d 12.1 t 32.7 z 266 L 212) = the rear fade crossing on the outer face,
+      (d 11 t -13.8 z 312.5 L 24.5) = the front-face crossing above the mouth. Both are near-tangent crossings (fade ends with inset 0.4).
+    mouth lip round: 3 of 9 edges cannot take R1.5: (d 2.1 t -14.3 z 253 L 102) inner mouth side, (d 19.9 t -13.9 z 255 L 101) outer
+      mouth side, (d 10.1 t -14.1 z 300.3 L 1.8). (Before the outboard change the lip took R1.5 as one group, no warning.)
+
+## HANDOFF (session 3 end, context limit) -- read this first
+State: branch laterals-r5c-x; Onshape sidepads-r5c-x 'Feature Studio 1' = gbg_sidepad_r5c.fs at HEAD (committed in Onshape);
+Part Studio 1: 'GbG Side Pad Wing X (chair) 1' builds both sides with the warnings above (red in the list = warning, not failure).
+The kit feature 'GbG Side Pad X kit (r5c)' is written (buildCarrierX/buildSideX/checkAllX/gbgSidePadX) and compiles, but has NOT
+been inserted in Part Studio 1 yet and has never run: expect a debug round (stage() names every step; errors carry the stage).
+Owner correction (2026-11-22, PRIORITY, implemented in the FS): inner face untouched, extra thickness outboard only (<= ~15).
+  Geometry now: socket/plug/catch/rod shifted +4.0 (XD 2.5..19.5, XDC 11, CATCH d' 5.5..16.5, ROD d' 11); bulge E 13.5 along +d',
+  weight ss5((d'-3)/5) * ss5((36-t')/20), z fade 199-214 / 305-338; collar front T_FRONT - 9; button pod unchanged (t' -27.5, z 244,
+  face d' 13.2, crown 14 -> x ~164.8 est.), collar trimmed at x 164.5. Estimated (from wing_full.stl sections): inner wall >= 6.05,
+  outer wall >= 6.5 from t' -12 back (thinner only at the lip corner), wing x <= ~163, S1 web increases (socket moved away).
+  ALL OF THIS IS UNMEASURED ON THE BUILT WING -> next steps 2-4.
+NEXT, in order:
+ 1 Resolve the 2 warning groups: (a) crossing: end the fade with a steeper inset (e.g. inset 0.8 and a shorter final fade) or
+   accept a G1 join by REMOVING an outer-only region (d' >= 7 box, t' <= 36) and lofting to zero offset at the box faces; the inner
+   face must stay out of any removal. (b) lip: find why the long mouth side edges refuse R1.5 now (look at the faces next to them:
+   likely the 0.4-inset bulge front meeting the original front face near d' 2-4 / 18-20); try lip before the crossing round.
+ 2 D3b proof: export the ORIGINAL left/right wing (roll back above the Wing X feature or a copy) and the built wing as STL
+   (fine), distance of every original inner-face vertex (S d' < -2, t' -16..60, z 180-360) to the built mesh -> max <= 0.05.
+ 3 D4/D5 on the built wing: walls round the socket (incl. the lower third + S1 web there), z186 hole untouched; kit x.
+ 4 Insert 'GbG Side Pad X kit (r5c)' after the wing feature; debug the build (collar grown-wing offset may fall back -> warning).
+   Known OPEN items to put to the owner (do not invent): (i) the mock's button stem reaches z 212 below the 12.6 x 24.6 bore and the
+   flange sits inside the lip, so the button cannot go in from the pod face (r5b used a drop-in channel) -> options: drop-in channel
+   from the collar underside closed by a crush-rib plug / short-stem button + L-rod / button on the arm; (ii) the mock's cams are
+   one-way: the catch lifted by the floor does not pull the button in, so 'orange only when NOT latched' (C1) is only shown while
+   pressing -> needs a two-way coupling (slanted-slot paddle) or a separate tell; (iii) rod at z 214.5 (mock 212.5 left 0.3 skin).
+ 5 Then the original order: A8 posed plug on the built wing, F8 (gbgSidePadX check modes L01/L23/R01/R23 = 4 x 80 settings),
+   B3 (xs_strength.py with as-built numbers; catch must stay >= 2.0), coupon, overhang, engraving, gauge, STLs, shots, docs,
+   rename the Feature Studio 'GbG Side Pads r5c', version 'r5c X'. Remove unused FS declarations (lint list: XS, unshearS, circleD,
+   edgesAtT, sPoly, roundEdges, poseT, motionPoses, NB1/NB2, SidePadMode/View/Check enums) = superseded geometry rule.
+Loop: python3 scratchpad/fsserve/serve.py (port 4399) -> Feature Studio tab: ace setValue(fetch) -> click Commit (top bar,
+x~364 y~43 at 1288 wide) -> check the Commit tool has class 'disabled' (= committed; an '*' on the tab = not committed) ->
+Part Studio tab -> wait ~90 s -> hover the feature row for the notice. Each wing regen takes ~1.5 min.

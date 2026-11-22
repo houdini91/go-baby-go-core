@@ -32,6 +32,7 @@ Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design 
 - [ ] D2 No pinch points: check the finger gap at the mouth lip during the 15° turn and at the button/pod while pressing.
 - [ ] D3 Nothing on the child-side face that could affect seating, with or without the kit.
 - [ ] D3b The inner (child-side) wing face is identical to the original wing, flowing as before: max deviation ≤ 0.05 mm (mesh distance check, command). The bulge goes outboard only (owner, 2026-11-22).
+- [ ] D3b Inner (child-side) wing face identical to the original wing: max deviation of the built wing's inner face vs the original's (mesh distance, both sides) <= 0.05 mm, value + command recorded (owner 2026-11-22: all extra thickness outboard only).
 - [ ] D4 S1/S2, the teardrop, the hole column and the z186 hole are untouched; web to S1 ≥ 6 mm (measured).
 - [ ] D5 Wing walls around the socket measured (≥ 6 target; any thinner spot named with its value).
 - [ ] D6 Kit |x| ≤ 165 in every setting; thumb room to the car wall (x > 160) noted.
