@@ -1129,7 +1129,9 @@ function sharpAudit(context is Context, built is Query, sx is number) returns st
     var n = 0;  var where = "";  var tot = 0;
     for (var e in evaluateQuery(context, qOwnedByBody(built, EntityType.EDGE)))
     {
-        const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
+        var tl = undefined;  try silent { tl = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }); }
+        if (tl == undefined) continue;                     // degenerate edge (no tangent)
+        const o = tl.origin / millimeter;
         const q = toS(vector(sx * o[0], o[1], o[2]));
         if (q[0] <= -1.5 || q[1] >= 37 || q[2] < 195 || q[2] > 345) continue;
         tot += 1;
