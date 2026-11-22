@@ -321,3 +321,11 @@ NEXT (in order): 1 read run 6 (or re-run with both toggles): W2 fill ok? D3b max
   Loopback server was dead -> restarted. FS push now by REST from the page (POST /api/featurestudios/.../e/7b16bad691ee16741c16ac96
   with X-XSRF-TOKEN from the cookie, contents fetched from :4399) -> no Ace/Commit quirk. Status by GET .../partstudios/.../features.
 - FS: W2 fill toggle kept (default ON, for debugging), fill wrapped in try -> regenError with stage trail (W2 plug/split/union).
+- W2 fill debugging (screenshots time out in this Chrome; all reads by JS/REST): lane-4 attempt 2 = runtime error (length vs
+  number compare), then SPLIT_FAILED / FILL_SURFACE_OPEN_LOOP: each counterbore is NOT a plain cylinder: R7.5 arc (~270 deg)
+  + a V channel (2 planes, t 3..13) + a tilted floor plane; pocket z 260.7 = 4 faces, pocket z 227.8 = 6 faces (rim chamfer?).
+  New fillW2: per pocket a fresh scan, flood fill from the counterbore bounded by an S box round it (stops at the child face and
+  the hole), route 1 delete-face HEAL of pocket + hole faces, route 2 enclose (pocket sheets + fill patch on the opening, G1
+  else G0 reported) + r2.9 hole filler. Pocket 0 (z 260.7) HEALS. Roof: ROOF_T0 6 did nothing because the roof sections sit
+  on the 2-mm t grid (first roof section t -8 for ROOF_T0 5 and 6 alike) = a vertical step face (the D5 5.74 spot) -> roof
+  ramp: 4 pentagon sections f 0.5 -> 1 at 1-mm steps from T_FRONT+ROOF_T0 (crown rises > 55 deg, no step).

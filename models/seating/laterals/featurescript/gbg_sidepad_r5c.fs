@@ -1121,6 +1121,16 @@ function faceKind(context is Context, f is Query) returns string
     }
     return k;
 }
+function inBoxS(context is Context, f is Query, sx is number, b is array) returns boolean
+{
+    const bb = evBox3d(context, { "topology" : f });
+    for (var cx in [bb.minCorner[0], bb.maxCorner[0]]) for (var cy in [bb.minCorner[1], bb.maxCorner[1]]) for (var cz in [bb.minCorner[2], bb.maxCorner[2]])
+    {
+        const q = sP(vector(cx, cy, cz), sx);
+        if (q[0] < b[0] || q[0] > b[1] || q[1] < b[2] || q[1] > b[3] || q[2] < b[4] || q[2] > b[5]) return false;
+    }
+    return true;
+}
 function faceSBox(context is Context, f is Query, sx is number) returns string
 {
     const bb = evBox3d(context, { "topology" : f });
@@ -1346,7 +1356,7 @@ function w2Report(context is Context, built is Query, orig is Query, sx is numbe
 // D3c (owner 2026-11-22): fill the two old W2 M5 clamp-bolt holes (cyl r 2.65) and their child-side R7.5 counterbores
 // (z 227.8 / 260.7): delete their faces (+ the counterbore floors) and HEAL, so the original inner face continues across.
 // The patch centres (S t', z) go to "gbgW2" (D3b/D4 skip the patches; the patch fairness is audited separately).
-function fillW2(context is Context, id is Id, wing is Query, sx is number)
+function w2Scan(context is Context, wing is Query, sx is number) returns map
 {
     var del = [];  var cb = [];  var nh = 0;  var cen = [];
     for (var f in evaluateQuery(context, qOwnedByBody(wing, EntityType.FACE)))
@@ -1361,6 +1371,12 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
         if (isH) nh += 1;
         if (isC) { cb = append(cb, f);  const c = sP((bb.minCorner + bb.maxCorner) / 2, sx);  cen = append(cen, [c[1], c[2]]); }
     }
+    return { "del" : del, "cb" : cb, "nh" : nh, "cen" : cen };
+}
+function fillW2(context is Context, id is Id, wing is Query, sx is number)
+{
+    const s0 = w2Scan(context, wing, sx);
+    const cb = s0.cb;  const nh = s0.nh;  const cen = s0.cen;
     if (size(cb) != 2 || nh < 2) throw regenError("W2 fill: expected 2 counterbores (R7.5) + 2 holes (r2.65) near the socket, found " ~ size(cb) ~ " + " ~ nh);
     // Each counterbore pocket = the R7.5 cylinder + a V channel (two planes) + its floor; the M5 hole runs on from the floor.
     // Pocket faces by flood fill from the counterbore across edges, stopping at the child-side face (largest neighbour) and at
@@ -1371,7 +1387,11 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
     for (var k = 0; k < 2; k += 1)
     {
         stage(context, "W2 pocket " ~ k);
-        const c = cb[k];
+        const sk = w2Scan(context, wing, sx);       // fresh queries (the previous pocket's heal/union changed the body)
+        const del = sk.del;
+        var c = undefined;  var bz = 1e9;
+        for (var m = 0; m < size(sk.cb); m += 1) if (abs(sk.cen[m][1] - cen[k][1]) < bz) { bz = abs(sk.cen[m][1] - cen[k][1]);  c = sk.cb[m]; }
+        if (c == undefined || bz > 2) throw regenError("W2 fill: counterbore " ~ k ~ " (z " ~ r1(cen[k][1]) ~ ") not found again");
         var fi = undefined;  var ar = 0;
         for (var f in evaluateQuery(context, qAdjacent(c, AdjacencyType.EDGE, EntityType.FACE)))
         {
@@ -1379,36 +1399,55 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
             if (A > ar) { ar = A;  fi = f; }
         }
         const holes = qUnion(del);
-        var pocket = [c];  var front = [c];  var holeF = [];
+        var pocket = [c];  var front = [c];  var holeF = [];  var nOut = 0;  var outD = "";
         for (var it = 0; it < 6 && size(front) > 0; it += 1)
         {
             var nxt = [];
             for (var g in front)
                 for (var f in evaluateQuery(context, qAdjacent(g, AdjacencyType.EDGE, EntityType.FACE)))
                 {
-                    if (size(evaluateQuery(context, qIntersection([f, fi]))) > 0) continue;
                     if (size(evaluateQuery(context, qIntersection([f, qUnion(pocket)]))) > 0) continue;
                     if (size(evaluateQuery(context, qIntersection([f, holes]))) > 0)
                     { if (size(evaluateQuery(context, qIntersection([f, qUnion(holeF)]))) == 0) holeF = append(holeF, f);  continue; }
+                    if (!inBoxS(context, f, sx, [-16, 10, -16, 16, cen[k][1] - 9.5, cen[k][1] + 9.5])) { nOut += 1;  outD = outD ~ " {" ~ faceKind(context, f) ~ " " ~ faceSBox(context, f, sx) ~ "}";  continue; }   // not part of this pocket
                     pocket = append(pocket, f);  nxt = append(nxt, f);
                 }
             front = nxt;
         }
         const pq = qUnion(pocket);
-        const pbox = faceSBox(context, pq, sx);
+        const pbox = faceSBox(context, pq, sx) ~ ", " ~ nOut ~ " neighbours outside the pocket box:" ~ outD;
         if (size(pocket) > 8) throw regenError("W2 fill: pocket " ~ k ~ " flood fill ran away (" ~ size(pocket) ~ " faces, " ~ pbox ~ ")");
         var ok = attempt(context, id + ("h" ~ k), function(sid) { opDeleteFace(context, sid + "df", { "deleteFaces" : qUnion([pq, qUnion(holeF)]), "includeFillet" : false, "capVoid" : false, "leaveOpen" : false }); });
         if (ok) { routes = routes ~ " pocket " ~ k ~ " (" ~ size(pocket) ~ " faces + " ~ size(holeF) ~ " hole faces, " ~ pbox ~ "): heal;";  continue; }
         // route 2: enclose
-        const childE = qIntersection([qAdjacent(pq, AdjacencyType.EDGE, EntityType.EDGE), qAdjacent(fi, AdjacencyType.EDGE, EntityType.EDGE)]);
+        var childE = [];          // every boundary edge of the pocket face set except the hole's: the child-side opening
+        for (var e in evaluateQuery(context, qAdjacent(pq, AdjacencyType.EDGE, EntityType.EDGE)))
+        {
+            const af = qAdjacent(e, AdjacencyType.EDGE, EntityType.FACE);
+            if (size(evaluateQuery(context, qSubtraction(af, pq))) == 0) continue;                       // inside the pocket
+            if (size(holeF) > 0 && size(evaluateQuery(context, qIntersection([af, qUnion(holeF)]))) > 0) continue;   // hole rim
+            childE = append(childE, e);
+        }
+        childE = qUnion(childE);
         const holeE = qIntersection([qAdjacent(pq, AdjacencyType.EDGE, EntityType.EDGE), qAdjacent(qUnion(holeF), AdjacencyType.EDGE, EntityType.EDGE)]);
         stage(context, "W2 enclose " ~ k ~ " (" ~ size(pocket) ~ " faces, child edges " ~ size(evaluateQuery(context, childE)) ~ ", hole edges " ~ size(evaluateQuery(context, holeE)) ~ ", " ~ pbox ~ ")");
-        opFillSurface(context, id + ("fc" ~ k), { "edgesG1" : childE });
-        opFillSurface(context, id + ("fh" ~ k), { "edgesG0" : holeE });
+        var cont = "G1";
+        if (!attempt(context, id + ("fc" ~ k), function(sid) { opFillSurface(context, sid + "f", { "edgesG1" : childE }); }))
+        {
+            cont = "G0";
+            opFillSurface(context, id + ("fc" ~ k) + "f", { "edgesG0" : childE });
+        }
+        if (size(holeF) > 0) opFillSurface(context, id + ("fh" ~ k), { "edgesG0" : holeE });
         opExtractSurface(context, id + ("xp" ~ k), { "faces" : pq });
-        const sheets = qUnion([qCreatedBy(id + ("fc" ~ k), EntityType.BODY), qCreatedBy(id + ("fh" ~ k), EntityType.BODY), qCreatedBy(id + ("xp" ~ k), EntityType.BODY)]);
+        const sheets = qUnion([qCreatedBy(id + ("fc" ~ k) + "f", EntityType.BODY), qCreatedBy(id + ("fh" ~ k), EntityType.BODY), qCreatedBy(id + ("xp" ~ k), EntityType.BODY)]);
         opEnclose(context, id + ("en" ~ k), { "entities" : sheets, "mergeResults" : true });
         opDeleteBodies(context, id + ("ds" ~ k), { "entities" : qBodyType(sheets, BodyType.SHEET) });
+        if (size(holeF) == 0)
+        {
+            opBoolean(context, id + ("u" ~ k), { "tools" : qUnion([wing, qCreatedBy(id + ("en" ~ k), EntityType.BODY)]), "operationType" : BooleanOperationType.UNION });
+            routes = routes ~ " pocket " ~ k ~ " (" ~ size(pocket) ~ " faces, no hole at its floor, " ~ pbox ~ "): heal failed -> enclose + " ~ cont ~ " fill patch;";
+            continue;
+        }
         // hole filler along the hole axis, from the floor cap 12 into the wing (the socket cut takes what is inside the cavity)
         const hcyl = evSurfaceDefinition(context, { "face" : holeF[0] });
         var ha = hcyl.coordSystem.zAxis;  const ho = hcyl.coordSystem.origin;
@@ -1418,7 +1457,7 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
         if (dot((pcb.minCorner + pcb.maxCorner) / 2 - hcap, ha) / millimeter > 0) ha = -ha;      // ha -> away from the pocket
         fCylinder(context, id + ("hf" ~ k), { "topCenter" : hcap - ha * 0.5 * millimeter, "bottomCenter" : hcap + ha * 12 * millimeter, "radius" : 2.9 * millimeter });
         opBoolean(context, id + ("u" ~ k), { "tools" : qUnion([wing, qCreatedBy(id + ("en" ~ k), EntityType.BODY), qCreatedBy(id + ("hf" ~ k), EntityType.BODY)]), "operationType" : BooleanOperationType.UNION });
-        routes = routes ~ " pocket " ~ k ~ " (" ~ size(pocket) ~ " faces, " ~ pbox ~ "): heal failed -> enclose + G1 fill patch + r2.9 hole filler;";
+        routes = routes ~ " pocket " ~ k ~ " (" ~ size(pocket) ~ " faces, " ~ pbox ~ "): heal failed -> enclose + " ~ cont ~ " fill patch + r2.9 hole filler;";
     }
     setVariable(context, "gbgW2", cen);
     var pv = "";  try silent { pv = getVariable(context, "gbgW2info"); }
