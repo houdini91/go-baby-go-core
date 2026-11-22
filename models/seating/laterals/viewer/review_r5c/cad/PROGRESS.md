@@ -108,3 +108,12 @@ NOT YET DONE (ACCEPTANCE.md lines):
 - Coupon part, overhang check, gauge, STLs, shots, docs (5c sections), version 'r5c X'.
 Deviations so far: bulge starts z 199 (spec 189.5); lip R1.5 on some edges (spec R~3); ceiling tooth -> 2 side teeth + pure-rotation
 end of the cam (lead decision; A4/A7 wording in ACCEPTANCE.md to update when the kit is built).
+
+## Session 3 (CAD lane, continuing the handoff) 2026-11-22
+- Started: read ACCEPTANCE.md + this log. Plan in order: kit/carriers -> A8 posed-plug on the built wing -> D4/D5 walls ->
+  F8 matrix -> B3 as-built -> coupon/overhang/part numbers -> gauge/STLs/shots/docs -> rename FS -> version 'r5c X'.
+- Kit design pass (mock gen_xi.py read): mock's button stem reaches z 212 below the 12.6 x 24.6 bore and its flange sits inside
+  the lip, so the mock button cannot go in from the pod face (r5b used a drop-in channel); mock cams are one-way (rod lifts the
+  catch; the catch lifted by the floor does NOT pull the button in), so 'orange only when not latched' is not delivered by the
+  mock geometry. Modelling the mock's mechanism in place now; both points go to the owner as OPEN with options.
+  Rod raised to z 214.5 (mock 212.5 left 0.3 skin to the plug floor). r5 pad/depth/tenon copied; depth piece takes xs (D0-D3).
