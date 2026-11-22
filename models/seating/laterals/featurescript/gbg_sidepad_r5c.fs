@@ -880,7 +880,13 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     }
     stage(context, "wingX: bulge loft");
     try { opLoft(context, id + "bl", { "profileSubqueries" : profs, "bodyType" : ToolBodyType.SOLID }); }
-    catch (e) { throw regenError("Side Pad X: bulge loft failed (" ~ size(profs) ~ " stations)"); }
+    catch (e)
+    {
+        var rg = "";
+        for (var i = 0; i < size(profs); i += 1) rg = rg ~ size(evaluateQuery(context, profs[i])) ~ " ";
+        var bd = "";  try silent { bd = getVariable(context, "gbgBulge"); }
+        throw regenError("Side Pad X: bulge loft failed (" ~ size(profs) ~ " stations; regions per station: " ~ rg ~ ") " ~ bd);
+    }
     var sks = [];
     for (var i = 0; i < size(BULGE_ST); i += 1) sks = append(sks, qCreatedBy(id + ("bp" ~ i), EntityType.BODY));
     opDeleteBodies(context, id + "bld", { "entities" : qUnion(sks) });
