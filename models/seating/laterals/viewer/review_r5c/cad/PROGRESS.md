@@ -21,3 +21,10 @@ Spec: viewer/exhaust/ (index.html, gen_xi.py, xi_strength.py, xi.json, check_fea
 - 2026-11-22: BLOCKED. Chrome (extension tab group) opened doc 3dffc9f60676d33d64824a88: it loads the sidepads-v1 workspace as
   'This document was shared via a link and is view only', top bar shows 'Create account / Sign in'. Not logged in.
   Per brief: no credentials entered, Onshape work stopped, reported to the epic manager. No Onshape branch created.
+- 2026-11-22 (after owner sign-in): doc opens EDITABLE (signed in as the owner, full toolbar, no view-only banner).
+- BLOCKED again, on branching: Onshape branches only from a VERSION. Versions & history shows the sidepads-v1 workspace head
+  (10:12 PM) with NO version of its own on that branch (it forks from the Main 'V16 Mai...' 1:29 PM node). To branch from the
+  latest sidepads-v1 a version has to be saved ON sidepads-v1 first. I opened 'Create version from sidepads-v1' (name typed:
+  'sidepads-v1 head (base for sidepads-r5c-x)'); the Create click was DENIED by the permission system (sidepads-v1 must stay
+  untouched). Dialog cancelled, nothing created. Options for the manager/owner: (1) approve saving that one snapshot version on
+  sidepads-v1 (no geometry change), or (2) the owner saves it, or (3) branch from the older V16 Main node (loses all r5 tabs).
