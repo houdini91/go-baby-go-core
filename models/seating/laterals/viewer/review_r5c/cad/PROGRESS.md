@@ -314,3 +314,4 @@ Settled this session (numbers in the RUN 1-5 lines above):
 NEXT (in order): 1 read run 6 (or re-run with both toggles): W2 fill ok? D3b max outside patches = 0, patch edges < 10 deg,
   D4 rest 0, D5 inner lower third >= 6, D1 failures left (expected: knife edges at the outer wall d 19.6 t -6 z 213-218 =
   unexplained, look at them in a screenshot), F2b worst angles, F3b widths. 2 roof wall >= 6. 3 zero warnings. 4 kit.
+- 23:41 RUN 6 hung > 25 min with both check toggles on -> toggles switched OFF (D3b OFF). Plain build then failed: 'W2 fill: delete-face heal failed (10 faces) DIRECT_EDIT_DELETE_FACE_FAILED'. Attempt 2: per hole a R7.7 plug split by the UNTRIMMED surface of the surrounding child-side face (original face continued) + r2.9 hole filler, unioned. Run 7 (no checks) started.

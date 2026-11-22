@@ -1345,20 +1345,48 @@ function fillW2(context is Context, id is Id, wing is Query, sx is number)
         if (isC) { cb = append(cb, f);  const c = sP((bb.minCorner + bb.maxCorner) / 2, sx);  cen = append(cen, [c[1], c[2]]); }
     }
     if (size(cb) != 2 || nh < 2) throw regenError("W2 fill: expected 2 counterbores (R7.5) + 2 holes (r2.65) near the socket, found " ~ size(cb) ~ " + " ~ nh);
-    for (var c in cb)                                         // the counterbore floors (small faces bounded by the R7.5 wall)
+    // (delete-face heal failed on these: DIRECT_EDIT_DELETE_FACE_FAILED) -> plug per hole: a R7.7 cylinder on the counterbore
+    // axis SPLIT by the untrimmed surface of the surrounding child-side face (= the original face continued across), the
+    // material-side piece + a r2.9 hole filler unioned into the wing.
+    var adds = [];
+    for (var k = 0; k < 2; k += 1)
+    {
+        const c = cb[k];
+        const cyl = evSurfaceDefinition(context, { "face" : c });
+        var a = cyl.coordSystem.zAxis;  const o = cyl.coordSystem.origin;
+        const cbb = evBox3d(context, { "topology" : c });  const cc = (cbb.minCorner + cbb.maxCorner) / 2;
+        var hc = undefined;  var best = 1e9;
+        for (var f in del)
+        {
+            var r = 99;  try silent { const sd = evSurfaceDefinition(context, { "face" : f });  if (sd is Cylinder) r = sd.radius / millimeter; }
+            if (abs(r - 2.65) >= 0.3) continue;
+            const hb = evBox3d(context, { "topology" : f });  const h = (hb.minCorner + hb.maxCorner) / 2;
+            if (norm(h - cc) < best) { best = norm(h - cc);  hc = h; }
+        }
+        const base = o + a * dot(cc - o, a);                 // counterbore centre on its axis
+        if (dot(hc - base, a) < 0) a = -a;                   // a -> into the material (towards the hole)
+        var fi = undefined;  var ar = 0;
         for (var f in evaluateQuery(context, qAdjacent(c, AdjacencyType.EDGE, EntityType.FACE)))
         {
-            const bb = evBox3d(context, { "topology" : f });
-            const sz = (bb.maxCorner - bb.minCorner) / millimeter;
-            if (max(max(sz[0], sz[1]), sz[2]) < 15.6) del = append(del, f);
+            const A = evArea(context, { "entities" : f }) / millimeter ^ 2;
+            if (A > ar) { ar = A;  fi = f; }
         }
-    var err = "";
-    try { opDeleteFace(context, id + "df", { "deleteFaces" : qUnion(del), "includeFillet" : false, "capVoid" : false, "leaveOpen" : false }); }
-    catch (e) { err = toString(e); }
-    if (err != "") throw regenError("W2 fill: delete-face heal failed (" ~ size(del) ~ " faces): " ~ err);
+        const pid = id + ("p" ~ k);
+        fCylinder(context, pid, { "topCenter" : base - a * 15 * millimeter, "bottomCenter" : base + a * 6 * millimeter, "radius" : 7.7 * millimeter });
+        opSplitPart(context, id + ("s" ~ k), { "targets" : qCreatedBy(pid, EntityType.BODY), "tool" : fi, "useTrimmed" : false });
+        const pin = base + a * 3 * millimeter;
+        var keep = [];  var drop = [];
+        for (var b in evaluateQuery(context, qUnion([qCreatedBy(pid, EntityType.BODY), qCreatedBy(id + ("s" ~ k), EntityType.BODY)])))
+            if (size(evaluateQuery(context, qContainsPoint(b, pin))) > 0) keep = append(keep, b); else drop = append(drop, b);
+        if (size(keep) != 1 || size(drop) < 1) throw regenError("W2 fill: plug " ~ k ~ " split gave " ~ size(keep) ~ " kept / " ~ size(drop) ~ " dropped pieces");
+        opDeleteBodies(context, id + ("d" ~ k), { "entities" : qUnion(drop) });
+        fCylinder(context, id + ("h" ~ k), { "topCenter" : base, "bottomCenter" : base + a * 12 * millimeter, "radius" : 2.9 * millimeter });
+        adds = concatenateArrays([adds, keep, [qCreatedBy(id + ("h" ~ k), EntityType.BODY)]]);
+    }
+    opBoolean(context, id + "u", { "tools" : qUnion(concatenateArrays([[wing], adds])), "operationType" : BooleanOperationType.UNION });
     setVariable(context, "gbgW2", cen);
     var pv = "";  try silent { pv = getVariable(context, "gbgW2info"); }
-    setVariable(context, "gbgW2info", pv ~ "W2 fill " ~ (sx > 0 ? "L" : "R") ~ ": " ~ size(del) ~ " faces healed, patches at t/z " ~ r1(cen[0][0]) ~ "/" ~ r1(cen[0][1]) ~ ", " ~ r1(cen[1][0]) ~ "/" ~ r1(cen[1][1]) ~ "; ");
+    setVariable(context, "gbgW2info", pv ~ "W2 fill " ~ (sx > 0 ? "L" : "R") ~ ": 2 plugs (split by the child-side surface), patches at t/z " ~ r1(cen[0][0]) ~ "/" ~ r1(cen[0][1]) ~ ", " ~ r1(cen[1][0]) ~ "/" ~ r1(cen[1][1]) ~ "; ");
 }
 function inW2Patch(context is Context, q is array) returns boolean
 {
