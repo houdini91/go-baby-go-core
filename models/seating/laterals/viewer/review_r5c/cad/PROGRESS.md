@@ -56,3 +56,10 @@ Spec: viewer/exhaust/ (index.html, gen_xi.py, xi_strength.py, xi.json, check_fea
   tooth moves down-forward in the plug frame at ~22 deg at the seat, so the material behind its catching face is swept away:
   straight pull-out rides a ~22 deg incline (normal ~2.7 F, mostly into the ceiling and the plug onto the floor). The mock's
   beak/ledge has the same property (~29 deg). A truly square catch needs the cam to END with a pure rotation (no push).
+- OPTION 1 (real wedge contact, xw_strength.py -> xw_strength.json): ceiling tooth on the 22 deg swept flank with friction as a
+  tilted normal, mu 0.1/0.2/0.3, 20 MPa across layers. Corner tooth margin 0.92-1.75 x fuse (w15 h5 mu0.1 best 1.75); wing dent
+  drops to 1.20-1.29 x first-gives (B2 needs 1.3). FAILS -> option 2 + 3 per the manager's standing decision.
+- OPTION 2 + 3 (xs_strength.py -> xs_strength.json): two side teeth on the socket walls (roots along the layers), cam ending with
+  pure rotation (flank 25 deg off square at the teeth, escape = rotation, held by the catch). p 3.5 x hz 10 x Lt 8 at z 283:
+  corner teeth 3.29-3.33 x fuse, catch 2.04-2.05 x, plug 2.68 x, wing dent 1.68 x first-gives (lean 1.36-1.37); mu 0.1-0.3.
+  p 3 x 8 x 6: teeth 2.38-2.42 x. -> building p 3.5 x hz 10 x Lt 8.

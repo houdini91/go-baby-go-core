@@ -1,0 +1,149 @@
+{
+ "model": "xi contact model, two side teeth, flank 25 deg off square + friction; ESTIMATE",
+ "cases": {
+  "p 3.0 hz 8.0 Lt 6.0 mu 0.1": {
+   "lean": {
+    "per_tooth_F_at_300N": 76,
+    "tooth_gives_N": 1186,
+    "tooth_x_fuse": 3.41,
+    "catch_x_fuse": 2.67,
+    "plug_x_fuse": 3.94,
+    "wing_dent_N": 772,
+    "first_gives_N": 570,
+    "part": "arm (kit)",
+    "wing_dent_x_first": 1.35
+   },
+   "corner": {
+    "per_tooth_F_at_300N": 109,
+    "tooth_gives_N": 827,
+    "tooth_x_fuse": 2.38,
+    "catch_x_fuse": 2.05,
+    "plug_x_fuse": 2.68,
+    "wing_dent_N": 533,
+    "first_gives_N": 348,
+    "part": "tenon fuse (kit)",
+    "wing_dent_x_first": 1.53
+   }
+  },
+  "p 3.0 hz 8.0 Lt 6.0 mu 0.2": {
+   "lean": {
+    "per_tooth_F_at_300N": 75,
+    "tooth_gives_N": 1198,
+    "tooth_x_fuse": 3.44,
+    "catch_x_fuse": 2.68,
+    "plug_x_fuse": 3.94,
+    "wing_dent_N": 773,
+    "first_gives_N": 570,
+    "part": "arm (kit)",
+    "wing_dent_x_first": 1.36
+   },
+   "corner": {
+    "per_tooth_F_at_300N": 108,
+    "tooth_gives_N": 836,
+    "tooth_x_fuse": 2.4,
+    "catch_x_fuse": 2.05,
+    "plug_x_fuse": 2.68,
+    "wing_dent_N": 534,
+    "first_gives_N": 348,
+    "part": "tenon fuse (kit)",
+    "wing_dent_x_first": 1.53
+   }
+  },
+  "p 3.0 hz 8.0 Lt 6.0 mu 0.3": {
+   "lean": {
+    "per_tooth_F_at_300N": 75,
+    "tooth_gives_N": 1204,
+    "tooth_x_fuse": 3.46,
+    "catch_x_fuse": 2.68,
+    "plug_x_fuse": 3.94,
+    "wing_dent_N": 772,
+    "first_gives_N": 570,
+    "part": "arm (kit)",
+    "wing_dent_x_first": 1.35
+   },
+   "corner": {
+    "per_tooth_F_at_300N": 107,
+    "tooth_gives_N": 841,
+    "tooth_x_fuse": 2.42,
+    "catch_x_fuse": 2.05,
+    "plug_x_fuse": 2.68,
+    "wing_dent_N": 534,
+    "first_gives_N": 348,
+    "part": "tenon fuse (kit)",
+    "wing_dent_x_first": 1.53
+   }
+  },
+  "p 3.5 hz 10.0 Lt 8.0 mu 0.1": {
+   "lean": {
+    "per_tooth_F_at_300N": 80,
+    "tooth_gives_N": 1646,
+    "tooth_x_fuse": 4.73,
+    "catch_x_fuse": 2.66,
+    "plug_x_fuse": 3.95,
+    "wing_dent_N": 777,
+    "first_gives_N": 570,
+    "part": "arm (kit)",
+    "wing_dent_x_first": 1.36
+   },
+   "corner": {
+    "per_tooth_F_at_300N": 115,
+    "tooth_gives_N": 1143,
+    "tooth_x_fuse": 3.29,
+    "catch_x_fuse": 2.04,
+    "plug_x_fuse": 2.68,
+    "wing_dent_N": 583,
+    "first_gives_N": 348,
+    "part": "tenon fuse (kit)",
+    "wing_dent_x_first": 1.68
+   }
+  },
+  "p 3.5 hz 10.0 Lt 8.0 mu 0.2": {
+   "lean": {
+    "per_tooth_F_at_300N": 79,
+    "tooth_gives_N": 1664,
+    "tooth_x_fuse": 4.78,
+    "catch_x_fuse": 2.67,
+    "plug_x_fuse": 3.95,
+    "wing_dent_N": 779,
+    "first_gives_N": 570,
+    "part": "arm (kit)",
+    "wing_dent_x_first": 1.37
+   },
+   "corner": {
+    "per_tooth_F_at_300N": 114,
+    "tooth_gives_N": 1154,
+    "tooth_x_fuse": 3.32,
+    "catch_x_fuse": 2.04,
+    "plug_x_fuse": 2.68,
+    "wing_dent_N": 585,
+    "first_gives_N": 348,
+    "part": "tenon fuse (kit)",
+    "wing_dent_x_first": 1.68
+   }
+  },
+  "p 3.5 hz 10.0 Lt 8.0 mu 0.3": {
+   "lean": {
+    "per_tooth_F_at_300N": 79,
+    "tooth_gives_N": 1671,
+    "tooth_x_fuse": 4.8,
+    "catch_x_fuse": 2.68,
+    "plug_x_fuse": 3.95,
+    "wing_dent_N": 781,
+    "first_gives_N": 570,
+    "part": "arm (kit)",
+    "wing_dent_x_first": 1.37
+   },
+   "corner": {
+    "per_tooth_F_at_300N": 113,
+    "tooth_gives_N": 1157,
+    "tooth_x_fuse": 3.33,
+    "catch_x_fuse": 2.05,
+    "plug_x_fuse": 2.68,
+    "wing_dent_N": 586,
+    "first_gives_N": 348,
+    "part": "tenon fuse (kit)",
+    "wing_dent_x_first": 1.68
+   }
+  }
+ }
+}
