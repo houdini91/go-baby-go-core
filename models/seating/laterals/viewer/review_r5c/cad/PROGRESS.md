@@ -254,3 +254,14 @@ NEXT, in order:
   an original inner-face feature. outer 4.01 (d 21.4 t -9.7 z 265.9) = pin-hole countersink to the front face (pin rule >= 3).
   roof 5.82 (d 12 t -8 z 302.9, ray -t to the front face above the mouth top). floor 21.67, rear 7.62. Webs: cavity by
   createdBy came back empty -> re-done by geometry (non-original faces in the socket box). Run 2 started.
+- RUN 2 (both sides): inner by z (min per 10 mm band): 220: 2.11 | 230: 6.37 | 250: 2.23 | 260: 32.5 (ray through the hole) |
+  270: 6.48 | 280: 6.51. Both W2 M5 counterbores (z 227.8 and z 260.7, R7.5, from the CHILD side) leave 2.1-2.2 webs, and their
+  Ø5.3 holes (cyl r2.65) reach the socket (cavity distance 0). gen_r5.py calls them "the dead M5 clamp bolt(s)" (old mount).
+  -> REAL problem, not fixable without touching the inner face / the 4.0 shift / the bulge -> owner decision (see report).
+  outer ex-pins 6.98 (d 19.6 t -10.8 z 214.2); pin-hole wall to the front face 4.01 (d 21.4 t -9.7 z 265.9; pin rule >= 3);
+  roof 5.82 (d 12 t -8 z 302.9, front wall just above the mouth top); floor 21.67; rear 7.62.
+  Webs (exact evDistance, cavity = 41 non-original faces in the socket box): S1 11.24 (socket rear corner d 3.6 t 10.3 z 220.3
+  -> S1 at d -4.7 t 17.8 z 220.2) PASS; S2 31.4; hole column 61.0; z186 hole 16.19 (cavity d 13.5 t -11.3 z 200.2).
+  D1 (original edges excluded): 90 edges >= 10 deg per side: teeth/boss convex + junction edges, catch-notch edges (z 206-210),
+  socket back-end loop (t 10.3, L 182), roof/mouth-top edges (t -8, z 300-304), M5-hole break-through edges (d 2.1).
+  -> FS: D1 rounds pass (all those edges, R2 -> R1.5, countersink edges excluded = covered by the DIN 7991 head/cap). Run 3.

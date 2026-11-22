@@ -1227,11 +1227,16 @@ function webChecks(context is Context, built is Query, orig is Query, sx is numb
     for (var i = 0; i < min(8, size(cl)); i += 1) out = out ~ " (" ~ cl[i].s ~ ")";
     return out;
 }
-// D1 audit: edges of the built wing in the change zone (S d' > -1.5, t' < 37, z 195..345) whose dihedral is >= 10 deg after
-// all rounds (a rounded edge leaves only tangent seams), minus the edges lying on the ORIGINAL wing's edges (untouched).
-function sharpAudit(context is Context, built is Query, orig is Query, sx is number) returns string
+// D1: edges of the built wing in the change zone (S d' > -1.5, t' < 37, z 195..345) with a dihedral >= 10 deg, minus the
+// edges lying on the ORIGINAL wing's edges (untouched) and the pin countersink edges on the outer face (filled by the DIN 7991
+// head / flush cap). Returns { "edges", "csk", "onOrig", "tot" }.
+function isCskPt(q is array) returns boolean
 {
-    var n = 0;  var where = "";  var tot = 0;  var onOrig = 0;
+    return q[0] > XD[1] + XCLR + 1.0 && abs(q[1] - PIN_T) < 7 && (abs(q[2] - PIN_Z[0]) < 7 || abs(q[2] - PIN_Z[1]) < 7);
+}
+function sharpEdges(context is Context, built is Query, orig is Query, sx is number) returns map
+{
+    var out = [];  var tot = 0;  var onOrig = 0;  var csk = 0;
     const oe = qOwnedByBody(orig, EntityType.EDGE);
     for (var e in evaluateQuery(context, qOwnedByBody(built, EntityType.EDGE)))
     {
@@ -1242,14 +1247,25 @@ function sharpAudit(context is Context, built is Query, orig is Query, sx is num
         tot += 1;
         if (evDistance(context, { "side0" : oe, "side1" : tl.origin }).distance < 1e-4 * millimeter) { onOrig += 1;  continue; }
         var a = 0;  try silent { a = edgeDihedral(context, e); }
-        if (a >= 10)
-        {
-            n += 1;
-            var cv = "?";  try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX ? "vex" : "cav"; }
-            if (n <= 120) where = where ~ " (" ~ r1(q[0]) ~ " " ~ r1(q[1]) ~ " " ~ r1(q[2]) ~ " " ~ round(a) ~ cv ~ " " ~ r1(evLength(context, { "entities" : e }) / millimeter) ~ ")";
-        }
+        if (a < 10) continue;
+        if (isCskPt(q)) { csk += 1;  continue; }
+        out = append(out, e);
     }
-    return tot ~ " edges in the zone, " ~ onOrig ~ " on original edges, " ~ n ~ " others with dihedral >= 10:" ~ where;
+    return { "edges" : out, "csk" : csk, "onOrig" : onOrig, "tot" : tot };
+}
+function sharpAudit(context is Context, built is Query, orig is Query, sx is number) returns string
+{
+    const r = sharpEdges(context, built, orig, sx);
+    var where = "";  var n = 0;
+    for (var e in r.edges)
+    {
+        n += 1;
+        if (n > 60) break;
+        const q = sP(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin, sx);
+        var cv = "?";  try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX ? "vex" : "cav"; }
+        where = where ~ " (" ~ r1(q[0]) ~ " " ~ r1(q[1]) ~ " " ~ r1(q[2]) ~ " " ~ round(edgeDihedral(context, e)) ~ cv ~ " " ~ r1(evLength(context, { "entities" : e }) / millimeter) ~ ")";
+    }
+    return r.tot ~ " edges in the zone, " ~ r.onOrig ~ " on original edges, " ~ r.csk ~ " countersink edges (covered by the DIN 7991 head/cap), " ~ size(r.edges) ~ " others with dihedral >= 10:" ~ where;
 }
 // keep the edges whose dihedral is >= 10 deg; the others are seams (not edges): recorded with their angle, not rounded
 function realEdges(context is Context, edges is array, what is string, sx is number) returns array
@@ -2103,7 +2119,6 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             const hit = evaluateQuery(context, qContainsPoint(qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), pw));
             if (size(hit) != 1) throw regenError("Side Pad Wing X: could not find the " ~ (s > 0 ? "left" : "right") ~ " wing (found " ~ size(hit) ~ " bodies)");
             const wing = hit[0];
-            const orig = (definition.d3b || definition.d5) ? copyOf(context, sid + "orig", wing) : qNothing();
             var src = wing;
             if (s < 0)
             {
@@ -2112,6 +2127,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             }
             const dbg = definition.stop != XStop.FULL && definition.stop != XStop.LEFTFULL;
             if (definition.stop != XStop.FULL && s < 0) continue;
+            const orig = copyOf(context, sid + "orig", wing);   // D1 rounds skip the original edges; checks compare against it
             var t = {};
             try { t = wingX(context, sid + "x", src); }
             catch (e) { throw regenError("Side Pad Wing X failed at " ~ stageOf(context) ~ ": " ~ toString(e)); }
@@ -2126,6 +2142,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 for (var b in evaluateQuery(context, qBodyType(t.bulge, BodyType.SOLID))) vol = vol ~ r1(evVolume(context, { "entities" : b }) / millimeter ^ 3) ~ " ";
                 name(context, t.bulge, "DEBUG bulge loft");  name(context, t.socket, "DEBUG socket tool");  name(context, t.inserts, "DEBUG inserts");  name(context, t.notch, "DEBUG notch");
                 var bd = "";  try silent { bd = getVariable(context, "gbgBulge"); }
+                opDeleteBodies(context, sid + "origd", { "entities" : orig });
                 reportFeatureInfo(context, id, "DEBUG: bulge loft volumes " ~ vol ~ "; socket bodies " ~ size(evaluateQuery(context, qBodyType(t.socket, BodyType.SOLID))) ~ " | " ~ bd);
                 return;
             }
@@ -2165,6 +2182,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
             if (dbg)
             {
                 for (var k = nSteps; k < size(steps); k += 1) opDeleteBodies(context, sid + ("dleft" ~ k), { "entities" : steps[k][1] });
+                opDeleteBodies(context, sid + "origd", { "entities" : orig });
                 reportFeatureInfo(context, id, "DEBUG stopped after " ~ steps[nSteps - 1][0] ~ ": wing volume " ~ r1(evVolume(context, { "entities" : wq }) / millimeter ^ 3));
                 return;
             }
@@ -2193,6 +2211,11 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 const pr = size(pe2) > 0 ? roundEdgesR(context, sid + "pine", pe2, sideL(s) ~ " pin hole edges (socket side)", s, [1.5]) : 0;
 
                 info = info ~ sideL(s) ~ ": pin hole edges R" ~ pr ~ "; ";
+                // D1: every remaining edge >= 10 deg in the change zone (teeth, bosses, catch notch, socket corners) rounded R1.5+
+                stage(context, "D1 rounds");
+                const sh = sharpEdges(context, w2[0], orig, s);
+                const d1r = size(sh.edges) > 0 ? roundEdgesR(context, sid + "d1r", sh.edges, sideL(s) ~ " D1 rounds", s, [2.0, 1.5]) : 0;
+                info = info ~ sideL(s) ~ ": D1 rounds " ~ size(sh.edges) ~ " edges R" ~ d1r ~ " (" ~ sh.csk ~ " countersink edges left for the DIN 7991 head/cap); ";
                 if (definition.d3b || definition.d5)
                 {
                     stage(context, "checks");
@@ -2206,8 +2229,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                     info = info ~ sideL(s) ~ " " ~ webChecks(context, w2[0], orig, s) ~ "; ";
                     const wb = evBox3d(context, { "topology" : w2[0] });
                     info = info ~ sideL(s) ~ " wing |x| max " ~ r1(max(abs(wb.minCorner[0]), abs(wb.maxCorner[0])) / millimeter) ~ "; ";
-                    opDeleteBodies(context, sid + "origd", { "entities" : orig });
                 }
+                opDeleteBodies(context, sid + "origd", { "entities" : orig });
                 stage(context, "name");
                 name(context, w2[0], (s > 0 ? "left_wing" : "right_wing") ~ " (reprint GBG-SP-WG-" ~ sideL(s) ~ "-r5c)");
                 info = info ~ sideL(s) ~ ": lip = loft R" ~ LIP_R ~ "; mouth edges " ~ size(lip0) ~ " (" ~ size(lip) ~ " real, R" ~ lr2 ~ "); ";
