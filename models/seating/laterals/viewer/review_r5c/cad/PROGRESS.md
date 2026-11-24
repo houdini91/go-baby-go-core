@@ -1120,3 +1120,12 @@ scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert in
 - B3 investigation (local, on the 94c2 STLs): l15/notch_sec.py (sections, l15/notch_sec_94c2.png), l15/floor_env.py, l15/release_sweep.py,
   l15/notch_limit.py, l15/xb15_strength.py -> see the B3 block below (written when closed).
 - SCRATCH: Feature Studio 'SCRATCH lane15' e 9d613a1f088f7317cac39a04 (fs15 = FS1 + ROOF_ANG 46, l15/patch_roof46.py): 2 specs.
+- SCRATCH Part Studio 'SCRATCH lane15' e 1e0bc220d3c8b9d3f789dbff (REST copy of PS1; its FS1 kit + wing X deleted IN THE COPY;
+  wing X + kit re-inserted from the scratch FS, suppressed, then unsuppressed by REST: wing 80 s INFO; kit ~38-56 s WARNING).
+  REST notes: GET /features still 429; POST /features works in the legacy {feature:{type:134,typeName:'BTMFeature',message:{...}}}
+  format with namespace e<fs>::m<ELEMENT microversion> (not the document microversion); copy = POST /api/elements/copyelement/
+  <did>/workspace/<wid>; rename = POST /api/metadata/d/w/e {properties:[{propertyId of 'Name', value}]}.
+- Scratch results: roof main flanks 44.9 -> 46.0 (l15/roof_main_94c2_vs_scr15.log); coupon 17 parts exported (cad/stl/coupon,
+  git-ignored); kit L D0 + T0 / T8A / T15A / T15B with flush caps: message only 'tenon end round'; caps exported; E2 D0 FAIL
+  (l15/e2_depth.log: the pad-screw nut pockets end 0.05 from the tenon-tip step at D0 T0).
+- FS1 PUSH (fs15 = git d7b253e FS, cmp-identical to the scratch-built file): featurespecs 2; PS1 regen running.
