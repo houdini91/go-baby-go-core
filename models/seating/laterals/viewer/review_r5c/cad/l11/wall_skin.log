@@ -1,4 +1,4 @@
-carrier tris in box 503 outer skin in box 82 inner near 785
-min wall skin -> carrier cavity 1.32 at [152.98  64.17 246.79]
-min skin -> button at full press 1.59 at [152.98  64.17 246.79]
+carrier tris in box 501 outer skin in box 82 inner near 775
+min wall skin -> carrier cavity 1.31 at [153.09  63.89 244.64]
+min skin -> button at full press 1.58 at [152.95  64.35 248.35]
 EXIT=0

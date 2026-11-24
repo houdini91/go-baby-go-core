@@ -775,3 +775,10 @@ cad/l11/, "ASSEMBLY READY", (5) wobble bands 0.15/side, (6) carbon skin + 8 carr
     is cut again on its own after the KB cut (id "bsb").
   * wall to the lobe's child skin near x 151 (l11/wall_skin.py, x <= 154.8): 1.18 on b175e096 -> 'as' d' min 3.95 -> 4.1 and
     jaw clip 6.99 -> 7.14 (pending). Baseline 18362330 (lane 10): 1.03 (the old 'as' box).
+- STEP 1 DONE on Part Studio mv b897958d617925272ca1a2d3 (kit WARNING = only the known 'tenon end round'; export 53 parts):
+  l11/captive_check.log: static 0 everywhere (sleeve^carrier 0.001 = contact); insertion of arm + button along x 0 to 8 mm;
+  press 25/50/75/100 % 0 (button^carrier 0.010 at 100 % = the full-press stop face); 1.5 deg past rest 0, 3 deg 0.073 (the
+  stop wall works). l11/insert_check.log: straight insertion (beta 0) 0.000 over s 0..16. l11/wall_skin.log: skin wall near
+  x 151 = 1.31 (>= 1.2; lane 10 baseline 1.03), button at full press 1.58 from the skin. l11/parentface.log: parent face ONE
+  region (1468 mm2). l11/pulloff_jaw.log (python3 stdlib): pull-off 59 N nominal / 50 N with every section 0.1 smaller
+  (weakest: lug bearing, then arm bar at the hub); target >= 40.
