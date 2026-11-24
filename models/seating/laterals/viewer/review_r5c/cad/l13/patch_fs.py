@@ -116,6 +116,7 @@ function lipRing13(context is Context, id is Id, wing is Query) returns Query
         }
         ringStep = "done";''')
     rep('''qUnion([qCreatedBy(id + "lr", EntityType.BODY), qCreatedBy(id + "lrc", EntityType.BODY), qCreatedBy(id + "lrx", EntityType.BODY)])''', '''qUnion([qCreatedBy(id + "lr", EntityType.BODY), qCreatedBy(id + "lrc", EntityType.BODY), qCreatedBy(id + "lrx", EntityType.BODY), qCreatedBy(id + "lrtc", EntityType.BODY)])''')
+exec(open(__file__.replace('patch_fs.py', 'patch_carrierset.py')).read())
 if not RING:
     # lane 13: the lip ring is a DEVIATION (two bounded tries failed, see PROGRESS): remove lane 12's lofted ring (its data, its
     # function and its always-failing guarded call) so the kit builds without that warning; the collar keeps the old rear plane.
