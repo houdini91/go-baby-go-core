@@ -1106,3 +1106,14 @@ apply minutes later: insert features SUPPRESSED (1 s) and unsuppress in the UI; 
 session (Retry-After 40447 s); feature ids from the UI DOM (div.os-list-item[feature-id]); (c) a studio holding wing + kit + coupon
 + 8 carriers fails to regenerate (0 parts): one carrier set per tab; (d) /documenthistory = last 50 entries only; (e) exports:
 POST .../translations {formatName STL, grouping false, partIds} -> /api/translations/<id> -> /documents/d/<d>/externaldata/<fid>.
+
+## Session 16 (CAD lane 15) 2026-11-24 -- catch-notch strength fix + the last ACCEPTANCE lines
+Lane 15 started (base c03b8f7, Part Studio 1 mv 94c222af). Order (lane 15 brief): (1) B3 notch front wall vertical over the full
+3.0 catch drop (scratch first), re-run B3 (wing >= 1.3x, catch >= 2.0x), release lift 3.36 > drop + gap, insertion sweep 0;
+(2) roof flanks >= 45.0 (t'-lean compensated); (3) coupon STLs (F3) + pin caps; (4) D2 pinch; (5) D7 pad-top vs armpit H1-H6;
+(6) D9 status; (7) E2 depth pieces / tilt feet, D0 @15 margin >= 2; (8) F7 docs; (9) F11 test plan; (10) final export, l12/checks.sh,
+assembly in the browser, shots cad/l15/, ASSEMBLY READY; (11) ACCEPTANCE every line. Lead decisions: HI nose fuller accepted
+(confirm clear of child zone, |x| <= 165); stray tabs left; NO Onshape version save.
+HARD RULE: experiments only in 'SCRATCH lane15' Feature Studio + Part Studio (deleted at the end); FS1 only gets code built in
+scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
+- started; progress section written first.
