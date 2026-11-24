@@ -42,7 +42,7 @@ for a, b in itertools.combinations(keys, 2):
                      note=deliberate(a, b, v)))
 print(f'[{time.time() - t0:.0f}s] pairs done: {len(rows)}', flush=True)
 # ---- exposure of parts that should be hidden (left side only; the right is its mirror)
-HIDDEN = ('carbon pin', 'release rod', 'spring', 'catch', 'nut M5', 'foam')
+HIDDEN = ('carbon pin', 'release rod', 'release shaft', 'spring', 'catch', 'nut M5', 'foam')
 scene = trimesh.util.concatenate([P[n]['tm'] for n in keys if P[n]['side'] in ('L', 'C')])
 from trimesh.ray.ray_triangle import RayMeshIntersector
 DIRS = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]] + [[a, b, c] for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)], float)

@@ -253,7 +253,9 @@ function tdHole(context is Context, id is Id, p0 is Vector, p1 is Vector, r is n
     opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : ax, "endBound" : BoundingType.BLIND, "endDepth" : norm(p1 - p0) * millimeter });
     opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
 }
-function hexPrism(context is Context, id is Id, c is Vector, nIn is Vector, af is number, h is number)
+function hexPrism(context is Context, id is Id, c is Vector, nIn is Vector, af is number, h is number) { hexPrismR(context, id, c, nIn, af, h, 0); }
+// rot 30: flats (not corners) face +-xd (lane 9: the z222 nut, so its flat faces the catch pocket)
+function hexPrismR(context is Context, id is Id, c is Vector, nIn is Vector, af is number, h is number, rot is number)
 {
     const n = normalize(nIn);
     const rv = af / sqrt(3);
@@ -261,20 +263,21 @@ function hexPrism(context is Context, id is Id, c is Vector, nIn is Vector, af i
     if (norm(xd) < 0.3) xd = vector(1, 0, 0);
     const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane((c - n * (h / 2)) * millimeter, n, normalize(xd)) });
     var pts = [];
-    for (var k = 0; k < 6; k += 1) pts = append(pts, vector(rv * cos((k * 60) * degree), rv * sin((k * 60) * degree)) * millimeter);
+    for (var k = 0; k < 6; k += 1) pts = append(pts, vector(rv * cos((k * 60 + rot) * degree), rv * sin((k * 60 + rot) * degree)) * millimeter);
     for (var k = 0; k < 6; k += 1) skLineSegment(sk, "h" ~ k, { "start" : pts[k], "end" : pts[(k + 1) % 6] });
     skSolve(sk);
     opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : n, "endBound" : BoundingType.BLIND, "endDepth" : h * millimeter });
     opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
 }
 // hex pocket tool with 2 crush ribs (r 0.3, NUT_RIB into the pocket) on the flats facing +-yd
-function hexRibs(context is Context, id is Id, c is Vector, nIn is Vector, af is number, h is number)
+function hexRibs(context is Context, id is Id, c is Vector, nIn is Vector, af is number, h is number) { hexRibsR(context, id, c, nIn, af, h, 0); }
+function hexRibsR(context is Context, id is Id, c is Vector, nIn is Vector, af is number, h is number, rot is number)
 {
-    hexPrism(context, id, c, nIn, af, h);
+    hexPrismR(context, id, c, nIn, af, h, rot);
     const n = normalize(nIn);
     var xd = cross(n, vector(0, 0, 1));
     if (norm(xd) < 0.3) xd = vector(1, 0, 0);
-    const yd = cross(n, normalize(xd));
+    const yd = rot == 0 ? cross(n, normalize(xd)) : normalize(xd);
     for (var k in [-1, 1])
         cylAx(context, id + ("rb" ~ (k + 1)), c - n * (h / 2 + 0.5) + yd * k * (af / 2 + 0.3 - NUT_RIB), c + n * (h / 2 + 0.5) + yd * k * (af / 2 + 0.3 - NUT_RIB), 0.3);
     opBoolean(context, id + "rbc", { "tools" : qUnion([solids(context, id + "rb0"), solids(context, id + "rb2")]), "targets" : solids(context, id + "ex"), "operationType" : BooleanOperationType.SUBTRACTION });
@@ -1877,7 +1880,7 @@ const TRAVEL = 3.5;                                             // button = rod 
 const ROD = [11.0, 214.5, 2.0, -30.5, 4.5];                      // rod: d', z, r, front end t', tip t' (z 214.5: 2.3 of plug floor below)
 const CATCH_Z = [207.0, 218.5];                                 // catch block z at the lock (3.0 below the plug floor)
 const SPR = [6.0, 0.6, 16.0, 1.18];  const SPR_R = 3.25;  const CATCH_SPR_L = 14.7;   // the ONE spring: OD 6 x 0.6, free 16, k 1.18; catch spring installed 14.7 -> 1.53 N at rest (lane 8)
-const RET_Z = [246.0, 258.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
+const RET_Z = [246.0, 257.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
 const SF_ON = true;  const SF_R = 5.6;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
 const PIN_T = -3.2;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
@@ -2058,7 +2061,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         stage(context, "pin " ~ i ~ " face d' " ~ r1(d) ~ ", nut h " ~ r1(nd + NUT_T + 0.2 - (XD[0] - 2.0)));
         // lane 9: hole + nut pocket on the TRUE pin axis (world, PW / pinAxis), not sheared (the sheared pocket tilted the nut)
         cylAx(context, id + ("pn" ~ i) + "h", PW(nd + 3.5, PIN_Z[i]), PW(XD[1] + 1.0, PIN_Z[i]), M5_CLEAR / 2);
-        hexRibs(context, id + ("pn" ~ i) + "n", vector(0, 0, 0) + PW((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_Z[i]), pinAxis(1), M5_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0));
+        hexRibsR(context, id + ("pn" ~ i) + "n", vector(0, 0, 0) + PW((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_Z[i]), pinAxis(1), M5_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0), i == 0 ? 30 : 0);   // z222: flat toward the catch pocket (>= 0.8)
     }
     stage(context, "carrier: pegs");
     // pegs in the return spring pockets (the spring's end coil screws on: captive)
@@ -2230,8 +2233,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     tipBox(context, KB + "as", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.4, tArm - 2.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
     opTransform(context, KB + "sh", { "bodies" : solids(context, KB), "transform" : shearS() });
     const NB = id + "nb";
-    tipBox(context, NB + "g", SHAFT[0] - 2.9 - NOSE_G, 30.0, NOSE_T[0] - 5.0, tArm + 2.0 + NOSE_G, SHAFT[1] - 3.0 - NOSE_G, zEnd + 2.6 + NOSE_G);
-    tipBox(context, NB + "e", SHAFT[0] - 2.9, 30.0, NOSE_T[0] - 5.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
+    tipBox(context, NB + "g", SHAFT[0] - 2.9 - NOSE_G, dTip + ARM_B[3] + 0.9 + NOSE_G, NOSE_T[0] - 5.0, tArm + 2.0 + NOSE_G, SHAFT[1] - 3.0 - NOSE_G, zEnd + 2.6 + NOSE_G);
+    tipBox(context, NB + "e", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.9, NOSE_T[0] - 5.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
     opTransform(context, NB + "sh", { "bodies" : qUnion([solids(context, NB + "g"), solids(context, NB + "e")]), "transform" : shearS() });
     // nose plug = the carrier inside the channel (exact box), carrier cut by the box + NOSE_G
     const nose = copyOf(context, NB + "cp", body);
@@ -2314,7 +2317,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         fCone(context, id + ("sh" ~ i), { "bottomCenter" : PW(d - 2.7, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.5 * millimeter, "topRadius" : 4.95 * millimeter });
         cylAx(context, id + ("ss" ~ i), PW(nd, z), PW(d - 2.6, z), 2.5);
         opBoolean(context, id + ("su" ~ i), { "tools" : qUnion([solids(context, id + ("sh" ~ i)), solids(context, id + ("ss" ~ i))]), "operationType" : BooleanOperationType.UNION });
-        hexPrism(context, id + ("nt" ~ i), vector(0, 0, 0) + PW(nd + NUT_T / 2, z), pinAxis(1), M5_NUT_AF, NUT_T);
+        hexPrismR(context, id + ("nt" ~ i), vector(0, 0, 0) + PW(nd + NUT_T / 2, z), pinAxis(1), M5_NUT_AF, NUT_T, i == 0 ? 30 : 0);
         cylAx(context, id + ("nh" ~ i), PW(nd - 1, z), PW(nd + NUT_T + 1, z), 2.5);
         opBoolean(context, id + ("nx" ~ i), { "tools" : solids(context, id + ("nh" ~ i)), "targets" : solids(context, id + ("nt" ~ i)), "operationType" : BooleanOperationType.SUBTRACTION });
         fCone(context, id + ("ck" ~ i), { "bottomCenter" : PW(d - CSK_H, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });
