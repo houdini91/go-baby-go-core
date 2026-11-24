@@ -449,3 +449,27 @@ Old tabs on this branch renamed '(r5, outdated) ...' (assembly, all parts, kit p
   deliberate), x depth piece; button x tell sleeve. Carbon pins / foam / cover / pad: no interference listed.
 - Found + fixed: rod t' -26.2..-23.3 ran through solid collar (plug channel started at PLUG_T0-1, button foot channel ended
   at -26.2) -> Ø4.4 bore added through the collar front.
+- In-feature clash pass (CLASH_REPORT) made the kit regen run > 12 min (REST features GET timed out) -> switched OFF and
+  pushed. Do the exact clash volumes LOCALLY from the STLs (pairs listed above) -- never in Onshape.
+
+## HANDOFF (session 8 end, lane 7) -- read this first
+State: git laterals-r5c-x HEAD = Feature Studio 1 (REST push, raw XSRF cookie). Part Studio 1: wing INFO, kit WARNING
+(lane-6 geometry + review appearances + rod bore through the collar front). Work from a tab on a plain /api/... JSON URL
+(the Feature Studio tab froze while a regen ran); long REST calls must run in the background (window var + poll), the
+Chrome CDP call limit is 45 s. A regen takes 2-4 min (wing changes ~3 min, kit ~2 min).
+Clearance (owner 2): NOT fixed. Three exact routes fail in Onshape (box offset, collar-face offset, separate copies); the
+fallback (5 shifted copies, united) is still used -> stepped collar faces, arm root 5/25 + collar round 13/32 edges without
+R1.5 (right side). Recommended next: build the collar as ONE loft whose inner surface is a parametric envelope (socket-mouth
+stadium + lip + 0.25) so no boolean with the wing is needed; pod lofted out of it (depends on the button decision).
+Pin crescents (owner 3): spot-face code is in (SF_ON=false). Measured: the bulge falls 3.1-3.2 mm across the R6 circle
+round each pin axis -> a flat land normal to the axis is 2.4 deep (wall under the countersink 2.8 vs 5.2 now). Owner must
+choose: (a) recessed land 2.4 deep (full circle, thinner wall), (b) a small raised faired boss so the land is flush on the
+high side, (c) keep the countersink but blend its rim with a variable R into the bulge (no full circle).
+Interferences (owner 1): pair list above (evCollision); volumes NOT measured in Onshape (REST eval with ops = 500 timeout).
+Fixed: rod through the collar front. Deliberate: spring end coils on the pegs, M5 nut crush ribs. To check locally from
+STLs: wing x carrier (131 face pairs: plug in socket / lip seat / teeth), wing x catch (catch in the notch), wing x return
+springs (0.02 short of XT_END + XCLR?), wing x M5 heads (kit pinFace = mean of rays z +-6.5 on a convex bulge -> head may
+sit 0.x deep in the countersink: next fix = seat from the cone, ray at r 4.0 inside the countersink + 1.2), carrier x depth
+piece (tenon), button x tell sleeve.
+Coupling / channel (lead 1-2): paused by the owner (button placement may change). Design notes in this session's entries.
+Carriers (lead 4): not started.
