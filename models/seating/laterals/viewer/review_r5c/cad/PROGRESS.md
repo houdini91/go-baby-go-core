@@ -375,3 +375,7 @@ spot, tooth embedded bottom, notch top, pin countersink (positions from the run-
 - HEAD FS pushed (200). Kit feature inserted by REST: 'GbG Side Pad X kit (r5c) 1' (Faju3zgg6Og3cOz_1), both sides LONG/LOW/
   LOWER/D1/T0, pins PINS (all params must be given, else ERROR). Kit build failures now go to variable gbgKitErr + warning
   (readable via POST .../featurescript getVariable) instead of throwing.
+- 07:50 kit debug: (1) pinFace() ray along d' went down the already drilled pin hole and hit the socket's inner wall (d' 2.2,
+  nut pocket h -14 -> EXTRUDE_FAILED) -> mean of two rays at z +-6.5; (2) tzPrismF drops duplicate points; (3) name/paint and
+  pin/cap delete tolerate empty queries (recorded as warnings); whole build carrier..rod+catch now passes. Loop per change
+  ~3 min (wing regen dominates).

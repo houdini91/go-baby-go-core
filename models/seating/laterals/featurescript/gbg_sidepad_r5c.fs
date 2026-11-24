@@ -327,8 +327,17 @@ function stage(context is Context, st is string)
     setVariable(context, "gbgStage", prev ~ " | " ~ st);
 }
 function stageOf(context is Context) returns string { var st = "?"; try silent { st = getVariable(context, "gbgStage"); } return st; }
-function name(context is Context, q is Query, n is string) { setProperty(context, { "entities" : q, "propertyType" : PropertyType.NAME, "value" : n }); }
-function paint(context is Context, q is Query, c is Color) { setProperty(context, { "entities" : q, "propertyType" : PropertyType.APPEARANCE, "value" : c }); }
+// name / paint: a query that resolves to nothing is recorded (gbgSkipped -> feature warning), never a hard failure
+function name(context is Context, q is Query, n is string)
+{
+    if (size(evaluateQuery(context, q)) == 0) { warn(context, "part to name not found: " ~ n); return; }
+    setProperty(context, { "entities" : q, "propertyType" : PropertyType.NAME, "value" : n });
+}
+function paint(context is Context, q is Query, c is Color)
+{
+    if (size(evaluateQuery(context, q)) == 0) { warn(context, "part to paint not found"); return; }
+    setProperty(context, { "entities" : q, "propertyType" : PropertyType.APPEARANCE, "value" : c });
+}
 
 // ---------------- smooth geometry (lines + tangent arcs, splines, ONE loft) ----------------
 function rrProfile(context is Context, id is Id, c is Vector, nIn is Vector, w is number, h is number, r is number, hint) returns Query
@@ -783,8 +792,11 @@ function sweptPoly(poly is array, poses is array, fwd is boolean, dt is number) 
     return out;
 }
 // (t', z) polygon (S-as-F, unsheared) extruded along d' from d0 to d1
-function tzPrismF(context is Context, id is Id, pts is array, d0 is number, d1 is number)
+function tzPrismF(context is Context, id is Id, pts0 is array, d0 is number, d1 is number)
 {
+    var pts = [];                                               // drop (near-)duplicate points: zero-length segments fail the sketch
+    for (var v in pts0) if (size(pts) == 0 || abs(v[0] - pts[size(pts) - 1][0]) + abs(v[1] - pts[size(pts) - 1][1]) > 1e-3) pts = append(pts, v);
+    if (size(pts) > 3 && abs(pts[0][0] - pts[size(pts) - 1][0]) + abs(pts[0][1] - pts[size(pts) - 1][1]) <= 1e-3) pts = resize(pts, size(pts) - 1);
     const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(Q(d0, 0, 0) * millimeter, dirD(), dirT()) });
     for (var i = 0; i < size(pts); i += 1)
     {
@@ -1853,9 +1865,12 @@ function grownWing(context is Context, id is Id, wing is Query, g is number) ret
 // the outer face of the wing (S d') at the pin (t' PIN_T, z)
 function pinFace(context is Context, wing is Query, z is number) returns number
 {
-    const h = rayS(context, wing, 60.0, PIN_T, z, -1, 0);
-    if (h == undefined) throw regenError("Side pad X: wing outer face not found at the pin z " ~ z);
-    return h[0];
+    // the pin hole is already drilled: a ray down its axis would hit the socket's inner wall -> mean of two rays 6.5 above /
+    // below the hole (outside the countersink R5.2)
+    const h0 = rayS(context, wing, 60.0, PIN_T, z - 6.5, -1, 0);
+    const h1 = rayS(context, wing, 60.0, PIN_T, z + 6.5, -1, 0);
+    if (h0 == undefined || h1 == undefined) throw regenError("Side pad X: wing outer face not found at the pin z " ~ z);
+    return (h0[0] + h1[0]) / 2;
 }
 // teardrop (point down) polygon (t', z) of radius r at (t, z)
 function tearPoly(t is number, z is number, r is number) returns array
@@ -1889,20 +1904,24 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     const poses = finePoses();
     const gp = sweptPoly(tearPoly(BOSS[0], BOSS[1], BOSS[2] + BOSS_CLR), poses, false, 0.5);
     const hB = sockHW(BOSS[0]);
+    stage(context, "carrier: cam grooves");
     tzPrismF(context, K + "gi", gp, XD[0] - 3.0, XDC - hB + BOSS[3] + BOSS_CLR);
     tzPrismF(context, K + "go", gp, XDC + hB - BOSS[3] - BOSS_CLR, XD[1] + 3.0);
     // tooth recesses: the side teeth + TOOTH_CLR swept through the motion
     const tq = [[TOOTH[0] - TOOTH_CLR, TOOTH[2] - TOOTH_CLR], [TOOTH[1] + TOOTH_CLR, TOOTH[2] - TOOTH_CLR], [TOOTH[1] + TOOTH_CLR, TOOTH[3] + TOOTH_CLR], [TOOTH[0] - TOOTH_CLR, TOOTH[3] + TOOTH_CLR]];
     const rp = sweptPoly(tq, poses, false, 0.5);
     const hT = sockHW(TOOTH[1]);
+    stage(context, "carrier: tooth recesses");
     tzPrismF(context, K + "ri", rp, XD[0] - 3.0, XDC - hT + TOOTH[4] + TOOTH_CLR);
     tzPrismF(context, K + "ro", rp, XDC + hT - TOOTH[4] - TOOTH_CLR, XD[1] + 3.0);
     // catch pocket (+ lift), catch spring pocket, rod channel, return spring pockets
     const tc = (CATCH[2] + CATCH[3]) / 2;
+    stage(context, "carrier: pockets");
     tipBox(context, K + "cp", CATCH[0] - 0.2, CATCH[1] + 0.2, CATCH[2] - 0.2, CATCH[3] + 0.2, XZ[0] - 3.0, CATCH_Z[1] + TRAVEL + 0.2);
     cylAx(context, K + "cs", Q(XDC, tc, CATCH_Z[1]), Q(XDC, tc, CATCH_Z[1] + CATCH_SPR_L), SPR_R);
     cylAx(context, K + "rc", Q(ROD[0], PLUG_T0 - 1.0, ROD[1]), Q(ROD[0], CATCH[2], ROD[1]), ROD[2] + 0.2);
     for (var i = 0; i < 2; i += 1) cylAx(context, K + ("rs" ~ i), Q(XDC, RET_T0, RET_Z[i]), Q(XDC, XT_END + 1.0, RET_Z[i]), SPR_R);
+    stage(context, "carrier: pin holes + nuts");
     // static pins: Ø5.5 through the plug's parent side, real M5 nut in a hex pocket entered from the plug's inner face
     var dO = [];
     for (var i = 0; i < 2; i += 1)
@@ -1910,9 +1929,11 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         const d = pinFace(context, wing, PIN_Z[i]);
         dO = append(dO, d);
         const nd = d - PIN_LEN;
+        stage(context, "pin " ~ i ~ " face d' " ~ r1(d) ~ ", nut h " ~ r1(nd + NUT_T + 0.2 - (XD[0] - 2.0)));
         cylAx(context, K + ("ph" ~ i), PQ(nd + 3.5, PIN_Z[i]), PQ(XD[1] + 1.0, PIN_Z[i]), M5_CLEAR / 2);
         hexRibs(context, K + ("nu" ~ i), vector(0, 0, 0) + PQ((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_Z[i]), pinAxisF(), M5_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0));
     }
+    stage(context, "carrier: pegs");
     // pegs in the return spring pockets (the spring's end coil screws on: captive)
     for (var i = 0; i < 2; i += 1) cylAx(context, id + ("peg" ~ i), Q(XDC, RET_T0 - 0.2, RET_Z[i]), Q(XDC, RET_T0 + PEG_L, RET_Z[i]), PEG_R);
     stage(context, "carrier: plug cuts");
@@ -2634,7 +2655,16 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
             const cfg = s > 0 ? { "drop" : dropOf(definition.arm), "zs" : zsOf(definition.kit), "padOff" : offOf(definition.padPos), "deg" : tiltDeg(definition.tilt), "xs" : xsOf(definition.depth) }
                               : { "drop" : dropOf(definition.rArm), "zs" : zsOf(definition.rKit), "padOff" : offOf(definition.rPadPos), "deg" : tiltDeg(definition.rTilt), "xs" : xsOf(definition.rDepth) };
             var r = {};
-            try { r = buildSideX(context, id + (s > 0 ? "L" : "R"), mergeMaps(cfg, { "s" : s, "foam" : foam, "cushion" : definition.cushion, "carbon" : definition.carbon, "engrave" : definition.engrave })); }
+            try
+            {
+                r = buildSideX(context, id + (s > 0 ? "L" : "R"), mergeMaps(cfg, { "s" : s, "foam" : foam, "cushion" : definition.cushion, "carbon" : definition.carbon, "engrave" : definition.engrave }));
+                stage(context, "name side");
+                nameSideX(context, r, foam);
+                stage(context, "pins / caps");
+                const dq = definition.pins == XPins.PINS ? qUnion(r.caps) : qUnion(concatenateArrays([r.screws, r.nuts]));
+                if (size(evaluateQuery(context, dq)) > 0) opDeleteBodies(context, id + ("dpc" ~ s), { "entities" : dq });
+                else warn(context, "pins / caps to remove not found");
+            }
             catch (e)
             {
                 const em = "Side pad X failed at " ~ stageOf(context) ~ ": " ~ toString(e);
@@ -2642,9 +2672,6 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
                 reportFeatureWarning(context, id, em);
                 return;
             }
-            nameSideX(context, r, foam);
-            if (definition.pins == XPins.PINS) opDeleteBodies(context, id + ("dc" ~ s), { "entities" : qUnion(r.caps) });
-            else opDeleteBodies(context, id + ("dp" ~ s), { "entities" : qUnion(concatenateArrays([r.screws, r.nuts])) });
             var cs = "";  try silent { cs = getVariable(context, "gbgCarrier"); }
             info = info ~ sideL(s) ~ ": pad centre z " ~ r1(r.zc) ~ ", top " ~ r1(r.zc + PAD_H / 2) ~ "; " ~ cs ~ ". ";
         }
@@ -2652,6 +2679,7 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
         try silent { msg = getVariable(context, "gbgSkipped"); }
         var w2i = "";  try silent { w2i = getVariable(context, "gbgW2info"); }
         info = w2i ~ info;
+        setVariable(context, "gbgKitInfo", "WARN[" ~ msg ~ "] INFO[" ~ info ~ "]");
         if (msg != "") reportFeatureWarning(context, id, "Finish skipped: " ~ msg ~ " |INFO| " ~ info);
         else reportFeatureInfo(context, id, info);
     }, { "side" : SidePadSide.BOTH, "arm" : SidePadArm.LONG, "kit" : SidePadKit.LOW, "padPos" : SidePadPadPos.LOWER, "depth" : SidePadDepth.D0, "tilt" : SidePadTilt.T0,
