@@ -1759,6 +1759,11 @@ export function buildCushion(context is Context, id is Id, xs is number, zc is n
     yzPrism(context, id + "fo", padOutlineYZ(zc, 0.5), xs - 80, xs + 20);
     intersectInto(context, id + "f", solids(context, id + "fo"), solids(context, id + "fs"));
     const fm = one(context, solids(context, id + "fo"), "foam");
+    // lane 8: the foam's child-face edges take the cover's INSIDE radius (they stuck out past the cover's rounded rim, 166 mm3)
+    var frim = [];
+    for (var e in evaluateQuery(context, qOwnedByBody(fm, EntityType.EDGE)))
+        if (evBox3d(context, { "topology" : e }).maxCorner[0] < (shellXi(10, xs) - foam / 2) * millimeter) frim = append(frim, e);
+    finishEdges(context, id + "fr", qUnion(frim), min(10.0, foam * 0.8 + 2) - COVER_T, "foam rim round");
     // cover: 3 mm skin over the foam face, round the edges and onto the back face up to the groove
     planStrip(context, id + "cs", xs, -foam - COVER_T, SHELL_T - GROOVE_D + 0.4, zc - PAD_H / 2 - 6, zc + PAD_H / 2 + 6);
     yzPrism(context, id + "co", padOutlineYZ(zc, -COVER_T + 0.5), xs - 80, xs + 20);
@@ -2029,6 +2034,26 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     opTransform(context, id + "pks", { "bodies" : qUnion([solids(context, K), plug, solids(context, id + "peg0"), solids(context, id + "peg1")]), "transform" : shearS() });
     opBoolean(context, id + "pkc", { "tools" : solids(context, K), "targets" : plug, "operationType" : BooleanOperationType.SUBTRACTION });
     opBoolean(context, id + "pgu", { "tools" : qUnion([plug, solids(context, id + "peg0"), solids(context, id + "peg1")]), "operationType" : BooleanOperationType.UNION });
+    // lane 8: plug side clearance at the final pose. The socket walls are not plain stadium walls everywhere (z 214-246 and
+    // 259-276 they stand 0.4-0.65 proud of XA + XCLR at t' -1..9), so the plug is cut by a crop of the wing and two copies
+    // shifted +-XCLR along d' (the plug's sides get >= XCLR to whatever wall is there; grooves / recesses only deepen).
+    stage(context, "carrier: plug side clearance");
+    {
+        const pw = copyOf(context, id + "pw", wing);
+        keepOnly(context, id + "pwk", pw, XD[0] - 3.0, XD[1] + 3.0, PLUG_T0, XT_END + 2.0, XZ[0] - 4.0, XZ[1] + 4.0, true);
+        var pq = [pw];
+        for (var i = 0; i < 2; i += 1)
+        {
+            const c = copyOf(context, id + ("pwm" ~ i), pw);
+            opTransform(context, id + ("pwt" ~ i), { "bodies" : c, "transform" : transform((i == 0 ? dirD() : -dirD()) * XCLR * millimeter) });
+            pq = append(pq, c);
+        }
+        if (!attempt(context, id + "pwc", function(sid) { opBoolean(context, sid + "c", { "tools" : qUnion(pq), "targets" : plug, "operationType" : BooleanOperationType.SUBTRACTION }); }))
+        {
+            warn(context, "plug side clearance cut failed");
+            opDeleteBodies(context, id + "pwd", { "entities" : qUnion(pq) });
+        }
+    }
 
     // ---- collar + pod (S), arm + tenon (world) ----
     stage(context, "carrier: collar");
