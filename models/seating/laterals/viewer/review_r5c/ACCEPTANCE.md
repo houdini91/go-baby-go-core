@@ -346,3 +346,4 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   Lane 15: not built.
 - [x] G4 Nothing merged. The owner reviews first.  
   **PASS** -- nothing merged.
+  Lane 15: still true (committed locally, not pushed, not merged).

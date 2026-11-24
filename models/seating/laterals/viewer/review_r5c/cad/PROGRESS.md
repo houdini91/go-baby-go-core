@@ -1142,3 +1142,29 @@ scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert in
   ASSEMBLY READY (workspace mv 02193129c178b5e6c1bf3bdf, Part Studio 1 mv ca99a695999c5664dc73a3b2).
 - CLEANUP: scratch Part Studio + Feature Studio 'SCRATCH lane15' deleted (REST 200 x2); after it 0 SCRATCH elements, Feature
   Studio 1 = 2 specs, Part Studio 1 = 53 parts. Tab closed; loopback server :4415 stopped.
+- B3 (closed as a finding, not built): the lead's option (a) cannot reach the bar. l15/notch_limit_94c2.log: the tallest vertical
+  notch front wall allowed by the insertion sweep (-0.25) and the release path of the lifted catch (-0.2) gives a mean vertical
+  bearing of 0.02 (R1.5 lip, as-built catch) / 0.60 (R1.5, no tip chamfer) / 0.66 (R0.5, as built) / 2.08 (R0.5, no chamfer,
+  short flat bottom) of the 3.0 drop; l15/xb15_strength.log: >= 1.3 x first-gives in both load cases needs ~2.85. The lip is
+  finger-reachable with the kit off (16 mm inside the open mouth), so R1.5 stays. The as-built 1.6 bearing comes from wing
+  material at the catch's ends that the lifted catch runs into on release (l15/release_sweep: 13.9 / 15.9 mm3 at lift 3.36 /
+  3.28; 0 at lift 6). Options listed in ACCEPTANCE B3 / ROUND5_PLAN 5c.10-5c.11.
+- D2 / D7 / D9 / E2 / F7 / F11 / ACCEPTANCE: see ACCEPTANCE (lane-15 status block) and ROUND5_PLAN 'Round 5c'.
+
+## HANDOFF (session 16 end, lane 15) -- read this first
+State: git laterals-r5c-x (local, NOT pushed) = Onshape 'Feature Studio 1' (FS = git d7b253e: ROOF_ANG 46); Part Studio 1 mv
+ca99a695999c5664dc73a3b2 (53 parts, 2 specs; wing INFO, kit only 'tenon end round'). cad/stl = the ca99 export; cad/stl/carriers =
+FS 73e0d65 (geometry unchanged by the roof); cad/stl/coupon (17) + cad/stl/caps (2) = scratch builds of the ca99 code.
+ASSEMBLY READY: workspace mv 02193129c178b5e6c1bf3bdf (review 53/53 fixed, kit-off 7/7, shots cad/l15/review_*_ca99a695.*).
+No Onshape version saved (the lead does it after the reviews). Scratch FS + PS deleted; tab closed; :4415 stopped.
+DONE: roof flanks 46.0 (F2b); coupon + caps STLs; D2 measured (pinch at the collar); D7 PASS; D9 status; E2 measured (D0 FAIL);
+F7 docs (ROUND5_PLAN 5c, README, REVIEW, PRINT_GUIDE); F11 plan; ACCEPTANCE every line.
+FOR THE LEAD / OWNER: (1) B3 option (a) not buildable to the bar (numbers above); (2) release clearance at the catch's ends
+(5c.11); (3) D0 depth piece nut pockets 0.05 from the tenon tip (5c.12); (4) pinch at the collar during connect (5c.13);
+(5) as before: lip ring, wobble, press at mu 0.3, stray tabs.
+OPEN: B3, B4 (note), C2 insert force, E2 D0, F8 full matrix, G1, G2 (mock comparison), G3.
+Gotchas (new): GET /features still 429; POST /features works in the LEGACY format {feature:{type:134,typeName:'BTMFeature',
+message:{featureType, name, namespace:'e<fsid>::m<ELEMENT mv>', suppressed, parameters:[{type:145,typeName:'BTMParameterEnum',
+message:{enumName, value, namespace, parameterId}}]}}}; update = POST .../features/featureid/<id> {feature} (blocks for the regen:
+wing 80 s, kit 38-56 s); copy element = POST /api/elements/copyelement/<did>/workspace/<wid>; rename = POST /api/metadata/d/w/e
+with the 'Name' propertyId; a timed-out page eval leaves its fetches hanging -> reload the tab before the next translation.
