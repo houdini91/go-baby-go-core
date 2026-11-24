@@ -1138,7 +1138,7 @@ scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert in
   roof main flanks 45.97 / 45.95 (l15/release_roof_ca99.log).
 - Review assembly (REST): 53 instances, kit-off 7, 0 suppressed, 0 missing / foreign part ids, all occurrences fixed (53/53, 7/7);
   checked in the browser (full chair, parent side, front, 3/4, kit-off): all parts resolve; shots cad/l15/review_*_ca99a695.*
-  Assembly mv 18838bcd2a7d7fcea915f715, kit-off 863838618 01c7007a2ede7ce; workspace mv 02193129c178b5e6c1bf3bdf.
+  Assembly mv 18838bcd2a7d7fcea915f715, kit-off 86383861801c7007a2ede7ce; workspace mv 02193129c178b5e6c1bf3bdf.
   ASSEMBLY READY (workspace mv 02193129c178b5e6c1bf3bdf, Part Studio 1 mv ca99a695999c5664dc73a3b2).
 - CLEANUP: scratch Part Studio + Feature Studio 'SCRATCH lane15' deleted (REST 200 x2); after it 0 SCRATCH elements, Feature
   Studio 1 = 2 specs, Part Studio 1 = 53 parts. Tab closed; loopback server :4415 stopped.
