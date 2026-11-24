@@ -70,7 +70,12 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 
 ## D. Chair & child safety (standing rules)
 - [ ] D1 R ≥ 1.5 on every edge; no sharp parts.  
-  **DEVIATION / OPEN** -- review carrier: all rounds R >= 1.5 except the known 'tenon end round' (hidden in the depth piece). HI carriers (AR-x-S-HI, AR-x-L-HI): 1 arm-root edge and (L-HI) 1 collar edge at the collar NOSE cannot take R1.5 (kit message, S d 3.6-4.2 t -42 z 234-244) = OPEN.
+  **PASS (HI nose fixed) + the known 'tenon end round'** -- lane 14: on the HI carriers the collar's nose section is wider toward
+  the child side and taller (d' 4.2 -> 2.5, z 229..253 -> 227..255, R 2.0 -> 2.5), so the rising arm leaves through the nose cap's flat
+  middle instead of its rounded corner (the old corner left a near-tangent sliver: R up to 5 failed, V1). Scratch experiment
+  (cad/l14/patch_exp.py, 9 variants, PROGRESS session 15): V8 = CLEAN on S-HI and L-HI, left AND right; the LO carriers keep the
+  as-built nose (V8 broke the S-LO nose; the as-built LO nose is clean). FS 73e0d65 (cad/l14/patch_nose.py). The review kit (both
+  L-LO) is unchanged: only 'tenon end round' (hidden in the depth piece).
 - [ ] D2 No pinch points: check the finger gap at the mouth lip during the 15° turn and at the button/pod while pressing.  
   **OPEN** -- finger gap at the mouth lip during the 15 deg turn and at the pod while pressing: not measured this round.
 - [x] D3 Nothing on the child-side face that could affect seating, with or without the kit.  
@@ -110,9 +115,18 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 
 ## F. Production readiness
 - [x] F1 Part numbers (§8 scheme, new r5c suffix) engraved on a hidden face where printable; the same numbers in the BOM, print guide, file names and review page.  
-  **PASS (CAD)** -- part numbers engraved on the carriers (code 'AR-L-L-LO r5c' etc.), depth piece, pad; same names in the export. BOM / print guide sync: OPEN (docs).
+  **PASS (CAD) / docs OPEN** -- engraved on hidden faces: carriers ('AR-L-L-LO r5c' ..., inside the socket), depth piece, pad, and
+  now the catch ('CT r5c' on its child-side face, in the pocket; lane 14, built in scratch with no engraving warning); coupon pieces
+  'CPN-P r5c' / 'CPN-W r5c' and every ladder gauge ('P0.25' ... 'B0.25'). Not engravable (no face takes 2.5 mm text): release shaft
+  (Ø3.5), release arm (3.6 thick), rear key plug (1.2), tell sleeve (2.4), pin caps -> identified by shape / colour in BOM_r5c.md.
+  Same numbers in the part names, the STL names and BOM_r5c.md; print guide / review page: OPEN (F7 docs).
 - [ ] F2 Print orientation per part: wing upright, support-free inside the socket (45°/teardrop roofs, bridges ≤ 11, the tooth's underside chamfered); plug/arm on its side, never on the tongue's tip; small parts flat. Overhang check per part.  
-  **OPEN** -- print orientation per part: not documented this round.
+  **PASS (orientations named)** -- lane 14 (cad/l14/print_audit_all.py, l14/print_audit_1062.log): carrier UPRIGHT as fitted (the
+  plug's d' faces and bands print as walls; plug bending in the layer plane; tree supports only outside: plug floor arch, collar
+  underside, arm, tenon); parent-face-down (r5b) rejected: 300 mm2 of internal 37.3 deg overhangs; on the plug's side rejected:
+  supports on the bearing face. Wing upright (as the chair). Button on its stadium side; catch on its child-side face; release
+  shaft on its paddle flat; release arm and rear key plug flat on their front faces; tell sleeve flat ring; depth piece joint end
+  down and pad child side down (as r5b, supports as r5b); clip ring on its bottom end.
 - [ ] F2b Print audit per part in its print orientation: every downward-facing surface ≥ 45° from horizontal or a teardrop/pointed roof (socket roof, side-teeth undersides, cam-boss undersides, catch-notch roof, pin holes, spring pockets, rod bore, button channel), bridges ≤ 11 mm, no internal support needed anywhere it can't be removed. Report the worst angle per part.  
   **OPEN** -- per-part print audit: only the wing's check-run values (session 5).
 - [ ] F3 Test coupon part: a socket slice + plug end, with the catch, springs and tooth, to tune 0.25/0.35 and the click before the full wing. Include a clearance ladder (plug at 0.25 / 0.35 / 0.45 per side) and label each step.  
