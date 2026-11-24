@@ -2050,6 +2050,11 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     cylAx(context, K + "sb", Q(SHAFT[0], NOSE_T[0] - 1.0, SHAFT[1]), Q(SHAFT[0], SHAFT[4] + SHAFT[2] + 0.3, SHAFT[1]), SH_BORE);
     tipBox(context, K + "kw", SHAFT[0], SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.4, NOSE_T[0] - 1.0, PAD_B[3] - 0.3, seatTop + 0.1, SHAFT[1] + 1.3 + 0.4);   // paddle keyway (front insertion)
     for (var i = 0; i < 2; i += 1) cylAx(context, K + ("rs" ~ i), Q(XDC, RET_T0, RET_Z[i]), Q(XDC, XT_END + 1.0, RET_Z[i]), SPR_R);
+    // lane 9 (step 4): the socket walls taper in over t' -1..9 (swept guide wedges): inner wall d' <= 2.5 + 0.11 (t' + 1),
+    // outer >= 19.33 - 0.135 (t' + 1) over z 214-297 (l9/sockwall.py, left wing, mv fa051ea2). The plug's sides get the same
+    // taper + XCLR (lane 8's wing-crop cut never reached the plug; a wing boolean on the united carrier ran > 15 min).
+    dtPrism(context, K + "ti", [[XD[0] - 6.0, -2.0], [2.5 + XCLR + 0.11 * (-1.0), -2.0], [2.5 + XCLR + 0.11 * (XT_END + 1.5), XT_END + 0.5], [XD[0] - 6.0, XT_END + 0.5]], XZ[0] - 2.0, XZ[1] + 2.0);
+    dtPrism(context, K + "to", [[19.33 - XCLR - 0.135 * (-1.0), -2.0], [XD[1] + 6.0, -2.0], [XD[1] + 6.0, XT_END + 0.5], [19.33 - XCLR - 0.135 * (XT_END + 1.5), XT_END + 0.5]], XZ[0] - 2.0, XZ[1] + 2.0);
     stage(context, "carrier: pin holes + nuts");
     // static pins: Ø5.5 through the plug's parent side, real M5 nut in a hex pocket entered from the plug's inner face
     var dO = [];
@@ -2144,29 +2149,6 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     }
     opBoolean(context, id + "cu", { "tools" : qUnion([outerB, plug]), "operationType" : BooleanOperationType.UNION });
     var body = one(context, qContainsPoint(qBodyType(qUnion([outerB, plug]), BodyType.SOLID), QS(15.0, -8.0, 228.0) * millimeter), "carrier");   // lane 9: (XDC, 0, XZC) is now in a return-spring pocket
-    // lane 9 (step 4): plug side clearance on the UNITED carrier (lane 8 cut `plug`, whose query no longer held the plug body
-    // after the peg union -> 0.04 mm3). The socket walls taper in (d' 2.15 -> 3.5 inner, 19.85 -> 18.5 outer over t' -1..9, the
-    // guide wedges of the swept socket) where the plug's sides are straight: cut the carrier by a crop of the wing round the
-    // socket (behind the collar's rear plane) and two copies shifted +-XCLR along d'.
-    stage(context, "carrier: plug side clearance");
-    {
-        const pw = copyOf(context, id + "pw", wing);
-        keepOnly(context, id + "pwk", pw, XD[0] - 3.0, XD[1] + 3.0, T_FRONT + 1.0, XT_END + 2.0, XZ[0] - 4.0, XZ[1] + 4.0, true);
-        var pq = [pw];
-        for (var i = 0; i < 2; i += 1)
-        {
-            const c = copyOf(context, id + ("pwm" ~ i), pw);
-            opTransform(context, id + ("pwt" ~ i), { "bodies" : c, "transform" : transform((i == 0 ? dirD() : -dirD()) * XCLR * millimeter) });
-            pq = append(pq, c);
-        }
-        const v0 = evVolume(context, { "entities" : body }) / millimeter ^ 3;
-        if (!attempt(context, id + "pwc", function(sid) { opBoolean(context, sid + "c", { "tools" : qUnion(pq), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION }); }))
-        {
-            warn(context, "plug side clearance cut failed");
-            opDeleteBodies(context, id + "pwd", { "entities" : qUnion(pq) });
-        }
-        else stage(context, "plug side clearance removed " ~ r1(v0 - evVolume(context, { "entities" : body }) / millimeter ^ 3) ~ " mm3");
-    }
     // child-safe rounds on the collar / pod / trim (before the button bore)
     stage(context, "carrier: collar rounds");
     const ce = convexIn(context, body, [-15.0, 30.0, -44.0, tCut + 0.2, 195.0, 315.0], 1);
