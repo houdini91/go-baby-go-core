@@ -1,0 +1,22 @@
+GBG-SP-DP-D0-T15A-r5c depth piece.stl: carrier min x (tenon tip) 113.15; tip-face triangles 85 area 324.0 mm2
+  tip -> step face gap: min 0.08 median 0.08; WALL in front of the tip (to the next cut): min 0.00 p5 3.15 median 8.37 (rays 552)
+  depth piece x carrier: overlap 0.000 mm3
+  depth piece x pad shell: overlap 5.287 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin ├Ш2 x 22 (2).s: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin ├Ш2 x 22.stl: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin ├Ш2 x 22 (1).s: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin ├Ш2 x 22 (3).s: overlap 0.000 mm3
+  depth piece x GBG-SP-PC-r5c pin cap z 266 (fit when th: overlap 0.000 mm3
+  depth piece x GBG-SP-PC-r5c pin cap z 222 (fit when th: overlap 0.000 mm3
+GBG-SP-DP-D1-T0-r5c depth piece.stl: carrier min x (tenon tip) 113.15; tip-face triangles 85 area 324.0 mm2
+  tip -> step face gap: min 0.08 median 0.08; WALL in front of the tip (to the next cut): min 12.05 p5 12.05 median 18.45 (rays 600)
+  depth piece x carrier: overlap 0.000 mm3
+  depth piece x pad shell: overlap 5.579 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (1).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (6).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (4).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (5).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (7).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22.stl: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (2).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (3).st: overlap 0.000 mm3

@@ -1,0 +1,33 @@
+(1) collar back sample: 9184 points (~5329 mm2) within 12 mm of the wing when seated
+pose (phi, sh) | gap min / p50 / max (of points < 25) | area with gap 5..25 (finger room) | area < 5
+  -15.00  30.0 | -55.05 / -51.37 / -48.46 |     0.0 mm2 |     4.6 mm2
+  -15.00  24.0 | -48.57 /  24.34 /  24.99 |   166.0 mm2 |     5.2 mm2
+  -15.00  20.0 | -45.27 /  22.22 /  24.98 |   539.6 mm2 |     7.5 mm2
+  -15.00  16.0 | -40.33 /  20.86 /  25.00 |  1028.2 mm2 |     5.2 mm2
+  -15.00  14.0 | -38.40 /  20.39 /  25.00 |  1348.5 mm2 |     6.4 mm2
+  -15.00  12.0 | -36.47 /  19.80 /  25.00 |  1681.0 mm2 |     8.1 mm2
+  -14.00  10.0 | -33.73 /  18.88 /  25.00 |  2054.7 mm2 |    10.4 mm2
+  -13.00   8.0 | -30.65 /  18.09 /  25.00 |  2565.3 mm2 |     8.1 mm2
+  -12.00   6.0 | -26.25 /  17.55 /  25.00 |  3270.9 mm2 |     7.5 mm2
+  -11.00   4.0 | -23.46 /  16.91 /  25.00 |  4020.0 mm2 |    81.2 mm2
+  -10.00   2.0 | -20.93 /  15.30 /  25.00 |  4319.4 mm2 |   336.0 mm2
+   -9.00   0.0 | -18.08 /  13.26 /  25.00 |  4426.8 mm2 |   635.4 mm2
+   -8.00   0.0 | -17.05 /  12.57 /  24.99 |  4539.9 mm2 |   689.3 mm2
+   -7.00   0.0 | -15.46 /  11.77 /  24.93 |  4552.1 mm2 |   765.4 mm2
+   -6.00   0.0 | -14.11 /  10.82 /  23.86 |  4466.2 mm2 |   862.8 mm2
+   -5.00   0.0 | -12.45 /   9.99 /  21.89 |  4340.9 mm2 |   988.2 mm2
+   -4.00   0.0 | -11.49 /   9.18 /  19.92 |  4137.2 mm2 |  1191.9 mm2
+   -3.00   0.0 | -10.53 /   8.39 /  17.95 |  3765.3 mm2 |  1563.8 mm2
+   -2.00   0.0 | -10.04 /   7.61 /  15.96 |  3375.9 mm2 |  1953.1 mm2
+   -1.00   0.0 |   0.34 /   6.79 /  13.98 |  3150.8 mm2 |  2178.3 mm2
+   -0.00   0.0 |   0.30 /   5.93 /  12.00 |  2930.9 mm2 |  2398.2 mm2
+points whose gap closes from >= 5 (at the first pose) to < 5 (seated): 4129 (~2396 mm2)
+  the gap passes 5 mm at: [((-2.0, 0.0), 656), ((-3.0000000000000004, 0.0), 629), ((-9.0, 0.0), 505), ((-10.0, 1.9999999999999996), 439), ((-1.0000000000000004, 0.0), 392), ((-0.0, 0.0), 379), ((-4.0, 0.0), 352), ((-5.0, 0.0), 223)]
+(2) button pressed 0.0 mm: cap-to-collar gap over its rim: min 0.23, max 3.00 (points 4370)
+(2) button pressed 1.0 mm: cap-to-collar gap over its rim: min -0.30, max 3.00 (points 4754)
+(2) button pressed 2.0 mm: cap-to-collar gap over its rim: min -0.30, max 3.00 (points 4473)
+(2) button pressed 3.0 mm: cap-to-collar gap over its rim: min -0.30, max 3.00 (points 4189)
+(2) button pressed 4.0 mm: cap-to-collar gap over its rim: min -0.30, max 3.00 (points 3557)
+(3) GBG-SP-RD-r5c release shaft.stl: 300 surface points, EXPOSED (a ray escapes) 0
+(3) GBG-SP-RA-r5c release arm.stl: 300 surface points, EXPOSED (a ray escapes) 0
+EXIT=0
