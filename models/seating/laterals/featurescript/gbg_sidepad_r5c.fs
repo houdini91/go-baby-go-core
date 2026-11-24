@@ -36,7 +36,7 @@ const NB1 = 2;  const NB2 = 3;                                  // poses: push +
 const XCLR = 0.35;  const LIPC = 0.25;  const WEDGE = 1.5;  const WEDGE_L = 6.0;
 const BOSS = [3.35, 255.0, 3.0, 2.5];                            // cam boss: t', z, r, proud of the wall (t' 3.35: ends 4.0 in front of the socket back wall, room for the R1.5 rounds; lane 4)
 const BOSS_CLR = 0.25;
-const TOOTH = [1.0, 11.35, 278.0, 288.0, 3.5];                    // side teeth: t' 1 -> into the socket back wall (merged, lane 4), z 278-288, 3.5 proud, 45 deg underside
+const TOOTH = [1.0, 11.35, 277.0, 290.0, 3.5];                    // side teeth: t' 1 -> into the socket back wall (merged, lane 4), z 277-290 (lane 16: 13 high, was 278-288: one tooth takes 0.86 of the pair in the corner cases -> 2.14 x fuse, l16/xb16_strength.py), 3.5 proud, 45 deg underside
 const TOOTH_CLR = 0.25;
 const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5-16.5, t' 2-8, drops 3.0 below the plug floor
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
@@ -1581,6 +1581,9 @@ function sharpEdges(context is Context, built is Query, orig is Query, sx is num
         var tl = undefined;  try silent { tl = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }); }
         if (tl == undefined) continue;                     // degenerate edge (no tangent)
         const q = sP(tl.origin, sx);
+        const tf = q[1] > 0.3 && q[1] < 1.7 && q[2] > TOOTH[2] - 1 && q[2] < TOOTH[3] + 1;   // lane 16 debug: tooth front zone
+        if (tf) { var dg = "";  try silent { dg = getVariable(context, "gbgToothDbg"); }  var a0 = -1;  try silent { a0 = edgeDihedral(context, e); }
+                  setVariable(context, "gbgToothDbg", dg ~ "(" ~ r1(q[0]) ~ " " ~ r1(q[1]) ~ " " ~ r1(q[2]) ~ " dih " ~ r1(a0) ~ " orig " ~ roundToPrecision(evDistance(context, { "side0" : oe, "side1" : tl.origin }).distance / millimeter, 4) ~ ")"); }
         if (q[0] <= -1.5 || q[1] >= 37 || q[2] < 195 || q[2] > 345) continue;
         tot += 1;
         if (evDistance(context, { "side0" : oe, "side1" : tl.origin }).distance < 1e-4 * millimeter) { onOrig += 1;  continue; }
@@ -2488,8 +2491,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         cylAx(context, id + ("nh" ~ i), PW(nd - 1, z), PW(nd + NUT_T + 1, z), 2.5);
         opBoolean(context, id + ("nx" ~ i), { "tools" : solids(context, id + ("nh" ~ i)), "targets" : solids(context, id + ("nt" ~ i)), "operationType" : BooleanOperationType.SUBTRACTION });
         fCone(context, id + ("ck" ~ i), { "bottomCenter" : PW(d - CSK_H, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });
-        cylAx(context, id + ("cm" ~ i), PW(d - CSK_H - 5.0, z), PW(d - CSK_H + 0.1, z), 2.6);
-        cylAx(context, id + ("cb" ~ i), PWt(d - CSK_H - 4.5, z, 2.6), PWt(d - CSK_H, z, 2.6), 0.3);
+        cylAx(context, id + ("cm" ~ i), PW(d - CSK_H - 3.7, z), PW(d - CSK_H + 0.1, z), 2.6);   // lane 16: stem 5.0 -> 3.7 (the tip stood ~0.5 proud into the socket and rubbed the plug during the turn)
+        cylAx(context, id + ("cb" ~ i), PWt(d - CSK_H - 3.2, z, 2.6), PWt(d - CSK_H, z, 2.6), 0.3);
         opBoolean(context, id + ("cu" ~ i), { "tools" : qUnion([solids(context, id + ("ck" ~ i)), solids(context, id + ("cm" ~ i)), solids(context, id + ("cb" ~ i))]), "operationType" : BooleanOperationType.UNION });
         screws = append(screws, solids(context, id + ("sh" ~ i)));  nuts = append(nuts, solids(context, id + ("nt" ~ i)));  caps = append(caps, solids(context, id + ("ck" ~ i)));
     }
@@ -3070,7 +3073,9 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 info = info ~ sideL(s) ~ ": pin hole edges R" ~ pr ~ "; ";
                 // D1: every remaining edge >= 10 deg in the change zone (teeth, bosses, catch notch, socket corners) rounded R1.5+
                 stage(context, "D1 rounds");
+                setVariable(context, "gbgToothDbg", "");
                 const sh = sharpEdges(context, w2[0], orig, s);
+                { var dg = "";  try silent { dg = getVariable(context, "gbgToothDbg"); }  info = info ~ sideL(s) ~ " TOOTHDBG pre-D1: " ~ dg ~ "; "; }
                 const d1r = size(sh.edges) > 0 ? roundEdgesR(context, sid + "d1r", sh.edges, sideL(s) ~ " D1 rounds", s, [2.0, 1.5]) : 0;
                 info = info ~ sideL(s) ~ ": D1 rounds " ~ size(sh.edges) ~ " edges R" ~ d1r ~ " (" ~ sh.csk ~ " countersink edges left for the DIN 7991 head/cap); ";
                 if (definition.d3b || definition.d5)

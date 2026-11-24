@@ -1186,3 +1186,5 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape versio
   (13 wide: 13.6 mm2 -> wing ~1.0 lean); R0.5: h 2.22 (13 wide 28.9, 14 wide 31.1); lift 4.4: R1.5 h 1.86 (24 mm2). Two bearing
   rows do not fit in t' (R1.5 ridge + lead-in chamfer + the >= 3 pocket rear wall of review item (i)).
   => (a) is NOT reachable with R1.5 on the notch wall top and lift <= 3.36 (or even 4.4). Not built (brief: stop and report).
+- SCRATCH: Feature Studio 'SCRATCH lane16' e fb59d5cbc3a9936336f010fa (fs16a = FS1 + teeth z 277-290, caps stem -1.3, tooth-front
+  debug in sharpEdges): 2 specs. Part Studio 'SCRATCH lane16' e fe0018aebde94311d5937089 (REST copy of PS1). Server :4416 (scratchpad l16/).
