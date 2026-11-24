@@ -597,3 +597,16 @@ Lane 9 started (base bac8d71). Order: (1) press-force decision by calculation, (
   * return springs RET_Z 240/254 -> 246/258 (head cavity top 241.9 + 0.85).
   * nut pockets + nuts on the true pin axis (PW / pinAxis), not sheared.
   * pins (b2): PIN_T -7 -> -3.2, SF_ON true. Wing regen (8e22679c): spot-face 1.5 deep both pins, full-circle land, rim R2 both.
+- Onshape: kit builds both sides from mv 1e0e3c20 on; mv fa051ea2 / 62d34675: kit WARNING = ONLY 'tenon end round' (R1.0 on
+  the tenon's end edges, hidden inside the depth piece; it was in the skip list before as well). Arm root R1.5 on all edges once
+  the root round runs BEFORE the rear/parent trims. Collar R1.5 (12 edges). No shifted copies, no wing boolean on the collar.
+- Local clash, export fa051ea2 (options/interfere.py fa051ea2 ../cad/stl; venv python, manifold3d; left side):
+  carrier x release shaft 63.8 (shaft bore stopped at PLUG_T0+1 in the collar) -> fixed (bore + keyway to T_FRONT+1);
+  catch x shaft 0.48 (sloped paddle plate under the C-head ceiling) -> fixed (paddle top level with the tip inside the head);
+  nut x screw 1.5 -> 0.01 (nut on the true axis: FIXED); nut crush ribs 0.44 / 0.45 (deliberate); return spring coils 4.5 (deliberate);
+  carrier x wing 152.8 = the plug's straight sides vs the socket walls that taper in over t' -1..9 (l9/sockwall.py: inner wall
+  d' 2.15 -> 3.5, outer 19.85 -> 18.5; pieces l9/carwing.py: 68.2 inner z 214-247, 51.6 outer z 212-246, 10.2 outer z 260-276, ...).
+  Lane 8's cut targeted `plug`, which after the peg union no longer held the plug body -> 0.04 removed. Now the cut runs on the
+  united carrier (crop of the wing behind the collar + copies +-XCLR in d'). Result pending (push after 6bd769f).
+- Low pin nut vs catch: nut z222 corners pointed at the catch pocket (t' gap 0.4 at the nut, less at the pocket) -> the z222
+  nut + pocket turned 30 deg (flat toward the catch: gap ~1.0 to the catch pocket). The catch was not moved.
