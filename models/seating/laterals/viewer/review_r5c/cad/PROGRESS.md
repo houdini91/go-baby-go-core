@@ -794,3 +794,31 @@ ASSEMBLY READY -- workspace microversion 8d6ef6671bd6ba70295cc5f7 (Part Studio 1
   7/7. Checked in the browser: parent side (Right view: the parent face is one clean face with only the button), front, iso;
   nothing pokes through. Shots (headless render of the b897958d STLs, l11/render.py, venv python): l11/review_parent_b897958d.png,
   l11/review_front_b897958d.png, l11/review_threeq_b897958d.png, + l11/review_threeq_kitoff_b897958d.png.
+
+## HANDOFF (session 12 end, lane 11) -- read this first
+State: git laterals-r5c-x HEAD (local, NOT pushed) = Onshape 'Feature Studio 1'; Part Studio 1 mv b897958d617925272ca1a2d3
+(wing INFO, kit WARNING = only the known 'tenon end round'). cad/stl = full export of b897958d (53 parts, names fixed, METRES).
+Review assembly + kit-off tab current and fixed (ASSEMBLY READY above, workspace mv 8d6ef6671bd6ba70295cc5f7). Tab closed,
+loopback servers :4398/:4399 stopped. Lane 10's d335e382/18362330 STLs are in <scratchpad>/stl_1836 (baseline).
+DONE: step 1 (button captive on the release arm; numbers in the STEP 1 DONE entry), step 4 (review assembly + shots).
+NOT DONE (next lane, in this order):
+  2 Lip gap: unchanged, l11/lipgap_b897.log = min 0.21 p50 0.71 p95 2.33 max 3.40 (target 0.25..0.5; accept <= 1.0 after two
+    failed tries). Plan from lane 10 stands: fitted loft from sections measured on the exported wing at offset 0.35, union as a
+    RING outside the plug, no boolean with the wing; re-run A8 (the band near PIV moves diagonally).
+  3 Carrier x wing: unchanged, l11/carwing_b897.log = 5.12 (L) / 7.87 (R) mm3 (pieces: l9/carwing.py; lane 9 list).
+  5 Wobble bands (0.15/side at the throat + near the back, 0.35 elsewhere; check vs the swept path; l10/ret_wobble.py; coupon var).
+  6 Carbon skin >= 1.2 on S/L x LO/HI + the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c + STLs.
+  7 Final export + options/interfere.py; re-point the review assembly (l11 method: delete all instances, insert all parts by
+    REST, select all -> Fix in the UI; the Fix only lands once the assembly has finished loading -- reload the tab first).
+Gotchas found this session:
+  * FS ids: once an op used a sibling id (id + "bjc") after KB = id + "bc" was in use, every later KB op failed with a bare
+    'Execution error'. Keep all ops of a group under one id prefix, created contiguously.
+  * fSphere is not exported by common.fs (bare 'Execution error'); use opSphere.
+  * The KB 'sb' shaft-bore stopped cutting in mv 23f2c0d9 (cause not found) -> it is cut again on its own (id "bsb").
+  * The partstudio /featurescript endpoint returns 429 after many polls: poll /features in the background, read variables
+    sparingly.
+  * Button cap vs arm hub at full press was a lane 9/10 defect (7.0 mm3 on 18362330): now a relief pocket in the cap back.
+Open for the owner / lead: the jaw back bar is supported by the +y wall and the roof only (no wall on the -d' side, to keep
+1.2 to the lobe skin); pull-off 59 N nominal / 50 N at -0.1 is computed, not tested -> add the pull-off to the F11 coupon test.
+The button-to-arm contact is now a sphere (point contact on the press face) instead of lane 9's vertical pin; the press-force
+numbers of press_b.py assumed the same contact point, so they stand, but they are not re-run.
