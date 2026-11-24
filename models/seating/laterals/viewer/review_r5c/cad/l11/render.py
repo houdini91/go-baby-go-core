@@ -27,11 +27,14 @@ if '--zoom' in sys.argv:
     i = sys.argv.index('--zoom'); a = [float(v) for v in sys.argv[i + 1:i + 5]]; zoomuv = a
 else: zoomuv = None
 Wpx, Hpx, SS = 1400, 1050, 2
-allv = np.vstack([m.vertices for _, m, _ in meshes if (m.vertices[:, 0].mean() > 0 or 'wing' not in _)])
-sel = allv[(allv[:, 0] > lo[0]) & (allv[:, 0] < hi[0]) & (allv[:, 2] > lo[2]) & (allv[:, 2] < hi[2])]
-pu, pv = sel @ R_, sel @ U
+# frame on the LEFT kit (x > 0) plus the left wing's top half; kit off: the left wing around the mouth
+fr = [m.vertices for n, m, _ in meshes if n.startswith('GBG-SP') and m.vertices[:, 0].mean() > 0]
+if not fr: fr = [m.vertices[(m.vertices[:, 2] > 180) & (m.vertices[:, 2] < 330)] for n, m, _ in meshes if n == 'left_wing.stl']
+sel = np.vstack(fr); pu, pv = sel @ R_, sel @ U
 if zoomuv: u0, u1, v0, v1 = zoomuv
-else: u0, u1, v0, v1 = np.percentile(pu, 1), np.percentile(pu, 99), np.percentile(pv, 1), np.percentile(pv, 99)
+else:
+    u0, u1, v0, v1 = pu.min(), pu.max(), pv.min(), pv.max(); mu, mv = 0.12 * (u1 - u0), 0.12 * (v1 - v0)
+    u0, u1, v0, v1 = u0 - mu, u1 + mu, v0 - mv, v1 + mv
 cu, cv = (u0 + u1) / 2, (v0 + v1) / 2; span = max((u1 - u0) / Wpx, (v1 - v0) / Hpx) * 1.08
 W2, H2 = Wpx * SS, Hpx * SS; sc = 1.0 / (span / SS)
 zb = np.full((H2, W2), -1e9); img = np.ones((H2, W2, 3)) * np.array([0.97, 0.97, 0.98])

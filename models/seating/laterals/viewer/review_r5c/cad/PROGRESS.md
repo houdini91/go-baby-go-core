@@ -761,3 +761,17 @@ cad/l11/, "ASSEMBLY READY", (5) wobble bands 0.15/side, (6) carbon skin + 8 carr
     button + arm in through the sleeve until the arm's lug meets the stop wall (button flush); 5 shaft from the rear (paddle into
     the catch's C-slot, front through the hub's double-D); 6 rear key plug. Once the shaft is in, the pin can only leave the jaws
     downward = the arm turning ~28 deg past rest, which the lug stops at ~1.5 deg.
+- STEP 1 iterations after f6e3560 (all local checks on full exports; venv python 3.12 + trimesh/manifold3d):
+  * l11/captive_check.py (static / insertion along +x / press 25..100 % with the arm turned about the shaft axis / past rest):
+    the vertical tip PIN tilted 30 deg with the arm and hit the jaws at full press (17-29 mm3) -> tip = SPHERE R1.8 (opSphere;
+    fSphere is not exported by common.fs: bare 'Execution error'); the bar is 3.6 -> 2.0 wide (tapered) x 2.4 thick so it fits
+    inside the sphere.
+  * PRE-EXISTING (lane 9/10): the button cap ran into the arm HUB at full press (7.0 mm3 on the 18362330 export, so the stroke
+    stopped short of 3.5) -> relief pocket in the cap back for hub + lug.
+  * lug at 180 deg (straight down) could not pass the lip/sleeve stadium during insertion (l11/insert_check.py, 0.74 mm3) and hit
+    the cap at full press -> lug = hub SECTOR 120..150 deg, r 3.6; stop wall = carrier at > 151.5 deg below the raised 'as'
+    floor (234.5 -> 236).
+  * 'sb' (KB shaft bore) stopped cutting in mv 23f2c0d9 (shaft x carrier 83.5 mm3 at t' -23..-14.5; cause not found) -> the bore
+    is cut again on its own after the KB cut (id "bsb").
+  * wall to the lobe's child skin near x 151 (l11/wall_skin.py, x <= 154.8): 1.18 on b175e096 -> 'as' d' min 3.95 -> 4.1 and
+    jaw clip 6.99 -> 7.14 (pending). Baseline 18362330 (lane 10): 1.03 (the old 'as' box).

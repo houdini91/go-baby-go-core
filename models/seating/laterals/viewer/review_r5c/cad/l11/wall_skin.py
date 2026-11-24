@@ -1,9 +1,9 @@
 # lane 11: carrier wall between its OUTER skin and its inner cavities in a box region (default: the jaw travel near x 151 at full
-# press). Outer skin = carrier triangles whose normal ray sees open space (misses carrier/button/sleeve/arm/shaft/wing); inner =
+# press; x <= 154.8: beyond it the fp cavity faces see out through the button gaps and read as skin). Outer skin = carrier triangles whose normal ray sees open space (misses carrier/button/sleeve/arm/shaft/wing); inner =
 # the other carrier triangles. Wall = min distance from skin samples to inner triangles (+ the button moved to full press).
 # usage: python l11/wall_skin.py <stl dir> [x0 x1 y0 y1 z0 z1 (world mm)]
 import sys, numpy as np, trimesh
-S = sys.argv[1] + '/'; box = [float(v) for v in sys.argv[2:8]] if len(sys.argv) > 7 else [146, 158, 62, 76, 240, 255]
+S = sys.argv[1] + '/'; box = [float(v) for v in sys.argv[2:8]] if len(sys.argv) > 7 else [146, 154.8, 62, 76, 232, 255]
 def L(n): m = trimesh.load(S + n, force='mesh'); m.apply_scale(1000.); return m
 car = L('GBG-SP-AR-L-L-LO-r5c carrier.stl')
 oth = [L(n) for n in ['GBG-SP-BT-r5c button.stl', 'GBG-SP-TS-r5c tell sleeve (orange).stl', 'GBG-SP-RA-r5c release arm.stl', 'GBG-SP-RD-r5c release shaft.stl', 'left_wing.stl']]
