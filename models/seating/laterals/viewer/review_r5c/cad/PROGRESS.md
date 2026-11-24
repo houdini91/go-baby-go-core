@@ -970,3 +970,24 @@ full part count (53), else revert within 2 min.
   ray out of the mouth (-t') hits the carrier within 6 mm, i.e. really under the collar): on 70b4c457 under the collar
   n 8840, min 0.21 p50 0.66 p95 1.60 MAX 2.28 (> 0.5 on 71 %); the excluded bare-face samples (old zone) were 1.44..3.45.
   The FS now drops lane 12's always-failing lofted ring (and its 50 rows of profile data): no 'lip ring failed' warning.
+- STEP 2 BUILT (scratch first): FS bands (BANDS13 / BAND13 = 0.15, RAMP13 1.5) built in 'SCRATCH lane13' with only the known
+  'tenon end round' warning; local battery on that export (l13/*_scr.log) = 70b4c457 values (carwing 0.03/0.00, parent face 1
+  region 1478 mm2, captive/press 0, arm insertion beta 0 = 0.000 identical, wall skin 1.31) + lipgap3 min 0.15 = the throat
+  band at its design 0.15 from the socket wall inside the lip zone.
+- STEP 3 CARBON SKIN (l13/carbon_skin.py: points on r = 1.15 + 1.2 round each pin axis must be inside the carrier; negative
+  control SKIN=2.0 -> FAIL 1.84 / 7.5 % outside, l13/carbon_skin_70b4_negctl.log): all 8 settings both sides (carrier-set
+  exports l13/carbon_skin_scr{L,R}.log, 24 pins each) WORST 1.66 -> PASS (>= 1.2).
+- STEP 4 CARRIERS: kit checkSet 'Carrier set, left/right' (CAR_L / CAR_R) builds only AR-{L|R}-{S,L}-{LO,HI}-r5c + their carbon
+  pins (named with the code), engraved. Scratch: l13/carrierset_scr.log: all |x| max 164.50, x own wing 0.024-0.025 mm3
+  (the same residue as the review carrier). Kit message (both sides): LO carriers clean; HI carriers: 'arm root round: 1 of 4
+  edges could not take R1.5' at the collar NOSE (S d 3.6 t -41.8 z 233.6 for S-HI; d 3.9 t -42.1 z 243.7 for L-HI) and
+  'collar round: 1 of 9 edges could not take R1.5' (L-HI, d 4.2 t -42.4 z 241, dihedral 44.9) -> D1 OPEN for the HI carriers
+  (named, not fixed: where the rising arm leaves the collar's nose).
+- FEATURE STUDIO 1 PUSH (24841cd code = the scratch-built file, cmp identical): POST 200, featurespecs 2, Part Studio 1 53 parts
+  (after a 200 s regen), element mv 106226a554acebdade629355. Export of the 53 parts -> <scratchpad>/r5c_x_parts_106226a5.zip
+  -> <scratchpad>/stl_1062. l13/checks.sh -> l13/*_1062.log (same values as the scratch export) and options/interfere.py ->
+  options/interfere_l13_1062.json: every overlap is deliberate (springs on pegs, nut crush ribs, thread, clip-ring barb,
+  neoprene/foam squeeze, rear key plug crush ribs 0.075) or a contact sheet (depth x pad 0.07 thick 5.58, depth x clip ring
+  0.05 thick 0.645, unchanged since lane 10) or the carrier x wing residue 0.025/0.024 -> 0 non-deliberate overlaps.
+- Carriers Part Studio 'Side pads r5c X - carriers AR-{L,R}-{S,L}-{LO,HI} (8)' (e d305c538e4409422fdf714b4) = a duplicate of
+  Part Studio 1 with its review kit suppressed + 'Carrier set left' + 'Carrier set right' (FS1).
