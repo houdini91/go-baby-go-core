@@ -2198,20 +2198,20 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     for (var i = 0; i < 2; i += 1)
     {
         const z = PIN_Z[i];  const d = dO[i];  const nd = d - PIN_LEN;
-        fCone(context, id + ("sh" ~ i), { "bottomCenter" : v3(0, 0, 0) + PQ(d - 2.7, z) * millimeter, "topCenter" : PQ(d - 0.05, z) * millimeter, "bottomRadius" : 2.5 * millimeter, "topRadius" : 4.95 * millimeter });
-        cylAx(context, id + ("ss" ~ i), PQ(nd, z), PQ(d - 2.6, z), 2.5);
+        fCone(context, id + ("sh" ~ i), { "bottomCenter" : PW(d - 2.7, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.5 * millimeter, "topRadius" : 4.95 * millimeter });
+        cylAx(context, id + ("ss" ~ i), PW(nd, z), PW(d - 2.6, z), 2.5);
         opBoolean(context, id + ("su" ~ i), { "tools" : qUnion([solids(context, id + ("sh" ~ i)), solids(context, id + ("ss" ~ i))]), "operationType" : BooleanOperationType.UNION });
         hexPrism(context, id + ("nt" ~ i), vector(0, 0, 0) + PQ(nd + NUT_T / 2, z), pinAxisF(), M5_NUT_AF, NUT_T);
         cylAx(context, id + ("nh" ~ i), PQ(nd - 1, z), PQ(nd + NUT_T + 1, z), 2.5);
         opBoolean(context, id + ("nx" ~ i), { "tools" : solids(context, id + ("nh" ~ i)), "targets" : solids(context, id + ("nt" ~ i)), "operationType" : BooleanOperationType.SUBTRACTION });
-        fCone(context, id + ("ck" ~ i), { "bottomCenter" : PQ(d - CSK_H, z) * millimeter, "topCenter" : PQ(d - 0.05, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });
-        cylAx(context, id + ("cm" ~ i), PQ(d - CSK_H - 5.0, z), PQ(d - CSK_H + 0.1, z), 2.6);
-        cylAx(context, id + ("cb" ~ i), PQt(d - CSK_H - 4.5, z, 2.6), PQt(d - CSK_H, z, 2.6), 0.3);
+        fCone(context, id + ("ck" ~ i), { "bottomCenter" : PW(d - CSK_H, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });
+        cylAx(context, id + ("cm" ~ i), PW(d - CSK_H - 5.0, z), PW(d - CSK_H + 0.1, z), 2.6);
+        cylAx(context, id + ("cb" ~ i), PWt(d - CSK_H - 4.5, z, 2.6), PWt(d - CSK_H, z, 2.6), 0.3);
         opBoolean(context, id + ("cu" ~ i), { "tools" : qUnion([solids(context, id + ("ck" ~ i)), solids(context, id + ("cm" ~ i)), solids(context, id + ("cb" ~ i))]), "operationType" : BooleanOperationType.UNION });
         screws = append(screws, solids(context, id + ("sh" ~ i)));  nuts = append(nuts, solids(context, id + ("nt" ~ i)));  caps = append(caps, solids(context, id + ("ck" ~ i)));
     }
     var refs = [solids(context, R + "c"), solids(context, Ct + "b"), solids(context, Sp + "c"), solids(context, Sp + "r0"), solids(context, Sp + "r1")];
-    refs = concatenateArrays([refs, screws, nuts, caps]);
+    refs = concatenateArrays([refs, nuts]);                     // lane 8: screws + caps are built on the TRUE pin axis (PW): a sheared cone tilts its seat 0.3 into the countersink
     opTransform(context, id + "rfs", { "bodies" : qUnion(refs), "transform" : shearS() });
     // tenon nut, pins
     tenonCuts(context, id + "tcut", body, xe, zp);
@@ -2245,6 +2245,9 @@ function pinAxisF() returns Vector
     return normalize(vector(a[0] - l[0] * a[2], a[1] - l[1] * a[2], a[2]));
 }
 function PQ(d is number, z is number) returns Vector { return PQt(d, z, 0); }
+// the same point after the S shear (world, mm numbers): solids built from PW are true circles round pinAxis(1)
+function PW(d is number, z is number) returns Vector { return PWt(d, z, 0); }
+function PWt(d is number, z is number, dt is number) returns Vector { return (shearS() * (PQt(d, z, dt) * millimeter)) / millimeter; }
 function PQt(d is number, z is number, dt is number) returns Vector
 {
     const a = pinAxisF();
