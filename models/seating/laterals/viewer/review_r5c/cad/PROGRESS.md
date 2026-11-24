@@ -652,3 +652,35 @@ OPEN for the owner: (1) nose-plug seam on the parent face in front of the button
 the rolled lip (an R3 shadow groove round the plug at the mouth); (3) return springs at z 246/257: return moment -8% (105 vs
 114); (4) mu 0.3 margin 14.6 vs 15 N; (5) the button is fitted from outside (split sleeve squeezed in, flange snaps 0.1 per
 side); (6) plug sides narrowed by the taper (up to 1.5 per side at t' 10).
+
+## Session 11 (CAD lane 10) 2026-11-24 -- lead decisions 1-5 on lane 9's changes, finish a-e
+Lane 10 started (base 219d612). Order: (1) nose-plug channel off the parent face + crush ribs + seam rounds, (2) collar to the
+rolled lip (gap 0.25..0.5), (3) button pull-off >= 40 N (compute), (4) return lift 3 mm @ mu 0.3 (compute), (5) wobble @60,
+then a carrier x wing 0, b carbon skin S/L x LO/HI, c 8 carriers, d export + interfere, e review assembly + 3 shots.
+- started; progress section written first.
+- DECISION 4 (return, springs z 246/257): l10/ret_wobble.py (venv python 3.12 + trimesh/scipy, on cad/stl = d335e382; log
+  l10/ret_wobble.log, EXIT=0). Kit (left, review setting) 205 g (PETG solid), CG S t' -19.8 (4.5 in front of PIV -> gravity
+  -9 N.mm). 3 mm nudge at the catch (z 212.75) = 1.88 deg about PIV. Springs 4.13 -> 1.88/2.31 N over the nudge; spring
+  moment 434 N.mm at rest (was 471 at 240/254, -8 %). Friction at mu on every reaction at its worst lever from PIV:
+  worst net return moment over the nudge +110 N.mm @ mu 0.2, +61 N.mm @ mu 0.3 -> RETURNS and clears the catch at mu 0.3.
+- DECISION 5 (wobble @ 60 mm with the plug-side taper): same script, linearised 6-dof play LP over 16.5k carrier samples within
+  1.5 of the wing (samples with gap < 0.05 = the open overlap pieces left out; catch not in the set). Free travel of a point
+  60 mm from the mouth centre toward the pad, as built d335e382 (taper) vs fa051ea2 (straight sides), mm:
+  one-sided max 0.889 (-t') vs 0.867; play (sum of opposite) d' 1.070 vs 0.730, t' 1.623 vs 1.475, z 0.969 vs 0.870.
+  NOT <= 0.5 in free play, and it was not before the taper either (XCLR 0.35/side gives ~0.7-1.5 at 60 mm). The taper adds
+  +0.34 d', +0.15 t', +0.10 z. In use the return springs preload the plug (8.3 N); the 0.5 target is the latch-coupon test's.
+  RECORDED for the owner (lead: "if it doesn't, record the value").
+- DECISION 3 (button pull-off): l10/pulloff.py (python3 stdlib; log l10/pulloff.log, EXIT=0). As built the 'snap' is a 0.1/side
+  interference ledge: the flange rim (0.4 wide x 0.6) can't flex (56 % strain for 0.1), the split sleeve opens with 0.006 N, so
+  retention = shaving the 0.1 ledge: ~318 N nominal but 0 N with a 0.1/side print error, and the same ledge must be shaved going
+  in. NOT reliably >= 40 N -> REJECTED. Next: drop-in from under the collar (flange 13.4 behind a 12.4 sleeve rim, sleeve 13.4
+  behind the 12.6 lip, no split): flange-rim shear ~1145 N.
+- DECISION 1 analysis (nose channel): front insertion of the shaft can never keep the parent face clean: the collar's parent
+  face (|x| 164.5) reaches d' 7.9 at t' -41 (fx = 39.22 + 0.764 t' in Q) while the bare shaft bore needs d' up to 8.65 and the
+  arm/paddle d' 13-14.6. Rear insertion of the one-piece shaft leaves a < 0.5 wall to the child-side plug face (arm path).
+  CHOSEN: (i) the ARM becomes its own small part (hub + arm + tip) placed in its cavity from the under-collar chimney (the same
+  one the button drops in by); (ii) the SHAFT (Ø3.5 + paddle) goes in from the plug's REAR face (inside the mouth, hidden when
+  seated) through the hub (double-D key), paddle sliding axially into the catch's C-slot; its rear keyway is cut at paddle
+  -22 deg (7 deg past rest), so once the button holds the arm at rest the shaft can't back out; front end in a blind bore;
+  (iii) no nose channel, no nose plug: the parent face is ONE flat face with only the button; (iv) the chimney is closed by an
+  UNDER PLUG (seam on the collar underside, crush ribs, R1.5 seam edges).
