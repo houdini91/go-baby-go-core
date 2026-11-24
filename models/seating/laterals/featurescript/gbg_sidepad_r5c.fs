@@ -2068,26 +2068,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     opBoolean(context, id + "pkc", { "tools" : solids(context, K), "targets" : plug, "operationType" : BooleanOperationType.SUBTRACTION });
     opBoolean(context, id + "pnc", { "tools" : qUnion([solids(context, id + "pn0"), solids(context, id + "pn1")]), "targets" : plug, "operationType" : BooleanOperationType.SUBTRACTION });
     opBoolean(context, id + "pgu", { "tools" : qUnion([plug, solids(context, id + "peg0"), solids(context, id + "peg1")]), "operationType" : BooleanOperationType.UNION });
-    // lane 8: plug side clearance at the final pose. The socket walls are not plain stadium walls everywhere (z 214-246 and
-    // 259-276 they stand 0.4-0.65 proud of XA + XCLR at t' -1..9), so the plug is cut by a crop of the wing and two copies
-    // shifted +-XCLR along d' (the plug's sides get >= XCLR to whatever wall is there; grooves / recesses only deepen).
-    stage(context, "carrier: plug side clearance");
-    {
-        const pw = copyOf(context, id + "pw", wing);
-        keepOnly(context, id + "pwk", pw, XD[0] - 3.0, XD[1] + 3.0, PLUG_T0, XT_END + 2.0, XZ[0] - 4.0, XZ[1] + 4.0, true);
-        var pq = [pw];
-        for (var i = 0; i < 2; i += 1)
-        {
-            const c = copyOf(context, id + ("pwm" ~ i), pw);
-            opTransform(context, id + ("pwt" ~ i), { "bodies" : c, "transform" : transform((i == 0 ? dirD() : -dirD()) * XCLR * millimeter) });
-            pq = append(pq, c);
-        }
-        if (!attempt(context, id + "pwc", function(sid) { opBoolean(context, sid + "c", { "tools" : qUnion(pq), "targets" : plug, "operationType" : BooleanOperationType.SUBTRACTION }); }))
-        {
-            warn(context, "plug side clearance cut failed");
-            opDeleteBodies(context, id + "pwd", { "entities" : qUnion(pq) });
-        }
-    }
+    // lane 9: lane 8's 'plug side clearance' cut (wing crop +- XCLR) removed: it removed 0.04 mm3 and now fails; the
+    // carrier x wing overlap is measured locally on the STLs instead (see PROGRESS, step 4).
 
     // ---- collar + button lobe = ONE loft (lane 9, button B), arm + tenon (world) ----
     // Sections normal to t' from the nose (t' -41) to t' -14 (into the wing; the rear is then trimmed by COL_REAR = an exact
@@ -2114,6 +2096,11 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     const oq = qUnion([solids(context, id + "col"), solids(context, id + "arm"), solids(context, id + "ten")]);
     opBoolean(context, id + "ou", { "tools" : oq, "operationType" : BooleanOperationType.UNION });
     const outer = one(context, oq, "collar + arm");
+    stage(context, "carrier: arm root (before the trims, lane 9)");
+    var rootE = [];
+    for (var e in evaluateQuery(context, qIntersection([qOwnedByBody(outer, EntityType.EDGE), qAdjacent(qCreatedBy(id + "arm", EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE)])))
+        if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONCAVE && size(evaluateQuery(context, qIntersection([qAdjacent(e, AdjacencyType.EDGE, EntityType.FACE), qCreatedBy(id + "ten", EntityType.FACE)]))) == 0) rootE = append(rootE, e);   // lane 8: not round the tenon (hidden in the depth piece)
+    const rr = size(rootE) > 0 ? roundEdgesR(context, id + "ar", rootE, "arm root round", 1, [ROOT_R, 2.0, 1.5]) : 0;
     // the wing's front at the mouth (for the round box below)
     const f1 = rayS(context, wing, XD[0] - XCLR - 0.3, -60.0, XZC, 0, 1);
     const f2 = rayS(context, wing, XD[1] + XCLR + 0.3, -60.0, XZC, 0, 1);
@@ -2159,11 +2146,6 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     const ce = convexIn(context, body, [-15.0, 30.0, -44.0, tCut + 0.2, 195.0, 315.0], 1);
     const cr = size(ce) > 0 ? roundEdgesR(context, id + "cr", ce, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
     // root round where the arm leaves the collar's front face
-    stage(context, "carrier: arm root");
-    var rootE = [];
-    for (var e in evaluateQuery(context, qIntersection([qOwnedByBody(body, EntityType.EDGE), qAdjacent(qCreatedBy(id + "arm", EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE)])))
-        if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONCAVE && size(evaluateQuery(context, qIntersection([qAdjacent(e, AdjacencyType.EDGE, EntityType.FACE), qCreatedBy(id + "ten", EntityType.FACE)]))) == 0) rootE = append(rootE, e);   // lane 8: not round the tenon (hidden in the depth piece)
-    const rr = size(rootE) > 0 ? roundEdgesR(context, id + "ar", rootE, "arm root round", 1, [ROOT_R, 2.0, 1.5]) : 0;
     finishEdges(context, id + "tenf", qAdjacent(qCapEntity(id + "ten" + "loft", CapType.END, EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE), 1.0, "tenon end round");
 
     // ---- button B (lane 9): the r5b cap (crowned 12 x 24 stadium), flange, tell sleeve, set flush in the parent face and
@@ -2214,7 +2196,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     const cTip = Q(dTip, tArm, zTip);
     const xF = cTip[0] + ARM_B[3] + 0.1;                                          // press face of the cap-back pocket (0.1 gap at rest)
     const ySl = ARM_B[0] * sin(ARM_B[1] * degree) * AXH[1];  const zRise = ARM_B[0] * (1 - cos(ARM_B[1] * degree));
-    fCuboid(context, M + "tp", { "corner1" : v3(capD[0] - 1.0, cTip[1] - ySl - ARM_B[3] - 0.4, zTip - ARM_B[3] - 0.4), "corner2" : v3(xF, cTip[1] + ARM_B[3] + 0.4, zTip + zRise + ARM_B[3] + 0.4) });
+    fCuboid(context, M + "tp", { "corner1" : v3(capD[0] - 1.0, cTip[1] - ySl - ARM_B[3] - 0.4, zTip - 2.5), "corner2" : v3(xF, cTip[1] + ARM_B[3] + 0.4, zTip + zRise + 2.5) });
     stage(context, "button: union");
     const bparts = qUnion([solids(context, L + "cb"), solids(context, L + "fl")]);
     opBoolean(context, M + "bu", { "tools" : bparts, "operationType" : BooleanOperationType.UNION });
@@ -2245,11 +2227,11 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     const zEnd = SHAFT[1] + ARM_B[0];
     cylAx(context, KB + "sb", Q(SHAFT[0], NOSE_T[0] - 6.0, SHAFT[1]), Q(SHAFT[0], PLUG_T0 + 1.0, SHAFT[1]), SH_BORE);
     tipBox(context, KB + "kw", SHAFT[0], SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.4, NOSE_T[0] - 6.0, PLUG_T0 + 1.0, seatTop + 0.1, SHAFT[1] + 1.3 + 0.4);
-    tipBox(context, KB + "as", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.4, tArm - 2.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + ARM_B[3] + 0.5);
+    tipBox(context, KB + "as", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.4, tArm - 2.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
     opTransform(context, KB + "sh", { "bodies" : solids(context, KB), "transform" : shearS() });
     const NB = id + "nb";
-    tipBox(context, NB + "g", SHAFT[0] - 2.9 - NOSE_G, 30.0, NOSE_T[0] - 5.0, tArm + 2.0 + NOSE_G, SHAFT[1] - 3.0 - NOSE_G, zEnd + ARM_B[3] + 0.5 + NOSE_G);
-    tipBox(context, NB + "e", SHAFT[0] - 2.9, 30.0, NOSE_T[0] - 5.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + ARM_B[3] + 0.5);
+    tipBox(context, NB + "g", SHAFT[0] - 2.9 - NOSE_G, 30.0, NOSE_T[0] - 5.0, tArm + 2.0 + NOSE_G, SHAFT[1] - 3.0 - NOSE_G, zEnd + 2.6 + NOSE_G);
+    tipBox(context, NB + "e", SHAFT[0] - 2.9, 30.0, NOSE_T[0] - 5.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
     opTransform(context, NB + "sh", { "bodies" : qUnion([solids(context, NB + "g"), solids(context, NB + "e")]), "transform" : shearS() });
     // nose plug = the carrier inside the channel (exact box), carrier cut by the box + NOSE_G
     const nose = copyOf(context, NB + "cp", body);
@@ -2265,30 +2247,47 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     stage(context, "carrier: shaft + catch");
     const R = id + "rd";
     cylAx(context, R + "c", Q(SHAFT[0], SHAFT[3], SHAFT[1]), Q(SHAFT[0], SHAFT[4], SHAFT[1]), SHAFT[2]);
-    fSphere(context, R + "s", { "center" : Q(SHAFT[0], SHAFT[4], SHAFT[1]) * millimeter, "radius" : SHAFT[2] * millimeter });
+    stage(context, "sc 1");
+    fCone(context, R + "s", { "bottomCenter" : Q(SHAFT[0], SHAFT[4], SHAFT[1]) * millimeter, "topCenter" : Q(SHAFT[0], SHAFT[4] + 1.25, SHAFT[1]) * millimeter, "bottomRadius" : SHAFT[2] * millimeter, "topRadius" : 0.5 * millimeter });   // pointed thrust end
+    stage(context, "sc 2");
     cylAx(context, R + "h", Q(SHAFT[0], tArm - 1.5, SHAFT[1]), Q(SHAFT[0], tArm + 1.5, SHAFT[1]), 2.6);
+    stage(context, "sc 3");
     {
         const s0 = sin(ARM_B[1] * degree);  const c0 = cos(ARM_B[1] * degree);  const w = ARM_B[4] / 2;
         dzPrism(context, R + "a", [[SHAFT[0] - w * c0, SHAFT[1] + w * s0], [SHAFT[0] + w * c0, SHAFT[1] - w * s0], [dTip + w * c0, zTip - w * s0], [dTip - w * c0, zTip + w * s0]], tArm - 1.5, tArm + 1.5);
-        fSphere(context, R + "t", { "center" : cTip * millimeter, "radius" : ARM_B[3] * millimeter });
+        stage(context, "sc 4");
+        cylAx(context, R + "t", cTip - vector(0, 0, 2.0), cTip + vector(0, 0, 2.0), ARM_B[3]);   // tip: vertical pin R1.8 (line contact on the press face)
+        stage(context, "sc 5");
         const pa = PAD_B[1] * degree;  const dP = SHAFT[0] + PAD_B[0] * cos(pa);  const zP = SHAFT[1] + PAD_B[0] * sin(pa);
         const n0 = [-sin(pa), cos(pa)];
         dzPrism(context, R + "p", [[SHAFT[0] - 1.3 * n0[0], SHAFT[1] - 1.3 * n0[1]], [dP - PAD_B[2] * n0[0], zP - PAD_B[2] * n0[1]], [dP + PAD_B[2] * n0[0], zP + PAD_B[2] * n0[1]], [SHAFT[0] + 1.3 * n0[0], SHAFT[1] + 1.3 * n0[1]]], PAD_B[3], PAD_B[4]);
+        stage(context, "sc 6");
         cylAx(context, R + "pt", Q(dP, PAD_B[3], zP), Q(dP, PAD_B[4], zP), PAD_B[2]);
+        stage(context, "sc 7");
     }
     const rq = qUnion([solids(context, R + "c"), solids(context, R + "s"), solids(context, R + "h"), solids(context, R + "a"), solids(context, R + "t"), solids(context, R + "p"), solids(context, R + "pt")]);
+    stage(context, "sc 8");
     opBoolean(context, R + "u", { "tools" : rq, "operationType" : BooleanOperationType.UNION });
+    stage(context, "sc 9");
     const shaft = one(context, rq, "release shaft");
+    stage(context, "sc 10");
     const Ct = id + "ca";
     tipBox(context, Ct + "b", CATCH[0], CATCH[1], CATCH[2], CATCH[3], CATCH_Z[0], CATCH_Z[1]);
+    stage(context, "sc 11");
     cylAx(context, Ct + "st", Q(STEM[0], tc, CATCH_Z[1] - 0.5), Q(STEM[0], tc, sCeil + STEM[2]), STEM[1]);
+    stage(context, "sc 12");
     tipBox(context, Ct + "sl", STEM[0] - STEM[1] - 1.0, STEM[0] + 1.0, tc - STEM[1] - 1.0, tc + STEM[1] + 1.0, sFloor, sCeil);   // C-slot, open toward -d', through in t'
     const cq = qUnion([solids(context, Ct + "b"), solids(context, Ct + "st")]);
+    stage(context, "sc 13");
     opBoolean(context, Ct + "su", { "tools" : cq, "operationType" : BooleanOperationType.UNION });
+    stage(context, "sc 14");
     const ctch = one(context, cq, "catch");
+    stage(context, "sc 15");
     tzPrismF(context, Ct + "ch", [[CATCH[3] + 0.5, CATCH_Z[0] - 0.5], [CATCH[3] + 0.5, CATCH_Z[0] + 2.5], [CATCH[3] - 2.5, CATCH_Z[0] - 0.5]], CATCH[0] - 1, CATCH[1] + 1);
+    stage(context, "sc 16");
     tzPrismF(context, Ct + "c2", [[CATCH[2] - 0.5, CATCH_Z[0] - 0.5], [CATCH[2] - 0.5, CATCH_Z[0] + 1.6], [CATCH[2] + 1.6, CATCH_Z[0] - 0.5]], CATCH[0] - 1, CATCH[1] + 1);   // lane 8: 1.1 chamfer, clears the notch floor round
     opBoolean(context, Ct + "x", { "tools" : qUnion([solids(context, Ct + "sl"), solids(context, Ct + "ch"), solids(context, Ct + "c2")]), "targets" : ctch, "operationType" : BooleanOperationType.SUBTRACTION });
+    stage(context, "sc 17");
     // springs (reference tubes at their installed lengths)
     const Sp = id + "sp";
     cylAx(context, Sp + "c", Q(STEM[0], tc, CATCH_Z[1]), Q(STEM[0], tc, CATCH_Z[1] + CATCH_SPR_L), SPR[0] / 2);
