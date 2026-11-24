@@ -551,3 +551,8 @@ OPEN (lead items 2026-11-24):
   2. stem foot outside the arm: NOT done - button B (owner choice) replaces the button/stem; lane 9.
   3. Collar clearance / collar + arm-root rounds: collar rework (lane 9). M5 pin positions move to (b2) t' -3.2 in lane 9:
      pinFace + PW() already follow PIN_T / PIN_Z.
+
+## Session 10 (CAD lane 9) 2026-11-24 -- button B, release mechanism, pins (b2), carriers
+Lane 9 started (base bac8d71). Order: (1) press-force decision by calculation, (2) collar loft + button B + new release,
+(3) pins (b2) + nut tilt, (4) carrier x wing 177, (5) carbon skin all settings, (6) 8 carriers, (7) STL + local clash + review asm.
+- started; progress section written first.
