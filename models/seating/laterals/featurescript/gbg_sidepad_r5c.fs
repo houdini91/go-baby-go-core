@@ -1862,7 +1862,7 @@ const RET_Z = [240.0, 254.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;
 const SF_ON = false;  const SF_R = 5.6;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
 const PIN_T = -7.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
-const CLASH_REPORT = true;                                       // light clash pass of the built setting -> gbgClash
+const CLASH_REPORT = false;                                      // light clash pass of the built setting -> gbgClash
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
 
 // wing region around the mouth grown by g (collar / arm clearance): face offset, else 5 shifted copies (reported)
