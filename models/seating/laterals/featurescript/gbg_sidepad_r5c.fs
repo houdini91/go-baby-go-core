@@ -1910,6 +1910,18 @@ const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad ba
 // lane 12: LIP RING profiles (l12/lipring.py on the b897958d left wing, S frame): two lofts (A: through the bottom end, B: through
 // the top end) of planar profiles in radial planes round the plug stadium. Each station: [O d', O z, N d', N z, [[n, t'], ...]]
 // (n = outward from the plug side along N): (-0.3, T0) -> (6.5, T0) -> the lip's 0.375 offset (16 pts, n 6.5 -> 0.05) -> back into the plug.
+// lane 12: plug RELIEFS for the carrier x wing pieces (l12/relief.py on b897958d, both sides): box [d0, d1, t0, t1, z0, z1] (S) cut
+// where n . (d', t', z) > c (n = the facing wing faces' plane normal, c = their min - 0.35).
+const RELIEF = [
+    [[15.91,19.49,0.36,9.30,211.50,215.90], [0.8950,0.1262,-0.4279], -75.879]   // floor +d,
+    [[2.67,5.67,3.87,8.92,212.30,216.60], [-0.8690,0.2084,-0.4488], -99.242]   // floor -d,
+    [[2.64,6.16,-1.05,9.48,292.70,298.30], [-0.8520,0.1578,0.4992], 143.832]   // roof -d,
+    [[16.45,19.07,3.45,9.27,294.10,297.70], [0.8577,0.2087,0.4698], 155.018]   // roof +d,
+    [[6.63,8.97,8.44,10.79,279.50,288.50], [-0.6467,0.7627,-0.0038], 0.364]   // block rear -d,
+    [[13.41,15.43,8.74,10.81,280.20,288.20], [0.6465,0.7629,-0.0004], 15.800]   // block rear +d,
+    [[2.23,4.20,-0.21,4.80,276.60,289.20], [-0.9900,0.1372,-0.0319], -13.253]   // tooth slot -d,
+    [[2.16,4.25,-0.84,3.36,251.30,258.90], [-0.8998,0.4328,-0.0540], -17.543]   // boss groove -d
+];
 const LIPRING = [
   [
     [2.5000,255.0000,-1.000000,0.000000,[[-0.300,-15.300],[6.500,-15.300],[6.500,-14.668],[5.500,-14.664],[4.500,-14.660],[3.750,-14.658],[3.000,-14.654],[2.500,-14.569],[2.000,-14.405],[1.600,-14.194],[1.250,-13.928],[0.950,-13.670],[0.700,-13.366],[0.500,-13.066],[0.350,-12.840],[0.220,-12.510],[0.120,-12.185],[0.050,-11.957],[-0.300,-11.607]]],
@@ -2156,6 +2168,18 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // taper + XCLR (lane 8's wing-crop cut never reached the plug; a wing boolean on the united carrier ran > 15 min).
     dtPrism(context, K + "ti", [[XD[0] - 6.0, -2.0], [2.5 + XCLR + 0.11 * (-1.0), -2.0], [2.5 + XCLR + 0.11 * (XT_END + 1.5), XT_END + 0.5], [XD[0] - 6.0, XT_END + 0.5]], XZ[0] - 2.0, XZ[1] + 2.0);
     dtPrism(context, K + "to", [[19.33 - XCLR - 0.135 * (-1.0), -2.0], [XD[1] + 6.0, -2.0], [XD[1] + 6.0, XT_END + 0.5], [19.33 - XCLR - 0.135 * (XT_END + 1.5), XT_END + 0.5]], XZ[0] - 2.0, XZ[1] + 2.0);
+    // lane 12: reliefs (box minus the half-space n.p <= c, built in Q with S coordinates like every K tool)
+    for (var i = 0; i < size(RELIEF); i += 1)
+    {
+        const r = RELIEF[i];  const b = r[0];  const n = r[1];
+        const rid = K + ("rel" ~ i);
+        tipBox(context, rid, b[0], b[1], b[2], b[3], b[4], b[5]);
+        const nw = normalize(dirD() * n[0] + dirT() * n[1] + vector(0, 0, 1) * n[2]);
+        const o = Q(r[2] * n[0], r[2] * n[1], r[2] * n[2]);
+        fCuboid(context, id + ("rhs" ~ i), { "corner1" : v3(-2000, -2000, -2000), "corner2" : v3(2000, 2000, 0) });
+        opTransform(context, id + ("rht" ~ i), { "bodies" : solids(context, id + ("rhs" ~ i)), "transform" : toWorld(coordSystem(o * millimeter, perpendicularVector(nw), nw)) });
+        opBoolean(context, id + ("rhc" ~ i), { "tools" : solids(context, id + ("rhs" ~ i)), "targets" : solids(context, rid), "operationType" : BooleanOperationType.SUBTRACTION });
+    }
     stage(context, "carrier: pin holes + nuts");
     // static pins: Ø5.5 through the plug's parent side, real M5 nut in a hex pocket entered from the plug's inner face
     var dO = [];
@@ -2195,14 +2219,28 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     rrLoft(context, id + "col", csecs, false, false);
     opTransform(context, id + "cps", { "bodies" : solids(context, id + "col"), "transform" : shearS() });
     stage(context, "carrier: lip ring (lane 12)");
-    const ring = lipRing(context, id + "lr");
-    opTransform(context, id + "lrs", { "bodies" : ring, "transform" : shearS() });
+    // lane 12: every ring step is guarded: a failure is reported (gbgSkipped) and the carrier is built without the ring
+    var ring = qNothing();  var ringStep = "lofts";
+    try
     {
+        ring = lipRing(context, id + "lr");
+        ringStep = "shear";
+        opTransform(context, id + "lrs", { "bodies" : ring, "transform" : shearS() });
+        ringStep = "clip to the collar outline";
         const cc = copyOf(context, id + "lrc", solids(context, id + "col"));
         intersectInto(context, id + "lri", ring, cc);
         opDeleteBodies(context, id + "lrd", { "entities" : cc });
+        ringStep = "parent-face trim";
         fCuboid(context, id + "lrx", { "corner1" : v3(KIT_XMAX, -400, -400), "corner2" : v3(KIT_XMAX + 300, 400, 800) });
         opBoolean(context, id + "lrt", { "tools" : solids(context, id + "lrx"), "targets" : ring, "operationType" : BooleanOperationType.SUBTRACTION });
+        ringStep = "done";
+        setVariable(context, "gbgRing", "lip ring: " ~ size(evaluateQuery(context, ring)) ~ " solid(s), " ~ r1(evVolume(context, { "entities" : ring }) / millimeter ^ 3) ~ " mm3");
+    }
+    catch (e)
+    {
+        warn(context, "lip ring failed at '" ~ ringStep ~ "' (" ~ toString(e) ~ "): carrier built WITHOUT the ring");
+        try silent { opDeleteBodies(context, id + "lrdx", { "entities" : qUnion([qCreatedBy(id + "lr", EntityType.BODY), qCreatedBy(id + "lrc", EntityType.BODY), qCreatedBy(id + "lrx", EntityType.BODY)]) }); }
+        ring = qNothing();
     }
     stage(context, "carrier: arm");
     const p = armPath(C, zp);
@@ -2259,7 +2297,13 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         }
         outerB = big;
     }
-    opBoolean(context, id + "cu", { "tools" : qUnion([outerB, plug, ring]), "operationType" : BooleanOperationType.UNION });
+    if (!attempt(context, id + "cur", function(sid) { opBoolean(context, sid + "u", { "tools" : qUnion([outerB, plug, ring]), "operationType" : BooleanOperationType.UNION }); }))
+    {
+        warn(context, "lip ring: union with the carrier failed: carrier built WITHOUT the ring");
+        try silent { opDeleteBodies(context, id + "lrdu", { "entities" : ring }); }
+        ring = qNothing();
+        opBoolean(context, id + "cu", { "tools" : qUnion([outerB, plug]), "operationType" : BooleanOperationType.UNION });
+    }
     var body = one(context, qContainsPoint(qBodyType(qUnion([outerB, plug, ring]), BodyType.SOLID), QS(15.0, -8.0, 228.0) * millimeter), "carrier");   // lane 9: (XDC, 0, XZC) is now in a return-spring pocket
     // child-safe rounds on the collar / pod / trim (before the button bore)
     stage(context, "carrier: collar rounds");
