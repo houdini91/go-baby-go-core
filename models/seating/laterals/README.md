@@ -1,4 +1,44 @@
-# Side pads (lateral trunk supports): Round 5b (built in Onshape, reviews applied, awaiting owner review)
+# Side pads (lateral trunk supports): Round 5c, mount X (built in Onshape, awaiting the independent reviews and the owner)
+
+FeatureScript: `featurescript/gbg_sidepad_r5c.fs` (r5b kept as `gbg_sidepad_r5.fs`, v1.1 as `gbg_sidepad_v1.fs`). It is the
+Feature Studio **"Feature Studio 1"** on Onshape branch **`sidepads-r5c-x`** (Main and `sidepads-v1` untouched). Nothing is merged.
+Git branch `laterals-r5c-x`.
+
+Onshape views (branch `sidepads-r5c-x`):
+- **Part Studio 1**: chair + both wing reprints + the review kit (both sides AR-*-L-LO, depth D1, tilt 0, 20 mm foam), 53 parts.
+- **Side pads r5c X (review)** / **(review, kit off)**: assemblies of Part Studio 1, every instance fixed, review colours.
+- **Side pads r5c X - carriers left (4)** / **- carriers right (4)**: the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c with their pins.
+- The kit feature's option **Check every setting... = Test coupon (F3)** builds the coupon (socket slice + plug end + ladders).
+
+Evidence, line by line: `viewer/review_r5c/ACCEPTANCE.md`. CAD log: `viewer/review_r5c/cad/PROGRESS.md`. BOM:
+`viewer/review_r5c/BOM_r5c.md`. Plan state: [ROUND5_PLAN.md](ROUND5_PLAN.md) "Round 5c". Print + assembly: [PRINT_GUIDE.md](PRINT_GUIDE.md).
+
+## What it is (Round 5c, mount X)
+- **Wing reprint (GBG-SP-WG-{L,R}-r5c):** the wing stays whole. A closed stadium mouth in the leading edge (17 x 90 plug + 0.35)
+  opens into a swept socket: straight throat, cam bosses on both walls, two side teeth (pull-out), a catch notch in the floor and
+  a teardrop roof (flanks 46 deg in the world, prints upright). The extra thickness is a faired bulge on the parent side only; the
+  child-side face is the original wing's. The old r5b tongue slot, latch groove, cheek swell and W2 clamp holes are gone or filled.
+- **Carrier (GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c):** a 17 x 90 stadium plug (cam grooves, side-tooth recesses, two 0.15/side
+  bearing bands, a catch pocket, two return-spring pockets, two captive M5 nuts), a collar that closes the mouth, the button pod on
+  the parent side (t' -27.5, z 244), and the r5b 22 x 31 arm + 16 x 24 tenon (4 x Ø2 x 22 carbon pins).
+- **Connect:** push in at -15 deg, the cams turn it 15 deg (the last 9 deg as a pure rotation), click. **Release:** press the
+  button (11.0 N at mu 0.2; dry PTFE), the return springs turn it back, pull it out.
+- **Button B (GBG-SP-BT-r5c)** 12 x 24 stadium, square push, thumb scoop, flush in the collar's flat parent face, orange tell
+  sleeve visible only when not latched; captive on the release arm (GBG-SP-RA), which turns the release shaft (GBG-SP-RD,
+  from the rear, closed by the rear key plug GBG-SP-RK) and lifts the catch (GBG-SP-CT).
+- **Springs:** one type, OD 6 x 0.6 x 16, three per carrier. **Static pins:** optional M5 x 20 DIN 7991 x 2, else the flush caps
+  GBG-SP-PC-r5c.
+- **Depth piece, pad, clip ring, foam, cover:** as r5b (section below), renumbered -r5c. See ROUND5_PLAN 5c.12 for the D0 depth.
+
+## Open for the owner / the lead (details in ROUND5_PLAN "Round 5c" and ACCEPTANCE.md)
+Catch-notch strength (B3: the lead's vertical-wall fix cannot reach the bar with the 3.36 release lift), the release clearance at
+the catch's ends, the D0 depth piece's nut-pocket wall, the pinch at the collar during connect, the lip ring, the wobble target,
+press force at mu 0.3, the stray scratch tabs. The independent reviews (G1) and the local review page (G3) are not done yet.
+
+---
+
+# Archive: Round 5b
+
 
 FeatureScript: `featurescript/gbg_sidepad_r5.fs` (v1.1 kept as `gbg_sidepad_v1.fs` for history). It is uploaded into the Feature Studio **"GbG Side Pads v1"** on branch `sidepads-v1` (same exported feature names, so Part Studio 1 picked it up). Nothing is merged to Main.
 
