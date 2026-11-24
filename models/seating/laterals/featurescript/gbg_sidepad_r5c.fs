@@ -99,6 +99,17 @@ function warn(context is Context, what is string)
     try silent { prev = getVariable(context, "gbgSkipped"); if (prev != "") prev = prev ~ "; "; }
     setVariable(context, "gbgSkipped", prev ~ what);
 }
+// attempt that records why it failed (box[] = the error / feature error text)
+function attemptE(context is Context, id is Id, fn is function, why is box) returns boolean
+{
+    var ok = false;
+    startFeature(context, id);
+    try { fn(id); const fe = getFeatureError(context, id); ok = fe == undefined; if (!ok) why[] = toString(fe); }
+    catch (e) { why[] = toString(e); }
+    if (ok) { endFeature(context, id); return true; }
+    abortFeature(context, id);
+    return false;
+}
 function attempt(context is Context, id is Id, fn is function) returns boolean
 {
     var ok = false;
@@ -1848,7 +1859,7 @@ const ROD = [11.0, 214.5, 2.0, -30.5, 4.5];                      // rod: d', z, 
 const CATCH_Z = [207.0, 218.5];                                 // catch block z at the lock (3.0 below the plug floor)
 const SPR = [6.0, 0.6, 16.0, 1.18];  const SPR_R = 3.25;  const CATCH_SPR_L = 14.5;   // the ONE spring: OD 6 x 0.6, free 16, k 1.18
 const RET_Z = [240.0, 254.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
-const SF_R = 6.5;  const SF_D = 0.8;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
+const SF_R = 5.6;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
 const PIN_T = -7.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
@@ -1863,18 +1874,26 @@ function cutGrownWing(context is Context, id is Id, wing is Query, g is number, 
     keepOnly(context, id + "k", cp, -30.0, 50.0, -60.0, 0.0, 195.0, 315.0, true);
     // exact route A: cut with the ungrown wing, then move the faces that cut left on the collar / arm (copies of the wing's
     // faces) back by g into the collar = an exact g gap, the collar's own faces untouched
-    if (attempt(context, id + "cf", function(sid)
+    stage(context, "gw route cf");
+    const why = new box("");
+    if (attemptE(context, id + "cf", function(sid)
         {
-            opBoolean(context, sid + "c", { "tools" : cp, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
+            // the ungrown wing away from the collar first, then the collar-box region whose faces are moved back
+            const tc = copyOf(context, sid + "tc", cp);
+            keepOnly(context, sid + "tk", tc, -8.0, 30.0, COL_T0 - 7.0, T_FRONT + 5.0, XZ[0] - COL_W - 7.0, XZ[1] + COL_W + 7.0, true);
+            opBoolean(context, sid + "c0", { "tools" : cp, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
+            opBoolean(context, sid + "c", { "tools" : tc, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
             const fs = qIntersection([qCreatedBy(sid + "c", EntityType.FACE), qOwnedByBody(qBodyType(target, BodyType.SOLID), EntityType.FACE)]);
             if (size(evaluateQuery(context, fs)) == 0) throw regenError("no wing faces on the collar");
             opOffsetFace(context, sid + "o", { "moveFaces" : fs, "offsetDistance" : -g * millimeter });
             opBoolean(context, sid + "x", { "tools" : extra, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
-        }))
+        }, why))
     { opDeleteBodies(context, id + "cfd", { "entities" : qUnion([cp, extra]) });  return "collar faces offset " ~ g; }
     // exact route: only the wing region the collar can touch (box round the collar + 6), every face offset by g; the rest
     // of the cropped wing cuts ungrown (zero clearance away from the collar = the arm only passes it)
     const boxes = [[-8.0, 30.0, COL_T0 - 7.0, T_FRONT + 8.0, XZ[0] - COL_W - 7.0, XZ[1] + COL_W + 7.0], [-8.0, 30.0, COL_T0 - 7.0, T_FRONT + 5.0, XZ[0] - COL_W - 5.0, XZ[1] + COL_W + 5.0]];
+    stage(context, "gw route cf failed: " ~ why[]);
+    stage(context, "gw route box");
     for (var bi = 0; bi < size(boxes); bi += 1)
     {
         const b = boxes[bi];
@@ -1888,12 +1907,14 @@ function cutGrownWing(context is Context, id is Id, wing is Query, g is number, 
             }))
         { opDeleteBodies(context, id + ("tbd" ~ bi), { "entities" : qUnion([cp, extra]) });  return "face offset " ~ g ~ " (collar box " ~ bi ~ ")"; }
     }
+    stage(context, "gw route of");
     if (attempt(context, id + "of", function(sid)
         {
             opOffsetFace(context, sid + "o", { "moveFaces" : qOwnedByBody(cp, EntityType.FACE), "offsetDistance" : g * millimeter });
             opBoolean(context, sid + "c", { "tools" : qUnion([cp, extra]), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
         }))
     { opDeleteBodies(context, id + "d0", { "entities" : qUnion([cp, extra]) });  return "face offset " ~ g; }
+    stage(context, "gw route th");
     if (attempt(context, id + "th", function(sid)
         {
             opThicken(context, sid + "t", { "entities" : qOwnedByBody(cp, EntityType.FACE), "thickness1" : g * millimeter, "thickness2" : 0 * millimeter });
@@ -1901,6 +1922,7 @@ function cutGrownWing(context is Context, id is Id, wing is Query, g is number, 
             opDeleteBodies(context, sid + "d", { "entities" : qCreatedBy(sid + "t", EntityType.BODY) });
         }))
     { opDeleteBodies(context, id + "d1", { "entities" : qUnion([cp, extra]) });  return "thicken " ~ g; }
+    stage(context, "gw route copies");
     var qs = [cp];
     const dirs = [dirD(), -dirD(), vector(0, 0, 1), vector(0, 0, -1), -dirT()];
     for (var i = 0; i < size(dirs); i += 1)
@@ -2205,6 +2227,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
 {
     var tools = [];
     var info = "";
+    var sfs = [];
     for (var i = 0; i < 2; i += 1)
     {
         const z = PIN_Z[i];
@@ -2222,14 +2245,15 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         for (var k = 0; k < 12; k += 1)
         {
             const a = k * PI / 6 * radian;
-            const off = (up * cos(a) + vv * sin(a)) * (SF_R + 1.5);
+            const off = (up * cos(a) + vv * sin(a)) * (SF_R + 0.4);
             const hk = evRaycast(context, { "entities" : wing, "ray" : line((cw + ax * 40 + off) * millimeter, -ax) });
             if (size(hk) > 0) { const sk = 40 - hk[0].distance / millimeter;  smin = min(smin, sk);  smax = max(smax, sk); }
         }
         const land = smin - SF_D;
-        const fh = smax - land + 1.5;
+        const fh = smax - land + 2.0;
+        sfs = append(sfs, [cw, ax, land]);
         fCone(context, id + ("sf" ~ i), { "bottomCenter" : (cw + ax * land) * millimeter, "topCenter" : (cw + ax * (land + fh)) * millimeter, "bottomRadius" : SF_R * millimeter, "topRadius" : (SF_R + fh) * millimeter });
-        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink); ";
+        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink; rim s " ~ r1(smin) ~ ".." ~ r1(smax) ~ "); ";
         // countersink cone (from the land)
         const ca = cw + ax * (land - CSK_H);  const cb = cw + ax * (land + 0.5);
         fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
@@ -2257,8 +2281,13 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
     for (var i = 0; i < 2; i += 1)
     {
         var rim = [];
-        for (var e in evaluateQuery(context, qAdjacent(qCreatedBy(id + ("sf" ~ i), EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE)))
-            if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) rim = append(rim, e);
+        const cw = sfs[i][0];  const ax = sfs[i][1];  const land = sfs[i][2];
+        for (var e in evaluateQuery(context, qAdjacent(qCreatedBy(id + "cut", EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE)))
+        {
+            const m = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter - cw;
+            const a = dot(m, ax);  const r = norm(m - ax * a);
+            if (a > land + 0.15 && r > SF_R + 0.15 && r < SF_R + 8.0 && evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) rim = append(rim, e);
+        }
         var rr = 0;
         for (var r0 in [2.0, 1.5])
             if (rr == 0 && size(rim) > 0 && attempt(context, id + ("sfr" ~ i ~ "r" ~ round(r0 * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(rim), "radius" : r0 * millimeter, "tangentPropagation" : true }); }))
@@ -2412,8 +2441,9 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
 function nameSideX(context is Context, r is map, foam is number)
 {
     for (var k in ["carrier", "button", "sleeve", "rod", "ctch", "depth", "pad", "ring"]) name(context, r[k], r.names[k]);
-    paint(context, r.sleeve, color(1.0, 0.42, 0.16));
-    paint(context, r.ctch, color(0.3, 0.7, 0.35));
+    // review appearances: button + tell sleeve orange, printed kit parts light blue-grey, bought hardware steel grey
+    paint(context, qUnion([r.button, r.sleeve]), color(1.0, 0.42, 0.16));
+    paint(context, qUnion([r.carrier, r.rod, r.ctch, r.depth, r.pad, r.ring, qUnion(r.caps)]), color(0.70, 0.76, 0.84));
     const sp = ["catch", "return 1", "return 2"];
     for (var i = 0; i < 3; i += 1) { name(context, r.springs[i], "GBG-SP-SP-r5c spring OD 6 x 0.6 x 16 (" ~ sp[i] ~ ", reference, bought)"); paint(context, r.springs[i], color(0.6, 0.62, 0.65)); }
     for (var i = 0; i < 2; i += 1)
