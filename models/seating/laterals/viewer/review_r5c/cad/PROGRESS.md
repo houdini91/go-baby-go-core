@@ -615,30 +615,40 @@ Lane 9 started (base bac8d71). Order: (1) press-force decision by calculation, (
   <= 18.98 - 0.135 (t'+1), z XZ +- 2, t' -2..10.5), cut from the plug with the other pockets.
 
 ## HANDOFF (session 10 end, lane 9) -- read this first
-State: git laterals-r5c-x HEAD (local commits, NOT pushed) = Onshape 'Feature Studio 1' (REST push of commit 6233dd3's FS).
-At hand-off the Part Studio was still regenerating two queued pushes: c0db1ff (wing-crop boolean on the united carrier, >15 min,
-abandoned) and 6233dd3 (analytic plug taper). LAST KNOWN GOOD BUILD = mv 62d34675 (= commit 6bd769f FS): wing INFO, kit WARNING
-with only 'tenon end round' (hidden, R1.0 on the tenon end inside the depth piece). STLs in cad/stl are from mv fa051ea2
-(= 698c19b; the 6bd769f changes - z222 nut turned 30 deg, return spring 2 at z 257, nose channel narrowed - are NOT in them).
-DONE (see the session-10 log above for numbers):
-  1 press-force decision: bell-crank shaft (press_b.py): 10.1 N @ mu 0.2, 14.6 N @ mu 0.3, catch 1.53 N at rest, catch x fuse 2.05
-    unchanged (block/bearing face unchanged), ONE spring type, no new loose parts (shaft replaces rod; stem part of the catch).
-  2 collar + lobe ONE loft + rear plane (no wing boolean, no shifted copies) -> collar and arm-root R1.5 everywhere; button B
-    flush in the |x| 164.5 face (button x 159.0..164.45), pressing -x; shaft + arm + paddle; catch stem + C-head; nose plug.
-  3 pins (b2) t' -3.2: wing spot-face 1.5 deep, full-circle land, rim R2 (both); nuts + pockets on the true axis (nut x screw
-    1.5 -> 0.01); z222 nut turned 30 deg for the catch pocket (UNVERIFIED locally: in 6bd769f, not in the fa051ea2 STLs).
-NEXT (in this order):
-  a. Wait for the Part Studio to answer (GET .../features). If 6233dd3 built: export (exportAll in the tab: POST translations,
-     poll, externaldata zip -> loopback sink :4398), rename 'Part Studio 1 - X.stl' -> 'X.stl' and '├Ш' -> 'Ø', run
-     options/interfere.py <mv8> ../cad/stl and l9/carwing.py: expect carrier x wing ~0 (was 152.8), carrier x shaft 0 (was 63.8),
-     catch x shaft 0 (was 0.48). If the taper leaves pieces, widen the taper lines (l9/sockwall.py gives the walls).
-     Check: nut z222 pocket -> catch pocket >= 0.8, head cavity -> return spring 1 pocket >= 0.8, shaft bore -> cam groove.
-  b. Crush ribs on the nose plug (not modelled yet); seam rounds where the nose plug meets the parent face (seam is OPEN for
-     the owner: the arm passage reaches the face in front of the button, t' < ~-33.8).
-  c. Carbon skin (>= 1.2) on S/L x LO/HI and the 8 carriers: set the kit feature's arm / LOW-HIGH per side (4 regens: L/R
-     pairs), export each, check void at r 2.2 round each carbon pin (lane-8 method) + carrier x wing per setting.
-  d. Review assembly e/4aa2e4aa2a8d336ffd14fe73: instances still point at the OLD parts (rod -> 'release shaft', + 2 nose plugs);
-     re-insert by REST, then Fix in the UI (one click), colours come from the Part Studio (button + sleeve orange, kit blue-grey).
-OPEN for the owner: (1) nose-plug seam on the parent face in front of the button; (2) the collar no longer fills the rolled lip
-(R3 shadow groove round the plug at the mouth); (3) return springs moved up (z 246/257): return moment -8% (105 vs 114);
-(4) margin at mu 0.3 is 14.6 vs 15 N; (5) button now fitted from outside (split sleeve squeezed in, flange snaps 0.1/side).
+State: git laterals-r5c-x HEAD (local commits, NOT pushed) = Onshape 'Feature Studio 1'. Part Studio mv d335e382 (= FS of
+6233dd3): wing INFO; kit WARNING with ONE entry, 'tenon end round' (R1.0 on the tenon's end edges, hidden in the depth piece;
+it was in the skip list before too). The c0db1ff wing-boolean push regenerated for over 15 min and was dropped (anti-spin).
+cad/stl = the full export of d335e382 (51 parts, METRES, names fixed: no 'Part Studio 1 - ' prefix, 'Ø' restored). Tab
+closed, loopback servers (:4398 / :4399) stopped.
+DONE:
+  1 Press force (press_b.py / press_b.log): bell-crank SHAFT (it turns, no wedge anywhere). 10.1 N at mu 0.2, 14.6 N at mu 0.3
+    (targets 12 / 15). Catch 1.53 N at rest. The catch block and its bearing face are unchanged, so catch x fuse stays 2.05
+    (xs_strength corner case). ONE spring type. No new loose parts. Lane 8's catch load was corrected: 4.93 N (moment about PIV),
+    not 8.26.
+  2 Collar + button lobe are ONE loft, cut by the rear plane (>= 0.25 to the wing, l9/rearplane.py) and the |x| 164.5 face.
+    No wing boolean and no shifted copies. Collar R1.5 on 12 edges; arm root R1.5 on all edges (the root round now runs before
+    the trims). Button B sits flush: x 159.01..164.45, pressing -x. Shaft + arm + paddle, catch stem + C-head, nose plug.
+  3 Pins (b2) at t' -3.2: spot-face 1.5 deep, full circle, rim R2 on both pins. Nuts and pockets are on the true axis (nut x
+    screw 1.5 -> 0.01). The z222 nut + pocket are turned 30 deg so a flat faces the catch: nut pocket -> catch pocket ~0.9
+    (bbox t' 0.9 vs 1.8). I moved the nut pocket, not the catch.
+  4 Carrier x wing 152.8 -> 5.1 mm3 (l9/carwing.py). Cause: the socket walls taper in over t' -1..9 while the plug's sides were
+    straight. Lane 8's cut aimed at `plug`, which no longer held the plug body after the peg union. Fix: an analytic taper on the
+    plug sides. Remaining pieces: 2.36 floor-round corner (d' 16.7-18.7, z 212-215), 1.13 + 0.38 tooth tops at the back wall
+    (t' 9.2-10, z 280-288; these were there before), and <= 0.44 each at the top round / bosses. NEXT: extend the taper into
+    the floor and top rounds; add tooth-recess clearance at the back wall.
+  Local clash, d335e382 (options/interfere.py d335e382 ../cad/stl, venv python + manifold3d; left side; right side kit-chair
+  total 8.79): carrier x shaft 0, catch x shaft 0, button / sleeve / nose plug x anything 0. Deliberate: return spring coils
+  4.53 x2, nut crush ribs 0.44 x2, nut x screw 0.01. Pad stack as in lane 8 (foam / cover / ring). Depth x pad 5.58 is a
+  0.07-thin contact. Foam 18.7 % exposed, the same as before.
+NEXT (in order):
+  a. Carrier x wing remainder (see 4).
+  b. Nose plug: crush ribs not modelled. Round the seam where the plug meets the parent face (that seam is OPEN for the owner).
+  c. Carbon skin >= 1.2 on S/L x LO/HI and the 8 carriers. Set the kit feature's arm and LOW/HIGH per side (4 regens of about
+     8 min each), export each one, run the lane-8 void check at r 2.2 round each carbon pin, plus carrier x wing per setting.
+  d. Review assembly e/4aa2e4aa2a8d336ffd14fe73: NOT updated. It still has the old instances (rod; no nose plugs). Re-insert by
+     REST (lane 6 method), then Fix in the UI. Colours come from the Part Studio.
+  e. Repeat a full local clash after a-c; the STLs above are the baseline.
+OPEN for the owner: (1) nose-plug seam on the parent face in front of the button (t' < ~-33.8); (2) the collar no longer fills
+the rolled lip (an R3 shadow groove round the plug at the mouth); (3) return springs at z 246/257: return moment -8% (105 vs
+114); (4) mu 0.3 margin 14.6 vs 15 N; (5) the button is fitted from outside (split sleeve squeezed in, flange snaps 0.1 per
+side); (6) plug sides narrowed by the taper (up to 1.5 per side at t' 10).
