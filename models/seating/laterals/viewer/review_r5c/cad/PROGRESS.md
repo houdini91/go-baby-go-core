@@ -610,3 +610,6 @@ Lane 9 started (base bac8d71). Order: (1) press-force decision by calculation, (
   united carrier (crop of the wing behind the collar + copies +-XCLR in d'). Result pending (push after 6bd769f).
 - Low pin nut vs catch: nut z222 corners pointed at the catch pocket (t' gap 0.4 at the nut, less at the pocket) -> the z222
   nut + pocket turned 30 deg (flat toward the catch: gap ~1.0 to the catch pocket). The catch was not moved.
+- ANTI-SPIN: the wing-crop boolean on the united carrier (c0db1ff push) was still regenerating after 15.5 min -> approach
+  dropped. Replaced by an analytic taper of the plug sides (K + 'ti' / 'to': inner face d' >= 2.85 + 0.11 (t'+1), outer
+  <= 18.98 - 0.135 (t'+1), z XZ +- 2, t' -2..10.5), cut from the plug with the other pockets.
