@@ -389,3 +389,34 @@ spot, tooth embedded bottom, notch top, pin countersink (positions from the run-
   NOT YET MODELLED (agreed items): button drop-in channel + crush-rib plug; two-way rod<->catch coupling.
 - Review assembly 'Side pads r5c X (review)' created (e 4aa2e4aa2a8d336ffd14fe73); old tabs renamed '(r5, outdated) ...'
   via POST /api/metadata/d/../w/../e/.. (Name property 57f3fb8efa3416c06701d60d).
+- 08:25 MEASURED (FS evaluate on the built kit): button x 152.99..164.15 (crown <= 165 OK, both sides); kit max |x| 164.5 (the
+  KIT_XMAX trim); nut z222 -> rod body 1.99 mm => wall nut pocket -> rod channel (r + 0.2) ~1.8 >= 1.0 OK (the 0.9 estimate
+  assumed a corner down; the hex has flats top/bottom on the pin axis). Nut z266 -> rod 46.
+- Review assembly filled: 49 instances (7 chair parts incl. the built left_wing/right_wing + 2 x 21 kit parts), all at their
+  Part Studio positions (= seated). NOT fixed: no REST route found (BTMMateGroup POST -> 400 'Error processing json' in both
+  JSON formats); one click in the UI: select all instances -> Fix. Kit-off look = a second tab 'Side pads r5c X (review, kit
+  off)' (e b6514e54144ba781186d0873, the 7 chair parts only) instead of a configuration / display state (no REST for those).
+  NOTE: the first assembly insert after an FS push waits minutes (assembly regen); later inserts ~2 s each.
+
+## HANDOFF (session 7 end, lane 6) -- read this first
+State: git laterals-r5c-x @ HEAD = the FS in Onshape 'Feature Studio 1' (pushed by REST, see session 6 handoff; XSRF header =
+RAW cookie value). Part Studio 1 (branch sidepads-r5c-x): wing X INFO (d5/d3b OFF -- never start a check run with them ON),
+kit 'GbG Side Pad X kit (r5c) 1' (Faju3zgg6Og3cOz_1) WARNING, both sides LONG / LOW / LOWER / D1 / T0, pins fitted.
+Reading kit status: POST .../partstudios/.../featurescript with getVariable(context, "gbgKitErr") (build error, caught) and
+"gbgKitInfo" (= "WARN[...] INFO[...]"); the stage trail is in "gbgStage".
+Kit warnings left: (a) collar clearance: opOffsetFace AND opThicken (+ subtraction) fail on the cropped wing copy -> 5 shifted
+copies united (gap >= 0.18 on 45 deg faces), both sides; (b) arm root round: 5 of 25 concave root edges cannot take R1.5
+(d 16.3 t -23.3 z 222.4 L 31.5; d 5 t -28.9 z 239.9; d 7.5 t -22.2 z 206.9; d 2.2 t -18.4 z 209; d -0.4 t -15.7 z 213),
+probably the stepped faces from (a). Next idea for (a): offset/thicken only the faces within ~6 mm of the collar (box
+filter) instead of the whole cropped copy.
+NOT BUILT (agreed items, need geometry decisions -> to the lead/owner): button drop-in channel under the collar + crush-rib plug;
+TWO-WAY coupling. Finding: two-way needs a capture at BOTH ends. Catch end: rod tip as a 45 deg paddle (2nd parallel face
+z = 215.1 - t') in a parallel inclined slot in the catch (floor z = 214.8 - t'), rod enters along t' with the catch held up.
+Button end: a single 45 deg wedge can only push the button OUT when the rod moves +t', so the foot must hold the rod's front
+end in a 45 deg T-slot (d'-t' profile, through in z, open at the top) = consistent with a button that enters from BELOW
+through the drop-in channel (its foot slides up over the rod's T-head); the crush-rib plug then closes the channel below
+the foot's lowest (pressed) position. Open: T-head size on a Ø4 rod, plug shape, assembly order (catch + spring, rod from the
+front, button up the channel, plug).
+Also not done: 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c, A8 posed-plug clash, press-force check (8-12 N), D5/D3b/F2b runs.
+Review: https://cad.onshape.com/documents/3dffc9f60676d33d64824a88/w/87ff4ead6b299bf583000662/e/4aa2e4aa2a8d336ffd14fe73
+Old tabs on this branch renamed '(r5, outdated) ...' (assembly, all parts, kit print layout); nothing deleted.
