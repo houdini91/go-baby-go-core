@@ -2475,49 +2475,6 @@ function checkAllX(context is Context, id is Id, definition is map, s is number,
     for (var drop in DROPS) for (var zs in [1, -1]) for (var po in [PAD_OFF, -PAD_OFF]) for (var xs in depths) for (var deg in [0, 8, -8, 15, -15])
     {
         const sid = id + ("chk" ~ n);  n += 1;
-        // light clash pass, THIS setting only (owner review 1): every solid pair evCollision flags as INTERFERE gets its
-        // intersection volume (copies, deleted) -> variable gbgClash "a X b v mm3 @ x,y,z"
-        if (CLASH_REPORT && definition.checkSet == XCheck.OFF)
-        {
-            stage(context, "clash report");
-            var rep = "";
-            const bs = evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.SOLID));
-            var k = 0;
-            for (var i = 0; i < size(bs) - 1; i += 1)
-            {
-                var rest = [];
-                for (var j = i + 1; j < size(bs); j += 1) rest = append(rest, bs[j]);
-                var seen = {};
-                var cs = [];
-                try silent { cs = evCollision(context, { "tools" : bs[i], "targets" : qUnion(rest) }); }
-                for (var c in cs)
-                {
-                    if (c["type"] != ClashType.INTERFERE) continue;
-                    const tb = c["targetBody"];
-                    const key = toString(tb);
-                    if (seen[key] != undefined) continue;
-                    seen[key] = true;
-                    k += 1;
-                    const cid = id + ("clash" ~ k);
-                    var v = -1;  var at = "";
-                    try silent
-                    {
-                        opPattern(context, cid + "a", { "entities" : bs[i], "transforms" : [identityTransform()], "instanceNames" : ["a"] });
-                        opPattern(context, cid + "b", { "entities" : tb, "transforms" : [identityTransform()], "instanceNames" : ["b"] });
-                        opBoolean(context, cid + "i", { "tools" : qUnion([qCreatedBy(cid + "a", EntityType.BODY), qCreatedBy(cid + "b", EntityType.BODY)]), "operationType" : BooleanOperationType.INTERSECTION });
-                        const rq = qBodyType(qCreatedBy(cid + "a", EntityType.BODY), BodyType.SOLID);
-                        v = evVolume(context, { "entities" : rq }) / millimeter ^ 3;
-                        const bb = evBox3d(context, { "topology" : rq });
-                        const m = (bb.minCorner + bb.maxCorner) / 2 / millimeter;
-                        at = r1(m[0]) ~ "," ~ r1(m[1]) ~ "," ~ r1(m[2]) ~ " size " ~ r1((bb.maxCorner[0] - bb.minCorner[0]) / millimeter) ~ "x" ~ r1((bb.maxCorner[1] - bb.minCorner[1]) / millimeter) ~ "x" ~ r1((bb.maxCorner[2] - bb.minCorner[2]) / millimeter);
-                    }
-                    try silent { opDeleteBodies(context, cid + "d", { "entities" : qUnion([qCreatedBy(cid + "a", EntityType.BODY), qCreatedBy(cid + "b", EntityType.BODY)]) }); }
-                    if (v > 0.001 || v < 0)
-                        rep = rep ~ getProperty(context, { "entity" : bs[i], "propertyType" : PropertyType.NAME }) ~ " X " ~ getProperty(context, { "entity" : tb, "propertyType" : PropertyType.NAME }) ~ " v " ~ (v < 0 ? "?" : toString(round(v * 1000) / 1000)) ~ " @ " ~ at ~ "; ";
-                }
-            }
-            setVariable(context, "gbgClash", rep == "" ? "none" : rep);
-        }
         var msg = "";
         startFeature(context, sid, definition);
         try
@@ -2830,6 +2787,49 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
             }
             var cs = "";  try silent { cs = getVariable(context, "gbgCarrier"); }
             info = info ~ sideL(s) ~ ": pad centre z " ~ r1(r.zc) ~ ", top " ~ r1(r.zc + PAD_H / 2) ~ "; " ~ cs ~ ". ";
+        }
+        // light clash pass, THIS setting only (owner review 1): every solid pair evCollision flags as INTERFERE gets its
+        // intersection volume (copies, deleted) -> variable gbgClash "a X b v mm3 @ x,y,z"
+        if (CLASH_REPORT && definition.checkSet == XCheck.OFF)
+        {
+            stage(context, "clash report");
+            var rep = "";
+            const bs = evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.SOLID));
+            var k = 0;
+            for (var i = 0; i < size(bs) - 1; i += 1)
+            {
+                var rest = [];
+                for (var j = i + 1; j < size(bs); j += 1) rest = append(rest, bs[j]);
+                var seen = {};
+                var cs = [];
+                try silent { cs = evCollision(context, { "tools" : bs[i], "targets" : qUnion(rest) }); }
+                for (var c in cs)
+                {
+                    if (c["type"] != ClashType.INTERFERE) continue;
+                    const tb = c["targetBody"];
+                    const key = toString(tb);
+                    if (seen[key] != undefined) continue;
+                    seen[key] = true;
+                    k += 1;
+                    const cid = id + ("clash" ~ k);
+                    var v = -1;  var at = "";
+                    try silent
+                    {
+                        opPattern(context, cid + "a", { "entities" : bs[i], "transforms" : [identityTransform()], "instanceNames" : ["a"] });
+                        opPattern(context, cid + "b", { "entities" : tb, "transforms" : [identityTransform()], "instanceNames" : ["b"] });
+                        opBoolean(context, cid + "i", { "tools" : qUnion([qCreatedBy(cid + "a", EntityType.BODY), qCreatedBy(cid + "b", EntityType.BODY)]), "operationType" : BooleanOperationType.INTERSECTION });
+                        const rq = qBodyType(qCreatedBy(cid + "a", EntityType.BODY), BodyType.SOLID);
+                        v = evVolume(context, { "entities" : rq }) / millimeter ^ 3;
+                        const bb = evBox3d(context, { "topology" : rq });
+                        const m = (bb.minCorner + bb.maxCorner) / 2 / millimeter;
+                        at = r1(m[0]) ~ "," ~ r1(m[1]) ~ "," ~ r1(m[2]) ~ " size " ~ r1((bb.maxCorner[0] - bb.minCorner[0]) / millimeter) ~ "x" ~ r1((bb.maxCorner[1] - bb.minCorner[1]) / millimeter) ~ "x" ~ r1((bb.maxCorner[2] - bb.minCorner[2]) / millimeter);
+                    }
+                    try silent { opDeleteBodies(context, cid + "d", { "entities" : qUnion([qCreatedBy(cid + "a", EntityType.BODY), qCreatedBy(cid + "b", EntityType.BODY)]) }); }
+                    if (v > 0.001 || v < 0)
+                        rep = rep ~ getProperty(context, { "entity" : bs[i], "propertyType" : PropertyType.NAME }) ~ " X " ~ getProperty(context, { "entity" : tb, "propertyType" : PropertyType.NAME }) ~ " v " ~ (v < 0 ? "?" : toString(round(v * 1000) / 1000)) ~ " @ " ~ at ~ "; ";
+                }
+            }
+            setVariable(context, "gbgClash", rep == "" ? "none" : rep);
         }
         var msg = "";
         try silent { msg = getVariable(context, "gbgSkipped"); }
