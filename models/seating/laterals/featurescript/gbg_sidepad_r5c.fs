@@ -1892,7 +1892,7 @@ const ARM_B = [8.79, 30.0, 30.0, 1.8, 2.8];                     // shaft arm: le
 const PAD_B = [6.5, -15.0, 1.0, 3.5, 6.5];                      // paddle: r, rest angle (deg, + = up), tip radius, t' range
 const STEM = [13.5, 2.2, 1.2, 0.2, 0.3];                        // catch stem: d', r, head cap, gap above / below the paddle tip
 const COL_REAR = [-14.7699, 0.023, 0.0005];                      // collar rear plane t' = a + b d' + c z (>= 0.25 from the wing front, rearplane.py)
-const NOSE_T = [-46.0, -21.0];  const NOSE_G = 0.15;            // nose channel (front insertion of shaft + button) closed by the nose plug
+const NOSE_G = 0.15;  const RK_T0 = 8.8;  const KEY_F = 1.25;  const KEY_C = 0.1;                      // lane 10: rear key plug (closes the shaft bore + paddle keyway at the plug rear face) gap, front t'
 const CLASH_REPORT = false;                                      // light clash pass of the built setting -> gbgClash
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
 
@@ -2047,8 +2047,10 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     cylAx(context, K + "sh", Q(STEM[0], tc, CATCH_Z[1] + CATCH_SPR_L - 0.5), Q(STEM[0], tc, seatTop + 0.5), STEM[1] + 0.3);
     tipBox(context, K + "hc", STEM[0] - STEM[1] - 0.3, STEM[0] + STEM[1] + 0.3, tc - STEM[1] - 0.3, tc + STEM[1] + 0.3, seatTop, sCeil + STEM[2] + LIFT_B + 0.3);
     tipBox(context, K + "pc", SHAFT[0], SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.6, PAD_B[3] - 0.4, PAD_B[4] + 0.4, seatTop, SHAFT[1] + PAD_B[0] * sin((PAD_B[1] + ARM_B[2]) * degree) + PAD_B[2] + 0.5);
-    cylAx(context, K + "sb", Q(SHAFT[0], NOSE_T[0] - 1.0, SHAFT[1]), Q(SHAFT[0], SHAFT[4] + SHAFT[2] + 0.3, SHAFT[1]), SH_BORE);
-    tipBox(context, K + "kw", SHAFT[0], SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.4, NOSE_T[0] - 1.0, PAD_B[3] - 0.3, seatTop + 0.1, SHAFT[1] + 1.3 + 0.4);   // paddle keyway (front insertion)
+    // lane 10: the shaft goes in from the plug's REAR face (inside the mouth, hidden when seated): bore from the blind front end
+    // to the rear face, paddle keyway from the paddle's seat to the rear face (closed by the rear key plug). No front channel.
+    cylAx(context, K + "sb", Q(SHAFT[0], SHAFT[3] - 0.5, SHAFT[1]), Q(SHAFT[0], XT_END + 1.0, SHAFT[1]), SH_BORE);
+    tipBox(context, K + "kw", SHAFT[0], SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.4, PAD_B[3], XT_END + 1.0, seatTop + 0.1, SHAFT[1] + 1.3 + 0.4);   // paddle keyway (rear insertion)
     for (var i = 0; i < 2; i += 1) cylAx(context, K + ("rs" ~ i), Q(XDC, RET_T0, RET_Z[i]), Q(XDC, XT_END + 1.0, RET_Z[i]), SPR_R);
     // lane 9 (step 4): the socket walls taper in over t' -1..9 (swept guide wedges): inner wall d' <= 2.5 + 0.11 (t' + 1),
     // outer >= 19.33 - 0.135 (t' + 1) over z 214-297 (l9/sockwall.py, left wing, mv fa051ea2). The plug's sides get the same
@@ -2233,20 +2235,30 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     sx3(KB + "cbr", capD[0] + FL_T, FD - LIP, SL_OUT + 0.2, BT_H + 1.6);
     sx3(KB + "fp", capD[0] - TRAVEL, capD[0] + FL_T + 0.01, FL_W + 1.0, BT_H + 1.2);
     const zEnd = SHAFT[1] + ARM_B[0];
-    cylAx(context, KB + "sb", Q(SHAFT[0], NOSE_T[0] - 6.0, SHAFT[1]), Q(SHAFT[0], T_FRONT + 1.0, SHAFT[1]), SH_BORE);   // through the collar to behind its rear plane
-    tipBox(context, KB + "kw", SHAFT[0], SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.4, NOSE_T[0] - 6.0, T_FRONT + 1.0, seatTop + 0.1, SHAFT[1] + 1.3 + 0.4);
+    cylAx(context, KB + "sb", Q(SHAFT[0], SHAFT[3] - 0.5, SHAFT[1]), Q(SHAFT[0], T_FRONT + 1.0, SHAFT[1]), SH_BORE);   // lane 10: blind front end (no hole in the nose)
     tipBox(context, KB + "as", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.4, tArm - 2.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
     opTransform(context, KB + "sh", { "bodies" : solids(context, KB), "transform" : shearS() });
+    // lane 10: REAR KEY PLUG closes the paddle keyway + bore at the plug's rear face (t' RK_T0 .. XT_END), carrier cut by the box + NOSE_G;
+    // two crush ribs (0.15 proud) on its +-z faces. Hidden in the socket when seated.
     const NB = id + "nb";
-    tipBox(context, NB + "g", SHAFT[0] - 2.9 - NOSE_G, dTip + ARM_B[3] + 0.9 + NOSE_G, NOSE_T[0] - 5.0, tArm + 2.0 + NOSE_G, SHAFT[1] - 3.0 - NOSE_G, zEnd + 2.6 + NOSE_G);
-    tipBox(context, NB + "e", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.9, NOSE_T[0] - 5.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
+    const rk = [SHAFT[0] - SH_BORE - 0.4, SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.4, RK_T0, XT_END + 1.0, min(seatTop + 0.1, SHAFT[1] - SH_BORE - 0.4), SHAFT[1] + 1.3 + 0.4];
+    tipBox(context, NB + "g", rk[0] - NOSE_G, rk[1] + NOSE_G, rk[2] - NOSE_G, rk[3], rk[4] - NOSE_G, rk[5] + NOSE_G);
+    tipBox(context, NB + "e", rk[0], rk[1], rk[2], rk[3], rk[4], rk[5]);
     opTransform(context, NB + "sh", { "bodies" : qUnion([solids(context, NB + "g"), solids(context, NB + "e")]), "transform" : shearS() });
-    // nose plug = the carrier inside the channel (exact box), carrier cut by the box + NOSE_G
     const nose = copyOf(context, NB + "cp", body);
-    stage(context, "button: nose plug");
+    stage(context, "carrier: rear key plug");
     intersectInto(context, NB + "ni", nose, solids(context, NB + "e"));
     opBoolean(context, NB + "nc", { "tools" : solids(context, NB + "g"), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
-    const noseB = qBodyType(qCreatedBy(NB + "cp", EntityType.BODY), BodyType.SOLID);
+    const noseB0 = qBodyType(qCreatedBy(NB + "cp", EntityType.BODY), BodyType.SOLID);
+    for (var i = 0; i < 2; i += 1)
+    {
+        const zr = i == 0 ? rk[4] - NOSE_G + 0.25 : rk[5] + NOSE_G - 0.25;
+        cylAx(context, NB + ("rb" ~ i), Q((rk[0] + rk[1]) / 2, rk[2] + 0.3, zr), Q((rk[0] + rk[1]) / 2, XT_END - 0.3, zr), 0.4);
+    }
+    opTransform(context, NB + "rbs", { "bodies" : qUnion([solids(context, NB + "rb0"), solids(context, NB + "rb1")]), "transform" : shearS() });
+    const rkq = qUnion([noseB0, solids(context, NB + "rb0"), solids(context, NB + "rb1")]);
+    opBoolean(context, NB + "rbu", { "tools" : rkq, "operationType" : BooleanOperationType.UNION });
+    const noseB = one(context, rkq, "rear key plug");
     stage(context, "button: carrier cuts");
     opBoolean(context, id + "bcut", { "tools" : solids(context, KB), "targets" : qUnion([body, noseB]), "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
     opDeleteBodies(context, id + "bcd", { "entities" : solids(context, KB) });
@@ -2274,11 +2286,25 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         cylAx(context, R + "pt", Q(dP, PAD_B[3], zP), Q(dP, PAD_B[4], zP), PAD_B[2]);
         stage(context, "sc 7");
     }
-    const rq = qUnion([solids(context, R + "c"), solids(context, R + "s"), solids(context, R + "h"), solids(context, R + "a"), solids(context, R + "t"), solids(context, R + "p"), solids(context, R + "pt")]);
+    // lane 10: the ARM is its own part (hub + arm + tip), dropped into its cavity through the button opening before the button;
+    // the shaft (rear insertion) keys into the hub by a double-D (flats +-KEY_F) from its front end to the hub's rear face.
+    const rq = qUnion([solids(context, R + "c"), solids(context, R + "s"), solids(context, R + "p"), solids(context, R + "pt")]);
     stage(context, "sc 8");
     opBoolean(context, R + "u", { "tools" : rq, "operationType" : BooleanOperationType.UNION });
     stage(context, "sc 9");
     const shaft = one(context, rq, "release shaft");
+    for (var sg in [-1, 1])
+        tipBox(context, R + ("kf" ~ (sg + 1)), SHAFT[0] - 3.0, SHAFT[0] + 3.0, SHAFT[3] - 1.0, tArm + 1.5 + 0.1, sg > 0 ? SHAFT[1] + KEY_F : SHAFT[1] - 5.0, sg > 0 ? SHAFT[1] + 5.0 : SHAFT[1] - KEY_F);
+    opBoolean(context, R + "kfc", { "tools" : qUnion([solids(context, R + "kf0"), solids(context, R + "kf2")]), "targets" : shaft, "operationType" : BooleanOperationType.SUBTRACTION });
+    const aq = qUnion([solids(context, R + "h"), solids(context, R + "a"), solids(context, R + "t")]);
+    opBoolean(context, R + "au", { "tools" : aq, "operationType" : BooleanOperationType.UNION });
+    const armP = one(context, aq, "shaft arm");
+    // hub bore: the shaft's double-D + KEY_C
+    cylAx(context, R + "hb", Q(SHAFT[0], tArm - 3.0, SHAFT[1]), Q(SHAFT[0], tArm + 3.0, SHAFT[1]), SHAFT[2] + KEY_C);
+    for (var sg in [-1, 1])
+        tipBox(context, R + ("hk" ~ (sg + 1)), SHAFT[0] - 3.0, SHAFT[0] + 3.0, tArm - 4.0, tArm + 4.0, sg > 0 ? SHAFT[1] + KEY_F + KEY_C : SHAFT[1] - 5.0, sg > 0 ? SHAFT[1] + 5.0 : SHAFT[1] - KEY_F - KEY_C);
+    opBoolean(context, R + "hbx", { "tools" : qUnion([solids(context, R + "hk0"), solids(context, R + "hk2")]), "targets" : solids(context, R + "hb"), "operationType" : BooleanOperationType.SUBTRACTION });
+    opBoolean(context, R + "hbc", { "tools" : solids(context, R + "hb"), "targets" : armP, "operationType" : BooleanOperationType.SUBTRACTION });
     stage(context, "sc 10");
     const Ct = id + "ca";
     tipBox(context, Ct + "b", CATCH[0], CATCH[1], CATCH[2], CATCH[3], CATCH_Z[0], CATCH_Z[1]);
@@ -2332,7 +2358,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         opBoolean(context, id + ("cu" ~ i), { "tools" : qUnion([solids(context, id + ("ck" ~ i)), solids(context, id + ("cm" ~ i)), solids(context, id + ("cb" ~ i))]), "operationType" : BooleanOperationType.UNION });
         screws = append(screws, solids(context, id + ("sh" ~ i)));  nuts = append(nuts, solids(context, id + ("nt" ~ i)));  caps = append(caps, solids(context, id + ("ck" ~ i)));
     }
-    var refs = [shaft, ctch, solids(context, Sp + "c"), solids(context, Sp + "r0"), solids(context, Sp + "r1")];
+    var refs = [shaft, armP, ctch, solids(context, Sp + "c"), solids(context, Sp + "r0"), solids(context, Sp + "r1")];
     // lane 9: nuts on the true axis too (not sheared)                // lane 8: screws + caps are built on the TRUE pin axis (PW): a sheared cone tilts its seat 0.3 into the countersink
     opTransform(context, id + "rfs", { "bodies" : qUnion(refs), "transform" : shearS() });
     // tenon nut, pins
@@ -2345,7 +2371,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         carbon = evaluateQuery(context, qUnion([solids(context, id + "cf20"), solids(context, id + "cf21"), solids(context, id + "cf22"), solids(context, id + "cf23")]));
     }
     setVariable(context, "gbgCarrier", "collar clearance " ~ growRoute ~ ", collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ roundToPrecision(dO[0], 2) ~ "/" ~ roundToPrecision(dO[1], 2) ~ ", return springs seated " ~ retL[0] ~ "/" ~ retL[1]);
-    return { "carrier" : body, "button" : button, "sleeve" : sleeve, "rod" : shaft, "ctch" : ctch, "nose" : noseB,
+    return { "carrier" : body, "button" : button, "sleeve" : sleeve, "rod" : shaft, "arm" : armP, "ctch" : ctch, "nose" : noseB,
              "springs" : [solids(context, Sp + "c"), solids(context, Sp + "r0"), solids(context, Sp + "r1")], "screws" : screws, "nuts" : nuts, "caps" : caps,
              "carbon" : carbon, "xe" : xe, "zp" : zp, "dO" : dO };
 }
@@ -2564,7 +2590,7 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
     const nm = {
         "carrier" : "GBG-SP-AR-" ~ S ~ "-" ~ armCode(cfg.drop) ~ "-" ~ flipCode(cfg.zs) ~ "-r5c carrier",
         "button" : "GBG-SP-BT-r5c button", "sleeve" : "GBG-SP-TS-r5c tell sleeve (orange)",
-        "rod" : "GBG-SP-RD-r5c release shaft", "ctch" : "GBG-SP-CT-r5c catch", "nose" : "GBG-SP-NP-r5c nose plug",
+        "rod" : "GBG-SP-RD-r5c release shaft", "arm" : "GBG-SP-RA-r5c release arm", "ctch" : "GBG-SP-CT-r5c catch", "nose" : "GBG-SP-RK-r5c rear key plug",
         "depth" : "GBG-SP-DP-" ~ depthCode(xs) ~ "-" ~ tiltCode(cfg.deg, s) ~ "-r5c depth piece",
         "pad" : "GBG-SP-PD-r5c pad shell", "ring" : "GBG-SP-RG-r5c clip ring" };
     var jobs = [];
@@ -2580,7 +2606,7 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
         if (cfg.deg != 0) { op = (rot * (op * millimeter)) / millimeter;  np = rot.linear * np; }
         jobs = append(jobs, [pad, op, vector(0, 1, 0), np, "PD r5c", 5.0]);
     }
-    var all = [car.carrier, car.button, car.sleeve, car.rod, car.ctch, car.nose, dp, pad, ring];
+    var all = [car.carrier, car.button, car.sleeve, car.rod, car.arm, car.ctch, car.nose, dp, pad, ring];
     all = concatenateArrays([all, car.springs, car.screws, car.nuts, car.caps, car.carbon]);
     if (cfg.cushion) all = concatenateArrays([all, [soft.foam, soft.cover]]);
     if (s < 0) opTransform(context, id + "mir", { "bodies" : qUnion(all), "transform" : mirX() });
@@ -2596,10 +2622,10 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
 }
 function nameSideX(context is Context, r is map, foam is number)
 {
-    for (var k in ["carrier", "button", "sleeve", "rod", "ctch", "nose", "depth", "pad", "ring"]) name(context, r[k], r.names[k]);
+    for (var k in ["carrier", "button", "sleeve", "rod", "arm", "ctch", "nose", "depth", "pad", "ring"]) name(context, r[k], r.names[k]);
     // review appearances: button + tell sleeve orange, printed kit parts light blue-grey, bought hardware steel grey
     paint(context, qUnion([r.button, r.sleeve]), color(1.0, 0.42, 0.16));
-    paint(context, qUnion([r.carrier, r.rod, r.ctch, r.nose, r.depth, r.pad, r.ring, qUnion(r.caps)]), color(0.70, 0.76, 0.84));
+    paint(context, qUnion([r.carrier, r.rod, r.arm, r.ctch, r.nose, r.depth, r.pad, r.ring, qUnion(r.caps)]), color(0.70, 0.76, 0.84));
     const sp = ["catch", "return 1", "return 2"];
     for (var i = 0; i < 3; i += 1) { name(context, r.springs[i], "GBG-SP-SP-r5c spring OD 6 x 0.6 x 16 (" ~ sp[i] ~ ", reference, bought)"); paint(context, r.springs[i], color(0.6, 0.62, 0.65)); }
     for (var i = 0; i < 2; i += 1)
