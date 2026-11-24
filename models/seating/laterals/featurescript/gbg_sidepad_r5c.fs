@@ -1889,9 +1889,17 @@ const BTN_D = 13.9;                                              // cap centre d
 const BTN_X = 164.4;                                             // crown top x (Q); after the shear <= 164.5 (KIT_XMAX face)
 const LIFT_B = 3.36;  const SHAFT = [6.7, 237.5, 1.75, -29.0, 7.15];  const SH_BORE = 1.95;   // release shaft (turns): d', z, r, front t', rear t' (+ sphere end)
 const ARM_B = [8.79, 30.0, 30.0, 1.8, 3.6];                     // shaft arm: length, rest lean toward +d' (deg), turn (deg), tip pin R, bar width (lane 11: 2.8 -> 3.6, pull-off)
-const ARM_T = 1.75;  const TIP_UP = 3.0;                         // lane 11: arm half-thickness along t' (1.5 -> 1.75); tip pin reaches TIP_UP above the tip centre (2 -> 3)
-const LUG = [3.0, 4.5, 0.1];                                     // lane 11: rest-stop lug under the hub: width d', reach below the shaft axis, gap to the stop wall at rest
-const JAW = [1.5, 1.2, 244.9, 6.29, 0.15, 0.2];                  // lane 11: button jaws: back-bar thickness, wall, bottom z, d' clip (rest; >= 1.2 wall to the lobe skin at full press), pin gap x, pin gap y
+const ARM_T = 1.75;  const BAR_T = 1.2;  const BAR_WT = 2.0;    // lane 11: hub + lug half-thickness along t'; bar half-thickness; bar width at the tip (tapers from ARM_B[4] at the hub)
+// lane 11: the tip is a SPHERE R ARM_B[3] (was a vertical pin: it tilted 30 deg with the arm and hit the jaws at full press); the bar fits inside it
+const LUG = [120.0, 150.0, 4.2, 1.5];                            // lane 11: rest-stop lug = hub sector (angles from +z toward +d', deg), radius; stop wall at LUG[1] + LUG[3] deg (0.1 at r 4)
+// (sector polygon in (d', z) about the shaft axis, i = -1/+1 widen by 2 deg + 0.2 for the sweep / pocket)
+function lugPoly(a0 is number, a1 is number, r is number, dd is number) returns array
+{
+    var pts = [[SHAFT[0] + dd, SHAFT[1]]];
+    for (var i = 0; i <= 6; i += 1) { const a = (a0 + (a1 - a0) * i / 6) * degree;  pts = append(pts, [SHAFT[0] + dd + r * sin(a), SHAFT[1] + r * cos(a)]); }
+    return pts;
+}
+const JAW = [2.0, 1.6, -0.3, 6.99, 0.15, 0.2, 0.25];            // lane 11: button jaws: back-bar thickness, wall/roof, bottom z rel. to the tip centre, d' clip (rest; the jaw travel cavity keeps >= 1.2 to the lobe's child skin at d' ~2.7 at full press), pin gap x, pin gap y, cavity gap
 const PAD_B = [6.5, -15.0, 1.0, 3.5, 6.5];                      // paddle: r, rest angle (deg, + = up), tip radius, t' range
 const STEM = [13.5, 2.2, 1.2, 0.2, 0.3];                        // catch stem: d', r, head cap, gap above / below the paddle tip
 const COL_REAR = [-14.7699, 0.023, 0.0005];                      // collar rear plane t' = a + b d' + c z (>= 0.25 from the wing front, rearplane.py)
@@ -2212,16 +2220,15 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // lane 11: JAWS on the cap back hold the arm's tip pin: back bar (JAW[0]) behind the pin, two walls, roof; the slot is open
     // BELOW only (the pin slides up into it before the button goes in). The tip moves y -ySl, z +zRise relative to the button over
     // the stroke; it can only leave downward = the arm turning past rest, which the hub lug's stop wall prevents. The block and
-    // the slot are clipped by d' planes (JAW[3], JAW[3] + wall) so the jaw's travel cavity keeps >= 1.2 to the lobe's child skin.
+    // block is clipped by the d' plane JAW[3] (no wall on the -d' side; the back bar hangs from the roof and the +y wall) so the
+    // jaw's travel cavity keeps >= 1.2 to the lobe's child skin at full press.
     const ys0 = cTip[1] - ySl - ARM_B[3] - JAW[5];  const ys1 = cTip[1] + ARM_B[3] + JAW[5];
     const xJi = cTip[0] - ARM_B[3] - JAW[4];  const xJb = xJi - JAW[0];
-    const zSt = zTip + TIP_UP + zRise + 0.2;  const zJt = zSt + JAW[1];
-    fCuboid(context, M + "jb", { "corner1" : v3(xJb, ys0 - JAW[1], JAW[2]), "corner2" : v3(capD[0] + 0.01, ys1 + JAW[1], zJt) });
-    tipBox(context, M + "jc", -20.0, JAW[3], -60.0, 0.0, JAW[2] - 2.0, zJt + 2.0);
+    const zSt = zTip + ARM_B[3] + zRise + 0.2;  const zJb = zTip + JAW[2];  const zJt = zSt + JAW[1];
+    fCuboid(context, M + "jb", { "corner1" : v3(xJb, ys0 - JAW[1], zJb), "corner2" : v3(capD[0] + 0.01, ys1 + JAW[1], zJt) });
+    tipBox(context, M + "jc", -20.0, JAW[3], -60.0, 0.0, zJb - 2.0, zJt + 2.0);
     opBoolean(context, M + "jcx", { "tools" : solids(context, M + "jc"), "targets" : solids(context, M + "jb"), "operationType" : BooleanOperationType.SUBTRACTION });
     fCuboid(context, M + "tp", { "corner1" : v3(xJi, ys0, zTip - 2.5), "corner2" : v3(xF, ys1, zSt) });
-    tipBox(context, M + "tc", -20.0, JAW[3] + JAW[1], -60.0, 0.0, zTip - 4.0, zJt + 2.0);
-    opBoolean(context, M + "tcx", { "tools" : solids(context, M + "tc"), "targets" : solids(context, M + "tp"), "operationType" : BooleanOperationType.SUBTRACTION });
     stage(context, "button: union");
     const bparts = qUnion([solids(context, L + "cb"), solids(context, M + "jb")]);
     opBoolean(context, M + "bu", { "tools" : bparts, "operationType" : BooleanOperationType.UNION });
@@ -2252,26 +2259,27 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     sx3(KB + "fp", capD[0] - TRAVEL, capD[0] + FL_T + 0.01, FL_W + 1.0, BT_H + 1.2);
     const zEnd = SHAFT[1] + ARM_B[0];
     cylAx(context, KB + "sb", Q(SHAFT[0], SHAFT[3] - 0.5, SHAFT[1]), Q(SHAFT[0], T_FRONT + 1.0, SHAFT[1]), SH_BORE);   // lane 10: blind front end (no hole in the nose)
-    tipBox(context, KB + "as", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.4, tArm - 2.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
+    tipBox(context, KB + "as", SHAFT[0] - 2.75, dTip + ARM_B[3] + 0.4, tArm - 2.0, tArm + 2.0, SHAFT[1] - 1.5, zEnd + 2.6);   // lane 11: floor 234.5 -> 236 (the lug's stop wall lies below)
     stage(context, "kb 1");
     // lane 11: jaw travel (rest -> full press, + 0.3), clipped at d' JAW[3] - TRAVEL * AXH[0] - 0.3 (the jaw's clip plane at full press)
-    fCuboid(context, KB + "jt", { "corner1" : v3(xJb - TRAVEL - 0.3, ys0 - JAW[1] - 0.3, JAW[2] - 0.3), "corner2" : v3(capD[0] + 0.05, ys1 + JAW[1] + 0.3, zJt + 0.3) });
-    tipBox(context, KB + "bjc", -20.0, JAW[3] - TRAVEL * AXH[0] - 0.3, -60.0, 0.0, JAW[2] - 2.0, zJt + 2.0);
+    fCuboid(context, KB + "jt", { "corner1" : v3(xJb - TRAVEL - JAW[6], ys0 - JAW[1] - JAW[6], zJb - JAW[6]), "corner2" : v3(capD[0] + 0.05, ys1 + JAW[1] + JAW[6], zJt + JAW[6]) });
+    tipBox(context, KB + "bjc", -20.0, JAW[3] - TRAVEL * AXH[0] - JAW[6], -60.0, 0.0, zJb - 2.0, zJt + 2.0);
     opBoolean(context, KB + "bjx", { "tools" : solids(context, KB + "bjc"), "targets" : solids(context, KB + "jt"), "operationType" : BooleanOperationType.SUBTRACTION });
     // lane 11: the arm goes in WITH the button along -x (tip pin hooked in the jaws): hub sweep along +x, lug pocket (turn to full
     // press) + lug sweep; the stop wall = the carrier left at d' < SHAFT[0] - LUG[0] / 2 - LUG[2] (also the insertion stop)
     stage(context, "kb 2");
     // hub sweep (s = 0.5..5 along +x, grown 0.25; bottom z SHAFT[1] - 2.85 stays above the stop wall) + lug sweep (s = 0.5..4.5)
     // NOTE (lane 11): ids under KB must all be created before any sibling id of KB (an op on id + "bjc" closed KB -> 'Execution error')
-    for (var k = 1; k <= 10; k += 1)
+    for (var k = 0; k <= 10; k += 1)
     {
         const sx = 0.5 * k;
-        cylAx(context, KB + ("hs" ~ k), Q(SHAFT[0] + sx * AXH[0], tArm - ARM_T - 0.25 + sx * TH[0], SHAFT[1]), Q(SHAFT[0] + sx * AXH[0], tArm + ARM_T + 0.25 + sx * TH[0], SHAFT[1]), 2.85);
-        if (k <= 9)
-        tipBox(context, KB + ("ls" ~ k), SHAFT[0] - LUG[0] / 2 + sx * AXH[0] - 0.2, SHAFT[0] + LUG[0] / 2 + sx * AXH[0] + 0.2, tArm - ARM_T - 0.25 + sx * TH[0], tArm + ARM_T + 0.25 + sx * TH[0], SHAFT[1] - LUG[1] - 0.2, SHAFT[1] - 2.0);
+        cylAx(context, KB + ("hs" ~ k), Q(SHAFT[0] + sx * AXH[0], tArm - ARM_T - 0.25 + sx * TH[0], SHAFT[1]), Q(SHAFT[0] + sx * AXH[0], tArm + ARM_T + 0.25 + sx * TH[0], SHAFT[1]), k == 0 ? 2.8 : 2.85);
+        if (k >= 1 && k <= 9)
+            dzPrism(context, KB + ("ls" ~ k), lugPoly(LUG[0] - 2.0, LUG[1] + 2.0, LUG[2] + 0.2, sx * AXH[0]), tArm - ARM_T - 0.25 + sx * TH[0], tArm + ARM_T + 0.25 + sx * TH[0]);
     }
     stage(context, "kb lp");
-    tipBox(context, KB + "lp", SHAFT[0] - LUG[0] / 2 - LUG[2], SHAFT[0] + LUG[0] / 2 + 2.6, tArm - ARM_T - 0.25, tArm + ARM_T + 0.25, SHAFT[1] - LUG[1] - 0.45, SHAFT[1] - 2.0);
+    // lug pocket: the lug's turn to full press (LUG[0] - 30) .. the stop wall at LUG[1] + LUG[3]
+    dzPrism(context, KB + "lp", lugPoly(LUG[0] - 35.0, LUG[1] + LUG[3], LUG[2] + 0.25, 0.0), tArm - ARM_T - 0.25, tArm + ARM_T + 0.25);
     stage(context, "kb 3");
     opTransform(context, KB + "sh", { "bodies" : solids(context, KB), "transform" : shearS() });
     stage(context, "kb 4");
@@ -2310,13 +2318,13 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     fCone(context, R + "s", { "bottomCenter" : Q(SHAFT[0], SHAFT[4], SHAFT[1]) * millimeter, "topCenter" : Q(SHAFT[0], SHAFT[4] + 1.25, SHAFT[1]) * millimeter, "bottomRadius" : SHAFT[2] * millimeter, "topRadius" : 0.5 * millimeter });   // pointed thrust end
     stage(context, "sc 2");
     cylAx(context, R + "h", Q(SHAFT[0], tArm - ARM_T, SHAFT[1]), Q(SHAFT[0], tArm + ARM_T, SHAFT[1]), 2.6);
-    tipBox(context, R + "lg", SHAFT[0] - LUG[0] / 2, SHAFT[0] + LUG[0] / 2, tArm - ARM_T, tArm + ARM_T, SHAFT[1] - LUG[1], SHAFT[1]);   // lane 11: rest-stop lug
+    dzPrism(context, R + "lg", lugPoly(LUG[0], LUG[1], LUG[2], 0.0), tArm - ARM_T, tArm + ARM_T);   // lane 11: rest-stop lug (hub sector)
     stage(context, "sc 3");
     {
-        const s0 = sin(ARM_B[1] * degree);  const c0 = cos(ARM_B[1] * degree);  const w = ARM_B[4] / 2;
-        dzPrism(context, R + "a", [[SHAFT[0] - w * c0, SHAFT[1] + w * s0], [SHAFT[0] + w * c0, SHAFT[1] - w * s0], [dTip + w * c0, zTip - w * s0], [dTip - w * c0, zTip + w * s0]], tArm - ARM_T, tArm + ARM_T);
+        const s0 = sin(ARM_B[1] * degree);  const c0 = cos(ARM_B[1] * degree);  const w = ARM_B[4] / 2;  const wt = BAR_WT / 2;
+        dzPrism(context, R + "a", [[SHAFT[0] - w * c0, SHAFT[1] + w * s0], [SHAFT[0] + w * c0, SHAFT[1] - w * s0], [dTip + wt * c0, zTip - wt * s0], [dTip - wt * c0, zTip + wt * s0]], tArm - BAR_T, tArm + BAR_T);
         stage(context, "sc 4");
-        cylAx(context, R + "t", cTip - vector(0, 0, 2.0), cTip + vector(0, 0, TIP_UP), ARM_B[3]);   // tip: vertical pin R1.8 (line contact on the press face)
+        opSphere(context, R + "t", { "center" : cTip * millimeter, "radius" : ARM_B[3] * millimeter });   // lane 11: tip sphere R1.8 (turns with the arm without changing its contact)
         stage(context, "sc 5");
         const pa = PAD_B[1] * degree;  const dP = SHAFT[0] + PAD_B[0] * cos(pa);  const zP = SHAFT[1] + PAD_B[0] * sin(pa);
         const n0 = [-sin(pa), cos(pa)];
