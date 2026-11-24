@@ -939,3 +939,20 @@ ball, journals, catch faces (BOM + print guide), coupon measures the real force;
 HARD RULE: Feature Studio 1 only gets code that already built in scratch; after every push: featurespecs == 2 and Part Studio 1
 full part count (53), else revert within 2 min.
 - started; progress section written first.
+- STEP 2 (wobble, decision 2) LOCAL DESIGN + preload model (venv python 3.12 + trimesh/manifold3d/scipy, on the 70b4c457 export):
+  l13/wobble_preload.py = l10/ret_wobble.py's contact LP + the catch as an obstacle + constant loads: 2 return springs 4.13 N
+  each (k 1.18 x (16 - 12.5)) along -t' through (d' 11, z 246/257), and a 20 N rock at the 60 mm point; the rest = max work
+  of the loads over the contact-feasible twists; seated rest = springs only (closest to nominal where the springs do no work).
+  Bands: l13/bands13.py + l13/_final_bands.py: flat d' faces (a d' face rotating about the d' pitch axis stays in its plane;
+  a tilted face does not -> the first try with a plane fitted to the tapered back wall swept 28-35 mm3 into the wing at the
+  pure-rotation start, rejected), ramped 1.5 at the ends. Throat t' -11..-6.5 faces d' 2.396 / 19.641 (= wall 2.246 / 19.791
+  -/+ 0.15); back t' 2..6 faces d' 3.35 / 18.60 (the widest flat face whose 0.15-grown band sweeps 0 into the wing over 91
+  poses with the plug's groove/recess prisms removed; the back wall is the swept envelope + the wedge taper, so the back band
+  can only be 0.15 off at its closest point). Locally: bands x wing seated <= 0.002 mm3, grown 0.15 swept <= 1e-5 mm3;
+  carrier+bands swept x wing 0.029 vs 0.025 without (l13/final_bands_70b4.log).
+  WOBBLE at 60 mm (l13/wobble_preload_*_s{0,1}.log, two sample seeds; the spread is the sampling):
+    no bands: free play max 0.71-0.76; PRELOADED + 20 N rock 1.21-1.37 (-t'), peak-to-peak t' 1.35-1.39
+    bands 0.15: free play max 0.52-0.63; PRELOADED + 20 N rock 0.77-0.82, peak-to-peak d' 0.82-0.91, t' 0.93-1.18, z 0.57-0.65
+  The preload does NOT take up the play under a 20 N rock: the springs give 8.3 N / ~430 N.mm about the pitch axis, the rock
+  1200 N.mm; the preload holds only up to a ~1-3 N rock (same log, 'rock x N' rows). -> FAIL vs <= 0.5: DEVIATION for the
+  owner; the band clearance (BAND13 in the FS) is a coupon variable (F3 ladder: 0.10 / 0.15 / 0.25).
