@@ -7,6 +7,6 @@ for i in z.infolist():
     if not (i.flag_bits & 0x800):
         try: name = name.encode('cp437').decode('utf-8')
         except UnicodeError: pass
-    name = os.path.basename(name).split(" - ", 1)[-1]
+    name = os.path.basename(name).rsplit(" - ", 1)[-1]
     open(os.path.join(out, name), 'wb').write(z.read(i)); n += 1
 print(n, 'files ->', out)

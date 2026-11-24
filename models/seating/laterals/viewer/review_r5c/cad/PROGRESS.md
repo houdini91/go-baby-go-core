@@ -991,3 +991,31 @@ full part count (53), else revert within 2 min.
   0.05 thick 0.645, unchanged since lane 10) or the carrier x wing residue 0.025/0.024 -> 0 non-deliberate overlaps.
 - Carriers Part Studio 'Side pads r5c X - carriers AR-{L,R}-{S,L}-{LO,HI} (8)' (e d305c538e4409422fdf714b4) = a duplicate of
   Part Studio 1 with its review kit suppressed + 'Carrier set left' + 'Carrier set right' (FS1).
+- CARRIERS: the 'Carrier set right' feature would not insert in the carriers Part Studio (REST POST 409 'feature list becoming
+  invalid', then 500 after 330 s; the same code built the right set in scratch by editing the left feature) -> stopped after 2
+  (anti-spin). The tab holds the LEFT set (27 parts, its export identical to the scratch left set: volumes/bounds equal to 0.1
+  mm3 / 0.0 mm). cad/stl/carriers/ = left set from that tab + right set from the scratch export of the SAME FS (git-ignored, METRES).
+  To get the right set in the tab: edit 'Carrier set left' -> Check = 'Carrier set, right' in a second copy, or retry the insert.
+
+ASSEMBLY READY -- workspace microversion 52e8b57662c358a224d05bd0 (Part Studio 1 element mv 106226a554acebdade629355;
+review assembly mv 61c0a8456fd4aebb582b4273; kit-off mv 9d9831abd7c3223bb7deabf0)
+- REST: review 53 instances, kit-off 7, all from Part Studio 1, 0 missing part ids, 0 suppressed, ALL FIXED (53 / 7). In the
+  browser every instance shows the expected 'More than one part is fixed' note (everything is fixed by design).
+- Looked at in Onshape: full chair zoom-to-fit, parent side (Right view), front, 3/4, kit-off tab. Shots:
+  l13/review_fullchair_106226a5.jpg, l13/review_parent_106226a5.jpg, l13/review_front_106226a5.jpg,
+  l13/review_threeq_106226a5.jpg, l13/review_kitoff_106226a5.jpg.
+- ACCEPTANCE.md: every line marked PASS / DEVIATION / OPEN with evidence; A4/A7/C1/C4 wording updated.
+
+## HANDOFF (session 14 end, lane 13) -- read this first
+State: git laterals-r5c-x HEAD (local, NOT pushed) = Onshape 'Feature Studio 1' (24841cd code); Part Studio 1 53 parts, kit
+WARNING = only 'tenon end round'. cad/stl = the 106226a5 export + cad/stl/carriers (8 carriers + pins).
+DONE: wobble bands (d' only, 0.15) built + preload wobble model; carbon skin all 8 settings (1.66); the 8 carriers (kit
+'Carrier set' mode); final export + battery + interfere (0 non-deliberate); assembly checked + shots; ACCEPTANCE marked.
+DEVIATIONS for the owner: (1) lip ring not built (2 bounded attempts failed), gap under the collar max 2.33 / p95 1.61
+(l13/lipgap3_1062.log); (2) wobble 0.77-0.82 at 60 mm under a 20 N rock with preload + bands (target 0.5; the 8.3 N spring
+preload only holds a 1-3 N rock) -> coupon variable BAND13; (3) press 17.9 N @ mu 0.3 (PTFE, coupon); (4) HI carriers: one
+nose edge each not R1.5.
+OPEN: carriers tab right set; D1 HI nose rounds; B3 re-run; D2, D7, D9, E2, F2/F2b/F3/F3b/F4/F5/F7/F8, G1/G3 (see ACCEPTANCE).
+Scratch elements 'SCRATCH lane13' (Feature Studio + Part Studio): deleted at the end of this session (see below).
+Gotchas: (a) POST /features blocks until the regen ends; on a fresh duplicate it times out (500) but may still apply -> read
+the list before retrying; (b) GET /partstudios/.../features stayed 429 all session; (c) a CAR_R insert next to CAR_L gave 409.
