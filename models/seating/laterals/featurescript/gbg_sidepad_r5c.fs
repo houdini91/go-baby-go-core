@@ -1860,6 +1860,22 @@ function cutGrownWing(context is Context, id is Id, wing is Query, g is number, 
 {
     const cp = copyOf(context, id + "cp", wing);
     keepOnly(context, id + "k", cp, -30.0, 50.0, -60.0, 0.0, 195.0, 315.0, true);
+    // exact route: only the wing region the collar can touch (box round the collar + 6), every face offset by g; the rest
+    // of the cropped wing cuts ungrown (zero clearance away from the collar = the arm only passes it)
+    const boxes = [[-8.0, 30.0, COL_T0 - 7.0, T_FRONT + 8.0, XZ[0] - COL_W - 7.0, XZ[1] + COL_W + 7.0], [-8.0, 30.0, COL_T0 - 7.0, T_FRONT + 5.0, XZ[0] - COL_W - 5.0, XZ[1] + COL_W + 5.0]];
+    for (var bi = 0; bi < size(boxes); bi += 1)
+    {
+        const b = boxes[bi];
+        if (attempt(context, id + ("tb" ~ bi), function(sid)
+            {
+                const tc = copyOf(context, sid + "c", cp);
+                keepOnly(context, sid + "k", tc, b[0], b[1], b[2], b[3], b[4], b[5], true);
+                opOffsetFace(context, sid + "o", { "moveFaces" : qOwnedByBody(tc, EntityType.FACE), "offsetDistance" : g * millimeter });
+                opBoolean(context, sid + "x", { "tools" : qUnion([tc, cp, extra]), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
+                opDeleteBodies(context, sid + "d", { "entities" : tc });
+            }))
+        { opDeleteBodies(context, id + ("tbd" ~ bi), { "entities" : qUnion([cp, extra]) });  return "face offset " ~ g ~ " (collar box " ~ bi ~ ")"; }
+    }
     if (attempt(context, id + "of", function(sid)
         {
             opOffsetFace(context, sid + "o", { "moveFaces" : qOwnedByBody(cp, EntityType.FACE), "offsetDistance" : g * millimeter });

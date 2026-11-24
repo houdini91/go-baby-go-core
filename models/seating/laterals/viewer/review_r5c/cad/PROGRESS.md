@@ -420,3 +420,11 @@ front, button up the channel, plug).
 Also not done: 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c, A8 posed-plug clash, press-force check (8-12 N), D5/D3b/F2b runs.
 Review: https://cad.onshape.com/documents/3dffc9f60676d33d64824a88/w/87ff4ead6b299bf583000662/e/4aa2e4aa2a8d336ffd14fe73
 Old tabs on this branch renamed '(r5, outdated) ...' (assembly, all parts, kit print layout); nothing deleted.
+
+## Session 8 (CAD lane 7) 2026-11-24 -- clearance, review fixes
+- Start: kit WARNING: collar clearance 5 shifted copies (both sides), arm root 5/25 edges, collar round 13/32 edges (right).
+- cutGrownWing: new FIRST route = exact face offset of only the wing region in a box round the collar (+7 / +5), rest of
+  the cropped wing cuts ungrown. Pushed (200); regen pending (tab renderer busy during regen).
+- Coupling design notes (paused by owner review): fully printed rod (shank Ø4 + 45 deg paddle c2/c1 = z+t' 212.6/216.1,
+  catch slot band 212.3..216.38) works at the catch end ONLY if the rod enters from below (paddle > Ø4.4 channel); lead's
+  order (rod first, button up onto the T-head) collides: the button cap (d' 8.6-14, t' -33.5..-21.5) passes the rod's d' band.
