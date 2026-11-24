@@ -428,3 +428,12 @@ Old tabs on this branch renamed '(r5, outdated) ...' (assembly, all parts, kit p
 - Coupling design notes (paused by owner review): fully printed rod (shank Ø4 + 45 deg paddle c2/c1 = z+t' 212.6/216.1,
   catch slot band 212.3..216.38) works at the catch end ONLY if the rod enters from below (paddle > Ø4.4 channel); lead's
   order (rod first, button up onto the T-head) collides: the button cap (d' 8.6-14, t' -33.5..-21.5) passes the rod's d' band.
+- Owner review relayed (interferences, surface quality, pin crescents, button placement facts; STL export approved).
+- Pin spot-face (wing): flat land R5.6 normal to the pin axis, 0.3 below the lowest bulge point on the R6 circle, 45 deg flare.
+  MEASURED: the bulge falls 3.1-3.2 mm across the R6 circle (s 5.5..8.7 along the axis: the face is steep to the axis,
+  7 mm from the leading edge) -> land 2.4 deep, wall under the countersink 2.8 / 2.6 (was 5.2 / 5.1). Rim R2 at z266, z222
+  rim R2/R1.5 fail (1 edge). Needs an owner choice (see report).
+- Clearance route 'cf' (cut by the collar-box wing copy, move those collar faces back by g, then the ungrown rest): first try
+  found no faces (cut order); fixed. Kit currently FAILS at the shifted-copies fallback (BOOLEAN_INVALID) after the wing changed.
+- Appearances: button + tell sleeve orange (1.0, 0.42, 0.16); printed kit (carrier, rod, catch, depth, pad, ring, caps)
+  light blue-grey (0.70, 0.76, 0.84); hardware steel grey; springs grey; carbon pins near-black; foam/cover reference colours.

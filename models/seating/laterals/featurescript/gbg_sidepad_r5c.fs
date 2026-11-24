@@ -1878,14 +1878,14 @@ function cutGrownWing(context is Context, id is Id, wing is Query, g is number, 
     const why = new box("");
     if (attemptE(context, id + "cf", function(sid)
         {
-            // the ungrown wing away from the collar first, then the collar-box region whose faces are moved back
+            // the collar-box region of the wing first (its faces on the collar moved back by g), then the ungrown wing elsewhere
             const tc = copyOf(context, sid + "tc", cp);
             keepOnly(context, sid + "tk", tc, -8.0, 30.0, COL_T0 - 7.0, T_FRONT + 5.0, XZ[0] - COL_W - 7.0, XZ[1] + COL_W + 7.0, true);
-            opBoolean(context, sid + "c0", { "tools" : cp, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
             opBoolean(context, sid + "c", { "tools" : tc, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
             const fs = qIntersection([qCreatedBy(sid + "c", EntityType.FACE), qOwnedByBody(qBodyType(target, BodyType.SOLID), EntityType.FACE)]);
             if (size(evaluateQuery(context, fs)) == 0) throw regenError("no wing faces on the collar");
             opOffsetFace(context, sid + "o", { "moveFaces" : fs, "offsetDistance" : -g * millimeter });
+            opBoolean(context, sid + "c0", { "tools" : cp, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
             opBoolean(context, sid + "x", { "tools" : extra, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
         }, why))
     { opDeleteBodies(context, id + "cfd", { "entities" : qUnion([cp, extra]) });  return "collar faces offset " ~ g; }
