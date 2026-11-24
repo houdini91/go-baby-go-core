@@ -1931,10 +1931,8 @@ function cutGrownWing(context is Context, id is Id, wing is Query, g is number, 
         opTransform(context, id + ("mt" ~ i), { "bodies" : c, "transform" : transform(dirs[i] * g * millimeter) });
         qs = append(qs, c);
     }
-    // each copy subtracted on its own (a united tool came out BOOLEAN_INVALID once the pin spot-faces were in the copy)
-    for (var i = 0; i < size(qs); i += 1)
-        opBoolean(context, id + ("c" ~ i), { "tools" : qs[i], "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
-    opBoolean(context, id + "c", { "tools" : extra, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
+    opBoolean(context, id + "u", { "tools" : qUnion(qs), "operationType" : BooleanOperationType.UNION });
+    opBoolean(context, id + "c", { "tools" : qUnion([qBodyType(qUnion(qs), BodyType.SOLID), extra]), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
     warn(context, "collar clearance: face offset and thicken failed, 5 shifted copies used (gap >= " ~ r1(g / sqrt(2)) ~ " on 45 deg faces)");
     return "shifted copies";
 }
