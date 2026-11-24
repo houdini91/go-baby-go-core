@@ -493,3 +493,17 @@ Carriers (lead 4): not started.
 - e584051 pushed (200, no notices): pinFace from the countersink cone (rays at r 3.2, axial -> d'), return springs end at the
   raycast wall - 0.02, catch 1.1 x 45 chamfer on the bearing face's bottom edge, rod bore rb to t' CATCH[2], sleeve split
   moved to the stem slot (stem +-2.5 + 0.3), arm-root round skips the tenon edges, CATCH_SPR_L 14.5 -> 14.7 (1.53 N at rest).
+- Carbon pins (local, STL 43a901a2): pin y-4.5/z-9 (lower inboard, both sides) has NO skin from x_e+12.7 (void even at r1.6 =
+  0.6 skin) -> the 'pipe' out of the curved LONG/LOW arm. Fix: PIN_L 29 -> 22, bore TPIN_IN 16.5 -> 9.5 (in-arm 9).
+- Pad stack (local): ring barb 0.45 into the pad (deliberate snap, BARB 0.4), cover 1.1 (3 mm neoprene modelled unsqueezed in
+  the groove), foam 0.19 (contact), depth 0.04 (contact). Nothing crosses the pad's front face. Pad screw not modelled.
+- PRESS FORCE (press_x.py: statics per body, ALL sliding faces at mu incl. catch guide faces loaded by the 2 return springs,
+  rod pressed onto its channel, button foot on its channel; catch lift 3.08 = 3.36 rod travel - 0.28 ceiling gap):
+  | mu | as built start / full lift (N) | Lc 14.7: start / full | Lc 14.7, return springs unloaded |
+  | 0.1 | 7.8 / 16.0 | 7.2 / 15.5 | 11.7 |
+  | 0.15 | 15.1 / 28.0 | 14.3 / 27.2 | 18.4 |
+  | 0.2 | 29.9 / 51.4 | 28.6 / 50.0 | 30.5 |
+  | 0.3 | 160 / 246 (near self-lock) | 154 / 241 | 123 |
+  Lane 7's 20 N = Fs 5.9 x ((1+mu)/(1-mu))^2, no guide friction. Target (<= 12 N at mu 0.2) is NOT reachable with the
+  preload / lube / angle levers: catch preload can only drop 0.24 (>= 1.5 N at rest -> Lc <= 14.73); shallower rod/catch angle:
+  lift >= 3.0 needed from 3.08 -> >= 44 deg (no gain); two cascaded 45 deg wedges + guide friction self-lock near mu 0.4.

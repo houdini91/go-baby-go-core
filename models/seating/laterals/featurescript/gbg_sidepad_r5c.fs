@@ -43,7 +43,7 @@ const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  con
 const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
 const LIP_R = 3.0;
 const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;  const ROOF_RR = 2.0;   // socket loft starts in front of the bulged face; teardrop roof ramps up from ROOF_T0 behind the mouth over ROOF_RAMP, ridge R ROOF_RR
-const PIN_L = 29.0;                                             // Ø2 tenon pins
+const PIN_L = 22.0;                                             // Ø2 tenon pins (lane 8: 29 -> 22; at 16 into the curved LONG/LOW arm the lower inboard pin broke out of the arm side at x_e + 12.7)
 // ---------------- arm (v1.1 path) ----------------
 const TAPER_T = -14.0;  const DC = 9.4;  const YEND = 35.0;
 const ARM_W = 22.0;  const ARM_H = 31.0;  const ARM_H_END = 30.0;  const ARM_R = 10.5;  const GROW = 3.0;  const ROOT_R = 2.5;   // arm root round (the 22 x 31 arm leaves 2.5 of nose face on the long arm)
@@ -51,7 +51,7 @@ const YAX = YEND + GROW;
 const DROPS = [22.0, 44.0];
 // ---------------- joint ----------------
 const TEN_W = 16.0;  const TEN_H = 24.0;  const TEN_L = 15.0;  const TEN_R = 3.0;  const JS_DX = 9.5;  const JGAP = 0.3;  const STEP_GAP = 0.1;
-const TPIN = [[4.5, 9.0], [-4.5, 9.0], [4.5, -9.0], [-4.5, -9.0]];  const TPIN_R = 1.15;  const TPIN_IN = 16.5;  const TPIN_X0 = -13.0;   // pins x_e - 13 .. x_e + 16 (13 in the tenon, 16 in the arm)
+const TPIN = [[4.5, 9.0], [-4.5, 9.0], [4.5, -9.0], [-4.5, -9.0]];  const TPIN_R = 1.15;  const TPIN_IN = 9.5;  const TPIN_X0 = -13.0;   // pins x_e - 13 .. x_e + 9 (13 in the tenon, 9 in the arm; bore end x_e + 9.5 keeps >= 1.2 skin)
 // ---------------- depth piece + pad mount ----------------
 const XS = 104.0;                                               // D0: pad back x 104 (the one depth piece; width set by the foam)
 const PAD_OFF = 11.0;                                           // pad screw positions: pad centre = arm axis +- 11
