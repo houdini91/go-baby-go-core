@@ -473,3 +473,14 @@ sit 0.x deep in the countersink: next fix = seat from the cone, ray at r 4.0 ins
 piece (tenon), button x tell sleeve.
 Coupling / channel (lead 1-2): paused by the owner (button placement may change). Design notes in this session's entries.
 Carriers (lead 4): not started.
+- STL EXPORT (owner-approved): all 49 parts of Part Studio 1, branch sidepads-r5c-x, workspace microversion
+  43a901a25353ff9b02077e52 (= git 'CLASH_REPORT off' commit, review setting LONG/LOW/LOWER/D1/T0, pins fitted) ->
+  models/seating/laterals/viewer/review_r5c/cad/stl/ (git-ignored, 18 MB, + the source zip). One ASCII STL per part,
+  named by part name; the right-side copy of a same-named part carries ' (1)' etc. (tell sides by the sign of x).
+  UNITS ARE METRES (the translation ignored units=millimeter): multiply by 1000.
+  Route: POST /api/partstudios/.../translations {formatName STL, grouping false, all partIds} -> poll -> GET
+  /api/documents/d/../externaldata/<id> (zip) -> POST to a loopback sink (scratchpad fsserve/stlsink.py, port 4398).
+  The direct /stl endpoint redirects cross-origin (fetch fails); per-part translations hit 429 after 10.
+- Measured from the STLs (mm): button x 153.0..164.1, z 212.2..256.4; carrier L x 113.1..164.5; rod x 138.2..159.7;
+  carbon pins x 115.1..144.1 (y 32.5..43.5, z 173..193) -> candidate for the 'pipe out of the arm': check pins vs the
+  carrier/depth surfaces locally.
