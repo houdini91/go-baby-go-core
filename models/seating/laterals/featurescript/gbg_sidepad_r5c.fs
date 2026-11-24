@@ -1848,6 +1848,7 @@ const ROD = [11.0, 214.5, 2.0, -30.5, 4.5];                      // rod: d', z, 
 const CATCH_Z = [207.0, 218.5];                                 // catch block z at the lock (3.0 below the plug floor)
 const SPR = [6.0, 0.6, 16.0, 1.18];  const SPR_R = 3.25;  const CATCH_SPR_L = 14.5;   // the ONE spring: OD 6 x 0.6, free 16, k 1.18
 const RET_Z = [240.0, 254.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
+const SF_R = 6.5;  const SF_D = 0.8;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
 const PIN_T = -7.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
@@ -1860,6 +1861,17 @@ function cutGrownWing(context is Context, id is Id, wing is Query, g is number, 
 {
     const cp = copyOf(context, id + "cp", wing);
     keepOnly(context, id + "k", cp, -30.0, 50.0, -60.0, 0.0, 195.0, 315.0, true);
+    // exact route A: cut with the ungrown wing, then move the faces that cut left on the collar / arm (copies of the wing's
+    // faces) back by g into the collar = an exact g gap, the collar's own faces untouched
+    if (attempt(context, id + "cf", function(sid)
+        {
+            opBoolean(context, sid + "c", { "tools" : cp, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
+            const fs = qIntersection([qCreatedBy(sid + "c", EntityType.FACE), qOwnedByBody(qBodyType(target, BodyType.SOLID), EntityType.FACE)]);
+            if (size(evaluateQuery(context, fs)) == 0) throw regenError("no wing faces on the collar");
+            opOffsetFace(context, sid + "o", { "moveFaces" : fs, "offsetDistance" : -g * millimeter });
+            opBoolean(context, sid + "x", { "tools" : extra, "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
+        }))
+    { opDeleteBodies(context, id + "cfd", { "entities" : qUnion([cp, extra]) });  return "collar faces offset " ~ g; }
     // exact route: only the wing region the collar can touch (box round the collar + 6), every face offset by g; the rest
     // of the cropped wing cuts ungrown (zero clearance away from the collar = the arm only passes it)
     const boxes = [[-8.0, 30.0, COL_T0 - 7.0, T_FRONT + 8.0, XZ[0] - COL_W - 7.0, XZ[1] + COL_W + 7.0], [-8.0, 30.0, COL_T0 - 7.0, T_FRONT + 5.0, XZ[0] - COL_W - 5.0, XZ[1] + COL_W + 5.0]];
@@ -1907,8 +1919,8 @@ function pinFace(context is Context, wing is Query, z is number) returns number
 {
     // the pin hole is already drilled: a ray down its axis would hit the socket's inner wall -> mean of two rays 6.5 above /
     // below the hole (outside the countersink R5.2)
-    const h0 = rayS(context, wing, 60.0, PIN_T, z - 6.5, -1, 0);
-    const h1 = rayS(context, wing, 60.0, PIN_T, z + 6.5, -1, 0);
+    const h0 = rayS(context, wing, 60.0, PIN_T, z - 5.85, -1, 0);      // on the spot-face land (annulus R5.2..6.5)
+    const h1 = rayS(context, wing, 60.0, PIN_T, z + 5.85, -1, 0);
     if (h0 == undefined || h1 == undefined) throw regenError("Side pad X: wing outer face not found at the pin z " ~ z);
     return (h0[0] + h1[0]) / 2;
 }
@@ -2202,14 +2214,28 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         const h = evRaycast(context, { "entities" : wing, "ray" : line((cw + ax * 40) * millimeter, -ax) });
         if (size(h) == 0) throw regenError("Side Pad Wing X: no outer face at the pin z " ~ z);
         const so = 40 - h[0].distance / millimeter;                         // outer face along the axis from the wall
-        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(so - CSK_H) ~ " after the countersink); ";
-        // countersink cone
-        const ca = cw + ax * (so - CSK_H);  const cb = cw + ax * (so + 0.5);
+        // spot-face (owner review 3): the cone alone met the curved bulge in a crescent. A flat land of radius SF_R normal to the
+        // axis, SF_D below the LOWEST point of the bulge over the flare circle -> the rim is a full circle; 45 deg flared wall,
+        // rim rounded R1.5 after the cut. The head / cap sits flush on the land.
+        const up = normalize(cross(ax, vector(0, 0, 1)));  const vv = cross(ax, up);
+        var smin = so;  var smax = so;
+        for (var k = 0; k < 12; k += 1)
+        {
+            const a = k * PI / 6 * radian;
+            const off = (up * cos(a) + vv * sin(a)) * (SF_R + 1.5);
+            const hk = evRaycast(context, { "entities" : wing, "ray" : line((cw + ax * 40 + off) * millimeter, -ax) });
+            if (size(hk) > 0) { const sk = 40 - hk[0].distance / millimeter;  smin = min(smin, sk);  smax = max(smax, sk); }
+        }
+        const land = smin - SF_D;
+        const fh = smax - land + 1.5;
+        fCone(context, id + ("sf" ~ i), { "bottomCenter" : (cw + ax * land) * millimeter, "topCenter" : (cw + ax * (land + fh)) * millimeter, "bottomRadius" : SF_R * millimeter, "topRadius" : (SF_R + fh) * millimeter });
+        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink); ";
+        // countersink cone (from the land)
+        const ca = cw + ax * (land - CSK_H);  const cb = cw + ax * (land + 0.5);
         fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
         // hole + rounded entry, revolved
         const rh = M5_CLEAR / 2;
         const x0 = -0.25;
-        const up = normalize(cross(ax, vector(0, 0, 1)));
         const sk = newSketchOnPlane(context, id + ("s" ~ i), { "sketchPlane" : plane(cw * millimeter, up, ax) });
         const P = function(x, y) { return vector(x, y) * millimeter; };
         // D1 (lane 5): NO trumpet: its near-flat run-out (r0 ~9 at x0) cut a 0.25-deep disk into the socket's curved bottom round
@@ -2224,10 +2250,23 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         opDeleteBodies(context, id + ("sd" ~ i), { "entities" : qCreatedBy(id + ("s" ~ i), EntityType.BODY) });
         // F2b: teardrop roof on the bore (prints upright, no flat ceiling)
         tdHole(context, id + ("td" ~ i), cw + ax * x0, cw + ax * (so + 0.5), rh, vector(0, 0, 1));   // from inside the socket: no end cap in the bore
-        tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("h" ~ i)), solids(context, id + ("td" ~ i) + "ex")]]);
+        tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("sf" ~ i)), solids(context, id + ("h" ~ i)), solids(context, id + ("td" ~ i) + "ex")]]);
+    }
+    opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : wing, "operationType" : BooleanOperationType.SUBTRACTION });
+    // spot-face rims (convex edges of the flared walls) R1.5
+    for (var i = 0; i < 2; i += 1)
+    {
+        var rim = [];
+        for (var e in evaluateQuery(context, qAdjacent(qCreatedBy(id + ("sf" ~ i), EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE)))
+            if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) rim = append(rim, e);
+        var rr = 0;
+        for (var r0 in [2.0, 1.5])
+            if (rr == 0 && size(rim) > 0 && attempt(context, id + ("sfr" ~ i ~ "r" ~ round(r0 * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(rim), "radius" : r0 * millimeter, "tangentPropagation" : true }); }))
+                rr = r0;
+        info = info ~ "spot-face rim z" ~ PIN_Z[i] ~ " R" ~ rr ~ " (" ~ size(rim) ~ " edges); ";
+        if (rr == 0) warn(context, "spot-face rim round failed at the pin z " ~ PIN_Z[i] ~ " (" ~ size(rim) ~ " edges)");
     }
     setVariable(context, "gbgPins", info);
-    opBoolean(context, id + "cut", { "tools" : qUnion(tools), "targets" : wing, "operationType" : BooleanOperationType.SUBTRACTION });
 }
 // round a group of edges with the largest radius in rs that works on ALL of them at once (no per-edge mix); 0 = none worked
 function roundGroup(context is Context, id is Id, edges is array, rs is array) returns number
