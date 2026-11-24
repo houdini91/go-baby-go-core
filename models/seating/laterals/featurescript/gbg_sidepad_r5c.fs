@@ -2243,6 +2243,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     }
     stage(context, "button: sleeve, cuts");
     const sleeve = one(context, solids(context, L + "so"), "tell sleeve");
+    stage(context, "kb 0");
     opTransform(context, M + "bsh", { "bodies" : qUnion([button, sleeve]), "transform" : shearS() });
     // carrier cuts: lip opening, sleeve recess, flange travel (Q, sheared); arm sweep; nose channel (shaft + arm go in from the front)
     const KB = id + "bc";
@@ -2252,22 +2253,28 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     const zEnd = SHAFT[1] + ARM_B[0];
     cylAx(context, KB + "sb", Q(SHAFT[0], SHAFT[3] - 0.5, SHAFT[1]), Q(SHAFT[0], T_FRONT + 1.0, SHAFT[1]), SH_BORE);   // lane 10: blind front end (no hole in the nose)
     tipBox(context, KB + "as", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.4, tArm - 2.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
+    stage(context, "kb 1");
     // lane 11: jaw travel (rest -> full press, + 0.3), clipped at d' JAW[3] - TRAVEL * AXH[0] - 0.3 (the jaw's clip plane at full press)
     fCuboid(context, KB + "jt", { "corner1" : v3(xJb - TRAVEL - 0.3, ys0 - JAW[1] - 0.3, JAW[2] - 0.3), "corner2" : v3(capD[0] + 0.05, ys1 + JAW[1] + 0.3, zJt + 0.3) });
-    tipBox(context, id + "bjc", -20.0, JAW[3] - TRAVEL * AXH[0] - 0.3, -60.0, 0.0, JAW[2] - 2.0, zJt + 2.0);
-    opBoolean(context, id + "bjx", { "tools" : solids(context, id + "bjc"), "targets" : solids(context, KB + "jt"), "operationType" : BooleanOperationType.SUBTRACTION });
+    tipBox(context, KB + "bjc", -20.0, JAW[3] - TRAVEL * AXH[0] - 0.3, -60.0, 0.0, JAW[2] - 2.0, zJt + 2.0);
+    opBoolean(context, KB + "bjx", { "tools" : solids(context, KB + "bjc"), "targets" : solids(context, KB + "jt"), "operationType" : BooleanOperationType.SUBTRACTION });
     // lane 11: the arm goes in WITH the button along -x (tip pin hooked in the jaws): hub sweep along +x, lug pocket (turn to full
     // press) + lug sweep; the stop wall = the carrier left at d' < SHAFT[0] - LUG[0] / 2 - LUG[2] (also the insertion stop)
-    const xu = [AXH[0], TH[0]];   // world +x in (d', t'): d' += 0.796 s, t' -= 0.608 s
+    stage(context, "kb 2");
+    // hub sweep (s = 0.5..5 along +x, grown 0.25; bottom z SHAFT[1] - 2.85 stays above the stop wall) + lug sweep (s = 0.5..4.5)
+    // NOTE (lane 11): ids under KB must all be created before any sibling id of KB (an op on id + "bjc" closed KB -> 'Execution error')
     for (var k = 1; k <= 10; k += 1)
     {
-        const s = 0.5 * k;
-        cylAx(context, KB + ("hs" ~ k), Q(SHAFT[0] + s * 0.79577626, tArm - ARM_T - 0.25 - s * 0.6083053, SHAFT[1]), Q(SHAFT[0] + s * 0.79577626, tArm + ARM_T + 0.25 - s * 0.6083053, SHAFT[1]), 2.85);
+        const sx = 0.5 * k;
+        cylAx(context, KB + ("hs" ~ k), Q(SHAFT[0] + sx * AXH[0], tArm - ARM_T - 0.25 + sx * TH[0], SHAFT[1]), Q(SHAFT[0] + sx * AXH[0], tArm + ARM_T + 0.25 + sx * TH[0], SHAFT[1]), 2.85);
         if (k <= 9)
-            tipBox(context, KB + ("ls" ~ k), SHAFT[0] - LUG[0] / 2 + s * 0.79577626 - 0.2, SHAFT[0] + LUG[0] / 2 + s * 0.79577626 + 0.2, tArm - ARM_T - 0.25 - s * 0.6083053, tArm + ARM_T + 0.25 - s * 0.6083053, SHAFT[1] - LUG[1] - 0.2, SHAFT[1] - 2.0);
+        tipBox(context, KB + ("ls" ~ k), SHAFT[0] - LUG[0] / 2 + sx * AXH[0] - 0.2, SHAFT[0] + LUG[0] / 2 + sx * AXH[0] + 0.2, tArm - ARM_T - 0.25 + sx * TH[0], tArm + ARM_T + 0.25 + sx * TH[0], SHAFT[1] - LUG[1] - 0.2, SHAFT[1] - 2.0);
     }
+    stage(context, "kb lp");
     tipBox(context, KB + "lp", SHAFT[0] - LUG[0] / 2 - LUG[2], SHAFT[0] + LUG[0] / 2 + 2.6, tArm - ARM_T - 0.25, tArm + ARM_T + 0.25, SHAFT[1] - LUG[1] - 0.45, SHAFT[1] - 2.0);
+    stage(context, "kb 3");
     opTransform(context, KB + "sh", { "bodies" : solids(context, KB), "transform" : shearS() });
+    stage(context, "kb 4");
     // lane 10: REAR KEY PLUG closes the paddle keyway + bore at the plug's rear face (t' RK_T0 .. XT_END), carrier cut by the box + NOSE_G;
     // two crush ribs (0.15 proud) on its +-z faces. Hidden in the socket when seated.
     const NB = id + "nb";

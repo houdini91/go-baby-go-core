@@ -743,3 +743,21 @@ error, wall near x 151 >= 1.2 at full press, delete the 0.1 ledge, assembly orde
 (3) carrier x wing 5.12 L / 7.87 R -> 0 or named, (4) REVIEW ASSEMBLY e/4aa2e4aa2a8d336ffd14fe73 + kit-off tab, 3 shots in
 cad/l11/, "ASSEMBLY READY", (5) wobble bands 0.15/side, (6) carbon skin + 8 carriers, (7) final export + interfere.
 - started; progress section written first.
+- STEP 1 design (button captive on the release arm), FS commit f6e3560 + fixes:
+  * button: no flange (the 0.1/side ledge is deleted). JAWS on the cap back: back bar 1.5 thick behind the arm's tip pin (0.15
+    gap), two walls 1.2, roof; slot open BELOW only (z >= 244.9, pin slides up into it). Block clipped at d' >= 6.29 and the slot
+    at d' >= 7.49 so the jaw's travel cavity stays >= 1.2 from the lobe's child skin at full press (skin at d' ~1.97 near x 151,
+    z 250: l11 wall check on the 18362330 STLs said a plain box jaw left 0.25 mm there).
+  * release arm: tip pin up 3 (was 2); bar 2.8 -> 3.6 wide and t' half-thickness 1.5 -> 1.75 (pull-off); REST-STOP LUG under
+    the hub (3 wide, to 4.5 below the shaft axis) against the carrier's stop wall at d' 5.1 (0.1 gap at rest; also the insertion
+    stop that lines the hub up with the shaft bore).
+  * carrier: jaw travel cavity (rest..full press + 0.3, clipped), hub sweep (cylinders along +x, s 0.5..5), lug sweep + lug
+    pocket (turn to full press). Pull-off (l11/pulloff_jaw.py, python3 stdlib, EXIT=0): weakest = shaft double-D 73 N nominal,
+    67 N with every printed section 0.1 smaller; arm bar 89/81, jaw back bar 128/105, pin 143/132, lug 146-152 (target >= 40).
+  * FS gotcha (cost 3 regen cycles): an op on `id + "bjc"` after KB = `id + "bc"` was in use made every later KB op fail with a
+    bare 'Execution error' -> sibling ids must not be reopened; all cut tools now live under KB.
+  * ASSEMBLY ORDER (one way only): 1 catch + spring from below; 2 tell sleeve squeezed in from outside; 3 hook the arm's tip pin
+    up into the button's jaws (open only at the bottom; the arm hangs below the button, hub toward the child side); 4 push
+    button + arm in through the sleeve until the arm's lug meets the stop wall (button flush); 5 shaft from the rear (paddle into
+    the catch's C-slot, front through the hub's double-D); 6 rear key plug. Once the shaft is in, the pin can only leave the jaws
+    downward = the arm turning ~28 deg past rest, which the lug stops at ~1.5 deg.
