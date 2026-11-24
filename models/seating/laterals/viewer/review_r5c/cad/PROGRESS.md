@@ -1117,3 +1117,6 @@ assembly in the browser, shots cad/l15/, ASSEMBLY READY; (11) ACCEPTANCE every l
 HARD RULE: experiments only in 'SCRATCH lane15' Feature Studio + Part Studio (deleted at the end); FS1 only gets code built in
 scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
 - started; progress section written first.
+- B3 investigation (local, on the 94c2 STLs): l15/notch_sec.py (sections, l15/notch_sec_94c2.png), l15/floor_env.py, l15/release_sweep.py,
+  l15/notch_limit.py, l15/xb15_strength.py -> see the B3 block below (written when closed).
+- SCRATCH: Feature Studio 'SCRATCH lane15' e 9d613a1f088f7317cac39a04 (fs15 = FS1 + ROOF_ANG 46, l15/patch_roof46.py): 2 specs.
