@@ -895,3 +895,36 @@ review assembly + kit-off tab, ASSEMBLY READY, shots in cad/l12/. The assembly i
   lipgap.py zone max 3.48). A single swept envelope profile is NOT an option (l12 estimate: +0.4 p50, up to +5 at the bottom).
   Next try: per-profile explicit loft vertex matching (opLoft connections), or lofts between neighbouring stations only with
   their own overlap, test them first in a scratch Part Studio (not Part Studio 1: every failed push breaks the review assembly).
+
+ASSEMBLY READY -- workspace microversion 70b4c457e2862b7984780c51 (FS f2fd554: plug reliefs in, lip ring NOT in)
+- The review assembly e/4aa2e4aa2a8d336ffd14fe73 and the kit-off tab e/b6514e54144ba781186d0873 were NOT deleted or re-pointed:
+  they follow Part Studio 1 in the same workspace, and REST says all 53 / 7 instances resolve to current part ids (0 missing,
+  0 suppressed). Their fixed state is lane 11's (not re-clicked; not re-checked in the UI). Shots (headless, l11/render.py on
+  the 70b4c457 export): l12/review_parent_70b4c457.png, l12/review_front_70b4c457.png, l12/review_threeq_70b4c457.png,
+  l12/review_threeq_kitoff_70b4c457.png. cad/stl = the 70b4c457 export (53 parts, METRES).
+
+## HANDOFF (session 13 end, lane 12) -- read this first
+State: git laterals-r5c-x HEAD (local, NOT pushed) = Onshape 'Feature Studio 1'; workspace mv 70b4c457 (wing INFO; kit WARNING =
+'lip ring failed at lofts (BOOLEAN_INVALID): carrier built WITHOUT the ring' + the known 'tenon end round'). cad/stl = 70b4c457.
+Tab closed; loopback servers :4398/:4399 stopped (scratchpad/fsserve/serve.py now also serves /old = fs_b897.fs for a revert,
+and /eval). Local checks: bash l12/checks.sh <stl dir> <tag> (carwing depth, lip gap, parent face, captive, insert, skin wall).
+DONE:
+  1 press force with the ball tip (l12/press_ball.py): 11.0 N @ mu 0.2 PASS; 17.9 N @ mu 0.3 FAIL (<= 15). Lane 9's 14.6 used a
+    first-order friction form (exact: 16.3); the ball adds +0.2, the separate arm's hub-face thrust +1.4. Three fixes tried
+    (face tilt 16.3, crank geometry 17.0, journal/thrust radii 15.0 only with a too-thin journal). LEAD'S CALL. Contact:
+    Hertz p0 96-113 MPa > PETG yield -> a 0.2 mm flat, 11-16 um, then shakedown; return 0.69 N @ 0.3; lift 3.28 > 3.08.
+  3 carrier x wing: L 0.03 / R 0.00 mm3 (8 plug reliefs, l12/relief.py, on mv 70b4c457).
+NOT DONE (next lane, in this order):
+  2 Lip gap: lip ring designed + measured (l12/lipring.py; local prediction collar zone p95 0.52 max 0.77, sweep 0) but the
+    Onshape lofts do not union (non-manifold face-to-face, invalid with a 4 mm overlap). Try explicit loft vertex matching or
+    short neighbour-to-neighbour lofts, in a SCRATCH Part Studio first. Two tries failed -> the lead allows <= 1.0: today the
+    collar zone max is 2.31.
+  5 Wobble bands: predicted only (l12/bands.py): d' bands 0.15 take d' 0.53 -> 0.16, but the worst direction is -t' 0.82
+    (axial/pitch play from tooth/cam clearances, catch not in the LP): bands alone cannot reach 0.5. Lead's call; not built.
+  6 Carbon skin + the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c + STLs: not started.
+  7 Final export + options/interfere.py on the final parts; the assembly then needs only a check (instances follow Part Studio 1).
+Gotchas this session:
+  * A comma after a '//' comment in a generated const array = Feature Studio compile failure = 0 parts in Part Studio 1 and a
+    broken review assembly. Check GET .../featurestudios/.../featurespecs (2 specs) right after every push.
+  * Any op on an id outside K between K ops -> 'carrier: pockets: Execution error' (keep helper ops under the K sub-id).
+  * The /partstudios/.../featurescript endpoint stayed 429 for > 1 h after ~6 calls; poll /parts instead, read messages in the UI.
