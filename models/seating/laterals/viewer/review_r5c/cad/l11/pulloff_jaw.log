@@ -1,0 +1,16 @@
+print error 0.0 mm:
+  shaft double-D 2.5, lever 2.5                        73 N
+  arm bar 3.6 x 3.5 at the hub                         89 N
+  jaw back bar (fixed-fixed, span 5.4, 4.6 x 1.5)     128 N
+  tip pin d 3.6 (cantilever 1.6)                      143 N
+  lug bearing (1.5 x 3.5, 40 MPa)                     146 N
+  lug root 3.0 x 3.5                                  152 N
+  -> pull-off (weakest) 73 N  (target >= 40)
+print error 0.1 mm:
+  shaft double-D 2.4, lever 2.5                        67 N
+  arm bar 3.5 x 3.4 at the hub                         81 N
+  jaw back bar (fixed-fixed, span 5.6, 4.5 x 1.4)     105 N
+  tip pin d 3.5 (cantilever 1.6)                      132 N
+  lug root 2.9 x 3.4                                  138 N
+  lug bearing (1.5 x 3.4, 40 MPa)                     141 N
+  -> pull-off (weakest) 67 N  (target >= 40)

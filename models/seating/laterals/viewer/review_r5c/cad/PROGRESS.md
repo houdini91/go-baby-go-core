@@ -736,3 +736,10 @@ NOT DONE (next lane starts here, in this order):
   b-c carbon skin S/L x LO/HI + the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c; d full export + interfere; e review assembly
     e/4aa2e4aa2a8d336ffd14fe73 (still the OLD instances: rod + nose plug; insert release arm + rear key plug, drop the nose plug
     and the old rod, Fix, colours from the Part Studio; kit-off tab), 3 shots to review_r5c/cad/l10/. None started.
+
+## Session 12 (CAD lane 11) 2026-11-24 -- button captive on the arm, lip gap, carrier x wing, REVIEW ASSEMBLY
+Lane 11 started (base 6eaabde). Order: (1) button captive on the release arm (jaws + rest stop, pull-off >= 40 N incl. 0.1 print
+error, wall near x 151 >= 1.2 at full press, delete the 0.1 ledge, assembly order), (2) lip gap 0.25-0.5 (l10/lipgap.py),
+(3) carrier x wing 5.12 L / 7.87 R -> 0 or named, (4) REVIEW ASSEMBLY e/4aa2e4aa2a8d336ffd14fe73 + kit-off tab, 3 shots in
+cad/l11/, "ASSEMBLY READY", (5) wobble bands 0.15/side, (6) carbon skin + 8 carriers, (7) final export + interfere.
+- started; progress section written first.
