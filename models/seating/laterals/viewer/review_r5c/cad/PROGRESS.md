@@ -1168,3 +1168,12 @@ message:{featureType, name, namespace:'e<fsid>::m<ELEMENT mv>', suppressed, para
 message:{enumName, value, namespace, parameterId}}]}}}; update = POST .../features/featureid/<id> {feature} (blocks for the regen:
 wing 80 s, kit 38-56 s); copy element = POST /api/elements/copyelement/<did>/workspace/<wid>; rename = POST /api/metadata/d/w/e
 with the 'Name' propertyId; a timed-out page eval leaves its fetches hanging -> reload the tab before the next translation.
+
+## Session 17 (CAD lane 16) 2026-11-25 -- P1 latch (catch/notch strength + release), P2 collar pinch, P3 E2 D0
+Lane 16 started (base 0addfdb, Part Studio 1 mv ca99a695). Order (lane 16 brief): P1 (a) wing at notch >= 1.3x first-gives both
+cases, (b) catch >= 2.0x fuse, (c) lifted catch clears wing + floor >= 0.3 every pose, (d) R >= 1.5 finger edges, (e) insertion
+sweep 0, (f) press <= 12 N @ mu 0.2 and <= 17.9 @ 0.3, (g) one spring; P2 collar pinch (no gap closing through 5 mm); P3 E2 D0 nut
+margin >= 2 at 0/8/15; then D5 roof wall, coupon warning, export + l15/checks.sh, assembly ASSEMBLY READY, ACCEPTANCE.
+HARD RULE: experiments only in 'SCRATCH lane16' FS + PS (deleted at the end); FS1 only gets scratch-built code; after every FS1
+push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape version save.
+- started; progress section written first.
