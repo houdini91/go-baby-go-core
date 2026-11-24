@@ -822,3 +822,10 @@ Open for the owner / lead: the jaw back bar is supported by the +y wall and the 
 1.2 to the lobe skin); pull-off 59 N nominal / 50 N at -0.1 is computed, not tested -> add the pull-off to the F11 coupon test.
 The button-to-arm contact is now a sphere (point contact on the press face) instead of lane 9's vertical pin; the press-force
 numbers of press_b.py assumed the same contact point, so they stand, but they are not re-run.
+
+## Session 13 (CAD lane 12) 2026-11-24 -- press force re-run, lip gap, carrier x wing, wobble bands, carbon skin + carriers, final
+Lane 12 started (base 6fbf9da, Part Studio mv b897958d, assembly mv 8d6ef667). Order (lead's LANE 12 UPDATE): (1) re-run
+press_b.py for the ball-tip point contact (<= 12 N @ mu 0.2, <= 15 N @ mu 0.3) + contact stress on ball and press face,
+(2) lip gap, (3) carrier x wing to 0, (4) wobble bands, (5) carbon skin + 8 carriers, (6) final export + interfere, re-point the
+review assembly + kit-off tab, ASSEMBLY READY, shots in cad/l12/. The assembly is NOT touched before (6).
+- started; progress section written first.
