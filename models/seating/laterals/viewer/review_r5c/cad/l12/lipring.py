@@ -90,6 +90,10 @@ outl = outl.transform(M)
 Rc = R ^ outl
 mo = Rc.to_mesh(); ring = trimesh.Trimesh(mo.vert_properties[:, :3], mo.tri_verts)
 print('ring volume %.1f mm3 (A %.1f, B %.1f)' % (ring.volume, rings[0].volume, rings[1].volume))
+# the two FS lofts OVERLAP 4 mm on both straight sides (end profiles = the z 255 profile placed at z 257 / 253): two lofts that
+# only touch face to face gave BOOLEAN_NON_MANIFOLD_RESULT in Onshape (mv after 814e59f)
+for g, dz in ((groups[0], 2.0), (groups[1], -2.0)):
+    for k in (0, -1): g[k]['O'] = (g[k]['O'][0], g[k]['O'][1] + dz)
 json.dump(dict(G=G, T0=T0, NOUT=NOUT, NS=NS, groups=[[dict(kind=s['kind'], v=s['v'], O=s['O'], N=s['N'], prof=profile(s)) for s in g] for g in groups]),
           open(os.path.join(H, 'lipring.json'), 'w'), indent=0)
 ring.export(os.path.join(H, 'lipring_local.stl'))
