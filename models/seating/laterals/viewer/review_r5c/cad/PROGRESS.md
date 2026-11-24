@@ -684,3 +684,13 @@ then a carrier x wing 0, b carbon skin S/L x LO/HI, c 8 carriers, d export + int
   -22 deg (7 deg past rest), so once the button holds the arm at rest the shaft can't back out; front end in a blind bore;
   (iii) no nose channel, no nose plug: the parent face is ONE flat face with only the button; (iv) the chimney is closed by an
   UNDER PLUG (seam on the collar underside, crush ribs, R1.5 seam edges).
+- DECISION 3 follow-up: the drop-in channel from under the collar is NOT usable for button B: a chimney under the button (world
+  x 155.5-162, y +-7.2) reaches d' 3.8 at t' -33 where the LOW arm root runs down to z 188-200 (l10/chim.py probes) -> it would
+  cut the 22 x 31 arm root. "Deepen the snap" has no flexing member (rigid lip, 0.006 N sleeve). OPEN, recommendation for the
+  lead: button captive ON THE ARM (tip pin along world y held in two jaws on the cap's back + an arm rest stop); not built.
+- 3dcab5a pushed by REST (Feature Studio 1 mv 76171158..., no notices): rear shaft insertion + rear key plug (crush ribs) +
+  arm part (GBG-SP-RA-r5c release arm, double-D key KEY_F 1.25, KEY_C 0.1) + blind front bore; nose channel + nose plug gone.
+  Button unchanged (lane 9's, fitted from outside, after the arm part goes in through the button opening). Regen pending.
+- DECISION 2 baseline (instrument for the lip fill): l10/lipgap.py on cad/stl d335e382: wing lip-zone samples (t' -14.8..-10.5,
+  0..6 outside the plug stadium) to the carrier: min 0.21, p50 0.71, p95 2.31, max 3.40 mm; 64-83 % of samples > 0.5 in every
+  45-deg sector -> the R3 shadow groove is all round the mouth. Target after the fill: max <= 0.5, min >= 0.25.

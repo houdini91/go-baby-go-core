@@ -2245,11 +2245,13 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     tipBox(context, NB + "g", rk[0] - NOSE_G, rk[1] + NOSE_G, rk[2] - NOSE_G, rk[3], rk[4] - NOSE_G, rk[5] + NOSE_G);
     tipBox(context, NB + "e", rk[0], rk[1], rk[2], rk[3], rk[4], rk[5]);
     opTransform(context, NB + "sh", { "bodies" : qUnion([solids(context, NB + "g"), solids(context, NB + "e")]), "transform" : shearS() });
-    const nose = copyOf(context, NB + "cp", body);
     stage(context, "carrier: rear key plug");
-    intersectInto(context, NB + "ni", nose, solids(context, NB + "e"));
+    // the key plug = the box inside the plug's outer envelope (the carrier there is already hollow: keyway + bore)
+    const env = plugBody(context, NB + "cp", PLUG_T0, 0.0, false);
+    opTransform(context, NB + "cps", { "bodies" : env, "transform" : shearS() });
+    intersectInto(context, NB + "ni", env, solids(context, NB + "e"));
     opBoolean(context, NB + "nc", { "tools" : solids(context, NB + "g"), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
-    const noseB0 = qBodyType(qCreatedBy(NB + "cp", EntityType.BODY), BodyType.SOLID);
+    const noseB0 = env;
     for (var i = 0; i < 2; i += 1)
     {
         const zr = i == 0 ? rk[4] - NOSE_G + 0.25 : rk[5] + NOSE_G - 0.25;
