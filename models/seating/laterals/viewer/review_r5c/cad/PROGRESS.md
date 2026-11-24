@@ -1016,6 +1016,6 @@ DEVIATIONS for the owner: (1) lip ring not built (2 bounded attempts failed), ga
 preload only holds a 1-3 N rock) -> coupon variable BAND13; (3) press 17.9 N @ mu 0.3 (PTFE, coupon); (4) HI carriers: one
 nose edge each not R1.5.
 OPEN: carriers tab right set; D1 HI nose rounds; B3 re-run; D2, D7, D9, E2, F2/F2b/F3/F3b/F4/F5/F7/F8, G1/G3 (see ACCEPTANCE).
-Scratch elements 'SCRATCH lane13' (Feature Studio + Part Studio): deleted at the end of this session (see below).
+Scratch elements SCRATCH lane13 (Feature Studio + Part Studio): DELETED (REST 200 x2); after it Part Studio 1 = 53 parts, 2 specs. Tab closed, loopback server :4413 stopped. The local carrier+bands mesh is <scratchpad>/l13/carrier_bands_0.15.stl.
 Gotchas: (a) POST /features blocks until the regen ends; on a fresh duplicate it times out (500) but may still apply -> read
 the list before retrying; (b) GET /partstudios/.../features stayed 429 all session; (c) a CAR_R insert next to CAR_L gave 409.
