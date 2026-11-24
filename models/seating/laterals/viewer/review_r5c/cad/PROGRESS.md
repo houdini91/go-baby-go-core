@@ -556,3 +556,29 @@ OPEN (lead items 2026-11-24):
 Lane 9 started (base bac8d71). Order: (1) press-force decision by calculation, (2) collar loft + button B + new release,
 (3) pins (b2) + nut tilt, (4) carrier x wing 177, (5) carbon skin all settings, (6) 8 carriers, (7) STL + local clash + review asm.
 - started; progress section written first.
+- STEP 1 DONE: PRESS-FORCE DECISION (press_b.py, python 3.12.3 stdlib, `python3 press_b.py > press_b.log`; EXIT=0).
+  Correction to lane 8's load: the cam's last 9 deg is PURE ROTATION about PIV (t' -15.27, z 304), so the catch reacts the
+  return springs' MOMENT: 4.13 N x (64 + 50) / 95.5 = 4.93 N on the catch face, not 8.26. (The present two-wedge design is
+  still 14.0 / 42.1 / 193 N at mu 0.1 / 0.2 / 0.3 with that load.)
+  Candidates, peak button force N at mu 0.1 / 0.15 / 0.2 / 0.3 (all sliding faces at mu, 2 mu Fr on the catch):
+  | (i) one 45 deg wedge, button foot -> catch | 12.3 / 16.5 / 22.8 / 51.7 | also needs 4.2 stroke > 3.5 -> REJECT |
+  | (ii-a) catch = rocker on a pin, t' rod | 20.8 / 25.1 / 30.4 / 45.0 | the pin carries the ~800 N fuse-x2 load -> REJECT |
+  | (iii) bearing-face 'unloading' angle 5-15 deg | n/a | at the 348 N fuse the face pushes the catch UP 35-104 N vs 1.53 N spring -> UNSAFE, REJECT |
+  | (ii-b) bell-crank SHAFT, foot face normal to d' | 8.8 / 11.4 / 14.7 / 25.0 | fails |
+  | (ii-b') CHOSEN: bell-crank shaft, foot face normal to the press, tuned angles | 7.0 / 8.4 / 10.1 / 14.6 | MEETS <= 12 / <= 15 |
+  CHOSEN MECHANISM (ii-b'): the release rod becomes a printed SHAFT that TURNS (no wedge anywhere):
+   - shaft along t' at d' 6.7, z 235.8, Ø3.5 journals in Ø3.9 bores, rounded rear end as the thrust face (r ~0.75);
+   - front ARM 8.79 long, leaning 30 deg toward +d' at rest, vertical at full press; its tip meets the button foot at z ~244
+     (on the button's own axis: no tilt moment) on a foot face NORMAL TO THE PRESS (-x);
+   - rear PADDLE r 6.5, 15 deg below horizontal at rest, +15 at full press: lift 3.36 (3.08 clear + 0.28 gap) for the 30 deg turn;
+   - the CATCH keeps its block, pocket and bearing face (11 x 3.0) -> catch strength unchanged: catch x fuse 2.05 (xs_strength
+     corner case; CATCH_A unchanged, nothing new in the load path); it gains a Ø4.4 STEM (one part) rising through the catch
+     spring and a Ø5 hole in the pocket ceiling to a C-slot head (open toward -d', through in t') that takes the paddle tip
+     both ways (two-way coupling: button <- paddle <- catch spring). Stem at d' 13 (2 off the catch centre; the spring sits on
+     the same line, so only the face friction tilts the catch).
+   - ONE spring type (unchanged), catch 1.53 N at rest; button return force left over the stroke >= 0.72 N at mu 0.3.
+   - parts: shaft replaces the rod, stem is part of the catch -> no new loose parts; all moving parts internal (no pinch).
+   - RETURN SPRINGS must move up out of the head's path: RET_Z 240/254 -> 245/259 (return moment -8.8%: 104 vs 114 N.mm/N).
+   - Assembly: catch + spring from below (head passes through spring ID 4.8 and the Ø5 hole); button into the drop-in
+     channel under the collar; shaft in along t' with the paddle sliding axially into the C-slot; crush-rib plug closes.
+  Margin at mu 0.3 is thin (14.6 vs 15): dry PTFE on the catch faces stays in the BOM.
