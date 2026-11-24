@@ -17,7 +17,7 @@ def pose(m, phi, sh):
     return m.transform([[1, 0, 0, 0], [0, c_, -s_, PIV[0] - PIV[0] * c_ + PIV[1] * s_ - sh * c_], [0, s_, c_, PIV[1] - PIV[0] * s_ - PIV[1] * c_ - sh * s_]])
 POSES = [(-15.0, sh) for sh in np.arange(60.0, 12.0, -1.0)] + [(-15.0 + 6.0 * k / 24, 12.0 * (1 - k / 24)) for k in range(25)] + [(-9.0 * (1 - k / 36), 0.0) for k in range(1, 37)] + [(0.0, 0.0)]
 POSES = POSES[::-1]
-print(f"lift {LIFT} along {AX} z: seated lifted catch x wing {(CT ^ W).volume():.4f} mm3; unlifted catch x wing {(CT.translate([0,0,-LIFT]) ^ W).volume():.4f}")
+print(f"lift {LIFT} along {AX} z: seated lifted catch x wing {(CT ^ W).volume():.4f} mm3; unlifted catch x wing {(CT.translate([-v for v in LV]) ^ W).volume():.4f}")
 worst = (0, None); wc = (0, None)
 for phi, sh in POSES:
     v = (pose(CT, phi, sh) ^ W).volume(); vc = (pose(C, phi, sh) ^ W).volume()

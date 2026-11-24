@@ -1129,3 +1129,16 @@ scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert in
   git-ignored); kit L D0 + T0 / T8A / T15A / T15B with flush caps: message only 'tenon end round'; caps exported; E2 D0 FAIL
   (l15/e2_depth.log: the pad-screw nut pockets end 0.05 from the tenon-tip step at D0 T0).
 - FS1 PUSH (fs15 = git d7b253e FS, cmp-identical to the scratch-built file): featurespecs 2; PS1 regen running.
+- PS1 after the FS1 push: 53 parts (regen ~170 s), featurespecs 2, element mv ca99a695999c5664dc73a3b2. Export (translation,
+  METRES, binary) -> <scratchpad>/stl_ca99 -> cad/stl (53, same names; geometry changed only in the wings: left wing -33.5 mm3 =
+  the steeper roof). l15/checks.sh -> l15/*_ca99.log: carwing 0.03/0.00, lipgap3 under the collar max 2.30, carbon skin 1.66,
+  parent face 1 region 1478 mm2 x max 164.50, captive 0 (button^car 0.010 at full press), insertion identical, wall skin 1.30 /
+  1.57; options/interfere.py -> options/interfere_l15_ca99.json: the same 8 untagged rows as l14 (contact sheets, key-plug ribs,
+  carrier x wing 0.028) -> 0 non-deliberate; insertion sweep carrier x wing over 109 poses max 0.0285 (= the seated residue);
+  roof main flanks 45.97 / 45.95 (l15/release_roof_ca99.log).
+- Review assembly (REST): 53 instances, kit-off 7, 0 suppressed, 0 missing / foreign part ids, all occurrences fixed (53/53, 7/7);
+  checked in the browser (full chair, parent side, front, 3/4, kit-off): all parts resolve; shots cad/l15/review_*_ca99a695.*
+  Assembly mv 18838bcd2a7d7fcea915f715, kit-off 863838618 01c7007a2ede7ce; workspace mv 02193129c178b5e6c1bf3bdf.
+  ASSEMBLY READY (workspace mv 02193129c178b5e6c1bf3bdf, Part Studio 1 mv ca99a695999c5664dc73a3b2).
+- CLEANUP: scratch Part Studio + Feature Studio 'SCRATCH lane15' deleted (REST 200 x2); after it 0 SCRATCH elements, Feature
+  Studio 1 = 2 specs, Part Studio 1 = 53 parts. Tab closed; loopback server :4415 stopped.
