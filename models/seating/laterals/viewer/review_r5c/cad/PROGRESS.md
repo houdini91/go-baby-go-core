@@ -782,3 +782,15 @@ cad/l11/, "ASSEMBLY READY", (5) wobble bands 0.15/side, (6) carbon skin + 8 carr
   x 151 = 1.31 (>= 1.2; lane 10 baseline 1.03), button at full press 1.58 from the skin. l11/parentface.log: parent face ONE
   region (1468 mm2). l11/pulloff_jaw.log (python3 stdlib): pull-off 59 N nominal / 50 N with every section 0.1 smaller
   (weakest: lug bearing, then arm bar at the hub); target >= 40.
+
+ASSEMBLY READY -- workspace microversion 8d6ef6671bd6ba70295cc5f7 (Part Studio 1 mv b897958d617925272ca1a2d3)
+- STEP 4 (done BEFORE steps 2-3, because the owner is waiting; the assembly is re-pointed in step 7 if parts change):
+  Review assembly 'Side pads r5c X (review)' e/4aa2e4aa2a8d336ffd14fe73: all 49 old instances deleted (old rod / nose plug /
+  broken carrier, button and sleeve references gone), all 53 current parts of Part Studio 1 inserted by REST at their Part Studio
+  positions (release shaft, release arm, rear key plug, captive button with jaws, ... both sides), then ALL 53 FIXED in the UI
+  (REST: 53/53 occurrences fixed; Onshape shows the info icon 'More than one part is fixed' on each, expected). Colours come from
+  the Part Studio appearances (button + tell sleeve orange, printed kit light blue-grey, hardware steel, springs grey, carbon
+  near-black, foam pale yellow, cover navy). Kit-off tab e/b6514e54144ba781186d0873: the 7 chair parts (current wing ids), fixed
+  7/7. Checked in the browser: parent side (Right view: the parent face is one clean face with only the button), front, iso;
+  nothing pokes through. Shots (headless render of the b897958d STLs, l11/render.py, venv python): l11/review_parent_b897958d.png,
+  l11/review_front_b897958d.png, l11/review_threeq_b897958d.png, + l11/review_threeq_kitoff_b897958d.png.
