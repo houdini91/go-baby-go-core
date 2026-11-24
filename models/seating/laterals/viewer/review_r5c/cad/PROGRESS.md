@@ -1188,3 +1188,13 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape versio
   => (a) is NOT reachable with R1.5 on the notch wall top and lift <= 3.36 (or even 4.4). Not built (brief: stop and report).
 - SCRATCH: Feature Studio 'SCRATCH lane16' e fb59d5cbc3a9936336f010fa (fs16a = FS1 + teeth z 277-290, caps stem -1.3, tooth-front
   debug in sharpEdges): 2 specs. Part Studio 'SCRATCH lane16' e fe0018aebde94311d5937089 (REST copy of PS1). Server :4416 (scratchpad l16/).
+- (k) VERIFIED + ROOT CAUSE: the ca99 left wing has bare 90-deg tooth-front edges (l16 section at z 283). Scratch run of the FS1 code +
+  a debug dump (l16/info_scr16dbg_wing.txt): pre-D1 sharpEdges DID list the tooth-front edges (dihedral 86-93, in the zone, not on the
+  original); the batch R2 fillet failed, the per-edge fallback in roundEdgesR then SKIPPED every edge whose query had gone stale after
+  an earlier fillet (`if (size(evaluateQuery(e)) == 0) continue;`) and still reported "63 edges R1.5 (all >= R1.5)": a re-check right
+  after the pass found 52 edges >= 10 deg still sharp (both sides). The INFO said PASS because nothing re-checked. Fix (FS): D1 pass
+  repeated on a fresh edge list until none is left (<= 6 passes), then re-checked: anything still sharp is a WARNING with locations;
+  roundEdgesR counts stale edges instead of skipping silently. Negative control: D1_CONTROL = true (scratch only) leaves the tooth
+  fronts unrounded -> the re-check must WARN.
+- (j) teeth z 278-288 -> 277-290 (13 high); (l) cap stem 5.0 -> 3.7; P3 tenon 15 -> 13 (+ joint nut 9.5 -> 8.0 from x_e, its slot 1.0
+  inside the tip) and the pad nut pocket 5.0 -> 4.6 (same start): FS edits, scratch build running (fs16b).

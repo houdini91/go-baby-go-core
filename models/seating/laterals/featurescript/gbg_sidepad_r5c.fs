@@ -38,6 +38,7 @@ const BOSS = [3.35, 255.0, 3.0, 2.5];                            // cam boss: t'
 const BOSS_CLR = 0.25;
 const TOOTH = [1.0, 11.35, 277.0, 290.0, 3.5];                    // side teeth: t' 1 -> into the socket back wall (merged, lane 4), z 277-290 (lane 16: 13 high, was 278-288: one tooth takes 0.86 of the pair in the corner cases -> 2.14 x fuse, l16/xb16_strength.py), 3.5 proud, 45 deg underside
 const TOOTH_CLR = 0.25;
+const D1_CONTROL = false;                                       // lane 16 negative control (scratch only): true = leave the side-tooth front edges unrounded; the D1 re-check must then WARN
 const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5-16.5, t' 2-8, drops 3.0 below the plug floor
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
 const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 230.0, 240.0, 255.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
@@ -50,7 +51,7 @@ const ARM_W = 22.0;  const ARM_H = 31.0;  const ARM_H_END = 30.0;  const ARM_R =
 const YAX = YEND + GROW;
 const DROPS = [22.0, 44.0];
 // ---------------- joint ----------------
-const TEN_W = 16.0;  const TEN_H = 24.0;  const TEN_L = 15.0;  const TEN_R = 3.0;  const JS_DX = 9.5;  const JGAP = 0.3;  const STEP_GAP = 0.1;
+const TEN_W = 16.0;  const TEN_H = 24.0;  const TEN_L = 13.0;  const TEN_R = 3.0;  const JS_DX = 8.0;  const JGAP = 0.3;  const STEP_GAP = 0.1;   // lane 16 (E2 D0): tenon 15 -> 13 (r5 length; the pins already sit x_e - 13 .. + 9, so they now end flush at the tip) and the joint nut 9.5 -> 8.0 from x_e (its slot stays 1.0 inside the tip)
 const TPIN = [[4.5, 9.0], [-4.5, 9.0], [4.5, -9.0], [-4.5, -9.0]];  const TPIN_R = 1.15;  const TPIN_IN = 9.5;  const TPIN_X0 = -13.0;   // pins x_e - 13 .. x_e + 9 (13 in the tenon, 9 in the arm; bore end x_e + 9.5 keeps >= 1.2 skin)
 // ---------------- depth piece + pad mount ----------------
 const XS = 104.0;                                               // D0: pad back x 104 (the one depth piece; width set by the foam)
@@ -549,7 +550,7 @@ function roundEdges(context is Context, id is Id, edges is array, what is string
         if (attempt(context, id + ("r" ~ round(rr * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(edges), "radius" : rr * millimeter }); }))
             return rr;
     // edge by edge (the wing's skin is split into many faces): largest radius that each edge takes
-    var minR = 99;  var failed = 0;  var k = 0;  var where = "";
+    var minR = 99;  var failed = 0;  var k = 0;  var where = "";  var stale = 0;
     var byLen = [];
     for (var e in edges) byLen = append(byLen, { "e" : e, "l" : evLength(context, { "entities" : e }) / millimeter });
     byLen = sort(byLen, function(a, b) { return b.l - a.l; });
@@ -558,7 +559,7 @@ function roundEdges(context is Context, id is Id, edges is array, what is string
     for (var e in sorted)
     {
         k += 1;
-        if (size(evaluateQuery(context, e)) == 0) continue;            // consumed by a neighbour's round
+        if (size(evaluateQuery(context, e)) == 0) { stale += 1;  continue; }   // lane 16: consumed by an earlier fillet or re-created: counted, re-checked by the caller            // consumed by a neighbour's round
         const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
         const q = toS(vector(sx * o[0], o[1], o[2]));
         const len = evLength(context, { "entities" : e }) / millimeter;
@@ -1114,7 +1115,7 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
     {
         k += 1;
         const e = m.e;
-        if (size(evaluateQuery(context, e)) == 0) continue;
+        if (size(evaluateQuery(context, e)) == 0) { stale += 1;  continue; }   // lane 16: consumed by an earlier fillet or re-created: counted, re-checked by the caller
         const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
         const q = toS(vector(sx * o[0], o[1], o[2]));
         var got = 0;
@@ -1124,7 +1125,7 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
         if (got == 0) { failed += 1;  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(m.l) ~ " dihedral " ~ r1(edgeDihedral(context, e)) ~ ")"; } else minR = min(minR, got);
     }
     if (failed > 0) { var lp = "";  try silent { lp = getVariable(context, "gbgLip") ~ "; " ~ getVariable(context, "gbgPins"); }  warn(context, what ~ ": " ~ failed ~ " of " ~ size(edges) ~ " edges could not take R" ~ rs[size(rs) - 1] ~ ":" ~ where ~ " [" ~ lp ~ "]"); }
-    else if (minR < rs[0]) { var pv = "";  try silent { pv = getVariable(context, "gbgSeams"); }  setVariable(context, "gbgSeams", pv ~ what ~ ": R" ~ minR ~ ".." ~ rs[0] ~ " (all >= R" ~ rs[size(rs) - 1] ~ "); "); }
+    else if (minR < rs[0] || stale > 0) { var pv = "";  try silent { pv = getVariable(context, "gbgSeams"); }  setVariable(context, "gbgSeams", pv ~ what ~ ": R" ~ (minR == 99 ? 0 : minR) ~ ".." ~ rs[0] ~ " on " ~ (size(edges) - stale - failed) ~ " edges, " ~ stale ~ " stale (not attempted here); "); }
     return failed > 0 ? 0 : minR;
 }
 // D3b / D4: points sampled on the ORIGINAL wing's faces (15 x 15 uv per face, trimmed points dropped) where keep(S point) holds,
@@ -1581,9 +1582,6 @@ function sharpEdges(context is Context, built is Query, orig is Query, sx is num
         var tl = undefined;  try silent { tl = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }); }
         if (tl == undefined) continue;                     // degenerate edge (no tangent)
         const q = sP(tl.origin, sx);
-        const tf = q[1] > 0.3 && q[1] < 1.7 && q[2] > TOOTH[2] - 1 && q[2] < TOOTH[3] + 1;   // lane 16 debug: tooth front zone
-        if (tf) { var dg = "";  try silent { dg = getVariable(context, "gbgToothDbg"); }  var a0 = -1;  try silent { a0 = edgeDihedral(context, e); }
-                  setVariable(context, "gbgToothDbg", dg ~ "(" ~ r1(q[0]) ~ " " ~ r1(q[1]) ~ " " ~ r1(q[2]) ~ " dih " ~ r1(a0) ~ " orig " ~ roundToPrecision(evDistance(context, { "side0" : oe, "side1" : tl.origin }).distance / millimeter, 4) ~ ")"); }
         if (q[0] <= -1.5 || q[1] >= 37 || q[2] < 195 || q[2] > 345) continue;
         tot += 1;
         if (evDistance(context, { "side0" : oe, "side1" : tl.origin }).distance < 1e-4 * millimeter) { onOrig += 1;  continue; }
@@ -1593,6 +1591,18 @@ function sharpEdges(context is Context, built is Query, orig is Query, sx is num
         out = append(out, e);
     }
     return { "edges" : out, "csk" : csk, "onOrig" : onOrig, "tot" : tot };
+}
+// the edges the D1 pass rounds: all of them, except (D1_CONTROL only) the side-tooth front edges, left sharp on purpose
+function d1Todo(context is Context, edges is array, sx is number) returns array
+{
+    if (!D1_CONTROL) return edges;
+    var out = [];
+    for (var e in edges)
+    {
+        const q = sP(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin, sx);
+        if (!(q[1] > TOOTH[0] - 0.7 && q[1] < TOOTH[0] + 0.7 && q[2] > TOOTH[2] - 1 && q[2] < TOOTH[3] + 1)) out = append(out, e);
+    }
+    return out;
 }
 function sharpAudit(context is Context, built is Query, orig is Query, sx is number) returns string
 {
@@ -1847,7 +1857,7 @@ export function buildDepth(context is Context, id is Id, zp is number, xe is num
         dovetail(context, P + (s > 0 ? "gu" : "gl"), xb - 1.0, zr, DV_FRONT, FOOT_Y[1] + 5, 2 * (DV[0] / 2 + DV_CL - sl * 1.0), 2 * (DV[0] / 2 + DV_CL + sl * (DV[2] + 0.1)), DV[2] + 1.1);
         // M5 nut dropped through the groove mouth (flats across z) into a pocket under the groove bottom; the pad screw
         // (M5 x 10 button head from the child side) clamps the rail between its head and this nut: the screw only locks y
-        hexRibs(context, P + (s > 0 ? "nu" : "nl"), vector(xb + DV[2] + 2.5, PS_Y, zr), vector(1, 0, 0), M5_NUT_AF, 5.0);
+        hexRibs(context, P + (s > 0 ? "nu" : "nl"), vector(xb + DV[2] + 2.3, PS_Y, zr), vector(1, 0, 0), M5_NUT_AF, 4.6);   // lane 16: 5.0 -> 4.6 deep (4.0 nut), same start: its far end 0.4 further from the tenon tip (E2 D0)
         // +y snap stop: notch in the groove floor for the rail's bump (the screw only locks)
         fCuboid(context, P + (s > 0 ? "su" : "sl"), { "corner1" : v3(xb + DV[2], SNAP_Y[0] - SNAP_H * 1.7 - 0.3, zr - 3.3), "corner2" : v3(xb + DV[2] + 0.1 + SNAP_H + 0.2, SNAP_Y[1] + 0.4, zr + 3.3) });
         cylAx(context, P + (s > 0 ? "hu" : "hl"), vector(xb, PS_Y, zr), vector(xb + 9.0, PS_Y, zr), M5_CLEAR / 2);
@@ -3073,11 +3083,27 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 info = info ~ sideL(s) ~ ": pin hole edges R" ~ pr ~ "; ";
                 // D1: every remaining edge >= 10 deg in the change zone (teeth, bosses, catch notch, socket corners) rounded R1.5+
                 stage(context, "D1 rounds");
-                setVariable(context, "gbgToothDbg", "");
-                const sh = sharpEdges(context, w2[0], orig, s);
-                { var dg = "";  try silent { dg = getVariable(context, "gbgToothDbg"); }  info = info ~ sideL(s) ~ " TOOTHDBG pre-D1: " ~ dg ~ "; "; }
-                const d1r = size(sh.edges) > 0 ? roundEdgesR(context, sid + "d1r", sh.edges, sideL(s) ~ " D1 rounds", s, [2.0, 1.5]) : 0;
-                info = info ~ sideL(s) ~ ": D1 rounds " ~ size(sh.edges) ~ " edges R" ~ d1r ~ " (" ~ sh.csk ~ " countersink edges left for the DIN 7991 head/cap); ";
+                // lane 16: roundEdgesR's per-edge fallback skipped every edge whose query had gone stale after an earlier fillet
+                // (52 of 63 on the r5c wing, the side-tooth fronts among them) and still reported success. Now: repeat the pass
+                // on a FRESH edge list until none is left, then re-check; anything still sharp is a WARNING with its location.
+                var sh = sharpEdges(context, w2[0], orig, s);
+                const n0 = size(sh.edges);  var d1r = 99;  var pass = 0;
+                var todo = d1Todo(context, sh.edges, s);
+                while (size(todo) > 0 && pass < 6)
+                {
+                    const rr = roundEdgesR(context, sid + ("d1r" ~ pass), todo, sideL(s) ~ " D1 rounds pass " ~ (pass + 1), s, [2.0, 1.5]);
+                    if (rr > 0) d1r = min(d1r, rr);
+                    sh = sharpEdges(context, w2[0], orig, s);
+                    todo = d1Todo(context, sh.edges, s);
+                    pass += 1;
+                }
+                if (size(sh.edges) > 0)
+                {
+                    var where = "";  var k = 0;
+                    for (var e in sh.edges) { k += 1;  if (k > 12) break;  const q = sP(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin, s);  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " " ~ round(edgeDihedral(context, e)) ~ " deg)"; }
+                    warn(context, sideL(s) ~ " D1: " ~ size(sh.edges) ~ " edges >= 10 deg still SHARP after " ~ pass ~ " round passes:" ~ where);
+                }
+                info = info ~ sideL(s) ~ ": D1 rounds " ~ n0 ~ " edges in " ~ pass ~ " passes, R" ~ (d1r == 99 ? 0 : d1r) ~ "+, " ~ size(sh.edges) ~ " left sharp (" ~ sh.csk ~ " countersink edges left for the DIN 7991 head/cap); ";
                 if (definition.d3b || definition.d5)
                 {
                     stage(context, "checks");
