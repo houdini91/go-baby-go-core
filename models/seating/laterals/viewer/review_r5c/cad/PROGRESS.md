@@ -928,3 +928,14 @@ Gotchas this session:
     broken review assembly. Check GET .../featurestudios/.../featurespecs (2 specs) right after every push.
   * Any op on an id outside K between K ops -> 'carrier: pockets: Execution error' (keep helper ops under the K sub-id).
   * The /partstudios/.../featurescript endpoint stayed 429 for > 1 h after ~6 calls; poll /parts instead, read messages in the UI.
+
+## Session 14 (CAD lane 13) 2026-11-24 -- lip ring (one bounded try, scratch), wobble bands + preload, carbon skin, 8 carriers, final
+Lane 13 started (base 627ba4c, Part Studio mv 70b4c457). Order (lane 13 brief): (1) lip ring ONE bounded try in a SCRATCH
+Feature Studio + Part Studio ('SCRATCH lane13', deleted at the end), 45 min / 2 failures, then DEVIATION; lipgap zone fix;
+(2) wobble bands 0.15 + wobble with return-spring preload (pass <= 0.5 under 20 N rock); (3) carbon skin >= 1.2; (4) 8 carriers;
+(5) final export + l12/checks.sh; (6) assembly check + shots in cad/l13/, ASSEMBLY READY; (7) ACCEPTANCE.md.
+Lead's decision 1 (recorded): press 11.0 N @ mu 0.2 ACCEPTED (C2 PASS); 17.9 N @ mu 0.3 = DEVIATION, mitigation dry PTFE on the
+ball, journals, catch faces (BOM + print guide), coupon measures the real force; contact 96-113 MPa + wear-in as recorded above.
+HARD RULE: Feature Studio 1 only gets code that already built in scratch; after every push: featurespecs == 2 and Part Studio 1
+full part count (53), else revert within 2 min.
+- started; progress section written first.
