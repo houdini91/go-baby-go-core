@@ -550,7 +550,7 @@ function roundEdges(context is Context, id is Id, edges is array, what is string
         if (attempt(context, id + ("r" ~ round(rr * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(edges), "radius" : rr * millimeter }); }))
             return rr;
     // edge by edge (the wing's skin is split into many faces): largest radius that each edge takes
-    var minR = 99;  var failed = 0;  var k = 0;  var where = "";  var stale = 0;
+    var minR = 99;  var failed = 0;  var k = 0;  var where = "";
     var byLen = [];
     for (var e in edges) byLen = append(byLen, { "e" : e, "l" : evLength(context, { "entities" : e }) / millimeter });
     byLen = sort(byLen, function(a, b) { return b.l - a.l; });
@@ -559,7 +559,7 @@ function roundEdges(context is Context, id is Id, edges is array, what is string
     for (var e in sorted)
     {
         k += 1;
-        if (size(evaluateQuery(context, e)) == 0) { stale += 1;  continue; }   // lane 16: consumed by an earlier fillet or re-created: counted, re-checked by the caller            // consumed by a neighbour's round
+        if (size(evaluateQuery(context, e)) == 0) continue;            // consumed by a neighbour's round
         const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
         const q = toS(vector(sx * o[0], o[1], o[2]));
         const len = evLength(context, { "entities" : e }) / millimeter;
@@ -1110,7 +1110,7 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
     var byLen = [];
     for (var e in edges) byLen = append(byLen, { "e" : e, "l" : evLength(context, { "entities" : e }) / millimeter });
     byLen = sort(byLen, function(a, b) { return b.l - a.l; });
-    var minR = 99;  var failed = 0;  var k = 0;  var where = "";
+    var minR = 99;  var failed = 0;  var k = 0;  var where = "";  var stale = 0;
     for (var m in byLen)
     {
         k += 1;
