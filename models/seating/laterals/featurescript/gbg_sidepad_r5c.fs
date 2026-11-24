@@ -1862,6 +1862,7 @@ const RET_Z = [240.0, 254.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;
 const SF_ON = false;  const SF_R = 5.6;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
 const PIN_T = -7.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
+const CLASH_REPORT = true;                                       // light clash pass of the built setting -> gbgClash
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
 
 // wing region around the mouth grown by g (collar / arm clearance): face offset, else 5 shifted copies (reported)
@@ -2141,8 +2142,10 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     stadiumD(context, KB + "cbr", T_BTN, Z_BTN, SL_OUT + 0.2, BT_H + 1.6, capD[0] + FL_T, FD - LIP);
     stadiumD(context, KB + "fp", T_BTN, Z_BTN, FL_W + 1.0, BT_H + 1.2, capD[0] - TRAVEL, capD[0] + FL_T + 0.01);
     tipBox(context, KB + "sc", capD[0] - 0.6 - TRAVEL - 0.3, ROD[0] + 1.8, T_BTN - 2.8, T_BTN + 2.8, ROD[1] + ROD[2], Z_BTN - BT_H / 2 + 2.5);
+    // the rod's bore through the collar front (the plug's channel starts at PLUG_T0 - 1; the rod reaches t' ROD[3])
+    cylAx(context, KB + "rb", Q(ROD[0], ROD[3] - 1.0, ROD[1]), Q(ROD[0], PLUG_T0 + 1.0, ROD[1]), ROD[2] + 0.2);
     tipBox(context, KB + "fc", ROD[0] - ROD[2] - TRAVEL - 0.3, ROD[0] + ROD[2] + 0.5, T_BTN - 5.8, ROD[3] + 2 * ROD[2] + 0.3, ROD[1] - 2.6, ROD[1] + ROD[2] + 2.3);
-    for (var nm in ["sc", "fc"]) opTransform(context, KB + ("sh" ~ nm), { "bodies" : solids(context, KB + nm), "transform" : shearS() });
+    for (var nm in ["sc", "fc", "rb"]) opTransform(context, KB + ("sh" ~ nm), { "bodies" : solids(context, KB + nm), "transform" : shearS() });
     opBoolean(context, id + "bcut", { "tools" : solids(context, KB), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
 
     // ---- rod (Ø4, 45 deg ends), catch (window + 45 deg ceiling, lead-in chamfer), springs, pins, nuts, caps (S, sheared) ----
@@ -2472,6 +2475,49 @@ function checkAllX(context is Context, id is Id, definition is map, s is number,
     for (var drop in DROPS) for (var zs in [1, -1]) for (var po in [PAD_OFF, -PAD_OFF]) for (var xs in depths) for (var deg in [0, 8, -8, 15, -15])
     {
         const sid = id + ("chk" ~ n);  n += 1;
+        // light clash pass, THIS setting only (owner review 1): every solid pair evCollision flags as INTERFERE gets its
+        // intersection volume (copies, deleted) -> variable gbgClash "a X b v mm3 @ x,y,z"
+        if (CLASH_REPORT && definition.checkSet == XCheck.OFF)
+        {
+            stage(context, "clash report");
+            var rep = "";
+            const bs = evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.SOLID));
+            var k = 0;
+            for (var i = 0; i < size(bs) - 1; i += 1)
+            {
+                var rest = [];
+                for (var j = i + 1; j < size(bs); j += 1) rest = append(rest, bs[j]);
+                var seen = {};
+                var cs = [];
+                try silent { cs = evCollision(context, { "tools" : bs[i], "targets" : qUnion(rest) }); }
+                for (var c in cs)
+                {
+                    if (c["type"] != ClashType.INTERFERE) continue;
+                    const tb = c["targetBody"];
+                    const key = toString(tb);
+                    if (seen[key] != undefined) continue;
+                    seen[key] = true;
+                    k += 1;
+                    const cid = id + ("clash" ~ k);
+                    var v = -1;  var at = "";
+                    try silent
+                    {
+                        opPattern(context, cid + "a", { "entities" : bs[i], "transforms" : [identityTransform()], "instanceNames" : ["a"] });
+                        opPattern(context, cid + "b", { "entities" : tb, "transforms" : [identityTransform()], "instanceNames" : ["b"] });
+                        opBoolean(context, cid + "i", { "tools" : qUnion([qCreatedBy(cid + "a", EntityType.BODY), qCreatedBy(cid + "b", EntityType.BODY)]), "operationType" : BooleanOperationType.INTERSECTION });
+                        const rq = qBodyType(qCreatedBy(cid + "a", EntityType.BODY), BodyType.SOLID);
+                        v = evVolume(context, { "entities" : rq }) / millimeter ^ 3;
+                        const bb = evBox3d(context, { "topology" : rq });
+                        const m = (bb.minCorner + bb.maxCorner) / 2 / millimeter;
+                        at = r1(m[0]) ~ "," ~ r1(m[1]) ~ "," ~ r1(m[2]) ~ " size " ~ r1((bb.maxCorner[0] - bb.minCorner[0]) / millimeter) ~ "x" ~ r1((bb.maxCorner[1] - bb.minCorner[1]) / millimeter) ~ "x" ~ r1((bb.maxCorner[2] - bb.minCorner[2]) / millimeter);
+                    }
+                    try silent { opDeleteBodies(context, cid + "d", { "entities" : qUnion([qCreatedBy(cid + "a", EntityType.BODY), qCreatedBy(cid + "b", EntityType.BODY)]) }); }
+                    if (v > 0.001 || v < 0)
+                        rep = rep ~ getProperty(context, { "entity" : bs[i], "propertyType" : PropertyType.NAME }) ~ " X " ~ getProperty(context, { "entity" : tb, "propertyType" : PropertyType.NAME }) ~ " v " ~ (v < 0 ? "?" : toString(round(v * 1000) / 1000)) ~ " @ " ~ at ~ "; ";
+                }
+            }
+            setVariable(context, "gbgClash", rep == "" ? "none" : rep);
+        }
         var msg = "";
         startFeature(context, sid, definition);
         try
