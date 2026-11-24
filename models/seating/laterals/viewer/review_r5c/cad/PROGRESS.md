@@ -694,3 +694,45 @@ then a carrier x wing 0, b carbon skin S/L x LO/HI, c 8 carriers, d export + int
 - DECISION 2 baseline (instrument for the lip fill): l10/lipgap.py on cad/stl d335e382: wing lip-zone samples (t' -14.8..-10.5,
   0..6 outside the plug stadium) to the carrier: min 0.21, p50 0.71, p95 2.31, max 3.40 mm; 64-83 % of samples > 0.5 in every
   45-deg sector -> the R3 shadow groove is all round the mouth. Target after the fill: max <= 0.5, min >= 0.25.
+- 8925cf3 pushed (200) -> Part Studio 1 mv 18362330695c2b602de6d42f: wing INFO; kit WARNING with ONE entry 'tenon end round'
+  (the known lane-9 one, R1.0 on the tenon end edges hidden in the depth piece). gbgCarrier: collar R1.5 (12 edges), arm root
+  R1.5, return springs seated 12.5/12.5. First push (3dcab5a) failed 'rear key plug: expected 1 solid, found 3' (the carrier copy
+  was already hollow there) -> key plug = box inside a fresh plug envelope.
+- Export of all 53 parts (translation 6b05aa4b..., METRES) -> cad/stl (zip r5c_x_parts_18362330...zip; 'Ø' restored; the
+  d335e382 STLs moved to the scratchpad). New parts: GBG-SP-RA-r5c release arm, GBG-SP-RK-r5c rear key plug; nose plug gone.
+- Checks on 18362330 (venv python 3.12, trimesh/manifold3d):
+  * l10/parentface.py: the carrier's +x flat face at x 164.5 = ONE connected region (1468 mm2), no other part on that plane;
+    the button crown x 164.45 sits in it. DECISION 1 MET (no seam, no slot, no hole on the parent face).
+  * options/interfere.py 18362330 ../cad/stl (EXIT=0, 802 s, options/interfere_18362330.json): release arm / release shaft x
+    anything = 0 both sides; rear key plug x carrier 0.075 = its crush ribs (deliberate); carrier x left wing 5.12 (unchanged,
+    step a), carrier x right wing 7.87; return-spring coils 4.53 x 4, nut crush ribs 0.44 x 4, nut x screw 0.01 (deliberate);
+    pad stack as lane 8/9 (foam/cover/ring/depth contacts).
+
+## HANDOFF (session 11 end, lane 10) -- read this first
+State: git laterals-r5c-x HEAD (local, NOT pushed) = Onshape 'Feature Studio 1'; Part Studio 1 mv 18362330695c2b602de6d42f
+(wing INFO, kit WARNING = only 'tenon end round'). cad/stl = full export of 18362330. Tab closed, :4398/:4399 stopped.
+Local python: the old venv was gone; a new one is at <scratchpad>/l10venv (numpy trimesh manifold3d scipy rtree networkx).
+DONE (lead decisions):
+  1 Parent face clean: shaft now enters from the plug's REAR face (bore + paddle keyway, closed by the rear key plug with 2 crush
+    ribs, hidden in the socket); the ARM is a separate part keyed on a double-D (flats +-1.25, +0.1) and goes into its cavity
+    through the button opening before the button; front bore blind. Nose channel + nose plug removed. Assembly order: catch +
+    spring from below (hold it at rest height) -> arm part through the button opening -> shaft from the rear (paddle slides into
+    the C-slot, front through the hub) -> rear key plug -> sleeve + button from outside. The rear key plug is what keeps the
+    shaft from backing out when the kit is off the chair (seated, the socket back wall does it too).
+  3 Pull-off (l10/pulloff.py): as built 0..318 N (0.1/side ledge; 0 N with a 0.1 print error) -> REJECTED. The drop-in
+    chimney under the collar would cut the LOW arm root (l10/chim.py) and there is no flexing member for a deeper snap.
+    NOT FIXED: needs the lead's call. Proposal: button captive ON THE ARM (tip pin along world y in two jaws on the cap's back +
+    an arm rest stop; jaws need clearance behind the cap, check the child-side wall near x 151 at full press).
+  4 Return at z 246/257 (l10/ret_wobble.py): +61 N.mm net at mu 0.3 over the 3 mm (1.88 deg) nudge -> returns, clears the catch.
+  5 Wobble @60 (same script): as built one-sided max 0.889, play d'/t'/z 1.07/1.62/0.97 vs 0.73/1.48/0.87 straight sides.
+    > 0.5 before and after the taper: RECORDED.
+NOT DONE (next lane starts here, in this order):
+  2 Lip fill (collar to the rolled lip, gap 0.25..0.5): baseline l10/lipgap.py = max 3.40, p50 0.71. Build a fitted loft from
+    sections measured on the exported wing (offset 0.35), union as a RING outside the plug (don't refill the plug's grooves),
+    then check it over the motion poses (A8: the band near PIV moves diagonally).
+  3 Button retention (above) once the lead decides.
+  a carrier x wing 5.12 L (2.36 floor round d' 16.7-18.7 z 212-215; 1.13 + 0.38 tooth tops t' 9.2-10 z 280-288; <= 0.44 rest,
+    l9/carwing.py) and 7.87 R: not touched by lane 10.
+  b-c carbon skin S/L x LO/HI + the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c; d full export + interfere; e review assembly
+    e/4aa2e4aa2a8d336ffd14fe73 (still the OLD instances: rod + nose plug; insert release arm + rear key plug, drop the nose plug
+    and the old rod, Fix, colours from the Part Studio; kit-off tab), 3 shots to review_r5c/cad/l10/. None started.
