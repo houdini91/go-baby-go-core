@@ -849,3 +849,22 @@ review assembly + kit-off tab, ASSEMBLY READY, shots in cad/l12/. The assembly i
   first presses yield a spot on BOTH the ball and the face: fully plastic flat at 17.9 N r 0.20-0.24 mm, 11-16 um deep
   (hardness 100-150 MPa), then shakedown. Stroke loss <= 0.03 vs 0.20 lift margin: OK. Over-press is taken by the button's
   full-press stop face (captive_check 100 %), not by the ball. Note for F11: check the ball/face after 200 presses.
+- STEP 2 (lip gap) design: the gap is the collar's flat back (COL_REAR plane) against the wing's ROLLED lip round (R~2-3 from the
+  front face into the socket wall), plus on the parent (+d') side the collar's R3 back-outer round against the bulge's lip. The
+  socket wall itself sits 0.35 from the plug from t' -11 on (l12 probes), so no sweep widening at the mouth.
+  Method (no boolean with the wing): l12/lipring.py measures, on the exported left wing (S frame), the 0.375 offset of the lip in
+  46 radial section planes round the plug stadium (each profile = the most forward offset over its half-spacing to both
+  neighbours, so the loft between profiles cannot come closer); FS 'lipRing' = two smooth lofts (bottom / top end) of those
+  planar profiles (lines + one fitted spline), clipped by the collar loft (now extended to t' -9) and the parent-face plane;
+  the collar's rear trim moves to t' -15.0 inside the ring. Local prediction (ring mesh from the same profiles, l12/lipring.log):
+  lip inside the collar's flat back (dd < 3): now min 0.21 p50 0.57 p95 1.39 max 2.31 -> min 0.21 p50 0.38 p95 0.52 max 0.77
+  (the 0.21 is the plug top vs the socket roof at t' -11..-10, not the ring); swept ring x wing over 62 FS-motion poses = 0.000.
+  lipgap.py's dd < 6 zone also counts the wing's front face beyond the collar's outline (no collar there): max 2.0 by geometry.
+- INCIDENT: the first ring push (3f404fd) made the kit feature fail (Part Studio left 11 bodies, mv 58524f4e) for ~20 min, so the
+  review assembly's kit instances were unresolved meanwhile. Reverted by pushing the b897958d FS (mv 900e79cd, 53 parts again).
+  The partstudio /featurescript endpoint answered 429 for > 20 min, so the error text could not be read. The ring is now
+  GUARDED (any failure -> named warning, carrier built without it) so a ring failure can no longer break the kit.
+- STEP 3 (carrier x wing) design: l12/carwing_depth.py: the pieces are real (0.1-0.5 deep, not tessellation). l12/relief.py:
+  8 plug RELIEF cuts, each a box round one piece (+0.8) beyond the plane fitted to the facing wing faces, moved 0.35 off them
+  (floor +d/-d corners, roof -d/+d corners, block rear corners at the teeth, tooth-slot and boss-groove edges on -d'). Locally:
+  L 5.12 -> 0.025 mm3, R 7.87 -> 0.024 (residue < 0.013 per piece); 146 mm3 of plug removed in total.
