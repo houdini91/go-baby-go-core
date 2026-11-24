@@ -1,0 +1,25 @@
+review pad shell (AR-L-L-LO, lower screw): z 132.00..211.91, height 79.91, centre 171.95; tenon L-L-LO 183.00 -> centre - tenon = -11.05 (rule -11)
+  tenon z AR-L-L-LO: 183.00
+  tenon z AR-L-L-HI: 271.00
+  tenon z AR-L-S-LO: 205.00
+  tenon z AR-L-S-HI: 249.00
+  tenon z AR-R-L-LO: 183.00
+  tenon z AR-R-L-HI: 271.00
+  tenon z AR-R-S-LO: 205.00
+  tenon z AR-R-S-HI: 249.00
+
+setting | carrier | screw | pad centre z (L / R) | pad top z | serves armpit z (top + 25 .. + 50) | with tilt (all 5 angles)
+H1 | L-LO | lower | 172.0 / 172.0 | 212.0 | 237.0..262.0 | 226.7..269.6
+H2 | S-LO | lower | 194.0 / 194.0 | 234.0 | 259.0..284.0 | 248.7..291.6
+H2 | L-LO | upper | 194.0 / 194.0 | 234.0 | 259.0..284.0 | 248.7..291.6
+H3 | S-LO | upper | 216.0 / 216.0 | 256.0 | 281.0..306.0 | 270.7..313.6
+H4 | S-HI | lower | 238.0 / 238.0 | 278.0 | 303.0..328.0 | 292.7..335.6
+H5 | S-HI | upper | 260.0 / 260.0 | 300.0 | 325.0..350.0 | 314.7..357.6
+H5 | L-HI | lower | 260.0 / 260.0 | 300.0 | 325.0..350.0 | 314.7..357.6
+H6 | L-HI | upper | 282.0 / 282.0 | 322.0 | 347.0..372.0 | 336.7..379.6
+
+union of the 0-deg windows: 237.0..372.0; gaps: none
+  2y P5 (axilla z 240): served by H1(L-LO,low)
+  2y P50 (axilla z 268): served by H2(S-LO,low), H2(L-LO,up)
+  5y P50 (axilla z 330): served by H5(S-HI,up), H5(L-HI,low)
+  5y P95 (axilla z 370): served by H6(L-HI,up)
