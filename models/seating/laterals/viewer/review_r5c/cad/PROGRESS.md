@@ -829,3 +829,23 @@ press_b.py for the ball-tip point contact (<= 12 N @ mu 0.2, <= 15 N @ mu 0.3) +
 (2) lip gap, (3) carrier x wing to 0, (4) wobble bands, (5) carbon skin + 8 carriers, (6) final export + interfere, re-point the
 review assembly + kit-off tab, ASSEMBLY READY, shots in cad/l12/. The assembly is NOT touched before (6).
 - started; progress section written first.
+- STEP 1 (press force, ball tip), python3 3.12 stdlib, on the FS constants checked against the b897958d export
+  (l12/geo_ball.py, venv: sphere centre S (11.10, -25.36, 245.12) R 1.799 = ARM_B; press face 0.09 from the ball at rest):
+  l12/press_ball.py (log l12/press_ball.log, EXIT=0): exact rigid-body virtual work, contact at the ball surface, face slip in
+  the arm's torque balance (N = T / (ds - mu |slip|), not lane 9's first-order T/ds (1 + mu slip/ds)), hub-face thrust rt 2.2
+  (the arm is its own part since lane 10, so its t' push now goes to the hub face, not the shaft's sphere end).
+  AS BUILT: max 11.0 N @ mu 0.2 (<= 12 PASS), 17.9 N @ mu 0.3 (<= 15 FAIL); start 6.9 / 14.5; mu 0.1: 7.2.
+  Where the 17.9 comes from (same script): lane 9's own pin design under the exact friction form = 16.3 @ 0.3 (press_b.py's
+  14.6 is the first-order form); the ball vs a point contact at the ball centre = +0.2; hub-face thrust 2.2 vs 0.75 = +1.4.
+  Tried: (a) tilting the press face (l12/press_face.py, stroke held 3.4-3.6): best 16.3 @ 0.3; (b) bell-crank geometry search
+  (r 5.5-8, paddle -20..30, lean, turn 20-44, arm <= 10.5): best 17.0; (c) thrust to the shaft's sphere end + journal necks
+  (l12/press_options.log): rj 1.0 + rt 0.4 = 15.0 (needs a Ø2 journal: too weak in PETG), rj 1.25 + rt 0.75 = 15.7.
+  -> <= 15 @ mu 0.3 is NOT reachable with this bell crank; needs the lead's call (accept 17.9 @ 0.3 / test on the coupon,
+  silicone grease on the ball + journals (mu 0.1 -> 7.2 N), or rework the release).
+  Return (plug out, button pushed back by the catch spring through the linkage): min 0.69 N @ mu 0.3 (> 0, returns).
+  Stroke: the 0.09 rest gap is free travel -> turn 29.3 deg, catch lift 3.28 (clears at 3.08).
+  CONTACT STRESS (Hertz, PETG E 2.0 GPa nu 0.38, ball R1.8 on the flat press face, both PETG): 11.0 N -> a 0.23 mm,
+  p0 96 MPa; 17.9 N -> a 0.27, p0 113 MPa, max shear 35 MPa at 0.13 below. Elastic only up to 1.5 N (p0 = 50 MPa), so the
+  first presses yield a spot on BOTH the ball and the face: fully plastic flat at 17.9 N r 0.20-0.24 mm, 11-16 um deep
+  (hardness 100-150 MPa), then shakedown. Stroke loss <= 0.03 vs 0.20 lift margin: OK. Over-press is taken by the button's
+  full-press stop face (captive_check 100 %), not by the ball. Note for F11: check the ball/face after 200 presses.
