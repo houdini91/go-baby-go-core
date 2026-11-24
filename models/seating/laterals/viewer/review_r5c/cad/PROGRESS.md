@@ -877,3 +877,21 @@ review assembly + kit-off tab, ASSEMBLY READY, shots in cad/l12/. The assembly i
   set by the tooth / cam clearances; the catch is not in the LP set, as lane 10) and -z 0.56. d' bands cannot reach <= 0.5;
   NOT BUILT: needs the lead's call (bands still worth it for d'; -t' needs tooth/catch clearance or the catch counted).
   Side gaps measured: 0.35 at t' -12..-6, 0.64-0.86 at t' -3..9 (the lane 9 taper).
+- Onshape pushes (REST, 'Feature Studio 1'): 59faa3b fixed a compile error I introduced (RELIEF const: the ',' after a '//'
+  comment -> featurespecs 0 -> the Part Studio had 0 parts for ~15 min, mv 495cdd82); 814e59f: 'carrier: pockets: Execution
+  error' = the relief half-space ops used a sibling id between K ops (lane 11's gotcha) -> moved under K; f2fd554 = current.
+  How to read the kit's message without the (throttled, 429 for > 1 h) /featurescript endpoint: open Part Studio 1 in a tab,
+  scroll the feature list to the bottom, hover 'GbG Side Pad X kit (r5c) 1', read document.body.innerText ('Finish skipped' /
+  'did not regenerate properly' ... the last stage before ': <error>').
+- STEP 3 DONE on workspace mv 70b4c457e2862b7984780c51 (FS f2fd554, export of all 53 parts in
+  <scratchpad>/r5c_x_parts_70b4c457.zip -> <scratchpad>/stl_70b4; checks l12/checks.sh -> l12/*_70b4.log, venv python 3.12):
+  carrier x wing L 0.03 / R 0.00 mm3 (l12/carwing_70b4.log; was 5.12 / 7.87 on b897958d, l12/carwing_b897.log). Unchanged
+  vs b897958d: parent face ONE region (1478 mm2), captive static/insert/press 0 (button^car 0.010 = full-press stop), straight
+  arm insertion 0.000, skin wall near x 151 1.31 (>= 1.2).
+- STEP 2 NOT DONE: the ring lofts do not union in Onshape: face-to-face (A|B at z 255) -> BOOLEAN_NON_MANIFOLD_RESULT; 4 mm
+  overlap -> BOOLEAN_INVALID (suspect: the 23-profile lofts twist = automatic vertex matching between the 5-edge profiles, or
+  near-coincident overlap faces). The guard works: kit WARNING 'lip ring failed at lofts (...): carrier built WITHOUT the
+  ring' + the old rear plane (COL_REAR_NORING) -> lip gap as before (collar zone dd < 3: min 0.21 p50 0.59 p95 1.41 max 2.31;
+  lipgap.py zone max 3.48). A single swept envelope profile is NOT an option (l12 estimate: +0.4 p50, up to +5 at the bottom).
+  Next try: per-profile explicit loft vertex matching (opLoft connections), or lofts between neighbouring stations only with
+  their own overlap, test them first in a scratch Part Studio (not Part Studio 1: every failed push breaks the review assembly).
