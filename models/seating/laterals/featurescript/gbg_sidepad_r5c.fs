@@ -2144,6 +2144,29 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     }
     opBoolean(context, id + "cu", { "tools" : qUnion([outerB, plug]), "operationType" : BooleanOperationType.UNION });
     var body = one(context, qContainsPoint(qBodyType(qUnion([outerB, plug]), BodyType.SOLID), QS(15.0, -8.0, 228.0) * millimeter), "carrier");   // lane 9: (XDC, 0, XZC) is now in a return-spring pocket
+    // lane 9 (step 4): plug side clearance on the UNITED carrier (lane 8 cut `plug`, whose query no longer held the plug body
+    // after the peg union -> 0.04 mm3). The socket walls taper in (d' 2.15 -> 3.5 inner, 19.85 -> 18.5 outer over t' -1..9, the
+    // guide wedges of the swept socket) where the plug's sides are straight: cut the carrier by a crop of the wing round the
+    // socket (behind the collar's rear plane) and two copies shifted +-XCLR along d'.
+    stage(context, "carrier: plug side clearance");
+    {
+        const pw = copyOf(context, id + "pw", wing);
+        keepOnly(context, id + "pwk", pw, XD[0] - 3.0, XD[1] + 3.0, T_FRONT + 1.0, XT_END + 2.0, XZ[0] - 4.0, XZ[1] + 4.0, true);
+        var pq = [pw];
+        for (var i = 0; i < 2; i += 1)
+        {
+            const c = copyOf(context, id + ("pwm" ~ i), pw);
+            opTransform(context, id + ("pwt" ~ i), { "bodies" : c, "transform" : transform((i == 0 ? dirD() : -dirD()) * XCLR * millimeter) });
+            pq = append(pq, c);
+        }
+        const v0 = evVolume(context, { "entities" : body }) / millimeter ^ 3;
+        if (!attempt(context, id + "pwc", function(sid) { opBoolean(context, sid + "c", { "tools" : qUnion(pq), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION }); }))
+        {
+            warn(context, "plug side clearance cut failed");
+            opDeleteBodies(context, id + "pwd", { "entities" : qUnion(pq) });
+        }
+        else stage(context, "plug side clearance removed " ~ r1(v0 - evVolume(context, { "entities" : body }) / millimeter ^ 3) ~ " mm3");
+    }
     // child-safe rounds on the collar / pod / trim (before the button bore)
     stage(context, "carrier: collar rounds");
     const ce = convexIn(context, body, [-15.0, 30.0, -44.0, tCut + 0.2, 195.0, 315.0], 1);
@@ -2228,8 +2251,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     sx3(KB + "cbr", capD[0] + FL_T, FD - LIP, SL_OUT + 0.2, BT_H + 1.6);
     sx3(KB + "fp", capD[0] - TRAVEL, capD[0] + FL_T + 0.01, FL_W + 1.0, BT_H + 1.2);
     const zEnd = SHAFT[1] + ARM_B[0];
-    cylAx(context, KB + "sb", Q(SHAFT[0], NOSE_T[0] - 6.0, SHAFT[1]), Q(SHAFT[0], PLUG_T0 + 1.0, SHAFT[1]), SH_BORE);
-    tipBox(context, KB + "kw", SHAFT[0], SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.4, NOSE_T[0] - 6.0, PLUG_T0 + 1.0, seatTop + 0.1, SHAFT[1] + 1.3 + 0.4);
+    cylAx(context, KB + "sb", Q(SHAFT[0], NOSE_T[0] - 6.0, SHAFT[1]), Q(SHAFT[0], T_FRONT + 1.0, SHAFT[1]), SH_BORE);   // through the collar to behind its rear plane
+    tipBox(context, KB + "kw", SHAFT[0], SHAFT[0] + PAD_B[0] + PAD_B[2] + 0.4, NOSE_T[0] - 6.0, T_FRONT + 1.0, seatTop + 0.1, SHAFT[1] + 1.3 + 0.4);
     tipBox(context, KB + "as", SHAFT[0] - 2.9, dTip + ARM_B[3] + 0.4, tArm - 2.0, tArm + 2.0, SHAFT[1] - 3.0, zEnd + 2.6);
     opTransform(context, KB + "sh", { "bodies" : solids(context, KB), "transform" : shearS() });
     const NB = id + "nb";
@@ -2263,7 +2286,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         stage(context, "sc 5");
         const pa = PAD_B[1] * degree;  const dP = SHAFT[0] + PAD_B[0] * cos(pa);  const zP = SHAFT[1] + PAD_B[0] * sin(pa);
         const n0 = [-sin(pa), cos(pa)];
-        dzPrism(context, R + "p", [[SHAFT[0] - 1.3 * n0[0], SHAFT[1] - 1.3 * n0[1]], [dP - PAD_B[2] * n0[0], zP - PAD_B[2] * n0[1]], [dP + PAD_B[2] * n0[0], zP + PAD_B[2] * n0[1]], [SHAFT[0] + 1.3 * n0[0], SHAFT[1] + 1.3 * n0[1]]], PAD_B[3], PAD_B[4]);
+        // top edge level with the tip's top inside the C-head (the sloped plate hit the head's ceiling bar, 0.48 mm3)
+        dzPrism(context, R + "p", [[SHAFT[0] - 1.3 * n0[0], SHAFT[1] - 1.3 * n0[1]], [dP - PAD_B[2] * n0[0], zP - PAD_B[2] * n0[1]], [dP, zP + PAD_B[2]], [STEM[0] - STEM[1] - 0.4, zP + PAD_B[2]], [SHAFT[0] + 1.0, SHAFT[1] + 1.3]], PAD_B[3], PAD_B[4]);
         stage(context, "sc 6");
         cylAx(context, R + "pt", Q(dP, PAD_B[3], zP), Q(dP, PAD_B[4], zP), PAD_B[2]);
         stage(context, "sc 7");
