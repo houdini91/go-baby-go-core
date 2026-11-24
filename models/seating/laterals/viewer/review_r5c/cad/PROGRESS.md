@@ -509,8 +509,45 @@ Carriers (lead 4): not started.
   lift >= 3.0 needed from 3.08 -> >= 44 deg (no gain); two cascaded 45 deg wedges + guide friction self-lock near mu 0.4.
 - b76387a pushed + regen (mv 0fce541f): wing INFO, kit WARNING = only the known collar clearance / collar round / arm-root
   entries (arm-root edge count 25 -> 17 L / 15 R because the tenon edges are out; the failing edges are all collar-side,
-  t' -15..-36). Export of all 49 parts -> stl/ (old set moved to cad/stl_old_43a901a2/). Local re-check: carrier x rod,
+  t' -15..-36). Export of all 49 parts -> stl/ (old set moved out of the repo). Local re-check: carrier x rod,
   carrier x depth, catch, return springs, button x sleeve (0.002 = contact): GONE both sides. Carbon pins: void 0 at r 2.2.
   M5 heads STILL 1.7 mm3: the overlap is on the low-z side only -> the head cone was built in F and sheared (tilted seat,
   ~0.3 deep at the bottom). 14e2a5f: screws + caps built on the true axis (PW = sheared PQ point), nuts stay sheared
   with their sheared pockets. Pushed; regen pending.
+- 497b7da pushed + regen (~13 min, REST features 503 while it ran): plug side clearance cut + foam rim round.
+
+## HANDOFF (session 9 end, lane 8) -- read this first
+State: git laterals-r5c-x HEAD = Onshape 'Feature Studio 1' (pushed 497b7da code), Part Studio microversion
+68ab69464d797843c48046cc: wing INFO, kit WARNING with ONLY the known entries (collar clearance shifted copies x2,
+arm root round 5 of 17 edges x2; collar round no longer warns). No new warnings. All 49 parts exported to stl/ from
+68ab6946 (METRES, x1000; names as lane 7; carbon pins now 'Ø2 x 22'). Tab closed, loopback servers stopped.
+Interferences (local manifold3d, review setting, both sides alike), before (43a901a2) -> after (68ab6946), mm3:
+  carrier x rod 100.6 -> 0 (rod bore rb through the collar to t' CATCH[2])
+  carrier x depth piece 43.6 -> 0 (arm-root round no longer runs round the tenon root; tenon root now sharp, hidden)
+  wing x M5 head z222/z266 1.1/1.8 -> 0 (seat from the countersink cone + screws/caps built on the TRUE pin axis, PW())
+  wing x return springs 0.30 -> 0 (seated on the raycast back wall: 12.5 long)
+  wing x catch 0.64 -> 0 (1.1 x 45 chamfer on the bearing face's bottom edge; notch floor round fits R~2.2)
+  button x tell sleeve 6.1 -> 0.002 contact (it was the STEM through the sleeve's bottom: sleeve split = stem slot +0.3)
+  foam outside the cover 166.5 -> 0 (foam rim R = cover rim R - 3)
+  deliberate: spring end coils on pegs 4.5, nut crush ribs 0.43, nut x screw 1.5 (thread; nut stays sheared with its pocket)
+  pad stack: ring barb 0.45 (snap), cover 1.1 (unsqueezed neoprene in the groove), foam 0.19 contact; nothing through the
+  pad's front face. Pad screw is not modelled (cannot check its tip).
+Carbon pins: were 29 (16 into the curved LONG/LOW arm): the lower inboard pin broke out from x_e+12.7 (the owner's 'pipe').
+  Now 22 (13 tenon + 9 arm, bore to x_e+9.5): void 0 at r 2.2 (skin >= 1.2) for all 8. Only this setting checked;
+  SHORT/HIGH arms curve less (drop 22) - recheck when those carriers exist. BOM/review pages that say 'Ø2 x 29' need updating.
+Press force: see the table above (press_x.py). Done within the rules: catch spring 14.7 (1.53 N at rest), dry PTFE.
+  NOT met: 50 N at mu 0.2, 27 N at 0.15; needs mu <= 0.08 for 12 N. Lane 7's 20 N ignored guide friction. Options for
+  the owner (mechanism changes, not done): (1) one wedge stage instead of two (button B may allow the button to lift the
+  catch directly); (2) take the return-spring load off the catch while pressing (the 8.3 N on the catch costs ~2 x mu x
+  8.3 at the catch, x ~5 at the button); (3) catch as a pivoting rocker (pin friction instead of a guided slider);
+  (4) shallower rod/catch angle is not possible: lift 3.0 needed from 3.36 travel -> >= 44 deg.
+OPEN (lead items 2026-11-24):
+  1. carrier x wing 177 mm3 (plug sides vs socket walls, t' -1..9, z 212-297, 0.4-0.65 proud of XA+XCLR at z 214-246
+     and 259-276 measured by point probes; not 2.8 mm deep - 2.8 is the wall's d' coordinate). Tried: cut the plug by a
+     crop of `wing` + copies shifted +-XCLR in d' right after the plug cuts (497b7da) -> removed only 0.04 mm3, so the
+     `wing` handed to buildCarrierX does NOT have that wall material (the exported left_wing does). Next: find which wing
+     state the kit sees (W2 fill pockets z 219.8-235.8 / 253-268 heal AFTER?), or cut with the final wing body; then
+     delete or fix the no-op 'plug side clearance' block.
+  2. stem foot outside the arm: NOT done - button B (owner choice) replaces the button/stem; lane 9.
+  3. Collar clearance / collar + arm-root rounds: collar rework (lane 9). M5 pin positions move to (b2) t' -3.2 in lane 9:
+     pinFace + PW() already follow PIN_T / PIN_Z.
