@@ -2173,12 +2173,13 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     {
         const r = RELIEF[i];  const b = r[0];  const n = r[1];
         const rid = K + ("rel" ~ i);
-        tipBox(context, rid, b[0], b[1], b[2], b[3], b[4], b[5]);
+        tipBox(context, rid + "b", b[0], b[1], b[2], b[3], b[4], b[5]);
         const nw = normalize(dirD() * n[0] + dirT() * n[1] + vector(0, 0, 1) * n[2]);
         const o = Q(r[2] * n[0], r[2] * n[1], r[2] * n[2]);
-        fCuboid(context, id + ("rhs" ~ i), { "corner1" : v3(-2000, -2000, -2000), "corner2" : v3(2000, 2000, 0) });
-        opTransform(context, id + ("rht" ~ i), { "bodies" : solids(context, id + ("rhs" ~ i)), "transform" : toWorld(coordSystem(o * millimeter, perpendicularVector(nw), nw)) });
-        opBoolean(context, id + ("rhc" ~ i), { "tools" : solids(context, id + ("rhs" ~ i)), "targets" : solids(context, rid), "operationType" : BooleanOperationType.SUBTRACTION });
+        // (all under rid: an op on a sibling id between K ops makes every later K op fail with a bare 'Execution error')
+        fCuboid(context, rid + "hs", { "corner1" : v3(-2000, -2000, -2000), "corner2" : v3(2000, 2000, 0) });
+        opTransform(context, rid + "ht", { "bodies" : solids(context, rid + "hs"), "transform" : toWorld(coordSystem(o * millimeter, perpendicularVector(nw), nw)) });
+        opBoolean(context, rid + "hc", { "tools" : solids(context, rid + "hs"), "targets" : solids(context, rid + "b"), "operationType" : BooleanOperationType.SUBTRACTION });
     }
     stage(context, "carrier: pin holes + nuts");
     // static pins: Ø5.5 through the plug's parent side, real M5 nut in a hex pocket entered from the plug's inner face
