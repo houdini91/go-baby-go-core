@@ -868,3 +868,12 @@ review assembly + kit-off tab, ASSEMBLY READY, shots in cad/l12/. The assembly i
   8 plug RELIEF cuts, each a box round one piece (+0.8) beyond the plane fitted to the facing wing faces, moved 0.35 off them
   (floor +d/-d corners, roof -d/+d corners, block rear corners at the teeth, tooth-slot and boss-groove edges on -d'). Locally:
   L 5.12 -> 0.025 mm3, R 7.87 -> 0.024 (residue < 0.013 per piece); 146 mm3 of plug removed in total.
+- STEP 5 (wobble bands) PREDICTION before CAD (l12/bands.py on the b897958d export, venv python 3.12 + scipy LP = lane 10's
+  ret_wobble.py model; log l12/bands_b897.log, EXIT=0): bands only on the plug's d' sides (the whole insertion motion is in the
+  t'-z plane, so a d' face slides in its own plane at every pose = no new overlap by construction; z bands WOULD hit the socket
+  during the pitch). No bands: max one-sided 0.951 (+d' 0.525, -d' 0.526, +t' 0.742, -t' 0.951, +z 0.398, -z 0.611).
+  Throat t' -11..-5 + back t' 4..9.5 at 0.15/side: +d' 0.160, -d' 0.001, +t' 0.392, -t' 0.818, +z 0.317, -z 0.564.
+  -> the d' wobble goes, but the worst direction is -t' (0.82: the 60 mm point moving out of the socket = axial play + pitch,
+  set by the tooth / cam clearances; the catch is not in the LP set, as lane 10) and -z 0.56. d' bands cannot reach <= 0.5;
+  NOT BUILT: needs the lead's call (bands still worth it for d'; -t' needs tooth/catch clearance or the catch counted).
+  Side gaps measured: 0.35 at t' -12..-6, 0.64-0.86 at t' -3..9 (the lane 9 taper).
