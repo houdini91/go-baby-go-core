@@ -507,3 +507,10 @@ Carriers (lead 4): not started.
   Lane 7's 20 N = Fs 5.9 x ((1+mu)/(1-mu))^2, no guide friction. Target (<= 12 N at mu 0.2) is NOT reachable with the
   preload / lube / angle levers: catch preload can only drop 0.24 (>= 1.5 N at rest -> Lc <= 14.73); shallower rod/catch angle:
   lift >= 3.0 needed from 3.08 -> >= 44 deg (no gain); two cascaded 45 deg wedges + guide friction self-lock near mu 0.4.
+- b76387a pushed + regen (mv 0fce541f): wing INFO, kit WARNING = only the known collar clearance / collar round / arm-root
+  entries (arm-root edge count 25 -> 17 L / 15 R because the tenon edges are out; the failing edges are all collar-side,
+  t' -15..-36). Export of all 49 parts -> stl/ (old set moved to cad/stl_old_43a901a2/). Local re-check: carrier x rod,
+  carrier x depth, catch, return springs, button x sleeve (0.002 = contact): GONE both sides. Carbon pins: void 0 at r 2.2.
+  M5 heads STILL 1.7 mm3: the overlap is on the low-z side only -> the head cone was built in F and sheared (tilted seat,
+  ~0.3 deep at the bottom). 14e2a5f: screws + caps built on the true axis (PW = sheared PQ point), nuts stay sheared
+  with their sheared pockets. Pushed; regen pending.
