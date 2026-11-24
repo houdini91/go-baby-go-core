@@ -1813,7 +1813,16 @@ export function buildDepth(context is Context, id is Id, zp is number, xe is num
     cylAx(context, K + "js", vector(xj, yb + 1, zp), vector(xj, YAX - 3.0, zp), M5_CLEAR / 2);
     fCone(context, K + "jsk", { "bottomCenter" : v3(xj, yb - (CSK_M5_R - 2.75), zp), "topCenter" : v3(xj, yb + 0.05, zp), "bottomRadius" : 2.75 * millimeter, "topRadius" : CSK_M5_R * millimeter });
     opBoolean(context, id + "cutop", { "tools" : qUnion([solids(context, K), solids(context, P)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
-    return body;
+    // the joint-screw cone leaves two zero-volume crumbs on the back face (y 49): keep the big piece, drop crumbs < 1 mm3
+    var big = undefined;  var vb = -1;  var crumbs = [];
+    for (var b in evaluateQuery(context, solids(context, id)))
+    {
+        const v = evVolume(context, { "entities" : b }) / (millimeter * millimeter * millimeter);
+        if (v > vb) { if (big != undefined) crumbs = append(crumbs, big);  big = b;  vb = v; } else crumbs = append(crumbs, b);
+    }
+    for (var c in crumbs) if (evVolume(context, { "entities" : c }) / (millimeter * millimeter * millimeter) >= 1.0) warn(context, "depth piece split into pieces");
+    if (size(crumbs) > 0) opDeleteBodies(context, id + "dcr", { "entities" : qUnion(crumbs) });
+    return big;
 }
 // keep the part of q with x <= x1 (subtract the half-space x > x1 ... x1 + w)
 function keepOnlyX(context is Context, id is Id, q is Query, x1 is number, w is number)
@@ -1844,12 +1853,26 @@ const KIT_XMAX = 164.5;
 const DEPTHS = [104.0, 92.0, 80.0, 68.0];                       // D0-D3: pad back x
 
 // wing region around the mouth grown by g (collar / arm clearance): face offset, else 5 shifted copies (reported)
-function grownWing(context is Context, id is Id, wing is Query, g is number) returns Query
+// cut `target` by the wing region around the mouth grown by g (collar / arm clearance) plus `extra` tools. Routes, each WITH
+// its subtraction inside an attempt: face offset; thicken (every face outward by g, tool bodies not united); 5 shifted
+// copies by g, united first (gap >= g / sqrt 2 on 45 deg faces, reported). Returns the route used.
+function cutGrownWing(context is Context, id is Id, wing is Query, g is number, target is Query, extra is Query) returns string
 {
     const cp = copyOf(context, id + "cp", wing);
     keepOnly(context, id + "k", cp, -30.0, 50.0, -60.0, 0.0, 195.0, 315.0, true);
-    if (attempt(context, id + "of", function(sid) { opOffsetFace(context, sid + "o", { "moveFaces" : qOwnedByBody(cp, EntityType.FACE), "offsetDistance" : g * millimeter }); }))
-        return cp;
+    if (attempt(context, id + "of", function(sid)
+        {
+            opOffsetFace(context, sid + "o", { "moveFaces" : qOwnedByBody(cp, EntityType.FACE), "offsetDistance" : g * millimeter });
+            opBoolean(context, sid + "c", { "tools" : qUnion([cp, extra]), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
+        }))
+    { opDeleteBodies(context, id + "d0", { "entities" : qUnion([cp, extra]) });  return "face offset " ~ g; }
+    if (attempt(context, id + "th", function(sid)
+        {
+            opThicken(context, sid + "t", { "entities" : qOwnedByBody(cp, EntityType.FACE), "thickness1" : g * millimeter, "thickness2" : 0 * millimeter });
+            opBoolean(context, sid + "c", { "tools" : qUnion([cp, qCreatedBy(sid + "t", EntityType.BODY), extra]), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION, "keepTools" : true });
+            opDeleteBodies(context, sid + "d", { "entities" : qCreatedBy(sid + "t", EntityType.BODY) });
+        }))
+    { opDeleteBodies(context, id + "d1", { "entities" : qUnion([cp, extra]) });  return "thicken " ~ g; }
     var qs = [cp];
     const dirs = [dirD(), -dirD(), vector(0, 0, 1), vector(0, 0, -1), -dirT()];
     for (var i = 0; i < size(dirs); i += 1)
@@ -1859,8 +1882,9 @@ function grownWing(context is Context, id is Id, wing is Query, g is number) ret
         qs = append(qs, c);
     }
     opBoolean(context, id + "u", { "tools" : qUnion(qs), "operationType" : BooleanOperationType.UNION });
-    warn(context, "collar clearance: face offset failed, 5 shifted copies used (gap >= " ~ r1(g / sqrt(2)) ~ " on 45 deg faces)");
-    return qBodyType(qUnion(qs), BodyType.SOLID);
+    opBoolean(context, id + "c", { "tools" : qUnion([qBodyType(qUnion(qs), BodyType.SOLID), extra]), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
+    warn(context, "collar clearance: face offset and thicken failed, 5 shifted copies used (gap >= " ~ r1(g / sqrt(2)) ~ " on 45 deg faces)");
+    return "shifted copies";
 }
 // the outer face of the wing (S d') at the pin (t' PIN_T, z)
 function pinFace(context is Context, wing is Query, z is number) returns number
@@ -1971,9 +1995,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     opDeleteBodies(context, id + "msd", { "entities" : qCreatedBy(id + "ms0", EntityType.BODY) });
     opTransform(context, id + "mcs", { "bodies" : solids(context, id + "mc"), "transform" : shearS() });
     stage(context, "carrier: grown wing");
-    const gw = grownWing(context, id + "gw", wing, LIPC);
     fCuboid(context, id + "xt", { "corner1" : v3(KIT_XMAX, -400, -400), "corner2" : v3(KIT_XMAX + 300, 400, 800) });
-    opBoolean(context, id + "occ", { "tools" : qUnion([solids(context, id + "mc"), gw, solids(context, id + "xt")]), "targets" : outer, "operationType" : BooleanOperationType.SUBTRACTION });
+    const growRoute = cutGrownWing(context, id + "gw", wing, LIPC, outer, qUnion([solids(context, id + "mc"), solids(context, id + "xt")]));
     // keep the main piece (the cut may leave crumbs where the arm passed the bulge)
     var outerB = outer;
     {
@@ -2119,7 +2142,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
             cylAx(context, id + ("cf2" ~ i), vector(xe + TPIN_X0, YAX + TPIN[i][0], zp + TPIN[i][1]), vector(xe + TPIN_X0 + PIN_L, YAX + TPIN[i][0], zp + TPIN[i][1]), 1.0);
         carbon = evaluateQuery(context, qUnion([solids(context, id + "cf20"), solids(context, id + "cf21"), solids(context, id + "cf22"), solids(context, id + "cf23")]));
     }
-    setVariable(context, "gbgCarrier", "collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ r1(dO[0]) ~ "/" ~ r1(dO[1]));
+    setVariable(context, "gbgCarrier", "collar clearance " ~ growRoute ~ ", collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ r1(dO[0]) ~ "/" ~ r1(dO[1]));
     return { "carrier" : body, "button" : button, "sleeve" : sleeve, "rod" : solids(context, R + "c"), "ctch" : solids(context, Ct + "b"),
              "springs" : [solids(context, Sp + "c"), solids(context, Sp + "r0"), solids(context, Sp + "r1")], "screws" : screws, "nuts" : nuts, "caps" : caps,
              "carbon" : carbon, "xe" : xe, "zp" : zp, "dO" : dO };

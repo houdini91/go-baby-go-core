@@ -379,3 +379,13 @@ spot, tooth embedded bottom, notch top, pin countersink (positions from the run-
   nut pocket h -14 -> EXTRUDE_FAILED) -> mean of two rays at z +-6.5; (2) tzPrismF drops duplicate points; (3) name/paint and
   pin/cap delete tolerate empty queries (recorded as warnings); whole build carrier..rod+catch now passes. Loop per change
   ~3 min (wing regen dominates).
+- 08:07 KIT BUILDS (both sides, LONG/LOW/LOWER/D1/T0, pins fitted): 49 parts in Part Studio 1 = 7 chair + 2 x 21 kit
+  (carrier AR-L-L-LO-r5c / AR-R-L-LO-r5c, button, tell sleeve, rod, catch, 3 springs, 2 M5x20 + 2 nuts, 4 carbon pins,
+  depth D1-T0, pad shell, clip ring, foam 20, cover). Fixes: depth piece zero-volume crumbs (joint-screw cone, y 49) dropped
+  and the body re-found (its name/engraving had failed). Collar clearance is now cutGrownWing(): offset / thicken / shifted
+  copies, each with its subtraction inside an attempt (a united thicken gave BOOLEAN_INVALID later).
+  REMAINING WARNINGS (kit): (a) collar clearance: face offset AND thicken fail -> 5 shifted copies (gap >= 0.18 on 45 deg
+  faces) both sides; (b) arm root round: 5 of 25 concave root edges cannot take R1.5 (left; stepped faces from (a)).
+  NOT YET MODELLED (agreed items): button drop-in channel + crush-rib plug; two-way rod<->catch coupling.
+- Review assembly 'Side pads r5c X (review)' created (e 4aa2e4aa2a8d336ffd14fe73); old tabs renamed '(r5, outdated) ...'
+  via POST /api/metadata/d/../w/../e/.. (Name property 57f3fb8efa3416c06701d60d).
