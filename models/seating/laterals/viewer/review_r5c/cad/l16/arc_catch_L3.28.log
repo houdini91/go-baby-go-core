@@ -1,0 +1,18 @@
+lift 3.28: wing floor min radius rho_w per d': 5.0:93.84 6.0:94.48 7.0:95.12 8.0:95.60 9.0:95.82 10.0:96.03 11.0:96.18 12.0:96.09 13.0:95.93 14.0:95.66 15.0:95.18 16.0:94.61 17.0:93.72
+  R 1.5 DELTA 2.60: worst vertical release gap  0.54 (>= 0.3?) | bearing h at t' 2: min 0.84 mean 0.85 -> area 12 wide 10.1 mm2, 13 wide 11.0
+  R 1.5 DELTA 2.80: worst vertical release gap  0.35 (>= 0.3?) | bearing h at t' 2: min 1.04 mean 1.05 -> area 12 wide 12.6 mm2, 13 wide 13.6
+  R 1.5 DELTA 2.90: worst vertical release gap  0.24 (>= 0.3?) | bearing h at t' 2: min 1.15 mean 1.15 -> area 12 wide 13.8 mm2, 13 wide 15.0
+  R 1.5 DELTA 3.00: worst vertical release gap  0.15 (>= 0.3?) | bearing h at t' 2: min 1.25 mean 1.25 -> area 12 wide 15.0 mm2, 13 wide 16.3
+  R 1.5 DELTA 3.10: worst vertical release gap  0.05 (>= 0.3?) | bearing h at t' 2: min 1.35 mean 1.35 -> area 12 wide 16.2 mm2, 13 wide 17.6
+  R 1.5 DELTA 3.30: worst vertical release gap -0.15 (>= 0.3?) | bearing h at t' 2: min 1.55 mean 1.56 -> area 12 wide 18.7 mm2, 13 wide 20.2
+  R 1.5 DELTA 3.60: worst vertical release gap -0.45 (>= 0.3?) | bearing h at t' 2: min 1.86 mean 1.86 -> area 12 wide 22.3 mm2, 13 wide 24.2
+  R 1.5 DELTA 4.10: worst vertical release gap -0.95 (>= 0.3?) | bearing h at t' 2: min 2.37 mean 2.37 -> area 12 wide 28.4 mm2, 13 wide 30.8
+  R 0.5 DELTA 2.60: worst vertical release gap  0.54 (>= 0.3?) | bearing h at t' 2: min 2.02 mean 2.02 -> area 12 wide 24.2 mm2, 13 wide 26.2
+  R 0.5 DELTA 2.80: worst vertical release gap  0.35 (>= 0.3?) | bearing h at t' 2: min 2.22 mean 2.22 -> area 12 wide 26.6 mm2, 13 wide 28.9
+  R 0.5 DELTA 2.90: worst vertical release gap  0.24 (>= 0.3?) | bearing h at t' 2: min 2.32 mean 2.32 -> area 12 wide 27.9 mm2, 13 wide 30.2
+  R 0.5 DELTA 3.00: worst vertical release gap  0.15 (>= 0.3?) | bearing h at t' 2: min 2.42 mean 2.42 -> area 12 wide 29.1 mm2, 13 wide 31.5
+  R 0.5 DELTA 3.10: worst vertical release gap  0.05 (>= 0.3?) | bearing h at t' 2: min 2.52 mean 2.52 -> area 12 wide 30.3 mm2, 13 wide 32.8
+  R 0.5 DELTA 3.30: worst vertical release gap -0.15 (>= 0.3?) | bearing h at t' 2: min 2.73 mean 2.73 -> area 12 wide 32.7 mm2, 13 wide 35.5
+  R 0.5 DELTA 3.60: worst vertical release gap -0.45 (>= 0.3?) | bearing h at t' 2: min 3.03 mean 3.03 -> area 12 wide 36.4 mm2, 13 wide 39.4
+  R 0.5 DELTA 4.10: worst vertical release gap -0.95 (>= 0.3?) | bearing h at t' 2: min 3.54 mean 3.54 -> area 12 wide 42.5 mm2, 13 wide 46.0
+EXIT=0

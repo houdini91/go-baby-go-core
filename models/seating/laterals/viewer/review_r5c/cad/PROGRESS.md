@@ -1177,3 +1177,12 @@ margin >= 2 at 0/8/15; then D5 roof wall, coupon warning, export + l15/checks.sh
 HARD RULE: experiments only in 'SCRATCH lane16' FS + PS (deleted at the end); FS1 only gets scratch-built code; after every FS1
 push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape version save.
 - started; progress section written first.
+- P1 lever space (local, ca99 STLs). l16/xb16_strength.py (xb15 + the tooth load read PER TOOTH + CATCH_A as a parameter):
+  wing dent >= 1.3 x first-gives in BOTH cases needs a projected catch bearing area >= 31 mm2 (lean governs: 25 -> 1.09, 28 -> 1.19,
+  31 -> 1.30, 33 -> 1.36; corner 31 -> 1.60). Teeth per tooth: one tooth carries 0.86 of the pair in the corner cases -> 1.88 x fuse
+  (equal split said 3.25; reviewer 1.51-1.62); teeth 13 high -> 2.14 (l16/xb16_strength.log).
+  l16/arc_catch.py: best catch shape for the release = underside on an arc about PIV, curved with the floor (rho_w(d') + DELTA),
+  vertical front face. Release gap >= 0.3 at lift 3.28 needs DELTA <= 2.8 -> vertical bearing h 1.05 with the R1.5 wall-top round
+  (13 wide: 13.6 mm2 -> wing ~1.0 lean); R0.5: h 2.22 (13 wide 28.9, 14 wide 31.1); lift 4.4: R1.5 h 1.86 (24 mm2). Two bearing
+  rows do not fit in t' (R1.5 ridge + lead-in chamfer + the >= 3 pocket rear wall of review item (i)).
+  => (a) is NOT reachable with R1.5 on the notch wall top and lift <= 3.36 (or even 4.4). Not built (brief: stop and report).
