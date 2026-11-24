@@ -88,7 +88,7 @@ function buildCouponX(context is Context, id is Id, engr is boolean) returns str
         const gid = id + ("g" ~ k);
         const dc = isP ? (XD[0] + XD[1]) / 2 : (BANDS13[0][2] + BANDS13[0][3]) / 2;
         rrLoft(context, gid, [{ "c" : Q(dc, ta, XZC), "n" : dirT(), "w" : w, "h" : h, "r" : r, "x" : dirD() }, { "c" : Q(dc, ta + GAUGE_L, XZC), "n" : dirT(), "w" : w, "h" : h, "r" : r, "x" : dirD() }], false, false);
-        const g = solids(context, gid);
+        const g = qUnion(evaluateQuery(context, solids(context, gid)));        // the gauge body itself (the engraving's tools are made under another id)
         const lbl = (isP ? "P" : "B") ~ toString(c);
         if (engr) engrave(context, gid + "e", g, Q(dc, ta, XZC), dirD(), -dirT(), lbl, 4.0, 0.4);
         opTransform(context, gid + "sh", { "bodies" : g, "transform" : shearS() });

@@ -1047,3 +1047,16 @@ in scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert
   internal at 37.3 deg); small parts flat, 0 support; wing socket: teardrop flanks 45 deg in S = 43.4 deg in the world (lean),
   child-side tooth underside 43.1 -> fix l14/patch_roof.py (S slopes 1/(1-LD) so both print at 45.0 in the world).
 - F3 coupon = kit option XCheck.COUPON (l14/patch_coupon.py); F1 catch engraved 'CT r5c' (l14/patch_f1.py); F5 gauge SP-2 22.
+- STEP 3 STRAY TABS (branch workspace, listed, NOT deleted; the lead asks the owner). Onshape records every edit under the owner's
+  account (all CAD agents work signed in as the owner), and /documenthistory returns only the last 50 entries (17:24 onward
+  today), so "who" = the account + the content match below:
+  * 'SP review test (scratch)' (Feature Studio, e b3bc87...): 111 754 chars of the ROUND 5 / r5b side-pad FeatureScript (features
+    'GbG Side Pad Wing (chair)', 'GbG Side Pad r5', 'GbG Side Pad latch coupon (r5)'). It matches git e3bf9a4 (laterals r5b review
+    fixes, 2026-11-19) except 39 diff lines: ROOT_R 3.5 + radii [3.5, 3.0, 2.5, 2.0], an older bar channel / spring seat /
+    snap-notch box, 'Show carbon rod + pins', the older button print turn -> an r5b-session experiment on the arm-root round
+    (2026-11-19, before e3bf9a4 landed). Copy: cad/l14/sp_review_test_scratch_contents.fs.
+  * 'SP review (scratch)' (Part Studio, e 9272d0...): 0 parts (/parts returns []); its feature list is unreadable by REST (429);
+    by name and tab position it is the Part Studio that went with the FS above (r5b session, 2026-11-19).
+  * Other tabs that are NOT this lane's and NOT scratch by name: 'Assembly 1' + 'BOM : Assembly 1' (the document's original
+    assembly), the headrest / pommel tabs, and the '(r5, outdated) ...' tabs (renamed by lane 6). 'SCRATCH lane14' x2 = mine,
+    deleted at the end.

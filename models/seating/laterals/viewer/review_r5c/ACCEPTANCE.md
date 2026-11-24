@@ -34,7 +34,25 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [x] B2 A reprintable kit part gives before the wing: wing dent ≥ 1.3× first-gives; tongue, ceiling tooth, ledge and catch each ≥ 2× the 348 N corner fuse.  
   **PASS** -- xs_strength.py (session 2): side teeth 3.29-3.33 x fuse, catch 2.04-2.05 x, plug 2.68 x, wing dent 1.68 x first-gives.
 - [ ] B3 Strength re-run on the AS-BUILT dimensions (xi_strength / sf_r5b method), with a table matching the strength history on the doc.  
-  **OPEN** -- not re-run on the final as-built dimensions since lane 4 changed the teeth (t' 1 -> 11.35, merged into the back wall).
+  **FAIL (wing dent at the catch notch) / PASS (kit parts)** -- lane 14, cad/l14/xb_strength.py (xs_strength.py method: xi contact
+  model, 300 N lean + corner, all 8 settings, mu 0.1-0.3; ESTIMATE) on the AS-BUILT dimensions of mv 106226a5 measured on the STLs
+  (cad/l14/b3_measure_1062.log, tooth_map.py, catch_probe.log): teeth protrude 5.0 from the wall, reach 3.4 into the plug, 10 high,
+  8 long in the plug; the catch's front face meets the notch's front wall over only ~1.6 of its 3.0 drop (1.2 low end): the wall is
+  ~1.5 high at the catch's ends and slopes ~45 deg in the middle (curved floor + top round); plug sections measured at t' -7.3/-3/0/4.
+
+  | item (corner case, mu 0.2; lean in brackets) | design model (xs_strength) | AS-BUILT (catch h 1.6) | AS-BUILT (catch h 1.2) | bar | result |
+  |---|---|---|---|---|---|
+  | side teeth, x the 348 N fuse | 3.32 (4.78) | 3.25 (4.61), bearing governs | 3.24 (4.58) | >= 2.0 | PASS |
+  | catch (part), x fuse | 2.04 (2.67) | 2.71 (5.43) | 2.04 (4.30) | >= 2.0 | PASS (low end at the bar) |
+  | plug, x first-gives | 2.68 (2.41) | 1.46 (1.75), t' 4 section (826 mm2) | 1.85 (2.24) | >= 1.3 | PASS |
+  | wing dent, x first-gives | 1.68 (1.37) | **1.01 (1.00)** -- the notch wall under the catch | **1.00 (1.00)** | >= 1.3 | **FAIL** |
+  | first gives | tenon fuse 348 (arm 570) | tenon fuse 348 (wing dent 459) | wing dent 274 (357) | | |
+  | release arm + button jaws | not in the pull-out / pad load path: carry only the press and the 59 / 50 N pull-off (cad/l11/pulloff_jaw.log) | | | | n/a |
+
+  Cause and fix options (lead / owner): the catch engages a short, sloped notch wall, so the plug rotates further before the catch
+  takes load and the notch wall dents first. Options: (a) cut the notch's front wall vertical over the full 3.0 drop (a flat, not
+  the curved floor) with a small top round (internal, unreachable), (b) a deeper catch (needs more release lift: press force),
+  (c) measure on the F3 coupon first. NOT changed by lane 14.
 - [ ] B4 Arm-tube fallback (only if the load test needs it): optional, inserted post-print through a slot, crush-rib retained, can't escape, no open unfinished hole. Not modelled now; a note in the docs.  
   **OPEN** -- note only, not modelled (as planned).
 
@@ -100,17 +118,58 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [ ] F3 Test coupon part: a socket slice + plug end, with the catch, springs and tooth, to tune 0.25/0.35 and the click before the full wing. Include a clearance ladder (plug at 0.25 / 0.35 / 0.45 per side) and label each step.  
   **OPEN** -- coupon not modelled. COUPON VARIABLES now: band clearance BAND13 (ladder 0.10 / 0.15 / 0.25) and the plug clearance 0.25 / 0.35 / 0.45; the coupon must also measure the press force and the wobble.
 - [ ] F3b Tolerance table: every sliding or press fit (plug/socket, lip, catch/pocket, button/bore, rod/bore, springs/pockets, nut pockets, crush ribs, cap fits) with its nominal clearance or interference, and the as-built value measured in CAD.  
-  **OPEN** -- tolerance table not written; known values: plug/socket 0.35 (bands 0.15), lip gap 0.15-2.33 under the collar, catch, crush ribs 0.44, rear key plug crush ribs 0.075.
+  **PASS (table)** -- lane 14, cad/l14/fits.py on the mv 106226a5 STLs (left side, seated pose): points on A's surface within 1 mm
+  of B, gap = distance to B (min / p10 / median, mm); logs cad/l14/fits_1062.log + fits_1062_plug.log. Overlaps (interference fits)
+  are the volumes in options/interfere_l13_1062.json (the STLs are not watertight, so the gap tool reads a contact as 0).
+
+  | fit | nominal per side | as-built min / p10 / median | note |
+  |---|---|---|---|
+  | plug / socket wall, throat band t' -11..-6.5 | 0.15 (BAND13) | 0.151 / 0.195 / 0.216 | coupon variable (B gauges) |
+  | plug / socket wall, back band t' 2..6 (z 228-246) | 0.15 at the wall's closest point | 0.361 / 0.365 / 0.639 | tapered wall: 0.15 only at one point |
+  | plug / socket wall between the bands (z 229-258) | 0.35 (XCLR) | 0.0 / 0.349 / 0.350 | the 0.0 = the cam boss entering its groove at t' 0.35 |
+  | plug top / socket roof | 0.35 | 0.096 / 0.299 / 0.471 | the rear top seats on the guide wedges (by design) |
+  | plug floor / socket floor (t' < 1) | 0.35 | 0.559 / 0.638 / 0.832 | |
+  | collar back / wing front + lip | 0.25 (LIPC) | 0.313 / 0.448 / 0.659 | no lip ring (DEVIATION); lipgap3 max 2.28 |
+  | cam boss / plug groove | 0.25 (BOSS_CLR) | 0.007 / 0.239 / 0.520 | seated: the boss sits at its groove end |
+  | side teeth / plug recesses | 0.25 (TOOTH_CLR) | 0.071 / 0.241 / 0.302 | |
+  | catch / carrier pocket | 0.2 | 0.198 / 0.199 / 0.200 | |
+  | catch / wing notch | 0.2 | 0.144 / 0.199 / 0.407 | see B3 (short notch wall) |
+  | button cap / collar bore | 12 in 12.6 lip | 0.213 / 0.263 / 0.625 | flange snaps past the lip 0.1 |
+  | tell sleeve / collar | snap | 0.0 / 0.056 / 0.126 | snap contact |
+  | tell sleeve / button | 12.4 / 12 | 0.089 / 0.172 / 0.486 | |
+  | release shaft / bore | 0.2 (SH_BORE 1.95 - 1.75) | 0.157 / 0.183 / 0.198 | |
+  | release arm / carrier cavity | 0.25 | 0.075 / 0.207 / 0.458 | |
+  | arm tip sphere / button jaws | 0.15 x / 0.2 y | 0.066 / 0.242 / 0.572 | |
+  | release arm / shaft (keyed) | key | 0.074 / 0.096 / 0.365 | |
+  | rear key plug / carrier | crush ribs -0.075 (KEY_C 0.1) | contact (overlap 0.075 deliberate) / 0.15 / 0.203 | |
+  | catch spring / pocket | 0.25 (SPR_R 3.25) | contact (end coil seated) / 0.244 / 0.284 | |
+  | return spring / pocket | 0.25 | contact (on its peg) / 0.10 / 0.249 | |
+  | M5 nuts / pockets | crush ribs -0.15 | contact (crush ribs, 0.44 mm3 deliberate) | |
+  | M5x20 / holes | 0.25 (M5_CLEAR 5.5) | 0.244 / 0.245 / 0.245 | |
+  | carbon pin / bore | 0.15 (TPIN_R 1.15) | 0.147 / 0.147 / 0.147 | epoxied |
+  | tenon / depth piece socket | 0.3 (JGAP), steps 0.1 | 0.10 / 0.10 / 0.20 | |
+  | dovetail rail / pad groove | 0.15 (DV_CL) | -0.049 / -0.019 / 0.10 | the known 0.07 contact sheet (lane 10) |
+  | clip ring / pad | barb -0.4 | -0.517 / -0.044 / 0.15 | barb snap (deliberate 27.7 mm3) |
 - [ ] F4 BOM: printed parts with material, springs (one listing), M5×20 ×2 + nuts, carbon pins, epoxy. Flag which items are bought (owner adds to the cart; we never do) and which are from stock (screws).  
-  **OPEN** -- BOM to add: dry PTFE (decision 1).
+  **PASS** -- BOM_r5c.md (lane 14): printed parts with material/colour and qty per carrier / side / full kit (8 carriers);
+  one spring type OD 6 x 0.6 x 16, 3 per carrier (BOUGHT); M5x20 DIN 7991 x 2 + 2 nuts per carrier (STOCK), tenon M5x12 + nut and pad
+  M5x10 + nut (STOCK); carbon Ø2 x 22, 4 per carrier (BOUGHT rod); high-Tg epoxy (BOUGHT unless in stock); dry PTFE spray (BOUGHT);
+  coupon + gauge listed. Bought vs stock flagged per line; the owner's cart was NOT read by this lane (check it before adding).
 - [ ] F5 Rod cutting gauge updated for every carbon length; STL + PNG regenerated.  
-  **OPEN** -- rod gauge not regenerated (carbon pins now 22).
+  **PASS** -- lane 14: models/seating/headrest/generator/rod_cutting_gauge.py SIDEPAD_PIN2_L 29 -> 22 (the only side-pad carbon,
+  FS PIN_L), base STL + PNG regenerated (headrest/stl/tools/rod_cutting_gauge_base.stl, headrest/review/rod_cutting_gauge.png; slot
+  'SP-2 22' at x 25.3..40.2, rod overlap 0.0001 mm3; log cad/l14/gauge_pin22.log); the lid is unchanged; headrest README updated.
 - [x] F6 STLs of every part, exported per part number.  
   **PASS** -- STLs of every part of the review setting (53, cad/stl, METRES) + the 8 carriers with their pins (cad/stl/carriers).
 - [ ] F7 Docs: ROUND5_PLAN (5c section, items tagged AGREED/RECOMMENDED/OPEN), README, REVIEW, PRINT_GUIDE.  
   **OPEN** -- docs not updated by this CAD lane.
 - [ ] F8 Clash check over the full settings matrix (§5.1: 2 arms × LOW/HIGH × 2 screw × 4 depths × 5 angles, both sides), kit vs kit and kit vs the real chair: 0 interference, except the deliberate crush ribs (listed).  
-  **OPEN** -- full settings matrix not run; the review setting: 0 non-deliberate overlaps (options/interfere_l13_1062.json).
+  **PARTIAL (local part PASS; the full matrix OPEN)** -- lane 14, cad/l14/f8_local.py: the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c
+  (cad/stl/carriers) against every chair part of their side + the centre parts (mv 106226a5 export) and their own carbon pins:
+  0 non-deliberate overlaps (carrier x own wing 0.024-0.025 mm3 = the known plug-relief residue; x arm rest / base / mid / top back
+  0.000; pins x carrier material 0.0000), |x| max 164.50 on all 8 (cad/l14/f8_local.log). The depth pieces D0-D3 x tilts x pad
+  positions exist only in Onshape (the kit's 'Check every setting' modes L01/L23/R01/R23, 80 settings each); they were NOT run (each
+  is a > 15 min regen and the REST insert times out at ~110 s) = OPEN; the review setting: 0 non-deliberate (interfere_l13_1062).
 - [ ] F9 Builds with no warnings; no silent fallbacks (every failed fillet reported); smooth single lofts.  
   **DEVIATION** -- kit builds with one named warning ('tenon end round'); the lofted lip ring and its warning are gone; HI carrier set: the nose-round warnings above.
 - [x] F10 Onshape version "r5c X" on branch sidepads-r5c-x only. Main and sidepads-v1 untouched (apart from the approved snapshot version).  
