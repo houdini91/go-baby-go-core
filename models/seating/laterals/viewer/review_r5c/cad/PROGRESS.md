@@ -1019,3 +1019,13 @@ OPEN: carriers tab right set; D1 HI nose rounds; B3 re-run; D2, D7, D9, E2, F2/F
 Scratch elements SCRATCH lane13 (Feature Studio + Part Studio): DELETED (REST 200 x2); after it Part Studio 1 = 53 parts, 2 specs. Tab closed, loopback server :4413 stopped. The local carrier+bands mesh is <scratchpad>/l13/carrier_bands_0.15.stl.
 Gotchas: (a) POST /features blocks until the regen ends; on a fresh duplicate it times out (500) but may still apply -> read
 the list before retrying; (b) GET /partstudios/.../features stayed 429 all session; (c) a CAR_R insert next to CAR_L gave 409.
+
+## Session 15 (CAD lane 14) 2026-11-24 -- close the OPEN acceptance items
+Lane 14 started (base 049e858, Part Studio 1 mv 106226a5). Order (lane 14 brief): (1) HI carrier nose rounds R1.5 (scratch first,
+then FS1; PS1 53 parts / 2 specs); (2) right carrier set into the carriers tab (one retry, else its own tab 'Side pads r5c X -
+carriers right (4)'); (3) list stray scratch/test tabs (no delete); (4) B3 strength on as-built dims; (5) F2b print audit on
+STLs per print orientation; (6) F3b tolerance table; (7) F3 coupon part (feature option); (8) F4 BOM; (9) F5 rod gauge + F1
+hidden-face part numbers; (10) F8 settings-matrix clash locally; (11) ACCEPTANCE.md.
+HARD RULE: experiments only in 'SCRATCH lane14' Feature Studio + Part Studio (deleted at the end); FS1 only gets code that built
+in scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
+- started; progress section written first.
