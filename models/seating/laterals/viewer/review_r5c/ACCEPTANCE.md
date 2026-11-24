@@ -4,6 +4,12 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 14 (2026-11-24, Part Studio 1 mv 94c222af59dcf4c1a14d4146, FS git 73e0d65)
+Lane 14 closed: D1 (HI nose rounds), B3 (as-built strength table: FAIL at the catch notch, see B3), F1 (catch engraved), F2/F2b
+(orientations + audit, roof/tooth fixed), F3 (coupon option), F3b (fits table), F4 (BOM_r5c.md), F5 (gauge), F8 (local part), E1
+(right carrier set in its own tab). New DEVIATION/FAIL for the owner: B3 wing dent at the catch notch 1.0 x first-gives (bar 1.3).
+Still OPEN: D2, D7, D9, E2, F7, F8 (full Onshape matrix), F11, G1, G3, B4 (note only).
+
 ## Status at lane 13 (2026-11-24, Part Studio 1 mv 106226a554acebdade629355)
 Each line is marked PASS / DEVIATION / OPEN with its evidence (paths relative to review_r5c/; logs carry their command).
 DEVIATIONS for the owner: A3 bulge start; C2 press 17.9 N @ mu 0.3 (PTFE + coupon); D1 HI carrier nose rounds; D5 roof 5.74;
@@ -128,9 +134,29 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   shaft on its paddle flat; release arm and rear key plug flat on their front faces; tell sleeve flat ring; depth piece joint end
   down and pad child side down (as r5b, supports as r5b); clip ring on its bottom end.
 - [ ] F2b Print audit per part in its print orientation: every downward-facing surface ≥ 45° from horizontal or a teardrop/pointed roof (socket roof, side-teeth undersides, cam-boss undersides, catch-notch roof, pin holes, spring pockets, rod bore, button channel), bridges ≤ 11 mm, no internal support needed anywhere it can't be removed. Report the worst angle per part.  
-  **OPEN** -- per-part print audit: only the wing's check-run values (session 5).
+  **PASS with one -0.3 deg residual (wing roof) / supports outside only** -- lane 14, cad/l14/print_audit.py on the STLs in each
+  part's print orientation (F2): faces facing down at < 45 deg from horizontal, grouped; bed edges, strips <= 1 wide, bridges <= 11
+  and >= 35 deg bands <= 3 wide (tessellation of a 45 deg roof) separated from regions that need support, which are split into
+  to-bed (removable) / on-part / INTERNAL (enclosed). Logs: cad/l14/print_audit_1062.log (all parts + the 8 carriers),
+  print_audit_94c2.log (after the fix). Worst angle per part (raw / of the regions needing support):
+  carrier (all 8, upright): INTERNAL 0 mm2, bridges max 10.57, supports only outside (plug floor arch, collar underside, arm,
+  tenon: 750-1310 mm2), 98 mm2 'on part' inside the M5 countersinks (arch <= 9.2 wide, open to the outside);
+  wing socket (upright): FIXED in CAD (FS 73e0d65, cad/l14/patch_roof.py): the teardrop roof flanks were 45 deg in the S frame =
+  43.2 (child side) / 46.6 deg in the world (the blade's lean); now 44.7 / 44.7 (area-weighted median, export 94c2; the residual
+  -0.3 is the t'-lean LT, not compensated); the child-side tooth underside 43.1 -> 45.0; the ridge R2 top is a <= 2.8 strip; the
+  arch t' -14.3..-8.3 is a 6 mm bridge along t'; outside the socket the bulge's outboard underside needs support (484 mm2, 31 deg,
+  external); button / catch / release shaft / release arm / rear key plug / tell sleeve / clip ring: 0 support, bridges <= 5.9;
+  depth piece and pad: as r5b (supports on the hidden side: 391 / 5942 mm2; unchanged parts, E3).
 - [ ] F3 Test coupon part: a socket slice + plug end, with the catch, springs and tooth, to tune 0.25/0.35 and the click before the full wing. Include a clearance ladder (plug at 0.25 / 0.35 / 0.45 per side) and label each step.  
-  **OPEN** -- coupon not modelled. COUPON VARIABLES now: band clearance BAND13 (ladder 0.10 / 0.15 / 0.25) and the plug clearance 0.25 / 0.35 / 0.45; the coupon must also measure the press force and the wobble.
+  **PASS (CAD)** -- lane 14: kit feature option 'Check every setting...' = 'Test coupon (F3): socket slice + plug end + clearance
+  ladder' (XCheck.COUPON, FS 73e0d65, cad/l14/patch_coupon.py), built in scratch: 17 parts, moved +150 in x: socket slice
+  GBG-SP-CPN-W-r5c (the built left wing cropped round the whole socket: mouth, throat, teeth, cam bosses, catch notch, pin holes;
+  78 885 mm3), plug end GBG-SP-CPN-P-r5c (the L-L-LO carrier cut back to the collar, 63 707 mm3) with its own button, tell sleeve,
+  release shaft + arm, catch, rear key plug and the 3 springs (real geometry: click, press force with / without PTFE, wobble);
+  ladder: 6 gauges 12 long, sheared like the socket so they enter the real throat: plug section at 0.25 / 0.35 / 0.45 per side
+  (w 17.2 / 17.0 / 16.8) and the throat bands' d' flats at 0.10 / 0.15 / 0.25 per side (w 17.3 / 17.2 / 17.0), each engraved on
+  its front face ('P0.25' ... 'B0.25'); the pieces engraved 'CPN-P r5c' / 'CPN-W r5c'. Message: only the vestigial 'tenon end
+  round' (the tenon is cut off). Not exported to STL yet (the option is not instanced in a Part Studio).
 - [ ] F3b Tolerance table: every sliding or press fit (plug/socket, lip, catch/pocket, button/bore, rod/bore, springs/pockets, nut pockets, crush ribs, cap fits) with its nominal clearance or interference, and the as-built value measured in CAD.  
   **PASS (table)** -- lane 14, cad/l14/fits.py on the mv 106226a5 STLs (left side, seated pose): points on A's surface within 1 mm
   of B, gap = distance to B (min / p10 / median, mm); logs cad/l14/fits_1062.log + fits_1062_plug.log. Overlaps (interference fits)
@@ -185,7 +211,8 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   positions exist only in Onshape (the kit's 'Check every setting' modes L01/L23/R01/R23, 80 settings each); they were NOT run (each
   is a > 15 min regen and the REST insert times out at ~110 s) = OPEN; the review setting: 0 non-deliberate (interfere_l13_1062).
 - [ ] F9 Builds with no warnings; no silent fallbacks (every failed fillet reported); smooth single lofts.  
-  **DEVIATION** -- kit builds with one named warning ('tenon end round'); the lofted lip ring and its warning are gone; HI carrier set: the nose-round warnings above.
+  **DEVIATION (one named warning)** -- kit builds with only 'tenon end round' (hidden in the depth piece; both sides); wing INFO;
+  the HI carriers' nose-round warnings are gone (lane 14, D1); the coupon option repeats the vestigial 'tenon end round'.
 - [x] F10 Onshape version "r5c X" on branch sidepads-r5c-x only. Main and sidepads-v1 untouched (apart from the approved snapshot version).  
   **PASS** -- all work on branch sidepads-r5c-x; Main / sidepads-v1 untouched.
 - [ ] F11 Test plan carried forward: load test 600 N / 300 N at 60 °C, latch coupon (press, insert, pull-out ≥ 600 N, 200 cycles, wobble ≤ 0.5 at 60 mm), spring rate on a kitchen scale.  
