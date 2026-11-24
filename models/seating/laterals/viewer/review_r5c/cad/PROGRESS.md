@@ -484,3 +484,12 @@ Carriers (lead 4): not started.
 - Measured from the STLs (mm): button x 153.0..164.1, z 212.2..256.4; carrier L x 113.1..164.5; rod x 138.2..159.7;
   carbon pins x 115.1..144.1 (y 32.5..43.5, z 173..193) -> candidate for the 'pipe out of the arm': check pins vs the
   carrier/depth surfaces locally.
+
+## Session 9 (CAD lane 8) 2026-11-24 -- interferences (not collar/pod/button placement), press force
+- Local clash (STL export 43a901a2, manifold3d, left side; right side mirrors): carrier x rod 100.6 (rod ran through the collar
+  t' -21.3..-13.1), carrier x depth 43.6 (arm-root R1.5 fillet round the tenon root, 1.6 into the depth piece), wing x M5
+  head 1.1 / 1.8, button x sleeve 6.1 (the STEM runs through the sleeve's bottom end, not the cap), wing x catch 0.64 (catch
+  bearing-edge corner in the notch floor round, R~2.2 fitted), wing x return springs 0.30 (wall at t' 10.29, spring to 10.33).
+- e584051 pushed (200, no notices): pinFace from the countersink cone (rays at r 3.2, axial -> d'), return springs end at the
+  raycast wall - 0.02, catch 1.1 x 45 chamfer on the bearing face's bottom edge, rod bore rb to t' CATCH[2], sleeve split
+  moved to the stem slot (stem +-2.5 + 0.3), arm-root round skips the tenon edges, CATCH_SPR_L 14.5 -> 14.7 (1.53 N at rest).
