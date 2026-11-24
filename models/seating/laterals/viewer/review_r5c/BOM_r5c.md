@@ -1,0 +1,48 @@
+# Side pads r5c X: bill of materials (ACCEPTANCE F4)
+
+Source: Part Studio 1 (branch sidepads-r5c-x, mv 106226a554acebdade629355) part names = the part numbers below; the 8 carriers
+from the carrier-set build (lane 13). Quantities per CARRIER, per SIDE as fitted (one carrier + one depth piece + one pad),
+and for the FULL KIT (both sides, all 4 carriers per side: S/L arm x LOW/HIGH, which the 6 heights need).
+
+**Bought / stock flags.** BOUGHT = the owner adds it to the cart (we never order, and this lane did not read the cart: check it
+for items already there before adding). STOCK = from the home stock (screws and nuts are never put on a shopping list).
+
+## Printed parts (PETG, Bambu P1S; orientations: cad/l14/print_audit.md)
+
+| Part no. | Part | Material / colour | Per carrier | Per side fitted | Full kit |
+|---|---|---|---|---|---|
+| GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c | Carrier (plug + collar + pod + arm + tenon) | PETG, chair colour | 1 | 1 | 8 (4 per side) |
+| GBG-SP-BT-r5c | Button B (12 x 24 stadium, scoop, jaws) | PETG, chair colour | 1 | 1 | 8 |
+| GBG-SP-TS-r5c | Tell sleeve | PETG, orange | 1 | 1 | 8 |
+| GBG-SP-RD-r5c | Release shaft | PETG | 1 | 1 | 8 |
+| GBG-SP-RA-r5c | Release arm (tip sphere in the button jaws) | PETG | 1 | 1 | 8 |
+| GBG-SP-RK-r5c | Rear key plug (crush ribs) | PETG | 1 | 1 | 8 |
+| GBG-SP-CT-r5c | Catch | PETG | 1 | 1 | 8 |
+| GBG-SP-PC-r5c | Pin cap (flush cap for a static-pin hole, fitted when the pin is not used) | PETG, chair colour | 0 or 2 | 0 or 2 | 0-16 |
+| GBG-SP-DP-Dn-Tm-r5c | Depth piece D0-D3, tilt T0 / 8 / 15 (A/B) | PETG | - | 1 | 2 per depth and tilt used |
+| GBG-SP-PD-r5c | Pad shell | PETG | - | 1 | 2 |
+| GBG-SP-RG-r5c | Clip ring (barb snap) | PETG | - | 1 | 2 |
+| GBG-SP-WG-{L,R}-r5c | Wing reprint with the X socket (the chair's wing) | PETG, chair colour | - | 1 | 2 |
+| GBG-SP-CPN-r5c (tool) | Test coupon: socket slice + plug end + clearance ladder (F3) | PETG | - | - | 1 set |
+| GBG-SP-GA-r5 (tool) | Rod cutting gauge v2 (Ø2 lane SP-2 22) | PETG | - | - | 1 (shared with the headrest / pommel) |
+
+## Bought and stock items
+
+| Part no. | Item | Per carrier | Per side fitted | Full kit | Source |
+|---|---|---|---|---|---|
+| GBG-SP-SP-r5c | Compression spring OD 6 x wire 0.6 x free length 16 (k ~1.18 N/mm), the ONE spring type: 1 catch + 2 returns | 3 | 3 | 24 | BOUGHT |
+| GBG-SP-CF2-r5c | Carbon rod Ø2, cut to 22 (13 in the tenon, 9 in the arm), cut in the gauge's Ø2 lane | 4 | 4 | 32 (8 m of Ø2 rod covers it: 32 x 22 = 704 mm + kerf) | BOUGHT (Ø2 carbon rod) |
+| GBG-SP-HW-M5x20K | Static pin M5 x 20 DIN 7991 countersunk (optional; else the flush caps) | 2 | 2 | 16 | STOCK |
+| GBG-SP-HW-M5N | M5 nut (static pins; captive in the plug, crush ribs) | 2 | 2 | 16 | STOCK |
+| GBG-SP-HW-M5x12C | Tenon screw M5 x 12 countersunk + M5 nut (joint lock) | - | 1 + 1 | 2 + 2 | STOCK |
+| GBG-SP-HW-M5x10B | Pad screw M5 x 10 button head (ISO 7380) + M5 nut | - | 1 + 1 | 2 + 2 | STOCK |
+| GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
+| GBG-SP-PT-r5c | Dry PTFE spray (dry-film lubricant): on the release ball, the shaft journals and the catch faces (lead's decision 1: press 17.9 N at mu 0.3 without it) | a light coat | - | 1 can | BOUGHT |
+| GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | as the r5b cushion |
+| GBG-SP-CV-r5c | Neoprene 3 mm cover (no sew) | - | 1 | 2 | as the r5b cushion |
+
+Notes
+- Per carrier the parts are captive (button on the release arm, shaft from the rear + rear key plug); build a carrier complete.
+- The springs are the same type everywhere (owner rule): 3 per carrier; no second spring size in the kit.
+- Screws and nuts are all M5 from stock; the screw tips end inside the nuts (C4).
+- The coupon (F3) uses 3 more springs and no screws.

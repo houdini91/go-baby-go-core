@@ -1,0 +1,114 @@
+[
+ {
+  "fit": "plug side / socket wall, throat band (t' -11..-6.5)",
+  "nominal": "band 0.15 (BAND13)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 1708,
+   "min": 0.151,
+   "p10": 0.195,
+   "p50": 0.216,
+   "watertight": false
+  },
+  "note": "d' bearing band"
+ },
+ {
+  "fit": "plug side / socket wall, back band (t' 2..6)",
+  "nominal": "band 0.15 (BAND13; 0.15 at the wall's closest point)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 323,
+   "min": 0.361,
+   "p10": 0.365,
+   "p50": 0.639,
+   "watertight": false
+  },
+  "note": "d' bearing band (z 228-246: clear of the pins and the cam bosses)"
+ },
+ {
+  "fit": "plug side / socket wall, between bands (t' -6..1)",
+  "nominal": "0.35 (XCLR)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 1105,
+   "min": 0.0,
+   "p10": 0.349,
+   "p50": 0.35,
+   "watertight": false
+  },
+  "note": "z 229-258: clear of the M5 pins (t' -3.2, z 222 / 266)"
+ },
+ {
+  "fit": "plug top / socket roof",
+  "nominal": "0.35 (XCLR)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 882,
+   "min": 0.096,
+   "p10": 0.299,
+   "p50": 0.471,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "plug floor / socket floor",
+  "nominal": "0.35 (XCLR)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 55,
+   "min": 0.559,
+   "p10": 0.638,
+   "p50": 0.832,
+   "watertight": false
+  },
+  "note": "t' < 1: clear of the catch notch"
+ },
+ {
+  "fit": "cam boss / plug groove",
+  "nominal": "0.25 (BOSS_CLR)",
+  "a": "left_wing.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 127,
+   "min": 0.007,
+   "p10": 0.239,
+   "p50": 0.52,
+   "watertight": false
+  },
+  "note": "seated pose"
+ },
+ {
+  "fit": "side teeth / plug recesses",
+  "nominal": "0.25 (TOOTH_CLR)",
+  "a": "left_wing.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 399,
+   "min": 0.071,
+   "p10": 0.241,
+   "p50": 0.302,
+   "watertight": false
+  },
+  "note": "seated pose"
+ },
+ {
+  "fit": "rear key plug / carrier",
+  "nominal": "crush ribs -0.075 (KEY_C 0.1)",
+  "a": "GBG-SP-RK-r5c rear key plug.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 39281,
+   "min": 0.0,
+   "p10": 0.15,
+   "p50": 0.203,
+   "watertight": false
+  },
+  "note": ""
+ }
+]
