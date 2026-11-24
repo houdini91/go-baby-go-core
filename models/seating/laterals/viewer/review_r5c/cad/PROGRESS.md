@@ -437,3 +437,15 @@ Old tabs on this branch renamed '(r5, outdated) ...' (assembly, all parts, kit p
   found no faces (cut order); fixed. Kit currently FAILS at the shifted-copies fallback (BOOLEAN_INVALID) after the wing changed.
 - Appearances: button + tell sleeve orange (1.0, 0.42, 0.16); printed kit (carrier, rod, catch, depth, pad, ring, caps)
   light blue-grey (0.70, 0.76, 0.84); hardware steel grey; springs grey; carbon pins near-black; foam/cover reference colours.
+- Clearance: 3 exact routes tried and FAILED (anti-spin stop): (1) offset all faces of a collar-box crop of the wing,
+  (2) cut with the box crop then opOffsetFace(-0.25) on the collar faces it left = DIRECT_EDIT_OFFSET_FACE_FAILED,
+  (3) shifted copies subtracted one by one = BOOLEAN_INVALID. Kit back to the lane-6 build (5 shifted copies, united).
+  Failure reasons now recorded in gbgStage ("gw route cf failed: ..."). NEXT idea: rebuild the collar itself as one loft
+  whose inner face is the socket-mouth stadium + lip envelope + 0.25 (no boolean with the wing at all).
+- REST evaluate with ops (pairwise intersections) times out server-side (500 after ~5 min) -> clash pass moved INTO the
+  kit feature (CLASH_REPORT const, this setting only) -> variable gbgClash.
+- evCollision (REST, no ops) INTERFERE pairs, review setting (both sides alike): wing x carrier, wing x catch, wing x return
+  springs 1/2, wing x M5 screws z222/z266; carrier x rod, x springs (peg screw-on = deliberate), x M5 nuts (crush ribs =
+  deliberate), x depth piece; button x tell sleeve. Carbon pins / foam / cover / pad: no interference listed.
+- Found + fixed: rod t' -26.2..-23.3 ran through solid collar (plug channel started at PLUG_T0-1, button foot channel ended
+  at -26.2) -> Ø4.4 bore added through the collar front.
