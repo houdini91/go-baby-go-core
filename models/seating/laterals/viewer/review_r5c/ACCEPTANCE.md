@@ -4,6 +4,14 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 15 (2026-11-25, Part Studio 1 mv ca99a695999c5664dc73a3b2, FS git d7b253e = ROOF_ANG 46)
+Lane 15 closed: D7 (PASS), D9 (status recorded), F2b (roof main flanks 46.0), F3 (coupon STLs), F6 (+ coupon + caps), F7 (docs),
+F11 (test plan in ROUND5_PLAN 5c tests), A8 / interfere re-run on ca99. ASSEMBLY READY (workspace mv 02193129c178b5e6c1bf3bdf).
+New findings for the lead / owner: B3 the lead's notch fix cannot reach the bar with the 3.36 release lift (numbers in B3);
+A5 release clearance at the catch's ends (lifted catch x wing 14-16 mm3 during the rotate-back); E2 D0 depth piece nut pockets
+0.05 from the tenon-tip step (FAIL; D1 12.05); D2 the collar closes on the wing's front face during the last ~5 deg (pinch zone).
+Still OPEN: B3, B4 (note), C2 insert force, E2 (D0), F8 full matrix, G1, G3; G2 partial.
+
 ## Status at lane 14 (2026-11-24, Part Studio 1 mv 94c222af59dcf4c1a14d4146, FS git 73e0d65)
 Lane 14 closed: D1 (HI nose rounds), B3 (as-built strength table: FAIL at the catch notch, see B3), F1 (catch engraved), F2/F2b
 (orientations + audit, roof/tooth fixed), F3 (coupon option), F3b (fits table), F4 (BOM_r5c.md), F5 (gauge), F8 (local part), E1
@@ -26,13 +34,20 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [x] A4 Connect is one motion: push in from the front, the cam bosses/grooves turn it 15 deg, the last 9 deg as a pure rotation (no push at the end, so the side teeth seat square), an audible click, and the tell sleeve hides.  
   **PASS (wording updated)** -- straight push at -15 deg, push + turn to -9 deg, then the last 9 deg as a PURE ROTATION about the pitch axis (PIV t' -15.27, z 304) with NO push at the end, so the side teeth seat square; catch click; tell sleeve hides (FS PHI0 -15 / PHI_ROT -9 / S_CAM 12).
 - [x] A5 Release: press the r5b button, the return springs turn it back and nudge it 3 mm, pull it out. It never drops on its own.  
-  **PASS** -- press 11.0 N @ mu 0.2 (cad/l12/press_ball.log); return springs lift 3.28 mm > 3.08 needed, return 0.69 N @ mu 0.3 (same log); the catch holds it until pressed.
+  **PASS** -- press 11.0 N @ mu 0.2 (cad/l12/press_ball.log); return springs lift 3.28 mm > 3.08 needed, return 0.69 N @ mu 0.3 (same log); the catch holds it until pressed.  
+  **+ OPEN (lane 15): release clearance at the catch's ENDS.** cad/l15/release_sweep.py (catch lifted along the world z, plug
+  withdrawn along the FS poses in reverse): lifted 3.28 -> 15.9 mm3 of catch x wing, 3.36 -> 13.9 mm3, from phi -1.25 deg on, at
+  the catch's two d' ends (its bottom is flat, the plug floor is a stadium arc, so the lifted catch still sits up to ~1.6 below
+  the plug floor there and meets the socket floor up to ~1.4 deep); controls: lift 0 -> 210 mm3, lift 5 -> 0.07 (seated only),
+  lift 6 -> 0 (cad/l15/release_sweep_94c2.log, release_roof_ca99.log). Release then relies on the floor camming the catch up
+  further (only its 1.1 front chamfer helps). ROUND5_PLAN 5c.11; coupon test 5c.T7.
 - [x] A6 Internal guides: the throat centres the plug and the cams steer it, so blind one-hand connect works.  
   **PASS** -- throat centres the plug (0.35/side, now 0.15 on the d' bearing bands), cam grooves steer it (FS sweptPoly grooves).
 - [x] A7 Pull-out is carried plastic-on-plastic by the two side teeth on the socket walls (they replaced the inverted ceiling tooth and the beak; lead's decision 2026-11-22). The steel catch only stops the rotate-back.  
   **PASS (wording updated)** -- pull-out is carried plastic-on-plastic by the TWO SIDE TEETH on the socket walls (they replaced the ceiling tooth / beak; xs_strength.py: teeth 3.29-3.33 x the 348 N fuse); the steel catch only stops the rotate-back.
 - [x] A8 Swept insertion check: the plug posed along its whole path (straight push + 15° cam turn) has 0 overlap with the wing at every pose.  
-  **PASS** -- carrier (with the lane-13 bands) swept over 91 FS poses (straight push sh 60->12, push+rotate, pure rotation) x wing: max 0.029 mm3 = the 0.025 seated residue (cad/l13/final_bands_70b4.log); bands grown 0.15: <= 1e-5 mm3.
+  **PASS** -- carrier (with the lane-13 bands) swept over 91 FS poses (straight push sh 60->12, push+rotate, pure rotation) x wing: max 0.029 mm3 = the 0.025 seated residue (cad/l13/final_bands_70b4.log); bands grown 0.15: <= 1e-5 mm3. Lane 15 re-run on the ca99 export (the as-built carrier
+  with its bands x the 46-deg-roof wing, 109 poses): max 0.0285 mm3 at the seated pose (cad/l15/release_roof_ca99.log).
 
 ## B. Strength (owner: "lets do your recommendation")
 - [x] B1 The arm stays 22 × 31. The tenon keeps its 4 × Ø2 × 29 carbon pins as the fuse. No prongs, no arm tube.  
@@ -58,7 +73,26 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   Cause and fix options (lead / owner): the catch engages a short, sloped notch wall, so the plug rotates further before the catch
   takes load and the notch wall dents first. Options: (a) cut the notch's front wall vertical over the full 3.0 drop (a flat, not
   the curved floor) with a small top round (internal, unreachable), (b) a deeper catch (needs more release lift: press force),
-  (c) measure on the F3 coupon first. NOT changed by lane 14.
+  (c) measure on the F3 coupon first. NOT changed by lane 14.  
+  **Lane 15 (lead's decision: option (a), the notch's front wall vertical over the full 3.0): NOT BUILT -- it cannot reach the
+  bar as specified; for the lead / owner.** Measured on the 94c2 STLs (S frame, left side): cad/l15/notch_sec_94c2.png (sections),
+  floor_env_94c2.log (the socket floor in front of the notch already sits on the carrier's swept floor - 0.25: the plug's floor
+  dips ~0.6-1.3 during the last 9 deg), release_sweep_94c2.log (above), notch_limit_94c2.log (the tallest vertical front wall the
+  insertion sweep (-0.25) and the release path of the lifted catch (-0.2) allow, per d', and the bearing height it gives):
+  | lip round | catch | lift | mean vertical bearing (of 3.0) |
+  |---|---|---|---|
+  | R1.5 (the lip is finger-reachable with the kit off: 16 mm inside the open 17 x 90 mouth) | as built (1.1 tip chamfer) | 3.36 | 0.02 |
+  | R1.5 | no tip chamfer | 3.36 | 0.60 (short flat bottom: 0.91) |
+  | R0.5 (internal) | as built | 3.36 | 0.66 |
+  | R0.5 | no tip chamfer, short flat bottom | 3.36 | 2.08 |
+  The as-built 1.6 comes from wing material at the catch's ends that the lifted catch runs into on release (A5). Strength at
+  those heights (cad/l15/xb15_strength.py / .log, xb_strength method + 3 cases): catch h 3.0 -> wing 1.68 corner / 1.36 lean
+  (PASS); 2.6 -> 1.50 / 1.21; 2.3 -> 1.36 / 1.10; so >= 1.3 in both cases needs ~2.85 of vertical bearing. Bound: bearing <=
+  lift - clearance - lip radius - the catch's descent during the rotate-back -> the full 3.0 with an R1.5 lip needs ~4.8 of lift
+  (button stroke / press force), or a stop that is not limited by the release path. Catch part stays >= 2.0 x in every case
+  (3.84-8.09). Options for the lead: (1) more lift (press force goes up); (2) accept an internal R0.5 lip + a catch with no tip
+  chamfer and a short flat bottom (~2.1: corner ~1.25, lean ~1.05: still short); (3) test the notch on the coupon (5c.T8) before
+  changing the release. ROUND5_PLAN 5c.10.
 - [ ] B4 Arm-tube fallback (only if the load test needs it): optional, inserted post-print through a slot, crush-rib retained, can't escape, no open unfinished hole. Not modelled now; a note in the docs.  
   **OPEN** -- note only, not modelled (as planned).
 
@@ -66,6 +100,7 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [x] C1 The r5b button B: 12 x 24 stadium, square push, thumb scoop, chair colour, orange ring only when NOT latched, flush = latched. It sits flush in the collar's flat parent face (one clean face), on the collar pod (t' -27.5, z 244), parent side.  
   **PASS** -- button B (r5b 12 x 24 stadium, square push, scoop, orange ring only when unlatched) sits FLUSH in the collar's flat parent face: that face is ONE region, 1478 mm2, x max 164.50 (cad/l13/parentface_1062.log); captive on the release arm (pull-off 59 / 50 N, cad/l11/pulloff_jaw.log). Pod at t' -27.5, z 244.
 - [x] C2 Press 8–12 N, insert ≤ 25 N (computed). Squeeze reaction surface opposite the thumb.  
+  (lane 15: insert <= 25 N still not recomputed; it is coupon test 5c.T6.)
   **PASS (mu 0.2) + DEVIATION (mu 0.3)** -- press 11.0 N @ mu 0.2 (<= 12); 17.9 N @ mu 0.3 -> DEVIATION, mitigation dry PTFE on the ball, journals and catch faces (BOM + print guide), the coupon measures the real force. Contact 96-113 MPa (Hertz) -> a 0.2 mm flat, 11-16 um, then shakedown (cad/l12/press_ball.log). Insert <= 25 N: OPEN (not recomputed after lane 9).
 - [x] C3 ONE spring type ×3 (OD 6 × 0.6, free 16): 1× catch, 2× return. No other spring sizes anywhere in the kit.  
   **PASS** -- one spring type x 3 (OD 6 x 0.6, free 16): catch + 2 returns (FS SPR; parts list in the export).
@@ -84,7 +119,13 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   L-LO) is unchanged: only 'tenon end round' (hidden in the depth piece). CONFIRMED in Onshape with FS1 (mv 94c222af): both
   carrier tabs, all 8 carriers, message = only 'tenon end round' (S-HI collar R2 + arm root R2, L-HI collar R2.5 + arm root R1.5).
 - [ ] D2 No pinch points: check the finger gap at the mouth lip during the 15° turn and at the button/pod while pressing.  
-  **OPEN** -- finger gap at the mouth lip during the 15 deg turn and at the pod while pressing: not measured this round.
+  **DEVIATION / OPEN for the owner (lane 15, cad/l15/d2_pinch.py, d2_pinch_94c2.log + d2_pinch1_94c2.log)** -- (1) mouth lip:
+  the collar back (carrier faces in front of the wing face that face it, ~1850 mm2) vs the wing over the connect poses: at the
+  straight push (sh 12) the nearest is 12.2 mm; during push + turn and the last 9 deg it closes to 0.29 (seated); ~1250 mm2 of
+  the collar back goes from >= 5 mm to < 5 mm, mostly in the last 2-5 deg of the pure rotation -> a closing gap round the mouth
+  (a finger on the wing's front face can be caught; the force is the parent's push). Mitigation in the print guide (hands clear),
+  coupon check 5c.T10. (2) Button: cap-to-collar rim gap 0.23 at rest and over the 1-4 mm stroke (no finger entry: no pinch).
+  (3) Release shaft + release arm: 300 surface points each, 160 ray directions, 0 EXPOSED (fully internal with the kit fitted).
 - [x] D3 Nothing on the child-side face that could affect seating, with or without the kit.  
   **PASS** -- nothing on the child-side face (bulge outboard only; kit on the parent side).
 - [x] D3b The inner (child-side) wing face is identical to the original wing, flowing as before: max deviation ≤ 0.05 mm (mesh distance check, command). The bulge goes outboard only (owner, 2026-11-22).  
@@ -96,15 +137,25 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [x] D4 S1/S2, the teardrop, the hole column and the z186 hole are untouched; web to S1 ≥ 6 mm (measured).  
   **PASS** -- S1 web 11.24, S2 31.4, hole column 61, z186 16.19; untouched-rest 0 mm (session 4/5).
 - [ ] D5 Wing walls around the socket measured (≥ 6 target; any thinner spot named with its value).  
-  **DEVIATION** -- roof 5.74 at d 12.7 t -8 z 302.1 (< 6, the swept cavity top behind the mouth); inner 2.11-2.24 (session 5). Not re-measured after later wing changes.
+  **DEVIATION** -- roof 5.74 at d 12.7 t -8 z 302.1 (< 6, the swept cavity top behind the mouth); inner 2.11-2.24 (session 5). Not re-measured after later wing changes; lane 15's 46-deg roof raises the apex by <= 0.19 (computed: a (1/cos 46 - 1/cos 45)), so the roof spot is ~5.55 (estimate, UNDETERMINED).
 - [x] D6 Kit |x| ≤ 165 in every setting; thumb room to the car wall (x > 160) noted.  
-  **PASS** -- kit |x| max 164.50 on every carrier (cad/l13/carrierset_scr.log) and the review kit (parentface log); button crown <= 165.
-- [ ] D7 Pad top 25–50 mm below the armpit for H1–H6 (z 172–282, 22 mm steps, 2y P5 → 5y P95).  
-  **OPEN** -- not re-checked this round.
+  **PASS** -- kit |x| max 164.50 on every carrier (cad/l13/carrierset_scr.log) and the review kit (parentface log); button crown <= 165.  
+  Lane 15 (lead's decision 2, the HI nose 1.7 fuller toward the child side): within 3 mm in front of the wing face the HI
+  collar's min d' is -5.12 (LO -5.19), the wing's child-side face is at -7.39 -> 2.2 mm outboard, like LO; nothing reaches the
+  child-side zone; |x| 164.50 on all 8 (cad/l15/hi_nose_collar.log, hi_nose.log).
+- [x] D7 Pad top 25–50 mm below the armpit for H1–H6 (z 172–282, 22 mm steps, 2y P5 → 5y P95).  
+  **PASS** -- lane 15, cad/l15/d7_heights.py (round 5 method, ranges.py / ROUND5_PLAN 3.4) on the AS-BUILT carriers: tenon z from
+  the 4 carbon pins of each carrier (L-LO 183, S-LO 205, S-HI 249, L-HI 271, both sides equal); pad centre = tenon -/+ 11, checked
+  on the review pad shell (centre - tenon = -11.05, height 79.9): H1..H6 = 172 / 194 / 216 / 238 / 260 / 282, pad tops 212..322,
+  windows 237-262 ... 347-372, union 237-372 with no gaps (226.7-379.6 with the tilts); 2y P5 240 -> H1, 2y P50 268 -> H2,
+  5y P50 330 -> H5, 5y P95 370 -> H6 (cad/l15/d7_heights.log).
 - [x] D8 Kit-off look: the open mouth looks finished from every angle. There are no moving parts in the wing, so nothing pinches a finger.  
   **PASS (look)** -- kit-off shot cad/l13/review_kitoff_106226a5.jpg: open mouth finished, no moving parts in the wing.
-- [ ] D9 Inner wing support plate (4.12): status recorded.  
-  **OPEN** -- status not recorded in this round.
+- [x] D9 Inner wing support plate (4.12): status recorded.  
+  **PASS (status)** -- the wing feature's 'Remove the modelled wing print supports' (default ON, FS dropSupports: solids < 6 cm3
+  at |x| 95-145, y 40-110, z 255-315) deletes the plates; Part Studio 1 (ca99) has 7 chair bodies (left/right arm rest, base,
+  left/right wing, mid/top back) and no support_* part; the reprinted wing prints upright with its own slicer supports (F2). The
+  owner still confirms per ROUND5_PLAN 4.12 that the original plate is gone from the printed chair.
 
 ## E. Kit carried over from r5/r5b (must still work with X)
 - [x] E1 All 6 heights via 2 arm lengths × LOW/HIGH × 2 pad-screw positions. The carrier set per 5b.1 covers LOW and HIGH with the asymmetric X plug. Name every carrier part.  
@@ -114,7 +165,14 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   (HI: collar R2 / R2.5, arm root R2 / R1.5); 27 parts each; STLs re-exported to cad/stl/carriers (40 files); carbon skin
   1.66 both sides (cad/l14/carbon_skin_car{L,R}94.log); x chair 0 non-deliberate (cad/l14/f8_local_94c2.log).
 - [ ] E2 Depth pieces D0–D3 and tilt feet 0/8/15° unchanged and fitting; D0 at 15° margin ≥ 2.  
-  **OPEN** -- depth pieces / tilt feet unchanged in code; D0 at 15 deg margin not re-measured.
+  **FAIL at D0 / PASS at D1 (lane 15)** -- built in scratch (FS = FS1 ca99 code; kit left, D0, T0 / T8A / T15A / T15B, flush caps;
+  message only 'tenon end round'), measured by cad/l15/e2_depth.py (rays from the tenon tip face through the depth piece to the next
+  cut): tip -> step face gap 0.08 everywhere; WALL in front of the tenon tip: D0 T0 min 0.05 (101 of 600 rays < 2, y 30-37 =
+  the pad-screw NUT POCKETS ending at x 113.0 vs the step at 113.05), T8A 0.05, T15A 0.06, T15B 0.39; D1 T0 (review) 12.05.
+  Fit: depth piece x carrier 0, x carbon pins 0, x caps 0, x pad shell 5.3-5.9 mm3 (the known dovetail contact sheet, as D1)
+  (cad/l15/e2_depth.log). Cause: the r5b/r5c tenon is 15 long (r5: 13), so the tenon tip moved 2 mm toward the pad; at D0 the
+  M5 nut pockets now reach the sleeve end. Options (lead): nut pocket 5.0 -> 4.2 deep + tenon 15 -> 13, or drop D0 (the review
+  setting is D1). ROUND5_PLAN 5c.12. D2/D3 not measured (further from the tip than D1).
 - [x] E3 Pad shell, ±11 pad-screw bosses, M5×10 pad screw from the child side into a pressed nut, dovetail snap stop (5b.4).  
   **PASS** -- pad shell, +-11 bosses, pad screw, snap stop carried over (export; interfere: pad stack contacts only).
 - [x] E4 Clip ring with positive retention, sew-free cushion, cover-wrap groove.  
@@ -138,7 +196,7 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   supports on the bearing face. Wing upright (as the chair). Button on its stadium side; catch on its child-side face; release
   shaft on its paddle flat; release arm and rear key plug flat on their front faces; tell sleeve flat ring; depth piece joint end
   down and pad child side down (as r5b, supports as r5b); clip ring on its bottom end.
-- [ ] F2b Print audit per part in its print orientation: every downward-facing surface ≥ 45° from horizontal or a teardrop/pointed roof (socket roof, side-teeth undersides, cam-boss undersides, catch-notch roof, pin holes, spring pockets, rod bore, button channel), bridges ≤ 11 mm, no internal support needed anywhere it can't be removed. Report the worst angle per part.  
+- [x] F2b Print audit per part in its print orientation: every downward-facing surface ≥ 45° from horizontal or a teardrop/pointed roof (socket roof, side-teeth undersides, cam-boss undersides, catch-notch roof, pin holes, spring pockets, rod bore, button channel), bridges ≤ 11 mm, no internal support needed anywhere it can't be removed. Report the worst angle per part.  
   **PASS with one -0.3 deg residual (wing roof) / supports outside only** -- lane 14, cad/l14/print_audit.py on the STLs in each
   part's print orientation (F2): faces facing down at < 45 deg from horizontal, grouped; bed edges, strips <= 1 wide, bridges <= 11
   and >= 35 deg bands <= 3 wide (tessellation of a 45 deg roof) separated from regions that need support, which are split into
@@ -151,7 +209,13 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   -0.3 is the t'-lean LT, not compensated); the child-side tooth underside 43.1 -> 45.0; the ridge R2 top is a <= 2.8 strip; the
   arch t' -14.3..-8.3 is a 6 mm bridge along t'; outside the socket the bulge's outboard underside needs support (484 mm2, 31 deg,
   external); button / catch / release shaft / release arm / rear key plug / tell sleeve / clip ring: 0 support, bridges <= 5.9;
-  depth piece and pad: as r5b (supports on the hidden side: 391 / 5942 mm2; unchanged parts, E3).
+  depth piece and pad: as r5b (supports on the hidden side: 391 / 5942 mm2; unchanged parts, E3).  
+  **Lane 15: roof flanks FIXED to >= 45.0** -- FS ROOF_ANG 46 (cad/l15/patch_roof46.py: world slope k = tan 46, S slopes
+  k/(1 -/+ LD k)); built in scratch, then FS1 (ca99). cad/l15/roof_main.py (wing faces in the roof zone, |n_d'| 0.55-0.85,
+  'main' = |n_t'| < 0.05): main flanks median 44.94 / 44.98 -> **45.97 / 45.95** (child / parent), area < 45 of the main flanks
+  39 / 41 -> 15 / 8 mm2. What stays < 45 (the strips lane 14 named): the front ramp t' < -5 (15.7 mm2, min 34.4), the rear
+  guide-wedge taper t' > 3 (53.4 mm2, min 37.7; a <= 3.5 mm band), the ridge-round blend (12.8 mm2), other 5.3 mm2
+  (cad/l15/roof_main_94c2_vs_scr15.log, release_roof_ca99.log).
 - [x] F3 Test coupon part: a socket slice + plug end, with the catch, springs and tooth, to tune 0.25/0.35 and the click before the full wing. Include a clearance ladder (plug at 0.25 / 0.35 / 0.45 per side) and label each step.  
   **PASS (CAD)** -- lane 14: kit feature option 'Check every setting...' = 'Test coupon (F3): socket slice + plug end + clearance
   ladder' (XCheck.COUPON, FS 73e0d65, cad/l14/patch_coupon.py), built in scratch: 17 parts, moved +150 in x: socket slice
@@ -161,7 +225,9 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   ladder: 6 gauges 12 long, sheared like the socket so they enter the real throat: plug section at 0.25 / 0.35 / 0.45 per side
   (w 17.2 / 17.0 / 16.8) and the throat bands' d' flats at 0.10 / 0.15 / 0.25 per side (w 17.3 / 17.2 / 17.0), each engraved on
   its front face ('P0.25' ... 'B0.25'); the pieces engraved 'CPN-P r5c' / 'CPN-W r5c'. Message: only the vestigial 'tenon end
-  round' (the tenon is cut off). Not exported to STL yet (the option is not instanced in a Part Studio).
+  round' (the tenon is cut off). Lane 15: built from the FS1 (ca99) code in scratch (feature state WARNING; its text not read this time, lane 14 read only the vestigial 'tenon end round' for this option)
+  and EXPORTED: 17 STLs in cad/stl/coupon/ (git-ignored; socket slice 79 837 mm3 with the 46-deg roof, plug end 63 459 mm3, 6
+  gauges watertight).
 - [x] F3b Tolerance table: every sliding or press fit (plug/socket, lip, catch/pocket, button/bore, rod/bore, springs/pockets, nut pockets, crush ribs, cap fits) with its nominal clearance or interference, and the as-built value measured in CAD.  
   **PASS (table)** -- lane 14, cad/l14/fits.py on the mv 106226a5 STLs (left side, seated pose): points on A's surface within 1 mm
   of B, gap = distance to B (min / p10 / median, mm); logs cad/l14/fits_1062.log + fits_1062_plug.log. Overlaps (interference fits)
@@ -206,8 +272,13 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   'SP-2 22' at x 25.3..40.2, rod overlap 0.0001 mm3; log cad/l14/gauge_pin22.log); the lid is unchanged; headrest README updated.
 - [x] F6 STLs of every part, exported per part number.  
   **PASS** -- STLs of every part of the review setting (53, cad/stl, METRES) + the 8 carriers with their pins (cad/stl/carriers).
-- [ ] F7 Docs: ROUND5_PLAN (5c section, items tagged AGREED/RECOMMENDED/OPEN), README, REVIEW, PRINT_GUIDE.  
-  **OPEN** -- docs not updated by this CAD lane.
+  Lane 15: cad/stl = the ca99 export (Part Studio 1 after the ROOF_ANG 46 push; only the wings changed); + cad/stl/coupon (17
+  coupon parts) + cad/stl/caps (the 2 flush pin caps GBG-SP-PC-r5c z 222 / 266, from the scratch kit with 'Pins not used').
+- [x] F7 Docs: ROUND5_PLAN (5c section, items tagged AGREED/RECOMMENDED/OPEN), README, REVIEW, PRINT_GUIDE.  
+  **PASS** -- lane 15: ROUND5_PLAN.md 'Round 5c' (5c.1-5c.18 tagged AGREED / RECOMMENDED (lead decisions awaiting the owner) /
+  OPEN, + '5c tests'); README.md (r5c head, r5b kept as archive); REVIEW.md (r5c section: checks, strength table, lane-15
+  findings, deviations); PRINT_GUIDE.md (r5c: orientation per part, slicer modifiers, dry PTFE, the one-way assembly order,
+  release; r5b kept as archive). The review page (G3) is not part of this line.
 - [ ] F8 Clash check over the full settings matrix (§5.1: 2 arms × LOW/HIGH × 2 screw × 4 depths × 5 angles, both sides), kit vs kit and kit vs the real chair: 0 interference, except the deliberate crush ribs (listed).  
   **PARTIAL (local part PASS; the full matrix OPEN)** -- lane 14, cad/l14/f8_local.py: the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c
   (cad/stl/carriers; re-run on the FS 73e0d65 carriers: cad/l14/f8_local_94c2.log, residue 0.028-0.029) against every chair part
@@ -216,19 +287,29 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   0.000; pins x carrier material 0.0000), |x| max 164.50 on all 8 (cad/l14/f8_local.log). The depth pieces D0-D3 x tilts x pad
   positions exist only in Onshape (the kit's 'Check every setting' modes L01/L23/R01/R23, 80 settings each); they were NOT run (each
   is a > 15 min regen and the REST insert times out at ~110 s) = OPEN; the review setting: 0 non-deliberate (interfere_l13_1062).
+  Lane 15: review setting on ca99: 0 non-deliberate (options/interfere_l15_ca99.json, the same 8 untagged contact / rib / residue
+  rows as l14); the left kit at D0 x T0 / T8A / T15A / T15B (scratch): depth piece x carrier / pins / caps 0 (E2). The full
+  matrix is still OPEN.
 - [ ] F9 Builds with no warnings; no silent fallbacks (every failed fillet reported); smooth single lofts.  
   **DEVIATION (one named warning)** -- kit builds with only 'tenon end round' (hidden in the depth piece; both sides); wing INFO;
   the HI carriers' nose-round warnings are gone (lane 14, D1); the coupon option repeats the vestigial 'tenon end round'.
+  Lane 15 (ROOF_ANG 46): wing INFO (scratch, 80 s); kit left D0 with caps: only 'tenon end round' (read in the UI).
 - [x] F10 Onshape version "r5c X" on branch sidepads-r5c-x only. Main and sidepads-v1 untouched (apart from the approved snapshot version).  
   **PASS** -- all work on branch sidepads-r5c-x; Main / sidepads-v1 untouched.
-- [ ] F11 Test plan carried forward: load test 600 N / 300 N at 60 °C, latch coupon (press, insert, pull-out ≥ 600 N, 200 cycles, wobble ≤ 0.5 at 60 mm), spring rate on a kitchen scale.  
-  **OPEN (carried forward)** -- add: wobble <= 0.5 under a 20 N rock with the band ladder, press force with PTFE, ball/face after 200 presses.
+- [x] F11 Test plan carried forward: load test 600 N / 300 N at 60 °C, latch coupon (press, insert, pull-out ≥ 600 N, 200 cycles, wobble ≤ 0.5 at 60 mm), spring rate on a kitchen scale.  
+  **PASS (plan written)** -- ROUND5_PLAN.md '5c tests' 5c.T1-T12: load test 600 N / 300 N at 60 C; 300 N corner / 100 N pull;
+  coupon button pull-off >= 40 N (also 0.1 undersize); press force dry vs dry PTFE + after 200 presses (8-12 N); wobble ladder
+  B0.10 / 0.15 / 0.25 + P0.25 / 0.35 / 0.45 under a 20 N rock at 60 mm (<= 0.5); band / plug ladder insertion (<= 25 N);
+  click + release without a jam at the catch's ends, 200 cycles; catch-notch load to first give; spring rate; pinch; clip ring;
+  child fit. Pull-out >= 600 N is in T1 (the fitted load test).
 
 ## G. Review
 - [ ] G1 Independent designer, mechanical, strength and ergonomics reviews against this list; findings fixed or listed.  
   **OPEN** -- reviews not run this round.
 - [ ] G2 Shots compared against the X mock; close-ups of the mouth, bulge, button + pins, and the kit-off look.  
-  **PARTIAL** -- Onshape shots cad/l13/review_{fullchair,parent,front,threeq,kitoff}_106226a5.jpg.
+  **PARTIAL** -- Onshape shots cad/l13/review_{fullchair,parent,front,threeq,kitoff}_106226a5.jpg. Lane 15 (ca99, after the roof
+  change): cad/l15/review_{fullchair,parent,front,threeq,kitoff}_ca99a695.jpg + review_parent_close_ca99a695.png (button + pins);
+  not compared against the X mock (no close-up of the mouth / bulge this lane).
 - [ ] G3 A local review page at 127.0.0.1 with real Onshape meshes, kit on/off, and the connect/release animation, checked in the browser.  
   **OPEN**
 - [x] G4 Nothing merged. The owner reviews first.  
