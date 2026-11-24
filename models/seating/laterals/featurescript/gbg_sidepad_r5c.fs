@@ -2635,7 +2635,13 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
                               : { "drop" : dropOf(definition.rArm), "zs" : zsOf(definition.rKit), "padOff" : offOf(definition.rPadPos), "deg" : tiltDeg(definition.rTilt), "xs" : xsOf(definition.rDepth) };
             var r = {};
             try { r = buildSideX(context, id + (s > 0 ? "L" : "R"), mergeMaps(cfg, { "s" : s, "foam" : foam, "cushion" : definition.cushion, "carbon" : definition.carbon, "engrave" : definition.engrave })); }
-            catch (e) { throw regenError("Side pad X failed at " ~ stageOf(context) ~ ": " ~ toString(e)); }
+            catch (e)
+            {
+                const em = "Side pad X failed at " ~ stageOf(context) ~ ": " ~ toString(e);
+                setVariable(context, "gbgKitErr", em);
+                reportFeatureWarning(context, id, em);
+                return;
+            }
             nameSideX(context, r, foam);
             if (definition.pins == XPins.PINS) opDeleteBodies(context, id + ("dc" ~ s), { "entities" : qUnion(r.caps) });
             else opDeleteBodies(context, id + ("dp" ~ s), { "entities" : qUnion(concatenateArrays([r.screws, r.nuts])) });

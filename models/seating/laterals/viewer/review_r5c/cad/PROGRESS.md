@@ -367,3 +367,11 @@ re-run A8 and the teeth >= 2x fuse check. Pin bores are now plain Ø5.5 + teardr
 The socket back-end corner is now R1.5 (concave) in the cavity -> the plug's rear edge round (R3) still clears it.
 NEXT: 1 toggle OFF + push HEAD; 2 D5 check run alone (should be much faster now), then D3b alone; 3 F2b: tooth front-end
 spot, tooth embedded bottom, notch top, pin countersink (positions from the run-5 list) re-measured; 4 kit.
+
+## Session 7 (CAD lane 6) 2026-11-24 -- unfreeze, kit, review assembly
+- 07:33 UNFROZEN: Part Studio 1 answered GET features in ~1.5 s; wing feature d5 -> false (d3b already false) via
+  POST .../features/featureid/FvqOQ2joLEdjXpX_2 (status INFO after). NOTE: X-XSRF-TOKEN must be the RAW cookie value
+  (decodeURIComponent breaks it -> 401). REST works from the lighter Feature Studio tab (no Part Studio UI needed).
+- HEAD FS pushed (200). Kit feature inserted by REST: 'GbG Side Pad X kit (r5c) 1' (Faju3zgg6Og3cOz_1), both sides LONG/LOW/
+  LOWER/D1/T0, pins PINS (all params must be given, else ERROR). Kit build failures now go to variable gbgKitErr + warning
+  (readable via POST .../featurescript getVariable) instead of throwing.
