@@ -1,0 +1,40 @@
+base volume 368.7 cm3, genus 10
+lid volume 9.1 cm3, genus 2
+body W 74.4 mm (with flanges 98.4), length 220.0
+lane Ø6: y -14.97, groove -21.21..-8.73, rod top z 24.00, apex z 16.76, surface z 22.00, contact z 18.88
+lane Ø2: y 0.59, groove -2.73..3.90, rod top z 24.00, apex z 21.59, surface z 23.00, contact z 22.29 (rail)
+lane Ø8: y 18.56, groove 9.90..27.21, rod top z 24.00, apex z 14.34, surface z 22.00, contact z 17.17
+  wall edge -> screw hole                              3.85 ok
+  wall nut trap -> edge (bottom, after 1 mm chamfer)   1.70 ok
+  wall screw hole -> lane Ø6 lip                       8.65 ok
+  wall lane Ø6 lip -> lane Ø2 lip                      7.50 ok
+  wall lane Ø2 lip -> lane Ø8 lip                      7.50 ok
+  wall lane Ø8 lip -> screw hole                       2.65 ok
+  wall rib between slots 22/85                        61.20 ok
+  wall rib between slots 85/110                       23.20 ok
+  wall rib between slots 110/135                      23.20 ok
+  wall rib between slots 135/155                      18.20 ok
+  wall rib between slots 155/160                       3.20 ok
+  wall rib between slots 160/185                      23.20 ok
+  wall rib between slots 185/200                      13.20 ok
+  wall end block past slot 200                        10.20 ok
+  wall slot floor above nut traps                      8.60 ok
+  wall deepest groove apex above nut traps             8.94 ok
+  station A lid x 2.5..18.5, slots under it: none
+  station B lid x 62.0..78.0, slots under it: none
+  label PM-6 155   lane Ø6 x 158.3..176.7
+  label PM-6 200   lane Ø6 x 180.0..198.5
+  label SP-2 22    lane Ø2 x 25.3..40.2
+  label H0 85      lane Ø8 x 88.3..99.5
+  label H25 110    lane Ø8 x 113.3..129.6
+  label H50 135    lane Ø8 x 138.3..154.5
+  label H75 160    lane Ø8 x 163.3..179.6
+  label H100 185   lane Ø8 x 188.3..207.0
+  lane Ø6 rod overlap: base 0.0005 mm3 (want ~0), lid 0.0000 mm3 (lid touches the top)
+  lane Ø2 rod overlap: base 0.0001 mm3 (want ~0), lid 0.0000 mm3 (lid touches the top)
+  lane Ø8 rod overlap: base 0.0004 mm3 (want ~0), lid 0.0000 mm3 (lid touches the top)
+  lid bottom z 24.00 = rod tops; lands z 23.50 (lid flexes 0.5 mm = preload); Ø2 rail top z 23.00
+  M3x30 tip at z 2.00 clamped, 1.50 lowest (lid on the lands); nut (2.4 thick) at z 3.0-5.4
+wrote rod_cutting_gauge_base.stl [220.          98.42741394  30.        ]
+wrote rod_cutting_gauge_lid.stl [16.         74.42741394  8.        ]
+wrote /home/mikey/gbg-wt/r5c-x/models/seating/headrest/generator/../review/rod_cutting_gauge.png
