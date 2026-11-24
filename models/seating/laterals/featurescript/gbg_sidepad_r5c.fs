@@ -671,7 +671,8 @@ function plugBody(context is Context, id is Id, t0 is number, grow is number, te
 function toothBody(context is Context, id is Id, wall is number, dir is number, grow is number)
 {
     const p = TOOTH[4] + grow;  const z0 = TOOTH[2] - grow;  const z1 = TOOTH[3] + grow;
-    const pts = [[wall - dir * 3.0, z1], [wall + dir * p, z1], [wall + dir * p, z0 + p], [wall - dir * 3.0, z0 - 3.0]];   // 45 deg underside carried into the wall (no flat where the wall is tapered)   // 3 into the wall: reaches the wedge-tapered wall at t' 1..4
+    const mu = dir > 0 ? 1 / (1 - LD) : 1.0;                     // lane 14 (F2b): underside 45 deg in the WORLD after the lean (child side)
+    const pts = [[wall - dir * 3.0, z1], [wall + dir * p, z1], [wall + dir * p, z0 + p], [wall - dir * 3.0, z0 + p - mu * (p + 3.0)]];   // 45 deg underside carried into the wall (no flat where the wall is tapered)   // 3 into the wall: reaches the wedge-tapered wall at t' 1..4
     const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(Q(0, TOOTH[0] - grow, 0) * millimeter, -dirT(), dirD()) });
     for (var i = 0; i < size(pts); i += 1)
     {
@@ -990,23 +991,33 @@ function socketToolSmooth(context is Context, id is Id, rayBody is Query) return
         warn(context, "socket tool back-end loop R1.5 failed (" ~ size(evaluateQuery(context, backF)) ~ " back faces, " ~ size(evaluateQuery(context, backE)) ~ " edges)");
     return tb;
 }
-// teardrop roof section at t': pentagon above the stadium centre zc = top - a; f scales its top (1 = full 45 deg roof, apex a*sqrt2)
+// teardrop roof section at t': pentagon above the stadium centre zc = top - a; f scales its top (1 = full roof, apex ~ a*sqrt2).
+// lane 14 (F2b): the flanks print at 45 deg in the WORLD: the section is sheared by the lean (d' += LD z) afterwards, so the
+// S-frame slopes are mL = 1 / (1 - LD) on the child side (-d') and mR = 1 / (1 + LD) on the parent side, each tangent to the arch.
 function roofSection(context is Context, id is Id, t is number, e is array, a is number, f is number) returns Query
 {
-    const zc = e[1] - a;  const k = a * sqrt(0.5);
-    const yb = k * 0.5;  const yk = yb + f * (k - yb);  const ya = yb + f * (a * sqrt(2) - yb);
-    const sk = newSketchOnPlane(context, id, { "sketchPlane" : plane(Q(XDC, t, zc) * millimeter, -dirT(), dirD()) });
-    skLineSegment(sk, "a", { "start" : vector(-k, yb) * millimeter, "end" : vector(k, yb) * millimeter });
-    skLineSegment(sk, "b", { "start" : vector(k, yb) * millimeter, "end" : vector(k, yk) * millimeter });
+    const zc = e[1] - a;
+    const mL = 1 / (1 - LD);  const mR = 1 / (1 + LD);
+    const xL = -a * mL / sqrt(1 + mL * mL);  const yL0 = a / sqrt(1 + mL * mL);      // tangent points on the arch
+    const xR = a * mR / sqrt(1 + mR * mR);  const yR0 = a / sqrt(1 + mR * mR);
+    const xA = (yR0 - yL0 + mR * xR + mL * xL) / (mL + mR);  const yA0 = yL0 + mL * (xA - xL);
+    const yb = a * sqrt(0.5) * 0.5;
+    const yL = yb + f * (yL0 - yb);  const yR = yb + f * (yR0 - yb);  const ya = yb + f * (yA0 - yb);
     // ridge rounded R ROOF_RR in the section (D1; a sharp ridge that dies into the ramp cannot be filleted afterwards)
-    const phi = atan2(k, ya - yk);                                    // flank vs the vertical
-    const L = ROOF_RR / tan(phi);  const fl = sqrt(k * k + (ya - yk) * (ya - yk));
-    const tx = L * k / fl;  const ty = ya - L * (ya - yk) / fl;       // tangent point on the right flank
-    const ym = ya - ROOF_RR / sin(phi) + ROOF_RR;                     // arc top
-    skLineSegment(sk, "c", { "start" : vector(k, yk) * millimeter, "end" : vector(tx, ty) * millimeter });
-    skArc(sk, "ap", { "start" : vector(tx, ty) * millimeter, "mid" : vector(0, ym) * millimeter, "end" : vector(-tx, ty) * millimeter });
-    skLineSegment(sk, "d", { "start" : vector(-tx, ty) * millimeter, "end" : vector(-k, yk) * millimeter });
-    skLineSegment(sk, "e", { "start" : vector(-k, yk) * millimeter, "end" : vector(-k, yb) * millimeter });
+    const uL = normalize(vector(xL - xA, yL - ya));  const uR = normalize(vector(xR - xA, yR - ya));
+    const beta = acos(dot(uL, uR)) / 2;
+    const Lt = ROOF_RR / tan(beta);
+    const tR = vector(xA, ya) + uR * Lt;  const tL = vector(xA, ya) + uL * Lt;
+    const bis = normalize(uL + uR);
+    const cc = vector(xA, ya) + bis * (ROOF_RR / sin(beta));
+    const md = cc - bis * ROOF_RR;
+    const sk = newSketchOnPlane(context, id, { "sketchPlane" : plane(Q(XDC, t, zc) * millimeter, -dirT(), dirD()) });
+    skLineSegment(sk, "a", { "start" : vector(xL, yb) * millimeter, "end" : vector(xR, yb) * millimeter });
+    skLineSegment(sk, "b", { "start" : vector(xR, yb) * millimeter, "end" : vector(xR, yR) * millimeter });
+    skLineSegment(sk, "c", { "start" : vector(xR, yR) * millimeter, "end" : tR * millimeter });
+    skArc(sk, "ap", { "start" : tR * millimeter, "mid" : md * millimeter, "end" : tL * millimeter });
+    skLineSegment(sk, "d", { "start" : tL * millimeter, "end" : vector(xL, yL) * millimeter });
+    skLineSegment(sk, "e", { "start" : vector(xL, yL) * millimeter, "end" : vector(xL, yb) * millimeter });
     skSolve(sk);
     return qSketchRegion(id);
 }
@@ -2149,7 +2160,10 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // (ONE flat face carried forward); the button sits flush in it.
     stage(context, "carrier: collar loft");
     const fx = function(t) { return (KIT_XMAX - Q(0, t, 0)[0]) / dirD()[0]; };        // d' of the trim plane at t' (z-free in Q)
-    const cl = [[-42.4, 4.2, fx(-42.4) + 3.0, 229.0, 253.0, 2.0], [-41.0, 3.0, fx(-41.0) + 3.0, 224.0, 258.0, 3.0], [-38.5, 2.5, fx(-38.5) + 3.0, 218.0, 266.0, 5.0],
+    // lane 14 (D1): HI carriers: nose section d' 4.2 -> 2.5, z 229..253 -> 227..255, R 2.0 -> 2.5, so the rising arm leaves through
+    // the cap's flat middle (the old rounded corner left a near-tangent sliver no R1.5 round could take); LO keeps the old nose
+    const nose = zs < 0 ? [2.5, 227.0, 255.0, 2.5] : [4.2, 229.0, 253.0, 2.0];
+    const cl = [[-42.4, nose[0], fx(-42.4) + 3.0, nose[1], nose[2], nose[3]], [-41.0, 3.0, fx(-41.0) + 3.0, 224.0, 258.0, 3.0], [-38.5, 2.5, fx(-38.5) + 3.0, 218.0, 266.0, 5.0],
                 [-33.0, 2.5, fx(-33.0) + 3.0, 213.0, 273.0, 7.0], [-27.0, 2.5, fx(-27.0) + 3.0, 209.0, 288.0, 9.0],
                 [COL_T0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0], [-14.0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0],
                 [-9.0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0]];   // lane 12: to t' -9 (the lip ring is clipped by the collar's outline)
@@ -2725,6 +2739,9 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
         var op = vector(shellXi(10, xs), 10, zc);  var np = vector(-1, 0, 0);
         if (cfg.deg != 0) { op = (rot * (op * millimeter)) / millimeter;  np = rot.linear * np; }
         jobs = append(jobs, [pad, op, vector(0, 1, 0), np, "PD r5c", 5.0]);
+        // lane 14 (F1): the catch, on its child-side face (d' CATCH[0], leaned with the blade), text along the lean
+        const ez = normalize(dirD() * LD + dirT() * LT + vector(0, 0, 1));
+        jobs = append(jobs, [car.ctch, QS(CATCH[0], (CATCH[2] + CATCH[3]) / 2, 224.0), ez, normalize(cross(ez, dirT())), "CT r5c", 2.5]);
     }
     var all = [car.carrier, car.button, car.sleeve, car.rod, car.arm, car.ctch, car.nose, dp, pad, ring];
     all = concatenateArrays([all, car.springs, car.screws, car.nuts, car.caps, car.carbon]);
@@ -2794,6 +2811,87 @@ function buildCarrierSetX(context is Context, id is Id, s is number, carbon is b
         out = out ~ code ~ ": " ~ cs ~ ". ";
     }
     return out;
+}
+// lane 14, F3: TEST COUPON. Socket slice = the left wing as built, cropped to the S box COUPON_W (the whole socket: mouth, throat,
+// teeth, cam bosses, catch notch, pin holes); plug end = the LEFT LONG/LOW carrier as built, cropped to COUPON_P (the arm and
+// tenon cut off at the collar's child side), with its own button, tell sleeve, release shaft + arm, catch, rear key plug and
+// 3 springs (the same parts as the kit, so the click, the press force and the wobble are measured on the real geometry).
+// Clearance ladder: 6 gauges 12 long (t'), sheared like the socket so they enter the real throat: P = the plug's section at a
+// per-side clearance of 0.25 / 0.35 / 0.45 (the 0.35 one is the kit's XCLR); B = the throat bands' d' flats at 0.10 / 0.15
+// / 0.25 per side (BAND13, the wobble's coupon variable). Each gauge is engraved on its front face with its step.
+const COUPON_W = [-8.0, 30.0, -22.0, 16.0, 194.0, 316.0];
+const COUPON_P = [0.5, 32.0, -46.0, 14.0, 196.0, 314.0];
+const COUPON_SHIFT = [150.0, 0.0, 0.0];
+const LADDER_P = [0.25, 0.35, 0.45];  const LADDER_B = [0.10, 0.15, 0.25];  const GAUGE_L = 12.0;
+function buildCouponX(context is Context, id is Id, engr is boolean) returns string
+{
+    var out = "";
+    const wing = findWing(context, 1);
+    stage(context, "coupon: plug end (carrier L-L-LO)");
+    const car = buildCarrierX(context, id + "car", wing, DROPS[1], 1, false);
+    const drop = qUnion(concatenateArrays([car.screws, car.nuts, car.caps, car.carbon]));
+    if (size(evaluateQuery(context, drop)) > 0) opDeleteBodies(context, id + "dx", { "entities" : drop });
+    keepOnly(context, id + "pc", car.carrier, COUPON_P[0], COUPON_P[1], COUPON_P[2], COUPON_P[3], COUPON_P[4], COUPON_P[5], true);
+    var plugEnd = undefined;  var bv = 0;  var crumbs = [];
+    for (var b in evaluateQuery(context, qBodyType(qUnion([car.carrier, qCreatedBy(id + "car", EntityType.BODY)]), BodyType.SOLID)))
+    {
+        if (size(evaluateQuery(context, qIntersection([qUnion([b]), qUnion([car.button, car.sleeve, car.rod, car.arm, car.ctch, car.nose, qUnion(car.springs)])]))) > 0) continue;
+        const v = evVolume(context, { "entities" : b }) / millimeter ^ 3;
+        if (v > bv) { if (plugEnd != undefined) crumbs = append(crumbs, plugEnd); plugEnd = b; bv = v; } else if (v < 50) crumbs = append(crumbs, b);
+    }
+    if (plugEnd == undefined) throw regenError("coupon: the plug end was not found after the crop");
+    if (size(crumbs) > 0) opDeleteBodies(context, id + "dcr", { "entities" : qUnion(crumbs) });
+    out = out ~ "plug end " ~ r1(bv) ~ " mm3; ";
+    stage(context, "coupon: socket slice");
+    const sl = copyOf(context, id + "ws", wing);
+    keepOnly(context, id + "wc", sl, COUPON_W[0], COUPON_W[1], COUPON_W[2], COUPON_W[3], COUPON_W[4], COUPON_W[5], true);
+    var slice = undefined;  var sv = 0;  var sc = [];
+    for (var b in evaluateQuery(context, qBodyType(qCreatedBy(id + "ws", EntityType.BODY), BodyType.SOLID)))
+    {
+        const v = evVolume(context, { "entities" : b }) / millimeter ^ 3;
+        if (v > sv) { if (slice != undefined) sc = append(sc, slice); slice = b; sv = v; } else sc = append(sc, b);
+    }
+    if (slice == undefined) throw regenError("coupon: the socket slice is empty");
+    if (size(sc) > 0) opDeleteBodies(context, id + "dsc", { "entities" : qUnion(sc) });
+    out = out ~ "socket slice " ~ r1(sv) ~ " mm3; ";
+    stage(context, "coupon: clearance ladder");
+    var gauges = [];  var gnames = [];
+    const t0 = -60.0;
+    for (var k = 0; k < 6; k += 1)
+    {
+        const isP = k < 3;  const c = isP ? LADDER_P[k] : LADDER_B[k - 3];
+        const w = isP ? (XD[1] - XD[0]) + 2 * (XCLR - c) : (BANDS13[0][3] - BANDS13[0][2]) - 2 * c;
+        const h = (XZ[1] - XZ[0]) + 2 * (XCLR - (isP ? c : XCLR));
+        const r = isP ? w / 2 : min(XA, w / 2 - 0.1);
+        const ta = t0 - k * (GAUGE_L + 6.0);
+        const gid = id + ("g" ~ k);
+        const dc = isP ? (XD[0] + XD[1]) / 2 : (BANDS13[0][2] + BANDS13[0][3]) / 2;
+        rrLoft(context, gid, [{ "c" : Q(dc, ta, XZC), "n" : dirT(), "w" : w, "h" : h, "r" : r, "x" : dirD() }, { "c" : Q(dc, ta + GAUGE_L, XZC), "n" : dirT(), "w" : w, "h" : h, "r" : r, "x" : dirD() }], false, false);
+        const g = qUnion(evaluateQuery(context, solids(context, gid)));        // the gauge body itself (the engraving's tools are made under another id)
+        const lbl = (isP ? "P" : "B") ~ toString(c);
+        if (engr) engrave(context, gid + "e", g, Q(dc, ta, XZC), dirD(), -dirT(), lbl, 4.0, 0.4);
+        opTransform(context, gid + "sh", { "bodies" : g, "transform" : shearS() });
+        gauges = append(gauges, g);  gnames = append(gnames, "GBG-SP-CPN-G-" ~ lbl ~ "-r5c coupon gauge (" ~ (isP ? "plug clearance " : "band clearance ") ~ c ~ " per side)");
+        out = out ~ lbl ~ " w " ~ r1(w) ~ "; ";
+    }
+    if (engr)
+    {
+        engrave(context, id + "ep", plugEnd, QS(XD[0], -12.0, 236.0), dirT(), -dirD(), "CPN-P r5c", 3.0, 0.4);
+        engrave(context, id + "ew", slice, QS(11.0, -3.0, COUPON_W[4]), dirT(), vector(0, 0, -1), "CPN-W r5c", 4.0, 0.4);
+    }
+    name(context, plugEnd, "GBG-SP-CPN-P-r5c coupon plug end");
+    name(context, slice, "GBG-SP-CPN-W-r5c coupon socket slice");
+    name(context, car.button, "GBG-SP-BT-r5c button (coupon)");  name(context, car.sleeve, "GBG-SP-TS-r5c tell sleeve (orange) (coupon)");
+    name(context, car.rod, "GBG-SP-RD-r5c release shaft (coupon)");  name(context, car.arm, "GBG-SP-RA-r5c release arm (coupon)");
+    name(context, car.ctch, "GBG-SP-CT-r5c catch (coupon)");  name(context, car.nose, "GBG-SP-RK-r5c rear key plug (coupon)");
+    const sp = ["catch", "return 1", "return 2"];
+    for (var i = 0; i < 3; i += 1) name(context, car.springs[i], "GBG-SP-SP-r5c spring OD 6 x 0.6 x 16 (" ~ sp[i] ~ ", coupon, bought)");
+    for (var k = 0; k < 6; k += 1) name(context, gauges[k], gnames[k]);
+    paint(context, qUnion([car.button, car.sleeve]), color(1.0, 0.42, 0.16));
+    paint(context, qUnion(concatenateArrays([[plugEnd, slice, car.rod, car.arm, car.ctch, car.nose], gauges])), color(0.70, 0.76, 0.84));
+    const all = qUnion(concatenateArrays([[plugEnd, slice, car.button, car.sleeve, car.rod, car.arm, car.ctch, car.nose], car.springs, gauges]));
+    opTransform(context, id + "mv", { "bodies" : all, "transform" : transform(vector(COUPON_SHIFT[0], COUPON_SHIFT[1], COUPON_SHIFT[2]) * millimeter) });
+    return out ~ "moved +" ~ COUPON_SHIFT[0] ~ " in x";
 }
 // F8: every setting of one side (2 arms x LO/HI x 2 pad screw x `depths` x 5 tilts) against itself and the real chair
 function checkAllX(context is Context, id is Id, definition is map, s is number, depths is array) returns string
@@ -3021,7 +3119,8 @@ export enum XCheck { annotation { "Name" : "Off" } OFF,
     annotation { "Name" : "Left, D0 + D1 (80 settings)" } L01, annotation { "Name" : "Left, D2 + D3 (80 settings)" } L23,
     annotation { "Name" : "Right, D0 + D1 (80 settings)" } R01, annotation { "Name" : "Right, D2 + D3 (80 settings)" } R23,
     annotation { "Name" : "Carrier set, left: the 4 carriers S/L x LO/HI + carbon pins (builds only those)" } CAR_L,
-    annotation { "Name" : "Carrier set, right: the 4 carriers S/L x LO/HI + carbon pins (builds only those)" } CAR_R }
+    annotation { "Name" : "Carrier set, right: the 4 carriers S/L x LO/HI + carbon pins (builds only those)" } CAR_R,
+    annotation { "Name" : "Test coupon (F3): socket slice + plug end + clearance ladder (builds only those)" } COUPON }
 export enum XPins { annotation { "Name" : "Static pins fitted (M5 x 20 + nuts)" } PINS, annotation { "Name" : "Pins not used: flush caps fitted" } CAPS }
 
 // report text also into tiny marker part names far from the chair (readable from the parts list)
@@ -3094,6 +3193,22 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
             var msg = "";  try silent { msg = getVariable(context, "gbgSkipped"); }
             if (msg != "") reportFeatureWarning(context, id, "CARRIER SET: " ~ msg ~ " |INFO| " ~ rep);
             else reportFeatureInfo(context, id, "CARRIER SET: " ~ rep);
+            return;
+        }
+        if (definition.checkSet == XCheck.COUPON)
+        {
+            var rep = "";
+            try { rep = buildCouponX(context, id + "cpn", definition.engrave); }
+            catch (e)
+            {
+                const em = "Coupon failed at " ~ stageOf(context) ~ ": " ~ toString(e);
+                setVariable(context, "gbgKitErr", em);
+                reportFeatureWarning(context, id, em);
+                return;
+            }
+            var msg = "";  try silent { msg = getVariable(context, "gbgSkipped"); }
+            if (msg != "") reportFeatureWarning(context, id, "COUPON: " ~ msg ~ " |INFO| " ~ rep);
+            else reportFeatureInfo(context, id, "COUPON: " ~ rep);
             return;
         }
         if (definition.checkSet != XCheck.OFF)
