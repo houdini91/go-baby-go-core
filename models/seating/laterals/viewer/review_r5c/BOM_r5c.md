@@ -7,7 +7,7 @@ and for the FULL KIT (both sides, all 4 carriers per side: S/L arm x LOW/HIGH, w
 **Bought / stock flags.** BOUGHT = the owner adds it to the cart (we never order, and this lane did not read the cart: check it
 for items already there before adding). STOCK = from the home stock (screws and nuts are never put on a shopping list).
 
-## Printed parts (PETG, Bambu P1S; orientations: cad/l14/print_audit.md)
+## Printed parts (PETG, Bambu P1S; print orientations: ACCEPTANCE.md F2 / F2b, cad/l14/print_audit_1062.log)
 
 | Part no. | Part | Material / colour | Per carrier | Per side fitted | Full kit |
 |---|---|---|---|---|---|

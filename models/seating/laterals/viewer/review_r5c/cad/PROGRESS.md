@@ -1029,3 +1029,21 @@ hidden-face part numbers; (10) F8 settings-matrix clash locally; (11) ACCEPTANCE
 HARD RULE: experiments only in 'SCRATCH lane14' Feature Studio + Part Studio (deleted at the end); FS1 only gets code that built
 in scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
 - started; progress section written first.
+- SCRATCH: Feature Studio 'SCRATCH lane14' (e 58d6b046cb1ac5e4c07297aa) + Part Studio 'SCRATCH lane14' (e d8fb3167c6a6eb3210e8194a,
+  REST copy of the carriers tab; its FS1 'Carrier set left' and FS1 wing feature deleted IN THE SCRATCH COPY ONLY, wing re-added
+  from the scratch FS). REST notes: POST /features blocks until the regen ends and answers 409 'feature list becoming invalid'
+  when that regen runs past ~110 s (one carrier ~30 s); GET /features + /featurescript 429 all session (Retry-After 40447 s);
+  feature ids readable from the UI DOM (div.os-list-item[feature-id]); /documenthistory returns only the last 50 entries.
+- STEP 1 (D1 HI nose) in scratch, experiment feature 'L14 nose exp' (l14/patch_exp.py: variants of the nose section + radii):
+  V0 as built = the known 3 failures; V1 radii up to R5: same edges fail; V2 nose cap fwd -43.6: arm roots clean, collar
+  outline fails; V3 nose d' 2.5 R2.5: L-HI clean, S-HI nose-cap edges fail; V4 cap -44.5: collar outline fails; V5/V6 loft
+  fails; V8 = V3 + z 227..255: S-HI + L-HI CLEAN on BOTH sides, but on S-LO it breaks the LO nose -> FIX = V8 for HI only
+  (l14/patch_nose.py), LO keeps the as-built nose (clean).
+- B3 (l14/xb_strength.py, as-built dims l14/b3_measure, tooth_map, catch_probe): teeth 3.21-3.26 x fuse PASS; catch part
+  2.68-2.74 x (h 1.6) / 2.02-2.07 x (h 1.2) PASS; plug 1.45 x fuse = 1.46 x first-gives (t' 4 section) PASS (>= 1.3);
+  WING DENT at the catch notch = 1.0 x first-gives FAIL (>= 1.3): the notch's front wall is only ~1.5 high at the catch's ends
+  and slopes ~45 deg in the middle (curved floor + top round), so the catch bears on ~1.6 of its 3.0 drop (l14/catch_probe.log).
+- F2b (l14/print_audit.py / print_audit_all.py): carrier UPRIGHT as fitted = 0 internal supports (parent-face-down: 300 mm2
+  internal at 37.3 deg); small parts flat, 0 support; wing socket: teardrop flanks 45 deg in S = 43.4 deg in the world (lean),
+  child-side tooth underside 43.1 -> fix l14/patch_roof.py (S slopes 1/(1-LD) so both print at 45.0 in the world).
+- F3 coupon = kit option XCheck.COUPON (l14/patch_coupon.py); F1 catch engraved 'CT r5c' (l14/patch_f1.py); F5 gauge SP-2 22.
