@@ -582,3 +582,18 @@ Lane 9 started (base bac8d71). Order: (1) press-force decision by calculation, (
    - Assembly: catch + spring from below (head passes through spring ID 4.8 and the Ø5 hole); button into the drop-in
      channel under the collar; shaft in along t' with the paddle sliding axially into the C-slot; crush-rib plug closes.
   Margin at mu 0.3 is thin (14.6 vs 15): dry PTFE on the catch faces stays in the BOM.
+- Design detail settled while coding (lane 9):
+  * collar + button lobe = ONE loft of 6 rounded-rect sections (t' -41 nose .. -14), trimmed by the REAR PLANE
+    t' = -14.770 + 0.023 d' + 0.0005 z (l9/rearplane.py on the exported left wing: min gap 0.25, mean 0.55 on the flat front,
+    max 1.5 where the lip starts to roll) and by the |x| 164.5 plane. No boolean with the wing, no shifted copies. The collar
+    no longer fills the rolled lip (an R3 shadow groove round the plug at the mouth) - DEVIATION from lane 6-8 (lip seat).
+  * button: r5b cap/flange/sleeve built along world x, crown 164.4 (Q) -> <= 164.5 after the shear. The cap's back has a pocket
+    whose floor is the press face for the shaft arm's tip sphere (R1.8), so the arm tip sits on the button axis (no tilt).
+    Fitted from OUTSIDE: split sleeve squeezed past the lip, flange snaps past the lip (0.1/side).
+  * shaft + arm + paddle go in from the FRONT through a nose channel (d' 3.8.., z 234.5..248.9, t' -51..tArm+2) closed by the
+    printed NOSE PLUG (= the lobe material inside the channel, 0.15 gap). The channel reaches the parent face in front of the
+    button (t' < ~-32): the plug's face is flush (same trim plane) but there is a seam line there. OPEN for the owner.
+  * catch: block unchanged + Ø4.4 stem at d' 13.5 with a C-slot head; catch spring round the stem; spring seat plate 1.3.
+  * return springs RET_Z 240/254 -> 246/258 (head cavity top 241.9 + 0.85).
+  * nut pockets + nuts on the true pin axis (PW / pinAxis), not sheared.
+  * pins (b2): PIN_T -7 -> -3.2, SF_ON true. Wing regen (8e22679c): spot-face 1.5 deep both pins, full-circle land, rim R2 both.
