@@ -1,0 +1,1018 @@
+{
+ "label": "43a901a2",
+ "stl": "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/options/../cad/stl_old_43a901a2",
+ "pairs": [
+  {
+   "a": "FM-20-r5c foam 20 mm",
+   "b": "PD-r5c pad shell",
+   "side": "L",
+   "vol": 453.223,
+   "world": [
+    83.9,
+    14.3,
+    171.9
+   ],
+   "S": [
+    -78.0,
+    -21.2,
+    171.9
+   ],
+   "size": [
+    7.18,
+    80.39,
+    78.82
+   ],
+   "kind": "kit-kit",
+   "note": "soft foam: contact / squeeze"
+  },
+  {
+   "a": "FM-20-r5c foam 20 mm (1)",
+   "b": "PD-r5c pad shell (1)",
+   "side": "R",
+   "vol": 416.977,
+   "world": [
+    -83.9,
+    14.3,
+    171.9
+   ],
+   "S": [
+    -78.0,
+    -21.2,
+    171.9
+   ],
+   "size": [
+    7.18,
+    80.39,
+    78.82
+   ],
+   "kind": "kit-kit",
+   "note": "soft foam: contact / squeeze"
+  },
+  {
+   "a": "CV-r5c neoprene cover 3 mm (1)",
+   "b": "FM-20-r5c foam 20 mm (1)",
+   "side": "R",
+   "vol": 225.426,
+   "world": [
+    -74.2,
+    14.5,
+    172.0
+   ],
+   "S": [
+    -85.6,
+    -15.1,
+    172.0
+   ],
+   "size": [
+    26.15,
+    80.01,
+    78.98
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: 3 mm neoprene modelled unsqueezed (it compresses)"
+  },
+  {
+   "a": "CV-r5c neoprene cover 3 mm",
+   "b": "FM-20-r5c foam 20 mm",
+   "side": "L",
+   "vol": 225.386,
+   "world": [
+    74.2,
+    14.5,
+    172.0
+   ],
+   "S": [
+    -85.6,
+    -15.1,
+    172.0
+   ],
+   "size": [
+    26.15,
+    80.01,
+    78.98
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: 3 mm neoprene modelled unsqueezed (it compresses)"
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 176.876,
+   "world": [
+    140.2,
+    93.5,
+    255.4
+   ],
+   "S": [
+    10.1,
+    2.0,
+    255.4
+   ],
+   "size": [
+    18.61,
+    27.07,
+    86.35
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 175.05,
+   "world": [
+    -140.2,
+    93.5,
+    255.4
+   ],
+   "S": [
+    10.1,
+    2.1,
+    255.4
+   ],
+   "size": [
+    18.54,
+    27.07,
+    86.37
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "CV-r5c neoprene cover 3 mm (1)",
+   "b": "PD-r5c pad shell (1)",
+   "side": "R",
+   "vol": 140.909,
+   "world": [
+    -85.0,
+    14.2,
+    172.0
+   ],
+   "S": [
+    -77.2,
+    -21.9,
+    172.0
+   ],
+   "size": [
+    9.79,
+    81.65,
+    79.91
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: 3 mm neoprene modelled unsqueezed (it compresses)"
+  },
+  {
+   "a": "CV-r5c neoprene cover 3 mm",
+   "b": "PD-r5c pad shell",
+   "side": "L",
+   "vol": 140.445,
+   "world": [
+    85.0,
+    14.2,
+    172.0
+   ],
+   "S": [
+    -77.2,
+    -21.9,
+    172.0
+   ],
+   "size": [
+    9.79,
+    81.65,
+    79.91
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: 3 mm neoprene modelled unsqueezed (it compresses)"
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "RD-r5c release rod \u00d84 (1)",
+   "side": "R",
+   "vol": 100.569,
+   "world": [
+    -152.5,
+    75.2,
+    214.5
+   ],
+   "S": [
+    11.0,
+    -17.2,
+    214.5
+   ],
+   "size": [
+    8.12,
+    8.91,
+    3.99
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "RD-r5c release rod \u00d84",
+   "side": "L",
+   "vol": 100.566,
+   "world": [
+    152.5,
+    75.2,
+    214.5
+   ],
+   "S": [
+    11.0,
+    -17.2,
+    214.5
+   ],
+   "size": [
+    8.12,
+    8.91,
+    3.99
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "DP-D1-T0-r5c depth piece (1)",
+   "side": "R",
+   "vol": 43.689,
+   "world": [
+    -127.2,
+    38.0,
+    183.0
+   ],
+   "S": [
+    -29.9,
+    -29.3,
+    183.0
+   ],
+   "size": [
+    1.26,
+    18.72,
+    26.72
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "DP-D1-T0-r5c depth piece",
+   "side": "L",
+   "vol": 43.617,
+   "world": [
+    127.2,
+    38.0,
+    183.0
+   ],
+   "S": [
+    -29.9,
+    -29.3,
+    183.0
+   ],
+   "size": [
+    1.26,
+    18.72,
+    26.72
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "PD-r5c pad shell",
+   "b": "RG-r5c clip ring",
+   "side": "L",
+   "vol": 27.741,
+   "world": [
+    88.6,
+    14.2,
+    172.5
+   ],
+   "S": [
+    -74.4,
+    -24.1,
+    172.5
+   ],
+   "size": [
+    6.88,
+    66.3,
+    65.4
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: clip-ring barb snap (0.4)"
+  },
+  {
+   "a": "PD-r5c pad shell (1)",
+   "b": "RG-r5c clip ring (1)",
+   "side": "R",
+   "vol": 27.741,
+   "world": [
+    -88.6,
+    14.2,
+    172.5
+   ],
+   "S": [
+    -74.4,
+    -24.1,
+    172.5
+   ],
+   "size": [
+    6.88,
+    66.3,
+    65.4
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: clip-ring barb snap (0.4)"
+  },
+  {
+   "a": "BT-r5c button",
+   "b": "TS-r5c tell sleeve (orange)",
+   "side": "L",
+   "vol": 6.077,
+   "world": [
+    157.4,
+    68.5,
+    243.8
+   ],
+   "S": [
+    9.2,
+    -27.5,
+    243.8
+   ],
+   "size": [
+    7.82,
+    11.21,
+    25.13
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "BT-r5c button (1)",
+   "b": "TS-r5c tell sleeve (orange) (1)",
+   "side": "R",
+   "vol": 6.077,
+   "world": [
+    -157.4,
+    68.5,
+    243.8
+   ],
+   "S": [
+    9.2,
+    -27.5,
+    243.8
+   ],
+   "size": [
+    7.82,
+    11.21,
+    25.13
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "DP-D1-T0-r5c depth piece",
+   "b": "PD-r5c pad shell",
+   "side": "L",
+   "vol": 5.579,
+   "world": [
+    92.0,
+    33.4,
+    181.1
+   ],
+   "S": [
+    -60.5,
+    -11.5,
+    181.1
+   ],
+   "size": [
+    0.07,
+    24.44,
+    44.51
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "DP-D1-T0-r5c depth piece (1)",
+   "b": "PD-r5c pad shell (1)",
+   "side": "R",
+   "vol": 5.488,
+   "world": [
+    -92.0,
+    33.4,
+    181.1
+   ],
+   "S": [
+    -60.5,
+    -11.5,
+    181.1
+   ],
+   "size": [
+    0.07,
+    24.44,
+    44.51
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "SP-r5c spring OD 6 x 0.6 x 16 (return 1, bought) (1)",
+   "side": "R",
+   "vol": 4.529,
+   "world": [
+    -142.7,
+    90.4,
+    239.9
+   ],
+   "S": [
+    11.0,
+    -0.9,
+    239.9
+   ],
+   "size": [
+    6.1,
+    5.75,
+    5.81
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: spring end coil seated on its peg / in its pocket"
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "SP-r5c spring OD 6 x 0.6 x 16 (return 1, bought)",
+   "side": "L",
+   "vol": 4.527,
+   "world": [
+    142.7,
+    90.4,
+    239.9
+   ],
+   "S": [
+    11.0,
+    -0.9,
+    239.9
+   ],
+   "size": [
+    6.1,
+    5.75,
+    5.81
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: spring end coil seated on its peg / in its pocket"
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "SP-r5c spring OD 6 x 0.6 x 16 (return 2, bought) (1)",
+   "side": "R",
+   "vol": 4.527,
+   "world": [
+    -142.7,
+    91.6,
+    254.0
+   ],
+   "S": [
+    11.1,
+    -0.9,
+    254.0
+   ],
+   "size": [
+    6.18,
+    5.72,
+    5.98
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: spring end coil seated on its peg / in its pocket"
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "SP-r5c spring OD 6 x 0.6 x 16 (return 2, bought)",
+   "side": "L",
+   "vol": 4.525,
+   "world": [
+    142.7,
+    91.6,
+    254.0
+   ],
+   "S": [
+    11.1,
+    -0.9,
+    254.0
+   ],
+   "size": [
+    6.18,
+    5.72,
+    5.98
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: spring end coil seated on its peg / in its pocket"
+  },
+  {
+   "a": "HW-M5x20K static pin M5x20 DIN 7991 z 266",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 1.763,
+   "world": [
+    158.4,
+    96.4,
+    264.2
+   ],
+   "S": [
+    25.8,
+    -7.4,
+    264.2
+   ],
+   "size": [
+    5.27,
+    4.81,
+    7.02
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "HW-M5x20K static pin M5x20 DIN 7991 z 266 (1)",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 1.721,
+   "world": [
+    -158.4,
+    96.4,
+    264.1
+   ],
+   "S": [
+    25.8,
+    -7.4,
+    264.1
+   ],
+   "size": [
+    5.27,
+    4.83,
+    7.0
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "HW-M5x20K static pin M5x20 DIN 7991 z 222 (1)",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 1.139,
+   "world": [
+    -158.7,
+    92.0,
+    218.9
+   ],
+   "S": [
+    26.0,
+    -7.9,
+    218.9
+   ],
+   "size": [
+    4.68,
+    3.72,
+    4.51
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "HW-M5x20K static pin M5x20 DIN 7991 z 222",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 1.125,
+   "world": [
+    158.7,
+    92.2,
+    218.9
+   ],
+   "S": [
+    26.1,
+    -7.7,
+    218.9
+   ],
+   "size": [
+    4.65,
+    4.06,
+    4.48
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "DP-D1-T0-r5c depth piece",
+   "b": "RG-r5c clip ring",
+   "side": "L",
+   "vol": 0.645,
+   "world": [
+    92.0,
+    38.2,
+    202.2
+   ],
+   "S": [
+    -58.8,
+    -9.1,
+    202.2
+   ],
+   "size": [
+    0.05,
+    14.49,
+    7.07
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "DP-D1-T0-r5c depth piece (1)",
+   "b": "RG-r5c clip ring (1)",
+   "side": "R",
+   "vol": 0.645,
+   "world": [
+    -92.0,
+    38.2,
+    202.2
+   ],
+   "S": [
+    -58.8,
+    -9.1,
+    202.2
+   ],
+   "size": [
+    0.05,
+    14.49,
+    7.07
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "CT-r5c catch",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 0.643,
+   "world": [
+    140.6,
+    89.9,
+    207.4
+   ],
+   "S": [
+    11.0,
+    2.2,
+    207.4
+   ],
+   "size": [
+    9.09,
+    7.08,
+    0.71
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "CT-r5c catch (1)",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 0.643,
+   "world": [
+    -140.6,
+    89.9,
+    207.4
+   ],
+   "S": [
+    11.0,
+    2.2,
+    207.4
+   ],
+   "size": [
+    9.08,
+    7.09,
+    0.73
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "HW-M5N nut M5 z 222",
+   "side": "L",
+   "vol": 0.462,
+   "world": [
+    145.2,
+    83.0,
+    222.6
+   ],
+   "S": [
+    9.6,
+    -7.1,
+    222.6
+   ],
+   "size": [
+    8.81,
+    9.73,
+    8.21
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: M5 nut crush ribs (press fit)"
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "HW-M5N nut M5 z 222 (1)",
+   "side": "R",
+   "vol": 0.461,
+   "world": [
+    -145.2,
+    83.0,
+    222.6
+   ],
+   "S": [
+    9.6,
+    -7.1,
+    222.6
+   ],
+   "size": [
+    8.81,
+    9.73,
+    8.21
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: M5 nut crush ribs (press fit)"
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "HW-M5N nut M5 z 266 (1)",
+   "side": "R",
+   "vol": 0.428,
+   "world": [
+    -144.6,
+    87.4,
+    266.6
+   ],
+   "S": [
+    9.2,
+    -6.3,
+    266.6
+   ],
+   "size": [
+    7.59,
+    8.63,
+    8.21
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: M5 nut crush ribs (press fit)"
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "HW-M5N nut M5 z 266",
+   "side": "L",
+   "vol": 0.427,
+   "world": [
+    144.6,
+    87.3,
+    266.6
+   ],
+   "S": [
+    9.2,
+    -6.3,
+    266.6
+   ],
+   "size": [
+    7.59,
+    8.79,
+    8.21
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: M5 nut crush ribs (press fit)"
+  },
+  {
+   "a": "SP-r5c spring OD 6 x 0.6 x 16 (return 2, bought)",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 0.302,
+   "world": [
+    135.9,
+    100.5,
+    254.0
+   ],
+   "S": [
+    11.0,
+    10.3,
+    254.0
+   ],
+   "size": [
+    4.78,
+    3.69,
+    5.98
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "SP-r5c spring OD 6 x 0.6 x 16 (return 1, bought)",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 0.301,
+   "world": [
+    135.8,
+    99.3,
+    240.0
+   ],
+   "S": [
+    11.0,
+    10.3,
+    240.0
+   ],
+   "size": [
+    4.78,
+    3.69,
+    5.98
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "SP-r5c spring OD 6 x 0.6 x 16 (return 1, bought) (1)",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 0.298,
+   "world": [
+    -135.8,
+    99.3,
+    240.0
+   ],
+   "S": [
+    11.0,
+    10.3,
+    240.0
+   ],
+   "size": [
+    4.78,
+    3.69,
+    5.98
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "SP-r5c spring OD 6 x 0.6 x 16 (return 2, bought) (1)",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 0.298,
+   "world": [
+    -135.9,
+    100.5,
+    254.0
+   ],
+   "S": [
+    11.0,
+    10.3,
+    254.0
+   ],
+   "size": [
+    4.78,
+    3.69,
+    5.98
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "HW-M5N nut M5 z 266 (1)",
+   "b": "HW-M5x20K static pin M5x20 DIN 7991 z 266 (1)",
+   "side": "R",
+   "vol": 0.01,
+   "world": [
+    -145.2,
+    86.8,
+    266.6
+   ],
+   "S": [
+    9.4,
+    -7.1,
+    266.6
+   ],
+   "size": [
+    6.15,
+    6.4,
+    5.19
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: screw thread in the nut (modelled as plain cylinders)"
+  },
+  {
+   "a": "HW-M5N nut M5 z 266",
+   "b": "HW-M5x20K static pin M5x20 DIN 7991 z 266",
+   "side": "L",
+   "vol": 0.009,
+   "world": [
+    145.2,
+    86.8,
+    266.6
+   ],
+   "S": [
+    9.4,
+    -7.1,
+    266.6
+   ],
+   "size": [
+    6.15,
+    6.4,
+    5.19
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: screw thread in the nut (modelled as plain cylinders)"
+  }
+ ],
+ "exposure": [
+  {
+   "part": "CF2-r5c carbon pin \u00d82 x 29",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "CF2-r5c carbon pin \u00d82 x 29 (1)",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "CF2-r5c carbon pin \u00d82 x 29 (2)",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "CF2-r5c carbon pin \u00d82 x 29 (3)",
+   "exposed_pct": 69.8,
+   "n": 600,
+   "where_S": [
+    -29.4,
+    -34.6,
+    173.7
+   ],
+   "where_world": [
+    130.7,
+    33.3,
+    173.7
+   ]
+  },
+  {
+   "part": "CT-r5c catch",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "FM-20-r5c foam 20 mm",
+   "exposed_pct": 18.0,
+   "n": 600,
+   "where_S": [
+    -97.9,
+    -27.8,
+    173.3
+   ],
+   "where_world": [
+    72.1,
+    -2.9,
+    173.3
+   ]
+  },
+  {
+   "part": "HW-M5N nut M5 z 222",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "HW-M5N nut M5 z 266",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "RD-r5c release rod \u00d84",
+   "exposed_pct": 0.2,
+   "n": 600,
+   "where_S": [
+    12.2,
+    -26.6,
+    212.9
+   ],
+   "where_world": [
+    159.1,
+    68.3,
+    212.9
+   ]
+  },
+  {
+   "part": "SP-r5c spring OD 6 x 0.6 x 16 (catch, bought)",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "SP-r5c spring OD 6 x 0.6 x 16 (return 1, bought)",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "SP-r5c spring OD 6 x 0.6 x 16 (return 2, bought)",
+   "exposed_pct": 0.0,
+   "n": 600
+  }
+ ]
+}
