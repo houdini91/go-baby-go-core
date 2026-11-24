@@ -75,13 +75,14 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   **PASS** -- button captive on the arm, assembly order fixed (lane 11, cad/l11), shaft from the rear + rear key plug; insertion check beta 0 = 0.000 (cad/l13/insert_1062.log).
 
 ## D. Chair & child safety (standing rules)
-- [ ] D1 R ≥ 1.5 on every edge; no sharp parts.  
+- [x] D1 R ≥ 1.5 on every edge; no sharp parts.  
   **PASS (HI nose fixed) + the known 'tenon end round'** -- lane 14: on the HI carriers the collar's nose section is wider toward
   the child side and taller (d' 4.2 -> 2.5, z 229..253 -> 227..255, R 2.0 -> 2.5), so the rising arm leaves through the nose cap's flat
   middle instead of its rounded corner (the old corner left a near-tangent sliver: R up to 5 failed, V1). Scratch experiment
   (cad/l14/patch_exp.py, 9 variants, PROGRESS session 15): V8 = CLEAN on S-HI and L-HI, left AND right; the LO carriers keep the
   as-built nose (V8 broke the S-LO nose; the as-built LO nose is clean). FS 73e0d65 (cad/l14/patch_nose.py). The review kit (both
-  L-LO) is unchanged: only 'tenon end round' (hidden in the depth piece).
+  L-LO) is unchanged: only 'tenon end round' (hidden in the depth piece). CONFIRMED in Onshape with FS1 (mv 94c222af): both
+  carrier tabs, all 8 carriers, message = only 'tenon end round' (S-HI collar R2 + arm root R2, L-HI collar R2.5 + arm root R1.5).
 - [ ] D2 No pinch points: check the finger gap at the mouth lip during the 15° turn and at the button/pod while pressing.  
   **OPEN** -- finger gap at the mouth lip during the 15 deg turn and at the pod while pressing: not measured this round.
 - [x] D3 Nothing on the child-side face that could affect seating, with or without the kit.  
@@ -107,7 +108,11 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 
 ## E. Kit carried over from r5/r5b (must still work with X)
 - [x] E1 All 6 heights via 2 arm lengths × LOW/HIGH × 2 pad-screw positions. The carrier set per 5b.1 covers LOW and HIGH with the asymmetric X plug. Name every carrier part.  
-  **PASS** -- the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c built (kit 'Carrier set' mode), same plug + collar + pod, STLs in cad/stl/carriers/ (git-ignored); carbon skin >= 1.66 on all 8 (cad/l13/carbon_skin_scr{L,R}.log). Onshape: Part Studio 'Side pads r5c X - carriers ...' holds the LEFT set; the RIGHT set did not insert there (REST 409 / 500 twice) and comes from the same code in the scratch build = OPEN for the Onshape tab only.
+  **PASS** -- the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c built (kit 'Carrier set' mode), same plug + collar + pod, STLs in cad/stl/carriers/ (git-ignored); carbon skin >= 1.66 on all 8 (cad/l13/carbon_skin_scr{L,R}.log). Onshape (lane 14, FS 73e0d65): tab 'Side pads r5c X - carriers left (4)' (e d305c538..., renamed from '... (8)') holds the LEFT
+  set; the retry of the right set there gave REST 500 after 330 s again (it applied minutes later, suppressed, and was deleted), so
+  the RIGHT set is in its own tab 'Side pads r5c X - carriers right (4)' (e 8af50fa6...). Both build with only 'tenon end round'
+  (HI: collar R2 / R2.5, arm root R2 / R1.5); 27 parts each; STLs re-exported to cad/stl/carriers (40 files); carbon skin
+  1.66 both sides (cad/l14/carbon_skin_car{L,R}94.log); x chair 0 non-deliberate (cad/l14/f8_local_94c2.log).
 - [ ] E2 Depth pieces D0–D3 and tilt feet 0/8/15° unchanged and fitting; D0 at 15° margin ≥ 2.  
   **OPEN** -- depth pieces / tilt feet unchanged in code; D0 at 15 deg margin not re-measured.
 - [x] E3 Pad shell, ±11 pad-screw bosses, M5×10 pad screw from the child side into a pressed nut, dovetail snap stop (5b.4).  
@@ -126,7 +131,7 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   'CPN-P r5c' / 'CPN-W r5c' and every ladder gauge ('P0.25' ... 'B0.25'). Not engravable (no face takes 2.5 mm text): release shaft
   (Ø3.5), release arm (3.6 thick), rear key plug (1.2), tell sleeve (2.4), pin caps -> identified by shape / colour in BOM_r5c.md.
   Same numbers in the part names, the STL names and BOM_r5c.md; print guide / review page: OPEN (F7 docs).
-- [ ] F2 Print orientation per part: wing upright, support-free inside the socket (45°/teardrop roofs, bridges ≤ 11, the tooth's underside chamfered); plug/arm on its side, never on the tongue's tip; small parts flat. Overhang check per part.  
+- [x] F2 Print orientation per part: wing upright, support-free inside the socket (45°/teardrop roofs, bridges ≤ 11, the tooth's underside chamfered); plug/arm on its side, never on the tongue's tip; small parts flat. Overhang check per part.  
   **PASS (orientations named)** -- lane 14 (cad/l14/print_audit_all.py, l14/print_audit_1062.log): carrier UPRIGHT as fitted (the
   plug's d' faces and bands print as walls; plug bending in the layer plane; tree supports only outside: plug floor arch, collar
   underside, arm, tenon); parent-face-down (r5b) rejected: 300 mm2 of internal 37.3 deg overhangs; on the plug's side rejected:
@@ -147,7 +152,7 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   arch t' -14.3..-8.3 is a 6 mm bridge along t'; outside the socket the bulge's outboard underside needs support (484 mm2, 31 deg,
   external); button / catch / release shaft / release arm / rear key plug / tell sleeve / clip ring: 0 support, bridges <= 5.9;
   depth piece and pad: as r5b (supports on the hidden side: 391 / 5942 mm2; unchanged parts, E3).
-- [ ] F3 Test coupon part: a socket slice + plug end, with the catch, springs and tooth, to tune 0.25/0.35 and the click before the full wing. Include a clearance ladder (plug at 0.25 / 0.35 / 0.45 per side) and label each step.  
+- [x] F3 Test coupon part: a socket slice + plug end, with the catch, springs and tooth, to tune 0.25/0.35 and the click before the full wing. Include a clearance ladder (plug at 0.25 / 0.35 / 0.45 per side) and label each step.  
   **PASS (CAD)** -- lane 14: kit feature option 'Check every setting...' = 'Test coupon (F3): socket slice + plug end + clearance
   ladder' (XCheck.COUPON, FS 73e0d65, cad/l14/patch_coupon.py), built in scratch: 17 parts, moved +150 in x: socket slice
   GBG-SP-CPN-W-r5c (the built left wing cropped round the whole socket: mouth, throat, teeth, cam bosses, catch notch, pin holes;
@@ -157,7 +162,7 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   (w 17.2 / 17.0 / 16.8) and the throat bands' d' flats at 0.10 / 0.15 / 0.25 per side (w 17.3 / 17.2 / 17.0), each engraved on
   its front face ('P0.25' ... 'B0.25'); the pieces engraved 'CPN-P r5c' / 'CPN-W r5c'. Message: only the vestigial 'tenon end
   round' (the tenon is cut off). Not exported to STL yet (the option is not instanced in a Part Studio).
-- [ ] F3b Tolerance table: every sliding or press fit (plug/socket, lip, catch/pocket, button/bore, rod/bore, springs/pockets, nut pockets, crush ribs, cap fits) with its nominal clearance or interference, and the as-built value measured in CAD.  
+- [x] F3b Tolerance table: every sliding or press fit (plug/socket, lip, catch/pocket, button/bore, rod/bore, springs/pockets, nut pockets, crush ribs, cap fits) with its nominal clearance or interference, and the as-built value measured in CAD.  
   **PASS (table)** -- lane 14, cad/l14/fits.py on the mv 106226a5 STLs (left side, seated pose): points on A's surface within 1 mm
   of B, gap = distance to B (min / p10 / median, mm); logs cad/l14/fits_1062.log + fits_1062_plug.log. Overlaps (interference fits)
   are the volumes in options/interfere_l13_1062.json (the STLs are not watertight, so the gap tool reads a contact as 0).
@@ -190,12 +195,12 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   | tenon / depth piece socket | 0.3 (JGAP), steps 0.1 | 0.10 / 0.10 / 0.20 | |
   | dovetail rail / pad groove | 0.15 (DV_CL) | -0.049 / -0.019 / 0.10 | the known 0.07 contact sheet (lane 10) |
   | clip ring / pad | barb -0.4 | -0.517 / -0.044 / 0.15 | barb snap (deliberate 27.7 mm3) |
-- [ ] F4 BOM: printed parts with material, springs (one listing), M5×20 ×2 + nuts, carbon pins, epoxy. Flag which items are bought (owner adds to the cart; we never do) and which are from stock (screws).  
+- [x] F4 BOM: printed parts with material, springs (one listing), M5×20 ×2 + nuts, carbon pins, epoxy. Flag which items are bought (owner adds to the cart; we never do) and which are from stock (screws).  
   **PASS** -- BOM_r5c.md (lane 14): printed parts with material/colour and qty per carrier / side / full kit (8 carriers);
   one spring type OD 6 x 0.6 x 16, 3 per carrier (BOUGHT); M5x20 DIN 7991 x 2 + 2 nuts per carrier (STOCK), tenon M5x12 + nut and pad
   M5x10 + nut (STOCK); carbon Ø2 x 22, 4 per carrier (BOUGHT rod); high-Tg epoxy (BOUGHT unless in stock); dry PTFE spray (BOUGHT);
   coupon + gauge listed. Bought vs stock flagged per line; the owner's cart was NOT read by this lane (check it before adding).
-- [ ] F5 Rod cutting gauge updated for every carbon length; STL + PNG regenerated.  
+- [x] F5 Rod cutting gauge updated for every carbon length; STL + PNG regenerated.  
   **PASS** -- lane 14: models/seating/headrest/generator/rod_cutting_gauge.py SIDEPAD_PIN2_L 29 -> 22 (the only side-pad carbon,
   FS PIN_L), base STL + PNG regenerated (headrest/stl/tools/rod_cutting_gauge_base.stl, headrest/review/rod_cutting_gauge.png; slot
   'SP-2 22' at x 25.3..40.2, rod overlap 0.0001 mm3; log cad/l14/gauge_pin22.log); the lid is unchanged; headrest README updated.
@@ -205,7 +210,8 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   **OPEN** -- docs not updated by this CAD lane.
 - [ ] F8 Clash check over the full settings matrix (§5.1: 2 arms × LOW/HIGH × 2 screw × 4 depths × 5 angles, both sides), kit vs kit and kit vs the real chair: 0 interference, except the deliberate crush ribs (listed).  
   **PARTIAL (local part PASS; the full matrix OPEN)** -- lane 14, cad/l14/f8_local.py: the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c
-  (cad/stl/carriers) against every chair part of their side + the centre parts (mv 106226a5 export) and their own carbon pins:
+  (cad/stl/carriers; re-run on the FS 73e0d65 carriers: cad/l14/f8_local_94c2.log, residue 0.028-0.029) against every chair part
+  of their side + the centre parts (mv 106226a5 export) and their own carbon pins:
   0 non-deliberate overlaps (carrier x own wing 0.024-0.025 mm3 = the known plug-relief residue; x arm rest / base / mid / top back
   0.000; pins x carrier material 0.0000), |x| max 164.50 on all 8 (cad/l14/f8_local.log). The depth pieces D0-D3 x tilts x pad
   positions exist only in Onshape (the kit's 'Check every setting' modes L01/L23/R01/R23, 80 settings each); they were NOT run (each

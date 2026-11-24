@@ -45,4 +45,12 @@ GBG-SP-PD-r5c pad shell.stl                  | child side down (as r5b)         
       SUPPORT-to-bed   A  5942.4 min   0.0 w  83.12 L  85.49  at S d'  -72.6 t'  -19.0 z  172.3
       SUPPORT-internal A    93.4 min   1.3 w  78.30 L  78.18  at S d'  -73.8 t'  -24.0 z  172.2
 GBG-SP-RG-r5c clip ring.stl                  | on its bottom end (largest flat with no support)             | worst raw   0.0 | bridges max  3.60 | support to bed     0.0 on part    0.0 INTERNAL    0.0 mm2 | real regions 0
+GBG-SP-AR-L-L-HI-r5c carrier.stl             | upright as fitted | worst raw   0.0 | bridges max 10.56 | support to bed   766.8 on part   98.1 INTERNAL    0.0 mm2 | real regions 9
+GBG-SP-AR-L-L-LO-r5c carrier.stl             | upright as fitted | worst raw   0.0 | bridges max 10.56 | support to bed  1027.8 on part   98.1 INTERNAL    0.0 mm2 | real regions 8
+GBG-SP-AR-L-S-HI-r5c carrier.stl             | upright as fitted | worst raw   0.0 | bridges max 10.56 | support to bed  1057.5 on part   98.1 INTERNAL    0.0 mm2 | real regions 8
+GBG-SP-AR-L-S-LO-r5c carrier.stl             | upright as fitted | worst raw   0.0 | bridges max 10.56 | support to bed  1310.2 on part   98.1 INTERNAL    0.0 mm2 | real regions 7
+GBG-SP-AR-R-L-HI-r5c carrier.stl             | upright as fitted | worst raw   0.0 | bridges max 10.57 | support to bed   771.8 on part   98.1 INTERNAL    0.0 mm2 | real regions 10
+GBG-SP-AR-R-L-LO-r5c carrier.stl             | upright as fitted | worst raw   0.0 | bridges max 10.57 | support to bed  1026.4 on part   98.1 INTERNAL    0.0 mm2 | real regions 8
+GBG-SP-AR-R-S-HI-r5c carrier.stl             | upright as fitted | worst raw   0.0 | bridges max 10.57 | support to bed  1054.9 on part   98.1 INTERNAL    0.0 mm2 | real regions 8
+GBG-SP-AR-R-S-LO-r5c carrier.stl             | upright as fitted | worst raw   0.0 | bridges max 10.57 | support to bed  1309.2 on part   98.1 INTERNAL    0.0 mm2 | real regions 7
 EXIT=0

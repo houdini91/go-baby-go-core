@@ -1060,3 +1060,49 @@ in scratch; after every FS1 push featurespecs == 2 and PS1 53 parts, else revert
   * Other tabs that are NOT this lane's and NOT scratch by name: 'Assembly 1' + 'BOM : Assembly 1' (the document's original
     assembly), the headrest / pommel tabs, and the '(r5, outdated) ...' tabs (renamed by lane 6). 'SCRATCH lane14' x2 = mine,
     deleted at the end.
+- SCRATCH verification of the FS1 candidate (= git 73e0d65, the exact file): wing feature from the scratch FS: INFO (83 s);
+  review kit (both L-L-LO): 53 parts, only 'tenon end round' x2; coupon: 17 parts, only the vestigial 'tenon end round'
+  (first try: gauge engraving targeted solids(gid) which included the text tools -> fixed by a transient body query).
+  Carrier sets L + R in the same scratch studio as wing + kit + coupon: 'Part Studio failed to regenerate' (0 parts; too much in
+  one studio) -> carriers verified via the experiment hook instead (V8 = the same section values; S-HI + L-HI both sides CLEAN).
+  Scratch Part Studio deleted 21:32 (REST 200).
+- FEATURE STUDIO 1 PUSH 21:23 UTC (73e0d65 code, cmp identical to the scratch-built file; the old FS1 == git 2bb4f31^ file,
+  kept as <scratchpad>/l14/serve/fs1_049e.fs for a revert): featurespecs 2; Part Studio 1 53 parts after ~3.5 min regen; element
+  mv 94c222af59dcf4c1a14d4146. Export (translation 6b060111..., METRES) -> <scratchpad>/stl_94c2 -> cad/stl (53). l14/checks.sh
+  -> l14/*_94c2.log: carwing 0.03/0.00, lipgap3 under the collar max 2.31, carbon skin 1.66, parent face 1 region 1478 mm2,
+  captive 0 (button^car 0.010 at full press), insertion identical to 1062, wall skin 1.31 / 1.57; options/interfere.py ->
+  options/interfere_l14_94c2.json: same 8 non-'deliberate'-tagged rows as l13 (contact sheets, key plug ribs, carrier x wing
+  residue 0.029/0.028 vs 0.025/0.024: the child-side tooth root 0.2 lower) -> 0 non-deliberate.
+- STEP 2 (right carrier set): retry in the carriers tab = REST insert of 'Carrier set right' (suppressed) -> 500 after 330 s
+  (lane 13's result again), but it APPLIED 4 min later (history 21:41, suppressed). -> fallback per brief: new tab 'Side pads r5c
+  X - carriers right (4)' (e 8af50fa60aa433174d1d8ca5) = REST copy of the carriers tab, its 'Carrier set left' deleted, 'Carrier
+  set right' (FS1) inserted suppressed (1 s) and unsuppressed in the UI (no REST timeout).
+- Right tab 'carriers right (4)' after the UI unsuppress: 27 parts, message only 'tenon end round' (AR-R-S-HI collar R2 / arm
+  root R2, AR-R-L-HI collar R2.5 / arm root R1.5). Left tab (renamed 'Side pads r5c X - carriers left (4)'): the late-applied
+  suppressed right-set feature deleted; 'Carrier set left' with FS1 73e0d65: only 'tenon end round' (L-HI/S-HI same radii).
+  Both re-exported (translations 6b0605dc...28/27) -> cad/stl/carriers (40 files); f8_local 0 non-deliberate; carbon skin 1.66.
+- Review assembly (REST): 53 instances / kit-off 7, 0 suppressed, 0 missing part ids; assembly mv 5ae4ee0f..., kit-off fe3b4323...
+  (instances follow Part Studio 1; not re-shot this lane: the review parts' outside is unchanged -- the roof/tooth are inside the
+  socket, the catch text is in its pocket).
+- CLEANUP: Scratch Part Studio deleted 21:32, scratch Feature Studio deleted (REST 200); after it Feature Studio 1 = 2 specs,
+  Part Studio 1 = 53 parts. Tab closed; loopback server :4414 (PID 2958794) stopped.
+
+## HANDOFF (session 15 end, lane 14) -- read this first
+State: git laterals-r5c-x (local, NOT pushed) = Onshape 'Feature Studio 1' (73e0d65 code); Part Studio 1 mv 94c222af (53 parts,
+kit WARNING = only 'tenon end round', wing INFO). cad/stl = the 94c2 export; cad/stl/carriers = both carrier tabs (FS 73e0d65).
+DONE: D1 HI nose (V8 for HI only); right carrier set in its own tab; stray tabs listed (not deleted); B3 as-built table; F2/F2b
+audit + roof/tooth lean fix; F3b fits table; F3 coupon option (XCheck.COUPON); F4 BOM_r5c.md; F5 gauge SP-2 22; F1 catch text;
+F8 local (carriers x chair).
+FOR THE OWNER / LEAD:
+  (1) B3 FAIL: the wing's catch-notch wall dents at 1.0 x first-gives (bar 1.3): the catch bears on ~1.6 of its 3.0 drop (short,
+      sloped notch front wall in the curved floor). Options in ACCEPTANCE B3 (vertical notch wall / deeper catch / coupon first).
+  (2) F2b: the roof flanks print at 44.7 deg (t'-lean residual), the ridge R2 is a 2.8 strip.
+  (3) The HI carriers' nose is 1.7 mm fuller toward the child side and 2 mm taller than the LO nose (D1 fix).
+  (4) Stray tabs 'SP review test (scratch)' (r5b FS experiment, 2026-11-19) and 'SP review (scratch)' (0 parts): delete or keep?
+OPEN: F8 full Onshape matrix (L01/L23/R01/R23 > 15 min each), coupon STL export (the option is not instanced in a tab), D2, D7,
+D9, E2, F7 docs, F11, G1, G3.
+Gotchas: (a) REST POST/DELETE /features block until the regen ends; > ~110 s -> 409, > ~330 s -> 500, and the change may still
+apply minutes later: insert features SUPPRESSED (1 s) and unsuppress in the UI; (b) GET /features and /featurescript 429 all
+session (Retry-After 40447 s); feature ids from the UI DOM (div.os-list-item[feature-id]); (c) a studio holding wing + kit + coupon
++ 8 carriers fails to regenerate (0 parts): one carrier set per tab; (d) /documenthistory = last 50 entries only; (e) exports:
+POST .../translations {formatName STL, grouping false, partIds} -> /api/translations/<id> -> /documents/d/<d>/externaldata/<fid>.
