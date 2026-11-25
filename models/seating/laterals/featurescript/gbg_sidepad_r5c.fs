@@ -2021,8 +2021,9 @@ function latchX(context is Context, id is Id, body is Query) returns map
     var cpe = [];
     for (var e in evaluateQuery(context, qOwnedByBody(btn, EntityType.EDGE)))
     {
-        if (evEdgeConvexity(context, { "edge" : e }) != EdgeConvexityType.CONVEX) continue;
-        const q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter);
+        var q = [0, 0, 0];  var cv = false;                              // lane 27: an odd edge must not fail the build (BAD_GEOMETRY on scr27g)
+        try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); }
+        if (!cv) continue;
         if (q[0] > PATCH_D - 1.5 && q[1] < BTN_T[1] + 0.1) cpe = append(cpe, e);   // the cap only (webs / tip bar sit inside the plug slots)
     }
     const cpR = size(cpe) > 0 ? roundEdgesR(context, id + "cpr", cpe, "button cap edge", 1, [1.5, 1.0]) : 0;
@@ -2044,8 +2045,9 @@ function latchX(context is Context, id is Id, body is Query) returns map
     var be = [];
     for (var e in evaluateQuery(context, qOwnedByBody(bolt, EntityType.EDGE)))
     {
-        if (evEdgeConvexity(context, { "edge" : e }) != EdgeConvexityType.CONVEX) continue;
-        const q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter);
+        var q = [0, 0, 0];  var cv = false;                              // lane 27: an odd edge must not fail the build (BAD_GEOMETRY on scr27g)
+        try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); }
+        if (!cv) continue;
         if (q[0] > XD[1] + 0.5) be = append(be, e);
     }
     const bR = size(be) > 0 ? roundEdgesR(context, BL + "r", be, "bolt tip edges", 1, [1.5, 1.0]) : 0;
