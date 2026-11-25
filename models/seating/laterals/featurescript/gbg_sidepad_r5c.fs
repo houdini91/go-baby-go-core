@@ -3000,19 +3000,21 @@ function armPoses() returns array
     for (var k = 1; k <= 9; k += 1) out = append(out, [PHI_ROT * (1 - k / 9), 0.0]);
     return out;
 }
-function armRestCheck(context is Context, id is Id) returns string
+function armRestCheck(context is Context, id is Id, s is number, drop0 is number, zs0 is number) returns string
 {
     stage(context, "arm-rest check: find the arm rest");
     var ar = undefined;
     for (var b in evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.SOLID)))
     {
-        // the left arm rest by its box (x 60..165, z 0..198; part names are not visible to the feature)
+        // the arm rest of side s by its box (left: x 60..165, z 0..198; right: mirrored; part names are not visible to the feature)
         var ok = false;
         try silent { const bb = evBox3d(context, { "topology" : b });  const lo = bb.minCorner / millimeter;  const hi = bb.maxCorner / millimeter;
-                     ok = lo[0] > 50 && lo[0] < 70 && hi[0] > 160 && hi[0] < 170 && lo[2] < 5 && hi[2] > 190 && hi[2] < 205; }
+                     const x0 = s > 0 ? lo[0] : -hi[0];  const x1 = s > 0 ? hi[0] : -lo[0];
+                     ok = x0 > 50 && x0 < 70 && x1 > 160 && x1 < 170 && lo[2] < 5 && hi[2] > 190 && hi[2] < 205; }
         if (ok) ar = b;
     }
-    if (ar == undefined) throw regenError("arm-rest check: left_arm_rest not found");
+    if (ar == undefined) throw regenError("arm-rest check: " ~ (s > 0 ? "left" : "right") ~ "_arm_rest not found");
+    if (s < 0) { ar = copyOf(context, id + "arm", ar);  opTransform(context, id + "armx", { "bodies" : ar, "transform" : mirX() }); }
     const poses = armPoses();
     var arp = [];
     for (var i = 0; i < size(poses); i += 1)
@@ -3048,13 +3050,14 @@ function armRestCheck(context is Context, id is Id) returns string
             mx = max(mx, d[i]);  mn = min(mn, d[i]);
         }
         var push = 1e9;  for (var i = 0; i < 5; i += 1) push = min(push, d[i]);
-        return { "t" : "seat " ~ r1(d[size(d) - 1]) ~ " min " ~ r1(mn) ~ " push " ~ r1(push) ~ (c12 ? " CLOSES12" : "") ~ (c5 ? " CLOSES5" : ""), "c" : c12 || c5 };
+        return { "t" : "seat " ~ f2(d[size(d) - 1]) ~ " min " ~ f2(mn) ~ " push " ~ f2(push) ~ (c12 ? " CLOSES12" : "") ~ (c5 ? " CLOSES5" : ""), "c" : c12 || c5 };
     };
     var out = "";  var worst = 1e9;  var nBad = 0;  var n = 0;
-    const wing = findWing(context, 1);
-    for (var drop in DROPS) for (var zs in [1, -1])
+    var wing = findWing(context, s);
+    if (s < 0) { wing = copyOf(context, id + "wm", wing);  opTransform(context, id + "wmx", { "bodies" : wing, "transform" : mirX() }); }
+    for (var drop in [drop0]) for (var zs in [zs0])
     {
-        const code = armCode(drop) ~ "-" ~ flipCode(zs);
+        const code = sideL(s) ~ "-" ~ armCode(drop) ~ "-" ~ flipCode(zs);
         const cid = id + ("c" ~ armCode(drop) ~ flipCode(zs));   // no "-" in an Id
         stage(context, "arm-rest check " ~ code);
         const car = buildCarrierX(context, cid + "car", wing, drop, zs, false);
@@ -3085,7 +3088,8 @@ function armRestCheck(context is Context, id is Id) returns string
         opDeleteBodies(context, cid + "dc", { "entities" : qUnion(concatenateArrays([[car.carrier], car.carbon])) });
     }
     opDeleteBodies(context, id + "darp", { "entities" : qUnion(arp) });
-    return "ARMREST L: 4 carriers + " ~ n ~ " pad settings, " ~ nBad ~ " below 12 seated or closing; worst seated " ~ r1(worst) ~ " -- " ~ out;
+    if (s < 0) opDeleteBodies(context, id + "dwm", { "entities" : qUnion([wing, ar]) });
+    return "ARMREST " ~ sideL(s) ~ "-" ~ armCode(drop0) ~ "-" ~ flipCode(zs0) ~ ": 1 carrier + " ~ n ~ " pad settings, " ~ nBad ~ " below 12 seated or closing; worst seated " ~ f2(worst) ~ " -- " ~ out;
 }
 // F8: every setting of one side (2 arms x LO/HI x 2 pad screw x `depths` x 5 tilts) against itself and the real chair
 function checkAllX(context is Context, id is Id, definition is map, s is number, depths is array) returns string
@@ -3336,7 +3340,11 @@ export enum XCheck { annotation { "Name" : "Off" } OFF,
     annotation { "Name" : "Carrier set, left: the 4 carriers S/L x LO/HI + carbon pins (builds only those)" } CAR_L,
     annotation { "Name" : "Carrier set, right: the 4 carriers S/L x LO/HI + carbon pins (builds only those)" } CAR_R,
     annotation { "Name" : "Test coupon (F3): socket slice + plug end + clearance ladder (builds only those)" } COUPON,
-    annotation { "Name" : "Arm-rest clearance, left: 4 carriers x D0-D3 x 5 tilts x 2 pad screws over the connect motion (builds nothing)" } ARMREST }
+    annotation { "Name" : "Arm-rest clearance, ONE carrier (below) x D0-D3 x 5 tilts x 2 pad screws over the connect motion (builds nothing)" } ARMREST }
+// lane 18: the arm-rest check runs one carrier at a time (the 4-carrier run did not finish in 25 min); right = the mirrored right wing
+// and the mirrored right arm rest, in the left frame
+export enum XArmCar { annotation { "Name" : "L-S-LO" } LSLO, annotation { "Name" : "L-S-HI" } LSHI, annotation { "Name" : "L-L-LO" } LLLO, annotation { "Name" : "L-L-HI" } LLHI,
+    annotation { "Name" : "R-S-LO" } RSLO, annotation { "Name" : "R-S-HI" } RSHI, annotation { "Name" : "R-L-LO" } RLLO, annotation { "Name" : "R-L-HI" } RLHI }
 export enum XPins { annotation { "Name" : "Static pins fitted (M5 x 20 + nuts)" } PINS, annotation { "Name" : "Pins not used: flush caps fitted" } CAPS }
 
 // lane 17: D1 re-check on the KIT bodies (lane 16 found the rounds routine's per-edge fallback skipping stale edges while it
@@ -3463,6 +3471,11 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
         definition.engrave is boolean;
         annotation { "Name" : "Check every setting against the chair (slow; builds nothing)" }
         definition.checkSet is XCheck;
+        if (definition.checkSet == XCheck.ARMREST)
+        {
+            annotation { "Name" : "Arm-rest check: carrier" }
+            definition.arCar is XArmCar;
+        }
     }
     {
         setVariable(context, "gbgSkipped", "");
@@ -3503,7 +3516,11 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
         if (definition.checkSet == XCheck.ARMREST)
         {
             var rep = "";
-            try { rep = armRestCheck(context, id + "arc"); }
+            const ac = definition.arCar;
+            const acS = (ac == XArmCar.LSLO || ac == XArmCar.LSHI || ac == XArmCar.LLLO || ac == XArmCar.LLHI) ? 1 : -1;
+            const acD = (ac == XArmCar.LSLO || ac == XArmCar.LSHI || ac == XArmCar.RSLO || ac == XArmCar.RSHI) ? DROPS[0] : DROPS[1];
+            const acZ = (ac == XArmCar.LSLO || ac == XArmCar.LLLO || ac == XArmCar.RSLO || ac == XArmCar.RLLO) ? 1 : -1;
+            try { rep = armRestCheck(context, id + "arc", acS, acD, acZ); }
             catch (e) { rep = "ARMREST failed at " ~ stageOf(context) ~ ": " ~ toString(e); }
             reportFeatureInfo(context, id, rep);
             reportParts(context, id + "rp", rep);

@@ -1365,3 +1365,16 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape versio
   + bridge 1.5 + pocket 4.2: 4.71 / 3.61 / 2.28. It cascades: the carbon pins (w +-9, flush at the tip) would stand 1.8 proud -> pins
   20 long starting x_e - 11 (gauge lane SP-2 22 -> 20, BOM), the tenon's z-load bearing area at the tip end -2.5 of 13 (D3 vertical
   bearing ~27 -> ~33 MPa est.), all 8 carriers + every depth piece change. Owner choice (or drop D0 at 15 deg).
+- (3) BLANK CAP 'CP r5c': NOT BUILT this lane (context budget went to (1), (2) and the per-carrier arm-rest runs). Spec for the next
+  lane, from the socket as built (17 x 90 stadium, mouth t' -14.27 -> back t' 10, pitch axis PIV t' -15.27 z 304, side teeth z 277-290,
+  catch notch t' 2-8, 3.0 deep under the plug floor): the cap = plugBody() (the carrier's own plug, so it goes in on the same
+  push + rotate path and the side teeth hold it in every direction except the rotate-back) cut at t' ~ -1 (behind the teeth) +
+  a face skin that closes the mouth. The face cannot come from the kit feature's wing (the socket is already cut): rebuild it
+  in the WING X feature (it still has the original wing surface before the socket cut: copy that surface patch over the stadium
+  + LIPC, thicken inward 2.0) and hand it to the kit, or export it as a named body. Retention: a printed cantilever finger
+  in place of the catch drops into the existing catch notch (rotate-back blocked); parent release = pressing the finger's tab through
+  a flush slot in the cap's PARENT-side face (nothing on the child face), the same direction a parent presses button B. 40 N
+  pull-out = finger shear in the notch (finger 10 x 3 section in PETG at 18 MPa interlayer = 540 N; the notch's 1.6 bearing
+  from B3 governs: compute with l16/xb16_strength.py). R >= 1.5 on the face edges; print face down (no support: the plug end is a
+  stadium prism). Engrave 'CP-L/R r5c' on the plug's rear face (hidden). Assembly: a 'kit-off with cap' tab = the kit-off tab + the
+  cap instance.
