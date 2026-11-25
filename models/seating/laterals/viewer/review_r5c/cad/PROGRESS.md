@@ -1207,3 +1207,6 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape versio
   convex edges only (fs16e). Caps: l16/capsweep16.py (reviewer method): as built z266 up to 0.25-0.37 into the plug at phi -3;
   stem cut 1.3 still 0.14; cut 2.0 clears (-0.12 / -0.15) -> FS stem 5.0 -> 3.0 (crush ribs 2.5 long; retention = coupon item).
   Teeth strength (l16/xb16_strength.log, per tooth): z 275-288 -> corner 2.12 x fuse (one tooth 0.94 of the pair), lean 3.06.
+- fs16e (D1 convex only) + fs16f (plug tooth recess bottom 0.6 lower): carwing L 0.00 / R 0.00 (l16/carwing_scr16f.log; ca99 had 0.03);
+  carrier x wing over the full FS insertion / withdrawal poses 0.0000 (l16/release_sweep_scr16f.log; lifted catch x wing still
+  15.87 mm3 at lift 3.28 = P1 (c) unchanged, not built). Teeth fronts rounded (l16/tooth_sec_fs16e.png).
