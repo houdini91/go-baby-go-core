@@ -19,6 +19,7 @@
 #  NEGATIVE CONTROL (flag CTL=1): the button is shifted +0.6 in z -> the webs must hit the ribs in 4 (instrument sees overlaps)
 import sys, os, glob, numpy as np, trimesh, manifold3d as m3
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'l9')); import sframe
+ONLY8 = os.environ.get('ONLY8') == '1'
 D = sys.argv[1]; OLD = sys.argv[2] if len(sys.argv) > 2 else None; E = os.environ.get; CTL, CTL5, CTL8, CTLT = (E(k) == '1' for k in ('CTL', 'CTL5', 'CTL8', 'CTLT'))
 STROKE, REL = 8.9, 8.3
 def raw(n, d=D):
@@ -43,7 +44,7 @@ if CTL: W['btn'] = mv(W['btn'], dz=0.6)
 if CTL5:
     mm = (man(W['car']) - m3.Manifold.cube([30.0, 6.0, 6.0]).translate([-5.0, -12.0, 236.0])).to_mesh(); W['car'] = trimesh.Trimesh(mm.vert_properties[:, :3], mm.tri_verts, process=False)
 if CTLT:   # remove the jaw (d' < JAW top 14.45 in the tip block t' -4.6..-2.3)
-    mm = (man(W['btn']) - m3.Manifold.cube([3.0, 2.25, 40.0]).translate([11.0, -4.55, 224.0])).to_mesh(); W['btn'] = trimesh.Trimesh(mm.vert_properties[:, :3], mm.tri_verts, process=False)
+    mm = (man(W['btn']) - m3.Manifold.cube([3.6, 2.25, 40.0]).translate([11.0, -4.55, 224.0])).to_mesh(); W['btn'] = trimesh.Trimesh(mm.vert_properties[:, :3], mm.tri_verts, process=False)
 print('parts:', {k: v[0] for k, v in names.items()}, 'CONTROLS:', [k for k, v in (('CTL', CTL), ('CTL5', CTL5), ('CTL8', CTL8), ('CTLT', CTLT)) if v])
 print('1 |x| max (world): ' + ', '.join(f"{k} {np.abs(v[1].bounds[:, 0]).max():.2f}" for k, v in names.items()) + f"; left wing {np.abs(raw('left_wing.stl').bounds[:, 0]).max():.2f}  (target kit <= 165)")
 ks = ['car', 'btn', 'bolt', 'tell', 'sb', 'sc']
@@ -181,18 +182,21 @@ def audit(m, up, nm):
     for comp in nx.connected_components(G):
         fs = fl[list(comp)]; A = a_[fs].sum()
         if A < 0.5: continue
-        P = m.triangles[fs].reshape(-1, 3); h = P[:, 2].mean() - bed; best = None
+        P = m.triangles[fs].reshape(-1, 3); h = P[:, 2].mean() - bed; ctr0 = P[:, :2].mean(0)
+        # a bridge in ANY direction: span <= 11 along it and material under both ends (a down ray from 0.4 beyond each end hits the part)
+        best = None; okb = None
         for th in np.radians(np.arange(0, 180, 5)):
             d2 = np.array([np.cos(th), np.sin(th)]); pr = P[:, :2] @ d2; span = pr.max() - pr.min()
-            if best is None or span < best[0]: best = (span, d2, pr.min(), pr.max())
-        span, d2, p0, p1 = best; ctr = P[:, :2].mean(0); ctr = ctr - (ctr @ d2) * d2
-        ends = [ctr + (p0 - 0.4) * d2, ctr + (p1 + 0.4) * d2]
-        sup = 0
-        for e2 in ends:
-            o_ = np.array([[e2[0], e2[1], P[:, 2].mean() + 0.05]]); lc, ri_, _ = Rm.intersects_location(o_, np.array([[0, 0, -1.0]]))
-            sup += int(len(lc) > 0)
+            if best is None or span < best[0]: best = (span, th)
+            if span > 11.0: continue
+            ctr = ctr0 - (ctr0 @ d2) * d2; sup = 0
+            for e2 in (ctr + (pr.min() - 0.4) * d2, ctr + (pr.max() + 0.4) * d2):
+                o_ = np.array([[e2[0], e2[1], P[:, 2].mean() + 0.05]]); lc, ri_, _ = Rm.intersects_location(o_, np.array([[0, 0, -1.0]]))
+                sup += int(len(lc) > 0)
+            if sup == 2 and (okb is None or span < okb): okb = span
+        span = okb if okb is not None else best[0]; sup = 2 if okb is not None else 0
         cS = (np.linalg.inv(R_)[:3, :3] @ P.mean(0)) if up[2] == 0 else P.mean(0)   # S frame (the W meshes are in S)
-        (bridges if (span <= 11.0 and sup == 2) else bad).append((float(round(A, 1)), float(round(span, 1)), float(round(h, 1)), sup, tuple(float(x) for x in np.round(cS, 1))))
+        (bridges if okb is not None else bad).append((float(round(A, 1)), float(round(span, 1)), float(round(h, 1)), sup, tuple(float(x) for x in np.round(cS, 1))))
     print(f"8 print {nm}: sloped overhang 45-80 deg {ov:.1f} mm2; flat down-faces: {len(bridges)} bridges <= 11 supported both ends "
           f"(largest span {max([b[1] for b in bridges], default=0):.1f}); UNSUPPORTED / > 11: {len(bad)} {sorted(bad, reverse=True)[:6]} -> {'PASS' if not bad else 'CHECK'}")
 for k, up in [('btn', np.array([0, 0, 1.0])), ('bolt', np.array([0, 0, 1.0])), ('tell', np.array([-1.0, 0, 0]))]:
