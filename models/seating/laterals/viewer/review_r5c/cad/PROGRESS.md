@@ -1235,3 +1235,16 @@ kit-side D1 re-check, tenon-in-sleeve strength at 13: OPEN.
 Gotchas: (a) the wing feature's INFO/WARNING text is readable only from the open feature dialog (it re-runs, ~3 min) or the
 feature-list hover tooltip; (b) a REST translation POST can hang > 2 min when PS1 is open in the tab: open a Feature Studio tab
 first; (c) the kit feature in a scratch copy must be re-pointed (namespace) after every FS push, else it keeps the old code.
+
+## Session 18 (CAD lane 17) 2026-11-25 -- safety fixes (kit rounds audit, collar pinch, arm-rest pinch) + reviewer items
+Lane 17 started (base 7e62cec, Part Studio 1 mv 54c8aeac). Order (lane 17 brief): (1) kit rounds audit (lane 16 re-check on every
+kit body + carrier, negative control, R >= 1.5 on finger-reachable convex edges); (2) P2 collar pinch (no finger gap closing
+> 5 -> < 5 in the connect turn; parent face one region, |x| <= 165, insertion sweep 0; then drop the PRINT_GUIDE hands-clear line);
+(3) arm-rest pinch (>= 12 seated, never 12 -> 5 in the turn; arm rest in pinch + insertion sweeps, 8 carriers x D0-D3 x tilt 0/8/15);
+(4) pad spacing verify only (r5c vs r5/r5b vs v1, chest widths + source, D0 margins at 8/15, ACCEPTANCE D7b);
+(5) strength items (plug sections, tenon 13, fwd/up 300 N, 60 C note, release shaft/arm @ 50 N + end stop, D5 wall, B3 table);
+(6) docs/BOM; (7) tell visibility renders cad/l17/; (8) re-export carriers/coupon/caps, coupon warning, l15/checks.sh, assembly,
+ASSEMBLY READY; (9) ACCEPTANCE. HANDS OFF the catch, the notch and the catch pocket. No Onshape version save.
+HARD RULE: experiments only in 'SCRATCH lane17' FS + PS (deleted at the end); FS1 only gets scratch-built code; after every FS1
+push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
+- started; progress section written first.
