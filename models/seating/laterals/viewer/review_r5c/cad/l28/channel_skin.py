@@ -11,7 +11,8 @@ for t in np.arange(-5.0, 9.01, 1.0):
     loc, ri, _ = R.intersects_location(O, np.tile([-1.0, 0, 0], (len(O), 1)), multiple_hits=True)
     sk = []
     for k in range(len(O)):
-        d = np.sort(loc[ri == k][:, 0])[::-1]
+        hit = loc[ri == k]; d = np.sort(hit[:, 0])[::-1] if len(hit) else []
+        if len(d) == 0: continue
         if len(d) >= 2: sk.append((d[0] - d[1], d[0], d[1]))
         elif len(d) == 1: sk.append((0.0, d[0], np.nan))
     if sk: s = min(sk); print(f"{t:5.1f} | {s[0]:.2f} | {s[1]:.2f} | {s[2]:.2f}  ({'THROUGH' if s[0] == 0 else ''})")

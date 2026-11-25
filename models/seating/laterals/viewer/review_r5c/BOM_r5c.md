@@ -1,6 +1,6 @@
 # Side pads r5c X: bill of materials (ACCEPTANCE F4)
 
-Source: Part Studio 1 (branch sidepads-r5c-x, mv 106226a554acebdade629355) part names = the part numbers below; the 8 carriers
+Source: Part Studio 1 (branch sidepads-r5c-x, mv 75521f19e72d9b44f80b79d5, lane 28: Concept A straight push; the turn mechanism's release shaft / arm / rear key plug / catch / 3 springs are gone) part names = the part numbers below; the 8 carriers
 from the carrier-set build (lane 13). Quantities per CARRIER, per SIDE as fitted (one carrier + one depth piece + one pad),
 and for the FULL KIT (both sides, all 4 carriers per side: S/L arm x LOW/HIGH, which the 6 heights need).
 
@@ -12,12 +12,9 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | Part no. | Part | Material / colour | Per carrier | Per side fitted | Full kit |
 |---|---|---|---|---|---|
 | GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c | Carrier (plug + collar + pod + arm + tenon) | PETG, chair colour | 1 | 1 | 8 (4 per side) |
-| GBG-SP-BT-r5c | Button B (12 x 24 stadium, scoop, jaws) | PETG, chair colour | 1 | 1 | 8 |
-| GBG-SP-TS-r5c | Tell sleeve | PETG, orange | 1 | 1 | 8 |
-| GBG-SP-RD-r5c | Release shaft | PETG | 1 | 1 | 8 |
-| GBG-SP-RA-r5c | Release arm (tip sphere in the button jaws) | PETG | 1 | 1 | 8 |
-| GBG-SP-RK-r5c | Rear key plug (crush ribs) | PETG | 1 | 1 | 8 |
-| GBG-SP-CT-r5c | Catch | PETG | 1 | 1 | 8 |
+| GBG-SP-BT-r5c | Button (lane 28: cap in the 37 deg facet + skirt + 3 webs + tip block that captures the bolt's foot + 2 snap arms) | PETG, chair colour | 1 | 1 | 8 |
+| GBG-SP-BL-r5c | Bolt (8 x 27, 30 deg lead-in, foot) | PETG | 1 | 1 | 8 |
+| GBG-SP-TS-r5c | Tell strip (in the well's lower wall; shows when the button / bolt is not home) | PETG, orange | 1 | 1 | 8 |
 | GBG-SP-PC-r5c | Pin cap (flush cap for a static-pin hole, fitted when the pin is not used) | PETG, chair colour | 0 or 2 | 0 or 2 | 0-16 |
 | GBG-SP-DP-Dn-Tm-r5c | Depth piece D0-D3, tilt T0 / 8 / 15 (A/B) | PETG | - | 1 | 2 per depth and tilt used |
 | GBG-SP-PD-r5c | Pad shell | PETG | - | 1 | 2 |
@@ -37,12 +34,12 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | GBG-SP-HW-M5x12C | Tenon screw M5 x 12 countersunk + M5 nut (joint lock) | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-HW-M5x12C | Pad screw M5 x 12 DIN 7991 countersunk (owner rule; the same screw as the tenon screw; lane 17, was M5 x 10 ISO 7380) + M5 nut | - | 1 + 1 | 2 + 2 | STOCK (confirm the count in stock: 2 per side now) |
 | GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
-| GBG-SP-PT-r5c | Dry PTFE spray (dry-film lubricant): on the release ball and the shaft journals only (NOT the catch: lane 16) (lead's decision 1: press 17.9 N at mu 0.3 without it) | a light coat | - | 1 can | BOUGHT |
+| GBG-SP-PT-r5c | Dry PTFE spray: OPTIONAL, only if the coupon's dry press is > 12 N (bolt sides, button skirt / webs) | a light coat | - | 1 can | BOUGHT only if needed |
 | GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | as the r5b cushion |
 | GBG-SP-CV-r5c | Neoprene 3 mm cover (no sew) | - | 1 | 2 | as the r5b cushion |
 
 Notes
-- Per carrier the parts are captive (button on the release arm, shaft from the rear + rear key plug); build a carrier complete.
+- Per carrier the parts are captive: the bolt's foot slides into the button's pocket along z, the pair drops in and the button's 2 snap arms click under their ledges (PRINT_GUIDE assembly order).
 - The springs are the same type everywhere (owner rule): 2 per carrier (lane 26 two-part bolt + button; the turn mechanism's 3 go); no second spring size in the kit. (Phase 2 rewrites the rest of this BOM for the final parts.)
 - Screws and nuts are all M5 from stock; the screw tips end inside the nuts (C4).
 - The coupon uses 2 more springs (+ 2 for the rate / set test) and no screws.

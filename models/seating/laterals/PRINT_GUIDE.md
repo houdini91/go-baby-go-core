@@ -1,8 +1,8 @@
 # Side pads Round 5c (mount X): print guide (Bambu P1S, PETG)
 
-STLs by part number, exported from Onshape branch `sidepads-r5c-x` (Part Studio 1 mv 8cb501647222d595275fdd10 = lane 17, metres; the
+STLs by part number, exported from Onshape branch `sidepads-r5c-x` (Part Studio 1 mv 75521f19e72d9b44f80b79d5 = lane 28, Concept A straight push, metres; the
 carriers from the two carrier tabs; the coupon from the kit option "Test coupon (F3)"). Local copies (git-ignored, regenerate from
-Onshape): `viewer/review_r5c/cad/stl/` (review setting), `.../stl/carriers/` (8 carriers + pins), `.../stl/coupon/` (17 parts),
+Onshape): `viewer/review_r5c/cad/stl/` (review setting), `.../stl/carriers/` (8 carriers + pins), `.../stl/coupon/` (13 parts),
 `.../stl/caps/` (2 pin caps). They are in **chair coordinates**: turn each part to the orientation below in the slicer.
 Orientations and the overhang audit: ACCEPTANCE.md F2 / F2b (`cad/l14/print_audit*.log`, `cad/l15/release_roof_ca99.log`).
 
@@ -12,12 +12,9 @@ Orientations and the overhang audit: ACCEPTANCE.md F2 / F2b (`cad/l14/print_audi
 |---|---|---|---|
 | WG wing reprint (L / R) | upright, as the chair's wing | slicer supports outside only: the bulge's outboard underside (~480 mm2, 31 deg) | inside the socket nothing needs support: teardrop roof at 46 deg, tooth undersides 45 deg, bridges <= 11. Residual 35-45 deg strips <= 3.5 wide at the roof's front ramp, rear guide-wedge taper and ridge blend |
 | AR carrier (8) | **upright as fitted** (plug standing, collar down) | tree supports outside only: the plug floor arch, the collar underside, the arm, the tenon (750-1310 mm2) | the plug's d' faces and bearing bands print as walls; plug bending stays in the layer plane. Do NOT print it on the parent face (300 mm2 internal 37 deg overhangs) or on the plug's side (supports on the bearing face) |
-| BT button | on its stadium side (24 along the bed) | none | jaws open downward as printed |
-| CT catch | on its child-side face | none | its bearing faces print as walls; 'CT r5c' engraved in the pocket side |
-| RD release shaft | on its paddle flat | none | |
-| RA release arm | flat, on its front face | none | tip sphere prints as is |
-| RK rear key plug | flat, on its front face | none | crush ribs |
-| TS tell sleeve | flat ring | none | orange PETG |
+| BT button (cap + skirt + 3 webs + tip block with the foot pocket + 2 snap arms) | **z up** (the cap's long side on the bed) | **OPEN (lane 28 audit): the z-low snap hook stands 0.75 below the base, so the base is 0.75 above the bed -> a 0.75 support / raft under the base until the hook is moved** | webs bridge 10.6 cap -> tip block (<= 11); spring bore teardrop; the snap arms flex in the layer plane |
+| BL bolt (8 x 27, 30 deg lead-in, foot) | **z up** | none | lead-in and foot are in the profile; spring bore teardrop (lane 28 audit: 0 unsupported) |
+| TS tell strip | flat, its d' face on the bed | none | orange PETG (lane 28 audit: 0 overhang) |
 | PC pin cap (0 or 2) | flat outer face on the bed (cone up) | none | only when the static pins are not used |
 | DP depth piece | joint end down (as r5b) | as r5b, on the hidden side (~390 mm2) | the review setting is D1; do not print **D0** until ROUND5_PLAN 5c.12 is settled |
 | PD pad shell | child side down (as r5b) | tree supports on the child side only | back rim R1.5 (lane 17); pad screw M5 x 12 DIN 7991 in a countersink |
@@ -27,37 +24,34 @@ Orientations and the overhang audit: ACCEPTANCE.md F2 / F2b (`cad/l14/print_audi
 | CPN-G gauges (6) | on their back face, engraved face up | none | P0.25 / P0.35 / P0.45 plug, B0.10 / B0.15 / B0.25 band |
 
 **Slicer modifiers (internal strength, no extra parts):** 6 perimeters + 100 % infill in modifier volumes at the plug (whole plug,
-throat to rear), the side teeth and the catch notch in the wing (socket walls t' -14..10, z 205-290), the arm root (first 15 mm),
+throat to rear), the bolt pocket in the wing's bulge (socket wall t' -2..10, z 228-260), the arm root (first 15 mm),
 and the tenon (the defined weak point: keep it as specified so it breaks where intended).
 
-**Dry PTFE (dry-film spray, BOM GBG-SP-PT-r5c):** a light coat on the release arm's tip sphere and the button's jaws (the release
-ball) and the release shaft's journals ONLY. NOT on the catch, its pocket or the notch: the catch must hold by its shape, and
-PTFE on its bearing face lowers the friction that today helps keep it down (mech review 2026-11-25, finding 1). Let it dry.
-Without it the press force rises to ~18 N (mu 0.3); with it the target is 8-12 N (the coupon measures it).
+**Dry PTFE (dry-film spray, BOM GBG-SP-PT-r5c):** optional, a light coat on the bolt's sides and the button's skirt / webs only
+if the coupon's press force is above 12 N dry (model: press 10.0 N at mu 0.2, 12.8 at mu 0.3; insertion 14.9 N at mu 0.3).
 
 **Assembly order (one way only; the parts are captive once the shaft is in):**
 1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with high-Tg epoxy; let it cure.
    Cut 4 more as spares (the pins are the designed weak point).
 2. Press the two M5 nuts into the plug's nut pockets (crush ribs), and the tenon's M5 nut into its side slot.
 3. PTFE as above.
-4. Squeeze the orange tell sleeve into the collar bore from outside.
-5. Hook the release arm's tip sphere up into the button's jaws (they open only at the bottom; the arm hangs below the button,
-   hub toward the child side).
-6. Push button + arm in through the sleeve until the arm's lug meets the stop wall (button flush).
-7. Catch + catch spring into the carrier from below; hold the catch at its rest height (lane 17, design review: this was step 4,
-   with the catch held in a pocket open at the bottom through three steps; now it goes in last before the shaft).
-8. Straight away: release shaft from the rear: the paddle into the catch's C-slot (this holds the catch), the front through the
-   hub's double-D.
-9. Press the rear key plug in (crush ribs). The button can no longer come out (pull-off >= 40 N).
-10. The two return springs onto their pegs in the plug's rear pockets.
-11. Depth piece onto the tenon, M5 x 12 countersunk. The two M5 nuts into the foot's pockets; slide the pad's rail into a groove
+4. Press the orange tell strip into its slot in the lower wall of the button well (it sits 0.8 back from the wall).
+5. Bolt spring onto the guide post in the bolt channel; the button spring onto its boss in the well.
+6. Slide the bolt's foot into the button's foot pocket ALONG z (from either end; the bolt is symmetric in z). Bolt + button are now
+   one pair: the button follows the bolt both ways.
+7. Drop the pair in from the parent side: the bolt into its channel (onto its spring), the webs between the ribs, the cap into the
+   well; push until the two snap arms click under their ledges (cap flush). The pair is captive (the snap ledges hold the button,
+   the button holds the bolt's foot; the channel keeps the foot from sliding out in z).
+8. Check: press the button (bolt goes in, orange shows), let go (flush, orange hidden).
+9. Depth piece onto the tenon, M5 x 12 countersunk. The two M5 nuts into the foot's pockets; slide the pad's rail into a groove
     until the snap bump clicks; M5 x 12 countersunk (DIN 7991, flush) from the child side. Foam + cover; press the clip ring in
     until the barb clicks.
-12. On the chair: push the plug into the mouth at -15 deg and let the cams turn it home (click; the orange ring hides). Either fit
+10. On the chair: push the plug straight into the mouth (no turn); the bolt rides its lead-in and clicks into the pocket. The orange
+    tell shows while the bolt is held in and hides only when the bolt is fully out (latched). Either fit
     the two M5 x 20 static pins from the parent side into the plug's nuts, or press the two flush caps in.
-Connect with the child's hands clear of the wing's front face (the collar closes on it in the last few degrees; ROUND5_PLAN 5c.13).
+Connect with the child's hands clear of the wing's front face (the collar stops 5.5 in front of it: no closing gap, lane 28 pinch check).
 
-**Release:** press the button; the return springs turn the kit back about 3 mm; pull it out. Static pins must be out first: with
+**Release:** press the button fully (orange shows), pull the kit straight out. Static pins must be out first: with
 the pins fitted the button still sinks and shows orange, but the kit does NOT release. Keep unused pins and caps in the kit bag.
 
 ---
