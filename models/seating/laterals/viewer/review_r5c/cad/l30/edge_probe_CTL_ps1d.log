@@ -1,0 +1,11 @@
+CTL=True; probe 5.5 mm; candidate convex mesh edges: car 5444, btn 419
+rim pass 2 R0 #1 (43 deg)            @ S  18.3  -26.0  257.3:  17 mesh edges (max break  58.6) | kit on, latched: 1/17 | kit on, pressed: 17/17 | connect 6 out, pressed: 17/17 | kit off, latched: 1/17 | kit off, pressed: 17/17
+rim pass 2 R0 #2 (52 deg)            @ S  17.7  -27.6  257.7:   7 mesh edges (max break  58.6) | kit on, latched: 2/7 | kit on, pressed: 7/7 | connect 6 out, pressed: 7/7 | kit off, latched: 2/7 | kit off, pressed: 7/7
+D1 29 deg                            @ S  19.4  -19.9  257.5:  19 mesh edges (max break  32.7) | kit on, latched: 2/19 | kit on, pressed: 19/19 | connect 6 out, pressed: 19/19 | kit off, latched: 2/19 | kit off, pressed: 19/19
+D1 30 deg                            @ S  19.5  -21.3  257.7:  43 mesh edges (max break  32.7) | kit on, latched: 14/43 | kit on, pressed: 43/43 | connect 6 out, pressed: 43/43 | kit off, latched: 14/43 | kit off, pressed: 43/43
+cap low edge R1 (snap arm, L 5.2)    @ S  19.2  -25.4  230.5:   9 mesh edges (max break  22.1) | kit on, latched: 3/9 | kit on, pressed: 0/9 | connect 6 out, pressed: 0/9 | kit off, latched: 3/9 | kit off, pressed: 0/9
+cap edge at the jog R1 (L 1.1)       @ S  19.2  -21.9  257.5:   9 mesh edges (max break  22.1) | kit on, latched: 1/9 | kit on, pressed: 0/9 | connect 6 out, pressed: 0/9 | kit off, latched: 1/9 | kit off, pressed: 0/9
+rim R0.5 t -15.6 z 258.4 (L 6.3)     @ S  19.5  -15.6  258.4:   1 mesh edges (max break  15.3) | kit on, latched: 0/1 | kit on, pressed: 0/1 | connect 6 out, pressed: 1/1 | kit off, latched: 0/1 | kit off, pressed: 1/1
+rim R0.5 t -11.8 z 230.1 (L 1.8)     @ S  18.9  -11.8  230.1:  48 mesh edges (max break  50.6) | kit on, latched: 0/48 | kit on, pressed: 0/48 | connect 6 out, pressed: 20/48 | kit off, latched: 9/48 | kit off, pressed: 20/48
+rim R0.5 t -11.8 z 257.9 (L 1.6)     @ S  19.0  -11.8  257.9:  50 mesh edges (max break  51.5) | kit on, latched: 0/50 | kit on, pressed: 0/50 | connect 6 out, pressed: 24/50 | kit off, latched: 16/50 | kit off, pressed: 24/50
+EXIT=0

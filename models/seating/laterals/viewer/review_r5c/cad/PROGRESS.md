@@ -2114,11 +2114,39 @@ SCRATCH lane29 FS 4522a69e / PS 23c5aae5 (inherited, kit LONG/HIGH; delete at th
   concept: the cap sweeps d' 19.5 -> 8.6 over the rib's up-stop ledge (10.6), and the hook cannot move lower (pressed it would hit
   the floor, FLOOR 0.6 at t' -24.6). Cap z-low edge R1 (t' -28..-22.8): the cap's top there IS the R8 crease round (down to d' ~17.9)
   over the low arm (root d' 17.0): not yet fixed.
-- Bisect for the 2 rim edges that take no round (scratch, kit L-LO = PS1's config): fs30g (fix 1 only) already has them on L-LO
-  -> they come with the jog-by-not-cutting realisation (lane 29's union got R1 / R0.5 at about the same place: 'jog L 1.3'); the crease
-  reorder does not add them. Both are below R1.5 -> item 3 (OPEN).
+- The 2 rim edges that take no round (rim pass 2, R0 at S (18.3, -26, 257.3) / (17.7, -27.6, 257.7)) are NOT new: lane 29's own PS1
+  vars (<scratchpad>/l29/serve/ps1_l29_vars.json) carry the identical warning (same edges, same L / dihedral) -- lane 29's HANDOFF
+  listed only 'jog (L 1.3)'. CORRECTION of my bisect note: fs30g on L-LO equals lane 29 there; neither lane-30 change adds them (the
+  L-LO carrier STL of PS1 differs from lane 29's ps1c by 382 tessellation lines / 9 bytes; latch_checks + latch_reach logs identical).
+  On HI they appear now because the crease exists there again.
 - FS1 PUSH (fs30k = git 76b58bf FS; FS1 before = <scratchpad>/l30/serve/fs1_before_l30.fs): 2 specs; PS1 45 parts, no kit error;
   review assembly 45 instances / 45 fixed (occurrences) / 0 suppressed / every PS1 partId present; kit-off 7 / 7 fixed.
   PS1 named warnings: 'button opening rim pass 2: 2 of 42 edges could not take R0.5' x2 (L, R) + 'collar D1 re-check: 2 edges 29 / 30
   deg' x2. Microversions: PS1 3dc8959bbd673230b5a2eb37, FS1 e400c59ceabb771eb81f6801, review 5d8ea7a7e883c3b7dd26672d, kit-off
   6514b69106fe72f3122468f8.
+- CARRIER TABS after the FS1 push (auto-regenerated): left d305c538 mv 4adbdef93b9e163f2836a162, right 8af50fa6 mv
+  b3104ce4f93dcdc1eefd8d87: 27 parts each = 4 named carriers (S-LO, S-HI, L-LO, L-HI) + latch parts + hardware + the 7 chair parts;
+  no kit error, NO leftover bodies (lane 29: 4 unnamed each), 'no crease edge' 0 times in either tab (facet crease R8 on 3 edges per
+  carrier), named warnings left: rim pass 2 (2 edges R0) + D1 re-check (2 edges 29 / 30 deg) per carrier (item 3, OPEN).
+- COUPON (item 2; scratch, fs30k, kit check set COUPON): BUILT, 28 named parts, no kit error: plug end, socket slice, button, bolt,
+  tell, 2 springs, 6 P / B gauges, the 9 lane-29 latch ladders (C 0.10 / 0.15 / 0.20, K 0.15 / 0.20 / 0.30, W 0.2 / 0.3 / 0.4), PTFE
+  button + bolt, spring fixture (base + post, cap, stop sleeves L 22 / L 13.4). Exported -> cad/stl/coupon (28 STL).
+- EXPORTS: PS1 ps1d (45 STL) + 8 carriers (from the tabs) + coupon -> <scratchpad>/l30/stl_ps1d (+ carriers/), cad/stl (local, ignored).
+- CHECKS on ps1d (bash l30/run_all.sh <scratchpad>/l30/stl_ps1d ps1d; py <scratchpad>/l10venv 3.12.3, trimesh 5.2.2; logs l30/*_ps1d.log, all
+  EXIT=0): latch_checks + the 4 controls CTL / CTL5 / CTL8 / CTLT, print_audit (+ z-up control), latch_reach (+ CTL), channel_skin:
+  IDENTICAL to lane 29's ps1c logs; pinch / carwing / kitsharp differ by tessellation only (pinch min seated gap 5.54 vs 5.52, closing
+  through 5 = 0 mm2). Arm rest x 8 (l27/armrest_sweep.py -> l30/armrest_ps1d.log): HI 14.81-14.93, S-LO 12.69 / 12.72, L-LO 9.10 / 9.08
+  (owner deviation, unchanged).
+- ITEM 3 PROBE (l30/edge_probe.py = l29 latch_reach's 5.5 probe swept 30 mm, aimed at each named low-R B-rep edge; CTL=1 contact-only =
+  the negative control; logs l30/edge_probe{,_CTL}_ps1d.log): EVERY listed edge is finger-reachable in some state:
+  | edge (S d' t' z) | latched | pressed | kit off pressed |
+  |---|---|---|---|
+  | rim pass 2 R0 #1 (18.3 -26 257.3, 43 deg) | 1/17 | 16/17 | 16/17 |
+  | rim pass 2 R0 #2 (17.7 -27.6 257.7, 52 deg) | 2/7 | 7/7 | 7/7 |
+  | D1 29 deg (19.4 -19.9 257.5) / D1 30 deg (19.5 -21.3 257.7) | 2/19, 14/43 | 16/19, 40/43 | 19/19, 42/43 |
+  | cap low edge R1 over the snap arm (19.2 -25.4 230.5, L 5.2) | 3/9 | 0/9 | 0/9 (latched kit off 3/9) |
+  | cap edge at the jog R1 (19.2 -21.9 257.5, L 1.1) | 1/9 | 0/9 | 0/9 |
+  | rim R0.5 t' -15.6 z 258.4 (L 6.3) | 0/1 | 0/1 | 1/1 |
+  | rim R0.5 t' -11.8 (z 230.1 / 257.9) | 0/48, 0/50 | 0/48, 0/50 | 19/48, 23/50 (kit off) |
+  The CTL run is >= the swept run in every cell (it sees contact). So no listed edge can be recorded as 'not reachable' (the t' -11.8
+  pieces are unreachable kit ON only). ITEM 3 NOT FIXED: OPEN (see HANDOFF).
