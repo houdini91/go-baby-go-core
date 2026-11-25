@@ -2278,6 +2278,18 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     if (size(crease) == 0) warn(context, "facet crease: no crease edge found (|x| " ~ KIT_XMAX ~ " x facet d' " ~ PATCH_D ~ ")");
     else if (crR == 0) warn(context, "facet crease round failed (" ~ size(crease) ~ " edges)");
     else if (crR < 8.0) warn(context, "facet crease round only R" ~ crR);
+    // lane 28 (decision 3, attempt 2): the crease fillet's ends meet the collar rounds in new SHARP edges (scr28b: 22 left >= 10 deg at
+    // z ~205-211 / 283-301 + the arm-side neck cut at x ~115): round every convex edge >= 10 deg left in the collar box, once
+    {
+        var post = [];
+        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1))
+        {
+            var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral (collar round 2)", e); }
+            if (a < 0 || a >= 10) post = append(post, e);
+        }
+        if (size(post) > 0) roundEdgesR(context, id + "cr2", post, "collar round 2 (after the crease)", 1, [1.5, 1.0]);
+        stage(context, "collar round 2: " ~ size(post) ~ " edges");
+    }
     // ---- lane 27: the latch (well, bar slot, bolt channel; button, bolt, tell, springs)
     const lt = latchX(context, id + "lx", body);
     // lane 17: kit-side D1 RE-CHECK (lane 16's wing fix, applied to the carrier): after the rounds, any convex edge >= 10 deg left

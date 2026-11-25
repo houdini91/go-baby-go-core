@@ -1839,3 +1839,37 @@ plug strength line.
 Lane 28 started (base f40c331, lane 27 guardFail commit). Brief: lane 28 (lead message: decisions 1-6 + lane 25 Phase 2) + lane25/20/21 briefs + Session 27 HANDOFF.
 Files: cad/l28/ (+ the FS, checks, docs). Scratch: 'SCRATCH lane27' FS f403d03e / PS 52ce79ca (inherited; delete at the end).
 - started; progress section written first.
+- ONSHAPE (REST from a plain /api tab, loopback 127.0.0.1:4428 = <scratchpad>/l28/srv28.py): signed in (doc OWNER); no credentials typed.
+  Scratch PS at fs27i (lane 27's last push) had BUILT: 45 parts, no gbgKitErr. Re-synced the scratch FS to git f40c331 (fs28a).
+- DECISION 2 (BAD_GEOMETRY): fs28a (guardFail live) named the failing edges: 'GUARD opening-rim edge scan' x 3 at world (160.7,84.4,
+  299.2) (163.7,80.4,289.3) (162.8,83.7,298) + 'GUARD convexIn edge scan' at (162.8,83.7,298): all at the top end of the crease R8
+  fillet where it ran into the collar (z 289-299). ROOT CAUSE = the crease-FIRST fillet; with the crease filleted after the collar
+  rounds (decision 3) fs28b has NO guard warning (the edges are gone, not skipped). guardFail now also reports L and face count.
+  The collar D1 re-check loop had no stage (its throw read as 'latch: bolt') -> staged 'carrier: collar D1 re-check' + guarded.
+- DECISION 1 (C1 tell) -> l28/captured.py (+ .log). Capture the bolt foot in the button's tip block. FOUND: a button pulled at its
+  TIP (the bolt dragging it down on insertion) self-locks in the 8 mm skirt guide at mu >= 0.15 (tip pull at t' -3.35: mu .1 20.3 N,
+  mu .2 JAM) -- lane 25's racking physics. FIX inside the concept: guide the tip both ways -- the tip bar's rear face on the bolt's
+  front face (no relative d' motion when captured: frictionless) + a 0.7 front PLATE on the rib ends (t' -5.3 vs -5.45). Negative
+  controls: plate guide off -> insertion JAM at mu .3; bolt contact off -> JAM. Geometry (S, z-prismatic, full z): tip block t'
+  -5.3..-2.3 d' 12.9..19.2 minus the foot pocket t' -4.6.. d' 14.45..16.75 (tip bar over, plate in front, JAW under); foot t' -4.45
+  ..-2.0 d' 14.6..16.7. Pre-assembly: the foot slides into the pocket along z; the pair drops in -d'; z held by the channel.
+  | target | lane 26 (uncaptured) | lane 28 captured | verdict |
+  |---|---|---|---|
+  | press <= 12 @ mu .2 (thumb centre/+-5) | 8.20/10.02/6.94 | 8.10/9.90/6.86 | PASS |
+  | press <= 15 @ mu .3 | 9.62/12.95/7.65 | 9.36/12.61/7.44 | PASS |
+  | return >= 1.5 @ mu .3 | 2.03 min | 2.48 min (latched + stroke) | PASS |
+  | insertion <= 25 @ mu .3 (+1 plug) | 5.0 | 14.84 (mu .2 10.26) | PASS |
+  | bolt re-latches by itself @ mu .3 | 1.86 | 2.60 min over the stroke | PASS |
+  | k x 0.85 / x 1.15 | -- | press mu.3 10.72/14.50, return 2.11/2.85, insert 12.8/16.9, relatch 2.21/2.99 | PASS |
+  Tell: orange shows once the cap is >= ~1.6 below the facet (tell top d' 17.9) + 0.2 lost motion = a bolt short by >= ~1.8
+  (engagement < 6.5 of 8.35); measured on the mesh in latch_checks 3b. Strength at the stop: foot 3.1 MPa, tip bar 2.0, jaw 1.6
+  (cantilevers in the layer plane, <= 9).
+- DECISION 4 (plug strength, l28/plug_strength.py -> plug_strength_{ribs,full,tip}.log; lane 25's E8 contact model, section by a
+  0.02 grid, scaled by the ratio to lane 20's PLUG_SEC (control: grid on lane 20's slot A 1123 vs 1125, I 845558 vs 922000 -> ratio)):
+  real throat t' -13.27 (3 web slots 4.6 between the ribs) 2.16 x fuse PASS; full channel slot at the rib ends t' -5.45 2.02 PASS;
+  CONSERVATIVE one full slot d' 3.7-19.5 at the throat (not the real geometry: the ribs are there) 1.92 (< 2). Wing >= 1.34 x first
+  in every direction PASS. No slot / web change needed for the real geometry; the tip-zone margin is thin (2.02).
+- DECISION 3 (crease after the collar rounds): attempt 1 (fs28b): collar R1.5 on ALL 31 edges (0 failures; lane 27 had 2), crease
+  R8 on 3 edges; but the D1 re-check found 22 convex edges >= 10 deg (the crease ends at z ~205-211 / 283-301 + 4 arm-side neck-cut
+  edges at x ~115 that lane 27's builds had as well). Attempt 2 (fs28c): one more round pass (R1.5 / 1.0) over every edge >= 10 deg
+  left in the collar box, after the crease.
