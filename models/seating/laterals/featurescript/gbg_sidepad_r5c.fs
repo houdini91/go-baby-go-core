@@ -3000,16 +3000,25 @@ function armPoses() returns array
 }
 function armRestCheck(context is Context, id is Id) returns string
 {
+    stage(context, "arm-rest check: find the arm rest");
     var ar = undefined;
     for (var b in evaluateQuery(context, qBodyType(qEverything(EntityType.BODY), BodyType.SOLID)))
-        if (getProperty(context, { "entity" : b, "propertyType" : PropertyType.NAME }) == "left_arm_rest") ar = b;
+    {
+        // the left arm rest by its box (x 60..165, z 0..198; part names are not visible to the feature)
+        var ok = false;
+        try silent { const bb = evBox3d(context, { "topology" : b });  const lo = bb.minCorner / millimeter;  const hi = bb.maxCorner / millimeter;
+                     ok = lo[0] > 50 && lo[0] < 70 && hi[0] > 160 && hi[0] < 170 && lo[2] < 5 && hi[2] > 190 && hi[2] < 205; }
+        if (ok) ar = b;
+    }
     if (ar == undefined) throw regenError("arm-rest check: left_arm_rest not found");
     const poses = armPoses();
     var arp = [];
     for (var i = 0; i < size(poses); i += 1)
     {
+        stage(context, "arm-rest check: pose copy " ~ i);
         const cp = copyOf(context, id + ("arp" ~ i), ar);
-        opTransform(context, id + ("arpt" ~ i), { "bodies" : cp, "transform" : inverse(poseT(poses[i][0], poses[i][1])) });
+        const T = poseT(poses[i][0], poses[i][1]);
+        opTransform(context, id + ("arpt" ~ i), { "bodies" : cp, "transform" : inverse(T) });
         arp = append(arp, cp);
     }
     // min distance of `bodies` to the arm rest at each pose -> [d per pose], worst body index per pose
@@ -3044,7 +3053,7 @@ function armRestCheck(context is Context, id is Id) returns string
     for (var drop in DROPS) for (var zs in [1, -1])
     {
         const code = armCode(drop) ~ "-" ~ flipCode(zs);
-        const cid = id + ("c" ~ code);
+        const cid = id + ("c" ~ armCode(drop) ~ flipCode(zs));   // no "-" in an Id
         stage(context, "arm-rest check " ~ code);
         const car = buildCarrierX(context, cid + "car", wing, drop, zs, false);
         opDeleteBodies(context, cid + "dx", { "entities" : qUnion(concatenateArrays([[car.button, car.sleeve, car.rod, car.arm, car.ctch, car.nose], car.springs, car.screws, car.nuts, car.caps])) });
@@ -3484,6 +3493,7 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
                 return;
             }
             var msg = "";  try silent { msg = getVariable(context, "gbgSkipped"); }
+            if (KIT_AUDIT_RPT) reportParts(context, id + "ka", "WARN[" ~ msg ~ "] INFO[" ~ rep ~ "]");
             if (msg != "") reportFeatureWarning(context, id, "COUPON: " ~ msg ~ " |INFO| " ~ rep);
             else reportFeatureInfo(context, id, "COUPON: " ~ rep);
             return;
