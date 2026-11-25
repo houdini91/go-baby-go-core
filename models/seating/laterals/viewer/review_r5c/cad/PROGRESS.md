@@ -1274,3 +1274,21 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
 - (3) ARM REST: l17/armrest_sweep.py on 54c8: L-LO 7.61 seated (closes through 12), S-LO 12.0 (sampled 11.69), HI 13.5. Path model
   l17/armpath_model.py (validated within 0.3): 12 for L-LO needs the arm outboard of x 165 (start heading +14 deg: x max 169) or
   a different arm; FS: LOW arms hold their height 8 mm (ARM_HOLD) -> S-LO ~12.5, L-LO ~8.8. FS ARMREST check (all settings) added.
+- (2) P2 COLLAR PINCH: NOT BUILT (option study, numbers in l17/pinch_opts_54c8.log, l17/sec_overview.png, l17/secz_overview.png).
+  The turn is a rotation about PIV (t' -15.27, z 304: 1 mm in front of the face at the TOP of the mouth), so every carrier surface
+  facing the wing face below the pivot swings onto it by h sin 9 (~15 mm at the collar bottom). On 54c8 (L-L-LO): 1460 mm2 close
+  through 5 over the whole turn (1047 in the pure rotation), 2285 mm2 enter the 5-12 band from > 12. Options tried on paper:
+  (a) shroud: a wing hood round the collar needs >= 15 mm of hood in front of the face at the bottom -> it hits the LO arm root
+      (the arm leaves the collar's lower front at d' -20..24); carrier skirts would have to enter arc slots in the wing below the
+      mouth (z ~200-206, 16 deep), which run into the catch notch (t' 2-8, z ~207; hands off) and the arm rest top (z 197).
+  (b) a collar back that turns 'parallel': a surface that maps onto itself in the rotation is a cylinder about PIV; at the mouth
+      bottom that is a horizontal shelf, so the wing face below the mouth would need a 15 mm shelf (same conflicts as (a)).
+  (c) an open gap: a rear trim at TF - G removes every closing point outside the mouth projection (the plug neck stays): G 5.5
+      leaves 933 mm2 in the 5-12 band (a finger squeezed to 5.5), G 12 leaves 0 outside the mouth (150 mm2 left = plug points
+      inside the mouth projection). But G 12 cuts the button (cap t' -33.5..-21.5) and the arm root (the L-LO arm passes 3.7 mm in
+      front of the wing face at d' -5): the collar head, pod, button, shaft front and the arm start must move 12 forward; the
+      single-arc arm path then ends 12.3 further outboard (xe 128.4 -> 140.7: every depth piece 12 longer) and the L drop (44)
+      over L 43.9 turns vertical. That is a re-layout, not a lane fix.
+  => for the lead / owner: G 12 neck re-layout (look: the collar floats 12 off the wing on the plug; strength: plug section at
+     the mouth unchanged), or a different connect motion (pivot lower / a straight push), which touches the catch and teeth.
+     The PRINT_GUIDE hands-clear line stays.
