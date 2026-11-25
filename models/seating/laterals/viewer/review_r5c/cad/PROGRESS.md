@@ -1292,3 +1292,5 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
   => for the lead / owner: G 12 neck re-layout (look: the collar floats 12 off the wing on the plug; strength: plug section at
      the mouth unchanged), or a different connect motion (pivot lower / a straight push), which touches the catch and teeth.
      The PRINT_GUIDE hands-clear line stays.
+- FS1 PUSH 2026-11-25 (git d7b5900 FS = fs1_l17.fs, = scratch fs17f with the report parts off; the main kit path is the scratch-built
+  fs17c code; previous FS1 = scratchpad l17/serve/fs1_prev.fs for a revert): featurespecs 2. PS1 regen pending.
