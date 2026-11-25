@@ -1436,3 +1436,40 @@ element shown in the tab navigates the tab to another element (here Part Studio 
 Lane 20 started (base f294ea4, Part Studio 1 mv 9f8fb109). Brief: lane20_brief.md (scratchpad). Phase 1 local design + checks
 (cad/l20/), then Phase 2 CAD (scratch 'SCRATCH lane20' first; FS1 only with scratch-built code; review assembly never breaks).
 - started; progress section written first.
+- ONSHAPE CHECK (before Phase 1, read only): the claude-in-chrome tab shows the doc 'view only' + 'Sign in' (REST elements 404) ->
+  signed out. Phase 2 goes the BLOCKED route (FS changes into the git FS, unbuilt, committed, not pushed). Tab closed.
+- PHASE 1 (local, cad/l20/; numbers on the lane-17 8cb5 export = 9f8f geometry; S frame, left side; ESTIMATES):
+  Spec numbers in l20/spec_a.py (single source). Key geometry fact: the button presses along world -x, which in the S frame is
+  U = (-0.796 d', +0.608 t'): a one-piece slider retracting along -x moves its bolt INBOARD and 0.61 mm REARWARD per mm, and a
+  bearing face that holds by shape must contain U, so the wing edge at the pocket mouth is 52.6 deg (R1.5 setback 3.04, not 1.5)
+  and the bolt load is 1/0.796 = 1.26 x the pull.
+  | check (target) | Concept A as specified (U1: one slider, bolt along -x) | command / log |
+  |---|---|---|
+  | fit: bolt swept over its stroke inside the plug (rear wall >= 1.2), pocket skin >= 2.5 (+1.5 bulge), opening >= 3.7 behind the mouth | e 7: only t_f -5.25..-3.0 (skin 2.67-2.82 WITH the +1.5 bulge); e 8: NONE | l20/sweep_fit.py -> sweep_fit.log |
+  | bearing flat (after R1.5 wall edge + bolt tip R1.5), z 232-256 | 51.8 mm2 (mech's 73 assumed 1.5 setbacks + 28 tall) | spec_a.py |
+  | bolt >= 2 x fuse (348 N), 300 N, mu 0.2 | **forward corner 1.18 x, forward lean 1.54, lateral corner 1.55** -- FAIL | l20/strength_a.py (A_VARIANT=U1) -> strength_a_U1.log |
+  | wing >= 1.3 x first-gives | **forward corner: wing dents FIRST at 283 N (< 300, < fuse), 1.00 x**; forward lean 366 N first; lateral lean 468 first -- FAIL | same |
+  | plug | 2.08-4.21 x fuse (PASS) | same |
+  | 60 C (PETG / 3, carbon fuse unchanged) | bolt 0.39-0.68 x fuse lateral/forward, wing dent 94-156 N -- FAIL (as today's X) | same |
+  | spring (one type, 15 latched, along the travel) | no room: 15 along -x = 11.9 of d' + bar 4.5 + seat wall 1.2 = 17.6 > the 17 plug; not inside a 6-wide bolt (bore 6.5) | spec arithmetic |
+  | press <= 12 @ mu 0.2 (<= 15 @ 0.3) | 10.3 / 10.5 N (PASS, if a spring place is found) | l20/press_a.py -> press_a.log |
+  | insert <= 25 | 9.6-11.4 N peak at the lip, 3.5-4.7 riding the wall (PASS) | same |
+  | held by shape at mu 0.05 | face // travel: 0 N along the travel (PASS) | same |
+  | 50 N press on a hard stop | cap stop on the collar, spring L 7.10 (solid 5.35) (PASS by spec) | same |
+  | pinch: no gap closes through 5 (straight push) | today's carriers: 1326-1404 mm2 close through 5 (collar 0.3 off the face); a 5.5 neck (collar zone + arm root up to d' -6) -> 0 mm2 outside the mouth (min seated gap 5.45-5.49); 120-125 mm2 inside the mouth projection (plug, same as lane 17's metric) | l20/pinch_push.py -> pinch_push_8cb5.log; neck volume l20/armcut.py -> armcut_8cb5.log |
+  Not run (stopped by the FAIL above): wobble LP, kit-off trap / R1.5 / |x| / D3b / arm-rest / print meshes, coupon spec.
+  => **STOP (brief): Concept A as specified fails the strength hard rule (latch >= 2 x fuse, wing >= 1.3 x first-gives) and has no
+  spring place; the bolt fit window is 2.25 mm wide.**
+  Smallest changes tried in the same model:
+  - U2: a second bolt tongue z 272-296 on the same slider: NO fix -- the forward pull pitches the plug and the upper tongue carries
+    0 N in the governing cases (band split 579/0, 655/0 N; strength_a_U2.log).
+  - D1 / D1T: the bolt travels SQUARE to the socket wall (-d'): 90 deg wall edge, no 1.26 face factor, no rearward sweep
+    (fit: many positions, sweep_fit.log 'D'); D1T (27 tall, flat 4.0 x 24 = 96 mm2): forward corner wing 522 N = 1.50 x first,
+    bolt 2.66 x fuse; lateral corner 1.73 / 3.46; every case >= 1.3 / 2.0 EXCEPT forward lean: wing 668 N = 1.17 x the arm's 570 N
+    (the arm factor is a lateral-load number, not validated forward: lane 17 review 3). 60 C still FAIL (bolt 0.89 x).
+    COST: the bolt no longer moves along the button's -x. Either the button presses along -d' (a cap face square to the wing
+    flank: a second facet on the collar's parent side, ~37 deg to the |x| 164.5 face -- the owner's 'one clean face' / look), or
+    a two-part slider (button bar along -x driving the bolt along -d' through a face // t': press ~12.3 N + friction > 12, FAIL).
+    Both are concept decisions for the lead / owner (brief: 'don't redesign the concept on your own').
+- STOPPED at Phase 1 (brief rule). Nothing built; FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY
+  977cbd15); Onshape signed out anyway. Lane-19 pin-hole patch NOT applied (Phase 2).
