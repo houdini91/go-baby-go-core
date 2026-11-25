@@ -2035,3 +2035,47 @@ Files: cad/l29/ (+ the FS, checks, docs). Scratch: <scratchpad>/l29/. Onshape: S
 - LOOKS result (l29/render_close.py on scr29g, before = ps1b): after_facet_l29.png (along the facet normal) = cap outline + gap only,
   no slot mouths; after_standing_l29.png (standing 3/4) = three small dark notches remain right at the wing edge (the slot mouths
   behind the plate, t' -11.75..-11, under the wing's mouth round) -- much smaller than before, not a full hide.
+- FINAL CHECKS on the PS1 export ps1c (logs l29/*_ps1c.log, run l29/run_all.sh) = scr29g, identical: |x| <= 164.50; static overlaps 0
+  (spring seats 0.58 / 0.07); press sweep clean, 0.283 at the stop; tell hidden latched (0 rays), button follows the bolt; pair assembly
+  0.000; floor skin 1.27; D3b 0.057; kit-off pocket 8.39; kit-off plug face 5.24 x 9.20 deep (= lane 28, lane 22 kit-off rule PASS);
+  pinch: closing through 5 outside the mouth 0 mm2, min seated gap 5.52; carwing slivers 0.24 / 0.02 mm3 (= lane 28); channel skin =
+  lane 28; print button z-high face down: 4 bridges <= 9.9 + 1 flagged 3.6 bridge (stacked on the jog bridge) + 36 mm2 ramp (CHECK on
+  the coupon print); controls CTL / CTL5 / CTL8 / CTLT red; latch_reach ps1c latched 41 / 152.7 mm (mesh R_est fuzzy, see above).
+- SHOTS cad/l29/: before_standing_ps1b.png / before_facet_ps1b.png (before) vs after_standing_l29.png / after_facet_l29.png /
+  after_threeq_l29.png (scr29g = the FS1 content); ps1c_fullchair / ps1c_parent / ps1c_front / ps1c_threeq / ps1c_kitoff.png (local
+  renders of the PS1 export, l28/render.py), ps1c_close_{standing,facet}_latched, ps1c_close_facet_u3 (bolt 3 short: orange shows),
+  ps1c_close_facet_pressed, ps1c_close_kitoff.png (l29/render_close.py). Browser (Onshape) shots not taken this lane.
+- CARRIER TABS after the push (auto-regenerated): left d305c538 mv 5ed56236 26 parts, right 8af50fa6 mv f8a47e5c 27 parts: AR-x-L-HI
+  MISSING on both (BOOLEAN_BAD_INPUT at 'latch: carrier cuts'; 4 unnamed leftover bodies each). The 'no crease edge' warning is on
+  BOTH HI carriers per side (drop 22 and 44), not one: on HI the crease edge is taken by the collar-round batch before the R8 crease
+  step (HI blend R ~5.5-8.6 vs LO 6.4-11.9 in z sections, l29/crease_r_ps1c_L.log); the 5-point isCrease did not change that. On
+  L-HI the diagnostic lists NO convex edge near |x| 164.5 / d' 19.5 at all. Lane 28's tabs had no KitErr -> new in lane 29.
+  fs29h (intersectInto guard: skip the second subtraction when the target lies wholly inside) does NOT fix it (scratch, kit LONG/HIGH).
+- COUPON (fs29g, scratch kit option COUPON): FAILED at 'coupon: spring fixture' (BOOLEAN_SAME_INPUT: the sleeve's hole was created under
+  the sleeve's own id) -> fixed in git (fs29i), NOT rebuilt / exported. Latch ladders + PTFE pair built before that stage.
+
+ASSEMBLY READY -- review assembly 4aa2e4aa (mv e271021b56a0b3fbdb31f211): 45 instances, 45 fixed, 0 suppressed, every instance's partId
+in Part Studio 1; kit-off b6514e54 (mv b523f3e710ca6841a8902adb) 7 / 7 fixed; Part Studio 1 mv 84217d5fe17ccbf5f084bb7d (45 parts, no
+feature error); Feature Studio 1 mv fe9216e5e068e47fd750eef8 (= git fs29g, 2 specs). Carrier tabs: L-HI carriers missing (above).
+No Onshape version saved.
+
+## HANDOFF (session 29 end, lane 29) -- read this first
+STATE: FS1 / PS1 / review + kit-off assemblies = lane 29 design (cap plate over the slot mouths, lowered ribs + raised web-slot floor,
+z-high snap jog + button printed z-high face down, cap front edge + well front edge rounded, web-slot walls = channel walls). git
+local, NOT pushed; git HEAD FS = fs29i (fs29g + intersectInto guard + coupon sleeve fix) is AHEAD of FS1 (fs29g).
+Scratch LEFT IN PLACE for the repro: Feature Studio 'SCRATCH lane29 FS' 4522a69e4d8c293e39f20b1b (= fs29h), Part Studio 'SCRATCH lane29'
+23c5aae57da5c17dd6f34faf (kit feature FUzqKBN5AHwprp0_1 set to arm LONG / kit HIGH both sides = the failing case; wing FkWgyjmt16Z0YW3_2).
+NEXT (in order):
+ 1. L-HI carriers (regression): in scratch (kit LONG/HIGH), stage the 'latch: carrier cuts' block (well cut / jog rib tzPolyPrism +
+    intersectInto + union / seats) to find the failing boolean; note L-HI has NO convex edge near the |x| face / facet after the trims
+    (the whole parent-face geometry differs there) -- compare the L-HI collar with S-HI. Then push FS1 (check 2 specs, PS1 45 parts,
+    review 45/45, both carrier tabs 27 parts with 4 named carriers each) and re-export.
+ 2. Coupon: rebuild with fs29i (scratch kit option COUPON), export (expect 28 parts), PRINT_GUIDE / BOM already describe it.
+ 3. OPEN R1.5 (B-rep gbgLowR on PS1): cap edge R1 at the low arm bridge (t' -28..-22.8, L 5.2) and at the jog (L 1.1); rim R0.5 / R1
+    pieces at the plate's rear corners (t' -11.8 / -11, under the wing lip kit on), at t' -15.6 z 258.4 (L 6.3), at the jog (L 1.3); 2
+    obtuse 29-30 deg edges where the jog's front ramp meets the crease round. HI carriers: crease taken by the collar round (R3 path).
+ 4. Looks: from a standing 3/4 view three small notches remain at the wing edge (slot mouths t' -11.75..-11 under the wing's mouth
+    round); a full hide needs the plate under the bearing band (t' -11..-6.5) -- band / wobble trade, owner call.
+ 5. Print: the ramped jog leaves one 3.6 bridge stacked on the jog bridge + 36 mm2 of 14 deg ramp: check on the coupon print.
+DEVIATION for the owner: L-LO arm rest 9.1 (12 not reachable inside |x| <= 165: best route 9.86 model / ~10.4 built, a 22 mm arm only
+10.7; l29/armroute_scan.log).

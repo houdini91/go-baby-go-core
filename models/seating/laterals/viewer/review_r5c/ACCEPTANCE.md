@@ -4,9 +4,13 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
-## Status at lane 29 (2026-11-25): looks / R1.5 / flat-printing button / coupon ladders on top of lane 28 (Part Studio 1 mv PS1MV, FS1 mv FS1MV)
+## Status at lane 29 (2026-11-25): looks / R1.5 / flat-printing button / coupon ladders on top of lane 28 (Part Studio 1 mv 84217d5fe17ccbf5f084bb7d, FS1 mv fe9216e5e068e47fd750eef8)
 Evidence: cad/PROGRESS.md Session 29 and cad/l29/ (logs *_scr29g = the scratch build of the exact FS pushed to FS1; *_ps1c = the Part
 Studio 1 export after the push). **These lines supersede the lane 28 block below where they overlap.**
+- **REGRESSION (lane 29 push) -- carrier tabs:** the LONG-arm HIGH carriers (AR-L-L-HI, AR-R-L-HI) fail at 'latch: carrier cuts'
+  (BOOLEAN_BAD_INPUT) on both carrier tabs: left tab 26 parts / right 27 with 3 named carriers each + 4 unnamed bodies; S-HI, S-LO,
+  L-LO build. Reproduced in the scratch Part Studio with the kit set to LONG / HIGH; the intersectInto guard (fs29h) does not fix it.
+  **OPEN, first item for the next lane** (lane 28's L-HI STLs in <scratchpad>/l28/stl_ps1b/carriers are the last good ones).
 - **Looks:** the cap runs on as a 2 mm PLATE over the web-slot mouths to t' -12.0 (under the start of the wing's mouth round); the ribs
   under it are topped at d' 8.4. Along the facet normal the strip between the cap and the wing shows only the cap outline + gap
   (cad/l29/after_facet_l29.png vs before_facet_ps1b.png) **PASS**; from a standing 3/4 view three small dark notches remain right at
