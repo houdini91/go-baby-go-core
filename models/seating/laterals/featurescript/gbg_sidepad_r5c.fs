@@ -46,7 +46,7 @@ const LIP_R = 3.0;
 const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;  const ROOF_RR = 2.0;  const ROOF_ANG = 46.0;   // socket loft starts in front of the bulged face; teardrop roof ramps up from ROOF_T0 behind the mouth over ROOF_RAMP, ridge R ROOF_RR
 const PIN_L = 22.0;                                             // Ø2 tenon pins (lane 8: 29 -> 22; at 16 into the curved LONG/LOW arm the lower inboard pin broke out of the arm side at x_e + 12.7)
 // ---------------- arm (v1.1 path) ----------------
-const TAPER_T = -14.0;  const DC = 9.4;  const YEND = 35.0;
+const TAPER_T = -14.0;  const DC = 9.4;  const YEND = 35.0;  const ARM_HOLD = 8.0;   // lane 17: LOW arms run level for 8 mm before the drop (arm-rest clearance)
 const ARM_W = 22.0;  const ARM_H = 31.0;  const ARM_H_END = 30.0;  const ARM_R = 10.5;  const GROW = 3.0;  const ROOT_R = 2.5;   // arm root round (the 22 x 31 arm leaves 2.5 of nose face on the long arm)
 const YAX = YEND + GROW;
 const DROPS = [22.0, 44.0];
@@ -438,9 +438,12 @@ export function armPath(c is number, zp is number) returns map
     const Cc = [st[0] + R * cos((th0 - PI / 2) * radian), st[1] + R * sin((th0 - PI / 2) * radian)];
     const L = R * (th0 + PI);
     const dz = zp - c;
-    const thv = 2 * atan(abs(dz) / L) / radian;
-    const Rv = L / (2 * sin(thv * radian));
-    return { "st" : st, "th0" : th0, "R" : R, "C" : Cc, "L" : L, "dz" : dz, "Rv" : Rv, "c" : c, "h0" : h0 };
+    // lane 17 (arm-rest clearance, review finding 3): LOW arms hold their height for the first ARM_HOLD of the path, then drop
+    // (S-LO 11.7 -> ~12.5 mm to the arm rest; L-LO 7.5 -> ~8.8, its 12 needs a wider path: PROGRESS session 18). HIGH arms unchanged.
+    const u0 = dz < 0 ? ARM_HOLD : 0;
+    const thv = 2 * atan(abs(dz) / (L - u0)) / radian;
+    const Rv = (L - u0) / (2 * sin(thv * radian));
+    return { "st" : st, "th0" : th0, "R" : R, "C" : Cc, "L" : L, "dz" : dz, "Rv" : Rv, "c" : c, "h0" : h0, "u0" : u0 };
 }
 export function armAt(p is map, u is number) returns map
 {
@@ -449,14 +452,15 @@ export function armAt(p is map, u is number) returns map
     const x = p.C[0] + p.R * cos((th + PI / 2) * radian);
     const y = p.C[1] + p.R * sin((th + PI / 2) * radian);
     var zz = 0;  var sl = 0;
-    if (u <= p.L / 2)
+    const v = max(0, u - p.u0);  const Lv = p.L - p.u0;
+    if (v <= Lv / 2)
     {
-        const ph = asin(min(u / p.Rv, 1)) / radian;
+        const ph = asin(min(v / p.Rv, 1)) / radian;
         zz = p.Rv * (1 - cos(ph * radian));  sl = tan(ph * radian);
     }
     else
     {
-        const ph = asin(min((p.L - u) / p.Rv, 1)) / radian;
+        const ph = asin(min((Lv - v) / p.Rv, 1)) / radian;
         zz = abs(p.dz) - p.Rv * (1 - cos(ph * radian));  sl = tan(ph * radian);
     }
     const s = p.dz < 0 ? -1 : 1;
@@ -2286,14 +2290,14 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // child-safe rounds on the collar / pod / trim (before the button bore)
     stage(context, "carrier: collar rounds");
     var ce = convexIn(context, body, [-15.0, 30.0, -44.0, tCut + 1.0, 195.0, 315.0], 1);   // lane 12: + 1.0 (the lip ring's outer back edge, t' to -14.2 on the parent side)
-    if (KIT_CONTROL && size(ce) > 1)
+    if (KIT_CONTROL && size(ce) > 0)
     {
-        var lmax = 0;  var k0 = 0;
-        for (var i = 0; i < size(ce); i += 1) { const l = evLength(context, { "entities" : ce[i] }) / millimeter;  if (l > lmax) { lmax = l;  k0 = i; } }
-        const o = evEdgeTangentLine(context, { "edge" : ce[k0], "parameter" : 0.5 }).origin / millimeter;
-        setVariable(context, "gbgCtl", "KIT_CONTROL: collar edge left sharp at (" ~ r1(o[0]) ~ " " ~ r1(o[1]) ~ " " ~ r1(o[2]) ~ ") L " ~ r1(lmax));
-        var keep = [];  for (var i = 0; i < size(ce); i += 1) if (i != k0) keep = append(keep, ce[i]);
-        ce = keep;
+        // lane 17 negative control: skip the WHOLE collar round (leaving one edge out of the batch did not work: the fillet's tangent
+        // propagation rounded it with its neighbours), so its edges stay sharp; the kit re-check must list them
+        var where = "";
+        for (var e in ce) { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;  where = where ~ " (" ~ r1(o[0]) ~ " " ~ r1(o[1]) ~ " " ~ r1(o[2]) ~ ")"; }
+        setVariable(context, "gbgCtl", "KIT_CONTROL: collar round skipped, " ~ size(ce) ~ " edges left sharp at" ~ where);
+        ce = [];
     }
     const cr = size(ce) > 0 ? roundEdgesR(context, id + "cr", ce, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
     // root round where the arm leaves the collar's front face
