@@ -2114,3 +2114,11 @@ SCRATCH lane29 FS 4522a69e / PS 23c5aae5 (inherited, kit LONG/HIGH; delete at th
   concept: the cap sweeps d' 19.5 -> 8.6 over the rib's up-stop ledge (10.6), and the hook cannot move lower (pressed it would hit
   the floor, FLOOR 0.6 at t' -24.6). Cap z-low edge R1 (t' -28..-22.8): the cap's top there IS the R8 crease round (down to d' ~17.9)
   over the low arm (root d' 17.0): not yet fixed.
+- Bisect for the 2 rim edges that take no round (scratch, kit L-LO = PS1's config): fs30g (fix 1 only) already has them on L-LO
+  -> they come with the jog-by-not-cutting realisation (lane 29's union got R1 / R0.5 at about the same place: 'jog L 1.3'); the crease
+  reorder does not add them. Both are below R1.5 -> item 3 (OPEN).
+- FS1 PUSH (fs30k = git 76b58bf FS; FS1 before = <scratchpad>/l30/serve/fs1_before_l30.fs): 2 specs; PS1 45 parts, no kit error;
+  review assembly 45 instances / 45 fixed (occurrences) / 0 suppressed / every PS1 partId present; kit-off 7 / 7 fixed.
+  PS1 named warnings: 'button opening rim pass 2: 2 of 42 edges could not take R0.5' x2 (L, R) + 'collar D1 re-check: 2 edges 29 / 30
+  deg' x2. Microversions: PS1 3dc8959bbd673230b5a2eb37, FS1 e400c59ceabb771eb81f6801, review 5d8ea7a7e883c3b7dd26672d, kit-off
+  6514b69106fe72f3122468f8.
