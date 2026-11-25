@@ -509,7 +509,7 @@ function roundEdges(context is Context, id is Id, edges is array, what is string
     // edge by edge (the wing's skin is split into many faces): largest radius that each edge takes
     var minR = 99;  var failed = 0;  var k = 0;  var where = "";
     var byLen = [];
-    for (var e in edges) { var l = 0;  try silent { l = evLength(context, { "entities" : e }) / millimeter; }  byLen = append(byLen, { "e" : e, "l" : l }); }
+    for (var e in edges) { var l = 0;  try { l = evLength(context, { "entities" : e }) / millimeter; } catch (err) { guardFail(context, "evLength (roundEdges)", e); }  byLen = append(byLen, { "e" : e, "l" : l }); }
     byLen = sort(byLen, function(a, b) { return b.l - a.l; });
     var sorted = [];
     for (var m in byLen) sorted = append(sorted, m.e);
@@ -983,7 +983,7 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
     if (attempt(context, id + "a", function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(edges), "radius" : r0 * millimeter }); }))
         return r0;
     var byLen = [];
-    for (var e in edges) { var l = 0;  try silent { l = evLength(context, { "entities" : e }) / millimeter; }  byLen = append(byLen, { "e" : e, "l" : l }); }
+    for (var e in edges) { var l = 0;  try { l = evLength(context, { "entities" : e }) / millimeter; } catch (err) { guardFail(context, "evLength (roundEdgesR)", e); }  byLen = append(byLen, { "e" : e, "l" : l }); }
     byLen = sort(byLen, function(a, b) { return b.l - a.l; });
     var minR = 99;  var failed = 0;  var k = 0;  var where = "";  var stale = 0;
     for (var m in byLen)
@@ -992,12 +992,12 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
         const e = m.e;
         if (size(evaluateQuery(context, e)) == 0) { stale += 1;  continue; }   // lane 16: consumed by an earlier fillet or re-created: counted, re-checked by the caller
         var q = [0, 0, 0];
-        try silent { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;  q = toS(vector(sx * o[0], o[1], o[2])); }   // lane 27: diagnostics never fail the build
+        try { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;  q = toS(vector(sx * o[0], o[1], o[2])); } catch (err) { guardFail(context, "edge midpoint (roundEdgesR report)", e); }   // lane 27: diagnostics never fail the build
         var got = 0;
         for (var rr in rs)
             if (got == 0 && attempt(context, id + ("e" ~ k ~ "_" ~ round(rr * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : e, "radius" : rr * millimeter, "tangentPropagation" : true }); }))
                 got = rr;
-        if (got == 0) { failed += 1;  var dh = -1;  try silent { dh = edgeDihedral(context, e); }  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(m.l) ~ " dihedral " ~ r1(dh) ~ ")"; } else minR = min(minR, got);
+        if (got == 0) { failed += 1;  var dh = -1;  try { dh = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral (roundEdgesR report)", e); }  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(m.l) ~ " dihedral " ~ r1(dh) ~ ")"; } else minR = min(minR, got);
     }
     if (failed > 0) { var lp = "";  try silent { lp = getVariable(context, "gbgLip") ~ "; " ~ getVariable(context, "gbgPins"); }  warn(context, what ~ ": " ~ failed ~ " of " ~ size(edges) ~ " edges could not take R" ~ rs[size(rs) - 1] ~ ":" ~ where ~ " [" ~ lp ~ "]"); }
     else if (minR < rs[0] || stale > 0) { var pv = "";  try silent { pv = getVariable(context, "gbgSeams"); }  setVariable(context, "gbgSeams", pv ~ what ~ ": R" ~ (minR == 99 ? 0 : minR) ~ ".." ~ rs[0] ~ " on " ~ (size(edges) - stale - failed) ~ " edges, " ~ stale ~ " stale (not attempted here); "); }
@@ -1918,12 +1918,20 @@ function convexIn(context is Context, body is Query, b is array, sx is number) r
     for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
     {
         var q = [0, 0, -1e9];                                            // lane 27: an odd edge is skipped, never fails the build
-        try silent { if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;  q = toS(vector(sx * o[0], o[1], o[2])); } }
+        try { if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;  q = toS(vector(sx * o[0], o[1], o[2])); } } catch (err) { guardFail(context, "convexIn edge scan", e); }
         if (q[0] > b[0] && q[0] < b[1] && q[1] > b[2] && q[1] < b[3] && q[2] > b[4] && q[2] < b[5]) out = append(out, e);
     }
     return out;
 }
 
+// lane 27 (lead / owner rule 'no silent fallbacks'): an edge whose evaluation throws is never skipped quietly: a named WARNING
+// with its world location (or 'no box' when even the box fails), listed in the feature message.
+function guardFail(context is Context, what is string, e)
+{
+    var at = "no box";
+    try silent { const bb = evBox3d(context, { "topology" : e });  const m = (bb.minCorner + bb.maxCorner) / 2 / millimeter;  at = "world " ~ r1(m[0]) ~ "," ~ r1(m[1]) ~ "," ~ r1(m[2]); }
+    warn(context, "GUARD " ~ what ~ ": edge evaluation failed at " ~ at);
+}
 // lane 27: the latch of lane 26 (two-part direct press, l26/final.py), cut into the carrier `body` (sheared, after its rounds) and
 // built as separate parts. S frame, latched. Returns the button, bolt, tell, springs [bolt, button] and the parts to shear.
 //   carrier: button WELL under the cap (skirt zone: floor = child face + 1.2; bar-head zone: floor CH_FLOOR) + 3 WEB SLOTS between 2
@@ -1963,7 +1971,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
     {
         var q = [0, 0, 0];  var cv = false;
-        try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); }
+        try { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); } catch (err) { guardFail(context, "opening-rim edge scan", e); }
         if (!cv) continue;
         if (q[0] > PATCH_D - 0.6 && q[1] > BTN_T[0] - 2.0 && q[1] < T_FRONT + 0.5 && q[2] > z0 - 1.5 && q[2] < z1 + 1.5) rim = append(rim, e);
     }
@@ -2021,7 +2029,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     for (var e in evaluateQuery(context, qOwnedByBody(btn, EntityType.EDGE)))
     {
         var q = [0, 0, 0];  var cv = false;                              // lane 27: an odd edge must not fail the build (BAD_GEOMETRY on scr27g)
-        try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); }
+        try { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); } catch (err) { guardFail(context, "cap-edge scan", e); }
         if (!cv) continue;
         if (q[0] > PATCH_D - 1.5 && q[1] < BTN_T[1] + 0.1) cpe = append(cpe, e);   // the cap only (webs / tip bar sit inside the plug slots)
     }
@@ -2045,7 +2053,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     for (var e in evaluateQuery(context, qOwnedByBody(bolt, EntityType.EDGE)))
     {
         var q = [0, 0, 0];  var cv = false;                              // lane 27: an odd edge must not fail the build (BAD_GEOMETRY on scr27g)
-        try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); }
+        try { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); } catch (err) { guardFail(context, "bolt-tip edge scan", e); }
         if (!cv) continue;
         if (q[0] > XD[1] + 0.5) be = append(be, e);
     }
@@ -2253,7 +2261,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         ce = [];
     }
     var ceA = [];  var ceC = [];                                          // lane 27: the neck cut on the arm (d' < -2) rounds on its own
-    for (var e in ce) { var q = [0, 0, 0];  try silent { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); }  if (q[0] < -2.0 || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
+    for (var e in ce) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); } catch (err) { guardFail(context, "collar/arm split", e); }  if (q[0] < -2.0 || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
     const cr = size(ceC) > 0 ? roundEdgesR(context, id + "cr", ceC, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
     const crA = size(ceA) > 0 ? roundEdgesR(context, id + "cra", ceA, "neck cut on the arm round", 1, [2.0, 1.5]) : 0;
     // ---- lane 27: the latch (well, bar slot, bolt channel; button, bolt, tell, springs)
