@@ -1332,3 +1332,17 @@ Gotchas (new): part names are not visible inside a feature (find chair bodies by
 batch fillet's tangent propagation rounds an edge you left out (use 'skip the whole round' as the negative control); the Onshape
 UI session in the tab times out during long regens (REST then hangs: reload the tab); translations queue behind a long scratch
 regen in the same document; trStart's zip names carry the element name prefix and a mangled Ø (l17 norm.sh fixes both).
+
+## Session 19 (CAD lane 18) 2026-11-25 -- release shaft strength, E2 D0 at 8/15, blank cap CP r5c, arm-rest sweep per carrier
+Lane 18 started (base c2b018d, Part Studio 1 mv 9f8fb109). Order (lane 18 brief): (1) release shaft Ø5 -> key + arm root >= 2x PETG
+cross-layer allowable at 50 N thumb force with the catch jammed (grow shaft / journals / key / arm root; keep press <= 12 N @ mu 0.2,
+one spring, captive pull-off >= 40 N, wall skin >= 1.2, parent face one region, insertion 0); (2) E2 D0 at 8 / 15 deg nut-pocket to
+tenon-tip margin >= 2 (pocket position/orientation or short-arm local relief; depth piece outer shape unchanged); (3) blank cap
+'CP r5c' (kit off: flush, wing-matched, hairline seams, clicks into the existing teeth / catch notch, nothing new on the child face,
+parent-removable without tools, child pull-out >= 40 N computed, R >= 1.5, support-free, part number engraved; in the review assembly);
+(4) arm-rest sweep split per carrier (pads, D0-D3, tilt 0/8/15 vs the arm rest, 8 carriers, each run alone <= 15 min); (5) export,
+l15/checks.sh, browser check, ASSEMBLY READY, ACCEPTANCE. HANDS OFF: catch / notch / catch pocket, collar shape / collar back (P2),
+carrier arm route.
+HARD RULE: experiments only in 'SCRATCH lane18' FS + PS (deleted at the end); FS1 only gets scratch-built code; after every FS1
+push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape version save.
+- started; progress section written first.
