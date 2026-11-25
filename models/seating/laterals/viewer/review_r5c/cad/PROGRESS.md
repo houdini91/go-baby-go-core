@@ -1914,3 +1914,45 @@ Files: cad/l28/ (+ the FS, checks, docs). Scratch: 'SCRATCH lane27' FS f403d03e 
   leading edge (t' -14.27): the webs carry the button's press into the plug, so the slots must cross the mouth; with the cap
   flush they read as dark slots 0.7-1.0 long (t') at the wing edge -- visible from a standing view (they face the parent). The two
   'lines' along the facet = the R8 crease blend boundaries + the cap / opening rim rounds.
+- FS1 PUSH 2 (git = fs1_l28b: sloped channel floor, post / spring from it, bolt underside rises, tell front -26.6): scratch build
+  first (scr28g: channel skin >= 1.0 at every t' (0.91 at the wedge start t' -1), carwing 1.14 / 0.50 mm3), then FS1 (2 specs),
+  PS1 wing + kit re-pointed: 45 parts, NO part-id change -> review assembly 45 instances / 45 fixed / 0 missing, kit-off 7 / 7 / 0.
+  Carrier tabs left d305c538 + right 8af50fa6 re-pointed (set, wing, kit): 27 parts each (4 carriers + latch parts + hardware).
+  Coupon (scratch kit option COUPON, fs1_l28b) -> cad/stl/coupon (13 parts: plug end, socket slice, button / bolt / tell / 2 springs
+  (coupon), 6 clearance gauges). The latch clearance ladders of lane 26's coupon spec (channel 0.10/0.15/0.20, pocket front, web-rib)
+  are NOT in the coupon build yet: OPEN.
+- FINAL CHECKS on ps1b (= PS1 mv 75521f19 export; logs l28/*_ps1b.log): latch_checks all PASS (tell hidden latched: 0 rays; follow
+  PASS; pair assembly 0.000; slots at the mouth 4.60; kit-off 5.24 x 9.20 deep; floor skin 1.27; D3b 0.057; kit-off pocket 8.39);
+  controls CTL / CTL5 / CTL8 / CTLT all go red where they should (CTLT re-run with the fixed cube: follow FAIL). Print audit: bolt +
+  tell PASS, button 2 unsupported patches (the z-low snap hook, OPEN). pinch 0 mm2 / gap 5.51. carwing 1.14 / 0.50 (slivers).
+  channel skin >= 1.0. kit_sharp (--scene): button 1 reachable (cap perimeter R1, OPEN); carriers 6-7 reachable flagged features each
+  (largest 424 mm R_est 0.26 at S d' 9 t' -38.5 z 255; 221 mm R_est 0.67 at d' 17.4 t' -8.7 z 257): UNDETERMINED (no baseline run of
+  this mesh tool on a pre-lane-27 carrier; my ps1a parser skipped the carriers by a name bug, so ps1a is not a baseline either).
+  Arm rest x 8 (l27/armrest_sweep.py, straight push): HI 14.87-14.93, S-LO 12.75 / 12.69 PASS; L-LO 9.11 / 9.07 OPEN (as lane 17).
+  Carrier tabs: 'facet crease: no crease edge found' on one carrier per side (named warning; which one: not split per carrier) OPEN.
+- SHOTS cad/l28/: review_fullchair_ps1a.jpg, review_parent_ps1a.png, review_front_ps1a.png, review_kitoff_ps1a.png (browser,
+  Onshape review / kit-off tabs after push 1; push 2 changed only hidden latch geometry), close_button_u0 / u1.5 / u3_ps1a.png (local
+  render along the facet normal, bolt retracted 0 / 1.5 / 3: orange only when retracted), standing_parent_before_ps1b.png (3/4 kit-on
+  render = the 'before' for the lead's looks request).
+- Scratch 'SCRATCH lane27' FS + PS DELETED (REST 200 / 200). Loopback server and tab closed at the end.
+
+ASSEMBLY READY -- review assembly 4aa2e4aa (mv 7982cdc4c6e072f363108902): 45 instances, 45 fixed, 0 missing, 0 suppressed; kit-off
+b6514e54 (mv 5318de4aa87c71dbcafe66c2) 7 / 7 fixed; Part Studio 1 mv 75521f19e72d9b44f80b79d5; Feature Studio 1 mv
+4b7f6b6dc607f138488bf2da; carriers L d305c538 mv dace1636fd38ba4f2be26564, R 8af50fa6 mv 00e4170473800c996f424fb5; workspace mv as
+read 02193129c178b5e6c1bf3bdf. No Onshape version saved.
+
+## HANDOFF (session 28 end, lane 28) -- read this first
+STATE: Concept A (captured-foot two-part button + bolt) is BUILT in FS1 / PS1 / both carrier tabs / coupon; review + kit-off assemblies
+current and fixed. git local, NOT pushed. Lead decisions 1-6: done (numbers above); decision 3 left 8 latch-opening edges (named).
+NEXT (lead's looks request, 2026-11-25, NOT started):
+ (1) ANSWER: the 'two dark slot openings' = the 3 web slots (4.6 wide, z 230.5-235.1 / 241.7-246.3 / 252.9-257.5) where they cross the
+     facet between the cap's rear edge (t' -15) and the wing's leading edge (t' -14.27) / the collar's rear; they face the parent and
+     are visible from a standing view (standing_parent_before_ps1b.png). The extra lines = the R8 crease blend's two boundaries + the
+     opening rim R1 + cap edge R1 + the 0.25 cap gap.
+ (2) PROPOSAL to hide them: extend the CAP rearward over the slot mouths to the collar's rear edge (cap t' -29..-14.6; the ribs then
+     start under the cap: RIB_T0 -14.7 -> under the cap's new rear edge) so the facet shows only the cap outline; re-run captured.py
+     (the cap mass / guide unchanged), plug_strength (ribs shorter at the throat?), latch_checks 5 (slots at the mouth then covered).
+     Alternative: raise the web tops to the facet (d' 19.5) over t' -15..-14.27 so the slots are filled flush (3 small lines remain).
+ (3) lines: one facet blend = drop the opening rim to the cap gap only (rim round inside the gap), keep the crease R8 as the one blend.
+OTHER OPEN: button z-low snap hook 0.75 below the base (print support); cap perimeter R1 < 1.5; 8 sharp latch-opening edges; carrier
+'no crease edge' on one carrier per side; kit_sharp carrier flags UNDETERMINED; L-LO arm rest 9.1; latch ladders not in the coupon.

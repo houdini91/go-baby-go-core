@@ -28,7 +28,7 @@ Session 28 and cad/l28/ (logs named *_ps1b = the final Part Studio 1 export). **
   0.50 mm3 slivers (l28/carwing_ps1b.log) **PASS**. R1.5: the FS re-check lists 8 latch-opening edges (well rear wall / rib fronts at
   the facet, under the cap latched) **OPEN**; the cap perimeter is R1 (kit_sharp: 1 reachable, R_est 0.66) **OPEN**; kit_sharp also
   flags 6-7 reachable features per carrier (largest 424 mm at S d' 9 t' -38.5 z 255, R_est 0.26) **UNDETERMINED** (no lane-27 baseline;
-  review per feature). One left carrier reports 'facet crease: no crease edge found' **OPEN**. Arm rest x 8 carriers: see PROGRESS.
+  review per feature). One carrier per side reports 'facet crease: no crease edge found' (carrier tabs) **OPEN**. Arm rest x 8 (l28/armrest_sweep_ps1b.log, straight push): S-LO 12.75 / 12.69, HI 14.87-14.93 **PASS**; L-LO 9.11 / 9.07 < 12 (closes 12, never 5) **OPEN** (unchanged since lane 17).
 - **Print:** bolt, tell PASS; button: the z-low snap hook stands 0.75 below the base -> 85 + 13.6 mm2 unsupported **OPEN**.
 - **Looks (lead review of the ps1a shots):** the 3 web slots show as dark openings between the cap's rear edge and the wing's
   leading edge, plus the crease / rim lines around the cap **OPEN** (next lane: cover the slot mouths, cut the lines to the cap
