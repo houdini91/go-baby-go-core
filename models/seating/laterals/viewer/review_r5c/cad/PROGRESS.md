@@ -1378,3 +1378,29 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape versio
   from B3 governs: compute with l16/xb16_strength.py). R >= 1.5 on the face edges; print face down (no support: the plug end is a
   stadium prism). Engrave 'CP-L/R r5c' on the plug's rear face (hidden). Assembly: a 'kit-off with cap' tab = the kit-off tab + the
   cap instance.
+- (4) ARM-REST SWEEP per carrier: FS check split (git e61dab5: XCheck.ARMREST + new enum parameter 'arCar' XArmCar, one carrier per
+  run; right = mirrored right wing + mirrored right_arm_rest found by box). Scratch FS 'SCRATCH lane18' (e 890bb04c..., fs18a = git FS,
+  compiled: 2 specs); scratch PS 'SCRATCH lane18' (e 7a9974af..., REST copy of PS1). Updating the copied kit feature to the scratch
+  namespace fails ('Feature does not match': a feature cannot change namespace by update) -> inserted a new feature 'AR check'
+  (suppressed, 200 in < 30 s: FcZ50RQ2pOyZ4JX_2) and unsuppressed it by REST with arCar L-S-LO: the POST returned 500 at 330 s
+  (twice, once by insert, once by unsuppress) and the change did NOT apply (parts list 53, no RPT parts, 2 more minutes of polls).
+  => a single-carrier run is longer than the REST regen limit; it must be started from the feature dialog in the UI (no REST
+  timeout) and read by its RPT parts. NO RESULTS this lane: pads / depth pieces vs the arm rest stay UNDETERMINED; carrier
+  numbers stand as lane 17 (l17/armrest_sweep_carriers_8cb5.log).
+- CLEANUP: scratch FS + PS deleted (REST 200 x2; 0 SCRATCH elements after); FS1 featurespecs 2, PS1 53 parts; tab closed; :4418 stopped.
+  FS1 NOT pushed this lane (nothing was built): Onshape Part Studio 1 = mv 9f8fb109 = lane 17's ASSEMBLY READY state, unchanged.
+
+## HANDOFF (session 19 end, lane 18) -- read this first
+State: git laterals-r5c-x (local, NOT pushed). git FS = Onshape 'Feature Studio 1' + ONLY the check-only change of e61dab5 (arm-rest
+check per carrier; compiled in scratch, never run to the end; builds nothing in normal mode) -> push it to FS1 with the next built
+change. Part Studio 1 mv 9f8fb109 (53 parts), review assembly unchanged since lane 17: ASSEMBLY READY still = workspace mv
+977cbd15fd28afeec535d425 (no re-export, no checks re-run: no geometry changed).
+DONE: (1) release shaft study (2 x not reachable by growing a printed shaft in the plug's room: sizes + room numbers above);
+(2) E2 D0 8/15 study (tip roof 2.5 + bridge 1.5 + pocket 4.2 = 2.28 at 15 deg, with a pin / gauge / bearing cascade); (3) cap spec;
+(4) FS split of the arm-rest check.
+NOT DONE / FOR THE LEAD: (1) and (2) need owner choices (steel shaft or plug rear thickening; tenon tip roof + 20 mm pins, or drop
+D0 at 15 deg); (3) cap not built (spec above); (4) per-carrier arm-rest runs: start each from the UI dialog; (5) export / checks /
+ACCEPTANCE: nothing changed to re-check.
+Gotchas (new): a REST update cannot re-point a copied feature to another Feature Studio ('Feature does not match'): insert a new
+feature instead; any REST insert/update whose regen passes ~330 s returns 500 AND is dropped (not applied later); deleting the
+element shown in the tab navigates the tab to another element (here Part Studio 1: open a Feature Studio first).
