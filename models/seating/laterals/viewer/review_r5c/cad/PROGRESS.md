@@ -1771,3 +1771,5 @@ Lane 27 started (base 9e8f114). Brief: lane 27 (lead message) + lane25_brief.md 
 'SCRATCH lane27' FS + PS first, then FS1; l19 pin-hole patch; 8 carriers + coupon; export + l15/checks.sh incl. the safety meshes;
 assembly + kit-off tab; shots cad/l27/; ACCEPTANCE / BOM / PRINT_GUIDE. Files: cad/l27/.
 - started; progress section written first.
+- ONSHAPE CHECK (2026-11-25, REST from a plain /api tab): sessioninfo 200, doc permissions OWNER/WRITE -> SIGNED IN. No credentials typed.
+  Part Studio 1 mv 9f8fb109 (unchanged since lane 17), Feature Studio 1 mv 24ab26fd.
