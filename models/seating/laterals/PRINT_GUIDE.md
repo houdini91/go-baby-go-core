@@ -37,23 +37,28 @@ Without it the press force rises to ~18 N (mu 0.3); with it the target is 8-12 N
 
 **Assembly order (one way only; the parts are captive once the shaft is in):**
 1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with high-Tg epoxy; let it cure.
+   Cut 4 more as spares (the pins are the designed weak point).
 2. Press the two M5 nuts into the plug's nut pockets (crush ribs), and the tenon's M5 nut into its side slot.
 3. PTFE as above.
-4. Catch + catch spring into the carrier from below; hold the catch at its rest height.
-5. Squeeze the orange tell sleeve into the collar bore from outside.
-6. Hook the release arm's tip sphere up into the button's jaws (they open only at the bottom; the arm hangs below the button,
+4. Squeeze the orange tell sleeve into the collar bore from outside.
+5. Hook the release arm's tip sphere up into the button's jaws (they open only at the bottom; the arm hangs below the button,
    hub toward the child side).
-7. Push button + arm in through the sleeve until the arm's lug meets the stop wall (button flush).
-8. Release shaft from the rear: the paddle into the catch's C-slot, the front through the hub's double-D.
+6. Push button + arm in through the sleeve until the arm's lug meets the stop wall (button flush).
+7. Catch + catch spring into the carrier from below; hold the catch at its rest height (lane 17, design review: this was step 4,
+   with the catch held in a pocket open at the bottom through three steps; now it goes in last before the shaft).
+8. Straight away: release shaft from the rear: the paddle into the catch's C-slot (this holds the catch), the front through the
+   hub's double-D.
 9. Press the rear key plug in (crush ribs). The button can no longer come out (pull-off >= 40 N).
 10. The two return springs onto their pegs in the plug's rear pockets.
 11. Depth piece onto the tenon, M5 x 12 countersunk. The two M5 nuts into the foot's pockets; slide the pad's rail into a groove
-    until the snap bump clicks; M5 x 10 from the child side. Foam + cover; press the clip ring in until the barb clicks.
+    until the snap bump clicks; M5 x 12 countersunk (DIN 7991, flush) from the child side. Foam + cover; press the clip ring in
+    until the barb clicks.
 12. On the chair: push the plug into the mouth at -15 deg and let the cams turn it home (click; the orange ring hides). Either fit
     the two M5 x 20 static pins from the parent side into the plug's nuts, or press the two flush caps in.
 Connect with the child's hands clear of the wing's front face (the collar closes on it in the last few degrees; ROUND5_PLAN 5c.13).
 
-**Release:** press the button; the return springs turn the kit back about 3 mm; pull it out. Static pins must be out first.
+**Release:** press the button; the return springs turn the kit back about 3 mm; pull it out. Static pins must be out first: with
+the pins fitted the button still sinks and shows orange, but the kit does NOT release. Keep unused pins and caps in the kit bag.
 
 ---
 

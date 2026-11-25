@@ -30,12 +30,12 @@ for items already there before adding). STOCK = from the home stock (screws and 
 
 | Part no. | Item | Per carrier | Per side fitted | Full kit | Source |
 |---|---|---|---|---|---|
-| GBG-SP-SP-r5c | Compression spring OD 6 x wire 0.6 x free length 16 (k ~1.18 N/mm), the ONE spring type: 1 catch + 2 returns | 3 | 3 | 24 | BOUGHT |
-| GBG-SP-CF2-r5c | Carbon rod Ø2, cut to 22 (13 in the tenon, 9 in the arm), cut in the gauge's Ø2 lane | 4 | 4 | 32 (8 m of Ø2 rod covers it: 32 x 22 = 704 mm + kerf) | BOUGHT (Ø2 carbon rod) |
+| GBG-SP-SP-r5c | Compression spring OD 6 x wire 0.6 x free length 16, **rate k 1.18 N/mm +-10 %** (6.9 active coils, music wire, closed and ground ends; solid ~5.35), the ONE spring type: 1 catch + 2 returns. Check the rate (test T12) before fitting: the press force scales with it | 3 | 3 | 24 | BOUGHT |
+| GBG-SP-CF2-r5c | Carbon rod Ø2, cut to 22 (13 in the tenon, 9 in the arm), cut in the gauge's Ø2 lane | 4 | 4 | 32 + 8 spare (about 1 m of Ø2 rod: 40 x 22 = 880 mm + kerf) | BOUGHT (Ø2 carbon rod) |
 | GBG-SP-HW-M5x20K | Static pin M5 x 20 DIN 7991 countersunk (optional; else the flush caps) | 2 | 2 | 16 | STOCK |
 | GBG-SP-HW-M5N | M5 nut (static pins; captive in the plug, crush ribs) | 2 | 2 | 16 | STOCK |
 | GBG-SP-HW-M5x12C | Tenon screw M5 x 12 countersunk + M5 nut (joint lock) | - | 1 + 1 | 2 + 2 | STOCK |
-| GBG-SP-HW-M5x10B | Pad screw M5 x 10 button head (ISO 7380) + M5 nut | - | 1 + 1 | 2 + 2 | STOCK |
+| GBG-SP-HW-M5x12C | Pad screw M5 x 12 DIN 7991 countersunk (owner rule; the same screw as the tenon screw; lane 17, was M5 x 10 ISO 7380) + M5 nut | - | 1 + 1 | 2 + 2 | STOCK (confirm the count in stock: 2 per side now) |
 | GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
 | GBG-SP-PT-r5c | Dry PTFE spray (dry-film lubricant): on the release ball and the shaft journals only (NOT the catch: lane 16) (lead's decision 1: press 17.9 N at mu 0.3 without it) | a light coat | - | 1 can | BOUGHT |
 | GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | as the r5b cushion |
@@ -46,3 +46,8 @@ Notes
 - The springs are the same type everywhere (owner rule): 3 per carrier; no second spring size in the kit.
 - Screws and nuts are all M5 from stock; the screw tips end inside the nuts (C4).
 - The coupon (F3) uses 3 more springs and no screws.
+- **Spare fuse pins:** the carbon tenon pins are the designed weak point (they shear first in a hard side load). Keep 8 spare pins
+  cut to 22 (one carrier's set of 4 per side) with the kit; a broken set is replaced by pushing the stubs out and bonding new pins.
+- **Static pins + button:** with the two M5 static pins fitted, pressing the button still sinks it and shows orange, but the kit
+  does NOT release (the pins hold the plug). Take the pins out first. This is on the label and in PRINT_GUIDE (release).
+- **Pins and caps when not used** are small loose parts: keep them in the kit bag, not loose near the child.
