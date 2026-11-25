@@ -1,6 +1,10 @@
 # Side pads r5c X: bill of materials (ACCEPTANCE F4)
 
 Source: Part Studio 1 (branch sidepads-r5c-x, mv 75521f19e72d9b44f80b79d5, lane 28: Concept A straight push; the turn mechanism's release shaft / arm / rear key plug / catch / 3 springs are gone) part names = the part numbers below; the 8 carriers
+
+**Lane 30 status (2026-11-25):** no part-list change. Part Studio 1 mv 3dc8959bbd673230b5a2eb37 (FS1 mv e400c59ceabb771eb81f6801);
+all 8 carriers build again (lane 29 lost the two L-HI carriers); the coupon (28 parts, row GBG-SP-CPN below) is built and exported.
+
 from the carrier-set build (lane 13). Quantities per CARRIER, per SIDE as fitted (one carrier + one depth piece + one pad),
 and for the FULL KIT (both sides, all 4 carriers per side: S/L arm x LOW/HIGH, which the 6 heights need).
 

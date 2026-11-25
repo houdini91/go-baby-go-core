@@ -2150,3 +2150,32 @@ SCRATCH lane29 FS 4522a69e / PS 23c5aae5 (inherited, kit LONG/HIGH; delete at th
   | rim R0.5 t' -11.8 (z 230.1 / 257.9) | 0/48, 0/50 | 0/48, 0/50 | 19/48, 23/50 (kit off) |
   The CTL run is >= the swept run in every cell (it sees contact). So no listed edge can be recorded as 'not reachable' (the t' -11.8
   pieces are unreachable kit ON only). ITEM 3 NOT FIXED: OPEN (see HANDOFF).
+- SHOTS cad/l30/: onshape_review_fullchair_l30.jpg + onshape_review_kitoff_l30.jpg (BROWSER: the Onshape review / kit-off tabs after
+  the push; instance icons show the Part Studio's named warnings); local renders of the ps1d export: ps1d_fullchair (3/4 full chair),
+  ps1d_parent, ps1d_front, ps1d_kitoff (l28/render.py), ps1d_close_standing_latched (standing-view button close-up) + ps1d_close_threeq
+  (l29/render_close.py).
+- Scratch 'SCRATCH lane29' PS + 'SCRATCH lane29 FS' DELETED (REST 200 / 200; no SCRATCH element left, 21 elements). Tabs closed;
+  loopback server stopped by PID.
+- DOCS: ACCEPTANCE (lane 30 status block), BOM (lane 30 status line; no part-list change), PRINT_GUIDE (coupon built, 8 carriers).
+
+ASSEMBLY READY -- review assembly 4aa2e4aa (mv 5d8ea7a7e883c3b7dd26672d): 45 instances, 45 fixed, 0 suppressed, every instance's partId
+in Part Studio 1; kit-off b6514e54 (mv 6514b69106fe72f3122468f8) 7 / 7 fixed; Part Studio 1 mv 3dc8959bbd673230b5a2eb37 (45 parts, no
+kit error); Feature Studio 1 mv e400c59ceabb771eb81f6801 (= git FS fs30k, 2 specs); carriers L d305c538 mv 4adbdef93b9e163f2836a162,
+R 8af50fa6 mv b3104ce4f93dcdc1eefd8d87 (4 + 4 named carriers); workspace mv after the scratch delete 8f66cb367bf01403db724084.
+No Onshape version saved.
+
+## HANDOFF (session 30 end, lane 30) -- read this first
+STATE: FS1 = git FS (fs30k). All 8 carriers + PS1 + coupon build; review 45/45, kit-off 7/7. git local, NOT pushed. No scratch studios.
+DONE: L-HI regression (root cause: kernel-empty rib n envelope intersection -> union BAD_INPUT; rib now = not-cut, no boolean);
+HI crease (arm-side round moved after the crease); intersectInto guards named; coupon built + exported; battery + controls on ps1d.
+OPEN (item 3, R1.5 -- all reachable, cad/l30/edge_probe_ps1d.log):
+ a. 2 rim edges with NO round at the jog front ramp x crease R8 (S 18.3/-26/257.3, 17.7/-27.6/257.7; pre-existing on LO since lane 29,
+    now also on HI) + the 2 D1 edges 29 / 30 deg there. Ideas not yet tried: (i) a dedicated variable-radius / setback round on the
+    ramp x crease corner before the rim batch; (ii) extend the jog's FRONT end into the well's front wall (no front ramp; the print
+    then needs the inset region bridged from the rear ramp only: check the print audit); (iii) move the snap arms rearward out of the
+    crease band (t' -24.6..-21.6 -> ~ -20..-17: check SKIRT_T1 -21.0, the tell recess, the bar head).
+ b. cap low edge R1 over the low snap arm (the cap top is the crease round, d' ~17.9, over the slot top 17.0): lower SNAP[2] (root)
+    to ~16.0 (arm L 6.6, strain ~1.7 %: re-run captured.py / the press + insertion numbers) or move the arms out of the crease band (a.iii).
+ c. cap edge at the jog R1 (L 1.1); rim R0.5 at t' -15.6 (L 6.3); rim R0.5 at t' -11.8 (kit-off reachable only).
+ Anti-spin: the tangent-arc jog (fs30j) is a dead end (G1 chain fails as a whole).
+UNCHANGED: L-LO arm rest 9.1 (owner deviation); 3 small notches at the wing edge (owner call); looks / button concept / plate position.

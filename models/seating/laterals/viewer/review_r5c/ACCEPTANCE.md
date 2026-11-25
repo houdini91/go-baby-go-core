@@ -4,6 +4,33 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 30 (2026-11-25): L-HI carrier regression fixed, HI crease restored, coupon built (Part Studio 1 mv 3dc8959bbd673230b5a2eb37, FS1 mv e400c59ceabb771eb81f6801)
+Evidence: cad/PROGRESS.md Session 30 and cad/l30/ (logs *_ps1d = the Part Studio 1 export after the FS1 push, + the 8 carriers from the tabs).
+**These lines supersede the lane 29 block below where they overlap.**
+- **Carrier tabs: PASS.** Lane 29's L-HI REGRESSION is fixed: ROOT CAUSE = the jog rib was trimmed by intersecting it with a copy of the
+  uncut carrier; on the L-HI collar the kernel returned an EMPTY intersection of two overlapping solids (point probes inside both; a
+  direct INTERSECTION gave 0 bodies), and the union with the dead rib threw BOOLEAN_BAD_INPUT. FIX: the rib is made by not cutting it
+  (the jog prism is subtracted from the well tool before the cut: the same solid, no rib/envelope boolean). Left tab d305c538 and right
+  tab 8af50fa6: 27 parts each, 4 named carriers each (S-LO, S-HI, L-LO, L-HI), no kit error, no leftover bodies. intersectInto now
+  warns by name when nothing is trimmed and throws by name on an empty result (lane 29's silent skip removed).
+- **HI 'no crease edge': PASS.** The arm-side neck-cut round shared a vertex with the crease and rounded it away (staged: 3 crease edges
+  before / 3 after the collar round / 0 after the arm-side round). That round now runs after the crease: 'facet crease R8 on 3
+  edges' on all 8 carriers, 0 'no crease edge' warnings in either tab.
+- **Coupon: BUILT.** 28 named parts, no kit error (latch ladders C / K / W, PTFE pair, spring fixture): cad/stl/coupon.
+- **Review assembly: ASSEMBLY READY.** 4aa2e4aa: 45 instances / 45 fixed / 0 suppressed / every PS1 partId present; kit-off b6514e54
+  7 / 7 fixed. The PS1 (L-LO) geometry is unchanged from lane 29 (latch_checks, print audit, latch_reach, channel skin logs identical
+  to lane 29's ps1c; pinch / carwing / kit_sharp differ by tessellation only). Arm rest x 8: HI 14.81-14.93, S-LO 12.69 / 12.72, L-LO
+  9.10 / 9.08 (owner DEVIATION, unchanged).
+- **R1.5 on finger-reachable edges: OPEN (not fixed this lane).** Every edge on the lead's list is reachable in some state (cad/l30/
+  edge_probe_ps1d.log, 5.5 probe swept 30 mm; contact-only control >= in every cell): the cap's low edge over the snap arm (R1, L 5.2:
+  the cap top there IS the R8 crease round, d' ~17.9, over the arm slot top at d' 17.0); the cap edge at the jog (R1, L 1.1); the rim at
+  t' -15.6 (R0.5, L 6.3; reachable pressed + connecting / kit off); the 2 D1 edges 29 / 30 deg; and 2 rim edges with NO round (R0, 43 /
+  52 deg at S (18.3, -26, 257.3) / (17.7, -27.6, 257.7), reachable when pressed) -- these 2 were already in lane 29's PS1 build (named
+  warning in its vars) but not in its HANDOFF; on the HI carriers they now appear too because the crease exists there again. The rim
+  pieces at t' -11.8 are not reachable kit ON (0 of 48 / 50 mesh edges, latched and pressed) but are reachable kit OFF. Tried: the
+  jog's straight ramps as tangent-arc S-curves (fs30j) -> worse (10 rim edges fail R1, 14 fail R0.5); reverted. Flattening the wave out
+  of the cap is not possible inside the concept (the cap sweeps over the rib's up-stop ledge; the hook cannot move lower).
+
 ## Status at lane 29 (2026-11-25): looks / R1.5 / flat-printing button / coupon ladders on top of lane 28 (Part Studio 1 mv 84217d5fe17ccbf5f084bb7d, FS1 mv fe9216e5e068e47fd750eef8)
 Evidence: cad/PROGRESS.md Session 29 and cad/l29/ (logs *_scr29g = the scratch build of the exact FS pushed to FS1; *_ps1c = the Part
 Studio 1 export after the push). **These lines supersede the lane 28 block below where they overlap.**

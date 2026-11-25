@@ -2,9 +2,11 @@
 
 STLs by part number, exported from Onshape branch `sidepads-r5c-x` (Part Studio 1 mv 75521f19e72d9b44f80b79d5 = lane 28, Concept A straight push, metres; the
 carriers from the two carrier tabs; the coupon from the kit option "Test coupon (F3)"). Local copies (git-ignored, regenerate from
-Onshape): `viewer/review_r5c/cad/stl/` (review setting), `.../stl/carriers/` (8 carriers + pins), `.../stl/coupon/` (lane 29: 28 parts),
+Onshape): `viewer/review_r5c/cad/stl/` (review setting), `.../stl/carriers/` (8 carriers + pins), `.../stl/coupon/` (lane 29: 28 parts; lane 30: built and exported, all 28 present),
 `.../stl/caps/` (2 pin caps). They are in **chair coordinates**: turn each part to the orientation below in the slicer.
 Orientations and the overhang audit: ACCEPTANCE.md F2 / F2b (`cad/l14/print_audit*.log`, `cad/l15/release_roof_ca99.log`).
+
+**Lane 30:** all 8 carriers export again (the L-HI pair was missing after lane 29); the HI carriers now carry the R8 facet crease like the LO ones.
 
 **Print the coupon first** (ROUND5_PLAN 5c.17 / 5c tests): it sets the band clearance, the press force with PTFE and the click.
 
