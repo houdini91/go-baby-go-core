@@ -1512,3 +1512,8 @@ to the socket wall (-d', D1T), button flush in the |x| 164.5 face pressing -x, o
      (ACCEPTANCE: lateral corner ~117, forward ~100). A is ~1.5-1.9 x today at 60 C, both below the fuse: F11 hot load test settles it.
   NOT RUN (stopped): wobble, pinch / kit-off trap / R1.5 / |x| / D3b / arm-rest meshes, print audit, coupon spec, Phase 2 (Onshape
   sign-in not checked; nothing built; FS1 / Part Studio 1 / review assembly untouched: 9f8fb109 / ASSEMBLY READY 977cbd15).
+
+## Session 23 (CAD lane 22) 2026-11-25 -- Concept A D1T + rocker, owner decisions: bulge ~16 local (parent side, faired, D3b 0), bolt ~120 mm2, |x| <= 165 + thumb room, rocker r 0.9/1.0 coupon variable
+Lane 22 started (base 4f58419). Brief: lane22 task (lead message) + lane20_brief.md + lane21_brief.md. Phase 1 = strength with the
+bigger bolt + pocket skin >= 2.5 every direction, then wobble, safety meshes, print audit, coupon spec; Phase 2 = Onshape (sign-in first).
+- started; progress section written first.
