@@ -1,0 +1,29 @@
+# Side pads r5c: print files (STL)
+
+**Empty until the design is final.** The owner decided the STLs are exported after the final CAD. Then this folder holds
+one STL per printed part, named by part number, already in print orientation (on z = 0), as in `headrest/stl/` and
+`pommel/stl/`. Export them from Onshape; do not hand-edit them.
+
+This table is the STL names list. `release/build.py --check` fails if a printed part number in the BOM
+(`viewer/review_r5c/BOM_r5c.md`) has no row here, and warns about expected files that are not in this folder yet
+(`--strict-stl` makes that a failure too). `{a,b}` expands to one file per choice.
+
+| Part no. | Expected STL file(s) | Files |
+|---|---|---|
+| GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c | `GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c.stl` | 8 |
+| GBG-SP-BT-r5c | `GBG-SP-BT-r5c.stl` | 1 |
+| GBG-SP-TS-r5c | `GBG-SP-TS-r5c.stl` | 1 |
+| GBG-SP-RD-r5c | `GBG-SP-RD-r5c.stl` | 1 |
+| GBG-SP-RA-r5c | `GBG-SP-RA-r5c.stl` | 1 |
+| GBG-SP-RK-r5c | `GBG-SP-RK-r5c.stl` | 1 |
+| GBG-SP-CT-r5c | `GBG-SP-CT-r5c.stl` | 1 |
+| GBG-SP-PC-r5c | `GBG-SP-PC-r5c.stl` | 1 |
+| GBG-SP-DP-Dn-Tm-r5c | `GBG-SP-DP-{D0,D1,D2,D3}-{T0,T8A,T8B,T15A,T15B}-r5c.stl` | 20 |
+| GBG-SP-PD-r5c | `GBG-SP-PD-r5c.stl` | 1 |
+| GBG-SP-RG-r5c | `GBG-SP-RG-r5c.stl` | 1 |
+| GBG-SP-WG-{L,R}-r5c | `GBG-SP-WG-{L,R}-r5c.stl` | 2 |
+| GBG-SP-CPN-r5c (tool) | `coupon/GBG-SP-CPN-*-r5c.stl` (one file per coupon piece, named at the export) | - |
+| GBG-SP-GA-r5 (tool) | `../../headrest/stl/tools/rod_cutting_gauge_{base,lid}.stl` (shared tool, lives with the headrest) | 2 |
+
+These rows mirror the current (pre-final) BOM. When the final latch changes the part list, change the BOM first, then this
+table; the check tells you which rows are missing or stale.

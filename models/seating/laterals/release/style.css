@@ -1,0 +1,59 @@
+@page { size: A4; margin: 15mm 14mm 16mm 14mm;
+  @bottom-left { content: "@@FOOTER@@"; font: 7.5pt "DejaVu Sans", sans-serif; color: #777; }
+  @bottom-right { content: "page " counter(page) " / " counter(pages); font: 7.5pt "DejaVu Sans", sans-serif; color: #777; } }
+html { font: 9pt/1.38 "DejaVu Sans", "Liberation Sans", sans-serif; color: #1d1d1f; }
+body { margin: 0; }
+h1 { font-size: 16pt; margin: 0 0 2mm; padding-bottom: 1.5mm; border-bottom: 2px solid #2b5d8a; color: #183c5c; }
+h1 .num { display: inline-block; min-width: 9mm; color: #2b5d8a; }
+h2 { font-size: 11.5pt; margin: 5mm 0 1.5mm; color: #183c5c; break-after: avoid; }
+h3, h4 { font-size: 10pt; margin: 4mm 0 1mm; break-after: avoid; }
+section { break-before: page; }
+section.cover { break-before: auto; }
+p { margin: 1.2mm 0 1.8mm; }
+ul, ol { margin: 1mm 0 2mm; padding-left: 6mm; }
+li { margin: 0.6mm 0; }
+code { font: 8pt "DejaVu Sans Mono", monospace; background: #f1f3f5; padding: 0 0.6mm; border-radius: 1mm; }
+p.src { font-size: 7.5pt; color: #666; margin: 0 0 3mm; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 7.8pt; break-inside: auto; }
+tr { break-inside: avoid; }
+th, td { border: 0.6px solid #b8c2cc; padding: 1mm 1.4mm; vertical-align: top; text-align: left; }
+th { background: #e8eef4; }
+td.pn { white-space: nowrap; font-family: "DejaVu Sans Condensed", "DejaVu Sans", sans-serif; }
+table.bom td.pn { white-space: normal; word-break: break-word; min-width: 30mm; }
+.flag { display: inline-block; font-size: 6.8pt; font-weight: bold; padding: 0.2mm 1.2mm; border-radius: 1mm; color: #fff; background: #777; }
+.flag.buy { background: #c0392b; }
+.flag.stock { background: #2b7a3d; }
+.tofill { border: 1.6px dashed #d9822b; background: #fff6e8; padding: 2mm 3mm; margin: 2.5mm 0; border-radius: 1.5mm; break-inside: avoid; }
+.tofill .tf-h { font-weight: bold; color: #b0601a; font-size: 8pt; letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 0.8mm; }
+.tofill p { margin: 0.5mm 0; }
+.tofill.img { min-height: 38mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.tofill-i { background: #ffe2bf; color: #8a4a10; font-weight: bold; padding: 0 1mm; border-radius: 0.8mm; font-size: 0.92em; }
+.tofill-i.block { display: block; padding: 1.2mm 2mm; margin: 2mm 0; }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 4mm; }
+figure { margin: 0; break-inside: avoid; }
+figure img { width: 100%; max-height: 95mm; object-fit: contain; border: 0.6px solid #ddd; }
+figcaption { font-size: 7.5pt; color: #555; margin-top: 1mm; }
+/* cover */
+.cover .kicker { font-size: 8.5pt; color: #2b5d8a; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 8mm; }
+.cover h1.title { font-size: 26pt; border: none; margin: 2mm 0 5mm; }
+.cover table.meta { width: auto; min-width: 110mm; font-size: 9pt; }
+.cover table.meta th { width: 32mm; }
+.cover .tofill.img { min-height: 60mm; }
+.cover .warn { border-left: 4px solid #c0392b; background: #fdecea; padding: 2mm 3mm; margin: 3mm 0; }
+.cover ol.toc { list-style: none; padding: 0; columns: 2; font-size: 9pt; }
+.cover ol.toc .num { display: inline-block; width: 7mm; color: #2b5d8a; font-weight: bold; }
+/* checklist page */
+.ck-page h1 { font-size: 14pt; }
+.ck-page h2 { margin: 3mm 0 1mm; font-size: 10.5pt; }
+table.ck { font-size: 7.8pt; margin: 1mm 0 2mm; }
+table.ck td, table.ck th { padding: 0.9mm 1.4mm; }
+table.ck td.box { font-size: 11pt; line-height: 1; text-align: center; width: 8mm; padding: 0.3mm; }
+table.ck td.q { width: 16mm; }
+table.ck td.pn { width: 40mm; }
+table.ck td:last-child.q { width: 26mm; }
+table.printed td:nth-child(1) { width: 27mm; } table.printed td:nth-child(3) { width: 17mm; }
+table.printed td:nth-child(4) { width: 11mm; } table.printed td:nth-child(5) { width: 17mm; }
+table.bought td:nth-child(1) { width: 27mm; } table.bought td:nth-child(3), table.bought td:nth-child(4) { width: 15mm; }
+table.bought td:nth-child(5) { width: 24mm; }
+thead { display: table-header-group; }
+h2 + table { break-before: avoid; }
