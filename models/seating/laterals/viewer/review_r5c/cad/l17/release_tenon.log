@@ -1,0 +1,13 @@
+press  11.0 N: shaft torque   74.8 N mm, key tau  15.0 MPa (x allow 1.47); arm root sigma  15.2 MPa (x allow 2.96)
+press  17.9 N: shaft torque  121.7 N mm, key tau  24.3 MPa (x allow 0.90); arm root sigma  24.7 MPa (x allow 1.82)
+press  30.0 N: shaft torque  204.0 N mm, key tau  40.8 MPa (x allow 0.54); arm root sigma  41.4 MPa (x allow 1.09)
+press  50.0 N: shaft torque  340.0 N mm, key tau  68.0 MPa (x allow 0.32); arm root sigma  69.0 MPa (x allow 0.65)
+D0 pad face x  76.5, lever  45.4: 300 N forward y (bears on the 24-tall faces): M  13.6 N m, couple   1572 N, bearing  10.1 MPa
+D0 pad face x  76.5, lever  45.4: 300 N vertical z (bears on the 16-wide faces): M  13.6 N m, couple   1572 N, bearing  15.1 MPa
+D1 pad face x  64.5, lever  57.4: 300 N forward y (bears on the 24-tall faces): M  17.2 N m, couple   1987 N, bearing  12.7 MPa
+D1 pad face x  64.5, lever  57.4: 300 N vertical z (bears on the 16-wide faces): M  17.2 N m, couple   1987 N, bearing  19.1 MPa
+D2 pad face x  52.5, lever  69.4: 300 N forward y (bears on the 24-tall faces): M  20.8 N m, couple   2402 N, bearing  15.4 MPa
+D2 pad face x  52.5, lever  69.4: 300 N vertical z (bears on the 16-wide faces): M  20.8 N m, couple   2402 N, bearing  23.1 MPa
+D3 pad face x  40.5, lever  81.4: 300 N forward y (bears on the 24-tall faces): M  24.4 N m, couple   2818 N, bearing  18.1 MPa
+D3 pad face x  40.5, lever  81.4: 300 N vertical z (bears on the 16-wide faces): M  24.4 N m, couple   2818 N, bearing  27.1 MPa
+60 C: divide every PETG margin by ~3 (fuse unchanged): lateral corner wing dent 352 N -> ~117 N, below the 348 N fuse; forward corner wing dent 298 -> ~100 N; teeth 1.99 x fuse -> ~0.66 x; catch 2.77 -> ~0.92 x (l17/dirs17.log x 1/3)

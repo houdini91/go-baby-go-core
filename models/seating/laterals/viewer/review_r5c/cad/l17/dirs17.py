@@ -10,6 +10,8 @@ HERE = os.path.dirname(XB)
 g0 = {'__file__': XB}; exec(head.replace("HERE = os.path.dirname(os.path.abspath(__file__))", "HERE = %r" % HERE), g0)
 src, HOOK, CATCH0, PLUG0, PLUG1, SECS, EX = (g0[k] for k in ('src', 'HOOK', 'CATCH0', 'PLUG0', 'PLUG1', 'SECS', 'EX'))
 FUSE = 348.0; B = 25.0; TT = 6.0
+# lane 17: the plug section at t' 4 re-measured on the 54c8 export (taller tooth recess, lane 16): l17/b3_measure_54c8.log
+SECS = [s_ for s_ in SECS[:3]] + [(4.0, 799.1, 404595, 14894, 10.63 - 4.0, 260.95, 14.8, 87.6)]
 p, pb, hz, Lt, zc, hc, mu = 5.0, 3.4, 13.0, 8.0, 281.5, 1.6, float(sys.argv[1]) if len(sys.argv) > 1 else 0.2
 b = math.radians(B); nt, nz = math.cos(b) + mu * math.sin(b), -math.sin(b) + mu * math.cos(b); L_ = math.hypot(nt, nz); nt, nz = nt / L_, nz / L_
 patch = ("PT['hook on ledge (pull-out)'] = np.array([(dd, %r, zz, 0, %r, %r, 0.0, %r) for dd in (D0 + 0.5, D1 - 0.5) for zz in np.linspace(%r, %r, 4)], float)"
