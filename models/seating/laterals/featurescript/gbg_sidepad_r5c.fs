@@ -1781,10 +1781,15 @@ const PATCH_D = XD[1];                                           // the button f
 const NECK = 5.5;                                                // collar rear 5.5 in front of the wing (lane 20 pinch: straight push)
 const STROKE = 8.9;  const REL = 8.3;                            // button / bolt stroke to the hard stop (skirt on the floor); bolt clears the wall at 8.3
 const BTN_T = [-29.0, -15.0];  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.25;   // cap outline in the facet, clearance per side
-const SKIRT_T1 = -21.0;  const BAR_D = [12.9, 19.2];  const TIP = [-5.0, -2.3, 15.2];   // skirt t' BTN_T[0]..SKIRT_T1; bar d'; tip bar t' and bottom d'
+const SKIRT_T1 = -21.0;  const BAR_D = [12.9, 19.2];  const TIP = [-5.3, -2.3, 16.75];  // skirt t' BTN_T[0]..SKIRT_T1; bar d'; tip block t' and tip-bar bottom d'
 const WEBS = [[230.8, 234.8], [242.0, 246.0], [253.2, 257.2]];  const WEB_T = [-15.0, -5.0];  const WEB_CLR = 0.3;   // 3 webs (z) between 2 fixed ribs 6.6
 const RIB_T0 = -14.7;  const RIB_T1 = -5.45;                     // the ribs (plug) run t' RIB_T0..RIB_T1 between the web slots
-const FOOT = [-4.7, 15.15];                                     // bolt foot: front t', top d' (G 0: rests 0.05 under the tip bar)
+// lane 28 (lead decision 1, C1 tell): the bolt FOOT is CAPTURED in the button's tip block (l28/captured.py): tip bar above (d' TIP[2]..),
+// 0.7 front PLATE (t' TIP[0]..JAW[0], bears on the rib ends t' RIB_T1: the tip guide that stops the button racking when the bolt drags
+// it), JAW below (d' BAR_D[0]..JAW[1]); the pocket is open to +t' and along z: bolt + button are pre-assembled by sliding the foot in
+// along z, then drop in as a pair (z then held by the channel). A retracted bolt pulls the button down -> the orange tell shows.
+const FOOT = [-4.45, 16.7, 14.6];                               // bolt foot: front t', top d' (0.05 under the tip bar), bottom d' (0.15 over the jaw)
+const JAW = [-4.6, 14.45];                                       // button: plate rear face t' (0.15 in front of the foot), jaw top d'
 const CH_CLR = 0.15;  const CH_FLOOR = 3.7;                      // bolt channel clearance (COUPON VARIABLE 0.10 / 0.15 / 0.20), channel / bar-slot floor d'
 const LEAD = 30.0;                                               // bolt top: 30 deg lead-in to the insertion direction from the front-top edge to the rear face
 // well floor = child-side face + 1.2 under the skirt (l26/floor.log, L-L-LO 8cb5; the collar loft is the same on all carriers): [t', d']
@@ -1932,6 +1937,14 @@ function guardFail(context is Context, what is string, e)
     try silent { const bb = evBox3d(context, { "topology" : e });  const m = (bb.minCorner + bb.maxCorner) / 2 / millimeter;  at = "world " ~ r1(m[0]) ~ "," ~ r1(m[1]) ~ "," ~ r1(m[2]); }
     warn(context, "GUARD " ~ what ~ ": edge evaluation failed at " ~ at);
 }
+// lane 28: the facet crease = a convex edge on the |x| KIT_XMAX face AND the button facet plane d' PATCH_D
+function isCrease(context is Context, e is Query) returns boolean
+{
+    var r = false;
+    try { if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;  r = abs(o[0] - KIT_XMAX) < 0.3 && abs(toS(o)[0] - PATCH_D) < 0.3; } }
+    catch (err) { guardFail(context, "crease edge scan", e); }
+    return r;
+}
 // lane 27: the latch of lane 26 (two-part direct press, l26/final.py), cut into the carrier `body` (sheared, after its rounds) and
 // built as separate parts. S frame, latched. Returns the button, bolt, tell, springs [bolt, button] and the parts to shear.
 //   carrier: button WELL under the cap (skirt zone: floor = child face + 1.2; bar-head zone: floor CH_FLOOR) + 3 WEB SLOTS between 2
@@ -1986,7 +1999,9 @@ function latchX(context is Context, id is Id, body is Query) returns map
     bp = concatenateArrays([bp, [[FLOOR[size(FLOOR) - 1][1] + STROKE, SKIRT_T1], [BAR_D[0], SKIRT_T1], [BAR_D[0], BTN_T[1]], [30.0, BTN_T[1]]]]);
     dtPrism(context, B + "sk", bp, BTN_Z[0], BTN_Z[1]);
     for (var i = 0; i < size(WEBS); i += 1) tipBox(context, B + ("wb" ~ i), BAR_D[0], BAR_D[1], WEB_T[0] - 0.5, WEB_T[1], WEBS[i][0], WEBS[i][1]);
-    tipBox(context, B + "tb", TIP[2], BAR_D[1], TIP[0], TIP[1], BTN_Z[0], BTN_Z[1]);
+    tipBox(context, B + "tb", TIP[2], BAR_D[1], TIP[0], TIP[1], BTN_Z[0], BTN_Z[1]);                 // tip bar (over the foot)
+    tipBox(context, B + "tp", BAR_D[0], TIP[2] + 0.01, TIP[0], JAW[0], BTN_Z[0], BTN_Z[1]);          // lane 28: front plate
+    tipBox(context, B + "tj", BAR_D[0], JAW[1], JAW[0] - 0.01, TIP[1], BTN_Z[0], BTN_Z[1]);          // lane 28: jaw (under the foot)
     opTransform(context, B + "sh", { "bodies" : solids(context, B), "transform" : shearS() });
     const bq = solids(context, B);
     opBoolean(context, B + "u", { "tools" : bq, "operationType" : BooleanOperationType.UNION });
@@ -2040,7 +2055,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const BL = id + "bl";
     const dRear = BOLT[3] - (BOLT[1] - BOLT[0] - 1.5) * tan(LEAD * degree);   // lead-in from the front-top (after the R1.5) to the rear face
     dtPrism(context, BL + "b", [[BOLT[2], BOLT[0]], [BOLT[3], BOLT[0]], [BOLT[3], BOLT[0] + 1.5], [dRear, BOLT[1]], [BOLT[2], BOLT[1]]], BOLT[4], BOLT[5]);
-    tipBox(context, BL + "f", BOLT[2], FOOT[1], FOOT[0], BOLT[0] + 0.01, BOLT[4], BOLT[5]);
+    tipBox(context, BL + "f", FOOT[2], FOOT[1], FOOT[0], BOLT[0] + 0.01, BOLT[4], BOLT[5]);       // lane 28: the captured foot
     opTransform(context, BL + "sh", { "bodies" : solids(context, BL), "transform" : shearS() });
     const blq = solids(context, BL);
     opBoolean(context, BL + "u", { "tools" : blq, "operationType" : BooleanOperationType.UNION });
@@ -2231,23 +2246,6 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         opBoolean(context, id + "cu", { "tools" : qUnion([outerB, plug]), "operationType" : BooleanOperationType.UNION });
     }
     var body = one(context, qContainsPoint(qBodyType(qUnion([outerB, plug, ring]), BodyType.SOLID), QS(15.0, -8.0, 228.0) * millimeter), "carrier");   // lane 9: (XDC, 0, XZC) is now in a return-spring pocket
-    // lane 27: the crease between the |x| face and the button facet: ONE soft round (largest that works), before the collar rounds
-    stage(context, "carrier: facet crease");
-    var crease = [];
-    for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
-    {
-        if (evEdgeConvexity(context, { "edge" : e }) != EdgeConvexityType.CONVEX) continue;
-        const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
-        const q = toS(o);
-        if (abs(o[0] - KIT_XMAX) < 0.3 && abs(q[0] - PATCH_D) < 0.3) crease = append(crease, e);
-    }
-    var crR = 0;
-    for (var r0 in [8.0, 5.0, 3.0])
-        if (crR == 0 && size(crease) > 0 && attempt(context, id + ("crs" ~ r0), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(crease), "radius" : r0 * millimeter }); }))
-            crR = r0;
-    stage(context, "facet crease R" ~ crR ~ " on " ~ size(crease) ~ " edges");
-    if (crR == 0) warn(context, "facet crease round failed (" ~ size(crease) ~ " edges)");
-    else if (crR < 8.0) warn(context, "facet crease round only R" ~ crR);
     // child-safe rounds on the collar / neck / trim (before the latch cuts)
     stage(context, "carrier: collar rounds");
     var ce = convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1);   // lane 27: + the neck cut on the LO arm (d' to -38, z to 171)   // lane 12: + 1.0 (the lip ring's outer back edge, t' to -14.2 on the parent side)
@@ -2261,9 +2259,23 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         ce = [];
     }
     var ceA = [];  var ceC = [];                                          // lane 27: the neck cut on the arm (d' < -2) rounds on its own
+    ce = filter(ce, function(e) { return !isCrease(context, e); });         // lane 28 (lead decision 3): the crease is filleted AFTER the collar rounds
     for (var e in ce) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); } catch (err) { guardFail(context, "collar/arm split", e); }  if (q[0] < -2.0 || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
     const cr = size(ceC) > 0 ? roundEdgesR(context, id + "cr", ceC, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
     const crA = size(ceA) > 0 ? roundEdgesR(context, id + "cra", ceA, "neck cut on the arm round", 1, [2.0, 1.5]) : 0;
+    // lane 28 (lead decision 3): the crease between the |x| face and the button facet: ONE soft round (largest that works), AFTER the
+    // collar rounds (lane 27 filleted it first: the |x| face's top / bottom edges at t' -37 (z 268 / 217) then could not take R1.5)
+    stage(context, "carrier: facet crease (after the collar rounds)");
+    var crease = [];
+    for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE))) if (isCrease(context, e)) crease = append(crease, e);
+    var crR = 0;
+    for (var r0 in [8.0, 5.0, 3.0])
+        if (crR == 0 && size(crease) > 0 && attempt(context, id + ("crs" ~ r0), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(crease), "radius" : r0 * millimeter }); }))
+            crR = r0;
+    stage(context, "facet crease R" ~ crR ~ " on " ~ size(crease) ~ " edges");
+    if (size(crease) == 0) warn(context, "facet crease: no crease edge found (|x| " ~ KIT_XMAX ~ " x facet d' " ~ PATCH_D ~ ")");
+    else if (crR == 0) warn(context, "facet crease round failed (" ~ size(crease) ~ " edges)");
+    else if (crR < 8.0) warn(context, "facet crease round only R" ~ crR);
     // ---- lane 27: the latch (well, bar slot, bolt channel; button, bolt, tell, springs)
     const lt = latchX(context, id + "lx", body);
     // lane 17: kit-side D1 RE-CHECK (lane 16's wing fix, applied to the carrier): after the rounds, any convex edge >= 10 deg left
@@ -2271,14 +2283,15 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // the latch's INSIDE edges (below the facet in the well / slots, d' < PATCH_D - 0.6 in the latch box) are not finger-reachable
     // with the button flush and are counted apart.
     var nIn = 0;
+    stage(context, "carrier: collar D1 re-check");
     {
         var left = [];  var where = "";
         for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1))
         {
-            const qe = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter);
+            const qe = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter);   // (convexIn returned it: it evaluated there)
             if (qe[0] < PATCH_D - 0.6 && qe[1] > BTN_T[0] - 1.5 && qe[2] > BTN_Z[0] - 3.0 && qe[2] < BTN_Z[1] + 3.0) { nIn += 1;  continue; }
-            var a = 0;  try silent { a = edgeDihedral(context, e); }
-            if (a < 10) continue;
+            var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral (collar D1 re-check)", e); }
+            if (a >= 0 && a < 10) continue;
             left = append(left, e);
             const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
             if (size(left) <= 12) where = where ~ " (" ~ r1(o[0]) ~ " " ~ r1(o[1]) ~ " " ~ r1(o[2]) ~ " " ~ round(a) ~ " deg)";

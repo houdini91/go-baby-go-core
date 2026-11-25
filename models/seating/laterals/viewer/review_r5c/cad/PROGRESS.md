@@ -1834,3 +1834,8 @@ plug strength line.
   evaluation in convexIn() during the carrier D1 re-check (the stage log has nothing after 'latch: bolt'); guarded in git HEAD
   (fs27i), pushed to the scratch FS and the kit feature updated at the end of this lane -- RESULT NOT READ: start step 1 of the
   HANDOFF by reading gbgKitErr / gbgSkipped of the scratch Part Studio.
+
+## Session 28 (CAD lane 28) 2026-11-25 -- Concept A E8 two-part: tell follows the bolt (C1), no silent fallbacks, crease-after-collar, plug strength, rebuild, then Phase 2
+Lane 28 started (base f40c331, lane 27 guardFail commit). Brief: lane 28 (lead message: decisions 1-6 + lane 25 Phase 2) + lane25/20/21 briefs + Session 27 HANDOFF.
+Files: cad/l28/ (+ the FS, checks, docs). Scratch: 'SCRATCH lane27' FS f403d03e / PS 52ce79ca (inherited; delete at the end).
+- started; progress section written first.
