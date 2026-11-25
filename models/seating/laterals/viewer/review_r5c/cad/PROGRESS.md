@@ -1431,3 +1431,8 @@ element shown in the tab navigates the tab to another element (here Part Studio 
 - TO FINISH (next lane, once logged in): scratch 'SCRATCH lane19' FS (git FS + the patch) + PS copy -> wing + kit; read gbgPins INFO
   (face plane tilt, rim round R); export; l19/pinalign.py, l19/rimshape.py, l19/pinview.py <dir> after (rim offset target <= 0.1,
   bore notch r 2.75); l15/checks.sh + l17 capsweep; push FS1 (2 specs, 53 parts); export cad/stl; assembly check + square shots.
+
+## Session 21 (CAD lane 20) 2026-11-25 -- Concept A: straight push + one sliding bolt into the bulge (owner's pick)
+Lane 20 started (base f294ea4, Part Studio 1 mv 9f8fb109). Brief: lane20_brief.md (scratchpad). Phase 1 local design + checks
+(cad/l20/), then Phase 2 CAD (scratch 'SCRATCH lane20' first; FS1 only with scratch-built code; review assembly never breaks).
+- started; progress section written first.
