@@ -4,12 +4,13 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
-## Status at lane 17 (2026-11-25, scratch-verified FS = git lane 17 HEAD; FS1 / Part Studio 1: see the ASSEMBLY READY line in PROGRESS)
+## Status at lane 17 (2026-11-25, Part Studio 1 mv 9f8fb1093f42990a06344521, FS git = lane 17 HEAD; ASSEMBLY READY workspace mv 977cbd15fd28afeec535d425)
 Built (scratch fs17c/fs17d, then FS1): kit D1 re-check (FS kitAudit on every kit body + every carrier, a carrier collar-zone re-check
 that WARNS, negative control 12/12), button-opening rim + pad back rim R1.5, DIN 7991 pad screw, tell sleeve under the lip (head-on
 orange latched 6.30 -> 0.00 mm2), LOW arms run level 8 mm before the drop (arm rest: L-LO 7.6 -> 9.1, S-LO 11.7 -> 12+), ARMREST
 check (every carrier x D0-D3 x 5 tilts x 2 pad screws over the connect motion). Docs: BOM (spring rate, ~1 m rod + spares, DIN 7991
-pad screw, static-pin note), PRINT_GUIDE (assembly order).
+pad screw, static-pin note), PRINT_GUIDE (assembly order). Kit + coupon warning 'tenon end round' gone (the R1 on the hidden tenon tip
+never worked; call dropped, no geometry change). Exports: cad/stl (8cb5 = same geometry as 9f8f), carriers/, coupon/, caps/.
 NOT built (for the lead / owner): P2 collar pinch (option study: a 12 mm neck re-layout or a different connect motion; the
 hands-clear line stays); L-LO arm-rest 12 (needs the arm outboard of |x| 165 or a new arm route); release shaft / arm at 50 N
 (Ø5 shaft = mechanism change); D5 wall 4.36 (the original cheek slit is outboard); E2 D0 at 8 / 15 deg (0.30 / 0.00, depth

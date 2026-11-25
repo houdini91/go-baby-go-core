@@ -1294,3 +1294,41 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
      The PRINT_GUIDE hands-clear line stays.
 - FS1 PUSH 2026-11-25 (git d7b5900 FS = fs1_l17.fs, = scratch fs17f with the report parts off; the main kit path is the scratch-built
   fs17c code; previous FS1 = scratchpad l17/serve/fs1_prev.fs for a revert): featurespecs 2. PS1 regen pending.
+- Scratch fs17c (D0 IN8) / fs17ctl3 (D0 IN15, control): kit clean (only 'tenon end round'), control WARNS 12 edges both sides;
+  E2 D0 T8A/B 0.30/0.33, T15A/B 0.00/0.01 (lower nut pocket swung to the tenon tip; NOT changed per brief); l17/checks_scr17c.out.
+- ARMREST FS check: two failed starts (an Id with '-', then the arm rest not found by NAME: part names are not visible to the
+  feature -> found by its box); the third run did not finish in ~25 min (anti-spin) -> scratch PS deleted mid-regen. Carrier
+  results come from the local sweep instead (l17/armrest_sweep_carriers_8cb5.log); pads / depth pieces vs the arm rest UNDETERMINED.
+- FS1 PUSH 1 (git d7b5900): PS1 53 parts (~250 s), mv 8cb501647222d595275fdd10. Export -> cad/stl (53, same names): l17/checks.sh
+  -> l17/*_8cb5.log: carwing 0 / 0, lipgap3 under the collar max 2.32, carbon skin 1.50, parent face 1 region 1376 mm2 x max 164.50,
+  captive (button^car 0.006 at full press), insert beta 0 = 0, wall skin 1.30 / 1.56; options/interfere.py -> options/
+  interfere_l17_8cb5.json: the same 26 rows as l16 (cover x pad 140 -> 158 mm3: the new back-rim round; reference soft parts);
+  carrier tabs -> cad/stl/carriers (40): carbon skin 1.40 (l17/carbonskin_carriers_8cb5.log), arm rest L-LO 9.10/9.08, S-LO
+  12.71/12.68, HI 13.43-13.74; tell head-on latched 0.00 (l17/tell_8cb5.log, close-ups l17/tell_*_8cb5.png).
+- Coupon + caps from a second scratch copy of PS1 ('SCRATCH lane17b', e 79d8d75f12c4e8d942a8e9a8, FS1 namespace) -> cad/stl/coupon
+  (17) + cad/stl/caps (2); caps over the turn -1.63..-1.77 (clear, l17/capsweep_8cb5.log). Coupon warning (feature tooltip):
+  'COUPON: tenon end round' = the same never-working R1 on the tenon tip as the kit's -> call dropped (FS), coupon re-built with it
+  from the scratch FS: WARN[] empty, plug end 62742.3 mm3 (identical). FS1 PUSH 2 (git = fs1_l17b): PS1 53 parts (~300 s).
+- Review assembly (REST): 53 instances, 0 suppressed, 0 missing part ids, 53/53 fixed; kit-off 7/7. Browser: full chair, all parts
+  resolve (l17/review_fullchair_9f8fb109.jpg, l17/review_button_close_9f8fb109.png). Assembly mv 3be7e1a7ac65d5603c63b3e1, kit-off
+  124f5434d11c16b660227909. ASSEMBLY READY (workspace mv 977cbd15fd28afeec535d425, Part Studio 1 mv 9f8fb1093f42990a06344521).
+- CLEANUP: 'SCRATCH lane17' PS + FS and 'SCRATCH lane17b' PS deleted (REST 200; 0 SCRATCH elements after); tab closed; :4417
+  stopped. No Onshape version saved.
+
+## HANDOFF (session 18 end, lane 17) -- read this first
+State: git laterals-r5c-x (local, NOT pushed) = Onshape 'Feature Studio 1'; Part Studio 1 mv 9f8fb109 (53 parts, 2 specs; kit message:
+INFO only, no 'tenon end round'); cad/stl = the 8cb5 export (geometry identical to 9f8f), carriers/ coupon/ caps/ re-exported with
+the lane-17 code. ASSEMBLY READY (above).
+DONE: (1) kit D1 re-check (FS kitAudit + collar-zone WARN re-check, control 12/12), button opening rim + pad back rim R1.5;
+(3) LOW arms ARM_HOLD 8 (S-LO 12.7 PASS, L-LO 9.1); (4) pad width measured (D7b); (5) dirs17 fwd/up/down/back 300 N, plug t' 4
+section, release key / arm at 50 N, tenon bearing, 60 C note, D5 wall 4.36 recorded, end stop checked; (6) BOM / PRINT_GUIDE;
+(7) tell: sleeve under the lip (head-on latched 6.30 -> 0.00), close-ups; (8) exports + checks + assembly; (9) ACCEPTANCE.
+NOT DONE / FOR THE LEAD: P2 collar pinch (option study: 12 mm neck re-layout or another connect motion; hands-clear line stays);
+L-LO arm rest 9.1 < 12 (arm outboard of |x| 165 or a new arm route); E2 D0 at 8 / 15 deg 0.30 / 0.00 (nut pockets on tilted D0
+feet); forward 300 N corner: wing dents at 298 N first; 60 C: wing below the fuse; release shaft / arm at 50 N stall (Ø5 shaft);
+D5 wall 4.36 (cheek slit outboard); pads / depth pieces vs the arm rest UNDETERMINED (FS ARMREST check exists, ~25+ min: run it
+alone in a scratch PS, or split it per carrier); D6b thumb room in the car; the catch / notch (owner's R0.5 vs lift choice).
+Gotchas (new): part names are not visible inside a feature (find chair bodies by box); an Id component cannot contain '-'; a
+batch fillet's tangent propagation rounds an edge you left out (use 'skip the whole round' as the negative control); the Onshape
+UI session in the tab times out during long regens (REST then hangs: reload the tab); translations queue behind a long scratch
+regen in the same document; trStart's zip names carry the element name prefix and a mangled Ø (l17 norm.sh fixes both).
