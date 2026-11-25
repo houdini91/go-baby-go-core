@@ -2021,3 +2021,17 @@ Files: cad/l29/ (+ the FS, checks, docs). Scratch: <scratchpad>/l29/. Onshape: S
   cap sits 8.9 down, the pressing finger is IN the 14 x 27 x 8.9 pocket above it. The mesh R_est is fuzzy near 1.5 (an R1.5 round can
   read 1.4): the B-rep list gbgLowR (every edge that got < its target radius, with its place) is the radius record; the probe gives
   reachability.
+- fs29e / fs29f (jog ramp 2.0): WORSE (rim + cap rounds fell back to R0, 7 sharp edges: the steeper ramp's corners land next to the
+  snap-arm slot walls, 0.1 mm edges) -> back to ramp 3.0. fs29g = fs29d + the cap's FRONT edge selected for the cap round (it lies on
+  the crease round at d' ~17: sharp, break 52.8, reachable latched since lane 27, l29/latch_reach_scr29d.log): BUILT 45 parts, opening
+  rim R1.5, cap front edge rounded. Remaining B-rep low-R (gbgLowR): cap edge R1 t' -25.4 z 230.5 L 5.2 + jog L 1.1; rim R0.5 / R1
+  pieces t' -11.8 (x2, L 1.8 / 1.6), -11 (x2, L 0.6), -15.6 z 258.4 (L 6.3), jog (L 1.3); 2 obtuse 29-30 deg edges where the jog's front
+  ramp meets the crease round (D1 re-check). The mesh R_est cannot arbitrate these: the translation export draws an R1.5 round as ~2
+  facets of ~41 deg (l29/latch_reach_scr29g.log lists B-rep-R1.5 rim pieces), so gbgLowR is the record.
+- FS1 PUSH (fs29g = git HEAD FS; FS1 before = <scratchpad>/l29/serve/fs1_before_l29.fs): 2 specs. NOTE: in one workspace Onshape moves
+  every Part Studio's custom features to the Feature Studio's new microversion by itself (PS1, both carrier tabs regenerate on the
+  push; lane 28's explicit re-point was not needed). Part Studio 1: 45 parts, no feature error; review assembly 4aa2e4aa: 45 instances,
+  45 fixed, 0 suppressed, every instance's partId present in PS1 (no part-id change); kit-off b6514e54: 7 / 7 fixed.
+- LOOKS result (l29/render_close.py on scr29g, before = ps1b): after_facet_l29.png (along the facet normal) = cap outline + gap only,
+  no slot mouths; after_standing_l29.png (standing 3/4) = three small dark notches remain right at the wing edge (the slot mouths
+  behind the plate, t' -11.75..-11, under the wing's mouth round) -- much smaller than before, not a full hide.
