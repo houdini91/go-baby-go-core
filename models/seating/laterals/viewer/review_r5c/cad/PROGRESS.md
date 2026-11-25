@@ -1608,3 +1608,9 @@ OPTIONS for the owner/lead (not chosen): (i) 2-piece button (cap from the face +
 Files: l23/cam.py, shadow.py (+ .log, _ctl.log), rocker3d.py (+ rocker3d_*.log), _secz.py, secz_8cb5.png, _sec_shadow.py,
   sec_shadow_8cb5.png. Instrument version per log: rocker3d_P1 / _ctl_P1 / _P2_s2 = RHO 3.5, BEFORE the contact-exclusion fix;
   rocker3d_ctl_P2 = AFTER it (current rocker3d.py); rocker3d_P2.log = killed (EXIT=143).
+
+## Session 25 (CAD lane 25) 2026-11-25 -- Concept A E8, DIRECT press: button on a ~37 deg angled patch, coaxial with the bolt (-d'), no link
+Lane 25 started (base 1f0a622). Brief: lane25_brief.md (+ lane20/21). Owner decisions fixed: straight push, E8 bolt 8 x 27 (z 230.5-257.5,
+120 mm2) square to the wall into the 16.3 bulge pocket; button presses the bolt directly along the bolt axis (-d'), flush in its own
+faired ~37 deg patch on the collar; captive, no wrong assembly, one spring. Phase 1 local (cad/l25/), Phase 2 Onshape.
+- started; progress section written first.
