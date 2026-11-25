@@ -1765,3 +1765,9 @@ NEXT: Phase 2 exactly as lane25_brief.md (scratch first; FS1: delete the turn me
 2 springs / pocket / bulge / 5.5 neck / patch; l19 pin-hole patch; 8 carriers + coupon; export + l15/checks.sh incl. the safety
 meshes NOT run here (pinch, kit-off trap, R1.5, |x|, D3b, arm rest x 8); assembly + shots + ASSEMBLY READY; ACCEPTANCE / BOM /
 PRINT_GUIDE). Check in CAD: snap ledge vs the floor slope, webs past the ribs with the bolt held down, hook overhang.
+
+## Session 27 (CAD lane 27) 2026-11-25 -- Concept A E8 two-part direct press: PHASE 2 (Onshape build of lane 26's design)
+Lane 27 started (base 9e8f114). Brief: lane 27 (lead message) + lane25_brief.md Phase 2 (+ lane20/21). Build lane 26's CHOSEN design in
+'SCRATCH lane27' FS + PS first, then FS1; l19 pin-hole patch; 8 carriers + coupon; export + l15/checks.sh incl. the safety meshes;
+assembly + kit-off tab; shots cad/l27/; ACCEPTANCE / BOM / PRINT_GUIDE. Files: cad/l27/.
+- started; progress section written first.
