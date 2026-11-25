@@ -1794,7 +1794,27 @@ const CAP_T1 = -12.0;  const CAP_TH = 2.0;  const RIB_LO = XD[1] - CAP_TH - 8.9 
 // lane 29 (print: the z-low hook stood 0.75 proud of the base): the button prints with its z-HIGH face on the bed; the z-high snap arm
 // is inset JOG so its hook tip is flush with that face, and the well's z-high wall bulges in by JOG over the arm's t' range (the 'jog':
 // a rib of the thick wall, R1.5-able). The low arm is unchanged (its hook protrudes upward in the print).
-const JOG = 0.75;
+const JOG = 0.75;  const JOG_RAMP = 3.0;   // lane 29: jog depth; straight ramps each side of the arm's t' range (~14 deg in plan)
+// lane 29: prism of a closed (t', z) polygon at constant d', extruded along d' from d0 to d1 (Q frame, unsheared like tipBox); the
+// sketch plane is spanned by Q's t' axis and world z. Exact planes: the fitted-spline jog of fs29c broke the opening-rim rounds.
+function tzPolyPrism(context is Context, id is Id, pts is array, d0 is number, d1 is number)
+{
+    const o = Q(d0, 0, 0);  const ex = normalize(Q(d0, 1, 0) - o);  const ez = vector(0, 0, 1);  const nn = normalize(cross(ex, ez));
+    const p2 = function(t, z) { const p = Q(d0, t, z) - o;  return vector(dot(p, ex), dot(p, ez)) * millimeter; };
+    const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(o * millimeter, nn, ex) });
+    for (var i = 0; i < size(pts); i += 1)
+        skLineSegment(sk, "l" ~ i, { "start" : p2(pts[i][0], pts[i][1]), "end" : p2(pts[(i + 1) % size(pts)][0], pts[(i + 1) % size(pts)][1]) });
+    skSolve(sk);
+    opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : dirD(), "endBound" : BoundingType.BLIND, "endDepth" : (d1 - d0) * millimeter });
+    opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
+}
+// lane 29: the jog outline in (t', z) for a face at zf (button: BTN_Z[1]; carrier rib: z1 = the same outline BTN_CLR further out): flat
+// JOG deep over the arm's t' range, straight ramps JOG_RAMP long running 0.5 on past the face (they cross it: no tangency), closed at zc
+function jogPoly(zf is number, zc is number) returns array
+{
+    const a1 = SNAP[0] - 0.3;  const a2 = SNAP[1] + 0.3;  const k = JOG / JOG_RAMP;  const o = 0.5;
+    return [[a1 - JOG_RAMP - o, zc], [a1 - JOG_RAMP - o, zf + k * o], [a1, zf - JOG], [a2, zf - JOG], [a2 + JOG_RAMP + o, zf + k * o], [a2 + JOG_RAMP + o, zc]];
+}
 // lane 28 (lead decision 1, C1 tell): the bolt FOOT is CAPTURED in the button's tip block (l28/captured.py): tip bar above (d' TIP[2]..),
 // 0.7 front PLATE (t' TIP[0]..JAW[0], bears on the rib ends t' RIB_T1: the tip guide that stops the button racking when the bolt drags
 // it), JAW below (d' BAR_D[0]..JAW[1]); the pocket is open to +t' and along z: bolt + button are pre-assembled by sliding the foot in
@@ -1816,7 +1836,7 @@ const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button sprin
 // behind (z), hook protrusion (z). They flex in z with the beam axis along d' = in the layer plane of the z-up print; the hook's
 // flat top under the well wall's ledge is the button's up-stop (latched); a 45 deg lead-in below. Arm L 8.1, wall interference
 // 0.5 on assembly: strain 1.5 x 0.5 x 1.0 / 8.1^2 = 1.1 %.
-const SNAP = [-24.6, -21.6, 17.5, 9.4, 1.0, 0.8, 0.75];
+const SNAP = [-24.6, -21.6, 17.0, 9.4, 1.0, 0.8, 0.75];   // lane 29: root d' 17.5 -> 17.0 (cap bridge over the arm 2.0 -> 2.5: the cap edge took only R1 there); L 7.8, strain 1.5 x 0.5 x 1.0 / 7.8^2 = 1.23 %
 const TELL = [-26.6, -15.4, 11.2, 17.0, 1.2, 0.8];   // lane 28: top 17.9 -> 17.0 (scr28d: 27 oblique rays saw orange LATCHED down the rim-round V); front -28.6 -> -26.6 (ps1a: 3 rays at the cap's front corner on the crease round)               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall (> the hook's 0.5 into it)
 const COL_REAR_NORING = [-14.7699, 0.023, 0.0005];                              // lane 12: collar rear plane t' = a + b d' + c z, now INSIDE the lip ring (the ring is the collar's back; was -14.7699 + 0.023 d' + 0.0005 z)
 const BAND13 = 0.15;  const RAMP13 = 1.5;                                  // lane 13: bearing-band clearance per side (COUPON VARIABLE, F3 ladder) and end ramp
@@ -1989,7 +2009,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     well = concatenateArrays([well, [[CH_FLOOR, FLOOR[size(FLOOR) - 1][0]], [CH_FLOOR, RIB_T0], [RIB_LO, RIB_T0], [RIB_LO, CAP_T1 + BTN_CLR], [30.0, CAP_T1 + BTN_CLR]]]);   // lane 29: + the lowered-rib zone under the cap plate
     dtPrism(context, W + "wl", well, z0, z1);
     for (var i = 0; i < size(WEBS); i += 1)
-        tipBox(context, W + ("ws" ~ i), WEB_FLOOR, 30.0, RIB_T0 - 0.1, RIB_T1 + 0.1, WEBS[i][0] - WEB_CLR, WEBS[i][1] + WEB_CLR);   // lane 29: raised floor (plug strength)
+        tipBox(context, W + ("ws" ~ i), WEB_FLOOR, 30.0, RIB_T0 - 0.1, RIB_T1 + 0.1, i == 0 ? BOLT[4] - CH_CLR : WEBS[i][0] - WEB_CLR, i == size(WEBS) - 1 ? BOLT[5] + CH_CLR : WEBS[i][1] + WEB_CLR);   // lane 29: the outer slots' z walls = the bolt channel's (a 0.15 step at the tip zone left R0.5 / R1 rim edges)   // lane 29: raised floor (plug strength)
     dtPrism(context, W + "ch", [[CH_FLOOR, RIB_T1], [CH_FLOOR, chT(CH_FLOOR)], [chFloor(BOLT[1] + CH_CLR), BOLT[1] + CH_CLR], [30.0, BOLT[1] + CH_CLR], [30.0, RIB_T1]], BOLT[4] - CH_CLR, BOLT[5] + CH_CLR);   // lane 28: sloped floor
     tipBox(context, W + "tr", TELL[2] - 0.15, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.05);
     opTransform(context, W + "sh", { "bodies" : solids(context, W), "transform" : shearS() });
@@ -1998,7 +2018,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     {
         // lane 29: the jog RIB on the well's z-high wall over the arm's t' range (BTN_CLR to the button's jog faces), up to the facet; added before the opening-rim rounds so they take its top edges
         const JR = id + "jr";
-        tipBox(context, JR, -3.0, 30.0, SNAP[0] - 0.3 + BTN_CLR, SNAP[1] + 0.3 - BTN_CLR, z1 - JOG, z1 + 0.01);
+        tzPolyPrism(context, JR, jogPoly(z1, z1 + 0.3), -3.0, 30.0);   // lane 29: the jog rib (fs29d: straight ramps; fs29b box: 4 sharp corners; fs29c spline: rim rounds failed)
         opTransform(context, JR + "sh", { "bodies" : solids(context, JR), "transform" : shearS() });
         const jrb = qUnion(evaluateQuery(context, solids(context, JR)));          // the rib box only (the env copy below is made under another id)
         intersectInto(context, id + "jri", jrb, copyOf(context, id + "jre", env));
@@ -2031,7 +2051,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
         {
             var q = [0, 0, 0];  var cv = false;
             try { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "opening-rim pass 2 scan", e); }
-            if (!cv || !(q[0] > PATCH_D - 1.6 && q[1] > BTN_T[0] - 2.0 && q[1] < BOLT[0] && q[2] > z0 - 1.5 && q[2] < z1 + 1.5)) continue;
+            if (!cv || !((q[0] > PATCH_D - 1.6 || (q[0] > PATCH_D - 3.5 && q[1] < BTN_T[0] + 1.5)) && q[1] > BTN_T[0] - 2.0 && q[1] < BOLT[0] && q[2] > z0 - 1.5 && q[2] < z1 + 1.5)) continue;   // lane 29: + from d' 16.0 at the front wall (its top edge lies on the crease round at d' ~16.8)
             var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral (opening-rim pass 2)", e); }
             if (a < 0 || a >= 10) rim2 = append(rim2, e);
         }
@@ -2064,7 +2084,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
         const zo = k == 0 ? BTN_Z[0] : BTN_Z[1] - JOG;  const sg = k == 0 ? 1 : -1;   // the arm's outer face; sg points into the button (lane 29: z-high arm inset JOG)
         const za = zo + sg * (SNAP[4] + SNAP[5]);
         tipBox(context, BC + ("ag" ~ k), -5.0, SNAP[2], SNAP[0] - 0.3, SNAP[1] + 0.3, min(zo - sg * 1.0, za), max(zo - sg * 1.0, za));
-        if (k == 1) tipBox(context, BC + "jg", SNAP[2] - 0.5, 30.0, SNAP[0] - 0.3, SNAP[1] + 0.3, zo, BTN_Z[1] + 1.0);   // lane 29: the jog through the cap above the arm
+        if (k == 1) tzPolyPrism(context, BC + "jg", jogPoly(BTN_Z[1], BTN_Z[1] + 1.0), -6.0, 30.0);   // lane 29: the jog through the whole button (straight ramps)
     }
     opTransform(context, BC + "sh", { "bodies" : solids(context, BC), "transform" : shearS() });
     opBoolean(context, BC + "x", { "tools" : solids(context, BC), "targets" : button, "operationType" : BooleanOperationType.SUBTRACTION });
