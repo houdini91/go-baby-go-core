@@ -31,7 +31,8 @@ throat to rear), the side teeth and the catch notch in the wing (socket walls t'
 and the tenon (the defined weak point: keep it as specified so it breaks where intended).
 
 **Dry PTFE (dry-film spray, BOM GBG-SP-PT-r5c):** a light coat on the release arm's tip sphere and the button's jaws (the release
-ball), the release shaft's journals and the catch's faces (its pocket guides and the bearing face). Let it dry before assembly.
+ball) and the release shaft's journals ONLY. NOT on the catch, its pocket or the notch: the catch must hold by its shape, and
+PTFE on its bearing face lowers the friction that today helps keep it down (mech review 2026-11-25, finding 1). Let it dry.
 Without it the press force rises to ~18 N (mu 0.3); with it the target is 8-12 N (the coupon measures it).
 
 **Assembly order (one way only; the parts are captive once the shaft is in):**

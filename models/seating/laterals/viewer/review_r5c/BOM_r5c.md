@@ -37,7 +37,7 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | GBG-SP-HW-M5x12C | Tenon screw M5 x 12 countersunk + M5 nut (joint lock) | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-HW-M5x10B | Pad screw M5 x 10 button head (ISO 7380) + M5 nut | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
-| GBG-SP-PT-r5c | Dry PTFE spray (dry-film lubricant): on the release ball, the shaft journals and the catch faces (lead's decision 1: press 17.9 N at mu 0.3 without it) | a light coat | - | 1 can | BOUGHT |
+| GBG-SP-PT-r5c | Dry PTFE spray (dry-film lubricant): on the release ball and the shaft journals only (NOT the catch: lane 16) (lead's decision 1: press 17.9 N at mu 0.3 without it) | a light coat | - | 1 can | BOUGHT |
 | GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | as the r5b cushion |
 | GBG-SP-CV-r5c | Neoprene 3 mm cover (no sew) | - | 1 | 2 | as the r5b cushion |
 
