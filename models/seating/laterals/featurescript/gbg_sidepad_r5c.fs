@@ -509,7 +509,7 @@ function roundEdges(context is Context, id is Id, edges is array, what is string
     // edge by edge (the wing's skin is split into many faces): largest radius that each edge takes
     var minR = 99;  var failed = 0;  var k = 0;  var where = "";
     var byLen = [];
-    for (var e in edges) byLen = append(byLen, { "e" : e, "l" : evLength(context, { "entities" : e }) / millimeter });
+    for (var e in edges) { var l = 0;  try silent { l = evLength(context, { "entities" : e }) / millimeter; }  byLen = append(byLen, { "e" : e, "l" : l }); }
     byLen = sort(byLen, function(a, b) { return b.l - a.l; });
     var sorted = [];
     for (var m in byLen) sorted = append(sorted, m.e);
@@ -982,7 +982,7 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
     if (attempt(context, id + "a", function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(edges), "radius" : r0 * millimeter }); }))
         return r0;
     var byLen = [];
-    for (var e in edges) byLen = append(byLen, { "e" : e, "l" : evLength(context, { "entities" : e }) / millimeter });
+    for (var e in edges) { var l = 0;  try silent { l = evLength(context, { "entities" : e }) / millimeter; }  byLen = append(byLen, { "e" : e, "l" : l }); }
     byLen = sort(byLen, function(a, b) { return b.l - a.l; });
     var minR = 99;  var failed = 0;  var k = 0;  var where = "";  var stale = 0;
     for (var m in byLen)
@@ -990,13 +990,13 @@ function roundEdgesR(context is Context, id is Id, edges is array, what is strin
         k += 1;
         const e = m.e;
         if (size(evaluateQuery(context, e)) == 0) { stale += 1;  continue; }   // lane 16: consumed by an earlier fillet or re-created: counted, re-checked by the caller
-        const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
-        const q = toS(vector(sx * o[0], o[1], o[2]));
+        var q = [0, 0, 0];
+        try silent { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;  q = toS(vector(sx * o[0], o[1], o[2])); }   // lane 27: diagnostics never fail the build
         var got = 0;
         for (var rr in rs)
             if (got == 0 && attempt(context, id + ("e" ~ k ~ "_" ~ round(rr * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : e, "radius" : rr * millimeter, "tangentPropagation" : true }); }))
                 got = rr;
-        if (got == 0) { failed += 1;  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(m.l) ~ " dihedral " ~ r1(edgeDihedral(context, e)) ~ ")"; } else minR = min(minR, got);
+        if (got == 0) { failed += 1;  var dh = -1;  try silent { dh = edgeDihedral(context, e); }  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(m.l) ~ " dihedral " ~ r1(dh) ~ ")"; } else minR = min(minR, got);
     }
     if (failed > 0) { var lp = "";  try silent { lp = getVariable(context, "gbgLip") ~ "; " ~ getVariable(context, "gbgPins"); }  warn(context, what ~ ": " ~ failed ~ " of " ~ size(edges) ~ " edges could not take R" ~ rs[size(rs) - 1] ~ ":" ~ where ~ " [" ~ lp ~ "]"); }
     else if (minR < rs[0] || stale > 0) { var pv = "";  try silent { pv = getVariable(context, "gbgSeams"); }  setVariable(context, "gbgSeams", pv ~ what ~ ": R" ~ (minR == 99 ? 0 : minR) ~ ".." ~ rs[0] ~ " on " ~ (size(edges) - stale - failed) ~ " edges, " ~ stale ~ " stale (not attempted here); "); }
@@ -1777,6 +1777,7 @@ const PIN_T = -3.2;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const C
 const KIT_XMAX = 164.5;
 // ---- lane 27: latch (lane 26 l26/final.py + sketch_twopart_8cb5.png), S frame, LATCHED; Q frame built, sheared with the kit
 const PATCH_D = XD[1];                                           // the button facet = the plug's parent face plane d' 19.5 (37 deg to the |x| 164.5 face)
+const CREASE_R = 12.0;                                           // the facet meets the |x| face through ONE tangent R12 cylinder (built into the trim tool, no fillet)
 const NECK = 5.5;                                                // collar rear 5.5 in front of the wing (lane 20 pinch: straight push)
 const STROKE = 8.9;  const REL = 8.3;                            // button / bolt stroke to the hard stop (skirt on the floor); bolt clears the wall at 8.3
 const BTN_T = [-29.0, -15.0];  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.25;   // cap outline in the facet, clearance per side
@@ -1924,6 +1925,32 @@ function convexIn(context is Context, body is Query, b is array, sx is number) r
     return out;
 }
 
+// lane 27: the material between the |x| KIT_XMAX trim plane (world), the facet plane d' PATCH_D (sheared S) and a CREASE_R cylinder
+// tangent to both (its axis along their crease line): cut with the trims, it leaves the facet + the |x| face as ONE smooth surface
+function creaseTool(context is Context, id is Id)
+{
+    const nA = vector(1, 0, 0);
+    const pB = QS(PATCH_D, 0.0, 244.0);
+    const TH3 = vector(TH[0], TH[1], 0);  const AX3 = vector(AXH[0], AXH[1], 0);
+    var nB = normalize(cross(TH3, AX3 * LD + TH3 * LT + vector(0, 0, 1)));
+    if (dot(nB, AX3) < 0) nB = -nB;
+    const u = normalize(cross(nA, nB));
+    const y0 = pB[1] - (nB[0] * (KIT_XMAX - pB[0]) + nB[2] * (244.0 - pB[2])) / nB[1];
+    const p0 = vector(KIT_XMAX, y0, 244.0);                               // on the crease line
+    const c = p0 - (nA + nB) * (CREASE_R / (1 + dot(nA, nB)));            // the cylinder's axis point (R inside both planes)
+    const tA = c + nA * CREASE_R;  const tB = c + nB * CREASE_R;
+    const mid = c + normalize(p0 - c) * CREASE_R;
+    const o = p0 - u * 200.0;
+    const e1 = normalize(nA - u * dot(nA, u));  const e2 = cross(u, e1);
+    const f = function(q) { return vector(dot(q - o, e1), dot(q - o, e2)) * millimeter; };
+    const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(o * millimeter, u, e1) });
+    skLineSegment(sk, "a", { "start" : f(p0), "end" : f(tA) });
+    skArc(sk, "r", { "start" : f(tA), "mid" : f(mid), "end" : f(tB) });
+    skLineSegment(sk, "b", { "start" : f(tB), "end" : f(p0) });
+    skSolve(sk);
+    opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : u, "endBound" : BoundingType.BLIND, "endDepth" : 400.0 * millimeter });
+    opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
+}
 // lane 27: the latch of lane 26 (two-part direct press, l26/final.py), cut into the carrier `body` (sheared, after its rounds) and
 // built as separate parts. S frame, latched. Returns the button, bolt, tell, springs [bolt, button] and the parts to shear.
 //   carrier: button WELL under the cap (skirt zone: floor = child face + 1.2; bar-head zone: floor CH_FLOOR) + 3 WEB SLOTS between 2
@@ -1962,8 +1989,9 @@ function latchX(context is Context, id is Id, body is Query) returns map
     var rim = [];
     for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
     {
-        if (evEdgeConvexity(context, { "edge" : e }) != EdgeConvexityType.CONVEX) continue;
-        const q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter);
+        var q = [0, 0, 0];  var cv = false;
+        try silent { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); }
+        if (!cv) continue;
         if (q[0] > PATCH_D - 0.6 && q[1] > BTN_T[0] - 2.0 && q[1] < T_FRONT + 0.5 && q[2] > z0 - 1.5 && q[2] < z1 + 1.5) rim = append(rim, e);
     }
     const rimR = size(rim) > 0 ? roundEdgesR(context, id + "rim", rim, "button opening rim", 1, [1.5, 1.0]) : 0;   // batch, then edge by edge (each failure reported with its place)
@@ -2187,10 +2215,11 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         // lane 27: the button FACET = the plug's parent face plane d' PATCH_D carried forward until it meets the |x| KIT_XMAX face
         // (everything at d' > PATCH_D goes: behind the crease the x face is outside it, in front of it the x trim already cut it)
         sBox(context, id + "pt", PATCH_D, 80.0, -80.0, 40.0, 150.0, 350.0);
+        creaseTool(context, id + "ck");
         const v0 = evVolume(context, { "entities" : outer }) / millimeter ^ 3;
         const bb = evBox3d(context, { "topology" : solids(context, id + "rp") });
         stage(context, "trim: outer " ~ r1(v0) ~ " mm3, rear tool box " ~ toString(bb.minCorner / millimeter) ~ ".." ~ toString(bb.maxCorner / millimeter) ~ ", plane o " ~ toString(o) ~ " n " ~ toString(n));
-        opBoolean(context, id + "trm", { "tools" : qUnion([solids(context, id + "rp"), solids(context, id + "xt"), qCreatedBy(id + "pt" + "b", EntityType.BODY)]), "targets" : outer, "operationType" : BooleanOperationType.SUBTRACTION });
+        opBoolean(context, id + "trm", { "tools" : qUnion([solids(context, id + "rp"), solids(context, id + "xt"), qCreatedBy(id + "pt" + "b", EntityType.BODY), solids(context, id + "ck")]), "targets" : outer, "operationType" : BooleanOperationType.SUBTRACTION });
         var vs = "";
         for (var b in evaluateQuery(context, qBodyType(qUnion([outer, qCreatedBy(id + "col", EntityType.BODY), qCreatedBy(id + "arm", EntityType.BODY), qCreatedBy(id + "ten", EntityType.BODY)]), BodyType.SOLID))) vs = vs ~ r1(evVolume(context, { "entities" : b }) / millimeter ^ 3) ~ " ";
         stage(context, "trim: after " ~ vs);
@@ -2220,23 +2249,6 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         opBoolean(context, id + "cu", { "tools" : qUnion([outerB, plug]), "operationType" : BooleanOperationType.UNION });
     }
     var body = one(context, qContainsPoint(qBodyType(qUnion([outerB, plug, ring]), BodyType.SOLID), QS(15.0, -8.0, 228.0) * millimeter), "carrier");   // lane 9: (XDC, 0, XZC) is now in a return-spring pocket
-    // lane 27: the crease between the |x| face and the button facet: ONE soft round (largest that works), before the collar rounds
-    stage(context, "carrier: facet crease");
-    var crease = [];
-    for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
-    {
-        if (evEdgeConvexity(context, { "edge" : e }) != EdgeConvexityType.CONVEX) continue;
-        const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
-        const q = toS(o);
-        if (abs(o[0] - KIT_XMAX) < 0.3 && abs(q[0] - PATCH_D) < 0.3) crease = append(crease, e);
-    }
-    var crR = 0;
-    for (var r0 in [8.0, 5.0, 3.0])
-        if (crR == 0 && size(crease) > 0 && attempt(context, id + ("crs" ~ r0), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(crease), "radius" : r0 * millimeter }); }))
-            crR = r0;
-    stage(context, "facet crease R" ~ crR ~ " on " ~ size(crease) ~ " edges");
-    if (crR == 0) warn(context, "facet crease round failed (" ~ size(crease) ~ " edges)");
-    else if (crR < 8.0) warn(context, "facet crease round only R" ~ crR);
     // child-safe rounds on the collar / neck / trim (before the latch cuts)
     stage(context, "carrier: collar rounds");
     var ce = convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1);   // lane 27: + the neck cut on the LO arm (d' to -38, z to 171)   // lane 12: + 1.0 (the lip ring's outer back edge, t' to -14.2 on the parent side)
@@ -2249,7 +2261,10 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         setVariable(context, "gbgCtl", "KIT_CONTROL: collar round skipped, " ~ size(ce) ~ " edges left sharp at" ~ where);
         ce = [];
     }
-    const cr = size(ce) > 0 ? roundEdgesR(context, id + "cr", ce, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
+    var ceA = [];  var ceC = [];                                          // lane 27: the neck cut on the arm (d' < -2) rounds on its own
+    for (var e in ce) { var q = [0, 0, 0];  try silent { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter); }  if (q[0] < -2.0 || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
+    const cr = size(ceC) > 0 ? roundEdgesR(context, id + "cr", ceC, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
+    const crA = size(ceA) > 0 ? roundEdgesR(context, id + "cra", ceA, "neck cut on the arm round", 1, [2.0, 1.5]) : 0;
     // ---- lane 27: the latch (well, bar slot, bolt channel; button, bolt, tell, springs)
     const lt = latchX(context, id + "lx", body);
     // lane 17: kit-side D1 RE-CHECK (lane 16's wing fix, applied to the carrier): after the rounds, any convex edge >= 10 deg left
@@ -2298,7 +2313,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
             cylAx(context, id + ("cf2" ~ i), vector(xe + TPIN_X0, YAX + TPIN[i][0], zp + TPIN[i][1]), vector(xe + TPIN_X0 + PIN_L, YAX + TPIN[i][0], zp + TPIN[i][1]), 1.0);
         carbon = evaluateQuery(context, qUnion([solids(context, id + "cf20"), solids(context, id + "cf21"), solids(context, id + "cf22"), solids(context, id + "cf23")]));
     }
-    setVariable(context, "gbgCarrier", "collar " ~ growRoute ~ ", facet crease R" ~ crR ~ ", collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ roundToPrecision(dO[0], 2) ~ "/" ~ roundToPrecision(dO[1], 2) ~ ", " ~ lt.info ~ ", latch inside edges not rounded " ~ nIn);
+    setVariable(context, "gbgCarrier", "collar " ~ growRoute ~ ", facet crease R" ~ CREASE_R ~ " (trim tool), collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ roundToPrecision(dO[0], 2) ~ "/" ~ roundToPrecision(dO[1], 2) ~ ", " ~ lt.info ~ ", latch inside edges not rounded " ~ nIn);
     return { "carrier" : body, "button" : lt.button, "bolt" : lt.bolt, "tell" : lt.tell, "springs" : lt.springs, "screws" : screws, "nuts" : nuts, "caps" : caps,
              "carbon" : carbon, "xe" : xe, "zp" : zp, "dO" : dO };
 }
