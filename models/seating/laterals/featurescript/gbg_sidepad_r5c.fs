@@ -1592,6 +1592,12 @@ function sharpEdges(context is Context, built is Query, orig is Query, sx is num
     }
     return { "edges" : out, "csk" : csk, "onOrig" : onOrig, "tot" : tot };
 }
+function convexOnly(context is Context, edges is array) returns array
+{
+    var out = [];
+    for (var e in edges) { var cv = EdgeConvexityType.CONVEX;  try silent { cv = evEdgeConvexity(context, { "edge" : e }); }  if (cv != EdgeConvexityType.CONCAVE) out = append(out, e); }
+    return out;
+}
 // the edges the D1 pass rounds: all of them, except (D1_CONTROL only) the side-tooth front edges, left sharp on purpose
 function d1Todo(context is Context, edges is array, sx is number) returns array
 {
@@ -3094,7 +3100,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                     const rr = roundEdgesR(context, sid + ("d1r" ~ pass), todo, sideL(s) ~ " D1 rounds pass " ~ (pass + 1), s, [2.0, 1.5]);
                     if (rr > 0) d1r = min(d1r, rr);
                     sh = sharpEdges(context, w2[0], orig, s);
-                    todo = d1Todo(context, sh.edges, s);
+                    sh.edges = convexOnly(context, sh.edges);   // later passes + the re-check: CONVEX edges only (the finger hazard); a
+                    todo = d1Todo(context, sh.edges, s);         // concave fillet adds wing material into the plug's recesses (1.0 mm3 at the taller teeth)
                     pass += 1;
                 }
                 if (size(sh.edges) > 0)
