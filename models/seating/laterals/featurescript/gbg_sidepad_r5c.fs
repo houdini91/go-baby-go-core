@@ -272,7 +272,10 @@ function intersectInto(context is Context, id is Id, target is Query, other is Q
 {
     opPattern(context, id + "c", { "entities" : target, "transforms" : [identityTransform()], "instanceNames" : ["c"] });
     opBoolean(context, id + "a", { "tools" : other, "targets" : qCreatedBy(id + "c", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
-    opBoolean(context, id + "b", { "tools" : qCreatedBy(id + "c", EntityType.BODY), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
+    // lane 29: when the target lies wholly inside `other` the copy is consumed and there is nothing to trim (the L-HI carriers' jog rib:
+    // BOOLEAN_BAD_INPUT at 'latch: carrier cuts' on both carrier tabs); the target is then already the intersection
+    if (size(evaluateQuery(context, qCreatedBy(id + "c", EntityType.BODY))) > 0)
+        opBoolean(context, id + "b", { "tools" : qCreatedBy(id + "c", EntityType.BODY), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
 }
 function copyOf(context is Context, id is Id, q is Query) returns Query
 {
@@ -2863,10 +2866,10 @@ function buildCouponX(context is Context, id is Id, engr is boolean) returns str
     for (var i = 0; i < size(SPR_STOPS); i += 1)
     {
         const xo = fc[0] + 55.0 + 18.0 * i;  const sid = SF + ("s" ~ i);
-        fCuboid(context, sid, { "corner1" : vector(xo - 5.5, fc[1] - 5.5, zb) * millimeter, "corner2" : vector(xo + 5.5, fc[1] + 5.5, zb + SPR_STOPS[i]) * millimeter });
+        fCuboid(context, sid + "c", { "corner1" : vector(xo - 5.5, fc[1] - 5.5, zb) * millimeter, "corner2" : vector(xo + 5.5, fc[1] + 5.5, zb + SPR_STOPS[i]) * millimeter });   // the sleeve under its own id (the hole is not under it: BOOLEAN_SAME_INPUT, fs29g coupon)
         cylAx(context, sid + "h", vector(xo, fc[1], zb - 1.0), vector(xo, fc[1], zb + SPR_STOPS[i] + 1.0), 3.6);
-        opBoolean(context, sid + "x", { "tools" : solids(context, sid + "h"), "targets" : solids(context, sid), "operationType" : BooleanOperationType.SUBTRACTION });
-        const st = qUnion(evaluateQuery(context, solids(context, sid)));
+        opBoolean(context, sid + "x", { "tools" : solids(context, sid + "h"), "targets" : solids(context, sid + "c"), "operationType" : BooleanOperationType.SUBTRACTION });
+        const st = qUnion(evaluateQuery(context, solids(context, sid + "c")));
         if (engr) engrave(context, sid + "e", st, vector(xo, fc[1] - 5.5, zb + SPR_STOPS[i] / 2), vector(0, 0, 1), vector(0, -1, 0), "L" ~ SPR_STOPS[i], 2.5, 0.3);
         fStops = append(fStops, st);
     }
