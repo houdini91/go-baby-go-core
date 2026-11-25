@@ -1773,3 +1773,15 @@ assembly + kit-off tab; shots cad/l27/; ACCEPTANCE / BOM / PRINT_GUIDE. Files: c
 - started; progress section written first.
 - ONSHAPE CHECK (2026-11-25, REST from a plain /api tab): sessioninfo 200, doc permissions OWNER/WRITE -> SIGNED IN. No credentials typed.
   Part Studio 1 mv 9f8fb109 (unchanged since lane 17), Feature Studio 1 mv 24ab26fd.
+- FS rewrite (git 094c3b6 + fixes): turn mechanism + button B deleted with their dead code (teeth, bosses, catch + notch, release
+  shaft + arm, rear key plug, return springs + pegs + pockets, cam grooves, tooth recesses, 2 turn reliefs, tooth/boss/notch check
+  hooks, D1_CONTROL, dead helpers); l19 pin-hole patch applied (git apply, clean). Added: E8 bolt pocket + lane-22 growth (GROW_P 2.82
+  in bulgeProfile, 6 extra bulge stations), neck 5.5 (rear plane moved 5.25 forward), button FACET = plug face plane d' 19.5 cut over
+  the collar's parent side + crease round, latchX() (well / web slots / bolt channel / tell recess / snap recesses / seat boss / guide
+  post; button, bolt, tell, 2 springs). Arm-rest check poses -> straight push. Scripts: cad/l27/edit_*.py, dead.py.
+- SCRATCH lane27: FS f403d03e (compiles, 2 specs), PS 52ce79ca (REST copy of PS1; its FS1-namespace wing X + kit deleted, new ones
+  inserted from the scratch FS: wing FI2Yqoxu.., kit FnDY0JUX..). Gotchas met: intersectInto() CONSUMES its tool body (the envelope
+  copy vanished -> CANNOT_RESOLVE_ENTITIES); a REST feature update that regenerates > 330 s returns 500 but WAS applied this time
+  (namespace changed); the forward part of the cap sits on the crease round (d' ~18.2 at t' -29), so the first snap-arm layout (arms
+  hanging from the cap at the skirt front) cut through the cap -> arms moved to the skirt's z ends (t' -24.6..-21.6, L 8.1, flex in z
+  with the beam axis in the layer plane, hook into recesses in the well's z walls; tell set back 0.8 so the hook clears it).

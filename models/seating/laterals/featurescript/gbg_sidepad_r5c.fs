@@ -176,6 +176,20 @@ function cylAx(context is Context, id is Id, p0 is Vector, p1 is Vector, r is nu
 {
     fCylinder(context, id, { "bottomCenter" : p0 * millimeter, "topCenter" : p1 * millimeter, "radius" : r * millimeter });
 }
+// polygon (d', z) of the tip frame extruded along t' from t0 to t1 (unsheared, Q frame)
+function dzPrism(context is Context, id is Id, pts is array, t0 is number, t1 is number)
+{
+    const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(Q(0, t0, 0) * millimeter, dirT(), dirD()) });
+    // plane x = dirD, y = dirT x dirD = -z  ->  2D (d', -z)
+    for (var i = 0; i < size(pts); i += 1)
+    {
+        const a = pts[i];  const b = pts[(i + 1) % size(pts)];
+        skLineSegment(sk, "l" ~ i, { "start" : vector(a[0], -a[1]) * millimeter, "end" : vector(b[0], -b[1]) * millimeter });
+    }
+    skSolve(sk);
+    opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : dirT(), "endBound" : BoundingType.BLIND, "endDepth" : (t1 - t0) * millimeter });
+    opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
+}
 // polygon (d, t) of the tip frame extruded over z (unsheared)
 function dtPrism(context is Context, id is Id, pts is array, z0 is number, z1 is number)
 {
@@ -1777,8 +1791,12 @@ const FLOOR = [[-29.25, 4.25], [-28.0, 4.07], [-27.0, 3.66], [-26.0, 2.40], [-25
 const SPR_B = [6.0, 0.35, 45.0, 0.0822];  const SPR_ID = 5.3;  const SPR_BORE = 3.3;   // the ONE spring: music wire OD 6 x 0.35, free 45, 10 active, k 0.082 (NEW, bought)
 const BSPR = [3.4, 244.0, 25.7];  const BPOST = [2.2, 9.7];      // bolt spring: t', z, bore top d' (seat = the channel floor); guide post r, top d'
 const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button spring: t', z, seat d', top (cap underside) d'
-const SNAP = [[232.0, 237.0], [251.0, 256.0]];  const SNAP_T = 0.9;  const SNAP_HOOK = 1.0;  const SNAP_SLOT = 0.8;  const SNAP_TOP = 19.0;   // 2 snap arms hang from the cap at the skirt's front face; hook into a recess in the well's front wall (up-stop)
-const TELL = [-28.6, -15.4, 12.0, 17.9, 1.2, 0.4];               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall
+// 2 snap arms at the skirt's z ends (lower / upper), hanging from under the cap: t' range, root d', bottom d', thickness (z), slot
+// behind (z), hook protrusion (z). They flex in z with the beam axis along d' = in the layer plane of the z-up print; the hook's
+// flat top under the well wall's ledge is the button's up-stop (latched); a 45 deg lead-in below. Arm L 8.1, wall interference
+// 0.5 on assembly: strain 1.5 x 0.5 x 1.0 / 8.1^2 = 1.1 %.
+const SNAP = [-24.6, -21.6, 17.5, 9.4, 1.0, 0.8, 0.75];
+const TELL = [-28.6, -15.4, 12.0, 17.9, 1.2, 0.8];               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall (> the hook's 0.5 into it)
 const COL_REAR_NORING = [-14.7699, 0.023, 0.0005];                              // lane 12: collar rear plane t' = a + b d' + c z, now INSIDE the lip ring (the ring is the collar's back; was -14.7699 + 0.023 d' + 0.0005 z)
 const BAND13 = 0.15;  const RAMP13 = 1.5;                                  // lane 13: bearing-band clearance per side (COUPON VARIABLE, F3 ladder) and end ramp
 const BANDS13 = [[-11.0, -6.5, 2.246, 19.791, 4.6, 17.0], [2.0, 6.0, 3.20, 18.75, 4.6, 17.0]];   // t0, t1, -d' wall ref, +d' wall ref (face = ref -/+ BAND13), inner d' of the ramp (inside the plug)
@@ -1937,7 +1955,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     cylAx(context, SE + "b", Q(-6.0, CSPR[0], CSPR[1]), Q(CSPR[2], CSPR[0], CSPR[1]), SPR_B[0] / 2);
     cylAx(context, SE + "p", Q(CH_FLOOR - 1.0, BSPR[0], BSPR[1]), Q(BPOST[1], BSPR[0], BSPR[1]), BPOST[0]);
     opTransform(context, SE + "sh", { "bodies" : qUnion([solids(context, SE + "b"), solids(context, SE + "p")]), "transform" : shearS() });
-    intersectInto(context, SE + "bi", solids(context, SE + "b"), env);    // the boss never reaches past the child-side face (D3b)
+    intersectInto(context, SE + "bi", solids(context, SE + "b"), copyOf(context, SE + "ec", env));    // the boss never reaches past the child-side face (D3b); intersectInto consumes its tool: a copy
     opBoolean(context, SE + "u", { "tools" : qUnion([body, solids(context, SE + "b"), solids(context, SE + "p")]), "operationType" : BooleanOperationType.UNION });
     // facet opening rim (cap outline + the web-slot tops in front of the mouth): R1.5 (finger-reachable)
     stage(context, "latch: opening rim");
@@ -1948,12 +1966,8 @@ function latchX(context is Context, id is Id, body is Query) returns map
         const q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter);
         if (q[0] > PATCH_D - 0.6 && q[1] > BTN_T[0] - 2.0 && q[1] < T_FRONT + 0.5 && q[2] > z0 - 1.5 && q[2] < z1 + 1.5) rim = append(rim, e);
     }
-    var rimR = 0;
-    for (var r0 in [1.5, 1.0])
-        if (rimR == 0 && size(rim) > 0 && attempt(context, id + ("rim" ~ round(r0 * 10)), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(rim), "radius" : r0 * millimeter }); }))
-            rimR = r0;
-    if (size(rim) == 0 || rimR == 0) warn(context, "button opening rim round failed (" ~ size(rim) ~ " edges)");
-    else if (rimR < 1.5) warn(context, "button opening rim only R" ~ rimR);
+    const rimR = size(rim) > 0 ? roundEdgesR(context, id + "rim", rim, "button opening rim", 1, [1.5, 1.0]) : 0;   // batch, then edge by edge (each failure reported with its place)
+    if (size(rim) == 0) warn(context, "button opening rim: no edges found");
 
     // ---- BUTTON (Q, sheared at the end) ----
     stage(context, "latch: button");
@@ -1968,32 +1982,37 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const bq = solids(context, B);
     opBoolean(context, B + "u", { "tools" : bq, "operationType" : BooleanOperationType.UNION });
     const button = one(context, bq, "button");
-    intersectInto(context, B + "top", button, env);                      // the cap's top = the facet (flush)
+    intersectInto(context, B + "top", button, copyOf(context, B + "ec", env));   // the cap's top = the facet (flush)
     // spring bore + snap arms (slot behind each arm, z gaps beside it; the hook is added back)
     const BC = id + "bc";
     cylAx(context, BC + "sb", Q(BAR_D[0] - STROKE - 5.0, CSPR[0], CSPR[1]), Q(CSPR[3], CSPR[0], CSPR[1]), SPR_BORE);
-    for (var i = 0; i < size(SNAP); i += 1)
+    for (var k = 0; k < 2; k += 1)
     {
-        tipBox(context, BC + ("ag" ~ i), 0.0, SNAP_TOP, BTN_T[0] - 1.0, BTN_T[0] + SNAP_T + SNAP_SLOT, SNAP[i][0] - 0.3, SNAP[i][1] + 0.3);
+        const zo = k == 0 ? BTN_Z[0] : BTN_Z[1];  const sg = k == 0 ? 1 : -1;   // the arm's outer face; sg points into the button
+        const za = zo + sg * (SNAP[4] + SNAP[5]);
+        tipBox(context, BC + ("ag" ~ k), -5.0, SNAP[2], SNAP[0] - 0.3, SNAP[1] + 0.3, min(zo - sg * 1.0, za), max(zo - sg * 1.0, za));
     }
     opTransform(context, BC + "sh", { "bodies" : solids(context, BC), "transform" : shearS() });
     opBoolean(context, BC + "x", { "tools" : solids(context, BC), "targets" : button, "operationType" : BooleanOperationType.SUBTRACTION });
     const AR = id + "ar";
-    const aBot = FLOOR[0][1] + STROKE;                                    // the arm's tip = the skirt's front bottom (lands on the floor with it)
-    for (var i = 0; i < size(SNAP); i += 1)
+    for (var k = 0; k < 2; k += 1)
     {
-        // arm t' BTN_T[0] .. + SNAP_T, d' aBot .. SNAP_TOP (+0.2 into the cap); hook at its tip, 45 deg lead-in underneath
-        tipBox(context, AR + ("a" ~ i), aBot, SNAP_TOP + 0.2, BTN_T[0], BTN_T[0] + SNAP_T, SNAP[i][0], SNAP[i][1]);
-        dtPrism(context, AR + ("h" ~ i), [[aBot, BTN_T[0] + 0.01], [aBot + SNAP_HOOK, BTN_T[0] - SNAP_HOOK], [aBot + SNAP_HOOK + 0.4, BTN_T[0] - SNAP_HOOK], [aBot + SNAP_HOOK + 0.4, BTN_T[0] + 0.01]], SNAP[i][0], SNAP[i][1]);   // 45 deg lead-in below, flat up-stop on top
+        const zo = k == 0 ? BTN_Z[0] : BTN_Z[1];  const sg = k == 0 ? 1 : -1;
+        tipBox(context, AR + ("a" ~ k), SNAP[3], SNAP[2] + 0.2, SNAP[0], SNAP[1], min(zo, zo + sg * SNAP[4]), max(zo, zo + sg * SNAP[4]));
+        const zh = zo - sg * SNAP[6];
+        dzPrism(context, AR + ("h" ~ k), [[SNAP[3], zo + sg * 0.01], [SNAP[3] + SNAP[6], zh], [SNAP[3] + SNAP[6] + 0.4, zh], [SNAP[3] + SNAP[6] + 0.4, zo + sg * 0.01]], SNAP[0], SNAP[1]);   // 45 deg lead-in below, flat up-stop on top
     }
     opTransform(context, AR + "sh", { "bodies" : solids(context, AR), "transform" : shearS() });
     const aq = qUnion([button, solids(context, AR)]);
     opBoolean(context, AR + "u", { "tools" : aq, "operationType" : BooleanOperationType.UNION });
     const btn = one(context, aq, "button + snap arms");
-    // carrier snap recesses: from the floor up to the ledge = the hook's latched top (flat up-stop)
+    // carrier snap recesses in the well's z walls: from below the hook's stop position up to the ledge (the hook's latched top)
     const RC = id + "rc";
-    for (var i = 0; i < size(SNAP); i += 1)
-        tipBox(context, RC + ("r" ~ i), FLOOR[0][1] - 0.1, aBot + SNAP_HOOK + 0.4 + 0.05, BTN_T[0] - SNAP_HOOK - 0.3, BTN_T[0] - BTN_CLR + 0.01, SNAP[i][0] - 0.3, SNAP[i][1] + 0.3);
+    for (var k = 0; k < 2; k += 1)
+    {
+        const zw = k == 0 ? z0 : z1;  const sg = k == 0 ? 1 : -1;
+        tipBox(context, RC + ("r" ~ k), SNAP[3] - STROKE - 0.2, SNAP[3] + SNAP[6] + 0.4 + 0.05, SNAP[0] - 0.3, SNAP[1] + 0.3, min(zw + sg * 0.01, zw - sg * (SNAP[6] - BTN_CLR + 0.3)), max(zw + sg * 0.01, zw - sg * (SNAP[6] - BTN_CLR + 0.3)));
+    }
     opTransform(context, RC + "sh", { "bodies" : solids(context, RC), "transform" : shearS() });
     opBoolean(context, RC + "x", { "tools" : solids(context, RC), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
     // cap top perimeter (finger-reachable): R1.5
@@ -2002,7 +2021,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     {
         if (evEdgeConvexity(context, { "edge" : e }) != EdgeConvexityType.CONVEX) continue;
         const q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter);
-        if (q[0] > PATCH_D - 1.5) cpe = append(cpe, e);
+        if (q[0] > PATCH_D - 1.5 && q[1] < BTN_T[1] + 0.1) cpe = append(cpe, e);   // the cap only (webs / tip bar sit inside the plug slots)
     }
     const cpR = size(cpe) > 0 ? roundEdgesR(context, id + "cpr", cpe, "button cap edge", 1, [1.5, 1.0]) : 0;
 
@@ -2212,9 +2231,10 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         if (abs(o[0] - KIT_XMAX) < 0.3 && abs(q[0] - PATCH_D) < 0.3) crease = append(crease, e);
     }
     var crR = 0;
-    for (var r0 in [12.0, 8.0, 5.0, 3.0])
+    for (var r0 in [8.0, 5.0, 3.0])
         if (crR == 0 && size(crease) > 0 && attempt(context, id + ("crs" ~ r0), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(crease), "radius" : r0 * millimeter }); }))
             crR = r0;
+    stage(context, "facet crease R" ~ crR ~ " on " ~ size(crease) ~ " edges");
     if (crR == 0) warn(context, "facet crease round failed (" ~ size(crease) ~ " edges)");
     else if (crR < 8.0) warn(context, "facet crease round only R" ~ crR);
     // child-safe rounds on the collar / neck / trim (before the latch cuts)
