@@ -272,10 +272,14 @@ function intersectInto(context is Context, id is Id, target is Query, other is Q
 {
     opPattern(context, id + "c", { "entities" : target, "transforms" : [identityTransform()], "instanceNames" : ["c"] });
     opBoolean(context, id + "a", { "tools" : other, "targets" : qCreatedBy(id + "c", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
-    // lane 29: when the target lies wholly inside `other` the copy is consumed and there is nothing to trim (the L-HI carriers' jog rib:
-    // BOOLEAN_BAD_INPUT at 'latch: carrier cuts' on both carrier tabs); the target is then already the intersection
-    if (size(evaluateQuery(context, qCreatedBy(id + "c", EntityType.BODY))) > 0)
+    // lane 30: lane 29's silent skip replaced by named outcomes. Copy consumed = the target lies wholly inside `other` (nothing to trim:
+    // recorded); target consumed = the intersection came out EMPTY (L-HI jog rib, lane 29: the kernel returned an empty intersection
+    // of two overlapping solids) -> a named error, never a dead query handed to the next boolean.
+    if (size(evaluateQuery(context, qCreatedBy(id + "c", EntityType.BODY))) == 0)
+        warn(context, "intersectInto " ~ toString(id) ~ ": the target lies wholly inside the trim body (nothing trimmed)");
+    else
         opBoolean(context, id + "b", { "tools" : qCreatedBy(id + "c", EntityType.BODY), "targets" : target, "operationType" : BooleanOperationType.SUBTRACTION });
+    if (size(evaluateQuery(context, qBodyType(target, BodyType.SOLID))) == 0) throw regenError("intersectInto " ~ toString(id) ~ ": the intersection is EMPTY");
 }
 function copyOf(context is Context, id is Id, q is Query) returns Query
 {
@@ -2016,17 +2020,20 @@ function latchX(context is Context, id is Id, body is Query) returns map
     dtPrism(context, W + "ch", [[CH_FLOOR, RIB_T1], [CH_FLOOR, chT(CH_FLOOR)], [chFloor(BOLT[1] + CH_CLR), BOLT[1] + CH_CLR], [30.0, BOLT[1] + CH_CLR], [30.0, RIB_T1]], BOLT[4] - CH_CLR, BOLT[5] + CH_CLR);   // lane 28: sloped floor
     tipBox(context, W + "tr", TELL[2] - 0.15, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.05);
     opTransform(context, W + "sh", { "bodies" : solids(context, W), "transform" : shearS() });
+    // lane 30: the jog RIB on the well's z-high wall is made by NOT cutting it: the jog prism is subtracted from the well tool before the
+    // carrier cut (B \ (W \ R) = (B \ W) u (R n B), the same solid). Lane 29 added R n env after the cut: on the L-HI collar the kernel
+    // returned an EMPTY intersection of the overlapping rib and envelope (probe: both contain (d' 2..19, t' -23.1, z 257.4 / 257.9),
+    // a direct INTERSECTION gave 0 bodies) and the union then threw BOOLEAN_BAD_INPUT at 'latch: carrier cuts' (both carrier tabs).
+    {
+        const JR = id + "jr";
+        tzPolyPrism(context, JR, jogPoly(z1, z1 + 0.3), -3.0, 30.0);   // lane 29: the jog outline (fs29d: straight ramps; fs29b box: 4 sharp corners; fs29c spline: rim rounds failed)
+        opTransform(context, JR + "sh", { "bodies" : solids(context, JR), "transform" : shearS() });   // built after the W tools are sheared (lane 30: built before them, the tell-recess tipBox and the W shear threw 'Execution error')
+        const nw = size(evaluateQuery(context, solids(context, W + "wl")));
+        opBoolean(context, JR + "x", { "tools" : solids(context, JR), "targets" : solids(context, W + "wl"), "operationType" : BooleanOperationType.SUBTRACTION });
+        if (size(evaluateQuery(context, solids(context, W + "wl"))) != nw) throw regenError("latch: the jog rib split the well tool");
+    }
     stage(context, "latch: carrier cuts");
     opBoolean(context, id + "wc", { "tools" : solids(context, W), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
-    {
-        // lane 29: the jog RIB on the well's z-high wall over the arm's t' range (BTN_CLR to the button's jog faces), up to the facet; added before the opening-rim rounds so they take its top edges
-        const JR = id + "jr";
-        tzPolyPrism(context, JR, jogPoly(z1, z1 + 0.3), -3.0, 30.0);   // lane 29: the jog rib (fs29d: straight ramps; fs29b box: 4 sharp corners; fs29c spline: rim rounds failed)
-        opTransform(context, JR + "sh", { "bodies" : solids(context, JR), "transform" : shearS() });
-        const jrb = qUnion(evaluateQuery(context, solids(context, JR)));          // the rib box only (the env copy below is made under another id)
-        intersectInto(context, id + "jri", jrb, copyOf(context, id + "jre", env));
-        opBoolean(context, id + "jru", { "tools" : qUnion([body, jrb]), "operationType" : BooleanOperationType.UNION });
-    }
     // seats: button spring boss (floor -> CSPR[2]), bolt spring guide post (channel floor -> BPOST[1]), united with the carrier
     const SE = id + "se";
     cylAx(context, SE + "b", Q(-6.0, CSPR[0], CSPR[1]), Q(CSPR[2], CSPR[0], CSPR[1]), SPR_B[0] / 2);

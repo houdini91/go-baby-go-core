@@ -2079,3 +2079,24 @@ NEXT (in order):
  5. Print: the ramped jog leaves one 3.6 bridge stacked on the jog bridge + 36 mm2 of 14 deg ramp: check on the coupon print.
 DEVIATION for the owner: L-LO arm rest 9.1 (12 not reachable inside |x| <= 165: best route 9.86 model / ~10.4 built, a 22 mm arm only
 10.7; l29/armroute_scan.log).
+
+## Session 30 (CAD lane 30) 2026-11-25 -- L-HI carrier regression (root cause + fix), HI 'no crease edge', coupon rebuild, R1.5 low-radius edges, re-export + full checks
+Lane 30 started (base f03c7e7, lane 29 HANDOFF). Brief: lane 30 (lead message, items 1-4) + lane25/20/21 briefs + Session 29 HANDOFF.
+Files: cad/l30/ (+ the FS, checks, docs). Scratch: <scratchpad>/l30/ (loopback 127.0.0.1:4430 = l30/srv30.py). Onshape scratch = lane 29's
+SCRATCH lane29 FS 4522a69e / PS 23c5aae5 (inherited, kit LONG/HIGH; delete at the end).
+- started; progress section written first.
+- ONSHAPE (REST from a plain /api tab, loopback 127.0.0.1:4430): signed in (doc OWNER); no credentials typed. Scratch = lane 29's
+  SFS 4522a69e / SPS 23c5aae5 (kit LONG/HIGH both sides): reproduced 'latch: carrier cuts: BOOLEAN_BAD_INPUT' on fs29i (git HEAD).
+- ROOT CAUSE (item 1, bisect by staging every op of 'latch: carrier cuts' on L-HI, fs30a/b): the well cut 'wc' succeeds (body 98848.6
+  -> 83991.8 mm3); the lane 29 JOG RIB step 'intersectInto(rib, copy of the uncut carrier)' leaves the rib EMPTY ('jri done jr 0'),
+  and the union of the carrier with the (now dead) rib query throws BOOLEAN_BAD_INPUT. The rib does overlap the carrier: point probes
+  at (d' -2..19, t' -23.1, z 257.4 / 257.9) are inside BOTH the envelope and the rib, yet a direct opBoolean INTERSECTION of copies
+  gives 0 bodies = a kernel boolean failure on this collar's geometry (S-HI / LO carriers were fine). Lane 29's guard (skip when the
+  COPY is consumed) handled the opposite case (rib wholly inside) and was a silent skip.
+- FIX (fs30g, git): the rib is made by NOT cutting it: the jog prism is subtracted from the (sheared) well TOOL before the carrier cut,
+  B \ (W \ R) = (B \ W) u (R n B) = the same solid, no rib/envelope boolean at all. intersectInto: lane 29's silent skip -> a named
+  warning (copy consumed: 'target wholly inside, nothing trimmed') + a named regenError when the result is EMPTY (never a dead query).
+  First try fs30c-f built the jog prism BEFORE the W shear: the tell-recess tipBox and the W shear then threw 'Execution error'
+  (seen only because debug try-wraps reported it; that debug build's geometry was discarded) -> prism after the shear (= lane 29's
+  op order). fs30g on L-HI both sides: BUILT, 45 parts, both AR-x-L-HI carriers named, no kit error, no intersectInto warning.
+  Remaining named warnings on L-HI: 'facet crease: no crease edge found' (x2) + 'collar D1 re-check: 2 edges 29 / 30 deg' (x2).
