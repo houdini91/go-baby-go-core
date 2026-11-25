@@ -1346,3 +1346,15 @@ carrier arm route.
 HARD RULE: experiments only in 'SCRATCH lane18' FS + PS (deleted at the end); FS1 only gets scratch-built code; after every FS1
 push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape version save.
 - started; progress section written first.
+- (1) RELEASE SHAFT: study, NOT BUILT (l18/release_grow.py/.log, room l18/shaft_room*.py, sections l18/shaft_sec_9f8f_{a,b}.png on the
+  8cb5 export = 9f8f geometry). Bar: tau / sigma <= 9 MPa (2 x the 18 MPa cross-layer / interlayer allowable) at T = 340 N mm (6.8 x 50 N;
+  geometric 303). Needed: shaft >= Ø5.8 round or Ø6.5 double-D (Ø5 round 1.30 x, Ø5 double-D 0.90 x); arm root 7.5 x 4.0 (Kt 1.2) = 2.35 x.
+  Room (ray casts from the axis toward -d', skin 1.2 + journal gap 0.2): the plug's child-side face tapers toward its rear end, so the
+  shaft fits Ø5.6-5.8 at t' -14..-4 but only Ø4.7 at t' 0, Ø4.2 at t' 2, Ø3.8 at t' 4 -- and the torque must reach the paddle at t' 3.5;
+  at t' -23.4..-20.1 the button-travel cavity wall (d' 10.1) limits it to Ø4.0. The axis cannot move: the paddle r 6.5 x 30 deg gives the
+  3.36 lift and its tip must stay in the catch's C-slot (d' <= 14.5, axis shift <= +0.5); the 30 deg turn is fixed by the 3.5 button
+  travel at the arm tip (z 245.1); a forward paddle extension (keel) runs into the catch pocket's front wall at t' 2..3.1 (hands off).
+  Press with journal r 2.5: +0.46 N (press_b shaft_gen, mu 0.2: 10.06 -> 10.52) -- not the limit. => the 2 x bar is not reachable by
+  growing a printed shaft inside the plug; options for the owner: a steel shaft (coupling bearing in the 3.5-long PETG hub is then the
+  limit, ~0.7 x), a local thickening of the plug's rear child-side face (plug outer shape = socket fit), or accepting ~1.3 x at Ø5 in the
+  middle with Ø4.2 at the rear (the rear station governs: ~0.9 x).
