@@ -1,6 +1,6 @@
 # Side pads Round 5c (mount X): print guide (Bambu P1S, PETG)
 
-STLs by part number, exported from Onshape branch `sidepads-r5c-x` (Part Studio 1 mv ca99a695999c5664dc73a3b2, metres; the
+STLs by part number, exported from Onshape branch `sidepads-r5c-x` (Part Studio 1 mv 8cb501647222d595275fdd10 = lane 17, metres; the
 carriers from the two carrier tabs; the coupon from the kit option "Test coupon (F3)"). Local copies (git-ignored, regenerate from
 Onshape): `viewer/review_r5c/cad/stl/` (review setting), `.../stl/carriers/` (8 carriers + pins), `.../stl/coupon/` (17 parts),
 `.../stl/caps/` (2 pin caps). They are in **chair coordinates**: turn each part to the orientation below in the slicer.
@@ -20,7 +20,7 @@ Orientations and the overhang audit: ACCEPTANCE.md F2 / F2b (`cad/l14/print_audi
 | TS tell sleeve | flat ring | none | orange PETG |
 | PC pin cap (0 or 2) | flat outer face on the bed (cone up) | none | only when the static pins are not used |
 | DP depth piece | joint end down (as r5b) | as r5b, on the hidden side (~390 mm2) | the review setting is D1; do not print **D0** until ROUND5_PLAN 5c.12 is settled |
-| PD pad shell | child side down (as r5b) | tree supports on the child side only | |
+| PD pad shell | child side down (as r5b) | tree supports on the child side only | back rim R1.5 (lane 17); pad screw M5 x 12 DIN 7991 in a countersink |
 | RG clip ring | on its bottom end | none | |
 | CPN-W coupon socket slice | upright, as the wing | as the wing | |
 | CPN-P coupon plug end | upright, as the carrier | as the carrier | |

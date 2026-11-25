@@ -2315,7 +2315,9 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         if (size(left) > 0) warn(context, "collar D1 re-check: " ~ size(left) ~ " convex edges >= 10 deg still SHARP:" ~ where);
     }
     // root round where the arm leaves the collar's front face
-    finishEdges(context, id + "tenf", qAdjacent(qCapEntity(id + "ten" + "loft", CapType.END, EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE), 1.0, "tenon end round");
+    // lane 17 (the coupon / kit warning 'tenon end round'): that R1 round on the tenon's tip never succeeded (the carbon pins end
+    // flush at the tip, the joint-nut slot is 1.0 inside it) and the tip is hidden in the depth piece's sleeve: the call is dropped
+    // (no geometry change: the failed attempt was aborted), so the kit and the coupon no longer warn.
 
     // ---- button B (lane 9): the r5b cap (crowned 12 x 24 stadium), flange, tell sleeve, set flush in the parent face and
     // pressing along world -x (built in Q along +x, sheared with the kit). Its back has a pocket that takes the shaft arm's
