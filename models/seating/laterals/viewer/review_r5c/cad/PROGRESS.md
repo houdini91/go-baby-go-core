@@ -2179,3 +2179,62 @@ OPEN (item 3, R1.5 -- all reachable, cad/l30/edge_probe_ps1d.log):
  c. cap edge at the jog R1 (L 1.1); rim R0.5 at t' -15.6 (L 6.3); rim R0.5 at t' -11.8 (kit-off reachable only).
  Anti-spin: the tangent-arc jog (fs30j) is a dead end (G1 chain fails as a whole).
 UNCHANGED: L-LO arm rest 9.1 (owner deviation); 3 small notches at the wing edge (owner call); looks / button concept / plate position.
+
+## Session 31 (CAD lane 31) 2026-11-25 -- R1.5 on every finger-reachable edge around the button cap + opening rim
+Lane 31 started (base 7405cd4, lane 30 HANDOFF). Brief: lane 31 (lead message: one item, R1.5 cap/rim; routes 1 snap arms out of the crease
+band, 2 jog front ramp, 3 special corner round; 2 attempts each, rebuild < 15 min) + lane25/20/21 briefs + Session 30 HANDOFF.
+Files: cad/l31/ (+ the FS, checks, docs). Scratch: <scratchpad>/l31/. Onshape: SCRATCH lane31 FS + PS (to be made, deleted at the end).
+- started; progress section written first.
+- ONSHAPE (REST from a plain /api tab, loopback 127.0.0.1:4431 = <scratchpad>/l31/srv31.py): signed in; no credentials typed. Scratch: SFS
+  ba1f1a0112d5db8dffeb5c0f / SPS 379095db1a78a9393bf8235d (REST copies of FS1 / PS1).
+- CREASE BAND (l31/cap_profile.py on <scratchpad>/l30/stl_ps1d): the cap top dips below the facet for t' < ~-24.3 (all z); flat d' 19.5
+  from -24 to -12. The jog (old arms t' -24.6..-21.6, ramps 3.0) ran -28.4..-17.8: its front ramp sat in the crease band.
+- ATTEMPT 1 (route 1 + the t' -11.8 step, fs31a): arms -> t' -20.6..-17.6 (bar zone, flat cap top), JOG_RAMP 3.0 -> 2.4 (jog t' -23.3..
+  -14.9 at the face: wholly on the flat facet, ends before RIB_T0 -14.7), a floor pocket under each arm (pressed arm bottom d' 0.5 <
+  CH_FLOOR 3.7; pocket to 0.3, child face ~-2.4), outer web-slot z walls start at the well walls at t' -11.75 and taper 0.1 to the
+  channel walls (cause guess for the t' -11.8 R0.5 pieces: the 0.1 step between well wall 0.25 and slot wall 0.15 clearance).
+- fs31a pushed to the scratch FS: compiles (2 feature specs, no error). The scratch PS re-point (delete + re-add the wing / kit features
+  from the scratch FS) did NOT run: the first try timed out in the tab (45 s eval limit); the background retry got HTTP 429.
+- BLOCKED (OBSERVED, not caused by a build error): every /api/partstudios/... call (features GET, PS1 included) returns 429 'Too many
+  requests', header retry-after 63993 s (~17.8 h from ~19:40 UTC 2026-11-25), x-rate-limit-remaining 0. Documents / elements / Feature Studio
+  endpoints still answer 200. No Part Studio regen, export, assembly or carrier read is possible until then. No UI workaround tried: an
+  STL export from the UI is a file download (needs the owner's OK) and the full check set needs ~50 STL exports.
+- LOCAL checks that do not need the build (attempt 1 geometry):
+  | check | result | verdict |
+  |---|---|---|
+  | press / return / insertion / re-latch (l28/captured.py LB 21.37 -> l31/captured_fs31a.log) | 10.02 / 12.78 mu.3 / 2.49 / 14.90 / 2.65; byte-identical to l28/captured_LB2137.log | PASS, but the model has NO snap-arm term (button contacts = the floor guides), so it cannot see the arm move: not evidence for or against it |
+  | plug strength, outer slot walls 230.25 / 257.75 (l31/plug_strength.py) | t' -11.8 lowrib 2.02 (control = lane 29 case 2.02, A 1119 -> 1118), t' -13.27 2.04, t' -11.0 full ribs 2.17 | PASS (thin, as lane 29) |
+  | snap strain (arithmetic, L = root 17.0 - bottom 9.4 = 7.6) | 1.5 x 0.5 x 1.0 / 7.6^2 = 1.30 % (lane 29's comment used L 7.8 -> 1.23 %: L is 7.6 since the root moved to 17.0) | PASS <= 1.5 |
+  | jog vs crease band (l31/cap_profile_ps1d.log) | jog face crossings t' -23.3 / -14.9; crease band t' < ~-24.3; RIB_T0 -14.7 | by construction, UNVERIFIED in CAD |
+  | arm-pocket skin (l26/floor.log child face t' -21: -2.44) | pocket floor 0.3 -> skin ~2.7 >= 1.2 | arithmetic |
+  | outer web slot width | 4.85 at the well end (was 4.75) | < 5 by arithmetic; latch_checks 5 NOT run |
+  NOT RUN (need the build): slots < 5 on the mesh, tell, pinch, print audit, latch_reach, edge check + targeted probe + controls, carriers,
+  coupon, review / kit-off.
+- Scratch 'SCRATCH lane31' PS + 'SCRATCH lane31 FS' DELETED (REST 200 / 200; 21 elements, none of mine left; the 2 'SP review ... (scratch)'
+  elements predate this lane). PS1 mv 3dc8959b / FS1 mv e400c59c = lane 30's: the review assembly was not touched. Tab closed; loopback
+  server stopped by PID (2762061).
+
+## HANDOFF (session 31 end, lane 31) -- read this first
+STATE: BLOCKED by the Onshape Part Studio API throttle (429, retry-after ~17.8 h from ~19:40 UTC 2026-11-25). Onshape = lane 30's ASSEMBLY
+READY state, unchanged (no FS1 push, no version). git: the FS = fs31a (attempt 1 below), compiles, NOT BUILT; FS1 is BEHIND git. Not pushed.
+NEXT (when /api/partstudios answers 200 again; check with one GET first):
+ 1. Scratch: copy FS1 + PS1, push git FS (fs31a) to the scratch FS, delete + re-add the wing / kit features from it (lane 29 note: update
+    cannot re-point to another FS). Run long calls in the background (window.bg pattern) and poll: they exceed the tab's 45 s eval limit.
+ 2. Read gbgSkipped / gbgLowR on L-LO and L-HI (kit feature params). Expect: no 'rim pass 2 ... R0.5', no 'D1 re-check 29 / 30 deg', no cap
+    edge R1, no rim R0.5 at t' -11.8. If the jog corners still take < R1.5 on the flat: route 3 (a dedicated round on the 4 jog bend
+    edges before the rim batch) is the next try; the tangent-arc jog (fs30j) is a known dead end.
+ 3. The t' -15.6 z 258.4 R0.5 rim piece (L 6.3): cause NOT found (not the slot step; z 258.4 is 0.65 outside the well wall). Read its
+    endpoints from gbgLowR after the build; the new rear jog crossing at -14.9 is close to it.
+ 4. Then the full check set (cad/l30/run_all.sh, with lane 30's edge probe re-aimed at the new gbgLowR list), FS1 push, carriers, coupon,
+    review 45/45, kit-off 7/7, shots in cad/l31/, ACCEPTANCE.
+EDGES STILL OPEN (all reachable, lane 30's cad/l30/edge_probe_ps1d.log, S frame left carrier):
+ | edge | location (d' t' z) | radius | reachable in |
+ |---|---|---|---|
+ | rim at the jog front ramp x crease R8 #1 | 18.3 -26.0 257.3 (43 deg, L 2.8) | none (R0) | latched 1/17, pressed 16/17, kit off 16/17 |
+ | rim at the jog front ramp x crease R8 #2 | 17.7 -27.6 257.7 (52 deg, L 0.7) | none (R0) | latched 2/7, pressed 7/7, kit off 7/7 |
+ | D1 edges there | 19.4 -19.9 257.5 / 19.5 -21.3 257.7 | 29 / 30 deg, unrounded | pressed 16/19, 40/43; kit off 19/19, 42/43 |
+ | cap low edge over the snap arm | 19.2 -25.4 230.5 (L 5.2) | R1 | latched 3/9 |
+ | cap edge at the jog | 19.2 -21.9 257.5 (L 1.1) | R1 | latched 1/9 |
+ | rim at t' -15.6 | 19.5 -15.6 258.4 (L 6.3) | R0.5 | kit off pressed 1/1 |
+ | rim at the plate rear corners | 18.9 -11.8 230.1 / 19.0 -11.8 257.9 (L 1.8 / 1.6) | R0.5 | kit off only: 19/48, 23/50 |
+UNCHANGED: L-LO arm rest 9.1 (owner deviation); the 3 small notches at the wing edge (owner call).

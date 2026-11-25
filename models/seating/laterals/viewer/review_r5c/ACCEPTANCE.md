@@ -4,6 +4,13 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 31 (2026-11-25): R1.5 around the button cap / opening rim -- NOT CHANGED in Onshape (BLOCKED: Part Studio API throttled)
+Evidence: cad/PROGRESS.md Session 31 and cad/l31/. Onshape Part Studio 1 / FS1 / review / kit-off are still lane 30's (PS1 mv
+3dc8959bbd673230b5a2eb37, FS1 mv e400c59ceabb771eb81f6801); the lane 30 block below stands unchanged. The R1.5 line (cap + opening rim) stays
+**OPEN**: the lane 30 list of 9 reachable low-R edges (cad/l30/edge_probe_ps1d.log) is unchanged. The git FS is AHEAD of FS1 by lane 31's
+attempt 1 (fs31a: snap arms out of the crease band, jog ramps 2.4 on the flat facet, floor pockets under the arms, tapered outer web slots);
+it compiles (2 specs) but is NOT BUILT, so none of its geometry is verified.
+
 ## Status at lane 30 (2026-11-25): L-HI carrier regression fixed, HI crease restored, coupon built (Part Studio 1 mv 3dc8959bbd673230b5a2eb37, FS1 mv e400c59ceabb771eb81f6801)
 Evidence: cad/PROGRESS.md Session 30 and cad/l30/ (logs *_ps1d = the Part Studio 1 export after the FS1 push, + the 8 carriers from the tabs).
 **These lines supersede the lane 29 block below where they overlap.**
