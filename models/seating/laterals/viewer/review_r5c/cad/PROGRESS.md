@@ -1358,3 +1358,10 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape versio
   growing a printed shaft inside the plug; options for the owner: a steel shaft (coupling bearing in the 3.5-long PETG hub is then the
   limit, ~0.7 x), a local thickening of the plug's rear child-side face (plug outer shape = socket fit), or accepting ~1.3 x at Ø5 in the
   middle with Ø4.2 at the rear (the rear station governs: ~0.9 x).
+- (2) E2 D0 at 8 / 15: study, NOT BUILT (l18/e2_nut.py/.log, 2D section through the swung pocket; the model reproduces the scratch-17
+  measurement: 0.39 / -0.02 vs 0.30 / 0.00). At 15 deg the pocket's outer flat ends up alongside the sleeve's bottom face past the tip,
+  so pocket depth / bridge alone cannot reach 2 (bridge 1.5 + depth 4.2: 3.40 / 1.59 / -0.02 at 0/8/15; a DIN 439 thin nut: 4.70 / 2.89 /
+  1.16). A tip relief that works = a shallow ROOF on the tenon tip (tip face back 2.5 at the top/bottom edges, full length at the centre)
+  + bridge 1.5 + pocket 4.2: 4.71 / 3.61 / 2.28. It cascades: the carbon pins (w +-9, flush at the tip) would stand 1.8 proud -> pins
+  20 long starting x_e - 11 (gauge lane SP-2 22 -> 20, BOM), the tenon's z-load bearing area at the tip end -2.5 of 13 (D3 vertical
+  bearing ~27 -> ~33 MPa est.), all 8 carriers + every depth piece change. Owner choice (or drop D0 at 15 deg).

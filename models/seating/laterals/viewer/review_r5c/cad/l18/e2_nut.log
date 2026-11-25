@@ -1,0 +1,16 @@
+as built (bridge 2.3, depth 4.6): 0 deg  2.20, 8 deg  0.39, 15 deg -0.02
+depth 4.6 -> 4.2                                : 0 deg  2.60, 8 deg  0.79, 15 deg -0.02
+bridge 1.5 + depth 4.2                          : 0 deg  3.40, 8 deg  1.59, 15 deg -0.02
+thin nut DIN 439 (2.7): bridge 1.5 + depth 2.9  : 0 deg  4.70, 8 deg  2.89, 15 deg  1.16
+tenon tip relief from |w| 4.0 back 2.0 at the edge (as-built pocket): 0 deg  2.81, 8 deg  1.66, 15 deg  0.59
+tenon tip relief from |w| 2.0 back 3.0 at the edge (as-built pocket): 0 deg  3.48, 8 deg  2.27, 15 deg  1.35
+tenon tip relief from |w| 0.0 back 3.5 at the edge (as-built pocket): 0 deg  4.00, 8 deg  2.80, 15 deg  1.88
+tenon tip relief from |w| 0.0 back 4.5 at the edge (as-built pocket): 0 deg  4.43, 8 deg  3.16, 15 deg  2.17
+tenon bottom/top edge bevel: tip face back 2.5 at the edge, from |w| 6.0 (+ thin-nut-free, as-built pocket): 0 deg  2.36, 8 deg  1.26, 15 deg  0.27
+tenon bottom/top edge bevel: tip face back 3.0 at the edge, from |w| 6.0 (+ thin-nut-free, as-built pocket): 0 deg  2.36, 8 deg  1.26, 15 deg  0.27
+tenon bottom/top edge bevel: tip face back 3.5 at the edge, from |w| 6.0 (+ thin-nut-free, as-built pocket): 0 deg  2.36, 8 deg  1.26, 15 deg  0.27
+tenon bottom/top edge bevel: tip face back 3.5 at the edge, from |w| 8.0 (+ thin-nut-free, as-built pocket): 0 deg  2.20, 8 deg  0.98, 15 deg -0.02
+bridge 1.5 + depth 4.2 + tip roof from |w| 0 back 2.5: 0 deg  4.71, 8 deg  3.61, 15 deg  2.28
+bridge 1.5 + depth 4.2 + tip roof from |w| 0 back 3.0: 0 deg  4.94, 8 deg  3.81, 15 deg  2.76
+bridge 1.5 + depth 4.2 + tip roof from |w| 0 back 3.5: 0 deg  5.16, 8 deg  3.99, 15 deg  3.08
+EXIT=0
