@@ -1,0 +1,16 @@
+beta  +0: worst overlap 0.000 mm3 at s 0.0
+beta +10: worst overlap 7.711 mm3 at s 0.5
+beta -10: worst overlap 0.979 mm3 at s 0.5
+beta +20: worst overlap 16.582 mm3 at s 0.5
+beta -20: worst overlap 0.274 mm3 at s 0.5
+beta +30: worst overlap 24.769 mm3 at s 0.5
+beta -30: worst overlap 0.004 mm3 at s 0.5
+beta +40: worst overlap 30.239 mm3 at s 0.5
+beta -40: worst overlap 0.000 mm3 at s 0.0
+beta +50: worst overlap 28.819 mm3 at s 0.5
+beta -50: worst overlap 0.000 mm3 at s 0.0
+beta -10: worst overlap 0.979 mm3 at s 0.5
+beta +10: worst overlap 7.711 mm3 at s 0.5
+beta -20: worst overlap 0.274 mm3 at s 0.5
+beta +20: worst overlap 16.582 mm3 at s 0.5
+EXIT=0
