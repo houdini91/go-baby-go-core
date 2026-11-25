@@ -1884,3 +1884,33 @@ Files: cad/l28/ (+ the FS, checks, docs). Scratch: 'SCRATCH lane27' FS f403d03e 
   PS1 wing + kit features re-pointed (REST, 164 s + 57 s): Part Studio 1 = 45 parts. SAME STEP: review assembly 4aa2e4aa -- 18
   deleted-part instances removed (button / tell sleeve / rear key plug / release shaft / release arm / catch / 3 springs, x 2), 10
   new parts inserted (button, bolt, tell strip, 2 springs, x 2): 45 instances, 0 missing; kit-off b6514e54 7/7, 0 missing.
+- CHECKS on PS1 ps1a (FS1 push 1 export, <scratchpad>/l28/stl_ps1a; py = <scratchpad>/l10venv/bin/python 3.12.3, trimesh 5.2.2):
+  latch_checks (l28/latch_checks.py -> latch_checks_ps1a.log + _CTL / _CTL5 / _CTL8 / _CTLT): |x| kit <= 164.50 (tell 164.10) PASS;
+  static overlaps 0 except the spring end coils on their seats (0.18 / 0.07, deliberate); press sweep clean, bolt clears the wall at
+  REL (0.000); 3b CAPTURE: the button follows the bolt (v = u - 0.1 at every u to 8.3) PASS, tell rays seen u 0/0.5/1/1.5/2/3/8.3 =
+  3/4/9/13/23/65/153 -> 3 rays LATCHED at the cap's front corner (S d' 15, t' -27..-28, the cap sits on the crease round there)
+  -> tell front end -28.6 -> -26.6 (fs1_l28b); 4 pair assembly 0.000 outside the snap arms PASS; 4b z pre-assembly 0.000 PASS;
+  5 slots pressed: seated-exposed (mouth) max inscribed 4.60 < 5 PASS; kit-off plug face 5.24 at the web-slot / tip-zone T junction,
+  depth 9.20 (< 10: lane 22 kit-off rule PASS); 6 floor skin 1.27 >= 1.2, D3b 0.057 (tessellation) PASS; 7 kit-off pocket 8.39 < 10
+  PASS. Controls: CTL (button +0.6 z) 4 FAIL 74.0 mm3 = sees it; CTL5 (6 x 6 notch in a rib) slot zone 6.62 = sees it; CTL8 (14 x 14
+  shelf) audit flags it (196 mm2 span 14); CTLT run used a too-small cube (left a 0.45 jaw sliver -> PASS): cube fixed, NOT re-run.
+  PRINT (l28/print_audit.py, bridge in any direction <= 11 + support under both ends): bolt PASS, tell PASS; button: 5 bridges
+  (largest 10.6 = the webs, cap -> tip block) PASS but 2 patches UNSUPPORTED: the button's base is 0.75 above the bed because the
+  z-low SNAP HOOK protrudes 0.75 below it (85 mm2 at S (15, -23, 230.5) + 13.6 mm2 at the tip block). OPEN: needs a 0.75 raft /
+  support under the base, or the z-low hook moved (e.g. inset the arm so the hook tip is flush with the base + a deeper recess).
+  R1.5 (l17/kit_sharp.py --scene, kit on, ps1a): carrier 0 reachable flagged features; BUTTON 1 reachable (L 605, R_est 0.6 = the
+  cap perimeter, built 'cap edge R1' < R1.5): OPEN; depth piece / pad shell / clip ring flags = pre-existing parts (not latch).
+  Control: --rmin 3.0 on the carriers flags 7846 mm vs 5183 mm (the R1.5-3 rounds become visible) = the instrument sees radius.
+  FS R1.5 re-check control: KIT_CONTROL build (fs28f_ctl, pass 2 skipped too) -> 43 sharp edges listed vs 8 nominal = sees it.
+  Pinch (l20/pinch_push.py): closing through 5 outside the mouth 0 mm2, min seated gap outside the mouth 5.54 PASS.
+  carwing (l12/carwing_depth.py): NEW 3.8 / 4.05 mm3, depth 0.48-0.50, at S d' 2.69-3.21 t' 1.2-5.6 z 241.8-246.2 = the bolt-spring
+  GUIDE POST bottom sticking out of the plug's inner face into the wing. FOUND with it: the plug's inner face tapers out (guide
+  wedge, d' 2.85 + 0.11 (t' + 1)) but the bolt channel floor was flat at 3.7: skin 1.2 at t' -3, 0.44 at t' 3, 0.01 at t' 7, THROUGH
+  behind (l28/channel_skin.py -> channel_skin_ps1a.log). FIX (fs1_l28b, git): channel floor = max(3.7, inner face + 1.0) (sloped),
+  bolt underside rises with it (bottom >= floor + 8.9 + 0.2: 12.9 -> 14.03 at the rear), post + spring from the sloped floor
+  (bolt spring 22.0 -> 21.37 latched): captured.py LB 21.37 -> press 10.02 / 12.78, return 2.49, insertion 14.90, relatch 2.65 PASS.
+- LEAD (looks): the 'two dark slot openings' at the wing-side edge of the button recess in review_parent_ps1a.png = the 3 WEB SLOTS
+  (4.6 wide, z 230.5-235.1 / 241.7-246.3 / 252.9-257.5) crossing the facet between the cap's rear edge (t' -15) and the wing's
+  leading edge (t' -14.27): the webs carry the button's press into the plug, so the slots must cross the mouth; with the cap
+  flush they read as dark slots 0.7-1.0 long (t') at the wing edge -- visible from a standing view (they face the parent). The two
+  'lines' along the facet = the R8 crease blend boundaries + the cap / opening rim rounds.

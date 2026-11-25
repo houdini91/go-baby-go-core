@@ -1790,6 +1790,10 @@ const RIB_T0 = -14.7;  const RIB_T1 = -5.45;                     // the ribs (pl
 // along z, then drop in as a pair (z then held by the channel). A retracted bolt pulls the button down -> the orange tell shows.
 const FOOT = [-4.45, 16.7, 14.6];                               // bolt foot: front t', top d' (0.05 under the tip bar), bottom d' (0.15 over the jaw)
 const JAW = [-4.6, 14.45];                                       // button: plate rear face t' (0.15 in front of the foot), jaw top d'
+// lane 28: the plug's inner face tapers out with the socket guide wedge (d' 2.5 + XCLR + 0.11 (t' + 1), lane 9): a flat channel floor
+// at 3.7 left 0.01 skin at t' 7 and broke through behind it (l28/channel_skin_ps1a.log). The floor now follows the taper with >= 1.0
+// skin (chFloor), and the bolt's underside rises with it (bolt bottom >= chFloor + STROKE + 0.2).
+const CH_SKIN = 1.0;
 const CH_CLR = 0.15;  const CH_FLOOR = 3.7;                      // bolt channel clearance (COUPON VARIABLE 0.10 / 0.15 / 0.20), channel / bar-slot floor d'
 const LEAD = 30.0;                                               // bolt top: 30 deg lead-in to the insertion direction from the front-top edge to the rear face
 // well floor = child-side face + 1.2 under the skirt (l26/floor.log, L-L-LO 8cb5; the collar loft is the same on all carriers): [t', d']
@@ -1947,6 +1951,8 @@ function isCrease(context is Context, e is Query) returns boolean
     catch (err) { guardFail(context, "crease edge scan", e); }
     return r;
 }
+function chFloor(t is number) returns number { return max(CH_FLOOR, XD[0] + XCLR + 0.11 * (t + 1.0) + CH_SKIN); }
+function chT(d is number) returns number { return (d - CH_SKIN - XD[0] - XCLR) / 0.11 - 1.0; }    // t' where chFloor reaches d
 // lane 27: the latch of lane 26 (two-part direct press, l26/final.py), cut into the carrier `body` (sheared, after its rounds) and
 // built as separate parts. S frame, latched. Returns the button, bolt, tell, springs [bolt, button] and the parts to shear.
 //   carrier: button WELL under the cap (skirt zone: floor = child face + 1.2; bar-head zone: floor CH_FLOOR) + 3 WEB SLOTS between 2
@@ -1968,7 +1974,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     dtPrism(context, W + "wl", well, z0, z1);
     for (var i = 0; i < size(WEBS); i += 1)
         tipBox(context, W + ("ws" ~ i), CH_FLOOR, 30.0, RIB_T0 - 0.1, RIB_T1 + 0.1, WEBS[i][0] - WEB_CLR, WEBS[i][1] + WEB_CLR);
-    tipBox(context, W + "ch", CH_FLOOR, 30.0, RIB_T1, BOLT[1] + CH_CLR, BOLT[4] - CH_CLR, BOLT[5] + CH_CLR);
+    dtPrism(context, W + "ch", [[CH_FLOOR, RIB_T1], [CH_FLOOR, chT(CH_FLOOR)], [chFloor(BOLT[1] + CH_CLR), BOLT[1] + CH_CLR], [30.0, BOLT[1] + CH_CLR], [30.0, RIB_T1]], BOLT[4] - CH_CLR, BOLT[5] + CH_CLR);   // lane 28: sloped floor
     tipBox(context, W + "tr", TELL[2] - 0.15, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.05);
     opTransform(context, W + "sh", { "bodies" : solids(context, W), "transform" : shearS() });
     stage(context, "latch: carrier cuts");
@@ -1976,7 +1982,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     // seats: button spring boss (floor -> CSPR[2]), bolt spring guide post (channel floor -> BPOST[1]), united with the carrier
     const SE = id + "se";
     cylAx(context, SE + "b", Q(-6.0, CSPR[0], CSPR[1]), Q(CSPR[2], CSPR[0], CSPR[1]), SPR_B[0] / 2);
-    cylAx(context, SE + "p", Q(CH_FLOOR - 1.0, BSPR[0], BSPR[1]), Q(BPOST[1], BSPR[0], BSPR[1]), BPOST[0]);
+    cylAx(context, SE + "p", Q(chFloor(BSPR[0]) - 0.3, BSPR[0], BSPR[1]), Q(BPOST[1], BSPR[0], BSPR[1]), BPOST[0]);   // lane 28: from the sloped floor (it stuck 0.5 out of the plug's inner face into the wing)
     opTransform(context, SE + "sh", { "bodies" : qUnion([solids(context, SE + "b"), solids(context, SE + "p")]), "transform" : shearS() });
     intersectInto(context, SE + "bi", solids(context, SE + "b"), copyOf(context, SE + "ec", env));    // the boss never reaches past the child-side face (D3b); intersectInto consumes its tool: a copy
     opBoolean(context, SE + "u", { "tools" : qUnion([body, solids(context, SE + "b"), solids(context, SE + "p")]), "operationType" : BooleanOperationType.UNION });
@@ -2071,7 +2077,8 @@ function latchX(context is Context, id is Id, body is Query) returns map
     stage(context, "latch: bolt");
     const BL = id + "bl";
     const dRear = BOLT[3] - (BOLT[1] - BOLT[0] - 1.5) * tan(LEAD * degree);   // lead-in from the front-top (after the R1.5) to the rear face
-    dtPrism(context, BL + "b", [[BOLT[2], BOLT[0]], [BOLT[3], BOLT[0]], [BOLT[3], BOLT[0] + 1.5], [dRear, BOLT[1]], [BOLT[2], BOLT[1]]], BOLT[4], BOLT[5]);
+    const bRise = chT(BOLT[2] - STROKE - 0.2);                          // lane 28: the underside rises with the channel floor from here
+    dtPrism(context, BL + "b", [[BOLT[2], BOLT[0]], [BOLT[3], BOLT[0]], [BOLT[3], BOLT[0] + 1.5], [dRear, BOLT[1]], [chFloor(BOLT[1]) + STROKE + 0.2, BOLT[1]], [BOLT[2], bRise]], BOLT[4], BOLT[5]);
     tipBox(context, BL + "f", FOOT[2], FOOT[1], FOOT[0], BOLT[0] + 0.01, BOLT[4], BOLT[5]);       // lane 28: the captured foot
     opTransform(context, BL + "sh", { "bodies" : solids(context, BL), "transform" : shearS() });
     const blq = solids(context, BL);
@@ -2098,8 +2105,8 @@ function latchX(context is Context, id is Id, body is Query) returns map
 
     // ---- SPRINGS (reference tubes at their installed lengths: bolt 22.0, button 14.59) ----
     const SP = id + "sp";
-    cylAx(context, SP + "b", Q(CH_FLOOR, BSPR[0], BSPR[1]), Q(BSPR[2], BSPR[0], BSPR[1]), SPR_B[0] / 2);
-    cylAx(context, SP + "bi", Q(CH_FLOOR - 1, BSPR[0], BSPR[1]), Q(BSPR[2] + 1, BSPR[0], BSPR[1]), SPR_ID / 2);
+    cylAx(context, SP + "b", Q(chFloor(BSPR[0]), BSPR[0], BSPR[1]), Q(BSPR[2], BSPR[0], BSPR[1]), SPR_B[0] / 2);
+    cylAx(context, SP + "bi", Q(chFloor(BSPR[0]) - 1, BSPR[0], BSPR[1]), Q(BSPR[2] + 1, BSPR[0], BSPR[1]), SPR_ID / 2);
     cylAx(context, SP + "c", Q(CSPR[2], CSPR[0], CSPR[1]), Q(CSPR[3], CSPR[0], CSPR[1]), SPR_B[0] / 2);
     cylAx(context, SP + "ci", Q(CSPR[2] - 1, CSPR[0], CSPR[1]), Q(CSPR[3] + 1, CSPR[0], CSPR[1]), SPR_ID / 2);
     opBoolean(context, SP + "xb", { "tools" : solids(context, SP + "bi"), "targets" : solids(context, SP + "b"), "operationType" : BooleanOperationType.SUBTRACTION });

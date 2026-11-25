@@ -12,7 +12,7 @@ H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'l26'); sys.p
 import twopart as tp
 p = os.path.join(H, 'sweep4.py'); src = open(p).read().split("print(\"per 1 N")[0]; ns = {'__file__': p}; exec(src, ns)
 tp.btn_contacts = ns['REAL']
-K = 79000.0 * 0.35 ** 4 / (8 * 5.65 ** 3 * 10); L0, LB, LC, TS, TC, TB = 45.0, 22.0, 14.5, -23.5, -3.35, 3.4
+K = 79000.0 * 0.35 ** 4 / (8 * 5.65 ** 3 * 10); L0, LB, LC, TS, TC, TB = 45.0, float(os.environ.get("LB", 22.0)), 14.5, -23.5, -3.35, 3.4
 Sb = lambda u: K * (L0 - LB + u); Sc = lambda u: K * (L0 - LC + u)
 LEAD = (7.5, 26.5)
 
