@@ -1517,3 +1517,34 @@ to the socket wall (-d', D1T), button flush in the |x| 164.5 face pressing -x, o
 Lane 22 started (base 4f58419). Brief: lane22 task (lead message) + lane20_brief.md + lane21_brief.md. Phase 1 = strength with the
 bigger bolt + pocket skin >= 2.5 every direction, then wobble, safety meshes, print audit, coupon spec; Phase 2 = Onshape (sign-in first).
 - started; progress section written first.
+- ONSHAPE CHECK (first, read only, 2026-11-25): claude-in-chrome tab on the doc shows the banner 'This document was shared via a link
+  and is view only' + a 'Sign in' button (page text test: view only = true, Sign in = true) -> SIGNED OUT. Phase 2 = BLOCKED route
+  (FS changes into the git FS, unbuilt, committed, not pushed). No credentials typed. Tab closed.
+- PHASE 1 (local, cad/l22/; 8cb5 export = 9f8f geometry; S frame, left side; ESTIMATES; py = ~/go-baby-go-core/models/seating/
+  laterals/viewer/.venv/bin/python 3.12.3, trimesh + shapely 2.2.0 + scipy):
+  | check (target) | result | command -> log |
+  |---|---|---|
+  | bolt choice | **E8 = 8 deep x 27 tall (z 230.5-257.5), flat 120 mm2, pocket t' -2.2..9.3**. 7.5 x 30 rejected: the 30 band meets the z 266 pin's spot face (raw skin -0.32 at z 259.2, needs bulge 16.42 AND cuts the spot-face rim); t' -2.2 is pinned by the plug rear wall (bolt rear <= 8.8 for a 1.2 wall) | l22/pocket_all.py -> pocket_all.log |
+  | strength, every direction (wing >= 1.3 x first, bolt / plug >= 2 x fuse) | reproduces lane 21 E8 line for line: forward lean 1.34, forward corner 1.35, lateral 1.59 / 1.93, inward 2.27 / 2.43, back 2.20 / 1.96, up 3.38 / 3.44, down 3.25 / 3.10; bolt 3.34-13.6 x, plug 2.06-4.14 x: **PASS** | TAG=E8_l22 E=8 l22/strength_d.py -> strength_d_E8_l22.log (diff vs l21/strength_d_E8.log: identical) |
+  | pocket skin >= 2.5 in EVERY direction (rays from the 5 closed faces + closest distance, grown wing) | GP 2.72 (bulge 16.22): faces tip 2.61 / top 3.79 / bottom 4.52 / front 6.37 / rear 9.90, closest any direction 2.44 at the sharp tip-top-front corner (FAIL by 0.06); **GP 2.82 (bulge 16.32): tip 2.71, closest 2.52 -> PASS** (with an R1.5 pocket tip-edge round = the bolt's own tip R1.5, GP 2.72 would do: est. +0.44 at the corner) | l22/bulge_grow.py 2.72 / 2.82 -> bulge_grow_2.72.log / _2.82.log |
+  | growth faired, parent side only | plateau t' -3.2..10.3, z 229.25..258.75 + C2 quintic fades 10 (front, ends t' -13.2, 1 mm behind the wing front face) / 12 (rear) / 12 (z): max fade slope 27.9 deg; a +d' stretch of the parent wall only (weight 0 at d' <= 20.3) | same |
+  | D3b = 0 | max child-side (d' < 0) vertex displacement 0.0000 (local mesh, by construction; the FS build must re-measure) | same |
+  | |x| <= 165, thumb room | grown region world x 161.48 -> 161.49 (PASS); the button crown 164.45-164.50 stays the outermost point: thumb room = x_car_wall - 164.5, UNCHANGED by the growth (D6b still OPEN: measure the car) | same |
+  | press <= 12 @ mu 0.2 (<= 15 @ 0.3 DEVIATION) | rocker E8 (stroke 8.3 release / 8.9 stop, spring L at the stop 6.10, solid margin 0.75): **r 0.9: 11.9 / 13.0 N (PASS, 0.1 margin; button 9.2 / 9.9 mm); r 1.0: 13.1 / 14.3 N (FAIL at mu 0.2)**; L0 15.5: r 1.0 12.4 (still FAIL), return push 0.4-0.5 N | E=8 L0=15 l22/link_press.py -> link_press.log |
+  | wobble <= 0.5 at 60 mm (else record + coupon variable) | **0.90 / 0.94 (two seeds), -t' (pull-out) worst; peak-to-peak t' 1.41-1.57, d' 0.93-0.96, z 0.70-0.75 -> FAIL / DEVIATION** (no preload now; the bolt's 0.2 front + 0.15 channel clearance opens -t'). Coupon variables: pocket front clearance, bolt channel clearance, BAND13 (F3 ladder), the proposal's nose crush rib | l22/wobble_a.py 0/1 -> wobble_a_s0/s1.log (l13 method, deleted turn features left out, bolt-in-pocket contacts added) |
+  | **the rocker FITS in the carrier** (lane 21's link, owner: 'the link is the rocker') | **FAIL. 2D layout search at the cap's level (z 244): real carrier room (outline - 1.2), both rolling-contact arrangements (A: pin in front of both tips; B: pin behind both -- the 142.6-deg pair drives the bolt OUTWARD), L1 6..16, r 0.9 / 1.0, every point of the cap's push face: 0 of 1562 collision-free per case, E8 AND lane 21's E7; best layouts 4-7.5 mm outside the room. Control: unlimited room -> 179-215 fits at E8, 408-414 at E 2 (instrument CAN see a fit); the E8 unlimited-room fits put the pin at t' -37.5, d' -7 (outside the carrier, child side).** Why: with rolling arms the button-side tip sits 0.61 L1 outboard of the bolt-side tip, and the bolt-side tip sweeps the full 8.9 bolt stroke: >= ~19 of d' vs the throat's 14.6 (3.7..18.3); in the head the cap's own 9.9 mm sweep along -x fills the room. NOT searched: a 3D z-stacked rocker (rocker above/below the cap, bolt bar under the hub): UNDETERMINED (hand layout: the static-pin nuts at z 217.9-227.4 / 262.5-270.7, t' -7.9..1.4 and the sloping parent face block the obvious stacks) | l22/rocker_fit.py [E] (CONTROL=1 = unlimited room) -> rocker_fit_E8.0 / _E7.0 / _ctl_E8.0 / _ctl_E2.0.log; sections l22/sec_carrier_8cb5.png |
+  | 60 C DEVIATION (E8) | forward corner bolt 1.11 x fuse, wing dent 200 N (lean 254); today's as-built X 91 / 119 N (lane 21) | strength_d_E8_l22.log |
+  | kit-off trap | pocket 8.35 deep (< 10) x 11.5 x 28 in a 17 mm mouth (> 12 probe), no teeth: PASS by the proposal's rule (spec arithmetic) | - |
+  Instrument faults found and fixed in my own checks (not relayed as results): pocket rays started inside the void (0.01 = own wall);
+  coarse wing mesh under-moved the growth (360 vertices -> refined to 0.7, 29521); rocker search v1 could not see a fit (arm-end
+  vs tip radius artefact; caught by the negative control: 0 fits with unlimited room).
+  Options for the lead / owner (NOT chosen, brief: don't improvise a concept): (a) a 3D z-stacked rocker layout study (UNDETERMINED);
+  (b) no link part: a bar on the button pushes the bolt's d' face directly (a sliding 'ramp' at r 0.796): 11.5 / 13.1 N @ mu 0.2 / 0.3,
+  button 10.4 / 11.2 mm (l22/direct_push_E8.log), its own fit not checked; (c) lane 20's D1 alternative: the button presses along
+  -d' from a second facet on the collar (no link; the owner's 'one clean face' look).
+  => **STOP (brief): the decided link (rocker) does not fit at E8 (nor at E7) in the carrier; r 1.0 also fails press at E8.**
+  Not run (stopped, they depend on the link layout): pinch with the link, R1.5 / print audit of the new internal parts, 50 N jam on
+  the laid-out rocker, arm-rest x 8 (unchanged by this lane: lane 17/18 L-LO 9.1 OPEN), coupon spec, Phase 2 FS changes.
+- PHASE 2: BLOCKED: Onshape signed out (see above), and Phase 1 stopped -> no FS changes written; the lane-19 pin-hole patch is still
+  only a patch (cad/l19/fs_l19_pinholes.patch). FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY 977cbd15).
+  Generated, not committed: l22/left_wing_grown_E8.stl (7.5 MB; regenerate with l22/bulge_grow.py 2.82).

@@ -1,0 +1,3 @@
+direct push (ramp, r 0.796, button 10.4 / 11.2 mm) mu 0.2: press 11.5 N, return push at latch 0.6 N
+direct push (ramp, r 0.796, button 10.4 / 11.2 mm) mu 0.3: press 13.1 N, return push at latch 0.4 N
+EXIT=0

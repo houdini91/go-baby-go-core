@@ -1,0 +1,19 @@
+E 7.0, L0 15.0: ratio r = bolt travel / button travel; button travel to release = 7.3 / r, to the stop = 7.9 / r
+RAMP   r 0.9 (button  8.1 /  8.8 mm):  mu 0.2: press  11.6 N, return push at latch  0.8 N |  mu 0.3: press  13.4 N, return push at latch  0.6 N |
+RAMP   r 1.0 (button  7.3 /  7.9 mm):  mu 0.2: press  13.0 N, return push at latch  0.9 N |  mu 0.3: press  15.4 N, return push at latch  0.7 N |
+ROCKER r 0.9 (button  8.1 /  8.8 mm):  mu 0.2: press  10.6 N, return push at latch  0.9 N |  mu 0.3: press  11.6 N, return push at latch  0.8 N |
+ROCKER r 1.0 (button  7.3 /  7.9 mm):  mu 0.2: press  11.7 N, return push at latch  1.0 N |  mu 0.3: press  12.8 N, return push at latch  0.9 N |
+spring: latched 1.18 N, at release 9.79 N, at the stop 10.50 N, L at the stop 7.10 (solid 5.35, margin 1.75)
+E 8.0, L0 15.0: ratio r = bolt travel / button travel; button travel to release = 8.3 / r, to the stop = 8.9 / r
+RAMP   r 0.9 (button  9.2 /  9.9 mm):  mu 0.2: press  13.0 N, return push at latch  0.8 N |  mu 0.3: press  15.0 N, return push at latch  0.6 N |
+RAMP   r 1.0 (button  8.3 /  8.9 mm):  mu 0.2: press  14.6 N, return push at latch  0.9 N |  mu 0.3: press  17.3 N, return push at latch  0.7 N |
+ROCKER r 0.9 (button  9.2 /  9.9 mm):  mu 0.2: press  11.9 N, return push at latch  0.9 N |  mu 0.3: press  13.0 N, return push at latch  0.8 N |
+ROCKER r 1.0 (button  8.3 /  8.9 mm):  mu 0.2: press  13.1 N, return push at latch  1.0 N |  mu 0.3: press  14.3 N, return push at latch  0.9 N |
+spring: latched 1.18 N, at release 10.97 N, at the stop 11.68 N, L at the stop 6.10 (solid 5.35, margin 0.75)
+E 8.0, L0 15.5: ratio r = bolt travel / button travel; button travel to release = 8.3 / r, to the stop = 8.9 / r
+RAMP   r 0.9 (button  9.2 /  9.9 mm):  mu 0.2: press  12.3 N, return push at latch  0.4 N |  mu 0.3: press  14.2 N, return push at latch  0.3 N |
+RAMP   r 1.0 (button  8.3 /  8.9 mm):  mu 0.2: press  13.8 N, return push at latch  0.4 N |  mu 0.3: press  16.3 N, return push at latch  0.4 N |
+ROCKER r 0.9 (button  9.2 /  9.9 mm):  mu 0.2: press  11.2 N, return push at latch  0.4 N |  mu 0.3: press  12.3 N, return push at latch  0.4 N |
+ROCKER r 1.0 (button  8.3 /  8.9 mm):  mu 0.2: press  12.4 N, return push at latch  0.5 N |  mu 0.3: press  13.6 N, return push at latch  0.4 N |
+spring: latched 0.59 N, at release 10.38 N, at the stop 11.09 N, L at the stop 6.60 (solid 5.35, margin 1.25)
+EXIT=0

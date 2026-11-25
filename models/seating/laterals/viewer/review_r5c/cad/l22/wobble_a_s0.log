@@ -1,0 +1,3 @@
+wing contact samples 16394, gap min 0.072; left out as deleted turn features: teeth 413, bosses 389, notch 19
+bolt samples 304; free play at 60 mm (no preload: a 20 N rock reaches the same contact-limited travel): max one-sided 0.896 | +d' 0.448, -d' 0.509, +t' 0.514, -t' 0.896, +z 0.293, -z 0.456 | peak-to-peak d' 0.957, t' 1.410, z 0.749
+EXIT=0
