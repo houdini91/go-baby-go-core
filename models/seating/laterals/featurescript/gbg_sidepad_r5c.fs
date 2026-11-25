@@ -2302,6 +2302,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
             var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral (collar round 2)", e); }
             if (a < 0 || a >= 10) post = append(post, e);
         }
+        if (KIT_CONTROL) post = [];                                       // the negative control leaves the collar sharp: pass 2 must not hide it
         if (size(post) > 0) roundEdgesR(context, id + "cr2", post, "collar round 2 (after the crease)", 1, [1.5, 1.0]);
         stage(context, "collar round 2: " ~ size(post) ~ " edges");
     }
