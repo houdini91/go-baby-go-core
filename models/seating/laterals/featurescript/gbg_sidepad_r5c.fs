@@ -2300,6 +2300,20 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         ce = [];
     }
     const cr = size(ce) > 0 ? roundEdgesR(context, id + "cr", ce, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
+    // lane 17: kit-side D1 RE-CHECK (lane 16's wing fix, applied to the carrier): after the rounds, any convex edge >= 10 deg left
+    // in the collar / pod / trim zone is a WARNING with its location (KIT_CONTROL skips the round: this must then warn)
+    {
+        var left = [];  var where = "";
+        for (var e in convexIn(context, body, [-15.0, 30.0, -44.0, tCut + 1.0, 195.0, 315.0], 1))
+        {
+            var a = 0;  try silent { a = edgeDihedral(context, e); }
+            if (a < 10) continue;
+            left = append(left, e);
+            const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
+            if (size(left) <= 12) where = where ~ " (" ~ r1(o[0]) ~ " " ~ r1(o[1]) ~ " " ~ r1(o[2]) ~ " " ~ round(a) ~ " deg)";
+        }
+        if (size(left) > 0) warn(context, "collar D1 re-check: " ~ size(left) ~ " convex edges >= 10 deg still SHARP:" ~ where);
+    }
     // root round where the arm leaves the collar's front face
     finishEdges(context, id + "tenf", qAdjacent(qCapEntity(id + "ten" + "loft", CapType.END, EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE), 1.0, "tenon end round");
 

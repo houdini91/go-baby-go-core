@@ -1251,3 +1251,26 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
 - SCRATCH: Feature Studio 'SCRATCH lane17' e 5c1dba6ea473cdc676ea4cdf, Part Studio 'SCRATCH lane17' e 7c0f504a11ace484dbdd50d1 (REST copies
   of FS1 / PS1). Loopback server :4417 (scratchpad l17/srv17.py, pid in l17/srv17.pid). fs17a = FS + kit D1 re-check (kitAudit) with
   report parts on: 2 specs.
+- (1) KIT ROUNDS AUDIT. FS kitAudit (KIT_AUDIT, every kit body of both sides + every carrier of the CAR sets): convex B-rep edges
+  >= 10 deg + convex faces with a curvature radius < 1.45, listed with point / normal / size (scratch: report parts). Local
+  classification l17/kit_reach.py (Ø5.5 probe touching each hit from outside: KIT-ON = clear of the fitted kit + chair, LOOSE = clear
+  of the part alone). scr17a (= FS1 code): KIT-ON reachable per side: the button opening rim in the parent face (4 edges, 90 deg,
+  R0) and the pad shell's back rim (285 mm, 90 deg) = real; the rest hidden or covered (joint-screw countersink + tenon nut slot under
+  the DIN 7991 head, pad-screw hole rims between pad and foot, 0.1 mm2 corner patches, cap rims flush in the 0.3 spot face).
+  FS: both rims R1.5 (scr17b: carrier 557 -> 553 edges, pad 84 -> 83, both gone from the KIT-ON list, l17/kit_reach_scr17b.log).
+  Negative control 1 (one collar edge left out of the batch): NOT a control -- the batch fillet's tangent propagation rounded it
+  anyway (l17/kitsharp_scr17ctl_info.txt). Control 2 (KIT_CONTROL skips the whole collar round): 12 of 12 skipped edges listed by
+  the re-check, carrier 553 -> 561 edges (l17/kitsharp_scr17ctl2*.txt). Added a carrier collar-zone re-check that WARNS (fs17ctl3).
+  LOOSE-only hits (the carrier plug's internal edges etc., 233 edges / 983 mm per carrier) are reported, not rounded: the plug is
+  inside the socket when fitted and handled by the adult when off.
+- (4) PAD WIDTH: l17/pad_width.py/.log: r5c pad backs = v1 (104/92/80/68) = r5 (104 only); centre gap D0 F20 153, D1 129, D2 105,
+  D3 81 (F5 +30, F10 +20, F30 -20); chest breadth 138/160/171/190 (Snyder 1977 #64 via NIST AnthroKids, chair_interfaces.md 2).
+- (5) STRENGTH: l17/dirs17.py (+ plug t' 4 section re-measured 826 -> 799 mm2, l17/b3_measure_54c8.log), l17/release_tenon.py,
+  wall3 (D5 4.36 at t' -2 z 292: outboard is the wing's original cheek slit at d' ~24.3, not the bulge).
+- (6) BOM / PRINT_GUIDE: spring rate, ~1 m rod + 8 spares, DIN 7991 pad screw (FS: countersink, M5 x 12 = the tenon screw),
+  static pins + button note, assembly order (catch after the button).
+- (7) TELL: l17/tell.py on 54c8 (button chair colour): head-on 6.30 mm2 orange LATCHED (the sleeve top in the 0.3 gap) -> FS sleeve
+  +0.4 (ID 12.8 > lip 12.6): hidden under the lip; re-measure on the new export.
+- (3) ARM REST: l17/armrest_sweep.py on 54c8: L-LO 7.61 seated (closes through 12), S-LO 12.0 (sampled 11.69), HI 13.5. Path model
+  l17/armpath_model.py (validated within 0.3): 12 for L-LO needs the arm outboard of x 165 (start heading +14 deg: x max 169) or
+  a different arm; FS: LOW arms hold their height 8 mm (ARM_HOLD) -> S-LO ~12.5, L-LO ~8.8. FS ARMREST check (all settings) added.
