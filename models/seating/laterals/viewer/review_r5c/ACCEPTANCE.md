@@ -4,6 +4,36 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 28 (2026-11-25): Concept A straight push BUILT in Feature Studio 1 (Part Studio 1 mv 75521f19e72d9b44f80b79d5, FS1 mv 4b7f6b6d, git lane 28 HEAD)
+The turn mechanism (cams, teeth, catch + notch, release shaft / arm, rear key plug, 3 springs, button B) is gone. Evidence: cad/PROGRESS.md
+Session 28 and cad/l28/ (logs named *_ps1b = the final Part Studio 1 export). **These A / B / C lines supersede the older A / B / C text below.**
+- **A (mount):** closed stadium socket, wing whole; straight push along t' (no turn); 5.5 neck: the collar never closes on the wing
+  (l28/pinch_push_ps1b.log: closing through 5 outside the mouth 0 mm2, min seated gap 5.51) **PASS**. Bolt pocket in the parent-side
+  bulge (grown ~16.3, faired, D3b 0.057 = tessellation: l28/latch_checks_ps1b.log 6) **PASS**. |x| kit <= 164.50 **PASS**.
+- **B (strength, lane 22 / 25 contact model):** plug at the real throat (3 web slots between ribs) 2.16 x fuse, full channel slot at
+  the rib ends 2.02 x fuse; a conservative one-slot section at the throat would give 1.92 (not the built geometry); wing >= 1.34 x
+  first-gives in every direction (l28/plug_strength_{ribs,tip,full}.log) **PASS (tip-zone margin thin)**. 60 C: DEVIATION as before.
+- **C1 (button + tell):** one button in a ~37 deg facet; the bolt's foot is CAPTURED in the button's tip block, so a bolt that is
+  not fully out holds the button down and the orange tell shows (C1 rule). Mesh: the button follows the bolt at every retraction
+  (v = u - 0.1) and the tell is hidden latched (0 of 3870 rays) and seen from u 0.5 (l28/latch_checks_ps1b.log 3b) **PASS**.
+  Controls: jaw removed -> FAIL (latch_checks_ps1b_CTLT.log). Close-ups cad/l28/close_button_u{0,1.5,3}_ps1a.png.
+- **C2 (forces, l28/captured.py LB 21.37 -> captured_LB2137.log, best-contact LP as lanes 20-26):** press 10.02 worst @ mu 0.2 (<= 12),
+  12.78 @ mu 0.3 (<= 15), return >= 2.49 (>= 1.5), insertion 14.90 @ mu 0.3 (<= 25), the bolt re-latches by itself 2.65 (>= 1.5);
+  k x 0.85 / 1.15 all PASS **PASS**. Spring: ONE type, MW OD 6 x 0.35 x 45 (BOM NEW), 2 per carrier.
+- **C3 (assembly / captive):** the bolt's foot slides into the button pocket along z, the pair drops in (0.000 mm3 overlap outside the
+  snap arms over the whole drop, l28/latch_checks 4 / 4b) and the 2 snap arms click under their ledges **PASS**.
+- **C4 (safety meshes):** slots at the mouth when pressed max inscribed 4.60 < 5 **PASS**; kit-off plug face 5.24 at the web-slot /
+  tip-zone junction, 9.20 deep (< 10, lane 22 kit-off rule) **PASS**; kit-off bolt pocket 8.39 deep **PASS**; well floor skin 1.27;
+  bolt channel skin >= 1.0 (was THROUGH behind t' 7 before lane 28's fix; l28/channel_skin_ps1b.log) **PASS**; carrier x wing 1.14 /
+  0.50 mm3 slivers (l28/carwing_ps1b.log) **PASS**. R1.5: the FS re-check lists 8 latch-opening edges (well rear wall / rib fronts at
+  the facet, under the cap latched) **OPEN**; the cap perimeter is R1 (kit_sharp: 1 reachable, R_est 0.66) **OPEN**; kit_sharp also
+  flags 6-7 reachable features per carrier (largest 424 mm at S d' 9 t' -38.5 z 255, R_est 0.26) **UNDETERMINED** (no lane-27 baseline;
+  review per feature). One left carrier reports 'facet crease: no crease edge found' **OPEN**. Arm rest x 8 carriers: see PROGRESS.
+- **Print:** bolt, tell PASS; button: the z-low snap hook stands 0.75 below the base -> 85 + 13.6 mm2 unsupported **OPEN**.
+- **Looks (lead review of the ps1a shots):** the 3 web slots show as dark openings between the cap's rear edge and the wing's
+  leading edge, plus the crease / rim lines around the cap **OPEN** (next lane: cover the slot mouths, cut the lines to the cap
+  outline + one facet blend).
+
 ## Status at lane 18 (2026-11-25; no geometry change: Part Studio 1 mv 9f8fb109 and ASSEMBLY READY 977cbd15 still stand)
 Studies, not built (cad/PROGRESS.md session 19, cad/l18/): **release shaft at a 50 N stall** -- the 2 x cross-layer bar (<= 9 MPa at
 340 N mm) needs >= Ø5.8 round / Ø6.5 double-D and an arm root ~7.5 x 4.0; the plug's rear child-side taper allows only Ø4.2 at t' 2
