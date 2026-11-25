@@ -1829,3 +1829,8 @@ fails to extend by itself (kit seated, bolt stuck) moves no part the parent can 
 cap's forward ~2 mm sits on the crease round (d' ~18.2 at t' -29), so the cap top is not flat there; (c) plug section at the neck
 with the full bar head slot (d' 3.7..19.5 x z 230..258) is weaker than lane 20's PLUG_SEC (slot floor 5.45 -> 3.7): re-run the
 plug strength line.
+- LAST SCRATCH RUNS: fs27g / fs27h (crease FILLET R8 + the fixes): collar round leaves the 2 |x|-face edges (t' -35.7 z 269, t' -37.5
+  z 217, dihedral 54) at < R1.5, then the build stops after 'latch: bolt' with BAD_GEOMETRY (13 parts). Most likely an unguarded edge
+  evaluation in convexIn() during the carrier D1 re-check (the stage log has nothing after 'latch: bolt'); guarded in git HEAD
+  (fs27i), pushed to the scratch FS and the kit feature updated at the end of this lane -- RESULT NOT READ: start step 1 of the
+  HANDOFF by reading gbgKitErr / gbgSkipped of the scratch Part Studio.

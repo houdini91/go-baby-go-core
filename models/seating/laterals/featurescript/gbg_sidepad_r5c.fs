@@ -1917,9 +1917,8 @@ function convexIn(context is Context, body is Query, b is array, sx is number) r
     var out = [];
     for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
     {
-        if (evEdgeConvexity(context, { "edge" : e }) != EdgeConvexityType.CONVEX) continue;
-        const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
-        const q = toS(vector(sx * o[0], o[1], o[2]));
+        var q = [0, 0, -1e9];                                            // lane 27: an odd edge is skipped, never fails the build
+        try silent { if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;  q = toS(vector(sx * o[0], o[1], o[2])); } }
         if (q[0] > b[0] && q[0] < b[1] && q[1] > b[2] && q[1] < b[3] && q[2] > b[4] && q[2] < b[5]) out = append(out, e);
     }
     return out;
