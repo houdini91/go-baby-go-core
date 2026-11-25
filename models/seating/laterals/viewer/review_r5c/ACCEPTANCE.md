@@ -225,6 +225,23 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   (a finger on the wing's front face can be caught; the force is the parent's push). Mitigation in the print guide (hands clear),
   coupon check 5c.T10. (2) Button: cap-to-collar rim gap 0.23 at rest and over the 1-4 mm stroke (no finger entry: no pinch).
   (3) Release shaft + release arm: 300 surface points each, 160 ray directions, 0 EXPOSED (fully internal with the kit fitted).
+  **Lane 17: P2 (collar) NOT BUILT -- option study for the lead / owner; arm-rest pinch (review 3) improved, L-LO still open.**
+  (a) Collar (cad/l17/pinch_opts.py / pinch_opts_54c8.log, PROGRESS session 18): the turn is a rotation about PIV, 1 mm in front of
+  the face at the TOP of the mouth, so every carrier face looking at the wing face below the pivot swings onto it by h sin 9
+  (~15 mm at the collar bottom): 1460 mm2 close through 5 over the turn (1047 in the pure rotation), 2285 mm2 enter the 5-12
+  band from > 12. A shroud needs >= 15 mm of hood / skirt below the mouth (hits the LO arm root, or arc slots in the wing that
+  run into the catch notch: hands off); a 'parallel' collar back is a cylinder about PIV = a shelf on the wing (same); an open
+  gap of 12 (EN-style < 5 or > 12) removes every closing point outside the mouth but cuts the button and the arm root: the
+  collar head, pod, button, shaft front and arm start move 12 forward (xe +12, every depth piece longer, the L drop goes
+  vertical) = a re-layout. The PRINT_GUIDE hands-clear line stays.
+  (b) Arm rest (cad/l17/armrest_sweep.py, poses = FS armPoses: push 60..12, push + rotate, rotation): as built (54c8) L-LO 7.61
+  seated (closing through 12), S-LO 12.0 (11.69 sampled finer), HI 13.5. FS: LOW arms run level 8 mm before the drop
+  (ARM_HOLD): FS1 8cb5 carriers (cad/l17/armrest_sweep_carriers_8cb5.log): **S-LO 12.71 / 12.68 PASS**, HI 13.43-13.74 PASS,
+  **L-LO 9.10 / 9.08 FAIL** (closes through 12 in the turn; never < 5; push min 24). Path model (l17/armpath_model.py, validated
+  within 0.3; armpath_alpha.py): L-LO >= 12 needs the arm outboard of the |x| 165 plane (start heading +14 deg: x max 169, xe +7.6:
+  every depth piece longer) or a new arm route -> OPEN for the owner. The FS ARMREST check (pads + depth pieces of every setting
+  over the motion) was written but its scratch run did not finish in 25 min (anti-spin: stopped, scratch deleted); depth pieces /
+  pads vs the arm rest: UNDETERMINED (the carrier is the closest body in the review setting: pads x <= 95, arm rest inner wall x 135).
 - [x] D3 Nothing on the child-side face that could affect seating, with or without the kit.  
   **PASS** -- nothing on the child-side face (bulge outboard only; kit on the parent side).
   Lane 15: unchanged (the roof is inside the socket; the HI nose stays 2.2 outboard of the child-side face, D6).
