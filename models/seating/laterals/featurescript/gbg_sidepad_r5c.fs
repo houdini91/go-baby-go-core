@@ -1935,7 +1935,9 @@ function guardFail(context is Context, what is string, e)
 {
     var at = "no box";
     try silent { const bb = evBox3d(context, { "topology" : e });  const m = (bb.minCorner + bb.maxCorner) / 2 / millimeter;  at = "world " ~ r1(m[0]) ~ "," ~ r1(m[1]) ~ "," ~ r1(m[2]); }
-    warn(context, "GUARD " ~ what ~ ": edge evaluation failed at " ~ at);
+    var l = "?";  try silent { l = r1(evLength(context, { "entities" : e }) / millimeter); }                 // lane 28: + length and face count (diagnosis)
+    var nf = "?";  try silent { nf = size(evaluateQuery(context, qAdjacent(e, AdjacencyType.EDGE, EntityType.FACE))); }
+    warn(context, "GUARD " ~ what ~ ": edge evaluation failed at " ~ at ~ " (L " ~ l ~ ", " ~ nf ~ " faces)");
 }
 // lane 28: the facet crease = a convex edge on the |x| KIT_XMAX face AND the button facet plane d' PATCH_D
 function isCrease(context is Context, e is Query) returns boolean
