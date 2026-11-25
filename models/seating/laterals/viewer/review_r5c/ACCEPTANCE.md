@@ -4,6 +4,15 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 18 (2026-11-25; no geometry change: Part Studio 1 mv 9f8fb109 and ASSEMBLY READY 977cbd15 still stand)
+Studies, not built (cad/PROGRESS.md session 19, cad/l18/): **release shaft at a 50 N stall** -- the 2 x cross-layer bar (<= 9 MPa at
+340 N mm) needs >= Ø5.8 round / Ø6.5 double-D and an arm root ~7.5 x 4.0; the plug's rear child-side taper allows only Ø4.2 at t' 2
+(Ø5 round would give 1.30 x, Ø5 double-D 0.90 x): FAIL, owner choice (cad/l18/release_grow.log). **E2 D0 at 8 / 15 deg** -- pocket
+moves alone cannot reach 2 at 15 deg; tenon tip roof 2.5 + bridge 1.5 + pocket 4.2 gives 3.61 / 2.28 but shortens the carbon pins
+(22 -> 20) and the tip bearing: owner choice (cad/l18/e2_nut.log). **Blank cap CP r5c**: spec only (PROGRESS). **Arm-rest sweep per
+carrier**: FS check split per carrier (git e61dab5, not yet in FS1); the runs exceed the REST regen limit (500 at 330 s, dropped):
+pads / depth pieces vs the arm rest still UNDETERMINED.
+
 ## Status at lane 17 (2026-11-25, Part Studio 1 mv 9f8fb1093f42990a06344521, FS git = lane 17 HEAD; ASSEMBLY READY workspace mv 977cbd15fd28afeec535d425)
 Built (scratch fs17c/fs17d, then FS1): kit D1 re-check (FS kitAudit on every kit body + every carrier, a carrier collar-zone re-check
 that WARNS, negative control 12/12), button-opening rim + pad back rim R1.5, DIN 7991 pad screw, tell sleeve under the lip (head-on
