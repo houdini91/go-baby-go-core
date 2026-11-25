@@ -17,7 +17,8 @@ CASES = [  # name, p (tooth bending lever), pb (depth into the plug), hz (tooth 
     ('catch area 28', 5.0, 3.4, 10.0, 8.0, 283.5, 28.0), ('catch area 31', 5.0, 3.4, 10.0, 8.0, 283.5, 31.0),
     ('catch area 33 (design)', 5.0, 3.4, 10.0, 8.0, 283.5, 33.0), ('catch area 36', 5.0, 3.4, 10.0, 8.0, 283.5, 36.0),
     ('teeth 13 high', 5.0, 3.4, 13.0, 8.0, 283.5, 33.0), ('teeth 4.4 deep', 6.0, 4.4, 10.0, 8.0, 283.5, 33.0),
-    ('teeth 13 high + 4.4 deep', 6.0, 4.4, 13.0, 8.0, 283.5, 33.0)]
+    ('teeth 13 high + 4.4 deep', 6.0, 4.4, 13.0, 8.0, 283.5, 33.0),
+    ('AS BUILT lane 16: teeth z 275-288 (13 high), catch as built', 5.0, 3.4, 13.0, 8.0, 281.5, 11 * 1.6)]
 DC = (-1.5 + 15.5) / 2
 out = {'model': 'xb15 + per-tooth load (lane 16); ESTIMATE', 'fuse_N': FUSE, 'cases': {}}
 for (cn, p, pb, hz, Lt, zc, ca) in CASES:

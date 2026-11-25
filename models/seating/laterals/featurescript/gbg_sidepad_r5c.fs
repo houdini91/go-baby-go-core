@@ -3093,6 +3093,8 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                 // (52 of 63 on the r5c wing, the side-tooth fronts among them) and still reported success. Now: repeat the pass
                 // on a FRESH edge list until none is left, then re-check; anything still sharp is a WARNING with its location.
                 var sh = sharpEdges(context, w2[0], orig, s);
+                const nCav = size(sh.edges) - size(convexOnly(context, sh.edges));
+                sh.edges = convexOnly(context, sh.edges);       // lane 16: convex only (the finger hazard); concave fillets added wing material into the plug's tooth recesses
                 const n0 = size(sh.edges);  var d1r = 99;  var pass = 0;
                 var todo = d1Todo(context, sh.edges, s);
                 while (size(todo) > 0 && pass < 6)
@@ -3110,7 +3112,7 @@ export const gbgSidePadWingX = defineFeature(function(context is Context, id is 
                     for (var e in sh.edges) { k += 1;  if (k > 12) break;  const q = sP(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin, s);  where = where ~ " (d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " " ~ round(edgeDihedral(context, e)) ~ " deg)"; }
                     warn(context, sideL(s) ~ " D1: " ~ size(sh.edges) ~ " edges >= 10 deg still SHARP after " ~ pass ~ " round passes:" ~ where);
                 }
-                info = info ~ sideL(s) ~ ": D1 rounds " ~ n0 ~ " edges in " ~ pass ~ " passes, R" ~ (d1r == 99 ? 0 : d1r) ~ "+, " ~ size(sh.edges) ~ " left sharp (" ~ sh.csk ~ " countersink edges left for the DIN 7991 head/cap); ";
+                info = info ~ sideL(s) ~ ": D1 rounds " ~ n0 ~ " edges in " ~ pass ~ " passes, R" ~ (d1r == 99 ? 0 : d1r) ~ "+, " ~ size(sh.edges) ~ " left sharp, " ~ nCav ~ " concave edges not rounded (" ~ sh.csk ~ " countersink edges left for the DIN 7991 head/cap); ";
                 if (definition.d3b || definition.d5)
                 {
                     stage(context, "checks");
