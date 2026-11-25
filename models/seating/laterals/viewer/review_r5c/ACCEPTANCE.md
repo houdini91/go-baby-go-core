@@ -4,6 +4,15 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 16 (2026-11-25, Part Studio 1 mv 54c8aeacd9e8abd51aaf76ca, FS git = lane 16 HEAD)
+Lane 16 built (scratch-verified, then FS1): D1 rounding bug fixed (tooth fronts now R1.5+, re-check + negative control), side teeth
+13 high (z 275-288; per-tooth load), pin-cap stem 5.0 -> 3.0, E2 D0 (tenon 15 -> 13, pad nut pocket 4.6): margin 2.05.
+NOT built: P1 catch / notch -- (a) wing >= 1.3 x first-gives is NOT reachable with R1.5 on the notch wall top and lift <= 3.36
+(l16/arc_catch*.log, l16/xb16_strength.log): needs R0.5 on that edge (owner) or ~5 mm of lift (mechanism change). (h) shape-held
+catch, (c) release clearance, (i) pocket rear wall: OPEN, they depend on that choice. P2 collar pinch: not started (OPEN).
+New FAILs found and fixed: D1 (tooth fronts, reviewer), A7/B3 teeth per tooth 1.88 x (now 2.12). ASSEMBLY READY (workspace mv
+d554fc1fc56b20bfb1522926; review 53/53 fixed, kit-off 7/7).
+
 ## Status at lane 15 (2026-11-25, Part Studio 1 mv ca99a695999c5664dc73a3b2, FS git d7b253e = ROOF_ANG 46)
 Lane 15 closed: D7 (PASS), D9 (status recorded), F2b (roof main flanks 46.0), F3 (coupon STLs), F6 (+ coupon + caps), F7 (docs),
 F11 (test plan in ROUND5_PLAN 5c tests), A8 / interfere re-run on ca99. ASSEMBLY READY (workspace mv 02193129c178b5e6c1bf3bdf).
@@ -101,6 +110,14 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   (3.84-8.09). Options for the lead: (1) more lift (press force goes up); (2) accept an internal R0.5 lip + a catch with no tip
   chamfer and a short flat bottom (~2.1: corner ~1.25, lean ~1.05: still short); (3) test the notch on the coupon (5c.T8) before
   changing the release. ROUND5_PLAN 5c.10.
+  **Lane 16 (P1, not built):** cad/l16/xb16_strength.py (xb15 + the hook load read PER TOOTH): the bar needs a projected catch
+  bearing area >= 31 mm2 (lean governs). cad/l16/arc_catch.py: the best release shape (catch underside on an arc about PIV, curved
+  with the floor, vertical front face) gives a vertical bearing of 1.05 with R1.5 on the notch wall top at lift 3.28 and a 0.3 release
+  gap (13 wide: 13.6 mm2 -> wing ~1.0); R0.5: 2.22 (14 wide: 31 mm2 -> 1.30); lift 4.4 with R1.5: 1.86 (24 mm2). Two bearing rows do
+  not fit in t' with an R1.5 ridge, the lead-in chamfer and a >= 3 pocket rear wall. => (a) needs the owner: R0.5 on that internal
+  edge, or a longer button stroke / lift ~5. Teeth: equal split said 3.25 x, per tooth 1.88 x (one tooth carries 0.86-0.94 of the
+  pair); lane 16 teeth z 275-288 (13 high): 2.12 x corner, 3.06 x lean (PASS); plug sections not re-measured after the taller
+  recess (UNDETERMINED, was 1.46).
 - [ ] B4 Arm-tube fallback (only if the load test needs it): optional, inserted post-print through a slot, crush-rib retained, can't escape, no open unfinished hole. Not modelled now; a note in the docs.  
   **OPEN** -- note only, not modelled (as planned).
 
@@ -124,6 +141,14 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 ## D. Chair & child safety (standing rules)
   Lane 15 (ca99): captive 0 (button^car 0.010 at full press), insertion identical (cad/l15/captive_ca99.log, insert_ca99.log).
 - [x] D1 R ≥ 1.5 on every edge; no sharp parts.  
+  **Lane 16: FAIL found (reviewer) and FIXED.** The ca99 wing had bare 90-deg side-tooth fronts (~30 mm per wing, 15 mm inside the
+  open mouth). Root cause (scratch debug, cad/l16/info_scr16dbg_wing.txt): roundEdgesR's per-edge fallback skipped every edge whose
+  query had gone stale after an earlier fillet and still reported success: 52 of 63 edges were left sharp, and nothing re-checked.
+  FS fix: the D1 pass repeats on a fresh CONVEX edge list (<= 6 passes) and then re-checks; anything still sharp is a WARNING with its
+  location; concave edges are not rounded (no finger hazard; their fillets intruded into the plug's tooth recesses). Negative control
+  (D1_CONTROL = true, scratch): the re-check WARNED "10 edges >= 10 deg still SHARP" at the tooth fronts, both sides. FS1 (54c8): wing
+  without that warning; tooth sections cad/l16/tooth_sec_fs16e.png. Sibling: the r5 helper roundEdges has the same skip but is unused;
+  the kit's roundings use roundEdgesR (stale count now in the INFO), but no kit-side re-check exists yet (next lane).
   **PASS (HI nose fixed) + the known 'tenon end round'** -- lane 14: on the HI carriers the collar's nose section is wider toward
   the child side and taller (d' 4.2 -> 2.5, z 229..253 -> 227..255, R 2.0 -> 2.5), so the rising arm leaves through the nose cap's flat
   middle instead of its rounded corner (the old corner left a near-tangent sliver: R up to 5 failed, V1). Scratch experiment
@@ -133,6 +158,10 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   carrier tabs, all 8 carriers, message = only 'tenon end round' (S-HI collar R2 + arm root R2, L-HI collar R2.5 + arm root R1.5).
   Lane 15: the ROOF_ANG 46 roof keeps the section's ridge R2 (wing INFO); kit message unchanged.
 - [ ] D2 No pinch points: check the finger gap at the mouth lip during the 15° turn and at the button/pod while pressing.  
+  **Lane 16: NOT started (P2 OPEN).** cad/l16/pinch_map.py maps the closing zone: it is the whole collar ring round the mouth
+  (~1266 mm2), so any collar that seats on the wing face closes through 5 mm; a fix is a collar / face redesign (owner look).
+  Pin caps (safety review 5): stem 5.0 -> 3.0; cap x carrier over the turn -0.12 / -0.15 (clear; as built +0.25..0.37 deep),
+  cad/l16/capsweep16_ca99.log.
   **DEVIATION / OPEN for the owner (lane 15, cad/l15/d2_pinch.py, d2_pinch_94c2.log + d2_pinch1_94c2.log)** -- (1) mouth lip:
   the collar back (carrier faces in front of the wing face that face it, ~1850 mm2) vs the wing over the connect poses: at the
   straight push (sh 12) the nearest is 12.2 mm; during push + turn and the last 9 deg it closes to 0.29 (seated); ~1250 mm2 of
@@ -185,6 +214,12 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   1.66 both sides (cad/l14/carbon_skin_car{L,R}94.log); x chair 0 non-deliberate (cad/l14/f8_local_94c2.log).
   Lane 15: carrier geometry unchanged by the roof fix (ca99 review carriers identical in volume to 94c2).
 - [ ] E2 Depth pieces D0–D3 and tilt feet 0/8/15° unchanged and fitting; D0 at 15° margin ≥ 2.  
+  **Lane 16: D0 FIXED (T0 measured), PASS pending T8/T15 re-measure.** Why 15: r5b review fixes (git e3bf9a4) enlarged the tenon
+  to 16 x 24 x 15 with the pins 13 in the tenon (x_e - 13). Back to 13 long: the pins now end flush at the tip (carbon skin 1.50 / 1.40,
+  cad/l16/carbonskin_54c8.log), joint nut 9.5 -> 8.0 from x_e (slot 1.0 inside the tip), pad nut pocket 5.0 -> 4.6 (4.0 nut).
+  D0 T0 wall in front of the tenon tip: min 2.05 (was 0.05), 0 rays < 2 (cad/l16/e2_depth_D0T0_scr16b.log, scratch kit with the same
+  code); T8A / T15A / T15B not re-measured (+2.0 expected each: 2.05 / 2.06 / 2.39) -> UNDETERMINED. Strength of the shorter tenon in
+  its sleeve: not re-run (r5 used 13).
   **FAIL at D0 / PASS at D1 (lane 15)** -- built in scratch (FS = FS1 ca99 code; kit left, D0, T0 / T8A / T15A / T15B, flush caps;
   message only 'tenon end round'), measured by cad/l15/e2_depth.py (rays from the tenon tip face through the depth piece to the next
   cut): tip -> step face gap 0.08 everywhere; WALL in front of the tenon tip: D0 T0 min 0.05 (101 of 600 rays < 2, y 30-37 =
