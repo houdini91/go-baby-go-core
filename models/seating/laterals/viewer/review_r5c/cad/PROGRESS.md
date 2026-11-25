@@ -2100,3 +2100,17 @@ SCRATCH lane29 FS 4522a69e / PS 23c5aae5 (inherited, kit LONG/HIGH; delete at th
   (seen only because debug try-wraps reported it; that debug build's geometry was discarded) -> prism after the shear (= lane 29's
   op order). fs30g on L-HI both sides: BUILT, 45 parts, both AR-x-L-HI carriers named, no kit error, no intersectInto warning.
   Remaining named warnings on L-HI: 'facet crease: no crease edge found' (x2) + 'collar D1 re-check: 2 edges 29 / 30 deg' (x2).
+- HI 'no crease edge' (item 1, fs30h staged in scratch L-HI): crease edges on the body 3 before the collar round, 3 after it (R2.5),
+  0 after the ARM-SIDE neck-cut round (ceA): one of its edges (S d' -2.6 t' -20 z 284.6, 87.5 deg) shares a vertex with the crease
+  and its round took the crease. (Lane 29's 'collar round' diagnosis was the wrong step.) FIX (fs30i, git): the neck-cut-on-the-arm
+  round now runs AFTER the facet crease. L-HI both sides: 'facet crease R8 on 3 edges', no 'no crease edge' warning.
+  With the crease restored, the jog's front ramp meets the R8 round: NEW named warning 'button opening rim pass 2: 2 of 42 edges could
+  not take R0.5' at S (d' 18.3, t' -26, z 257.3, 43 deg, L 2.8) + (17.7, -27.6, 257.7, 52 deg, L 0.7), plus lane 29's 2 D1 edges 29 /
+  30 deg at world (160.9 81.9 257.5) / (161.8 80.9 257.7). OPEN (item 3).
+- ITEM 3 try 1 (fs30j, kept as <scratchpad>/l30/serve/fs30j_arcjog.fs): the jog ramps as tangent-arc S-curves (R 4.0, crossing the face
+  at 7 deg, run 3.5). WORSE: 'button opening rim: 10 of 53 edges could not take R1' + 'pass 2: 14 of 45 could not take R0.5' along
+  the whole z-high rim t' -25.8..-7.9 + 8 D1 edges (likely: the G1 arcs join the rim into one tangent chain, so one failure fails
+  the chain). Reverted to lane 29's straight ramps (fs30k = git). Flattening the wave out of the CAP is not possible inside the
+  concept: the cap sweeps d' 19.5 -> 8.6 over the rib's up-stop ledge (10.6), and the hook cannot move lower (pressed it would hit
+  the floor, FLOOR 0.6 at t' -24.6). Cap z-low edge R1 (t' -28..-22.8): the cap's top there IS the R8 crease round (down to d' ~17.9)
+  over the low arm (root d' 17.0): not yet fixed.

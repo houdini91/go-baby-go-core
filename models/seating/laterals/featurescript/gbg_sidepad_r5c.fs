@@ -2343,9 +2343,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     ce = filter(ce, function(e) { return !isCrease(context, e); });         // lane 28 (lead decision 3): the crease is filleted AFTER the collar rounds
     for (var e in ce) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "collar/arm split", e); }  if (q[0] < -2.0 || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
     const cr = size(ceC) > 0 ? roundEdgesR(context, id + "cr", ceC, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
-    const crA = size(ceA) > 0 ? roundEdgesR(context, id + "cra", ceA, "neck cut on the arm round", 1, [2.0, 1.5]) : 0;
     // lane 28 (lead decision 3): the crease between the |x| face and the button facet: ONE soft round (largest that works), AFTER the
-    // collar rounds (lane 27 filleted it first: the |x| face's top / bottom edges at t' -37 (z 268 / 217) then could not take R1.5)
+    // collar round (lane 30: and BEFORE the arm-side neck-cut round, below) (lane 27 filleted it first: the |x| face's top / bottom edges at t' -37 (z 268 / 217) then could not take R1.5)
     stage(context, "carrier: facet crease (after the collar rounds)");
     var crease = [];
     for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE))) if (isCrease(context, e)) crease = append(crease, e);
@@ -2368,6 +2367,10 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     }
     else if (crR == 0) warn(context, "facet crease round failed (" ~ size(crease) ~ " edges)");
     else if (crR < 8.0) warn(context, "facet crease round only R" ~ crR);
+    // lane 30: the arm-side neck-cut round AFTER the crease: on the HI carriers one of its edges (S d' -2.6 t' -20 z 284.6, 87.5 deg)
+    // shares a vertex with the crease and its round took the crease with it ('no crease edge found' on both HI carriers per side since
+    // lane 28; staged in scratch fs30h: crease edges 3 before the collar round, 3 after it, 0 after this round)
+    const crA = size(ceA) > 0 ? roundEdgesR(context, id + "cra", ceA, "neck cut on the arm round", 1, [2.0, 1.5]) : 0;
     // lane 28 (decision 3, attempt 2): the crease fillet's ends meet the collar rounds in new SHARP edges (scr28b: 22 left >= 10 deg at
     // z ~205-211 / 283-301 + the arm-side neck cut at x ~115): round every convex edge >= 10 deg left in the collar box, once
     {
