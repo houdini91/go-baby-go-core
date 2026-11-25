@@ -36,7 +36,7 @@ const NB1 = 2;  const NB2 = 3;                                  // poses: push +
 const XCLR = 0.35;  const LIPC = 0.25;  const WEDGE = 1.5;  const WEDGE_L = 6.0;
 const BOSS = [3.35, 255.0, 3.0, 2.5];                            // cam boss: t', z, r, proud of the wall (t' 3.35: ends 4.0 in front of the socket back wall, room for the R1.5 rounds; lane 4)
 const BOSS_CLR = 0.25;
-const TOOTH = [1.0, 11.35, 277.0, 290.0, 3.5];                    // side teeth: t' 1 -> into the socket back wall (merged, lane 4), z 277-290 (lane 16: 13 high, was 278-288: one tooth takes 0.86 of the pair in the corner cases -> 2.14 x fuse, l16/xb16_strength.py), 3.5 proud, 45 deg underside
+const TOOTH = [1.0, 11.35, 275.0, 288.0, 3.5];                    // side teeth: t' 1 -> into the socket back wall (merged, lane 4), z 275-288 (lane 16: 13 high downward, was 278-288; 277-290 left a 0.5 mm overlap with the plug at the back wall, top z 288-291: one tooth takes 0.86 of the pair in the corner cases -> 2.14 x fuse, l16/xb16_strength.py), 3.5 proud, 45 deg underside
 const TOOTH_CLR = 0.25;
 const D1_CONTROL = false;                                       // lane 16 negative control (scratch only): true = leave the side-tooth front edges unrounded; the D1 re-check must then WARN
 const CATCH = [5.5, 16.5, 2.0, 8.0, 3.0];                       // catch: d' 5.5-16.5, t' 2-8, drops 3.0 below the plug floor
@@ -2507,8 +2507,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         cylAx(context, id + ("nh" ~ i), PW(nd - 1, z), PW(nd + NUT_T + 1, z), 2.5);
         opBoolean(context, id + ("nx" ~ i), { "tools" : solids(context, id + ("nh" ~ i)), "targets" : solids(context, id + ("nt" ~ i)), "operationType" : BooleanOperationType.SUBTRACTION });
         fCone(context, id + ("ck" ~ i), { "bottomCenter" : PW(d - CSK_H, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });
-        cylAx(context, id + ("cm" ~ i), PW(d - CSK_H - 3.7, z), PW(d - CSK_H + 0.1, z), 2.6);   // lane 16: stem 5.0 -> 3.7 (the tip stood ~0.5 proud into the socket and rubbed the plug during the turn)
-        cylAx(context, id + ("cb" ~ i), PWt(d - CSK_H - 3.2, z, 2.6), PWt(d - CSK_H, z, 2.6), 0.3);
+        cylAx(context, id + ("cm" ~ i), PW(d - CSK_H - 3.0, z), PW(d - CSK_H + 0.1, z), 2.6);   // lane 16: stem 5.0 -> 3.0 (it reached into the plug's path: up to 0.37 deep at phi -3; cut 1.3 still 0.14, cut 2.0 clears: l16/capsweep16_ca99.log)
+        cylAx(context, id + ("cb" ~ i), PWt(d - CSK_H - 2.5, z, 2.6), PWt(d - CSK_H, z, 2.6), 0.3);
         opBoolean(context, id + ("cu" ~ i), { "tools" : qUnion([solids(context, id + ("ck" ~ i)), solids(context, id + ("cm" ~ i)), solids(context, id + ("cb" ~ i))]), "operationType" : BooleanOperationType.UNION });
         screws = append(screws, solids(context, id + ("sh" ~ i)));  nuts = append(nuts, solids(context, id + ("nt" ~ i)));  caps = append(caps, solids(context, id + ("ck" ~ i)));
     }
