@@ -1198,3 +1198,12 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape versio
   fronts unrounded -> the re-check must WARN.
 - (j) teeth z 278-288 -> 277-290 (13 high); (l) cap stem 5.0 -> 3.7; P3 tenon 15 -> 13 (+ joint nut 9.5 -> 8.0 from x_e, its slot 1.0
   inside the tip) and the pad nut pocket 5.0 -> 4.6 (same start): FS edits, scratch build running (fs16b).
+- Scratch runs: fs16b (D1 multi-pass): wing INFO "D1 rounds 63 edges in 3 passes, 0 left sharp"; tooth fronts rounded
+  (l16/tooth_sec_fs16b.png); battery l16/checks_scr16b.out: carwing L 1.02 mm3 (NEW: the 13-high teeth z 277-290 + the now-applied
+  fillets at the tooth / back-wall corner, z 288-291, depth 0.5); E2 D0 T0 wall in front of the tenon tip 2.05 (was 0.05)
+  (l16/e2_depth_D0T0_scr16b.log); carbon skin 1.40 (right side = S arm in the scratch kit) / 1.50; parent face 1 region 1478;
+  captive / insert unchanged; wall skin 1.30.
+  fs16d (teeth z 275-288): carwing L 1.14 / R 0.27 at the tooth TIP x back-wall corner z 277-280 (concave D1 fillets) -> D1 rounds
+  convex edges only (fs16e). Caps: l16/capsweep16.py (reviewer method): as built z266 up to 0.25-0.37 into the plug at phi -3;
+  stem cut 1.3 still 0.14; cut 2.0 clears (-0.12 / -0.15) -> FS stem 5.0 -> 3.0 (crush ribs 2.5 long; retention = coupon item).
+  Teeth strength (l16/xb16_strength.log, per tooth): z 275-288 -> corner 2.12 x fuse (one tooth 0.94 of the pair), lean 3.06.
