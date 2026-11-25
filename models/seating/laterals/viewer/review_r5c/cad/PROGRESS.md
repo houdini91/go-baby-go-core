@@ -1614,3 +1614,68 @@ Lane 25 started (base 1f0a622). Brief: lane25_brief.md (+ lane20/21). Owner deci
 120 mm2) square to the wall into the 16.3 bulge pocket; button presses the bolt directly along the bolt axis (-d'), flush in its own
 faired ~37 deg patch on the collar; captive, no wrong assembly, one spring. Phase 1 local (cad/l25/), Phase 2 Onshape.
 - started; progress section written first.
+- ONSHAPE CHECK (read only, 2026-11-25): the claude-in-chrome tab on the doc ('GbG_chair_forth | Side pads r5c X (review)') shows
+  no 'view only' banner and no 'Sign in' (page-text test: viewOnly false, signIn false) -> SIGNED IN. Not used (Phase 1 stopped).
+  No credentials typed. Tab closed. FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY 977cbd15).
+- PHASE 1 (local, cad/l25/; 8cb5 export = 9f8f geometry; S frame, left side; ESTIMATES; py = ~/go-baby-go-core/models/seating/
+  laterals/viewer/.venv/bin/python 3.12.3, scipy linprog 'highs'):
+  LAYOUT FACT (l25/measure.py -> measure_8cb5.log): the patch is the plane d' 19.5 (= the plug's parent face; normal +d' = 37 deg to
+  the |x| 164.5 face). x = 165 meets it at t' -26.5 (z 231-257); the neck is t' -19.77, the mouth -14.27 -> cap t' ~-29..-15
+  (flush, the forward part on the fairing), centre t' ~-22. The bolt is t' -2.0..8.8 (pocket -2.2..9.3), centre 3.4.
+  => the thumb line and the bolt line are PARALLEL but ~25 mm apart in t'. The guide length along the travel (d') is only 7-9 mm
+  (the slider's lowest latched point = seat floor + 8.9; plug floor 3.7 in the throat). A rigid slider loaded at one line and
+  sprung at the other RACKS (drawer effect). Model: l25/direct.py, design.py, design2.py (rigid slider in (t', d'), guide contacts
+  on the t'-facing end faces, Coulomb friction, LP = the MOST favourable contact set, so every number below is a best case).
+  Controls: mu 0 with the thumb on the spring line -> press = spring, return = spring (10.00 / 1.00); thumb on the spring line,
+  mu 0.2 -> press = spring (no couple).
+  LEAD'S QUESTION ('the spring on the bolt returns both directly'): NO, two independent reasons:
+  (1) spring arithmetic, ANY layout (l25/direct.log PART A): the 0.6 x 16 spring (k 1.18, solid 5.35) over an 8.9 stroke with 1 mm
+      to solid must sit at L >= 15.25 -> preload <= 0.885 N (at release 10.68). Return can never exceed 0.885 N < 1.5, direct or
+      linked. 2 in parallel: preload 1.77 but 21.4 N at release; 2 in series: needs L >= 20.6 (fits only in the bolt, L 22.6:
+      preload 5.55, release 10.44).
+  (2) racking: with the spring on the bolt axis the press needs 19.6 N @ mu 0.2 / 24.1 @ 0.3 and the RETURN SELF-LOCKS at mu 0.3
+      (2 x 0.6x16 in series in the bolt: 19.2 / 23.6 N, return 5.55 @ mu 0, 3.23 @ 0.1, 0.91 @ 0.2, JAM @ 0.3; l25/direct.log).
+  | layout (all rigid, no link) | press mu.2 (<= 12) | press mu.3 (<= 15) | return mu.3 (>= 1.5) | insert mu.2 / mu.3 (<= 25) | log |
+  |---|---|---|---|---|---|
+  | A1 one-piece, 1 x 0.6x16 on the bolt axis | 19.6 | 24.1 | JAM | 11.4 / 16.6 | direct.log |
+  | A2 one-piece, 2 x 0.6x16 in series in the bolt | 19.2 | 23.6 | JAM | 11.1 / 16.3 | direct.log |
+  | A3 one-piece, 1 x 0.6x16 under the cap (L 15.25) | 11.6-13.6 (thumb -22 / -27 / -17) | 14.6 | 0.54 | 30.5 / 96.7 | design.log |
+  | A4 one-piece, NEW spring OD 6 x 0.5 x 25 (k ~0.46, est.) under the cap, L 16.5 | 8.4-9.9 | 10.6 | 2.40 | 22.1 / **70.0** | design.log |
+  | A4, k -30 % / +30 % | 5.9-6.9 / 10.9-12.8 | 7.4 / 13.8 | 1.68 / 3.12 | 15.4 / 49.0 ; 28.7 / 91.0 | design.log |
+  | A5 one-piece, NEW type under the cap AND in the bolt | 23.9 | 30.6 | 3.26 | 25.5 / 71.8 | design2.log |
+  | B two-part lost motion (bolt + own coaxial spring, NEW type L 22; button pushes a bolt ledge) | 10.2 (8.2-13.5) | 12.2 (9.1-18.4) | JAM (button pushed back through the ledge racks) | ~3.0 + band friction | design2.log |
+  | B + its own spring under the cap for the return | ~17.9 | - | ok | ok | design2.log (sum) |
+  No rigid layout passes press <= 12 @ 0.2 + return >= 1.5 @ 0.3 + insertion <= 25: the spring that serves the thumb must sit on
+  the thumb line, the spring that serves the lip must sit on the bolt line, and the two lines are 25 mm apart with 7-9 mm of guide.
+  Other checks (same E8 bolt + pocket, layout-independent):
+  | check | result | command -> log |
+  |---|---|---|
+  | strength, every direction (E8 bolt + 16.32 bulge pocket, unchanged) | identical to lane 22 line for line (forward lean 1.34, corner 1.35 ... bolt 3.34-13.6 x, plug 2.06-4.14 x): PASS | TAG=E8_l25 E=8 l25/strength_d.py -> strength_d_E8_l25.log (diff vs l22/strength_d_E8_l22.log: only the tag line) |
+  | held by shape @ mu 0.05 | bolt faces normal t' / z, travel d': 0 N along the travel (PASS); slider top recessed 0.3 below the plug face so a +d' load never presses it | design.log |
+  | 50 N forced press (A4) | free: skirt bottom lands on the seat floor at 8.9, 0.31 MPa; bolt jammed: the bar is a 20 mm cantilever, 5.6 MPa (<= 9, in the layer plane if printed on a z face): PASS | design.log |
+  | spring margin to solid | A4 2.6 mm (L at the stop 7.6, solid ~5.0 est.) PASS; 0.6x16 1.0 by construction | design.log |
+  | crown |x| | flush in the patch: x <= 164.5 + 0.3 x 0.61 = 164.68 at the cap's forward edge (PASS by layout) | measure_8cb5.log |
+  Sketch: l25/sec_layout_8cb5.png (z 244: patch, one-piece slider latched / at the stop, spring under the cap, the 25 mm offset).
+  New-spring caveat: OD 6 x 0.5 x 25 rate is an ESTIMATE (k = G d^4 / 8 D^3 n, 8 active coils); a new BOUGHT item (one type kept
+  if it replaces the 0.6 x 16 everywhere, which this concept allows since the 3 old springs go with the turn mechanism).
+  Also found (A4 / any one-piece slider dropped in through an open slot): the slot must be open over the throat (a bridge there
+  blocks assembly: the bolt end is 14.95-15.25 tall vs 14.6 under a bridge); with the button held down, the slot under the mouth
+  edge is 9.5 deep and closes to 0.65 on release -- reachable only from inside the pressed cap hole; not in the brief's pinch
+  check (connect motion), recorded.
+  => **STOP (brief): with no link, a hard rule fails in every layout (table). Smallest changes, for the lead / owner:**
+     (i) A4 + accept insertion at mu 0.3 as a DEVIATION settled on the coupon (22 N @ 0.2, near-jam 70 N @ 0.3), new spring type;
+     (ii) A4 with 'press to connect' (hold the button while pushing in: insertion = band friction only; press 8.4-9.9, return 2.4);
+     (iii) allow a link again (lane 21/22 rocker: did not fit; lane 23 (a) UNDETERMINED).
+  NOT RUN (stopped): wobble (lane 22: 0.90/0.94, the open slot also removes the +d' band over z 230.5-257.5: coupon variable),
+  pinch / kit-off trap / R1.5 / D3b / arm-rest meshes, print audit, coupon spec, 3/4 render, Phase 2.
+
+## HANDOFF (session 25 end, lane 25) -- read this first
+STATE: Phase 1 STOPPED (brief rule: a hard rule fails with no fix inside the decisions). Onshape SIGNED IN (checked, read only) but
+untouched: FS1 / Part Studio 1 / review assembly 9f8fb109 / ASSEMBLY READY 977cbd15; no scratch elements; no FS changes; the l19
+pin-hole patch is still only a patch. Commits local, NOT pushed.
+WHY: the patch puts the thumb at t' ~-22; the bolt is at t' 3.4: same direction, 25 mm apart; guide length along the travel 7-9 mm.
+A rigid button+bolt racks: spring on the bolt -> press 19-20 N and the return jams at mu 0.3; spring under the cap -> insertion
+70 N at mu 0.3 (22 at 0.2). Separately, the 0.6 x 16 spring cannot give 1.5 N return in ANY layout (preload <= 0.885 N).
+FILES: l25/measure.py (+ measure_8cb5.log), direct.py (+ direct.log), design.py (+ design.log), design2.py (+ design2.log),
+strength_d.py (+ strength_d_E8_l25.log), _sec0.py / sec0_8cb5.png, _sec_layout.py / sec_layout_8cb5.png.
+NEXT (if the owner picks (i) or (ii)): Phase 1 rest (meshes, print audit, coupon: add a mu / lube ladder for insertion), then Phase 2.
