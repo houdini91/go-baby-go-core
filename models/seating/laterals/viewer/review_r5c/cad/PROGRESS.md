@@ -1248,3 +1248,6 @@ ASSEMBLY READY; (9) ACCEPTANCE. HANDS OFF the catch, the notch and the catch poc
 HARD RULE: experiments only in 'SCRATCH lane17' FS + PS (deleted at the end); FS1 only gets scratch-built code; after every FS1
 push featurespecs == 2 and PS1 53 parts, else revert in 2 min.
 - started; progress section written first.
+- SCRATCH: Feature Studio 'SCRATCH lane17' e 5c1dba6ea473cdc676ea4cdf, Part Studio 'SCRATCH lane17' e 7c0f504a11ace484dbdd50d1 (REST copies
+  of FS1 / PS1). Loopback server :4417 (scratchpad l17/srv17.py, pid in l17/srv17.pid). fs17a = FS + kit D1 re-check (kitAudit) with
+  report parts on: 2 specs.
