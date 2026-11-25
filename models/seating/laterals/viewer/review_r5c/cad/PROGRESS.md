@@ -1473,3 +1473,8 @@ Lane 20 started (base f294ea4, Part Studio 1 mv 9f8fb109). Brief: lane20_brief.m
     Both are concept decisions for the lead / owner (brief: 'don't redesign the concept on your own').
 - STOPPED at Phase 1 (brief rule). Nothing built; FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY
   977cbd15); Onshape signed out anyway. Lane-19 pin-hole patch NOT applied (Phase 2).
+
+## Session 22 (CAD lane 21) 2026-11-25 -- Concept A, bolt square to the wall (D1T, 27 tall, 96 mm2) + internal link from the flat-face button
+Lane 21 started (base 5458378). Brief: lane21_brief.md (+ lane20_brief.md). Owner decisions fixed: straight push, bolt slides square
+to the socket wall (-d', D1T), button flush in the |x| 164.5 face pressing -x, one extra captive internal link part (no wrong assembly).
+- started; progress section written first.
