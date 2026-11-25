@@ -1873,3 +1873,14 @@ Files: cad/l28/ (+ the FS, checks, docs). Scratch: 'SCRATCH lane27' FS f403d03e 
   R8 on 3 edges; but the D1 re-check found 22 convex edges >= 10 deg (the crease ends at z ~205-211 / 283-301 + 4 arm-side neck-cut
   edges at x ~115 that lane 27's builds had as well). Attempt 2 (fs28c): one more round pass (R1.5 / 1.0) over every edge >= 10 deg
   left in the collar box, after the crease.
+- DECISION 3 result: attempt 1 + 2 (fs28c-e): collar round R1.5 on all 31 edges (0 failures), facet crease R8 (3 edges) AFTER it,
+  collar round 2 (15 edges, the crease ends + arm-side neck cut) -> the collar D1 re-check lists only the latch opening (below).
+  NAMED WARNING (kept in the feature message, not hidden): 'collar D1 re-check: 8 convex edges >= 10 deg still SHARP' = the well's
+  REAR WALL / rib fronts at the facet (S t' -14.7..-14.1, d' 19.1-19.5, z 229-259, 85-94 deg) after the opening-rim batch (R1) and a
+  rim pass 2 (46 edges). Under the cap when latched; exposed when the button is pressed / kit off. OPEN.
+- BAD_GEOMETRY (decision 2): the last guard warning (opening-rim scan, an edge L 20.8 at the crease top end) went away with
+  evEdgeTangentLine(arcLengthParameterization false) in the scans (fs28d, fs28e: no GUARD line). Fixed, not routed around.
+- FS1 PUSH 1 (git 2d3475b = <scratchpad>/l28/serve/fs1_l28a.fs; FS1 before = <scratchpad>/l28/serve/fs1_before_l28.fs): 2 specs;
+  PS1 wing + kit features re-pointed (REST, 164 s + 57 s): Part Studio 1 = 45 parts. SAME STEP: review assembly 4aa2e4aa -- 18
+  deleted-part instances removed (button / tell sleeve / rear key plug / release shaft / release arm / catch / 3 springs, x 2), 10
+  new parts inserted (button, bolt, tell strip, 2 springs, x 2): 45 instances, 0 missing; kit-off b6514e54 7/7, 0 missing.
