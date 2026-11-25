@@ -1685,3 +1685,83 @@ Lane 26 started (base c8fe46e). Brief: lane 26 (lead message) + lane25_brief.md 
 spring on the bolt (latch + click) + spring on the button (return, no side load), ONE spring type (may change), targets per brief;
 model validated against lane 25 first; Phase 1 time-boxed 45 min, STOP with numbers on a hard-rule fail. Files: cad/l26/.
 - started; progress section written first.
+- MODEL VALIDATED FIRST (l26/twopart.py -> validate.log; py = ~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python 3.12.3,
+  scipy linprog 'highs'; same LP method as l25, best contact set; the two parts solved JOINTLY, ledge force a shared unknown):
+  controls mu 0, thumb on the spring line: press 10.00 = spring 10, return 1.00 = spring 1; mu 0.2 on the spring line: 10.00 (no couple);
+  joint mu 0, thumb anywhere: press = Sb 5.20. Lane 25 two-part reproduced: press mu.2 10.21/13.45/8.23, mu.3 12.21/18.42/9.13
+  (l25: 18.41), return JAM/JAM/JAM. With the bolt part's own friction in (joint): 11.94/15.74/9.62.
+- FINDINGS on the way:
+  (1) the ledge belongs at the bolt front face t' -2: a bolt TAB reaching toward the button is worse at every length (probe.log:
+      per N of bolt spring, thumb -27, mu.3: TC -2 4.53, -14 7.76, -21 92, -25 JAM) -- the bolt's guide racks instead.
+  (2) **lane 25's well floor at d' 1.5 breaks through the child-side face**: under the skirt footprint the child face is at d' 2.96
+      (t' -29, z >= 243) .. -2.44 (t' -21) (l26/floor.py -> floor.log; 8cb5 L-L-LO). Floor = face + 1.2: 4.16 at t' -29 ..
+      -1.24 at t' -21. The skirt bottom now FOLLOWS that floor (+ the 8.9 stroke). It helps: the front guide is shorter but the rear
+      one longer, and the couple that matters gets the longer lever (bolt per N, thumb -27, mu.2: 3.03 -> 2.46; sweep4.log).
+  (3) a 0.6 x 16 or a 0.5 x 25 cannot pass: press at thumb +-5 needs a SOFT, long spring (sweep2.log: k >= 0.10 fails press;
+      sweep3/4.log). Stainless 0.35 is over-stressed (~1200 MPa); music wire is needed.
+  (4) G = 0 (the bolt's foot rests on the bar tips latched; the button is the bolt's up-stop) raises the return (the bolt preload
+      helps lift the button) without hurting the insertion (the lip pushes the bolt AWAY from the bar tips: lost motion one way).
+  (5) two button springs (same type, t' -24 + -19): return up, press up as well; best margin 2.1 % (twin.log) < one spring (below).
+- CHOSEN (l26/final.py -> final.log): bolt + own coaxial spring (t' 3.4, plug floor 3.7 -> bore top d' 25.7, Lb 22.0), foot
+  t' -5.3..-2 d' 12.9..15.0 under the bar tips; button = cap (patch, lane 25) + skirt t' -29..-21 (bottom follows floor + 8.9) +
+  bar t' -21..-2.2 (full z under the cap, 3 webs 4.0 wide from t' -15, joined by a tip bar t' -5..-2.2 d' 15.2..19.2) + own spring
+  at t' -23.5 (seat d' 3.41, top = cap underside 18.0, Lc 14.5); 2 fixed ribs 6.6 wide in the plug between the webs.
+  SPRING (ONE type, 2 per carrier): music wire OD 6.0 x 0.35 x free 45, 10 active, closed ends, solid 4.2;
+  k = G d^4 / (8 D^3 n) = 79000 x 0.35^4 / (8 x 5.65^3 x 10) = 0.0822 N/mm. tau at the stop 1181 MPa, at solid 1223 (MW 0.35
+  UTS ~2700-3000 -> 0.45 UTS 1200-1350: at the limit -> buy pre-set; coupon set test). BOM row flagged (BOM_r5c.md, NEW).
+  | target | result (thumb centre t' -22 / -27 / -17) | verdict | log |
+  |---|---|---|---|
+  | press <= 12 @ mu 0.2, thumb centre and +-5 | 8.20 / 10.02 / 6.94 | PASS | final.log |
+  | press <= 15 @ mu 0.3 (deviation cap) | 9.62 / 12.95 / 7.65 | PASS | final.log |
+  | return >= 1.5 @ mu 0.3 | latched 2.69 / 2.03 / 3.59; along the stroke min 2.06 | PASS | final.log |
+  | bolt re-latches by itself >= 1.5 net @ mu 0.3 | 1.86 (pre 1.89) | PASS | final.log |
+  | insertion <= 25 @ mu 0.3, with a click | bolt-only lead-in LP 4.0 + 1 plug friction = 5.0 (mu.2 3.7); bolt snaps out under 1.89-2.57 N | PASS | final.log |
+  | spring margin to solid >= 1 | button 1.40, bolt 8.90 | PASS | final.log |
+  | robustness, cavities NOT re-tuned | k x 0.85 .. x 1.15 and free 44 / 46: all PASS (worst: x 1.15 press mu.3 14.90; x 0.85 return 1.72, relatch 1.58) | PASS | final.log |
+  | 50 N forced press | free: skirt on the floor after 8.9 (bolt 0.9 clear), 0.33 MPa; bolt jammed: the bar tips stop on the foot; webs 7.7, full bar 7.0, foot 6.0 MPa (<= 9 = cross-layer 18 / 2) | PASS | final.log |
+  | held by shape @ mu 0.05 | bolt faces normal t' / z, travel d': 0 N along the travel (unchanged) | PASS | l25/design.log |
+  | 9.5 mm slot under the mouth edge (l25) | the bar crosses the plug face as 3 webs 4.0 between fixed ribs: pressed, each slot is 4.0 + 2 x 0.3 = **4.6 wide (< 5)**; tip zone t' -5..-2.2 is 2.8 long (t') | PASS (arithmetic) | sketch |
+  | wobble @ 60 mm (deviation allowed) | 0.880 one-sided (-t'), p-p t' 1.494 d' 0.928 z 0.670 (lane 22: 0.896); the open web slot costs nothing measurable | DEVIATION (coupon variable, as lane 22) | l26/wobble_b.py 0 / 1 -> wobble_b_s0.log 0.880, wobble_b_s1.log 0.946 (lane 22 s1 0.94) |
+  | strength (E8 bolt + pocket) | unchanged from lane 22 / 25 (same bolt section and pocket; the foot is on the bolt's inside) | PASS (cited) | l25/strength_d_E8_l25.log |
+  Captive / no wrong assembly / hidden openings (concept, arithmetic only -- verify in CAD):
+  - order: bolt (+ spring on a floor guide post) drops into its channel from the plug face; then the button drops in through the
+    patch opening, webs between the ribs, tips over the foot; 2 snap arms on the skirt's rear face (z ends, beside the spring) flex
+    in t' (in the layer plane), L 9, t 1.2, hook 0.6 -> strain 1.5 x 0.6 x 1.2 / 81 = 1.3 % (PETG ok); the hook stops under a 0.6
+    ledge in the well's rear wall = the button's up-stop; the bolt's up-stop is the button (foot under the tips). Both captive.
+  - wrong way: the button only fits its patch outline; the bolt's foot only fits the channel's front notch; a bolt flipped in d'
+    lands its solid end on the guide post and stands 8+ proud -> the button cannot go in (poka-yoke).
+  - openings: the plug-face channel and the patch hole, each filled by its own part; the web slots < 5. UNDETERMINED until CAD:
+    the snap ledge vs the floor slope, assembly clearance of the webs past the ribs with the bolt held down.
+  Print audit (arithmetic): button z-up (profile in t'-d', webs bridge 10 mm between the cap body and the tip bar <= 11, spring
+  bore horizontal -> teardrop, bar bending in the layer plane); bolt z-up (lead-in, foot in the profile; spring bore -> teardrop);
+  ribs are part of the carrier (its print orientation unchanged). UNDETERMINED until CAD: the snap hook overhang, the floor slope.
+  Safety on meshes: NOT RUN on new geometry (no new-part meshes exist yet; run in Phase 2 on the export with l15/checks.sh).
+  By construction / cited: D3b = 0 (floor = child face + 1.2, floor.log); |x| crown <= 164.68 (lane 25 patch); pinch (connect
+  motion) lane 20 5.5 neck = 0 mm2 outside the mouth (unchanged); kit-off trap: bolt protrudes 8.35 (lane 22 PASS), web slots
+  4.6 < 5; R1.5 on cap and bolt edges = a Phase 2 spec item; arm rest L-LO 9.1 < 12 still OPEN (unchanged by this lane).
+  Coupon spec (C, add to F3): socket slice + plug end with the bolt, button, both springs, ribs; variables: bolt channel clearance
+  0.10 / 0.15 / 0.20, pocket front clearance 0.15 / 0.20 / 0.30, web-rib clearance 0.2 / 0.3 / 0.4, dry vs PTFE (mu ladder).
+  Tests: C-SPR spring rate (force at L 22 and 13.4 on a kitchen scale + calipers; accept 0.070-0.095 N/mm) and free length after
+  1000 presses to the stop (accept >= 44); C-PRESS press at thumb centre / +-5 (accept <= 12, report mu-equivalent); C-RET the
+  button returns flush on its own from every depth, thumb at +-5; C-LATCH insertion force (<= 25) with an audible click, then the
+  bolt fully home (orange tell hidden) without help; C-PULL 700 N; C-JAM 50 N press with the bolt loaded; wobble at 60 mm vs BAND13.
+  Sketch: l26/sketch_twopart_8cb5.png (z 244 section + plug-face view of webs and ribs).
+- PHASE 1 RESULT: the two-part layout PASSES every force target with the new spring, with margin across k x 0.85-1.15 (best-case LP,
+  as lanes 20-25). Open: safety meshes on new geometry, snap / print details (need CAD). Phase 1 took ~25 min (14:38-15:03).
+- PHASE 2: NOT STARTED in this lane. This lane's context went to the model, sweeps and write-up; an FS1 rewrite (delete the turn
+  mechanism, new parts, 8 carriers, coupon, export + checks, assembly, shots, docs) does not fit in what is left, and a half-done
+  FS push would break the 'review assembly never breaks' rule. Onshape untouched (no sign-in check by this lane; lane 25 found it
+  signed in at ~14:00). FS1 / Part Studio 1 / review assembly as lane 25 left them (9f8fb109 / ASSEMBLY READY 977cbd15).
+
+## HANDOFF (session 26 end, lane 26) -- read this first
+STATE: Phase 1 PASS (l26/final.log table above); Phase 2 not started; Onshape untouched; commits local, NOT pushed.
+DESIGN TO BUILD (S frame, left side, E8): see the CHOSEN bullet + sketch l26/sketch_twopart_8cb5.png. Key numbers: bolt t' -2..8.8,
+d' 12.9..27.85 latched, z 230.5..257.5, foot t' -5.3..-2 d' 12.9..15.0, spring bore at t' 3.4 to d' 25.7 (teardrop), plug floor 3.7
++ guide post; button cap = lane 25 patch (d' 19.5, faired), skirt t' -29..-21 bottom = floor(t') + 8.9 with floor 4.16 @ -29 ..
+-1.24 @ -21 (floor.log), spring t' -23.5 seat d' 3.41 / top 18.0, bar t' -21..-2.2 d' 12.9..19.2 (webs 3 x 4.0 from t' -15, tip bar
+t' -5..-2.2 d' 15.2..19.2), 2 snap arms on the skirt's rear face; plug ribs 6.6 wide between the webs, ending at t' -5.3;
+stroke 8.9 to the floor; bolt release at 8.3. Spring: MW OD 6 x 0.35 x 45, 10 active (BOM row flagged NEW).
+NEXT: Phase 2 exactly as lane25_brief.md (scratch first; FS1: delete the turn mechanism + dead code, add the plug / bolt / button /
+2 springs / pocket / bulge / 5.5 neck / patch; l19 pin-hole patch; 8 carriers + coupon; export + l15/checks.sh incl. the safety
+meshes NOT run here (pinch, kit-off trap, R1.5, |x|, D3b, arm rest x 8); assembly + shots + ASSEMBLY READY; ACCEPTANCE / BOM /
+PRINT_GUIDE). Check in CAD: snap ledge vs the floor slope, webs past the ribs with the bolt held down, hook overhang.

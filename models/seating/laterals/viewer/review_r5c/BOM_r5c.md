@@ -30,7 +30,7 @@ for items already there before adding). STOCK = from the home stock (screws and 
 
 | Part no. | Item | Per carrier | Per side fitted | Full kit | Source |
 |---|---|---|---|---|---|
-| GBG-SP-SP-r5c | Compression spring OD 6 x wire 0.6 x free length 16, **rate k 1.18 N/mm +-10 %** (6.9 active coils, music wire, closed and ground ends; solid ~5.35), the ONE spring type: 1 catch + 2 returns. Check the rate (test T12) before fitting: the press force scales with it | 3 | 3 | 24 | BOUGHT |
+| GBG-SP-SP-r5c | **NEW TYPE (lane 26, owner to buy; replaces the OD 6 x 0.6 x 16)**: compression spring OD 6.0 x wire 0.35 x free length 45, **music wire**, 10 active coils, closed (ground optional) ends, solid ~4.2; **rate k 0.082 N/mm by formula** (G d^4 / 8 D^3 n, G 79 GPa); the design passes with the rate anywhere in 0.070-0.095 N/mm (k x 0.85-1.15) and free length 44-46 (cad/l26/final.log). NOT stainless (0.35 SS takes a set at ~1200 MPa). Pre-set (scragged) if offered. The ONE spring type: 1 bolt + 1 button per carrier. Measure the rate and the free length after 1000 presses on the coupon before fitting (coupon test C-SPR) | 2 | 2 | 16 + 4 coupon/spare | BOUGHT (NEW) |
 | GBG-SP-CF2-r5c | Carbon rod Ø2, cut to 22 (13 in the tenon, 9 in the arm), cut in the gauge's Ø2 lane | 4 | 4 | 32 + 8 spare (about 1 m of Ø2 rod: 40 x 22 = 880 mm + kerf) | BOUGHT (Ø2 carbon rod) |
 | GBG-SP-HW-M5x20K | Static pin M5 x 20 DIN 7991 countersunk (optional; else the flush caps) | 2 | 2 | 16 | STOCK |
 | GBG-SP-HW-M5N | M5 nut (static pins; captive in the plug, crush ribs) | 2 | 2 | 16 | STOCK |
@@ -43,9 +43,9 @@ for items already there before adding). STOCK = from the home stock (screws and 
 
 Notes
 - Per carrier the parts are captive (button on the release arm, shaft from the rear + rear key plug); build a carrier complete.
-- The springs are the same type everywhere (owner rule): 3 per carrier; no second spring size in the kit.
+- The springs are the same type everywhere (owner rule): 2 per carrier (lane 26 two-part bolt + button; the turn mechanism's 3 go); no second spring size in the kit. (Phase 2 rewrites the rest of this BOM for the final parts.)
 - Screws and nuts are all M5 from stock; the screw tips end inside the nuts (C4).
-- The coupon (F3) uses 3 more springs and no screws.
+- The coupon uses 2 more springs (+ 2 for the rate / set test) and no screws.
 - **Spare fuse pins:** the carbon tenon pins are the designed weak point (they shear first in a hard side load). Keep 8 spare pins
   cut to 22 (one carrier's set of 4 per side) with the kit; a broken set is replaced by pushing the stubs out and bonding new pins.
 - **Static pins + button:** with the two M5 static pins fitted, pressing the button still sinks it and shows orange, but the kit
