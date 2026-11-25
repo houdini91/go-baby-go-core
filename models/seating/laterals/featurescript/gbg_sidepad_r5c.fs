@@ -2084,7 +2084,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     tzPrismF(context, K + "gi", gp, XD[0] - 3.0, XDC - hB + BOSS[3] + BOSS_CLR);
     tzPrismF(context, K + "go", gp, XDC + hB - BOSS[3] - BOSS_CLR, XD[1] + 3.0);
     // tooth recesses: the side teeth + TOOTH_CLR swept through the motion
-    const tq = [[TOOTH[0] - TOOTH_CLR, TOOTH[2] - TOOTH_CLR], [TOOTH[1] + TOOTH_CLR, TOOTH[2] - TOOTH_CLR], [TOOTH[1] + TOOTH_CLR, TOOTH[3] + TOOTH_CLR], [TOOTH[0] - TOOTH_CLR, TOOTH[3] + TOOTH_CLR]];
+    const tq = [[TOOTH[0] - TOOTH_CLR, TOOTH[2] - TOOTH_CLR - 0.6], [TOOTH[1] + TOOTH_CLR, TOOTH[2] - TOOTH_CLR - 0.6], [TOOTH[1] + TOOTH_CLR, TOOTH[3] + TOOTH_CLR], [TOOTH[0] - TOOTH_CLR, TOOTH[3] + TOOTH_CLR]];   // lane 16: bottom 0.6 lower (the 45 deg underside runs into the tapered wall below z0: 0.08 mm3 / 0.22 deep at z 274.4 with the 13-high teeth; not a bearing face)
     const rp = sweptPoly(tq, poses, false, 0.5);
     const hT = sockHW(TOOTH[1]);
     stage(context, "carrier: tooth recesses");
