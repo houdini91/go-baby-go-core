@@ -1785,3 +1785,47 @@ assembly + kit-off tab; shots cad/l27/; ACCEPTANCE / BOM / PRINT_GUIDE. Files: c
   (namespace changed); the forward part of the cap sits on the crease round (d' ~18.2 at t' -29), so the first snap-arm layout (arms
   hanging from the cap at the skirt front) cut through the cap -> arms moved to the skirt's z ends (t' -24.6..-21.6, L 8.1, flex in z
   with the beam axis in the layer plane, hook into recesses in the well's z walls; tell set back 0.8 so the hook clears it).
+- SCRATCH BUILD scr27f (FS = git 4907870^, crease as a tangent-cylinder trim tool): kit BUILDS, Part Studio 45 parts (7 chair + 2 x 19:
+  carrier, button, bolt, tell, 2 springs, 2 screws, 2 nuts, depth, pad, ring, foam, cover, 4 carbon) -- the expected count with the
+  turn parts gone. Export (REST translation, metres) -> <scratchpad>/l27/stl_scr27f (45 STLs). Local checks (py = <scratchpad>/
+  l10venv/bin/python 3.12.3, trimesh 5.2.2; cmd: l27/latch_checks.py <scratchpad>/l27/stl_scr27f stl -> l27/latch_checks_scr27f.log,
+  instrument fixed -> _v2.log). ON THE scr27f GEOMETRY (before the fixes listed below):
+  | check | result | verdict |
+  |---|---|---|
+  | kit |x| max | carrier 164.50, button 164.50, tell 164.82, bolt 156.14 (wing 161.59) | PASS (<= 165) |
+  | static overlaps latched | car x btn / bolt / tell 0.000; spring x car 0.18 / 0.07 (end coil on the seat); **btn x bolt 3.99** (bolt foot front 0.15 into the web ends) ; **bolt x wing 7.02** (bolt rear-top corner inside the socket's rear guide WEDGE at d' 18.5-18.9, t' 7.5-8.8: the pocket started at d' 18.85) | 2 FAIL -> fixed in FS (FOOT t' -4.7; pocket from d' XD+XCLR-WEDGE-0.5), NOT rebuilt |
+  | press sweep 0 -> 8.9 (button + bolt together) | btn x car 0.000 up to 7.9, **0.27 at 8.9** (skirt lands on the floor: the hard stop; contact, check it is the floor face); bolt x car 0; bolt clears the wall at REL 8.3 (top 19.55, x wing 0) | PASS (stop) |
+  | assembly sweep (button +25 -> 0 with the bolt held at its stop) | outside the snap arms 0.000 at every step (webs past the ribs, tip bar past the foot); snap-arm zone 0.97-1.94 mm3 = the hooks against the well walls (they flex) | PASS |
+  | pressed openings | v1 metric wrong (z-run only); v2 joins the cap hole + web slots + tip zone into ONE region (25 x 28): the per-slot widths need a rib-zone metric -- web slots are 4.0 + 2 x 0.3 = 4.6 by construction | UNDETERMINED (instrument) |
+  | well floor skin | min 1.05 < 1.2 (1 mm samples of a curved child face) | FAIL -> FLOOR +0.2 in FS, NOT rebuilt |
+  | D3b (left wing child-side vertices d' < 2 vs the 8cb5 export) | max 0.057 mm (tessellation level) | PASS (mesh; the FS D3b check not run) |
+  | kit-off pocket | depth 8.38 from the wall (< 10), opening t' -2.25..7.5 x z 230.25..258 (v2; v1 rays started inside the wing) | PASS (lane 22 rule) |
+  | print (z-up button / bolt, tell flat) | button 401.9 mm2 of > 45 deg down-facing area (mostly web / slot BRIDGES <= 10, not split out yet), bolt 4.5, tell 0 | UNDETERMINED (needs a bridge-aware audit); the button spring bore was a plain cylinder -> teardrop in FS |
+  Kit warnings on scr27f: 8 collar-round edges could not take R1.5 (cylinder crease) + 48 convex edges in the collar re-check + 1 cap
+  edge. With the crease FILLET R8 (fs27e) only the 2 |x|-face top/bottom edges at t' -37 / -38 (d' ~10.5, z 268 / 218, dihedral 54)
+  failed -> git is back on the fillet (4907870); its full build (fs27g) was started in scratch at the end of this lane.
+
+## HANDOFF (session 27 end, lane 27) -- read this first
+STATE: Phase 2 PARTLY done. Feature Studio 1 / Part Studio 1 / review assembly / carrier tabs UNTOUCHED (FS1 mv 24ab26fd, PS1
+9f8fb109, ASSEMBLY READY 977cbd15 still stand). git (local, NOT pushed) = the new FS (turn mechanism gone, latch in, l19 patch) + the
+fixes above, NOT yet built in the fixed form. Onshape scratch elements LEFT IN PLACE for the next lane: Feature Studio 'SCRATCH
+lane27' f403d03e7c9c11431aa45063, Part Studio 'SCRATCH lane27' 52ce79cafcc2e93f2b901766 (wing X FI2YqoxugSbg3d2_2 + kit
+FnDY0JUXy7o5ODs_1 from the scratch FS; update the kit to a new FS microversion with REST updFeat -- it may return 500 after 330 s
+but it applied each time here). Loopback server stopped; tab closed.
+WHY NOT FINISHED: each scratch rebuild is ~4-6 min; four iterations went to real build faults (envelope consumed, snap arms through
+the crease-thin cap, rim-scan BAD_GEOMETRY, collar rounds) and the context ran out before FS1.
+NEXT (in order):
+ 1. Push git HEAD to the scratch FS, update the kit feature, read gbgSkipped / gbgKitErr (fsVar + putTxt to the loopback sink: the
+    extension blocks long JSON in the reply). Expect: the 2 |x|-face edges at t' -37/-38 (if they still fail: exclude the crease
+    edge from the collar-round batch and fillet the crease AFTER the collar rounds, or try crease R5).
+ 2. Export, re-run l27/latch_checks.py (and CTL=1 negative control: button +0.6 z must make sweep 4 fail), l20/pinch_push.py (connect
+    pinch on the real neck), l27/armrest_sweep.py on the 8 carriers (straight push), l12/carwing_depth.py, options/interfere.py (add
+    'spring' x 'bolt'/'button' as deliberate seats), kit_sharp R1.5 + its control. Write a rib-zone slot metric for 'pressed slots < 5'
+    and a bridge-aware print audit.
+ 3. Only then FS1 (2 specs, PS1 part count = 45 now, not 53: the review assembly's deleted-part instances must be removed in the same
+    step) + carriers + coupon + assembly + shots + ACCEPTANCE / BOM / PRINT_GUIDE (not touched this lane).
+OPEN DESIGN POINTS (for the lead): (a) the TELL shows orange only when the BUTTON is down; with the lane-26 lost motion a bolt that
+fails to extend by itself (kit seated, bolt stuck) moves no part the parent can see -- the tell does not catch that case; (b) the
+cap's forward ~2 mm sits on the crease round (d' ~18.2 at t' -29), so the cap top is not flat there; (c) plug section at the neck
+with the full bar head slot (d' 3.7..19.5 x z 230..258) is weaker than lane 20's PLUG_SEC (slot floor 5.45 -> 3.7): re-run the
+plug strength line.

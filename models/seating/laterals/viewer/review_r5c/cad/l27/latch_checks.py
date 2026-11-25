@@ -49,7 +49,7 @@ bolt_rel = mv(W['bolt'], dd=-REL)
 print(f"   bolt at REL {REL}: top d' {bolt_rel.bounds[1,0]:.2f} vs socket wall ~19.85 -> x wing {vol(bolt_rel, wing):.3f}; bolt at the stop over-travel 0.0: button skirt on the floor")
 # 4 assembly sweep: button from +25 down to 0, bolt held at the stop; split the button overlap into the snap-arm zone (t' < -27) and the rest
 bS = W['btn']; boltStop = mv(W['bolt'], dd=-STROKE)
-arm_zone = m3.Manifold.cube([60, 4.0, 80]).translate([-20, -31.0, 210])
+arm_zone = m3.Manifold.cube([60, 4.2, 4.0]).translate([-20, -25.0, 227.5]) + m3.Manifold.cube([60, 4.2, 4.0]).translate([-20, -25.0, 256.5])   # the z-end snap arms + hooks (they flex: expected wall contact)
 print('4 assembly sweep (button from +25 to latched, bolt held at its stop): u: rest x car / snap-arm zone x car / btn x bolt(stop)')
 worst = 0
 for u in [25, 20, 15, 12, 10, 8, 6, 5, 4, 3, 2, 1.5, 1.0, 0.5, 0.25, 0.0]:
@@ -65,15 +65,15 @@ T, Z = np.meshgrid(ts, zs, indexing='ij'); O = np.c_[np.full(T.size, 30.0), T.ra
 loc, ri, _ = R.intersects_location(O, np.tile([-1.0, 0, 0], (len(O), 1)), multiple_hits=False)
 top = np.full(len(O), -99.0); top[ri] = loc[:, 0]
 depth_open = (top < 14.0).reshape(T.shape)
-wmax_out, wmax_cap = 0, 0
-for i, t in enumerate(ts):
-    col = depth_open[i]; run = 0; best = 0
-    for v in col:
-        run = run + 1 if v else 0; best = max(best, run)
-    w = best * 0.1
-    if t > -14.6: wmax_out = max(wmax_out, w)
-    else: wmax_cap = max(wmax_cap, w)
-print(f"5 pressed (button + bolt at the stop): open slots > 5 deep: max width along z in the plug face (t' > -14.6) {wmax_out:.2f} (target < 5); in the cap opening {wmax_cap:.2f} (the 14 x 27 cap hole, button down)")
+from scipy import ndimage
+lab, nl = ndimage.label(depth_open); comp = []
+for k in range(1, nl + 1):
+    ii, jj = np.where(lab == k); et = (ii.max() - ii.min() + 1) * 0.25; ez = (jj.max() - jj.min() + 1) * 0.1
+    comp.append((min(et, ez), et, ez, ts[ii].min(), ts[ii].max(), zs[jj].min(), zs[jj].max()))
+comp.sort(reverse=True)
+print("5 pressed (button + bolt at the stop): open regions > 5 deep in the facet / plug face (narrow side, t' extent x z extent, where):")
+for r in comp[:8]: print("   narrow %.2f  (t' %.2f x z %.2f) at t' %.1f..%.1f z %.1f..%.1f" % r)
+print("   target: narrow side < 5 everywhere except the cap hole itself (button down: a 14 x 27 hole, > 12 = no finger trap)")
 # 6 floor skin under the well: rays +d' from below the carrier, under the cap outline: distance child face -> first inner face
 car = W['car']; Rc = RayMeshIntersector(car)
 ts6 = np.arange(-29.0, -21.0, 0.25); zs6 = np.arange(231.0, 257.0, 0.5); T6, Z6 = np.meshgrid(ts6, zs6, indexing='ij')
@@ -91,10 +91,10 @@ if OLD:
     print(f"   D3b: new left wing child-side vertices (d' < 2) vs the old export: max deviation {dd.max():.4f} mm over {sel.sum()//3} vertices (target 0)")
 # 7 kit-off pocket (wing): rays along +d' from the socket inside, over the pocket opening
 Rw = RayMeshIntersector(wing)
-ts7 = np.arange(-4.0, 11.0, 0.25); zs7 = np.arange(228.0, 260.0, 0.25); T7, Z7 = np.meshgrid(ts7, zs7, indexing='ij')
+ts7 = np.arange(-4.0, 10.0, 0.25); zs7 = np.arange(228.0, 260.0, 0.25); T7, Z7 = np.meshgrid(ts7, zs7, indexing='ij')
 O7 = np.c_[np.full(T7.size, 11.0), T7.ravel(), Z7.ravel()]
 loc7, ri7, _ = Rw.intersects_location(O7, np.tile([1.0, 0, 0], (len(O7), 1)), multiple_hits=False)
-h7 = np.full(len(O7), np.nan); h7[ri7] = loc7[:, 0]; deep = (h7 > 21.0).reshape(T7.shape)
+h7 = np.full(len(O7), np.nan); h7[ri7] = loc7[:, 0]; deep = ((h7 > 21.0) & (h7 < 40.0)).reshape(T7.shape)
 if deep.any():
     ii, jj = np.where(deep); print(f"7 kit-off: bolt pocket depth from the wall {np.nanmax(h7) - 19.85:.2f} (< 10 = no finger trap), opening t' {ts7[ii].min():.2f}..{ts7[ii].max():.2f} x z {zs7[jj].min():.2f}..{zs7[jj].max():.2f}")
 # 8 print audit: downward facets (normal z < -0.707) above the bed (z > min + 0.3) for parts printed z-up; the tell printed flat (its

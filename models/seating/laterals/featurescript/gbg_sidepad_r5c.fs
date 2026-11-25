@@ -969,7 +969,8 @@ export function wingX(context is Context, id is Id, wing is Query) returns map
     opDeleteBodies(context, id + "rbd", { "entities" : rayB });
     opTransform(context, id + "pts", { "bodies" : tool, "transform" : shearS() });
     // lane 27: bolt pocket in the parent wall (from inside the socket wall to the bolt tip + clearance)
-    const pocket = sBox(context, id + "bpk", XD[1] + XCLR - 1.0, BOLT[3] + POCKET[2], BOLT[0] - POCKET[0], BOLT[1] + POCKET[1], BOLT[4] - POCKET[3], BOLT[5] + POCKET[3]);
+    const pocket = sBox(context, id + "bpk", XD[1] + XCLR - WEDGE - 0.5, BOLT[3] + POCKET[2],   // lane 27: down past the rear guide wedge (the bolt's rear-top corner sat 0.4 inside it: 7.0 mm3)
+        BOLT[0] - POCKET[0], BOLT[1] + POCKET[1], BOLT[4] - POCKET[3], BOLT[5] + POCKET[3]);
     // the old cheek (clamp flap, nut pocket, old pocket's outer wall) stands up to 24.6 proud: cut back to the plain blade
     // before the bulge goes on (the bulge refills the blade there)
     return { "bulge" : solids(context, id + "bl"), "socket" : tool, "pocket" : pocket, "cheek" : cheek };
@@ -1783,11 +1784,11 @@ const BTN_T = [-29.0, -15.0];  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.
 const SKIRT_T1 = -21.0;  const BAR_D = [12.9, 19.2];  const TIP = [-5.0, -2.3, 15.2];   // skirt t' BTN_T[0]..SKIRT_T1; bar d'; tip bar t' and bottom d'
 const WEBS = [[230.8, 234.8], [242.0, 246.0], [253.2, 257.2]];  const WEB_T = [-15.0, -5.0];  const WEB_CLR = 0.3;   // 3 webs (z) between 2 fixed ribs 6.6
 const RIB_T0 = -14.7;  const RIB_T1 = -5.45;                     // the ribs (plug) run t' RIB_T0..RIB_T1 between the web slots
-const FOOT = [-5.15, 15.15];                                     // bolt foot: front t', top d' (G 0: rests 0.05 under the tip bar)
+const FOOT = [-4.7, 15.15];                                     // bolt foot: front t', top d' (G 0: rests 0.05 under the tip bar)
 const CH_CLR = 0.15;  const CH_FLOOR = 3.7;                      // bolt channel clearance (COUPON VARIABLE 0.10 / 0.15 / 0.20), channel / bar-slot floor d'
 const LEAD = 30.0;                                               // bolt top: 30 deg lead-in to the insertion direction from the front-top edge to the rear face
 // well floor = child-side face + 1.2 under the skirt (l26/floor.log, L-L-LO 8cb5; the collar loft is the same on all carriers): [t', d']
-const FLOOR = [[-29.25, 4.25], [-28.0, 4.07], [-27.0, 3.66], [-26.0, 2.40], [-25.0, 0.94], [-24.0, -0.25], [-23.0, -0.85], [-22.0, -1.13], [-20.7, -1.24]];
+const FLOOR = [[-29.25, 4.45], [-28.0, 4.27], [-27.0, 3.86], [-26.0, 2.60], [-25.0, 1.14], [-24.0, -0.05], [-23.0, -0.65], [-22.0, -0.93], [-20.7, -1.04]];   // lane 27: +0.2 (the 1 mm samples under-read the curved child face: skin 1.05 on scr27f)
 const SPR_B = [6.0, 0.35, 45.0, 0.0822];  const SPR_ID = 5.3;  const SPR_BORE = 3.3;   // the ONE spring: music wire OD 6 x 0.35, free 45, 10 active, k 0.082 (NEW, bought)
 const BSPR = [3.4, 244.0, 25.7];  const BPOST = [2.2, 9.7];      // bolt spring: t', z, bore top d' (seat = the channel floor); guide post r, top d'
 const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button spring: t', z, seat d', top (cap underside) d'
@@ -1986,7 +1987,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     intersectInto(context, B + "top", button, copyOf(context, B + "ec", env));   // the cap's top = the facet (flush)
     // spring bore + snap arms (slot behind each arm, z gaps beside it; the hook is added back)
     const BC = id + "bc";
-    cylAx(context, BC + "sb", Q(BAR_D[0] - STROKE - 5.0, CSPR[0], CSPR[1]), Q(CSPR[3], CSPR[0], CSPR[1]), SPR_BORE);
+    tdHole(context, BC + "sb", Q(BAR_D[0] - STROKE - 5.0, CSPR[0], CSPR[1]), Q(CSPR[3], CSPR[0], CSPR[1]), SPR_BORE, vector(0, 0, 1));   // horizontal in the z-up print: teardrop
     for (var k = 0; k < 2; k += 1)
     {
         const zo = k == 0 ? BTN_Z[0] : BTN_Z[1];  const sg = k == 0 ? 1 : -1;   // the arm's outer face; sg points into the button
