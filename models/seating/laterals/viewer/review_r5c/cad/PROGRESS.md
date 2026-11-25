@@ -1210,3 +1210,28 @@ push featurespecs == 2 and PS1 53 parts, else revert in 2 min. No Onshape versio
 - fs16e (D1 convex only) + fs16f (plug tooth recess bottom 0.6 lower): carwing L 0.00 / R 0.00 (l16/carwing_scr16f.log; ca99 had 0.03);
   carrier x wing over the full FS insertion / withdrawal poses 0.0000 (l16/release_sweep_scr16f.log; lifted catch x wing still
   15.87 mm3 at lift 3.28 = P1 (c) unchanged, not built). Teeth fronts rounded (l16/tooth_sec_fs16e.png).
+- FS1 PUSH 2026-11-25 00:28 UTC (git file = fs16f, cmp-identical to the scratch-built file; previous FS1 == scratchpad l16/serve/
+  fs1_prev.fs for a revert): featurespecs 2; Part Studio 1 53 parts after ~194 s; element mv 54c8aeacd9e8abd51aaf76ca. Export ->
+  <scratchpad>/stl_54c8 -> cad/stl (53, same names). l16/checks.sh -> l16/*_54c8.log: carwing 0.00 / 0.00 (ca99 0.03), lipgap3 under
+  the collar max 2.33, carbon skin 1.50, parent face 1 region 1478 x max 164.50, captive / insertion identical, wall skin 1.31 / 1.57;
+  options/interfere.py -> options/interfere_l16_54c8.json: the l15 rows minus the carrier x wing residue (0 non-deliberate).
+  Review assembly (REST): 53 instances, 0 suppressed, 0 missing part ids, 53/53 fixed; kit-off 7/7; full-chair shot
+  l16/review_fullchair_54c8aeac.jpg (all resolve). Assembly mv edfbbe90cccbdcad2b22e063, kit-off 6fdd0e3326639b2488e3a53f.
+  ASSEMBLY READY (workspace mv d554fc1fc56b20bfb1522926, Part Studio 1 mv 54c8aeacd9e8abd51aaf76ca).
+- CLEANUP: scratch Part Studio + Feature Studio 'SCRATCH lane16' deleted (REST 200 x2; 0 SCRATCH elements after); tab closed;
+  loopback server :4416 stopped. No Onshape version saved.
+
+## HANDOFF (session 17 end, lane 16) -- read this first
+State: git laterals-r5c-x (local, NOT pushed) = Onshape 'Feature Studio 1'; Part Studio 1 mv 54c8aeac (53 parts, 2 specs);
+cad/stl = the 54c8 export (carriers/, coupon/, caps/ subdirs NOT re-exported: still the old code). ASSEMBLY READY (above).
+DONE: (k) D1 rounding bug (stale-edge skip) fixed + re-check + negative control; (j) teeth 13 high (2.12 x per tooth);
+(l) cap stem 3.0 (clear over the turn); P3 E2 D0 T0 2.05; PTFE removed from the catch (PRINT_GUIDE, BOM); P1 lever space.
+NOT DONE / FOR THE LEAD: P1 (a) unreachable with R1.5 on the notch wall top and lift <= 3.36 -> owner: R0.5 on that internal edge
+(then: arc-underside catch 14 wide, vertical faces, h 2.2, 31 mm2) or a lift ~5 mm mechanism; (h) shape-held catch, (c) release
+gap, (i) pocket rear wall depend on that choice (the catch is still the as-built one: friction-held per the reviewer, lifted
+catch x wing 15.9 mm3 on release). P2 collar pinch: not started (l16/pinch_map.py). D5 roof wall re-measure, coupon warning text,
+E2 T8/T15 re-measure, carriers tabs + coupon + caps re-export with the new code, plug section re-measure (taller tooth recess),
+kit-side D1 re-check, tenon-in-sleeve strength at 13: OPEN.
+Gotchas: (a) the wing feature's INFO/WARNING text is readable only from the open feature dialog (it re-runs, ~3 min) or the
+feature-list hover tooltip; (b) a REST translation POST can hang > 2 min when PS1 is open in the tab: open a Feature Studio tab
+first; (c) the kit feature in a scratch copy must be re-pointed (namespace) after every FS push, else it keeps the old code.
