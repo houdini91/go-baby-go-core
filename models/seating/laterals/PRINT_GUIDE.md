@@ -2,7 +2,7 @@
 
 STLs by part number, exported from Onshape branch `sidepads-r5c-x` (Part Studio 1 mv 75521f19e72d9b44f80b79d5 = lane 28, Concept A straight push, metres; the
 carriers from the two carrier tabs; the coupon from the kit option "Test coupon (F3)"). Local copies (git-ignored, regenerate from
-Onshape): `viewer/review_r5c/cad/stl/` (review setting), `.../stl/carriers/` (8 carriers + pins), `.../stl/coupon/` (13 parts),
+Onshape): `viewer/review_r5c/cad/stl/` (review setting), `.../stl/carriers/` (8 carriers + pins), `.../stl/coupon/` (lane 29: 28 parts),
 `.../stl/caps/` (2 pin caps). They are in **chair coordinates**: turn each part to the orientation below in the slicer.
 Orientations and the overhang audit: ACCEPTANCE.md F2 / F2b (`cad/l14/print_audit*.log`, `cad/l15/release_roof_ca99.log`).
 
@@ -12,7 +12,7 @@ Orientations and the overhang audit: ACCEPTANCE.md F2 / F2b (`cad/l14/print_audi
 |---|---|---|---|
 | WG wing reprint (L / R) | upright, as the chair's wing | slicer supports outside only: the bulge's outboard underside (~480 mm2, 31 deg) | inside the socket nothing needs support: teardrop roof at 46 deg, tooth undersides 45 deg, bridges <= 11. Residual 35-45 deg strips <= 3.5 wide at the roof's front ramp, rear guide-wedge taper and ridge blend |
 | AR carrier (8) | **upright as fitted** (plug standing, collar down) | tree supports outside only: the plug floor arch, the collar underside, the arm, the tenon (750-1310 mm2) | the plug's d' faces and bearing bands print as walls; plug bending stays in the layer plane. Do NOT print it on the parent face (300 mm2 internal 37 deg overhangs) or on the plug's side (supports on the bearing face) |
-| BT button (cap + skirt + 3 webs + tip block with the foot pocket + 2 snap arms) | **z up** (the cap's long side on the bed) | **OPEN (lane 28 audit): the z-low snap hook stands 0.75 below the base, so the base is 0.75 above the bed -> a 0.75 support / raft under the base until the hook is moved** | webs bridge 10.6 cap -> tip block (<= 11); spring bore teardrop; the snap arms flex in the layer plane |
+| BT button (cap + plate + skirt + 3 webs + tip block with the foot pocket + 2 snap arms) | **z-HIGH face down** (lane 29: the long side WITH the shallow 0.75 jog in the cap outline on the bed; the other snap hook then points up) | none (lane 29 audit `cad/l29/print_audit_*.log`: 0 unsupported; the jog face and the arm print as bridges <= 9.9) | the z-high snap arm is inset 0.75 so its hook tip is flush with the bed face; spring-bore teardrop points up in this orientation; the snap arms flex in the layer plane |
 | BL bolt (8 x 27, 30 deg lead-in, foot) | **z up** | none | lead-in and foot are in the profile; spring bore teardrop (lane 28 audit: 0 unsupported) |
 | TS tell strip | flat, its d' face on the bed | none | orange PETG (lane 28 audit: 0 overhang) |
 | PC pin cap (0 or 2) | flat outer face on the bed (cone up) | none | only when the static pins are not used |
@@ -22,6 +22,9 @@ Orientations and the overhang audit: ACCEPTANCE.md F2 / F2b (`cad/l14/print_audi
 | CPN-W coupon socket slice | upright, as the wing | as the wing | |
 | CPN-P coupon plug end | upright, as the carrier | as the carrier | |
 | CPN-G gauges (6) | on their back face, engraved face up | none | P0.25 / P0.35 / P0.45 plug, B0.10 / B0.15 / B0.25 band |
+| CPN-G latch gauges (9, lane 29) | on their back face, engraved face up | none | C0.1 / C0.15 / C0.2 bolt in its CHANNEL (z + rear clearance per side; kit 0.15), K0.15 / K0.2 / K0.3 bolt top in the wing POCKET (front clearance; kit 0.20), W0.2 / W0.3 / W0.4 web in a web SLOT (per side; kit 0.3). The tightest one that slides freely sets the value |
+| BT / BL coupon PTFE pair (lane 29) | as the kit button / bolt | none | the same parts, a second set for the lubricated run (mu ladder: dry vs PTFE); the bolt is engraved PTFE on its z-low face |
+| CPN-SF spring fixture (lane 29: base + post, cap, stop sleeves L22 / L13.4) | flat, base / cap on their flat face, sleeves upright | none | C-SPR test: spring on the post, the base on a kitchen scale, press the cap down by hand and read the scale the moment the cap touches the sleeve top (L 22 = bolt, L 13.4 ~ button installed); accept k 0.070-0.095 N/mm |
 
 **Slicer modifiers (internal strength, no extra parts):** 6 perimeters + 100 % infill in modifier volumes at the plug (whole plug,
 throat to rear), the bolt pocket in the wing's bulge (socket wall t' -2..10, z 228-260), the arm root (first 15 mm),

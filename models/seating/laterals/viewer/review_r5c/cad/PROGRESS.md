@@ -1997,3 +1997,27 @@ Files: cad/l29/ (+ the FS, checks, docs). Scratch: <scratchpad>/l29/. Onshape: S
   box x 91.9-127.8): the probe sphere fits in the enclosed cavity -> a false 'reachable' (no path from outside); present in 8cb5 too;
   (b) single long 20-23 deg edges at S d' -2.1 t' -23.2 z 264 / 282 (8cb5: z 250 / 271) = a coarse chord across the collar loft's
   smooth child-side face (no B-rep edge there). Real ones: the cap perimeter (R1, button) and the 8 latch-opening edges -> fixed below.
+- SCRATCH ITERATIONS (Feature Studio 'SCRATCH lane29 FS' 4522a69e, Part Studio 'SCRATCH lane29' 23c5aae5; the FS1-namespace wing + kit
+  features cannot be re-pointed to another Feature Studio by update ('Feature does not match'): deleted and re-added from the scratch FS):
+  fs29a: BOOLEAN_INVALID at 'latch: carrier cuts' = my jog-rib block made the env copy under the rib's own id prefix (solids(JR) took the
+  env copy too) -> separate ids. fs29b: BUILT, 45 parts; the 8 old latch-opening edges are gone (well rear wall now under the wing lip);
+  NEW: D1 re-check 4 sharp edges at the box jog rib's corners on the facet (z 257.4-258.8); cap edge R1 at the low arm bridge (t' -25.4);
+  plug-face slot edges R1 / R0.5 (t' -8.7, -4.2, -3.7). fs29c (cosine-spline jog, arm root 17.0, rim pass 2 from d' 16): FAILED (14 parts,
+  7 high-side rim edges un-roundable, then the button stage threw) -> switched approach (2 jog iterations = the anti-spin limit):
+  fs29d: polygon jog (straight ~14 deg ramps 3.0 long, exact planes), the outer web slots' z walls = the bolt channel's (a 0.15 step at
+  the tip zone caused the R0.5 / R1 rim edges there), deeper rim pass 2 only at the front wall.
+- CHECKS on scr29b (logs l29/*_scr29b.log, run l29/run_all.sh; py = <scratchpad>/l10venv 3.12.3, trimesh 5.2.2): |x| <= 164.50; static
+  overlaps 0 (spring seats 0.58 / 0.07); press sweep clean to the stop (0.284 at 8.9 = skirt on the floor, as lane 28); 3b the button
+  follows the bolt, tell hidden latched (0 rays), 3 / 11 / 49 / 132 rays at u 1.5 / 2 / 3 / 8.3; 4 pair assembly 0.000 outside the snap
+  arms; 6 floor skin 1.27, D3b 0.057; 7 kit-off pocket 8.39; PRINT button z-HIGH face DOWN: 0 unsupported, 5 bridges <= 9.9 PASS
+  (z-up run of the same mesh = the positive control: lane 28's 89.2 + 13.6 mm2 unsupported patches, CHECK). Section 5 split moved to
+  t' -11.25 (the pressed cap hole now runs to -11.75). Controls CTL / CTL5 / CTL8 / CTLT all red where they should be. pinch: closing
+  through 5 outside the mouth 0 mm2, min seated gap 5.52; carwing 0.24 / 0.24 / 0.02 mm3 slivers (= ps1b); channel skin = ps1b.
+- LATCH-EDGE REACH (item 2b, l29/latch_reach.py: Ø5.5 probe touching each latch-zone edge with R_est < 1.45 or break >= 45, swept straight
+  out 30 mm along the bisector, per state; positive control = ps1b; negative control CTL=1 = contact only, no sweep -> more reachable in
+  every state): ps1b kit on latched 22 edges / 76.8 mm, pressed 53 / 234.5 (incl. the 30.6 mm 127-deg knife edge where the well's front
+  wall meets the crease round, S t' -29.2 d' 16.8: never selected by the rim scans, which started at d' 18.9 / 17.9), kit off 55 / 179.0;
+  scr29b latched 18 / 28.7, pressed 39 / 141.9 (the knife edge still there in 29b, fixed in the FS from fs29c on). Pressed matters: the
+  cap sits 8.9 down, the pressing finger is IN the 14 x 27 x 8.9 pocket above it. The mesh R_est is fuzzy near 1.5 (an R1.5 round can
+  read 1.4): the B-rep list gbgLowR (every edge that got < its target radius, with its place) is the radius record; the probe gives
+  reachability.

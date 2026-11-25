@@ -12,7 +12,7 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | Part no. | Part | Material / colour | Per carrier | Per side fitted | Full kit |
 |---|---|---|---|---|---|
 | GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c | Carrier (plug + collar + pod + arm + tenon) | PETG, chair colour | 1 | 1 | 8 (4 per side) |
-| GBG-SP-BT-r5c | Button (lane 28: cap in the 37 deg facet + skirt + 3 webs + tip block that captures the bolt's foot + 2 snap arms) | PETG, chair colour | 1 | 1 | 8 |
+| GBG-SP-BT-r5c | Button (lane 28: cap in the 37 deg facet + skirt + 3 webs + tip block that captures the bolt's foot + 2 snap arms; lane 29: the cap runs on as a 2 mm plate over the slot mouths to the wing edge, z-high arm inset in a 0.75 jog, printed z-high face down) | PETG, chair colour | 1 | 1 | 8 (+ 2 coupon) |
 | GBG-SP-BL-r5c | Bolt (8 x 27, 30 deg lead-in, foot) | PETG | 1 | 1 | 8 |
 | GBG-SP-TS-r5c | Tell strip (in the well's lower wall; shows when the button / bolt is not home) | PETG, orange | 1 | 1 | 8 |
 | GBG-SP-PC-r5c | Pin cap (flush cap for a static-pin hole, fitted when the pin is not used) | PETG, chair colour | 0 or 2 | 0 or 2 | 0-16 |
@@ -20,7 +20,7 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | GBG-SP-PD-r5c | Pad shell | PETG | - | 1 | 2 |
 | GBG-SP-RG-r5c | Clip ring (barb snap) | PETG | - | 1 | 2 |
 | GBG-SP-WG-{L,R}-r5c | Wing reprint with the X socket (the chair's wing) | PETG, chair colour | - | 1 | 2 |
-| GBG-SP-CPN-r5c (tool) | Test coupon: socket slice + plug end + clearance ladder (F3) | PETG | - | - | 1 set |
+| GBG-SP-CPN-r5c (tool) | Test coupon (lane 29: 28 parts): socket slice + plug end with button / bolt / tell / 2 springs; clearance ladders P / B (plug, bands) + lane 26's LATCH ladders C (bolt channel 0.10 / 0.15 / 0.20), K (bolt pocket front 0.15 / 0.20 / 0.30), W (web slot 0.2 / 0.3 / 0.4), all engraved; a second button + bolt engraved PTFE (mu / lube run); spring-rate fixture (base + post, cap, stop sleeves L22 / L13.4) | PETG | - | - | 1 set |
 | GBG-SP-GA-r5 (tool) | Rod cutting gauge v2 (Ø2 lane SP-2 22) | PETG | - | - | 1 (shared with the headrest / pommel) |
 
 ## Bought and stock items
