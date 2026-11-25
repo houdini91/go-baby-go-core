@@ -1679,3 +1679,9 @@ A rigid button+bolt racks: spring on the bolt -> press 19-20 N and the return ja
 FILES: l25/measure.py (+ measure_8cb5.log), direct.py (+ direct.log), design.py (+ design.log), design2.py (+ design2.log),
 strength_d.py (+ strength_d_E8_l25.log), _sec0.py / sec0_8cb5.png, _sec_layout.py / sec_layout_8cb5.png.
 NEXT (if the owner picks (i) or (ii)): Phase 1 rest (meshes, print audit, coupon: add a mu / lube ladder for insertion), then Phase 2.
+
+## Session 26 (CAD lane 26) 2026-11-25 -- Concept A E8 direct press, TWO-PART layout (bolt + own spring; button + own spring; same spring type)
+Lane 26 started (base c8fe46e). Brief: lane 26 (lead message) + lane25_brief.md (+ lane20/21). Lead decisions: two-part lost motion,
+spring on the bolt (latch + click) + spring on the button (return, no side load), ONE spring type (may change), targets per brief;
+model validated against lane 25 first; Phase 1 time-boxed 45 min, STOP with numbers on a hard-rule fail. Files: cad/l26/.
+- started; progress section written first.
