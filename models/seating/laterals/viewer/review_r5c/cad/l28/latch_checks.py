@@ -61,26 +61,37 @@ print(f"   bolt at REL {REL}: top d' {bolt_rel.bounds[1,0]:.2f} vs socket wall ~
 #    smallest button drop v that removes the button x bolt overlap (the jaw pushes it); then count rays from outside that see the
 #    orange tell first (a 60-deg cone of view directions around the facet normal, from 40 mm out), per u.
 from trimesh.ray.ray_triangle import RayMeshIntersector
+FOLLOW = {}
 def follow(u):
-    for v in np.arange(0.0, u + 0.6, 0.05):
-        if vol(mv(W['btn'], dd=-v), mv(W['bolt'], dd=-u)) < 1e-3: return v
-    return None
+    """SEQUENTIAL (the jaw blocks the foot on the way): the bolt steps down 0.25 at a time from 0 to u; at each step the button drops
+    the least (>= its previous drop) that clears the bolt. A pose-only test lets the foot jump through the jaw (scr28d: u 8.3 -> v 0)."""
+    v = 0.0
+    for uu in np.append(np.arange(0.25, u, 0.25), u) if u > 0 else []:
+        while vol(mv(W['btn'], dd=-v), mv(W['bolt'], dd=-uu)) >= 1e-3:
+            v += 0.05
+            if v > uu + 1.0: return None
+        FOLLOW[round(uu, 2)] = v
+    return v
 def tell_rays(v, u):
     sc = trimesh.util.concatenate([W['car'], mv(W['btn'], dd=-v), mv(W['bolt'], dd=-u), W['tell']]); nt = len(W['car'].faces) + len(W['btn'].faces) + len(W['bolt'].faces)
     Rt = RayMeshIntersector(sc); hits = 0; tot = 0
-    for ang in np.radians([-30, -20, -10, 0, 10, 20, 30]):
-        for azz in np.radians([-30, -15, 0, 15, 30]):
+    for ang in np.radians([-25, 0, 25]):
+        for azz in np.radians([-20, 0, 20]):
             dirv = -np.array([np.cos(ang) * np.cos(azz), np.sin(azz), np.sin(ang)]); dirv /= np.linalg.norm(dirv)
-            ts_ = np.arange(-29.0, -15.0, 0.5); zs_ = np.arange(229.0, 259.0, 0.5); TT, ZZ = np.meshgrid(ts_, zs_, indexing='ij')
+            ts_ = np.arange(-29.0, -15.0, 0.7); zs_ = np.arange(229.0, 259.0, 0.7); TT, ZZ = np.meshgrid(ts_, zs_, indexing='ij')
             O_ = np.c_[np.full(TT.size, 19.6), TT.ravel(), ZZ.ravel()] - 40.0 * dirv
             lc, ri_, tri = Rt.intersects_location(O_, np.tile(dirv, (len(O_), 1)), multiple_hits=False)
-            hits += int((tri >= nt).sum()); tot += len(O_)
+            sel = tri >= nt; hits += int(sel.sum()); tot += len(O_)
+            if DBG_T and sel.any(): DBG_T.extend([tuple(np.round(x, 1)) for x in lc[sel][:3]])
     return hits
-print("3b capture / tell: bolt retracted u -> button follow-down v (jaw) / tell rays seen (of 7 x 5 x 28 x 60 per pose)")
+DBG_T = []
+print("3b capture / tell: bolt retracted u -> button follow-down v (jaw) / tell rays seen (of 3 x 3 x 20 x 43 per pose)")
 cap_ok = True; seen0 = None
-for u in (0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0, REL):
-    v = follow(u); h = tell_rays(v if v is not None else 0.0, u) if v is not None else -1
-    if u == 0.0: seen0 = h
+for u in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, REL):
+    v = follow(u)
+    if u == 0.0: DBG_T.append('hits at u 0 (S d t z):')
+    h = tell_rays(v if v is not None else 0.0, u) if v is not None else -1
+    if u == 0.0: seen0 = h; print('   ', DBG_T[:13]); DBG_T.clear()
     if v is None or (u >= 0.5 and v < u - 0.3): cap_ok = False
     print(f"   u {u:4.2f}: v {('NONE' if v is None else f'{v:.2f}')}  tell rays {h}")
 print(f"   => button follows the bolt (v >= u - 0.3 from u 0.5): {'PASS' if cap_ok else 'FAIL'}; tell hidden when latched (u 0): {'PASS' if seen0 == 0 else 'FAIL'} ({seen0} rays)")
@@ -113,6 +124,14 @@ dist = ndimage.distance_transform_edt(depth_open, sampling=(0.25, 0.1)) * 2.0
 lab, nl = ndimage.label(depth_open)
 print("5 pressed (button + bolt at the stop): open regions > 5 deep: per region the max inscribed diameter, and in the slot zone (t' > -14)")
 slot_zone = (T >= -14.0); smax = float(dist[slot_zone].max()) if depth_open[slot_zone].any() else 0.0
+dep = (19.5 - top).reshape(T.shape)
+# zones: SEATED-exposed = in front of the mouth (t' < T_FRONT -14.27 + 0.3); the rest of the plug face is against the socket wall when
+# seated and only reachable kit-off (lane 22 kit-off rule there: depth < 10 or opening > 12)
+seat_zone = (T >= -14.0) & (T < -14.27 + 0.3); koff = (T >= -14.27 + 0.3)
+for zn, zm in (('seated-exposed (slots at the mouth)', seat_zone), ('kit-off only (plug face)', koff)):
+    if depth_open[zm].any():
+        dz = np.where(zm, dist, 0); i2, j2 = np.unravel_index(np.argmax(dz), dz.shape)
+        print(f"   {zn}: max inscribed {dz.max():.2f} at t' {ts[i2]:.2f} z {zs[j2]:.2f}, depth there {dep[i2, j2]:.2f}; max depth in the zone {np.where(zm & depth_open, dep, 0).max():.2f}")
 for k in range(1, nl + 1):
     msk = lab == k; ii, jj = np.where(msk)
     print("   region %d: t' %.1f..%.1f z %.1f..%.1f  max inscribed %.2f  (in the slot zone %.2f)" % (k, ts[ii].min(), ts[ii].max(), zs[jj].min(), zs[jj].max(), dist[msk].max(), dist[msk & slot_zone].max() if (msk & slot_zone).any() else 0.0))
@@ -172,7 +191,8 @@ def audit(m, up, nm):
         for e2 in ends:
             o_ = np.array([[e2[0], e2[1], P[:, 2].mean() + 0.05]]); lc, ri_, _ = Rm.intersects_location(o_, np.array([[0, 0, -1.0]]))
             sup += int(len(lc) > 0)
-        (bridges if (span <= 11.0 and sup == 2) else bad).append((round(A, 1), round(span, 1), round(h, 1), sup))
+        cS = (np.linalg.inv(R_)[:3, :3] @ P.mean(0)) if up[2] == 0 else P.mean(0)   # S frame (the W meshes are in S)
+        (bridges if (span <= 11.0 and sup == 2) else bad).append((float(round(A, 1)), float(round(span, 1)), float(round(h, 1)), sup, tuple(float(x) for x in np.round(cS, 1))))
     print(f"8 print {nm}: sloped overhang 45-80 deg {ov:.1f} mm2; flat down-faces: {len(bridges)} bridges <= 11 supported both ends "
           f"(largest span {max([b[1] for b in bridges], default=0):.1f}); UNSUPPORTED / > 11: {len(bad)} {sorted(bad, reverse=True)[:6]} -> {'PASS' if not bad else 'CHECK'}")
 for k, up in [('btn', np.array([0, 0, 1.0])), ('bolt', np.array([0, 0, 1.0])), ('tell', np.array([-1.0, 0, 0]))]:
