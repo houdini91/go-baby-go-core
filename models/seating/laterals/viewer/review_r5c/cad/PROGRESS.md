@@ -1478,3 +1478,37 @@ Lane 20 started (base f294ea4, Part Studio 1 mv 9f8fb109). Brief: lane20_brief.m
 Lane 21 started (base 5458378). Brief: lane21_brief.md (+ lane20_brief.md). Owner decisions fixed: straight push, bolt slides square
 to the socket wall (-d', D1T), button flush in the |x| 164.5 face pressing -x, one extra captive internal link part (no wrong assembly).
 - started; progress section written first.
+- PHASE 1 (local, cad/l21/; numbers on the lane-17 8cb5 export = 9f8f geometry; S frame, left side; ESTIMATES; py = viewer .venv 3.12.3):
+  1. ARM FORWARD FIRST-GIVES (l21/armfwd.py -> armfwd.log/json): the r5b method itself (review_r5/cad/strength_r5b/sf_r5b.py arm_sf +
+     tenon_sf, all 8 configs), with the load turned to each direction. Method check: lateral reproduces 1.90 / 1.24 (571 / 371 N) and
+     fuse 2.87 / 1.16. FORWARD (-y): arm 1.90 = 569 N at the pad centre (arm L root u 0.3) -- the same as sideways; at the corners arm
+     1.57 = 470 N, tenon fuse 1.48 = 445 N (tenon root). Up/down: arm 2.43 / 1.87, fuse 2.40 / 1.27.
+  2. STRENGTH, D1T with arm AND fuse per direction (l21/strength_d.py -> strength_d_D1T.log; DIRFUSE=0 reproduces l20 strength_a_D1T
+     line for line except the arm constant): every case wing >= 1.3 x first, bolt >= 2 x fuse, plug >= 2 x fuse EXCEPT
+     **forward lean: wing 668 N / arm 569 N = 1.17 x (FAIL)** and **forward corner: wing 522 N / fuse 445 N = 1.17 x (FAIL)**
+     (with the old 348 N lateral constant it read 1.50; the fuse is stronger forward, so the wing must be stronger too).
+     Up/down first gives = fuse 721 / 381 -> 2.9 / 2.7-2.9 x; lateral 1.42 / 1.73; inward 2.08 / 2.21; back 1.98 / 1.74. Bolt 2.66-11.2 x.
+  3. SMALLEST FIX scan (same model, TAG logs strength_d_<tag>.log): forward needs ~+11% bolt flat. 27 tall, e 7.5 (108 mm2): 1.26/1.27;
+     30 tall e 7 (108): 1.25; e 8 (120): 1.34/1.35 PASS; e 7.5 + 30 tall (121.5): 1.34/1.35 PASS; e 8 + 30 tall (135): 1.42/1.43.
+     Moving the 27 band: z 229-256 1.22, z 232-259 1.13 (lower is better; the z 222 pin spot face stops it at ~229).
+     COST (l21/pocket_skin.py -> pocket_skin.log, ray cast to the wing's outer face): the pocket's front corner (t' -2.2) leaves raw skin
+     0.89 at e 7 (D1T itself: 2.39 with the +1.5 bulge, < 2.5: needs bulge +1.61 = 15.1), 0.39 at e 7.5, -0.11 at e 8; a 30-tall band
+     runs into the z 266 pin's spot face (raw 0.18 at z 259.2). So a PASS needs bulge growth ~+2.6 (13.5 -> ~16.1, over the ~15 limit)
+     AND/OR a larger flat than the owner's 96 mm2 variant -> both outside the decisions => **STOP (brief).**
+  4. LINK TYPE (decided, l21/link_press.py -> link_press.log): **ROCKER**, printed, about a z pin, arm ratio r = bolt/button travel 1.0
+     (button travel 7.3 to release, 7.9 to the stop). Press 11.7 N @ mu 0.2 (<= 12 PASS, 0.3 margin), 12.8 @ 0.3 (<= 15); RAMP at the
+     same stroke: 13.0 / 15.4 (FAIL) -- a ramp only passes at r 0.8 (button 9.9 mm): 10.3 / 11.8. Why the rocker: rolling tips + a pin
+     whose reaction is only 0.64 F (the two travels are 142.6 deg apart) -> ~5 % loss vs ~25-35 % for a wedge, and it back-drives
+     reliably. Return push at the latch with the spring on the bolt (L 15, preload 1.18 N): ~1.0 N (rocker) -- small; coupon variable
+     (r 0.9 -> ~10.6 / 11.5 N, button 8.8). Spring: ONE, on the bolt along its own axis (bolt seat to the plug inner wall d' 3.7:
+     latched 15.0, at the stop 7.10, solid 5.35, margin 1.75). Captive chain: spring -> bolt lug -> rocker -> button; the button's snap
+     shoulder on the collar is the only outward stop. No wrong assembly: trunnions Ø4 top / Ø5 bottom + unequal arm thickness.
+     50 N press with the bolt JAMMED (child load, bolt friction >> 50 N): all 50 N in the rocker: arm 10 long, section 10 (z) x 7,
+     sigma 6.1 MPa; trunnion Ø4 stub 2 (bending across layers) 2.5 MPa, shear 1.7; tip bearing ~5 MPa -> all <= 9 MPa (2 x the 18 MPa
+     cross-layer allowable) PASS. Bolt held by shape: face normal t' _|_ travel d' -> 0 N along the travel at any mu (0.05 holds), and
+     the pull load goes into the bolt channel walls, not the rocker/button. Free bolt end stop 8.5 > button stop 7.9.
+  5. 60 C (PETG / 3, carbon fuse unchanged) DEVIATION: D1T bolt 0.89-3.75 x fuse (forward corner 0.89), wing dent 174-701 N (forward
+     corner 174, lateral corner 201); TODAY's as-built X (ACCEPTANCE B3 table / line 157): wing dent 274 / 357 N -> 91 / 119 N at 60 C
+     (ACCEPTANCE: lateral corner ~117, forward ~100). A is ~1.5-1.9 x today at 60 C, both below the fuse: F11 hot load test settles it.
+  NOT RUN (stopped): wobble, pinch / kit-off trap / R1.5 / |x| / D3b / arm-rest meshes, print audit, coupon spec, Phase 2 (Onshape
+  sign-in not checked; nothing built; FS1 / Part Studio 1 / review assembly untouched: 9f8fb109 / ASSEMBLY READY 977cbd15).

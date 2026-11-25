@@ -1,0 +1,13 @@
+lateral +x  centre   arm SF 1.90 =  571 N (arm L u 0.3) | tenon fuse SF 2.87 =  860 N (tenon at nut slot)
+lateral +x  corners  arm SF 1.24 =  371 N (arm L u 0.3) | tenon fuse SF 1.16 =  349 N (tenon at nut slot)
+inward -x   centre   arm SF 1.90 =  571 N (arm L u 0.3) | tenon fuse SF 2.87 =  860 N (tenon at nut slot)
+inward -x   corners  arm SF 1.24 =  371 N (arm L u 0.3) | tenon fuse SF 1.16 =  349 N (tenon at nut slot)
+forward -y  centre   arm SF 1.90 =  569 N (arm L u 0.3) | tenon fuse SF 2.65 =  795 N (tenon root)
+forward -y  corners  arm SF 1.57 =  470 N (arm S u 40) | tenon fuse SF 1.48 =  445 N (tenon root)
+back +y     centre   arm SF 1.90 =  569 N (arm L u 0.3) | tenon fuse SF 2.65 =  795 N (tenon root)
+back +y     corners  arm SF 1.57 =  470 N (arm S u 40) | tenon fuse SF 1.48 =  445 N (tenon root)
+up +z       centre   arm SF 2.43 =  730 N (arm S u 40) | tenon fuse SF 2.40 =  721 N (tenon root)
+up +z       corners  arm SF 1.87 =  562 N (arm S u 40) | tenon fuse SF 1.27 =  381 N (tenon root)
+down -z     centre   arm SF 2.43 =  730 N (arm S u 40) | tenon fuse SF 2.40 =  721 N (tenon root)
+down -z     corners  arm SF 1.87 =  562 N (arm S u 40) | tenon fuse SF 1.27 =  381 N (tenon root)
+EXIT=0

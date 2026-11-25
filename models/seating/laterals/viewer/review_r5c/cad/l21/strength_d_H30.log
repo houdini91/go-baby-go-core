@@ -1,0 +1,14 @@
+variant H30: bolt flat 108.0 mm2, z (229.0, 259.0), e 7.0, fuse per direction True
+lateral +x (out)       lean   first   571 N arm (kit)                | wing dent   855 N (bolt (pocket front face)) = 1.50 x first | bolt load  433 N, bolt 5.38 x fuse | plug 3.04 x fuse | 60C: wing dent 285 N, bolt 1.79 x fuse
+lateral +x (out)       corner first   349 N tenon fuse (kit)         | wing dent   636 N (bolt (pocket front face)) = 1.82 x first | bolt load  584 N, bolt 3.99 x fuse | plug 2.07 x fuse | 60C: wing dent 212 N, bolt 1.33 x fuse
+inward -x              lean   first   571 N arm (kit)                | wing dent  1235 N (bolt (pocket front face)) = 2.16 x first | bolt load  462 N, bolt 5.03 x fuse | plug 3.01 x fuse | 60C: wing dent 412 N, bolt 1.68 x fuse
+inward -x              corner first   349 N tenon fuse (kit)         | wing dent   806 N (bolt (pocket front face)) = 2.31 x first | bolt load  717 N, bolt 3.25 x fuse | plug 2.06 x fuse | 60C: wing dent 269 N, bolt 1.08 x fuse
+forward -y (pull-out)  lean   first   569 N arm (kit)                | wing dent   710 N (bolt (pocket front face)) = 1.25 x first | bolt load  579 N, bolt 4.02 x fuse | plug 3.10 x fuse | 60C: wing dent 237 N, bolt 1.34 x fuse
+forward -y (pull-out)  corner first   445 N tenon fuse (kit)         | wing dent   556 N (bolt (pocket front face)) = 1.25 x first | bolt load  760 N, bolt 3.06 x fuse | plug 2.74 x fuse | 60C: wing dent 185 N, bolt 1.02 x fuse
+back +y (push)         lean   first   569 N arm (kit)                | wing dent  1175 N (bolt (pocket front face)) = 2.07 x first | bolt load  400 N, bolt 5.82 x fuse | plug 3.19 x fuse | 60C: wing dent 392 N, bolt 1.94 x fuse
+back +y (push)         corner first   445 N tenon fuse (kit)         | wing dent   809 N (bolt (pocket front face)) = 1.82 x first | bolt load  535 N, bolt 4.35 x fuse | plug 2.86 x fuse | 60C: wing dent 270 N, bolt 1.45 x fuse
+up +z                  lean   first   721 N tenon fuse (kit)         | wing dent  2236 N (bolt (pocket front face)) = 3.10 x first | bolt load  200 N, bolt 11.63 x fuse | plug 3.87 x fuse | 60C: wing dent 745 N, bolt 3.88 x fuse
+up +z                  corner first   381 N tenon fuse (kit)         | wing dent  1196 N (bolt (pocket front face)) = 3.14 x first | bolt load  383 N, bolt 6.08 x fuse | plug 3.18 x fuse | 60C: wing dent 399 N, bolt 2.03 x fuse
+down -z                lean   first   721 N tenon fuse (kit)         | wing dent  2150 N (bolt (pocket front face)) = 2.98 x first | bolt load  184 N, bolt 12.67 x fuse | plug 4.14 x fuse | 60C: wing dent 717 N, bolt 4.22 x fuse
+down -z                corner first   381 N tenon fuse (kit)         | wing dent  1085 N (bolt (pocket front face)) = 2.85 x first | bolt load  351 N, bolt 6.64 x fuse | plug 3.43 x fuse | 60C: wing dent 362 N, bolt 2.21 x fuse
+EXIT=0
