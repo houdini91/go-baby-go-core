@@ -1404,3 +1404,30 @@ ACCEPTANCE: nothing changed to re-check.
 Gotchas (new): a REST update cannot re-point a copied feature to another Feature Studio ('Feature does not match'): insert a new
 feature instead; any REST insert/update whose regen passes ~330 s returns 500 AND is dropped (not applied later); deleting the
 element shown in the tab navigates the tab to another element (here Part Studio 1: open a Feature Studio first).
+
+## Session 20 (CAD lane 19) 2026-11-25 -- static-pin holes: 'outer hole not aligned with the inner one', 'odd shape'
+- MEASURED (l19/pinalign.py -> l19/pinalign_before.log, on the 9f8f/8cb5 export in cad/stl): the AXES are NOT misaligned. Wing bore,
+  countersink, land, carrier Ø5.5 hole, screw, nut and cap cone share one axis on both sides at z 222 / 266: lateral offset at the
+  outer face <= 0.03 mm (cap stem 0.12: crush rib in the fit), axis angle 0.00 deg countersink-to-nominal (0.3-0.4 deg on the short
+  bore fit = fit noise). Screw head flush on the land, tip inside the nut (sections l19/pinsec_before.png).
+- WHAT THE OWNER SEES (square to the axis, l19/pinview_before.png; l19/rimshape.py -> l19/rimshape_before.log):
+  (1) the bore's TEARDROP ROOF runs out through the countersink: a point at 12 o'clock to r 3.90 (bore 2.75) -> a keyhole, the bore
+      looks shifted up inside the countersink;
+  (2) the OUTER RIM (45 deg flare + R1.5) is off-centre 0.77-1.03 mm toward the REAR on all 4 holes: the flat land is normal to the
+      pin axis, the face round the hole is tilted ~9 deg to it, so a constant 45 deg flare meets the face further out on the high
+      (rear) side (rim r ~6.0 front .. 8.0-8.3 rear).
+- CAUSE in the FS: pinHoles() -- tdHole(... to so + 0.5) runs the teardrop to the outer face; the spot-face flare fCone 'sf' is a
+  45 deg cone about the pin axis.
+- FIX (written, NOT BUILT): l19/fs_l19_pinholes.patch (git FS left = FS1): teardrop ends at the countersink bottom (land - CSK_H);
+  flare = ONE smooth 3-profile loft: land circle r SF_R 5.6 (normal to the axis) -> circle r SF_RO 6.9 in the plane fitted to the
+  uncut face at r 6.9 (24 rays, centred on the pin axis) -> parallel circle SF_H3 2.5 above. Land, countersink, bore, screw, nut,
+  caps unchanged (pinFace reads the cone at r 3.2: same d'), so only left_wing / right_wing change.
+  Local prediction (l19/rimpredict.py -> l19/rimpredict.log, face rebuilt from the untouched face by ray casting; reproduces the old
+  offset 0.99-1.02): new rim centre off 0.04 (z 222) / 0.09 (z 266), loft slope 10..62 deg. RISK: at z 266 a steep face feature at
+  r 7.3 (300 deg, lower front) is 0.4 outside the new rim -- the R1.5 rim round must be checked there in the build.
+- BLOCKED: no Onshape session -- the claude-in-chrome profile is logged out (doc 'view only', Sign in), Browser MCP not connected;
+  Onshape MCP tools are off-limits (standing rule). No scratch FS/PS created, nothing pushed, Part Studio 1 / review assembly untouched
+  (still 9f8fb109 / ASSEMBLY READY 977cbd15). Loopback :4419 stopped, tab closed.
+- TO FINISH (next lane, once logged in): scratch 'SCRATCH lane19' FS (git FS + the patch) + PS copy -> wing + kit; read gbgPins INFO
+  (face plane tilt, rim round R); export; l19/pinalign.py, l19/rimshape.py, l19/pinview.py <dir> after (rim offset target <= 0.1,
+  bore notch r 2.75); l15/checks.sh + l17 capsweep; push FS1 (2 specs, 53 parts); export cad/stl; assembly check + square shots.

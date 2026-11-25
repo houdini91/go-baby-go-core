@@ -1,0 +1,61 @@
+diff --git a/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs b/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
+index ace3761..aeeb92a 100644
+--- a/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
++++ b/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
+@@ -1942,6 +1942,7 @@ const CATCH_Z = [207.0, 218.5];                                 // catch block z
+ const SPR = [6.0, 0.6, 16.0, 1.18];  const SPR_R = 3.25;  const CATCH_SPR_L = 14.7;   // the ONE spring: OD 6 x 0.6, free 16, k 1.18; catch spring installed 14.7 -> 1.53 N at rest (lane 8)
+ const RET_Z = [246.0, 257.0];  const RET_T0 = XT_END - 12.2;  const PEG_R = 2.5;  const PEG_L = 3.0;   // 2 return springs, pegs hold them
+ const SF_ON = true;  const SF_R = 5.6;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
++const SF_RO = 6.9;  const SF_H3 = 2.5;                                             // lane 19: spot-face rim radius on the face (centred on the pin axis); loft run-on above the face plane
+ const PIN_T = -3.2;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
+ const KIT_XMAX = 164.5;
+ // ---- lane 9: button B + bell-crank release (press_b.py). Q frame (unsheared S), sheared with the kit.
+@@ -2658,10 +2659,36 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
+             if (size(hk) > 0) { const sk = 40 - hk[0].distance / millimeter;  smin = min(smin, sk);  smax = max(smax, sk); }
+         }
+         const land = SF_ON ? smin - SF_D : so;               // OFF: plain countersink on the face (owner choice pending)
+-        const fh = smax - land + 2.0;
++        // lane 19 (owner, r5c review: 'the outer hole is not aligned with the inner one', 'an odd shape of a hole'): the 45 deg flare
++        // cone about the pin axis met the face -- tilted ~6 deg to the axis -- on a circle ~0.9 off the axis (toward the rear).
++        // Now the flare is ONE smooth loft: land circle (r SF_R, normal to the axis) -> a circle of radius SF_RO lying in the plane
++        // fitted to the uncut face at r SF_RO (24 rays, centred on the pin axis) -> a parallel circle SF_H3 above it. The rim
++        // therefore meets the face on a circle centred on the axis; the land stays a full flat ring normal to the axis.
++        var c0 = 0;  var gx = 0;  var gy = 0;  var nfp = 0;
++        for (var k = 0; k < 24; k += 1)
++        {
++            const a = k * PI / 12 * radian;
++            const hk = evRaycast(context, { "entities" : wing, "ray" : line((cw + ax * 40 + (up * cos(a) + vv * sin(a)) * SF_RO) * millimeter, -ax) });
++            if (size(hk) > 0) { const sh = 40 - hk[0].distance / millimeter;  c0 += sh;  gx += sh * cos(a);  gy += sh * sin(a);  nfp += 1; }
++        }
++        if (nfp < 24) throw regenError("Side Pad Wing X: spot-face rim off the face at the pin z " ~ z ~ " (" ~ nfp ~ "/24 rays)");
++        c0 = c0 / 24;  gx = gx / (12 * SF_RO);  gy = gy / (12 * SF_RO);  // plane s = c0 + gx X + gy Y (X along up, Y along vv)
++        const nf = normalize(ax - up * gx - vv * gy);
++        if (c0 - land < 0.2) throw regenError("Side Pad Wing X: spot-face plane below the land at the pin z " ~ z);
+         sfs = append(sfs, [cw, ax, land]);
+-        fCone(context, id + ("sf" ~ i), { "bottomCenter" : (cw + ax * land) * millimeter, "topCenter" : (cw + ax * (land + fh)) * millimeter, "bottomRadius" : SF_R * millimeter, "topRadius" : (SF_R + fh) * millimeter });
+-        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink; rim s " ~ r1(smin) ~ ".." ~ r1(smax) ~ "); ";
++        const c2 = cw + ax * c0;  const c3 = c2 + ax * (SF_H3 / dot(ax, nf));
++        const pr = [[cw + ax * land, ax, SF_R], [c2, nf, SF_RO], [c3, nf, SF_RO + SF_H3]];
++        var prof = [];
++        for (var j = 0; j < 3; j += 1)
++        {
++            const sj = newSketchOnPlane(context, id + ("sf" ~ i ~ "p" ~ j), { "sketchPlane" : plane(pr[j][0] * millimeter, pr[j][1], normalize(cross(pr[j][1], vector(0, 0, 1)))) });
++            skCircle(sj, "c", { "center" : vector(0, 0) * millimeter, "radius" : pr[j][2] * millimeter });
++            skSolve(sj);
++            prof = append(prof, qSketchRegion(id + ("sf" ~ i ~ "p" ~ j)));
++        }
++        opLoft(context, id + ("sf" ~ i), { "profileSubqueries" : prof, "bodyType" : ToolBodyType.SOLID });
++        for (var j = 0; j < 3; j += 1) opDeleteBodies(context, id + ("sf" ~ i ~ "d" ~ j), { "entities" : qCreatedBy(id + ("sf" ~ i ~ "p" ~ j), EntityType.BODY) });
++        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink; rim s " ~ r1(smin) ~ ".." ~ r1(smax) ~ "; face plane at r" ~ SF_RO ~ " s " ~ roundToPrecision(c0, 2) ~ " tilt " ~ r1(acos(dot(ax, nf)) / degree) ~ " deg); ";
+         // countersink cone (from the land)
+         const ca = cw + ax * (land - CSK_H);  const cb = cw + ax * (land + 0.5);
+         fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
+@@ -2681,7 +2708,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
+         opRevolve(context, id + ("h" ~ i), { "entities" : qSketchRegion(id + ("s" ~ i)), "axis" : line(cw * millimeter, ax), "angleForward" : 2 * PI * radian });
+         opDeleteBodies(context, id + ("sd" ~ i), { "entities" : qCreatedBy(id + ("s" ~ i), EntityType.BODY) });
+         // F2b: teardrop roof on the bore (prints upright, no flat ceiling)
+-        tdHole(context, id + ("td" ~ i), cw + ax * x0, cw + ax * (so + 0.5), rh, vector(0, 0, 1));   // from inside the socket: no end cap in the bore
++        tdHole(context, id + ("td" ~ i), cw + ax * x0, cw + ax * (land - CSK_H), rh, vector(0, 0, 1));   // from inside the socket: no end cap in the bore; lane 19: ends at the countersink's bottom (it ran out through the cone: a point at 12 o'clock)
+         if (!SF_ON) opDeleteBodies(context, id + ("sfd" ~ i), { "entities" : solids(context, id + ("sf" ~ i)) });
+         tools = concatenateArrays([tools, [solids(context, id + ("k" ~ i)), solids(context, id + ("sf" ~ i)), solids(context, id + ("h" ~ i)), solids(context, id + ("td" ~ i) + "ex")]]);
+     }
