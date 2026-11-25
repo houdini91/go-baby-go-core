@@ -1,0 +1,18 @@
+B_stop 7.08: button point usable if d'(latched) >= 9.63; bolt reachable t' >= -60.0 (slot) / -14 (hidden window), d' 12.9..18.0
+z 230.0: face ( -42.0,  7.0)-( -19.6, 24.1) len 28.2; shadow max t' at usable d'   -8.5; overlap with the bolt via its slot  82.2 mm2, via a hidden window to the throat  82.2 mm2 (t' -32.4..-11.0, d' 12.9..18.0)
+z 232.0: face ( -42.0,  7.0)-( -19.6, 24.1) len 28.2; shadow max t' at usable d'   -8.5; overlap with the bolt via its slot  52.3 mm2, via a hidden window to the throat  52.3 mm2 (t' -32.3..-11.0, d' 12.9..18.0)
+z 234.0: face ( -42.0,  7.0)-( -19.6, 24.1) len 28.2; shadow max t' at usable d'   -8.5; overlap with the bolt via its slot  37.8 mm2, via a hidden window to the throat  37.8 mm2 (t' -22.0..-11.0, d' 12.9..18.0)
+z 236.0: face ( -42.0,  7.0)-( -19.6, 24.1) len 28.2; shadow max t' at usable d'  -34.1; overlap with the bolt via its slot   0.0 mm2, via a hidden window to the throat   0.0 mm2
+z 238.0: face ( -42.0,  6.9)-( -19.6, 24.1) len 28.3; shadow max t' at usable d'  -34.6; overlap with the bolt via its slot   0.0 mm2, via a hidden window to the throat   0.0 mm2
+z 240.0: face ( -42.0,  6.9)-( -19.6, 24.1) len 28.3; shadow max t' at usable d'   -8.5; overlap with the bolt via its slot  28.8 mm2, via a hidden window to the throat  28.8 mm2 (t' -20.3..-11.0, d' 12.9..18.0)
+z 242.0: face ( -42.0,  6.9)-( -19.5, 24.1) len 28.3; shadow max t' at usable d'   -8.5; overlap with the bolt via its slot  28.8 mm2, via a hidden window to the throat  28.8 mm2 (t' -20.3..-11.0, d' 12.9..18.0)
+z 244.0: face ( -42.0,  6.9)-( -19.5, 24.1) len 28.3; shadow max t' at usable d'   -8.5; overlap with the bolt via its slot  28.9 mm2, via a hidden window to the throat  28.9 mm2 (t' -20.3..-11.0, d' 12.9..18.0)
+z 246.0: face ( -42.0,  6.9)-( -19.5, 24.1) len 28.3; shadow max t' at usable d'   -8.5; overlap with the bolt via its slot  28.9 mm2, via a hidden window to the throat  28.9 mm2 (t' -20.3..-11.0, d' 12.9..18.0)
+z 248.0: face ( -42.0,  6.9)-( -19.5, 24.1) len 28.3; shadow max t' at usable d'   -8.5; overlap with the bolt via its slot  29.0 mm2, via a hidden window to the throat  29.0 mm2 (t' -20.3..-11.0, d' 12.9..18.0)
+z 250.0: face ( -42.0,  6.9)-( -19.5, 24.1) len 28.3; shadow max t' at usable d'   -8.4; overlap with the bolt via its slot  29.1 mm2, via a hidden window to the throat  29.1 mm2 (t' -20.3..-10.9, d' 12.9..18.0)
+z 252.0: face ( -42.0,  6.9)-( -19.5, 24.1) len 28.4; shadow max t' at usable d'   -8.4; overlap with the bolt via its slot  31.6 mm2, via a hidden window to the throat  31.6 mm2 (t' -20.8..-10.9, d' 12.9..18.0)
+z 254.0: face ( -41.7,  7.1)-( -19.5, 24.1) len 28.0; shadow max t' at usable d'   -8.4; overlap with the bolt via its slot  38.1 mm2, via a hidden window to the throat  38.1 mm2 (t' -22.0..-10.9, d' 12.9..18.0)
+z 256.0: face ( -41.2,  7.6)-( -19.5, 24.1) len 27.3; shadow max t' at usable d'   -8.4; overlap with the bolt via its slot  52.6 mm2, via a hidden window to the throat  52.6 mm2 (t' -32.2..-10.9, d' 12.9..18.0)
+z 258.0: face ( -40.6,  8.0)-( -19.5, 24.1) len 26.6; shadow max t' at usable d'   -8.4; overlap with the bolt via its slot  82.2 mm2, via a hidden window to the throat  82.2 mm2 (t' -32.3..-10.9, d' 12.9..18.0)
+z 260.0: face ( -40.0,  8.4)-( -19.5, 24.1) len 25.9; shadow max t' at usable d'   -8.4; overlap with the bolt via its slot  82.2 mm2, via a hidden window to the throat  82.2 mm2 (t' -32.3..-10.9, d' 12.9..18.0)
+EXIT=0

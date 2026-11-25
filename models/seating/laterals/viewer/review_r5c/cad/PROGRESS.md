@@ -1548,3 +1548,63 @@ bigger bolt + pocket skin >= 2.5 every direction, then wobble, safety meshes, pr
 - PHASE 2: BLOCKED: Onshape signed out (see above), and Phase 1 stopped -> no FS changes written; the lane-19 pin-hole patch is still
   only a patch (cad/l19/fs_l19_pinholes.patch). FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY 977cbd15).
   Generated, not committed: l22/left_wing_grown_E8.stl (7.5 MB; regenerate with l22/bulge_grow.py 2.82).
+
+## Session 24 (CAD lane 23) 2026-11-25 -- Concept A E8, option (b): no link part, a bar/ramp on the button drives the bolt through one sliding angled contact
+Lane 23 started (base ebb33a9). Brief: lead message (lane 23) + lane20_brief.md + lane21_brief.md. Parts: button (+ bar/ramp) + bolt + one
+spring. Phase 1 = 3D fit search with control, press / 50 N stop / held-by-shape / spring / captive / return; then pinch, R1.5, print, coupon.
+Fallback (a) stacked 3D rocker. Phase 2 = Onshape sign-in check, else BLOCKED route (FS changes in git, unpushed).
+- started; progress section written first.
+- (b) RESULT 1, return force (l23/cam.py, one sliding contact, Coulomb mu at contact + bolt channel + button guide): with the spring on
+  the bolt (lane 22's (b)) the latched preload is <= 0.885 N (L0 >= 6.35 + 8.9 = 15.25 for 1 mm to solid), and the return factor
+  R/Fs peaks at ~1.06 at mu 0.3 for ANY contact angle (r 2-3; press self-locks there at mu 0.3 from r ~1.75) -> return <= 0.94 N
+  < 1.5 target. Physics bound: one spring type, spring on the bolt, cannot pass. Spring on the BUTTON (B ~7.1, r 1.26, preload 3.0 N)
+  passes press/return but needs a two-sided cam.
+- (b) RESULT 2, ASSEMBLY (l23/shadow.py -> shadow.log; control shadow_ctl.log): a one-piece button+bar can only be inserted along
+  U through its flat-face opening, so it lies in the face's U-shadow; the bolt enters only through its slot (t' >= -2.15, d' 12.9..18
+  latched). Whole-face shadow, every z 230-260: max reach t' -8.4 at usable d'; overlap with the bolt 0.0 mm2 at every z; with a
+  hidden assembly window cut forward to the throat: 5.7-6.3 mm2 (t' -14..-11, d' 12.9..16.9) vs >= 5.4 mm of contact slide needed.
+  Control (bolt region over the whole head): 28-82 mm2 at every z (instrument sees overlaps). => (b) cannot be assembled.
+- (a) stacked 3D rocker search running (l23/rocker3d.py P1|P2, CONTROL=1): plunger into the shadow, z-stacked arms, rocker through the
+  bolt slot. Instrument faults fixed before reading: room collapsed at z 236 (deleted release-shaft tunnel split the section) -> room
+  levels 231/244/252/258; 2D cross crash in the control.
+- (a) stacked rocker (l23/rocker3d.py; py = viewer .venv 3.12.3, shapely 2.2; 8cb5 export; room = filled carrier outline at z 231/244/252/
+  258 minus 1.2; forces calibrated to l21/link_press.py's rocker model). Results at base ebb33a9 + this lane's scripts:
+  | run | layouts | pass force targets | collision-free + assembly-ok | log |
+  |---|---|---|---|---|
+  | P1 real (spring on the bolt) | 186200 | 0 | 0 | rocker3d_P1.log |
+  | P1 CONTROL (unlimited room) | 220500 | 0 | 0 | rocker3d_ctl_P1.log -> the return/press bound (same physics as (b)): no rocker passes with the spring on the bolt |
+  | P2 real, 2 mm grid (spring on the button) | 39200 | 10464 | 0 | rocker3d_P2_s2.log |
+  | P2 CONTROL, 2 mm grid | 220500 | 58860 | 0 | rocker3d_ctl_P2.log |
+  CONTROL STATUS: NOT PROVEN. Instrument faults found by the control (fixed, in order): Ø4 trunnion on a 4.5 stub rejected every
+  P2 layout -> two Ø6 trunnions, stub 2 (hub R 4.5); tip R 1.5 < arm half-width 3.5 -> full-round ends (RHO 3.5; did NOT change the
+  control); 'plunger x rocker' 0.3 on every control row = the arm body tangent to the face at the rolling contact -> contact
+  neighbourhood 2 mm excluded (THE one fix the lead allowed). After it the control still finds 0: every row now shows
+  'plunger x rocker' 6.43 = my plunger model (a fixed 40 mm strip along -U behind the contact) runs through the rocker's own hub.
+  That is a remaining instrument fault, not a finding. Stopped there (lead). => (a) is UNDETERMINED; the real-room zeros are not evidence.
+  Best real P2 near-miss (rocker3d_P2_s2.log, pre-fix instrument; the 0.3 term is the fault above): pivot t' -12, d' 11, L1 5, L2 8,
+  sweep 68 deg, button 4.66 mm, press 11.4 N (mu 0.2 and 0.3), return 5.5 N, jam 3.4 MPa (all force targets PASS) but: rocker outside
+  the room 2.2, tip 2 short of the bolt 4.2, window floor 1.8 short of 1.5 mm skin, rocker 1.6 too long to turn in the plug after
+  insertion through the bolt slot, plunger face 1.0 outside the face shadow. Same in the full-grid run before the RHO change
+  (rocker3d_P2.log: pivot t' -11, d' 11: outside room 2.3, tip 2 short 3.2, turn 1.6).
+
+## HANDOFF (session 24 end, lane 23) -- read this first
+STATE: Phase 1 STOPPED (brief: neither (b) nor (a) fits/proven). No CAD, no FS changes, Phase 2 not started (lead: decision goes
+to the owner). Onshape not touched; FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY 977cbd15). The l19
+pin-hole patch is still only a patch.
+(b) no-link direct drive (button bar/ramp -> bolt), two independent blockers, both with numbers + controls:
+  1. RETURN >= 1.5 N @ mu 0.3 is impossible with the spring on the bolt (lane 22's (b)): preload <= 0.885 N, best return factor
+     1.06 -> <= 0.94 N for any contact angle (l23/cam.py). Moving the spring onto the button (r 1.26, B 7.1, preload 3.0 N) passes
+     press ~10.9 N / return ~3 N but needs a two-sided cam.
+  2. ASSEMBLY: a one-piece button+bar entering through the flat face lives in the face's U-shadow (reach t' <= -8.4 at usable
+     heights); the bolt enters through its slot (t' >= -2.15): overlap 0.0 mm2 at every z 230-260 (control 28-82 mm2). Only with a
+     hidden window cut in the plug's parent-side wall to the throat is there a 3 x 4 mm zone (t' -14..-11, d' 12.9..16.9), smaller
+     than the >= 5.4 mm contact slide. Section: l23/sec_shadow_8cb5.png.
+(a) stacked rocker: UNDETERMINED (control not proven, see above). Force side is fine with the spring on the button (P2); the
+  geometry near-misses are 2-4 mm each.
+OPTIONS for the owner/lead (not chosen): (i) 2-piece button (cap from the face + bar dropped in through a hidden window in the plug's
+  parent-side wall, snapped together inside) with the spring on the button -> 4 parts; (ii) rocker with the spring on the button,
+  after fixing the plunger model (plunger = its actual swept body, not a fixed 40 mm strip) and re-running the control; (iii) lane
+  20's D1: button on a second facet pressing along -d' (no link).
+Files: l23/cam.py, shadow.py (+ .log, _ctl.log), rocker3d.py (+ rocker3d_*.log), _secz.py, secz_8cb5.png, _sec_shadow.py,
+  sec_shadow_8cb5.png. Instrument version per log: rocker3d_P1 / _ctl_P1 / _P2_s2 = RHO 3.5, BEFORE the contact-exclusion fix;
+  rocker3d_ctl_P2 = AFTER it (current rocker3d.py); rocker3d_P2.log = killed (EXIT=143).
