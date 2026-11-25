@@ -1956,3 +1956,44 @@ NEXT (lead's looks request, 2026-11-25, NOT started):
  (3) lines: one facet blend = drop the opening rim to the cap gap only (rim round inside the gap), keep the crease R8 as the one blend.
 OTHER OPEN: button z-low snap hook 0.75 below the base (print support); cap perimeter R1 < 1.5; 8 sharp latch-opening edges; carrier
 'no crease edge' on one carrier per side; kit_sharp carrier flags UNDETERMINED; L-LO arm rest 9.1; latch ladders not in the coupon.
+
+## Session 29 (CAD lane 29) 2026-11-25 -- looks (hide the web slots, fewer lines), R1.5 safety (cap edge, latch-opening edges, mesh flags, 'no crease edge'), flat-printing button, coupon ladders, L-LO arm rest
+Lane 29 started (base d5dd302, lane 28 HANDOFF). Brief: lane 29 (lead message, items 1-5) + lane25/20/21 briefs + Session 28 HANDOFF.
+Files: cad/l29/ (+ the FS, checks, docs). Scratch: <scratchpad>/l29/. Onshape: SCRATCH lane29 FS + PS (to be made, deleted at the end).
+- started; progress section written first.
+- ONSHAPE (REST from a plain /api tab, loopback 127.0.0.1:4429 = <scratchpad>/l29/srv29.py): signed in (doc OWNER); no credentials typed.
+  Scratch: SFS 4522a69e4d8c293e39f20b1b SPS 23c5aae57da5c17dd6f34faf (REST copies of FS1 / PS1).
+- LOOKS, what shows (l29/render_close.py: orthographic close-ups with Onshape-style edge lines; before_standing / before_facet from
+  l28/stl_ps1b): the facet strip between the cap's rear edge (t' -15) and the wing shows the 3 web-slot mouths + 2 rib fronts. The
+  wing's mouth edge is ROUNDED (l29/mouth_probe.py on ps1b: wall inner face d' 19.85 from t' -11.9; d' 20.2 at -12.7; front face
+  -13.85 at d' 22-23), so the plug face is visible back to t' ~ -11.9 along the facet normal, not just to -14.27.
+- PLUG STRENGTH for hiding them under a cap PLATE (l29/plug_strength.py = l28's model + case 'lowrib': web slots full depth + ribs topped
+  at RIBTOP under the plate; CUT = section t'; py = ~/go-baby-go-core/.../.venv/bin/python 3.12.3 (shapely)):
+  | section | plug x fuse (min over 12 cases) |
+  |---|---|
+  | control: l28 'ribs' at -13.27 / 'full' at -13.27 | 2.16 / 1.92 (= lane 28's numbers) |
+  | ribs topped 8.4 (plate 2.0), slot floor 3.7: t' -14.5 / -13.27 / -12.5 / -11.8 | 2.01 / 2.00 / 1.99 / 1.98 FAIL |
+  | ribs topped 8.9 (plate 1.5), slot floor 3.7, t' -13.27 | 2.00 |
+  | ribs topped 8.4 + web-slot floor 4.7: t' -13.27 / -11.8 | 2.02 / 2.01 |
+  | ribs topped 8.4 + web-slot floor 5.3: t' -13.27 / -11.8 | 2.04 / 2.02 PASS (chosen; thin, like lane 28's tip zone 2.02) |
+  CHOSEN: cap plate t' -15 -> -12.0 (CAP_T1), 2.0 thick, top = the facet; ribs under it topped at d' 8.4 (t' -14.7..-11.75); web-slot
+  floor 3.7 -> 5.3 in the rib zone, webs' bottom 12.9 -> 14.4 (they only carry the press to the tip block).
+- PRINT (item 3) reasoning, recorded because the obvious fixes do not work: a hook that sticks out past the print face cannot print
+  flat; a hook kept inside the slide plane needs a carrier ledge above it inside the button's swept prism, which the cap sweeps
+  through over the 8.9 stroke (stroke 8.9 > the room under the cap: ledge >= hook top 10.6 vs cap bottom pressed 8.6); an internal
+  catch fails the same way (pocket top >= hook + 8.9 leaves a 0.7 cap); front/rear t' arms are too short (button depth 4.9-6.6 there).
+  The only geometric way out: a JOG -- the arm inset 0.75 so the hook tip is flush with the print face, and the well wall bulges in
+  0.75 over the arm's t' range (a rib of the thick wall, R1.5-able). On the LOW side the jog rib would block the tell strip's
+  insertion path (tell recess t' -26.6..-15.4 in the low wall), so: the jog is on the z-HIGH side and the button prints z-high face
+  DOWN (the low hook then points up in the print; the spring-bore teardrop flipped to -z). Bridges: the jog face 3.6 (t') and the arm
+  hook-pad -> root ~7 (d'), both <= 11.
+- R1.5 MESH FLAGS (item 2c): l17/kit_sharp.py --scene --reachonly --detail on the L-L-LO carrier: ps1b 111 reachable features 1598 mm
+  (l29/kitsharp_reach_ps1b.log) vs the LANE 17 export 8cb5 105 features 1302 mm (kitsharp_reach_8cb5.log) = the same order of size,
+  and the biggest groups sit at the same place (collar nose t' -39..-42 at the |x| face). l29/sharp_clusters.py (only breaks >= 20
+  deg = no round at all, clustered 3 mm, + the share of SLIVER facets < 0.3 mm high on the edge): ps1b 221 edges / 554 mm in 42
+  clusters, the large ones 58-100 % sliver facets = tessellation artefacts at fillet run-outs (the B-rep re-check in the FS finds no
+  convex edge >= 10 deg in the collar box other than the 8 latch-opening edges); 8cb5: 125 edges / 409 mm, same kind. Non-sliver ones:
+  (a) a 90 deg loop L 17.2 (Ø5.5 rim) at xyz (117-123, 40-43, 180-186) = the TENON end inside the depth piece's socket (depth piece
+  box x 91.9-127.8): the probe sphere fits in the enclosed cavity -> a false 'reachable' (no path from outside); present in 8cb5 too;
+  (b) single long 20-23 deg edges at S d' -2.1 t' -23.2 z 264 / 282 (8cb5: z 250 / 271) = a coarse chord across the collar loft's
+  smooth child-side face (no B-rep edge there). Real ones: the cap perimeter (R1, button) and the 8 latch-opening edges -> fixed below.

@@ -1,0 +1,21 @@
+DC  u0 | L | min gap | arm x max | end x, y
+ 9.4  8.0 |  57.4 |   8.54 |  162.3 | 128.4, 35.0
+ 9.4 12.0 |  57.4 |   9.08 |  162.2 | 128.4, 35.0
+ 9.4 16.0 | drop > remaining length
+ 9.4 20.0 | drop > remaining length
+ 9.4 24.0 | drop > remaining length
+10.5  8.0 |  58.3 |   8.95 |  163.2 | 129.0, 35.0
+10.5 12.0 |  58.3 |   9.48 |  163.2 | 129.0, 35.0
+10.5 16.0 | drop > remaining length
+10.5 20.0 | drop > remaining length
+10.5 24.0 | drop > remaining length
+11.5  8.0 |  59.2 |   9.34 |  164.1 | 129.5, 35.0
+11.5 12.0 |  59.2 |   9.86 |  164.1 | 129.5, 35.0
+11.5 16.0 | drop > remaining length
+11.5 20.0 | drop > remaining length
+11.5 24.0 | drop > remaining length
+ARM_H scan (DC 11.5, u0 12): section height -> min gap
+  ARM_H 31.0: min   9.86
+  ARM_H 28.0: min  10.08
+  ARM_H 25.0: min  10.37
+  ARM_H 22.0: min  10.71
