@@ -4,6 +4,17 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 17 (2026-11-25, scratch-verified FS = git lane 17 HEAD; FS1 / Part Studio 1: see the ASSEMBLY READY line in PROGRESS)
+Built (scratch fs17c/fs17d, then FS1): kit D1 re-check (FS kitAudit on every kit body + every carrier, a carrier collar-zone re-check
+that WARNS, negative control 12/12), button-opening rim + pad back rim R1.5, DIN 7991 pad screw, tell sleeve under the lip (head-on
+orange latched 6.30 -> 0.00 mm2), LOW arms run level 8 mm before the drop (arm rest: L-LO 7.6 -> 9.1, S-LO 11.7 -> 12+), ARMREST
+check (every carrier x D0-D3 x 5 tilts x 2 pad screws over the connect motion). Docs: BOM (spring rate, ~1 m rod + spares, DIN 7991
+pad screw, static-pin note), PRINT_GUIDE (assembly order).
+NOT built (for the lead / owner): P2 collar pinch (option study: a 12 mm neck re-layout or a different connect motion; the
+hands-clear line stays); L-LO arm-rest 12 (needs the arm outboard of |x| 165 or a new arm route); release shaft / arm at 50 N
+(Ø5 shaft = mechanism change); D5 wall 4.36 (the original cheek slit is outboard); E2 D0 at 8 / 15 deg (0.30 / 0.00, depth
+pieces not changed per brief); forward corner 300 N: wing dents at 298 N; 60 C derating.
+
 ## Status at lane 16 (2026-11-25, Part Studio 1 mv 54c8aeacd9e8abd51aaf76ca, FS git = lane 16 HEAD)
 Lane 16 built (scratch-verified, then FS1): D1 rounding bug fixed (tooth fronts now R1.5+, re-check + negative control), side teeth
 13 high (z 275-288; per-tooth load), pin-cap stem 5.0 -> 3.0, E2 D0 (tenon 15 -> 13, pad nut pocket 4.6): margin 2.05.
@@ -60,6 +71,9 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [x] A7 Pull-out is carried plastic-on-plastic by the two side teeth on the socket walls (they replaced the inverted ceiling tooth and the beak; lead's decision 2026-11-22). The steel catch only stops the rotate-back.  
   **PASS (wording updated)** -- pull-out is carried plastic-on-plastic by the TWO SIDE TEETH on the socket walls (they replaced the ceiling tooth / beak; xs_strength.py: teeth 3.29-3.33 x the 348 N fuse); the steel catch only stops the rotate-back.
   Lane 15: teeth unchanged (B3 table: 3.25 x fuse as built).
+  **Lane 17 (wording, review 9):** the catch is **PETG** (printed, BOM GBG-SP-CT-r5c), not steel: read "the PETG catch only stops
+  the rotate-back". Teeth per the reviewer's per-tooth method on the lane-16 geometry (cad/l17/dirs17.py, one tooth carries the
+  whole hook load in the corner case): lateral corner 1.99 x fuse (lane 16's xb16 method, share 0.94: 2.12) -> at the 2.0 bar.
 - [x] A8 Swept insertion check: the plug posed along its whole path (straight push + 15° cam turn) has 0 overlap with the wing at every pose.  
   **PASS** -- carrier (with the lane-13 bands) swept over 91 FS poses (straight push sh 60->12, push+rotate, pure rotation) x wing: max 0.029 mm3 = the 0.025 seated residue (cad/l13/final_bands_70b4.log); bands grown 0.15: <= 1e-5 mm3. Lane 15 re-run on the ca99 export (the as-built carrier
   with its bands x the 46-deg-roof wing, 109 poses): max 0.0285 mm3 at the seated pose (cad/l15/release_roof_ca99.log).
@@ -118,6 +132,28 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   edge, or a longer button stroke / lift ~5. Teeth: equal split said 3.25 x, per tooth 1.88 x (one tooth carries 0.86-0.94 of the
   pair); lane 16 teeth z 275-288 (13 high): 2.12 x corner, 3.06 x lean (PASS); plug sections not re-measured after the taller
   recess (UNDETERMINED, was 1.46).
+  **Lane 17 (mech review 3/4/5/6, ESTIMATES):** cad/l17/dirs17.py (xb contact model, lane-16 teeth z 275-288, catch 11 x 1.6,
+  plug t' 4 section re-measured after the taller tooth recess: 826 -> 799 mm2, Iz 410457 -> 404595, cad/l17/b3_measure_54c8.log),
+  300 N, mu 0.2 (0.1 / 0.3 within 1 %: dirs17_mu0.1.log, _mu0.3.log):
+  | 300 N at the pad, corner case (lean) | teeth x fuse (one tooth) | catch x fuse | plug N (x first) | wing dent N | first gives |
+  |---|---|---|---|---|---|
+  | lateral +x | 1.99 (2.83) | 2.77 (5.75) | 501 (1.44) | 352 (462) | tenon fuse 348 (wing dent 462) |
+  | forward -y | 1.56 (2.20) | 2.12 (4.57) | 687 (2.31) | **298** (373) | **wing dent 298** (373) |
+  | up +z | 31 (50) | 31 (3.9) | 1002 (2.88) | 708 (1335) | tenon fuse 348 (arm 570) |
+  | down -z | 4.9 (9.9) | 15 (77) | 1228 (3.53) | 1555 (2335) | tenon fuse 348 (arm 570) |
+  | back +y | 1.98 (3.02) | 13.6 (9.5) | 963 (2.77) | 1039 (1402) | tenon fuse 348 (arm 570) |
+  The fuse (348 N) and the arm factors are lateral-load numbers; for the other directions they are not validated (review 3).
+  **Forward corner: the wing notch dents at 298 N (< 300) and first** -- FAIL for the forward pull (and T1's >= 600 N pull-out).
+  **60 C:** PETG margins fall ~3x, the carbon fuse does not (r5 strength.md:55): lateral corner wing dent ~117 N, forward ~100 N,
+  teeth ~0.66 x, catch ~0.92 x the fuse -> in a hot car the wing gives before the fuse. Note in PRINT_GUIDE / owner.
+  **Tenon 13 in its sleeve** (cad/l17/release_tenon.py): 300 N forward / vertical at the pad face -> bearing couple over 13 mm:
+  10-15 MPa (D0) ... 18-27 MPa (D3) vs PETG ~50 MPa compressive: ~2-5 x (the pins carry part of it; ESTIMATE).
+  **Release shaft key / arm root at a 50 N thumb (stall: catch jammed by a leaning child, review 5):** key tau 68 MPa (0.32 x the 22
+  MPa interlayer allowable), arm root 69 MPa (0.65 x 45) -- FAIL; at 17.9 N 24 / 25 MPa (0.90 / 1.82 x). End of stroke: the button
+  bottoms on its flange pocket floor at 3.5 (cad/l17/checks_scr17c.out captive: button^car 0.006 at full press) while the catch
+  still has 3.66 of free lift (catch top to its pocket roof): a forced press past full stroke loads the collar, not the shaft (hard
+  stop present). The stall case (before full stroke) still loads the shaft: Ø5 shaft + wider arm root = mechanism change, OPEN.
+  **Rear wall behind the catch (review 4):** not changed (hands off the catch pocket).
 - [ ] B4 Arm-tube fallback (only if the load test needs it): optional, inserted post-print through a slot, crush-rib retained, can't escape, no open unfinished hole. Not modelled now; a note in the docs.  
   **OPEN** -- note only, not modelled (as planned).
 
@@ -126,6 +162,12 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [x] C1 The r5b button B: 12 x 24 stadium, square push, thumb scoop, chair colour, orange ring only when NOT latched, flush = latched. It sits flush in the collar's flat parent face (one clean face), on the collar pod (t' -27.5, z 244), parent side.  
   **PASS** -- button B (r5b 12 x 24 stadium, square push, scoop, orange ring only when unlatched) sits FLUSH in the collar's flat parent face: that face is ONE region, 1478 mm2, x max 164.50 (cad/l13/parentface_1062.log); captive on the release arm (pull-off 59 / 50 N, cad/l11/pulloff_jaw.log). Pod at t' -27.5, z 244.
   Lane 15 (ca99): parent face 1 region, 1478 mm2, x max 164.50 (cad/l15/parentface_ca99.log).
+  **Lane 17 (review 6, tell):** button rendered in CHAIR colour, sleeve orange (cad/l17/tell.py): on 54c8 head-on showed 6.30 mm2
+  of orange when LATCHED (the sleeve's top in the 0.3 gap round the cap). FS: sleeve +0.4 (ID 12.8 > the lip's 12.6), its top
+  now under the lip: head-on 0.00 latched (scratch fs17c, cad/l17/tell_scr17c.log); unlatched (sunk 3.36) 37.1 mm2 from 45 deg
+  rear/front-outboard, 18.7 from above-outboard; latched 45 deg 0.6-1.5. Head-on the state reads by the 3.36 step, not by colour.
+  The opening rim is now R1.5 (D1): parent face 1 region 1376 mm2 (was 1478), x max 164.50. Close-ups cad/l17/tell_{latched,
+  unlatched}_{headon,45}_*.png.
 - [x] C2 Press 8–12 N, insert ≤ 25 N (computed). Squeeze reaction surface opposite the thumb.  
   (lane 15: insert <= 25 N still not recomputed; it is coupon test 5c.T6.)
   **PASS (mu 0.2) + DEVIATION (mu 0.3)** -- press 11.0 N @ mu 0.2 (<= 12); 17.9 N @ mu 0.3 -> DEVIATION, mitigation dry PTFE on the ball, journals and catch faces (BOM + print guide), the coupon measures the real force. Contact 96-113 MPa (Hertz) -> a 0.2 mm flat, 11-16 um, then shakedown (cad/l12/press_ball.log). Insert <= 25 N: OPEN (not recomputed after lane 9).
@@ -157,6 +199,20 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   L-LO) is unchanged: only 'tenon end round' (hidden in the depth piece). CONFIRMED in Onshape with FS1 (mv 94c222af): both
   carrier tabs, all 8 carriers, message = only 'tenon end round' (S-HI collar R2 + arm root R2, L-HI collar R2.5 + arm root R1.5).
   Lane 15: the ROOF_ANG 46 roof keeps the section's ridge R2 (wing INFO); kit message unchanged.
+  **Lane 17 (kit side): re-check added, 2 real sharp edges found and FIXED.** FS kitAudit (every kit body of both sides and every
+  carrier of the CAR sets; counts in the kit INFO, the list in the variable gbgKitSharp): convex B-rep edges >= 10 deg and convex
+  rounds < R1.45 with point / normal / size. Reachability (cad/l17/kit_reach.py, a Ø5.5 probe touching each hit from outside, against
+  the fitted kit + chair): on the FS1 code two real hits per side -- the button opening's rim in the parent face (4 edges, 90 deg,
+  no round) and the pad shell's back rim (285 mm, 90 deg) -> both R1.5 (scratch fs17b: gone; cad/l17/kit_reach_scr17b.log). Left
+  as is (covered or hidden): the joint-screw countersink + the tenon nut slot under it (DIN 7991 head), the pad-screw hole rims
+  between pad and foot, two 0.1 mm2 corner patches of the collar round, the cap rims (flush in the 0.3 spot face). Not rounded:
+  ~230 edges per carrier reachable only with the kit OFF (plug internals: teeth recesses, catch window, bands) -- the plug is inside
+  the socket when fitted and handled by the adult when off (owner: say if the loose carrier counts as a toy).
+  Carrier collar-zone RE-CHECK (FS): after the collar round, any convex edge >= 10 deg left in the collar / pod / trim zone is a
+  WARNING with its location. Negative control: KIT_CONTROL skips the collar round -> the warning lists the 12 skipped edges, both
+  sides (cad/l17/kitsharp_scr17ctl3_info.txt), and kitAudit lists 12 of 12 (carrier 553 -> 561 edges,
+  kitsharp_scr17ctl2*.txt). A first control (one edge left out of the batch) was NOT a control: the batch fillet's tangent
+  propagation rounded it with its neighbours. Clean build (fs17c): no warning (kitsharp_scr17c_D0IN8_info.txt).
 - [ ] D2 No pinch points: check the finger gap at the mouth lip during the 15° turn and at the button/pod while pressing.  
   **Lane 16: NOT started (P2 OPEN).** cad/l16/pinch_map.py maps the closing zone: it is the whole collar ring round the mouth
   (~1266 mm2), so any collar that seats on the wing face closes through 5 mm; a fix is a collar / face redesign (owner look).
@@ -185,17 +241,32 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   Lane 15: unchanged.
 - [ ] D5 Wing walls around the socket measured (≥ 6 target; any thinner spot named with its value).  
   **DEVIATION** -- roof 5.74 at d 12.7 t -8 z 302.1 (< 6, the swept cavity top behind the mouth); inner 2.11-2.24 (session 5). Not re-measured after later wing changes; lane 15's 46-deg roof raises the apex by <= 0.19 (computed: a (1/cos 46 - 1/cos 45)), so the roof spot is ~5.55 (estimate, UNDETERMINED).
+  **Lane 17 (review 6, re-measured):** cad/l17/wall3.py (reviewer's method, rays along +d' from d' 11) on 54c8: the parent-side
+  socket wall above the tooth is **4.36** at t' -2 z 292 (4.4-5.0 over t' -4..4, z 289-297), cad/l17/wall3_54c8.log. Outboard of it
+  is NOT the bulge: it is the original wing's cheek slit (d' ~24.3, t' -2..11, z 288-298; cad/l17/secz_d5wall.png). Thickening to
+  6 needs the slit filled locally (a change to the chair's original cheek): NOT done, DEVIATION for the owner.
 - [x] D6 Kit |x| ≤ 165 in every setting; thumb room to the car wall (x > 160) noted.  
   **PASS** -- kit |x| max 164.50 on every carrier (cad/l13/carrierset_scr.log) and the review kit (parentface log); button crown <= 165.  
   Lane 15 (lead's decision 2, the HI nose 1.7 fuller toward the child side): within 3 mm in front of the wing face the HI
   collar's min d' is -5.12 (LO -5.19), the wing's child-side face is at -7.39 -> 2.2 mm outboard, like LO; nothing reaches the
   child-side zone; |x| 164.50 on all 8 (cad/l15/hi_nose_collar.log, hi_nose.log).
+  **Lane 17 (review 7): split.** D6a |x| <= 165: **PASS** (164.50, cad/l17/parentface_scr17c.log). D6b thumb room to the car's side
+  wall (>= 30 mm, r5 S6): **OPEN** -- measure in the car before printing (the button crown is at x 164.45, pressed along -x).
 - [x] D7 Pad top 25–50 mm below the armpit for H1–H6 (z 172–282, 22 mm steps, 2y P5 → 5y P95).  
   **PASS** -- lane 15, cad/l15/d7_heights.py (round 5 method, ranges.py / ROUND5_PLAN 3.4) on the AS-BUILT carriers: tenon z from
   the 4 carbon pins of each carrier (L-LO 183, S-LO 205, S-HI 249, L-HI 271, both sides equal); pad centre = tenon -/+ 11, checked
   on the review pad shell (centre - tenon = -11.05, height 79.9): H1..H6 = 172 / 194 / 216 / 238 / 260 / 282, pad tops 212..322,
   windows 237-262 ... 347-372, union 237-372 with no gaps (226.7-379.6 with the tilts); 2y P5 240 -> H1, 2y P50 268 -> H2,
   5y P50 330 -> H5, 5y P95 370 -> H6 (cad/l15/d7_heights.log).
+- [ ] D7b Pad-face-to-pad-face width vs chest breadth (review 4).  
+  **Lane 17 (measured, nothing changed):** cad/l17/pad_width.py / .log. r5c did NOT narrow it: the pad backs are the same as v1
+  (D0-D3 x 104/92/80/68) and r5/r5b (x 104 = D0 only); shell, wrap and cover identical. Gap at the chest centre (y 30) with
+  F20: D0 **153**, D1 129, D2 105, D3 81 (F5 +30, F10 +20, F30 -20; narrowest at the pad's front wrap edge: -10.3). Chest breadth at
+  the axilla 138 / 160 / 171 / 190 (2y P5 / 2y P50 / 5y P50 / 5y P95; Snyder et al. 1977 #64 via NIST AnthroKids, as tabulated in
+  research addons/laterals/chair_interfaces.md section 2). Fits (centre gap >= breadth): D0 F20 2y P5 only (+7.5/side); D0 F10 up
+  to 5y P50 (+0.5/side); D0 F5 up to 5y P50 (+6); nothing fits 5y P95 (D0 F5 -3.5/side); D1 only 2y P5 with F5/F10; D2 / D3
+  fit nobody. D0 kept (its E2 margins at 8 / 15 deg: see E2). **OPEN for the owner** (foam compression / a wider D(-1) / use
+  the wings themselves for the biggest children).
 - [x] D8 Kit-off look: the open mouth looks finished from every angle. There are no moving parts in the wing, so nothing pinches a finger.  
   **PASS (look)** -- kit-off shot cad/l13/review_kitoff_106226a5.jpg: open mouth finished, no moving parts in the wing.
   Lane 15: cad/l15/review_kitoff_ca99a695.jpg (unchanged outside). The connect motion itself has a closing gap at the collar (D2).
@@ -228,6 +299,11 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   (cad/l15/e2_depth.log). Cause: the r5b/r5c tenon is 15 long (r5: 13), so the tenon tip moved 2 mm toward the pad; at D0 the
   M5 nut pockets now reach the sleeve end. Options (lead): nut pocket 5.0 -> 4.2 deep + tenon 15 -> 13, or drop D0 (the review
   setting is D1). ROUND5_PLAN 5c.12. D2/D3 not measured (further from the tip than D1).
+  **Lane 17 (D0 at 8 / 15 deg measured, depth pieces NOT changed per the brief):** cad/l15/e2_depth.py on scratch exports of the
+  lane-17 code: D0 T8A wall in front of the tenon tip min **0.30** (31 of 600 rays < 2, at y 30-35 z 171-176 = the lower pad nut
+  pocket swung toward the tip by the tilt), T8B 0.33; D0 T15A **0.00** (24 of 576 < 2), T15B 0.01 (cad/l17/e2_D0T*_scr17.log;
+  top-out tilts are the z-mirror: the upper pocket). **FAIL at 8 and 15 deg** (bar >= 2; T0 2.05). Fix for the next lane: the
+  nut pockets' depth or position on tilted D0 feet (lane 16 only moved the T0 case).
 - [x] E3 Pad shell, ±11 pad-screw bosses, M5×10 pad screw from the child side into a pressed nut, dovetail snap stop (5b.4).  
   **PASS** -- pad shell, +-11 bosses, pad screw, snap stop carried over (export; interfere: pad stack contacts only).
   Lane 15: unchanged.
@@ -329,6 +405,9 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
   M5x10 + nut (STOCK); carbon Ø2 x 22, 4 per carrier (BOUGHT rod); high-Tg epoxy (BOUGHT unless in stock); dry PTFE spray (BOUGHT);
   coupon + gauge listed. Bought vs stock flagged per line; the owner's cart was NOT read by this lane (check it before adding).
   Lane 15: unchanged; the PTFE line is the print guide's.
+  **Lane 17 (review 9/7):** spring rate k 1.18 N/mm +-10 % (6.9 coils, music wire, closed + ground ends; check T12); carbon rod
+  ~1 m (32 pins + 8 spares = 880 mm), spare fuse pins listed; pad screw now M5 x 12 DIN 7991 countersunk (owner rule; = the tenon
+  screw; FS countersink in the pad; confirm the stock count); static pins + button note; pins / caps bag note.
 - [x] F5 Rod cutting gauge updated for every carbon length; STL + PNG regenerated.  
   **PASS** -- lane 14: models/seating/headrest/generator/rod_cutting_gauge.py SIDEPAD_PIN2_L 29 -> 22 (the only side-pad carbon,
   FS PIN_L), base STL + PNG regenerated (headrest/stl/tools/rod_cutting_gauge_base.stl, headrest/review/rod_cutting_gauge.png; slot
