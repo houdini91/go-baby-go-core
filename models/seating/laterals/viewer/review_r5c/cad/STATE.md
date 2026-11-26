@@ -29,6 +29,6 @@ Scratch FS 'SCRATCH lane32 FS' e ca56901159a29ff8a4ecb2d6 = git FS (compiles, no
 
 ## Pitfalls
 - Raw XSRF cookie; update can't re-point a feature to another FS (delete + re-add).
-- Calls over 45 s: use bg + the loopback sink. Helpers: <scratchpad>/l32/serve/helpers.js (srv32.py :4432, stopped).
+- Calls over 45 s: use bg + the loopback sink. Helpers: <scratchpad>/l32/serve/helpers.js.
 - Stop on any 429.
 - Run the plug sweep with the core venv (shapely).
