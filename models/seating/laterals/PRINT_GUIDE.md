@@ -15,6 +15,7 @@ orientation below in the slicer. Overhang audit: `cad/l29/print_audit.py` (logs 
 | BT button (cap + skirt + 3 webs + tip block with the foot pocket + 2 snap arms) | **z-HIGH face down** (the long side WITH the shallow 0.75 jog on the bed) | none | lane 32: the cap no longer runs on as a plate over the web slots (it closed on a finger under the wing lip); the spring bore ends in a 1.2 mm GRIP that holds the spring's end coil |
 | BL bolt (8 x 27, 30 deg lead-in, foot) | **z up** | none | spring bore teardrop + end-coil grip at its top |
 | TS tell strip | flat, its d' face on the bed | none | **orange PETG**. Lane 32: it SNAPS into its recess (a bump on each end) |
+| TF tell flag (lane 33) | flat, its -t' face on the bed (stem + head lie flat) | none | **orange PETG**. The standing-view tell: its foot snaps into a socket in the button's z-high face (2 detent bumps) |
 | PC pin cap (0 or 2) | flat outer face on the bed (cone up) | none | only when the static pins are not used |
 | DP depth piece | joint end down | as r5b, on the hidden side | the review setting is D1; do not print **D0** until ROUND5_PLAN 5c.12 is settled |
 | PD pad shell | child side down | tree supports on the child side only | pad screw M5 x 12 DIN 7991 in a countersink |
@@ -41,7 +42,10 @@ press is above 12 N (lane 32 model with the stock spring and bore drag: press 7.
    one pair: the button follows the bolt both ways.
 7. Drop the pair in from the parent side: the bolt's spring over its guide post, the button's spring over its guide pin on the boss,
    the webs between the ribs, the cap into the well; push until the two snap arms click under their ledges.
-8. Check: press the button (bolt goes in, orange shows), let go (orange hidden). Kit OFF the cap stands about 0.5 proud of the
+7b. Lane 33, tell flag: press the button down about 3 mm and hold it; drop the orange flag in through the small window on the TOP
+   of the collar, foot first, and push its foot into the socket in the button until it clicks (2 bumps). Let go: the flag slides
+   under the collar top and the window shows no orange.
+8. Check: press the button (bolt goes in, orange shows in the well AND in the collar-top window), let go (orange hidden in both). Kit OFF the cap stands about 0.5 proud of the
    facet: that is right (lane 32: on the chair the bolt's top lands on the pocket floor and the cap sits flush; the snap arms then
    only keep the pair in when the kit is off).
 9. Depth piece onto the tenon, M5 x 12 countersunk. The two M5 nuts into the foot's pockets; slide the pad's rail into a groove
@@ -58,7 +62,11 @@ press is above 12 N (lane 32 model with the stock spring and bore drag: press 7.
 **Release:** press the button fully (orange shows), pull the kit straight out.
 - **With the static pins fitted the kit does NOT release, even though the button sinks and shows orange.** Orange then means
   "the latch is open", not "the kit is free": take both pins out first. Never pull hard against the pins.
-- Spare pins / caps: see BOM (stowage, lane 32 open item). Never leave them loose near the child (small parts).
+- Spare caps (lane 33): park them in the pockets in the depth piece's tenon socket floor (cone first, press until the stem's
+  rib grips) BEFORE fitting the depth piece onto the tenon; the tenon then covers them. Spare M5 x 20 pins + nuts: no pocket yet
+  (see ACCEPTANCE, lane 33 open item): keep them out of the child's reach. Never leave pins or caps loose near the child.
+- **Collar-top window (lane 33):** a standing parent can check the latch from above: any orange in the small window on the top
+  of the collar means the bolt is NOT home. A window that shows no orange even with the button pressed means the flag is missing.
 
 **Coupon tests (lane 32 additions in bold):**
 - C-PRESS: press force with the thumb at the cap's centre and at **both ends of the cap in t' AND in z** (dry, then PTFE); <= 12 N.
