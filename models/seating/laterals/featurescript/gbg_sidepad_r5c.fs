@@ -151,6 +151,14 @@ function shearS() returns Transform
     const l = leanV();
     return transform(matrix([[1, 0, l[0]], [0, 1, l[1]], [0, 0, 1]]), vector(-ZC * l[0], -ZC * l[1], 0) * millimeter);
 }
+// lane 35: lanes 32/33's detent spheres used fSphere with a Vector centre: fSphere's precondition wants a Query (MCP test: 'Precondition
+// failed (definition.center is Query)', 0 bodies), and inside the kit that broke the build at 'latch: tools' ('Execution error', only
+// Part 8..15 left). opSphere takes the Vector. The sphere is built AFTER the shear, centred on the sheared point (exact for a detent).
+function fSphereS(context is Context, id is Id, c is Vector, r is number)
+{
+    opSphere(context, id, { "center" : shearS() * (c * millimeter), "radius" : r * millimeter });
+    if (size(evaluateQuery(context, qCreatedBy(id, EntityType.BODY))) != 1) throw regenError("Side pad X: detent sphere not built");
+}
 function unshearS() returns Transform
 {
     const l = leanV();
@@ -1872,7 +1880,7 @@ const FLOOR = [[-29.25, 4.45], [-28.0, 4.27], [-27.0, 3.86], [-26.0, 2.60], [-25
 const SPR_B = [5.54, 0.30, 44.45, 0.061];  const SPR_ID = 4.93;  const SPR_BORE = 3.05;  const SPR_GRIP = [2.66, 1.2];   // grip: r (OD 5.54 -> 0.22 interference), length at the bore top
 const BGUIDE = [2.2, 8.0];                                       // lane 32: button-spring guide pin on the boss: r, top d' (pressed bore top 9.1)
 const BSPR = [3.4, 244.0, 23.73];   // lane 32: bore top 25.7 -> 23.73 (installed 21.37 -> 19.4: preload for the softer stock spring)
-//  const BPOST = [2.2, 9.7];      // bolt spring: t', z, bore top d' (seat = the channel floor); guide post r, top d'
+const BPOST = [2.2, 9.7];          // bolt spring guide post r, top d' (lane 35: restored; lane 32's BSPR edit had commented it out -> undefined at 'latch: carrier cuts')
 const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button spring: t', z, seat d', top (cap underside) d'
 // 2 snap arms at the skirt's z ends (lower / upper), hanging from under the cap: t' range, root d', bottom d', thickness (z), slot
 // behind (z), hook protrusion (z). They flex in z with the beam axis along d' = in the layer plane of the z-up print; the hook's
@@ -2088,9 +2096,10 @@ function latchX(context is Context, id is Id, body is Query) returns map
     }
     dtPrism(context, W + "ch", [[CH_FLOOR, RIB_T1], [CH_FLOOR, chT(CH_FLOOR)], [chFloor(BOLT[1] + CH_CLR), BOLT[1] + CH_CLR], [30.0, BOLT[1] + CH_CLR], [30.0, RIB_T1]], BOLT[4] - CH_CLR, BOLT[5] + CH_CLR);   // lane 28: sloped floor
     tipBox(context, W + "tr", TELL[2] - 0.15, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.05);
-    for (var k = 0; k < 2; k += 1)   // lane 32: the tell strip SNAPS in: a dimple in each end wall of its recess for the strip's end bumps
-        fSphere(context, W + ("td" ~ k), { "center" : Q((TELL[2] + TELL[3]) / 2, TELL[k] + (k == 0 ? -1 : 1) * (0.15 - TELL_SNAP[0] + TELL_SNAP[1]), z0 - TELL[5] - TELL[4] / 2) * millimeter, "radius" : (TELL_SNAP[0] + 0.05) * millimeter });
     opTransform(context, W + "sh", { "bodies" : solids(context, W), "transform" : shearS() });
+    stage(context, "latch: tools: W sheared");
+    for (var k = 0; k < 2; k += 1)   // lane 32: the tell strip SNAPS in: a dimple in each end wall of its recess for the strip's end bumps (lane 35: after the shear)
+        fSphereS(context, W + ("td" ~ k), Q((TELL[2] + TELL[3]) / 2, TELL[k] + (k == 0 ? -1 : 1) * (0.15 - TELL_SNAP[0] + TELL_SNAP[1]), z0 - TELL[5] - TELL[4] / 2), TELL_SNAP[0] + 0.05);
     // lane 30: the jog RIB on the well's z-high wall is made by NOT cutting it: the jog prism is subtracted from the well tool before the
     // carrier cut (B \ (W \ R) = (B \ W) u (R n B), the same solid). Lane 29 added R n env after the cut: on the L-HI collar the kernel
     // returned an EMPTY intersection of the overlapping rib and envelope (probe: both contain (d' 2..19, t' -23.1, z 257.4 / 257.9),
@@ -2103,6 +2112,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
         opBoolean(context, JR + "x", { "tools" : solids(context, JR), "targets" : solids(context, W + "wl"), "operationType" : BooleanOperationType.SUBTRACTION });
         if (size(evaluateQuery(context, solids(context, W + "wl"))) != nw) throw regenError("latch: the jog rib split the well tool");
     }
+    stage(context, "latch: tools: web slots");
     // lane 31: the 2 tapered outer web slots (tzPolyPrism after the W shear, sheared on their own: lane 30 saw a tzPolyPrism built before
     // the W shear make the shear throw)
     const WT = id + "wt";
@@ -2120,6 +2130,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
         }
         opTransform(context, WT + "sh", { "bodies" : solids(context, WT), "transform" : shearS() });
     }
+    stage(context, "latch: tools: flag channel");
     // lane 33: tell-flag channel (the stem's swept path, from the well top), head cavity, and the window up through the collar top
     const TC = id + "tfc";
     {
@@ -2230,9 +2241,9 @@ function latchX(context is Context, id is Id, body is Query) returns map
     {
         const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;  const tc = (TF_T[0] + TF_C + TF_ST) / 2;
         tipBox(context, TK + "s", h0 - 0.1, h1 + 0.1, TF_T[0] + TF_C - 0.1, TF_ST + 0.1, TF_FOOT - 0.1, BTN_Z[1] + 1.0);
-        fSphere(context, TK + "d0", { "center" : Q(h0 - TF_SNAP[1] + TF_SNAP[0], tc, TF_FOOT + 1.2) * millimeter, "radius" : (TF_SNAP[0] + 0.05) * millimeter });
-        fSphere(context, TK + "d1", { "center" : Q(h1 + TF_SNAP[1] - TF_SNAP[0], tc, TF_FOOT + 1.2) * millimeter, "radius" : (TF_SNAP[0] + 0.05) * millimeter });
         opTransform(context, TK + "sh", { "bodies" : solids(context, TK), "transform" : shearS() });
+        fSphereS(context, TK + "d0", Q(h0 - TF_SNAP[1] + TF_SNAP[0], tc, TF_FOOT + 1.2), TF_SNAP[0] + 0.05);   // lane 35: after the shear
+        fSphereS(context, TK + "d1", Q(h1 + TF_SNAP[1] - TF_SNAP[0], tc, TF_FOOT + 1.2), TF_SNAP[0] + 0.05);
         opBoolean(context, TK + "x", { "tools" : solids(context, TK), "targets" : btn, "operationType" : BooleanOperationType.SUBTRACTION });
     }
     // carrier snap recesses in the well's z walls: from below the hook's stop position up to the ledge (the hook's latched top)
@@ -2268,8 +2279,9 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const bolt = one(context, blq, "bolt");
     tdHole(context, BL + "sb", Q(BOLT[2] - 1.0, BSPR[0], BSPR[1]), Q(BSPR[2] - SPR_GRIP[1], BSPR[0], BSPR[1]), SPR_BORE, vector(0, 0, 1));
     tdHole(context, BL + "sg", Q(BSPR[2] - SPR_GRIP[1] - 0.1, BSPR[0], BSPR[1]), Q(BSPR[2], BSPR[0], BSPR[1]), SPR_GRIP[0], vector(0, 0, 1));   // lane 32: end-coil grip
-    opTransform(context, BL + "sbs", { "bodies" : solids(context, BL + "sb"), "transform" : shearS() });
-    opBoolean(context, BL + "sbx", { "tools" : solids(context, BL + "sb"), "targets" : bolt, "operationType" : BooleanOperationType.SUBTRACTION });
+    // lane 35: the grip tool (BL + "sg") was never sheared or cut: it stayed in the kit as a loose unnamed body ('Part 11' / 'Part 32')
+    opTransform(context, BL + "sbs", { "bodies" : qUnion([solids(context, BL + "sb"), solids(context, BL + "sg")]), "transform" : shearS() });
+    opBoolean(context, BL + "sbx", { "tools" : qUnion([solids(context, BL + "sb"), solids(context, BL + "sg")]), "targets" : bolt, "operationType" : BooleanOperationType.SUBTRACTION });
     // bolt tip edges (the pocket end: front-top edge + the top's z ends) R1.5
     var be = [];
     for (var e in evaluateQuery(context, qOwnedByBody(bolt, EntityType.EDGE)))
@@ -2286,10 +2298,10 @@ function latchX(context is Context, id is Id, body is Query) returns map
     // lane 32 (reviews2 design-safety finding 5): the strip is a real SNAP, not a loose drop-in: a bump (r TELL_SNAP[0], proud
     // TELL_SNAP[1] past the end face, 0.15 interference over the recess clearance) on each end, mid-thickness, into the recess end walls'
     // dimples. Pushed in along -z, the bumps ride over the recess's top edge and click into the dimples.
-    for (var k = 0; k < 2; k += 1)
-        fSphere(context, id + ("tlb" ~ k), { "center" : Q((TELL[2] + TELL[3]) / 2, TELL[k] + (k == 0 ? -1 : 1) * (TELL_SNAP[1] - TELL_SNAP[0]), z0 - TELL[5] - TELL[4] / 2) * millimeter, "radius" : TELL_SNAP[0] * millimeter });
-    opBoolean(context, id + "tlu", { "tools" : qUnion([solids(context, id + "tl"), solids(context, id + "tlb0"), solids(context, id + "tlb1")]), "operationType" : BooleanOperationType.UNION });
     opTransform(context, id + "tls", { "bodies" : solids(context, id + "tl"), "transform" : shearS() });
+    for (var k = 0; k < 2; k += 1)   // lane 35: the bumps after the shear
+        fSphereS(context, id + ("tlb" ~ k), Q((TELL[2] + TELL[3]) / 2, TELL[k] + (k == 0 ? -1 : 1) * (TELL_SNAP[1] - TELL_SNAP[0]), z0 - TELL[5] - TELL[4] / 2), TELL_SNAP[0]);
+    opBoolean(context, id + "tlu", { "tools" : qUnion([solids(context, id + "tl"), solids(context, id + "tlb0"), solids(context, id + "tlb1")]), "operationType" : BooleanOperationType.UNION });
     const tell = one(context, solids(context, id + "tl"), "tell");
     // ---- lane 33: TELL FLAG (orange; stem + head; foot detent bumps on its d' faces; prints flat on its -t' face) ----
     const TFG = id + "tfg";
@@ -2297,10 +2309,10 @@ function latchX(context is Context, id is Id, body is Query) returns map
         const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;  const tc = (TF_T[0] + TF_C + TF_ST) / 2;
         tipBox(context, TFG + "h", h0, h1, TF_T[0] + TF_C, TF_T[1] - TF_C, TF_HZ[0], TF_HZ[1]);
         tipBox(context, TFG + "s", h0, h1, TF_T[0] + TF_C, TF_ST, TF_FOOT, TF_HZ[0] + 0.01);
-        fSphere(context, TFG + "b0", { "center" : Q(h0 - TF_SNAP[1] + TF_SNAP[0], tc, TF_FOOT + 1.2) * millimeter, "radius" : TF_SNAP[0] * millimeter });
-        fSphere(context, TFG + "b1", { "center" : Q(h1 + TF_SNAP[1] - TF_SNAP[0], tc, TF_FOOT + 1.2) * millimeter, "radius" : TF_SNAP[0] * millimeter });
-        opBoolean(context, TFG + "u", { "tools" : solids(context, TFG), "operationType" : BooleanOperationType.UNION });
         opTransform(context, TFG + "sh", { "bodies" : solids(context, TFG), "transform" : shearS() });
+        fSphereS(context, TFG + "b0", Q(h0 - TF_SNAP[1] + TF_SNAP[0], tc, TF_FOOT + 1.2), TF_SNAP[0]);   // lane 35: after the shear
+        fSphereS(context, TFG + "b1", Q(h1 + TF_SNAP[1] - TF_SNAP[0], tc, TF_FOOT + 1.2), TF_SNAP[0]);
+        opBoolean(context, TFG + "u", { "tools" : solids(context, TFG), "operationType" : BooleanOperationType.UNION });
     }
     const flag = one(context, solids(context, TFG), "tell flag");
 
