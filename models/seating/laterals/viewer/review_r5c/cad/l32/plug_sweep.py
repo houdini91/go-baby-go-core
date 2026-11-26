@@ -12,7 +12,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(
 ARGS = sys.argv[1:]; sys.argv = sys.argv[:1]
 os.environ.setdefault('E', '8.0'); os.environ.setdefault('ZB', '230.5,257.5'); os.environ.setdefault('TAG', 'E8_l32_sweep')
 import importlib.util
-spec = importlib.util.spec_from_file_location('sd', os.path.join(H, 'strength_d.py')); sd = importlib.util.module_from_spec(spec); spec.loader.exec_module(sd)
+spec = importlib.util.spec_from_file_location('sd', os.path.join(H, '..', 'l28', 'strength_d.py')); sd = importlib.util.module_from_spec(spec); spec.loader.exec_module(sd)
 D, STEM = ARGS[0], ARGS[1]
 T0, T1, DT = (float(x) for x in ARGS[2:5]) if len(ARGS) >= 5 else (-14.0, 9.0, 0.25)
 MIN = float(os.environ.get('MIN', '2.0')); CTL = os.environ.get('CTL') == '1'

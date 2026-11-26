@@ -1,3 +1,10 @@
+# lane 32 IN PLACE (was lane 28's file) (reviews2 mech-strength finding 1):
+#   - CUT_T is honoured for EVERY case (it was only set by plug_strength's 'tip' case; a 'ribs'/'lowrib' run at another section kept
+#     the throat cut), and the plug check is a function plug_x(rows, sec) that takes a REAL (mesh) section: A, I_vert, I_lat, the
+#     centroid (d', z) and the EXTREME FIBRE distances both sides (lane 28 used hz/2 = 45 and wd/2 = 8.5 about a fixed (11, 255):
+#     unconservative once the centroid moves, e.g. to z 264 at the pin bores). The moment is taken about the section's centroid.
+#   - importable: solve(VEC, dname) -> rows (the contact solve does not depend on the cut), so a t' sweep solves once per load case.
+#   - writes its json into l32/ (lane 28's wrote into l28/).
 # lane 28 copy of l25/strength_d.py: + env CUT_T (the plug section's t', default T_FRONT + 1 = the throat)
 # lane 25 copy of l22/strength_d.py (unchanged): re-confirms the E8 bolt + pocket (the same as lane 22; the direct-press layout does not change them).
 # lane 20, Concept A (straight push + sliding bolt): the xi / xb contact model (exhaust/xi_strength.py via h2h_strength.py: r5b rigid
@@ -67,6 +74,61 @@ def build(ns):
                 pts.append((d + MS, t, z, nd, nt, 0, 0.0, S.BOLT_FLAT_A / 18))
     PT['bolt (pocket front face)'] = np.array(pts, float)
     return PT
+
+def default_sec(ns):
+    """lane 28 behaviour as a section dict (idealised PLUG_SEC, centre (11, 255), fibres hz/2 / wd/2), at CUT_T (env) or the throat."""
+    A_, Iz, Id_, wd, hz = S.PLUG_SEC
+    t = float(os.environ['CUT_T']) if os.environ.get('CUT_T') else ns['T_FRONT'] + 1.0
+    if os.environ.get('MSEC'):   # a real section (json from l32/plug_sweep.py)
+        return json.loads(os.environ['MSEC'])
+    return dict(t=t, A=A_, Iv=Iz, Il=Id_, dc=11.0, zc=255.0, cz=hz / 2, cd=wd / 2, wd=wd, hz=hz)
+_CC = {}
+def contacts(rows):
+    """per solved row: (positions, force vectors) of the loaded contacts (f > 0), cached (vectorised form of lane 28's loop)."""
+    import numpy as np
+    k = id(rows)
+    if k not in _CC:
+        out = []
+        for r_, (f, Am, nms, grp), *_ in rows:
+            f = np.asarray(f, float); Am = np.asarray(Am, float); m = f > 0
+            out.append((Am[m, :3], f[m, None] * Am[m, 3:6]))
+        _CC[k] = (rows, out)
+    return _CC[k][1]
+def plug_x(rows, sec, mode=None):
+    """min safety factor (x the allowables) of the plug section 'sec' (S frame d', z) over the solved rows; loads behind t' sec['t'].
+    mode 'L28' (lane 28's formula: abs-sum of the axial + both bendings at the fibres cz / cd about (dc, zc)); mode 'LIN' (needs
+    sec['pts'] = the section's cell centres): the beam-theory normal stress FIELD sigma = N/A - M_d (z - zc)/I_v + M_z (d' - dc)/I_l
+    (r x e_t = (d'-dc) e_z - (z-zc) e_d', right-handed (d', t', z)) and its max |sigma| over the real cells (a stadium's z extreme is at
+    d' ~ 11, where the lateral term is ~0: the abs-sum of two extremes that never coincide over-reads). Torsion term as lane 28."""
+    import numpy as np
+    mode = mode or ('LIN' if 'pts' in sec else 'L28')
+    cen = np.array([sec['dc'] + MS, sec['t'], sec['zc']]); worst = 9e9
+    if mode == 'LIN':
+        if '_np' not in sec: sec['_np'] = np.asarray(sec['pts'], float)
+        P_ = sec['_np']; dd = P_[:, 0] - sec['dc']; zz = P_[:, 1] - sec['zc']
+    for PV in contacts(rows):
+        Pp, Vv = PV; m = Pp[:, 1] > cen[1]; Fv = Vv[m].sum(0); Mv = np.cross(Pp[m] - cen, Vv[m]).sum(0)
+        if mode == 'LIN':
+            s = 1.4 * np.abs(Fv[1] / sec['A'] - Mv[0] * zz / sec['Iv'] + Mv[2] * dd / sec['Il']).max()
+        else:
+            s = 1.4 * (abs(Fv[1]) / sec['A'] + abs(Mv[0]) * sec['cz'] / sec['Iv'] + abs(Mv[2]) * sec['cd'] / sec['Il'])
+        tt = 1.5 * math.hypot(Fv[0], Fv[2]) / sec['A'] + abs(Mv[1]) / (0.29 * sec['wd'] ** 2 * sec['hz'] * 0.8)
+        q = math.sqrt((s / 40) ** 2 + (tt / 22) ** 2)
+        if q > 0: worst = min(worst, 1 / q)   # no load behind the cut: nothing to carry
+    return worst
+def solve(VEC, dname):
+    """the contact solve for one load vector: rows per (lean | corner); independent of the plug cut."""
+    ns = {}; exec(base, ns); PT = build(ns); np = ns['np']; L = ns['L']; out = {}
+    for nm, where in (('lean', 'centre'), ('corner', 'corners')):
+        rows = []
+        for cfg in ns['CONFIGS']:
+            pts = L.pad_points(*cfg)
+            for Pw in ([pts['centre']] if where == 'centre' else pts['corners']):
+                f, M = L.wrench(np.array(VEC, float), Pw)
+                r, u, err, fp = L.solve(f, M, PT); rows.append((r, fp, f, M))
+        out[nm] = rows
+    return out, ns
+LOADS = (('lateral +x (out)', [300., 0, 0]), ('inward -x', [-300., 0, 0]), ('forward -y (pull-out)', [0, -300., 0]), ('back +y (push)', [0, 300., 0]), ('up +z', [0, 0, 300.]), ('down -z', [0, 0, -300.]))
 def run(VEC, mu, dname):
     ns = {}; exec(base, ns); PT = build(ns); np = ns['np']; L = ns['L']
     out = {}
@@ -87,18 +149,7 @@ def run(VEC, mu, dname):
         sf_bolt = min(40 / max(sig, 1e-9), 22 / max(tau, 1e-9), 25 / max(brg, 1e-9))
         # plug section at the throat with the slider slot (spec_a.PLUG_SEC): loads behind it
         worst_plug = 9e9
-        A_, Iz, Id_, wd, hz = S.PLUG_SEC
-        cen = np.array([11.0 + MS, float(os.environ['CUT_T']) if os.environ.get('CUT_T') else ns['T_FRONT'] + 1.0, 255.0])   # lane 28: CUT_T = the section's t'
-        for r_, (f, Am, nms, grp), *_ in rows:
-            Fv = np.zeros(3); Mv = np.zeros(3)
-            for gi, n in enumerate(nms):
-                s_ = grp == gi
-                for fi, row in zip(f[s_], Am[s_]):
-                    if fi <= 0 or row[1] <= cen[1]: continue
-                    v = fi * row[3:6]; Fv += v; Mv += np.cross(row[:3] - cen, v)
-            s = 1.4 * (abs(Fv[1]) / A_ + abs(Mv[0]) * (hz / 2) / Iz + abs(Mv[2]) * (wd / 2) / Id_)
-            tt = 1.5 * math.hypot(Fv[0], Fv[2]) / A_ + abs(Mv[1]) / (0.29 * wd ** 2 * hz * 0.8)
-            worst_plug = min(worst_plug, 1 / math.sqrt((s / 40) ** 2 + (tt / 22) ** 2))
+        worst_plug = plug_x(rows, default_sec(ns))
         items = {'wing dent': sf_w, 'bolt (kit)': sf_bolt, 'plug at the throat (kit)': worst_plug, 'arm (kit)': AF[dname + (' centre' if nm == 'lean' else ' corners')]['arm_sf'], 'tenon fuse (kit)': AF[dname + (' centre' if nm == 'lean' else ' corners')]['fuse_sf'] if DIRFUSE else FUSE_SF[nm]}
         k = min(items, key=items.get); wf = max(names, key=lambda n: max(r_[n]['pmax'] for r_, *_ in rows))
         first = P * items[k]
@@ -109,11 +160,12 @@ def run(VEC, mu, dname):
     return out
 DIRFUSE = os.environ.get('DIRFUSE', '1') == '1'
 DN = {'lateral +x (out)': 'lateral +x', 'inward -x': 'inward -x', 'forward -y (pull-out)': 'forward -y', 'back +y (push)': 'back +y', 'up +z': 'up +z', 'down -z': 'down -z'}
-print(f'variant {TAG}: bolt flat {S.BOLT_FLAT_A:.1f} mm2, z {S.SL_Z}, e {S.E_BOLT}, fuse per direction {DIRFUSE}')
-res = {}
-for name, vec in (('lateral +x (out)', [300., 0, 0]), ('inward -x', [-300., 0, 0]), ('forward -y (pull-out)', [0, -300., 0]), ('back +y (push)', [0, 300., 0]), ('up +z', [0, 0, 300.]), ('down -z', [0, 0, -300.])):
-    r = run(vec, MU_ARG, DN[name]); res[name] = r
-    for nm in ('lean', 'corner'):
-        x = r[nm]
-        print(f"{name:22s} {nm:6s} first {x['first_gives_N']:5d} N {x['part']:24s} | wing dent {x['wing_dent_N']:5d} N ({x['worst_wing_face']}) = {x['wing_x_first']:.2f} x first | bolt load {x['bolt_load_N']:4d} N, bolt {x['bolt_x_fuse']:.2f} x fuse | plug {x['plug_x_fuse']:.2f} x fuse | 60C: wing dent {x['hot60_wing_dent_N']} N, bolt {x['hot60_bolt_x_fuse']:.2f} x fuse", flush=True)
-json.dump({'model': 'xi contact model, plain push + bolt (Concept A, spec_a.py, variant %s); ESTIMATE' % VAR, 'mu_note': 'the solver is frictionless; mu only enters the face-angle argument', 'res': res}, open(os.path.join(H, 'strength_d_%s.json' % TAG), 'w'), indent=1)
+if __name__ == '__main__':
+    print(f'variant {TAG}: bolt flat {S.BOLT_FLAT_A:.1f} mm2, z {S.SL_Z}, e {S.E_BOLT}, fuse per direction {DIRFUSE}')
+    res = {}
+    for name, vec in (('lateral +x (out)', [300., 0, 0]), ('inward -x', [-300., 0, 0]), ('forward -y (pull-out)', [0, -300., 0]), ('back +y (push)', [0, 300., 0]), ('up +z', [0, 0, 300.]), ('down -z', [0, 0, -300.])):
+        r = run(vec, MU_ARG, DN[name]); res[name] = r
+        for nm in ('lean', 'corner'):
+            x = r[nm]
+            print(f"{name:22s} {nm:6s} first {x['first_gives_N']:5d} N {x['part']:24s} | wing dent {x['wing_dent_N']:5d} N ({x['worst_wing_face']}) = {x['wing_x_first']:.2f} x first | bolt load {x['bolt_load_N']:4d} N, bolt {x['bolt_x_fuse']:.2f} x fuse | plug {x['plug_x_fuse']:.2f} x fuse | 60C: wing dent {x['hot60_wing_dent_N']} N, bolt {x['hot60_bolt_x_fuse']:.2f} x fuse", flush=True)
+    json.dump({'model': 'xi contact model, plain push + bolt (Concept A, spec_a.py, variant %s); ESTIMATE' % VAR, 'mu_note': 'the solver is frictionless; mu only enters the face-angle argument', 'res': res}, open(os.path.join(H, 'strength_d_%s.json' % TAG), 'w'), indent=1)

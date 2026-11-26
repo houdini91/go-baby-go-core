@@ -37,7 +37,11 @@ const XCLR = 0.35;  const LIPC = 0.25;  const WEDGE = 1.5;  const WEDGE_L = 6.0;
 // ---- lane 27 (Concept A E8, lanes 20-26): straight push, ONE bolt square to the socket's parent wall into a pocket in the grown
 // parent-side bulge. S frame, latched: bolt t' BOLT[0..1], d' BOLT[2..3] (8.0 past the wall d' 19.85), z BOLT[4..5].
 const BOLT = [-2.0, 8.8, 12.9, 27.85, 230.5, 257.5];
-const POCKET = [0.2, 0.5, 0.35, 0.25];                           // pocket clearance: front t', rear t', tip d', z (l22/pocket_all.py)
+const POCKET = [0.2, 0.5, 0.0, 0.25];                            // pocket clearance: front t', rear t', tip d', z (l22/pocket_all.py)
+// lane 32 (reviews2 mech-strength finding 4, UP-STOP): tip clearance 0.35 -> 0.0: latched, the bolt's top LANDS on the pocket floor
+// (the wing), and the button lands on the bolt foot (tip bar 0.05 over it); the snap hooks get HOOK_FREE above their latched top, so
+// a connect no longer slams the pair into the 0.5 hooks and the 4.45 N spring preload sits on the wing, not on the hooks. The hooks
+// only retain the pair kit-off (cap then HOOK_FREE + 0.05 proud of the facet).
 const GROW_P = 2.82;  const GROW_T = [-3.2, 10.3];  const GROW_Z = [229.25, 258.75];  const GROW_F = [10.0, 12.0, 12.0];  const GROW_D = [20.3, 3.0];   // lane 22 bulge growth over the pocket: plateau + C2 quintic fades (front / rear / z); parent wall only (weight 0 at d' <= 20.3, 1 at 23.3)
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
 const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 225.0, 229.25, 240.0, 248.0, 258.75, 264.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
@@ -1776,7 +1780,7 @@ function keepOnlyX(context is Context, id is Id, q is Query, x1 is number, w is 
 // fixed ribs) and the button well + collar (plug + 4.5 all round; parent side = ONE facet: the plug face plane d' 19.5 faired into
 // the |x| 164.5 face) + r5b arm + tenon; the collar ends at the 5.5 mm NECK in front of the wing. Separate parts (lane 26, two-part
 // direct press): BOLT (+ its spring) and BUTTON (cap flush in the facet + skirt + bar of 3 webs + tip bar, 2 snap arms; + its
-// spring), the orange TELL strip, 2 x the ONE spring type (music wire OD 6 x 0.35 x 45, reference), 2 x M5x20 DIN 7991 + 2 x M5
+// spring), the orange TELL strip, 2 x the ONE spring type (STOCK Lee Spring CI 012EG 13 M, music wire OD 5.54 x 0.30 x 44.45, reference), 2 x M5x20 DIN 7991 + 2 x M5
 // nut (reference), 2 x flush cone caps.
 const PLUG_T0 = T_FRONT - 8.0;                                         // plug body starts inside the collar
 const COL_W = 4.5;  const COL_T0 = T_FRONT - 9.0;               // collar: plug stadium + 4.5, front face 9 in front of the mouth
@@ -1841,8 +1845,16 @@ const CH_CLR = 0.15;  const CH_FLOOR = 3.7;                      // bolt channel
 const LEAD = 30.0;                                               // bolt top: 30 deg lead-in to the insertion direction from the front-top edge to the rear face
 // well floor = child-side face + 1.2 under the skirt (l26/floor.log, L-L-LO 8cb5; the collar loft is the same on all carriers): [t', d']
 const FLOOR = [[-29.25, 4.45], [-28.0, 4.27], [-27.0, 3.86], [-26.0, 2.60], [-25.0, 1.14], [-24.0, -0.05], [-23.0, -0.65], [-22.0, -0.93], [-20.7, -1.04]];   // lane 27: +0.2 (the 1 mm samples under-read the curved child face: skin 1.05 on scr27f)
-const SPR_B = [6.0, 0.35, 45.0, 0.0822];  const SPR_ID = 5.3;  const SPR_BORE = 3.3;   // the ONE spring: music wire OD 6 x 0.35, free 45, 10 active, k 0.082 (NEW, bought)
-const BSPR = [3.4, 244.0, 25.7];  const BPOST = [2.2, 9.7];      // bolt spring: t', z, bore top d' (seat = the channel floor); guide post r, top d'
+// lane 32 (reviews2 finding 2, 'spring must be a stock item'): the 0.35 x 6 x 45 (index 16, likely custom) -> STOCK Lee Spring
+// CI 012EG 13 M: music wire 0.30 (0.012"), OD 5.54, ID 4.93, free 44.45, rate 0.061 N/mm, solid 4.01, 12.14 / 10.14 coils, ends closed
+// not ground, load at solid 2.49 N (leespring.com product page + US catalogue). l32/captured_CI012EG13M_LB19.4.log (l28/captured.py,
+// bore drag 0.03): press 7.84 / 10.03, return 1.77, re-latch 1.99, insertion 11.6. Bore 6.6 -> 6.1 (Lee hole 5.94, rod 4.60); the top
+// SPR_GRIP of each part's bore grips the end coil (the spring stays in its part: assembly is not blind); a guide pin up the button
+// spring from its boss (BGUIDE) as the bolt spring's post (buckling: L0 / D 8.5).
+const SPR_B = [5.54, 0.30, 44.45, 0.061];  const SPR_ID = 4.93;  const SPR_BORE = 3.05;  const SPR_GRIP = [2.66, 1.2];   // grip: r (OD 5.54 -> 0.22 interference), length at the bore top
+const BGUIDE = [2.2, 8.0];                                       // lane 32: button-spring guide pin on the boss: r, top d' (pressed bore top 9.1)
+const BSPR = [3.4, 244.0, 23.73];   // lane 32: bore top 25.7 -> 23.73 (installed 21.37 -> 19.4: preload for the softer stock spring)
+//  const BPOST = [2.2, 9.7];      // bolt spring: t', z, bore top d' (seat = the channel floor); guide post r, top d'
 const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button spring: t', z, seat d', top (cap underside) d'
 // 2 snap arms at the skirt's z ends (lower / upper), hanging from under the cap: t' range, root d', bottom d', thickness (z), slot
 // behind (z), hook protrusion (z). They flex in z with the beam axis along d' = in the layer plane of the z-up print; the hook's
@@ -1853,6 +1865,7 @@ const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button sprin
 // crease R8 (2 rim edges took no round there). The arm hangs below the bar (bottom 12.9) to 9.4 as before; pressed it reaches d' 0.5,
 // below the bar-zone floor CH_FLOOR: a floor POCKET under each arm (ARM_POCKET) to SNAP[3] - STROKE - 0.2 (child face ~ -2.4: skin ~2.7).
 // L, thickness, hook unchanged: strain 1.5 x 0.5 x 1.0 / 7.6^2 = 1.30 %.
+const HOOK_FREE = 0.45;   // lane 32: the snap ledge sits this far above the hook's latched top (the up-stop is the bolt on the pocket floor)
 const SNAP = [-20.6, -17.6, 17.0, 9.4, 1.0, 0.8, 0.75];   // lane 29: root d' 17.5 -> 17.0 (cap bridge over the arm 2.0 -> 2.5: the cap edge took only R1 there); L 7.8, strain 1.5 x 0.5 x 1.0 / 7.8^2 = 1.23 %
 const TELL = [-26.6, -15.4, 11.2, 17.0, 1.2, 0.8];   // lane 28: top 17.9 -> 17.0 (scr28d: 27 oblique rays saw orange LATCHED down the rim-round V); front -28.6 -> -26.6 (ps1a: 3 rays at the cap's front corner on the crease round)               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall (> the hook's 0.5 into it)
 const COL_REAR_NORING = [-14.7699, 0.023, 0.0005];                              // lane 12: collar rear plane t' = a + b d' + c z, now INSIDE the lip ring (the ring is the collar's back; was -14.7699 + 0.023 d' + 0.0005 z)
@@ -2070,10 +2083,11 @@ function latchX(context is Context, id is Id, body is Query) returns map
     // seats: button spring boss (floor -> CSPR[2]), bolt spring guide post (channel floor -> BPOST[1]), united with the carrier
     const SE = id + "se";
     cylAx(context, SE + "b", Q(-6.0, CSPR[0], CSPR[1]), Q(CSPR[2], CSPR[0], CSPR[1]), SPR_B[0] / 2);
+    cylAx(context, SE + "g", Q(CSPR[2] - 0.3, CSPR[0], CSPR[1]), Q(BGUIDE[1], CSPR[0], CSPR[1]), BGUIDE[0]);   // lane 32: button-spring guide pin
     cylAx(context, SE + "p", Q(chFloor(BSPR[0]) - 0.3, BSPR[0], BSPR[1]), Q(BPOST[1], BSPR[0], BSPR[1]), BPOST[0]);   // lane 28: from the sloped floor (it stuck 0.5 out of the plug's inner face into the wing)
-    opTransform(context, SE + "sh", { "bodies" : qUnion([solids(context, SE + "b"), solids(context, SE + "p")]), "transform" : shearS() });
+    opTransform(context, SE + "sh", { "bodies" : qUnion([solids(context, SE + "b"), solids(context, SE + "g"), solids(context, SE + "p")]), "transform" : shearS() });
     intersectInto(context, SE + "bi", solids(context, SE + "b"), copyOf(context, SE + "ec", env));    // the boss never reaches past the child-side face (D3b); intersectInto consumes its tool: a copy
-    opBoolean(context, SE + "u", { "tools" : qUnion([body, solids(context, SE + "b"), solids(context, SE + "p")]), "operationType" : BooleanOperationType.UNION });
+    opBoolean(context, SE + "u", { "tools" : qUnion([body, solids(context, SE + "b"), solids(context, SE + "g"), solids(context, SE + "p")]), "operationType" : BooleanOperationType.UNION });
     // facet opening rim (cap outline + the web-slot tops in front of the mouth): R1.5 (finger-reachable)
     stage(context, "latch: opening rim");
     var rim = [];
@@ -2121,7 +2135,8 @@ function latchX(context is Context, id is Id, body is Query) returns map
     intersectInto(context, B + "top", button, copyOf(context, B + "ec", env));   // the cap's top = the facet (flush)
     // spring bore + snap arms (slot behind each arm, z gaps beside it; the hook is added back)
     const BC = id + "bc";
-    tdHole(context, BC + "sb", Q(BAR_D[0] - STROKE - 5.0, CSPR[0], CSPR[1]), Q(CSPR[3], CSPR[0], CSPR[1]), SPR_BORE, vector(0, 0, -1));   // lane 29: printed z-high face DOWN: teardrop points -z (up in the print)
+    tdHole(context, BC + "sb", Q(BAR_D[0] - STROKE - 5.0, CSPR[0], CSPR[1]), Q(CSPR[3] - SPR_GRIP[1], CSPR[0], CSPR[1]), SPR_BORE, vector(0, 0, -1));
+    tdHole(context, BC + "sg", Q(CSPR[3] - SPR_GRIP[1] - 0.1, CSPR[0], CSPR[1]), Q(CSPR[3], CSPR[0], CSPR[1]), SPR_GRIP[0], vector(0, 0, -1));   // lane 32: end-coil grip   // lane 29: printed z-high face DOWN: teardrop points -z (up in the print)
     for (var k = 0; k < 2; k += 1)
     {
         const zo = k == 0 ? BTN_Z[0] : BTN_Z[1] - JOG;  const sg = k == 0 ? 1 : -1;   // the arm's outer face; sg points into the button (lane 29: z-high arm inset JOG)
@@ -2148,7 +2163,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     for (var k = 0; k < 2; k += 1)
     {
         const zw = k == 0 ? z0 : z1 - JOG;  const sg = k == 0 ? 1 : -1;   // lane 29: z-high: the jog rib's face
-        tipBox(context, RC + ("r" ~ k), SNAP[3] - STROKE - 0.2, SNAP[3] + SNAP[6] + 0.4 + 0.05, SNAP[0] - 0.3, SNAP[1] + 0.3, min(zw + sg * 0.01, zw - sg * (SNAP[6] - BTN_CLR + 0.3)), max(zw + sg * 0.01, zw - sg * (SNAP[6] - BTN_CLR + 0.3)));
+        tipBox(context, RC + ("r" ~ k), SNAP[3] - STROKE - 0.2, SNAP[3] + SNAP[6] + 0.4 + 0.05 + HOOK_FREE, SNAP[0] - 0.3, SNAP[1] + 0.3, min(zw + sg * 0.01, zw - sg * (SNAP[6] - BTN_CLR + 0.3)), max(zw + sg * 0.01, zw - sg * (SNAP[6] - BTN_CLR + 0.3)));
     }
     opTransform(context, RC + "sh", { "bodies" : solids(context, RC), "transform" : shearS() });
     opBoolean(context, RC + "x", { "tools" : solids(context, RC), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
@@ -2174,7 +2189,8 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const blq = solids(context, BL);
     opBoolean(context, BL + "u", { "tools" : blq, "operationType" : BooleanOperationType.UNION });
     const bolt = one(context, blq, "bolt");
-    tdHole(context, BL + "sb", Q(BOLT[2] - 1.0, BSPR[0], BSPR[1]), Q(BSPR[2], BSPR[0], BSPR[1]), SPR_BORE, vector(0, 0, 1));
+    tdHole(context, BL + "sb", Q(BOLT[2] - 1.0, BSPR[0], BSPR[1]), Q(BSPR[2] - SPR_GRIP[1], BSPR[0], BSPR[1]), SPR_BORE, vector(0, 0, 1));
+    tdHole(context, BL + "sg", Q(BSPR[2] - SPR_GRIP[1] - 0.1, BSPR[0], BSPR[1]), Q(BSPR[2], BSPR[0], BSPR[1]), SPR_GRIP[0], vector(0, 0, 1));   // lane 32: end-coil grip
     opTransform(context, BL + "sbs", { "bodies" : solids(context, BL + "sb"), "transform" : shearS() });
     opBoolean(context, BL + "sbx", { "tools" : solids(context, BL + "sb"), "targets" : bolt, "operationType" : BooleanOperationType.SUBTRACTION });
     // bolt tip edges (the pocket end: front-top edge + the top's z ends) R1.5
@@ -2768,7 +2784,7 @@ function nameSideX(context is Context, r is map, foam is number)
 function nameSprings(context is Context, sp is array, what is string)
 {
     const nm = ["bolt", "button"];
-    for (var i = 0; i < size(sp); i += 1) { name(context, sp[i], "GBG-SP-SP-r5c spring MW OD 6 x 0.35 x 45 (" ~ nm[i] ~ ", " ~ what ~ ")"); paint(context, sp[i], color(0.6, 0.62, 0.65)); }
+    for (var i = 0; i < size(sp); i += 1) { name(context, sp[i], "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (" ~ nm[i] ~ ", " ~ what ~ ")"); paint(context, sp[i], color(0.6, 0.62, 0.65)); }
 }
 // lane 13: the carrier set of one side: AR-{L|R}-{S,L}-{LO,HI}-r5c, each with its carbon pins (named with the carrier code);
 // everything else the carrier build makes is deleted. The same plug + collar + button pod on all of them.

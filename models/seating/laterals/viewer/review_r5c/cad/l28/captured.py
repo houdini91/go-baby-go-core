@@ -12,7 +12,12 @@ H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'l26'); sys.p
 import twopart as tp
 p = os.path.join(H, 'sweep4.py'); src = open(p).read().split("print(\"per 1 N")[0]; ns = {'__file__': p}; exec(src, ns)
 tp.btn_contacts = ns['REAL']
-K = 79000.0 * 0.35 ** 4 / (8 * 5.65 ** 3 * 10); L0, LB, LC, TS, TC, TB = 45.0, float(os.environ.get("LB", 22.0)), 14.5, -23.5, -3.35, 3.4
+# lane 32 IN PLACE: env K (rate N/mm), L0, LC (button installed length) for a STOCK spring, and DRAG = the spring-bore drag as a fraction
+# of the spring force (reviews2 finding 3: mu 0.3 on ~0.1 F radial = 0.03): it adds to the force when the springs are compressed
+# (press, insertion) and subtracts when they extend (return, re-latch). Defaults = lane 28 (the 0.35 x 6 x 45 reference spring, no drag).
+K = float(os.environ['K']) if os.environ.get('K') else 79000.0 * 0.35 ** 4 / (8 * 5.65 ** 3 * 10)
+L0, LB, LC, TS, TC, TB = float(os.environ.get('L0', 45.0)), float(os.environ.get("LB", 22.0)), float(os.environ.get('LC', 14.5)), -23.5, -3.35, 3.4
+DRAG = float(os.environ.get('DRAG', 0.0))
 Sb = lambda u: K * (L0 - LB + u); Sc = lambda u: K * (L0 - LC + u)
 LEAD = (7.5, 26.5)
 
@@ -43,7 +48,8 @@ def joint(case, mu, u, tb=-22.0, captured=True, tc=TC):
     A[0:3, 1] = [0.0, +1.0, +tc]; A[3:6, 1] = [0.0, -1.0, -tc]                        # F: +d' on the button, -d' on the bolt
     for i, (t, d, nt) in enumerate(CB): A[0:3, 2 + i] = [nt, fr * mu, t * fr * mu - d * nt]
     for i, (t, d, nt) in enumerate(CS): A[3:6, 2 + nb + i] = [nt, fr * mu, t * fr * mu - d * nt]
-    b[0:3] = -np.array([0.0, Sc(u), TS * Sc(u)]); b[3:6] = -np.array([0.0, Sb(u), TB * Sb(u)])
+    g = (1 + DRAG) if case in ('press', 'insert') else (1 - DRAG)   # lane 32: bore drag
+    b[0:3] = -g * np.array([0.0, Sc(u), TS * Sc(u)]); b[3:6] = -g * np.array([0.0, Sb(u), TB * Sb(u)])
     c = np.zeros(nv); c[0] = 1.0 if case in ('press', 'insert') else -1.0
     bnd = [(0, None), (None, None) if captured else (0, None)] + [(0, None)] * (nb + ns_ + ni)
     r = linprog(c, A_eq=A, b_eq=b, bounds=bnd, method='highs')
@@ -53,6 +59,7 @@ def joint(case, mu, u, tb=-22.0, captured=True, tc=TC):
 F = tp.F
 US = (0.0, 0.5, 2.0, 4.0, 6.0, tp.REL)
 if __name__ == '__main__':
+    print(f"spring k {K:.4f} L0 {L0} LB {LB} LC {LC} drag {DRAG}: solid margin button {LC - tp.STROKE if hasattr(tp, 'STROKE') else LC - 8.9:.2f} - Ls")
     print(f"k {K:.4f}; Sb pre {Sb(0):.2f} rel {Sb(tp.REL):.2f}; Sc pre {Sc(0):.2f} rel {Sc(tp.REL):.2f}; ledge t' {TC}")
     print("CONTROL (F >= 0, uncaptured; must equal l26/final.log): press mu.2 " + "/".join(F(joint('press', .2, tp.REL, t, False, -2.0)) for t in tp.TB3)
           + " ; return mu.3 latched " + "/".join(F(joint('return', .3, 0.0, t, False, -2.0)) for t in tp.TB3))
