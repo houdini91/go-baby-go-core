@@ -6,10 +6,11 @@ ONE assembly = "Chair – Assembly" (88a86efd, was Assembly 1): 16 chair/headres
  RIGHT 20 at absolute T = [1,0,0,-0.036498318, 0,1,0,-0.0476221878, 0,0,1,0] m (60 mm out along -t').
  Re-sync after an FS1 push that changes part ids: delete the 40 GBG-SP-* instances, insert the new PS1 GBG-SP parts
  (REST POST .../instances per partId), occurrencetransforms the right-side ones with T (unfix first), Fix all (UI).
-Review asm 4aa2e4aa ("Side pads – Assembly r5c") + kit-off: still intact (47 / 7, all fixed); redundant, await lead OK.
+Assemblies (final, lead OK): Chair – Assembly 88a86efd (56) + Chair – Assembly (kit off) b6514e54 (16: chair 7, headrest 6,
+ pommel 3 from doc 344bce46 v5d0c56ea; all fixed, identity). "Side pads – Assembly r5c" 4aa2e4aa DELETED (0 refs).
+ All instance ids: cad/tabs_l37t/assembly_instances_final.txt. Kit-off tab still sits in the Side pads folder (move to Chair).
 ## Next
-1. Lead: OK to delete "Side pads – Assembly r5c"; kit-off -> "Chair – Assembly (kit off)" (+ headrest, pommel)?
-2. After the oval redesign push: re-sync Chair – Assembly (above).
+1. Lane 37 oval: push, then re-sync Chair – Assembly side-pad instances.
 3. Export + run_checks (lane 36 Next 1-3 still open).
 ## OPEN (owner)
 - Lane 36 OPEN list unchanged (collar/button redesign, pin head wall, pin stowage, engrave_face).
