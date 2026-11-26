@@ -10,3 +10,4 @@ FOAM (lead): cause = cover hollow was a sharp box; its corner (10.26 from the R1
 PINCH (lead): run design-cycle pinch.py + our pinch_probe/pinch_push on the new export; spot d'2.8 t'-17.2 z236.
 20:15 scratch fs36a: 47 parts, kitErr empty; collar D1 23->9 (7 inside head cavity z299-302, 2 mouth top 26-30deg); rim 1+4 unchanged (NOT channel-caused). fs36b (= fs36a + foam hollow fix) -> scratch
 20:44 FS1 = fs36c (foam hollow + collar round 3 + TC after rim + button charcoal) pushed (chain aborted by me after the FS1 push to fold in the engraving). fs36d = fs36c - carrier/depth engravings -> scratch then FS1
+20:55 fs36d FS1 ok: PS1 mv cf51b6e7 47 parts specs 2 kitErr empty; REV mv 1cdd5b05 47/47 fixed 0 miss, R kit -36.5,-47.62 kept, L identity; KOFF 7 ok; scratch PS+FS deleted. HANDOFF (context).

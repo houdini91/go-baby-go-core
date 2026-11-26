@@ -1,6 +1,6 @@
 # r5c X state (lane 36 HANDOFF, context limit)
 git: HEAD = lane 36 commit. Not pushed. FS git = fs36d.
-Onshape: FS1 = fs36d if l36/progress.txt says "fs36d FS1 ok" (else fs36c). Scratch 'SCRATCH lane35 PS' b6c545ea + 'SCRATCH lane32 FS' ca569011 still exist: delete.
+Onshape: FS1 = fs36d (PS1 mv cf51b6e7, 47 parts, kitErr empty). Scratch studios deleted.
 Review asm 4aa2e4aa: LEFT kit seated, RIGHT kit pulled out 60 mm along -t' (world -36.50, -47.62, 0) as one group (lead). All fixed.
  After every push: asmChk (missing partIds -> reinsert), re-apply the right transform to new right instances, Fix all (UI).
 Built lane 36: foam inside the cover (hollow concentric R7.5, 0.5 clear); collar round 3 after latchX (D1 23 -> 9 sharp:
