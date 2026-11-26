@@ -14,12 +14,13 @@
 [pack]
 title          = "GbG Side Pads r5c - Build Pack"
 version        = "r5c"
-status         = "DRAFT - pre-final CAD (the latch is being redesigned)"
+status         = "DRAFT - text written for Concept A; waiting for the final CAD (images, microversions, CHECK items)"
 release_date   = ""          # TO FILL: the date the owner releases this pack
 onshape        = ""          # TO FILL: Onshape doc, branch / version and Part Studio microversion of the final CAD
 cover_image    = "review/cover.png"
 bom            = "viewer/review_r5c/BOM_r5c.md"
 print_guide    = "PRINT_GUIDE.md"
+print_extra    = "release/src/print_settings.md"   # orientation of shared tools (GA) that PRINT_GUIDE does not list
 stl_list       = "stl/README.md"
 out            = "release/GbG_SidePads_r5c_BuildPack.pdf"
 checklist_out  = "release/GbG_SidePads_r5c_Checklist.pdf"
@@ -27,16 +28,16 @@ checklist_out  = "release/GbG_SidePads_r5c_Checklist.pdf"
 [[section]]
 id = "what"
 title = "What it is and the safety rules"
-confirmed = false
+confirmed = true
 parts = [
-  { file = "README.md", heading = "## What it is (Round 5c" },
+  { file = "release/src/what_it_is.md" },
   { file = "release/src/safety.md" },
 ]
 
 [[section]]
 id = "bom"
 title = "Parts list (BOM)"
-confirmed = false
+confirmed = true
 parts = [
   { file = "viewer/review_r5c/BOM_r5c.md", start = '^\*\*Bought / stock flags\.\*\*' },
   { kind = "bom_printed" },
@@ -47,7 +48,7 @@ parts = [
 [[section]]
 id = "print"
 title = "Print settings per part"
-confirmed = false
+confirmed = true
 parts = [
   { file = "PRINT_GUIDE.md", start = '^\*\*Print the coupon first\*\*' },
   { file = "PRINT_GUIDE.md", start = '^\| Part \| Orientation' },
@@ -59,7 +60,7 @@ parts = [
 [[section]]
 id = "gauge"
 title = "Rod cutting gauge (carbon pins)"
-confirmed = false
+confirmed = true
 parts = [ { file = "release/src/rod_gauge.md" } ]
 images = [ { file = "../headrest/review/rod_cutting_gauge.png", caption = "Rod cutting gauge v2 (shared with the headrest and the pommel); the Ø2 lane cuts the side-pad pins" } ]
 
@@ -78,7 +79,7 @@ images = [
 [[section]]
 id = "fitting"
 title = "Fitting to the chair: heights and depth pieces"
-confirmed = false
+confirmed = true
 parts = [
   { file = "release/src/fitting.md" },
   { file = "ROUND5_PLAN.md", heading = "### 3.4 Heights" },
@@ -89,10 +90,9 @@ images = [ { file = "review/heights.png", caption = "The six pad heights H1-H6 a
 [[section]]
 id = "parents"
 title = "Connect and release (for parents)"
-confirmed = false
+confirmed = true
 parts = [
   { file = "release/src/connect_release.md" },
-  { file = "PRINT_GUIDE.md", start = '^\*\*Release:\*\*' },
 ]
 images = [
   { file = "review/connect.png", caption = "Connecting the kit" },
@@ -103,14 +103,14 @@ images = [
 [[section]]
 id = "tests"
 title = "Test plan (coupon and load tests)"
-confirmed = false
-parts = [ { file = "ROUND5_PLAN.md", heading = "### 5c tests" } ]
+confirmed = true
+parts = [ { file = "release/src/tests.md" } ]
 
 [[section]]
 id = "deviations"
 title = "Deviations"
-confirmed = false
-parts = [ { file = "REVIEW.md", heading = "## Deviations already listed for the owner" } ]
+confirmed = true
+parts = [ { file = "release/src/deviations.md" } ]
 
 [[section]]
 id = "history"

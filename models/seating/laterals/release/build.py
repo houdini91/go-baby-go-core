@@ -121,6 +121,19 @@ class Pack:
         self.todo.append((self.section, kind, text, data))
         return f'<span class="tofill-i">TO FILL: {esc(text)}</span>'
 
+    MARKS = {"cad-check": ("CHECK after final CAD", "check"), "owner": ("OWNER CONFIRM", "owner")}
+    MARK_RE = re.compile(r"\[(CHECK after final CAD|OWNER CONFIRM):?\s*([^\]]*)\]")
+
+    def mark(self, kind, text):
+        """A value the CAD lane may still change (cad-check) or one only the owner can settle (owner): both fail the check."""
+        label, cls = self.MARKS[kind]
+        self.todo.append((self.section, kind, text or label, text))
+        return f'<span class="tofill-i {cls}">{label}{": " + esc(text) if text else ""}</span>'
+
+    def marks(self, h, unescape=True):
+        return self.MARK_RE.sub(lambda m: self.mark("cad-check" if m.group(1).startswith("CHECK") else "owner",
+                                                    html.unescape(m.group(2)) if unescape else m.group(2)), h)
+
     def read(self, f):
         p = (LAT / f).resolve()
         if p not in self._files:
@@ -203,6 +216,7 @@ class Pack:
                    lambda m: self.fill_box(boxes[int(m.group(1))], "block",
                                            re.sub("<[^>]+>", " ", boxes[int(m.group(1))]).strip()), h)
         h = re.sub(r"\[TO FILL:?\s*([^\]]*)\]", lambda m: self.fill_inline(html.unescape(m.group(1))), h)
+        h = self.marks(h)
         h = re.sub(r'<a href="[^"]*">(.*?)</a>', r"\1", h)       # no dead relative links in a PDF
         return h
 
@@ -230,16 +244,22 @@ class Pack:
         return None
 
     def orientations(self):
-        text = self.read(self.meta["print_guide"]) or ""
+        """Part code -> rows of the first 'Part | Orientation' table in PRINT_GUIDE.md; codes it lacks (shared tools)
+        may come from the same kind of table in [pack] print_extra."""
         out = {}
-        for hdr, rows in md_tables(text):
-            if hdr[:2] != ["Part", "Orientation"]:
-                continue
-            for r in rows:
-                m = re.match(r"([A-Z]+)(?:-[A-Z]+)?\b", r["Part"])
-                if m:
-                    out.setdefault(m.group(1), []).append(r)
-            break
+        for i, f in enumerate([self.meta["print_guide"]] + ([self.meta["print_extra"]] if self.meta.get("print_extra") else [])):
+            found = {}
+            for hdr, rows in md_tables(self.read(f) or ""):
+                if hdr[:2] != ["Part", "Orientation"]:
+                    continue
+                for r in rows:
+                    m = re.match(r"([A-Z]+)(?:-[A-Z]+)?\b", r["Part"])
+                    if m:
+                        found.setdefault(m.group(1), []).append(r)
+                break
+            for c, rows in found.items():
+                if i == 0 or c not in out:
+                    out[c] = rows
         return out
 
     @staticmethod
@@ -278,6 +298,9 @@ class Pack:
             return '<span class="flag buy">OWNER BUYS</span> ' + esc(s[6:].strip(" ()"))
         if s.startswith("STOCK"):
             return '<span class="flag stock">FROM STOCK</span> ' + esc(s[5:].strip(" ()"))
+        if s.startswith("OWNER CONFIRM"):
+            self.todo.append((self.section, "owner-flag", f"{pn}: {s}", pn))
+            return '<span class="flag owner">OWNER CONFIRM</span> ' + esc(s[13:].strip(" :()"))
         return esc(s) + " " + self.fill_inline(f"flag {pn} BOUGHT or STOCK in the BOM", "flag", pn)
 
     def bom_bought_html(self):
@@ -376,10 +399,10 @@ class Pack:
         if self.todo:
             items = "".join(f"<tr><td>{esc(s)}</td><td>{esc(k)}</td><td>{esc(re.sub(' +', ' ', re.sub('<[^>]+>', ' ', t)))}</td></tr>"
                             for s, k, t, _ in self.todo)
-            body.append(f'<section><h1>Open TO FILL items ({len(self.todo)})</h1><p>Generated list; the release check '
+            body.append(f'<section><h1>Open items ({len(self.todo)})</h1><p>Generated list; the release check '
                         f'fails while any remain.</p><table class="bom todo"><tr><th>Section</th><th>Kind</th><th>What'
                         f'</th></tr>{items}</table></section>')
-            summ = (f'<div class="tofill"><div class="tf-h">Draft: {len(self.todo)} TO FILL items</div>'
+            summ = (f'<div class="tofill"><div class="tf-h">Draft: {len(self.todo)} open items (TO FILL, CHECK after final CAD, OWNER CONFIRM)</div>'
                     f'<div>Listed at the end of the pack. Run <code>python3 release/build.py --check</code>.</div></div>')
         else:
             summ = ""
@@ -390,17 +413,21 @@ class Pack:
     def checklist_html(self):
         self.section = "Checklist"
         def short(s):
-            s = strip_md(s)
+            s = re.sub(r"\s*\[(CHECK after final CAD|OWNER CONFIRM)[^\]]*\]", "", strip_md(s))
             s = re.sub(r"\s*\([^)]*\)", "", s)
             s = re.split(r",| \+ |: | -- ", s)[0].strip()
             return s
         def q(s):
-            return esc(re.sub(r"\s*\([^)]*\)", "", strip_md(s)).strip())
+            s = re.sub(r"\s*\([^)]*\)", "", strip_md(s)).strip()
+            return self.marks(esc(re.sub(r"\[(CHECK after final CAD|OWNER CONFIRM)[^\]]*\]", r"[\1]", s)))
         pr = "".join(f'<tr><td class=box>☐</td><td class=box>☐</td><td class=pn>{esc(strip_md(r["Part no."]))}</td>'
                      f'<td>{esc(short(r.get("Part", "")))}</td><td class=q>{q(r.get("Per side fitted", ""))}</td>'
                      f'<td class=q>{q(r.get("Full kit", ""))}</td></tr>' for r in self.bom["printed"])
         def src(s):
             s = strip_md(s)
+            if s.startswith("OWNER CONFIRM"):
+                self.todo.append((self.section, "owner-flag", s, None))
+                return '<span class="tofill-i owner">OWNER CONFIRM</span>'
             return ("OWNER BUYS" if s.startswith("BOUGHT") else "STOCK" if s.startswith("STOCK")
                     else self.fill_inline("BOUGHT / STOCK", "flag", s))
         bo = "".join(f'<tr><td class=box>☐</td><td class=box>☐</td><td class=pn>{esc(strip_md(r["Part no."]))}</td>'
@@ -622,7 +649,7 @@ print(json.dumps([(k, d) for _, k, _, d in p.todo]))
             t = re.sub(r"(^\| Part \| Orientation[^\n]*\n\|[^\n]*\n)", rf"\1| {d} selftest | flat | none | selftest |\n", t,
                        count=1, flags=re.M)
             pg.write_text(t)
-        elif k == "flag":
+        elif k in ("flag", "owner-flag") and d:
             t = bom.read_text()
             t = re.sub(rf"(^\| {re.escape(d)} \|.*\| )([^|]*)( \|\s*$)", r"\1STOCK (selftest: was \2)\3", t, flags=re.M)
             bom.write_text(t)
@@ -630,6 +657,7 @@ print(json.dumps([(k, d) for _, k, _, d in p.todo]))
         t = f.read_text()
         t2 = re.sub(r"^> TO FILL:?", "> Filled by the selftest:", t, flags=re.M)
         t2 = re.sub(r"\[TO FILL:?\s*([^\]]*)\]", r"filled (\1)", t2)
+        t2 = re.sub(r"\[(?:CHECK after final CAD|OWNER CONFIRM):?\s*([^\]]*)\]", r"checked (\1)", t2)
         if t2 != t:
             f.write_text(t2)
 
