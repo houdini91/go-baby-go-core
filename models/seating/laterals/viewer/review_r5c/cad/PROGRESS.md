@@ -2289,3 +2289,9 @@ Files: cad/l32/ (+ the FS, checks, docs). Scratch: <scratchpad>/l32/. Onshape: S
   rear, 'fit the pads before seating the child; keep children's hands clear while connecting', static-pin release note, coupon tests
   C-HOOK 500 connects + 24 h 60 C, C-PULL full carrier corner pull pins OUT, press at both cap ends in t' and z, C-SPR 19.4 / 14.5);
   BOM rows (button, bolt coupon units, tell orange PETG, coupon, spring stock part + 16 + 8, closed ends, materials).
+- ONSHAPE (08:45 UTC, own tab, plain /api page; REST with the raw XSRF cookie; loopback 127.0.0.1:4432 = <scratchpad>/l32/srv32.py):
+  signed in (sessioninfo 200); no credentials typed. Part Studio API NOT touched (429 window until ~13:30 UTC).
+  - FS COMPILE CHECK: FS1 copied to 'SCRATCH lane32 FS' (e ca56901159a29ff8a4ecb2d6); git FS (= <scratchpad>/l32/serve/fs32a.fs,
+    git 328ac69) pushed: contents read back identical (273722 chars), featurespecs 2 -> compiles. NOT BUILT (no Part Studio call).
+  - AUDIT ITEM 4 (lead): branch 'Assembly 1' (e 88a86efd) had support_left_wing <1> / support_right_wing <1> with partId '' (Part
+    Studio 1 no longer makes them; no mate referenced them). Both DELETED by REST (200 / 200): 18 -> 16 instances, 0 broken.
