@@ -1,0 +1,28 @@
+GBG-SP-AR-L-L-LO-r5c carrier.stl: 160 features, 7845.6 mm, 51 with a break >= 20 deg (no round)
+   L 5224.1 n 2155 maxbreak 176.8 R_est  1.45  xyz (  150.6    80.3   252.9)  S d'   10.5 t'  -14.7 z  252.9  -
+   L 1314.5 n 404 maxbreak 141.2 R_est  1.57  xyz (  122.9    38.2   183.3)  S d'  -33.2 t'  -26.5 z  183.3  -
+   L  315.8 n 128 maxbreak  66.2 R_est  1.53  xyz (  130.5    37.6   181.7)  S d'  -27.4 t'  -31.5 z  181.7  -
+   L  133.2 n  40 maxbreak  93.2 R_est  1.90  xyz (  136.9    91.6   244.0)  S d'    7.0 t'    3.3 z  244.0  -
+   L   81.4 n  42 maxbreak  94.2 R_est  1.37  xyz (  149.0    67.6   244.3)  S d'    2.0 t'  -23.1 z  244.3  -
+   L   58.5 n   7 maxbreak 173.9 R_est  1.90  xyz (  131.5    93.5   244.0)  S d'    3.8 t'    8.0 z  244.0  -
+   L   52.1 n   9 maxbreak  32.6 R_est  2.93  xyz (  164.5    57.2   236.4)  S d'    8.4 t'  -40.3 z  236.4  -
+   L   36.6 n  11 maxbreak  24.1 R_est  1.56  xyz (  147.4    60.1   240.0)  S d'   -3.7 t'  -27.9 z  240.0  -
+   L   27.6 n   1 maxbreak  29.1 R_est  1.60  xyz (  152.8    65.7   244.0)  S d'    3.9 t'  -27.0 z  244.0  -
+   L   27.6 n   1 maxbreak  90.4 R_est  0.18  xyz (  148.9    70.6   244.0)  S d'    3.7 t'  -20.7 z  244.0  -
+   L   27.4 n   5 maxbreak  98.4 R_est  0.31  xyz (  151.7    68.6   230.3)  S d'    5.5 t'  -23.1 z  230.3  -
+   L   26.5 n   4 maxbreak  94.0 R_est  0.30  xyz (  151.9    71.2   257.8)  S d'    5.7 t'  -23.0 z  257.8  -
+GBG-SP-AR-R-L-LO-r5c carrier.stl: 160 features, 7660.6 mm, 52 with a break >= 20 deg (no round)
+   L 4914.4 n 1523 maxbreak 176.7 R_est  1.03  xyz ( -151.0    80.6   252.8)  S d' -228.7 t'  168.3 z  252.8  -
+   L 1298.5 n 400 maxbreak 141.2 R_est  1.57  xyz ( -122.9    38.3   183.4)  S d' -228.2 t'  122.3 z  183.4  -
+   L  293.9 n 119 maxbreak  59.4 R_est  2.00  xyz ( -130.2    37.5   181.7)  S d' -234.4 t'  126.3 z  181.7  -
+   L  147.7 n 518 maxbreak 146.2 R_est  1.49  xyz ( -159.9    56.7   255.9)  S d' -250.5 t'  154.5 z  255.9  -
+   L  133.2 n  40 maxbreak  93.2 R_est  1.90  xyz ( -136.9    91.6   244.0)  S d' -210.3 t'  169.1 z  244.0  -
+   L   81.4 n  42 maxbreak  94.2 R_est  1.37  xyz ( -149.0    67.6   244.3)  S d' -234.5 t'  157.3 z  244.3  -
+   L   58.5 n   7 maxbreak 173.9 R_est  0.50  xyz ( -131.5    93.5   244.0)  S d' -204.9 t'  167.3 z  244.0  -
+   L   41.2 n   3 maxbreak  22.4 R_est  4.01  xyz ( -145.9    67.7   272.8)  S d' -233.6 t'  153.5 z  272.8  -
+   L   28.4 n   9 maxbreak  16.0 R_est  2.35  xyz ( -161.4    52.5   227.3)  S d' -252.6 t'  153.9 z  227.3  -
+   L   27.6 n   1 maxbreak  29.1 R_est  1.60  xyz ( -152.8    65.7   244.0)  S d' -238.8 t'  158.1 z  244.0  -
+   L   27.6 n   1 maxbreak  90.4 R_est  0.18  xyz ( -148.9    70.6   244.0)  S d' -232.6 t'  159.6 z  244.0  -
+   L   27.4 n   5 maxbreak  98.4 R_est  0.31  xyz ( -151.7    68.6   230.3)  S d' -235.3 t'  160.7 z  230.3  -
+TOTAL flagged features: 320  sharp: 103
+EXIT=0

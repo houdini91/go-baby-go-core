@@ -1,0 +1,15 @@
+k 0.050: best Lc 14.10 Lb 14.5 -> min margin -38.2 % | press mu.2  7.06 mu.3  9.24 | ret 0.93 | relatch 1.50 | ins 3.02
+k 0.060: best Lc 14.10 Lb 14.5 -> min margin -25.9 % | press mu.2  8.47 mu.3 11.09 | ret 1.11 | relatch 1.80 | ins 3.63
+k 0.070: best Lc 14.10 Lb 14.5 -> min margin -13.5 % | press mu.2  9.88 mu.3 12.93 | ret 1.30 | relatch 2.11 | ins 4.23
+k 0.080: best Lc 14.10 Lb 14.5 -> min margin  -1.2 % | press mu.2 11.30 mu.3 14.78 | ret 1.48 | relatch 2.41 | ins 4.84
+k 0.090: best Lc 14.60 Lb 22.0 -> min margin   5.3 % | press mu.2 10.99 mu.3 14.21 | ret 1.64 | relatch 2.04 | ins 4.39
+k 0.100: best Lc 14.60 Lb 22.0 -> min margin  -5.3 % | press mu.2 12.21 mu.3 15.79 | ret 1.82 | relatch 2.27 | ins 4.87
+k 0.110: best Lc 14.60 Lb 22.0 -> min margin -15.8 % | press mu.2 13.44 mu.3 17.37 | ret 2.01 | relatch 2.50 | ins 5.36
+k 0.120: best Lc 14.60 Lb 22.0 -> min margin -26.3 % | press mu.2 14.66 mu.3 18.95 | ret 2.19 | relatch 2.73 | ins 5.85
+nominal k 0.082 (MW, 10 active), Lc 14.10, Lb 22.0, spring arriving at another rate, cavities NOT re-tuned:
+  k x 0.8: press mu.2  8.05 ( 6.59) mu.3 10.40 | ret 1.22 | relatch 1.48 | ins 3.20
+  k x 0.9: press mu.2  9.06 ( 7.42) mu.3 11.70 | ret 1.37 | relatch 1.67 | ins 3.60
+  k x 1.0: press mu.2 10.06 ( 8.24) mu.3 13.00 | ret 1.52 | relatch 1.86 | ins 4.00
+  k x 1.1: press mu.2 11.07 ( 9.06) mu.3 14.30 | ret 1.67 | relatch 2.04 | ins 4.40
+  k x 1.2: press mu.2 12.08 ( 9.89) mu.3 15.60 | ret 1.82 | relatch 2.23 | ins 4.79
+EXIT=0

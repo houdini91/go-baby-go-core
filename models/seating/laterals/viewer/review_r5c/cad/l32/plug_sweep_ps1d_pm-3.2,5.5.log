@@ -1,0 +1,99 @@
+mesh /tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l30/stl_ps1d/GBG-SP-AR-L-L-LO-r5c carrier.stl | sweep t' -14.0 9.0 0.25 | bar 2.0
+t'  -14.00: A   1114 Iv   831855 Il  26730 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.08 FIB  1.96 | LIN  2.07 x fuse (inward -x corner) 
+t'  -13.75: A   1114 Iv   831876 Il  26731 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.08 FIB  1.96 | LIN  2.06 x fuse (inward -x corner) 
+t'  -13.50: A   1113 Iv   831343 Il  26665 Idz/sqrt +0.07 c (d' 10.36, z 258.5) fibre z 48.4 d'  9.1 | REV  2.07 FIB  1.96 | LIN  2.06 x fuse (inward -x corner) 
+t'  -13.25: A   1113 Iv   831658 Il  26701 Idz/sqrt +0.07 c (d' 10.35, z 258.5) fibre z 48.4 d'  9.1 | REV  2.07 FIB  1.95 | LIN  2.06 x fuse (inward -x corner) 
+t'  -13.00: A   1114 Iv   831878 Il  26725 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.07 FIB  1.95 | LIN  2.06 x fuse (inward -x corner) 
+t'  -12.75: A   1114 Iv   831881 Il  26725 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.07 FIB  1.95 | LIN  2.05 x fuse (inward -x corner) 
+t'  -12.50: A   1114 Iv   831872 Il  26723 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.07 FIB  1.95 | LIN  2.05 x fuse (inward -x corner) 
+t'  -12.25: A   1114 Iv   831814 Il  26722 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.06 FIB  1.94 | LIN  2.05 x fuse (inward -x corner) 
+t'  -12.00: A   1114 Iv   831839 Il  26727 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.06 FIB  1.94 | LIN  2.04 x fuse (inward -x corner) 
+t'  -11.75: A   1170 Iv   852757 Il  27398 Idz/sqrt +0.05 c (d' 10.46, z 257.5) fibre z 47.4 d'  9.0 | REV  2.10 FIB  2.00 | LIN  2.10 x fuse (inward -x corner) 
+t'  -11.50: A   1252 Iv   862218 Il  29278 Idz/sqrt +0.03 c (d' 10.71, z 256.9) fibre z 46.8 d'  8.8 | REV  2.18 FIB  2.12 | LIN  2.22 x fuse (inward -x corner) 
+t'  -11.25: A   1257 Iv   863731 Il  29557 Idz/sqrt +0.03 c (d' 10.74, z 256.8) fibre z 46.7 d'  8.8 | REV  2.19 FIB  2.14 | LIN  2.23 x fuse (inward -x corner) 
+t'  -11.00: A   1267 Iv   867251 Il  30206 Idz/sqrt +0.03 c (d' 10.70, z 256.8) fibre z 46.7 d'  8.8 | REV  2.22 FIB  2.17 | LIN  2.27 x fuse (inward -x corner) 
+t'  -10.75: A   1273 Iv   870207 Il  30700 Idz/sqrt +0.03 c (d' 10.75, z 256.8) fibre z 46.7 d'  8.9 | REV  2.24 FIB  2.18 | LIN  2.29 x fuse (inward -x corner) 
+t'  -10.50: A   1274 Iv   870605 Il  30788 Idz/sqrt +0.02 c (d' 10.75, z 256.7) fibre z 46.6 d'  8.8 | REV  2.24 FIB  2.19 | LIN  2.29 x fuse (inward -x corner) 
+t'  -10.25: A   1274 Iv   870622 Il  30788 Idz/sqrt +0.02 c (d' 10.75, z 256.7) fibre z 46.6 d'  8.8 | REV  2.24 FIB  2.18 | LIN  2.29 x fuse (inward -x corner) 
+t'  -10.00: A   1273 Iv   870168 Il  30712 Idz/sqrt +0.02 c (d' 10.76, z 256.8) fibre z 46.7 d'  8.8 | REV  2.21 FIB  2.20 | LIN  2.31 x fuse (lateral +x (out) corner) 
+t'   -9.75: A   1274 Iv   870420 Il  30755 Idz/sqrt +0.02 c (d' 10.76, z 256.8) fibre z 46.7 d'  8.8 | REV  2.22 FIB  2.22 | LIN  2.33 x fuse (lateral +x (out) corner) 
+t'   -9.50: A   1274 Iv   870654 Il  30784 Idz/sqrt +0.02 c (d' 10.75, z 256.8) fibre z 46.7 d'  8.8 | REV  2.23 FIB  2.23 | LIN  2.34 x fuse (lateral +x (out) corner) 
+t'   -9.25: A   1274 Iv   870617 Il  30783 Idz/sqrt +0.02 c (d' 10.75, z 256.8) fibre z 46.7 d'  8.8 | REV  2.24 FIB  2.24 | LIN  2.36 x fuse (lateral +x (out) corner) 
+t'   -9.00: A   1274 Iv   870573 Il  30782 Idz/sqrt +0.02 c (d' 10.75, z 256.8) fibre z 46.7 d'  8.8 | REV  2.26 FIB  2.25 | LIN  2.37 x fuse (lateral +x (out) corner) 
+t'   -8.75: A   1274 Iv   870594 Il  30783 Idz/sqrt +0.02 c (d' 10.75, z 256.8) fibre z 46.7 d'  8.8 | REV  2.27 FIB  2.27 | LIN  2.38 x fuse (inward -x corner) 
+t'   -8.50: A   1274 Iv   870661 Il  30793 Idz/sqrt +0.02 c (d' 10.75, z 256.7) fibre z 46.6 d'  8.8 | REV  2.28 FIB  2.27 | LIN  2.39 x fuse (inward -x corner) 
+t'   -8.25: A   1274 Iv   870626 Il  30792 Idz/sqrt +0.02 c (d' 10.75, z 256.7) fibre z 46.6 d'  8.8 | REV  2.29 FIB  2.28 | LIN  2.39 x fuse (inward -x corner) 
+t'   -8.00: A   1274 Iv   871153 Il  30793 Idz/sqrt +0.02 c (d' 10.76, z 256.7) fibre z 46.6 d'  8.8 | REV  2.30 FIB  2.29 | LIN  2.40 x fuse (inward -x corner) 
+t'   -7.75: A   1274 Iv   870995 Il  30768 Idz/sqrt +0.02 c (d' 10.76, z 256.7) fibre z 46.6 d'  8.8 | REV  2.31 FIB  2.29 | LIN  2.40 x fuse (inward -x corner) 
+t'   -7.50: A   1274 Iv   871243 Il  30807 Idz/sqrt +0.02 c (d' 10.75, z 256.7) fibre z 46.6 d'  8.8 | REV  2.32 FIB  2.30 | LIN  2.41 x fuse (inward -x corner) 
+t'   -7.25: A   1274 Iv   871209 Il  30807 Idz/sqrt +0.02 c (d' 10.75, z 256.7) fibre z 46.6 d'  8.8 | REV  2.27 FIB  2.25 | LIN  2.32 x fuse (lateral +x (out) corner) 
+t'   -7.00: A   1274 Iv   871205 Il  30811 Idz/sqrt +0.02 c (d' 10.75, z 256.7) fibre z 46.6 d'  8.8 | REV  2.29 FIB  2.28 | LIN  2.35 x fuse (lateral +x (out) corner) 
+t'   -6.75: A   1274 Iv   870996 Il  30741 Idz/sqrt +0.03 c (d' 10.75, z 256.7) fibre z 46.6 d'  8.9 | REV  2.30 FIB  2.30 | LIN  2.37 x fuse (lateral +x (out) corner) 
+t'   -6.50: A   1270 Iv   870242 Il  30498 Idz/sqrt +0.02 c (d' 10.73, z 256.7) fibre z 46.6 d'  8.9 | REV  2.32 FIB  2.31 | LIN  2.38 x fuse (lateral +x (out) corner) 
+t'   -6.25: A   1259 Iv   864217 Il  29706 Idz/sqrt +0.03 c (d' 10.75, z 256.8) fibre z 46.7 d'  8.8 | REV  2.30 FIB  2.30 | LIN  2.37 x fuse (lateral +x (out) corner) 
+t'   -6.00: A   1257 Iv   863726 Il  29534 Idz/sqrt +0.03 c (d' 10.73, z 256.8) fibre z 46.7 d'  8.8 | REV  2.32 FIB  2.31 | LIN  2.38 x fuse (lateral +x (out) corner) 
+t'   -5.75: A   1254 Iv   863022 Il  29329 Idz/sqrt +0.03 c (d' 10.72, z 256.8) fibre z 46.7 d'  8.8 | REV  2.32 FIB  2.32 | LIN  2.39 x fuse (lateral +x (out) corner) 
+t'   -5.50: A   1248 Iv   861807 Il  28940 Idz/sqrt +0.03 c (d' 10.68, z 256.9) fibre z 46.8 d'  8.8 | REV  2.32 FIB  2.31 | LIN  2.39 x fuse (lateral +x (out) corner) 
+t'   -5.25: A   1032 Iv   809898 Il  24585 Idz/sqrt +0.03 c (d' 10.74, z 259.6) fibre z 49.5 d'  8.8 | REV  2.07 FIB  1.94 | LIN  2.00 x fuse (lateral +x (out) corner) FAIL
+t'   -5.00: A   1032 Iv   809913 Il  24585 Idz/sqrt +0.03 c (d' 10.74, z 259.6) fibre z 49.5 d'  8.8 | REV  2.09 FIB  1.96 | LIN  2.02 x fuse (lateral +x (out) corner) 
+t'   -4.75: A   1031 Iv   809800 Il  24579 Idz/sqrt +0.03 c (d' 10.74, z 259.6) fibre z 49.5 d'  8.8 | REV  2.11 FIB  1.87 | LIN  1.91 x fuse (lateral +x (out) corner) FAIL
+t'   -4.50: A   1031 Iv   809273 Il  24558 Idz/sqrt +0.03 c (d' 10.75, z 259.6) fibre z 49.5 d'  8.8 | REV  2.13 FIB  1.88 | LIN  1.93 x fuse (lateral +x (out) corner) FAIL
+t'   -4.25: A   1030 Iv   808304 Il  24529 Idz/sqrt +0.03 c (d' 10.75, z 259.6) fibre z 49.5 d'  8.7 | REV  2.14 FIB  1.90 | LIN  1.95 x fuse (lateral +x (out) corner) FAIL
+t'   -4.00: A   1029 Iv   806985 Il  24502 Idz/sqrt +0.03 c (d' 10.76, z 259.7) fibre z 49.6 d'  8.7 | REV  2.15 FIB  1.92 | LIN  1.97 x fuse (lateral +x (out) corner) FAIL
+t'   -3.75: A   1027 Iv   805508 Il  24470 Idz/sqrt +0.03 c (d' 10.76, z 259.7) fibre z 49.6 d'  8.7 | REV  2.17 FIB  1.94 | LIN  1.99 x fuse (lateral +x (out) corner) FAIL
+t'   -3.50: A   1027 Iv   804879 Il  24427 Idz/sqrt +0.02 c (d' 10.77, z 259.7) fibre z 49.6 d'  8.7 | REV  2.18 FIB  1.96 | LIN  2.01 x fuse (lateral +x (out) corner) 
+t'   -3.25: A   1028 Iv   806510 Il  24488 Idz/sqrt +0.03 c (d' 10.76, z 259.7) fibre z 49.6 d'  8.7 | REV  2.20 FIB  1.99 | LIN  2.04 x fuse (lateral +x (out) corner) 
+t'   -3.00: A   1029 Iv   807756 Il  24511 Idz/sqrt +0.03 c (d' 10.75, z 259.6) fibre z 49.5 d'  8.7 | REV  2.22 FIB  2.02 | LIN  2.06 x fuse (lateral +x (out) corner) 
+t'   -2.75: A   1030 Iv   808782 Il  24537 Idz/sqrt +0.03 c (d' 10.75, z 259.6) fibre z 49.5 d'  8.8 | REV  2.24 FIB  2.04 | LIN  2.09 x fuse (lateral +x (out) corner) 
+t'   -2.50: A   1031 Iv   809450 Il  24562 Idz/sqrt +0.03 c (d' 10.74, z 259.6) fibre z 49.5 d'  8.8 | REV  2.26 FIB  2.07 | LIN  2.12 x fuse (lateral +x (out) corner) 
+t'   -2.25: A   1031 Iv   809732 Il  24583 Idz/sqrt +0.03 c (d' 10.74, z 259.6) fibre z 49.5 d'  8.8 | REV  2.35 FIB  2.12 | LIN  2.16 x fuse (lateral +x (out) corner) 
+t'   -2.00: A   1012 Iv   798830 Il  23206 Idz/sqrt +0.01 c (d' 10.71, z 259.6) fibre z 49.5 d'  8.8 | REV  2.11 FIB  1.96 | LIN  1.97 x fuse (lateral +x (out) corner) FAIL
+t'   -1.75: A    992 Iv   787320 Il  21836 Idz/sqrt +0.02 c (d' 10.75, z 259.6) fibre z 49.5 d'  8.4 | REV  2.07 FIB  1.91 | LIN  1.92 x fuse (lateral +x (out) corner) FAIL
+t'   -1.50: A    988 Iv   784126 Il  21499 Idz/sqrt +0.02 c (d' 10.70, z 259.6) fibre z 49.5 d'  8.3 | REV  2.08 FIB  1.92 | LIN  1.93 x fuse (lateral +x (out) corner) FAIL
+t'   -1.25: A    988 Iv   784072 Il  21501 Idz/sqrt +0.02 c (d' 10.70, z 259.6) fibre z 49.5 d'  8.3 | REV  2.11 FIB  1.95 | LIN  1.96 x fuse (lateral +x (out) corner) FAIL
+t'   -1.00: A    982 Iv   779964 Il  21117 Idz/sqrt +0.03 c (d' 10.75, z 259.6) fibre z 49.5 d'  8.2 | REV  2.13 FIB  1.96 | LIN  1.97 x fuse (lateral +x (out) corner) FAIL
+t'   -0.75: A    976 Iv   775934 Il  20758 Idz/sqrt +0.03 c (d' 10.71, z 259.6) fibre z 49.5 d'  8.2 | REV  2.14 FIB  1.96 | LIN  1.97 x fuse (lateral +x (out) corner) FAIL
+t'   -0.50: A    976 Iv   775693 Il  20751 Idz/sqrt +0.03 c (d' 10.71, z 259.5) fibre z 49.4 d'  8.2 | REV  2.17 FIB  1.99 | LIN  2.00 x fuse (lateral +x (out) corner) FAIL
+t'   -0.25: A    976 Iv   775349 Il  20741 Idz/sqrt +0.03 c (d' 10.71, z 259.5) fibre z 49.4 d'  8.2 | REV  2.21 FIB  2.01 | LIN  2.02 x fuse (lateral +x (out) corner) 
+t'    0.00: A    966 Iv   768352 Il  20050 Idz/sqrt +0.03 c (d' 10.71, z 259.5) fibre z 49.4 d'  8.1 | REV  2.20 FIB  2.00 | LIN  2.01 x fuse (lateral +x (out) corner) 
+t'    0.25: A    965 Iv   768039 Il  20041 Idz/sqrt +0.03 c (d' 10.72, z 259.5) fibre z 49.4 d'  8.1 | REV  2.40 FIB  2.16 | LIN  2.17 x fuse (lateral +x (out) corner) 
+t'    0.50: A    964 Iv   764510 Il  19947 Idz/sqrt +0.03 c (d' 10.71, z 259.6) fibre z 49.5 d'  8.1 | REV  2.43 FIB  2.18 | LIN  2.19 x fuse (lateral +x (out) corner) 
+t'    0.75: A    958 Iv   760589 Il  19600 Idz/sqrt +0.03 c (d' 10.66, z 259.6) fibre z 49.5 d'  8.0 | REV  2.46 FIB  2.19 | LIN  2.20 x fuse (lateral +x (out) corner) 
+t'    1.00: A    921 Iv   733216 Il  18651 Idz/sqrt +0.02 c (d' 10.83, z 260.1) fibre z 50.0 d'  7.9 | REV  2.41 FIB  2.10 | LIN  2.11 x fuse (lateral +x (out) corner) 
+t'    1.25: A    898 Iv   714243 Il  18196 Idz/sqrt +0.01 c (d' 10.92, z 260.5) fibre z 50.4 d'  7.8 | REV  2.40 FIB  2.05 | LIN  2.06 x fuse (lateral +x (out) corner) 
+t'    1.50: A    885 Iv   700433 Il  17714 Idz/sqrt +0.01 c (d' 10.91, z 260.6) fibre z 50.5 d'  7.8 | REV  2.41 FIB  2.03 | LIN  2.04 x fuse (lateral +x (out) corner) 
+t'    1.75: A    872 Iv   688794 Il  17233 Idz/sqrt +0.00 c (d' 10.99, z 260.8) fibre z 50.7 d'  7.8 | REV  2.41 FIB  2.00 | LIN  2.02 x fuse (lateral +x (out) corner) 
+t'    2.00: A    865 Iv   681620 Il  17081 Idz/sqrt -0.00 c (d' 11.02, z 260.9) fibre z 50.8 d'  7.8 | REV  2.44 FIB  2.00 | LIN  2.01 x fuse (lateral +x (out) corner) 
+t'    2.25: A    852 Iv   670758 Il  16613 Idz/sqrt -0.00 c (d' 11.01, z 261.0) fibre z 50.9 d'  7.8 | REV  2.45 FIB  1.97 | LIN  1.99 x fuse (lateral +x (out) corner) FAIL
+t'    2.50: A    847 Iv   665757 Il  16505 Idz/sqrt -0.01 c (d' 11.03, z 261.1) fibre z 51.0 d'  7.8 | REV  2.48 FIB  1.97 | LIN  1.99 x fuse (lateral +x (out) corner) FAIL
+t'    2.75: A    837 Iv   658207 Il  16106 Idz/sqrt -0.01 c (d' 11.09, z 261.2) fibre z 51.1 d'  7.8 | REV  2.91 FIB  2.38 | LIN  2.41 x fuse (lateral +x (out) corner) 
+t'    3.00: A    793 Iv   623625 Il  15092 Idz/sqrt +0.01 c (d' 10.93, z 262.1) fibre z 52.0 d'  7.6 | REV  2.82 FIB  2.24 | LIN  2.25 x fuse (lateral +x (out) corner) 
+t'    3.25: A    776 Iv   608935 Il  14759 Idz/sqrt +0.02 c (d' 10.87, z 262.4) fibre z 52.3 d'  7.6 | REV  2.83 FIB  2.20 | LIN  2.20 x fuse (lateral +x (out) corner) 
+t'    3.50: A    760 Iv   594320 Il  14397 Idz/sqrt +0.02 c (d' 10.84, z 262.7) fibre z 52.6 d'  7.6 | REV  2.84 FIB  2.17 | LIN  2.17 x fuse (lateral +x (out) corner) 
+t'    3.75: A    742 Iv   580933 Il  13708 Idz/sqrt +0.02 c (d' 10.83, z 263.0) fibre z 52.9 d'  7.5 | REV  2.82 FIB  2.11 | LIN  2.11 x fuse (lateral +x (out) corner) 
+t'    4.00: A    729 Iv   565619 Il  13390 Idz/sqrt +0.02 c (d' 10.84, z 263.4) fibre z 53.3 d'  7.5 | REV  2.83 FIB  2.06 | LIN  2.07 x fuse (lateral +x (out) corner) 
+t'    4.25: A    724 Iv   561305 Il  13282 Idz/sqrt +0.02 c (d' 10.83, z 263.5) fibre z 53.4 d'  7.5 | REV  2.88 FIB  2.06 | LIN  2.06 x fuse (lateral +x (out) corner) 
+t'    4.50: A    705 Iv   546928 Il  12616 Idz/sqrt +0.02 c (d' 10.82, z 263.8) fibre z 53.7 d'  7.4 | REV  2.86 FIB  1.99 | LIN  2.00 x fuse (lateral +x (out) corner) FAIL
+t'    4.75: A    699 Iv   540749 Il  12493 Idz/sqrt +0.01 c (d' 10.85, z 263.9) fibre z 53.8 d'  7.4 | REV  2.90 FIB  1.98 | LIN  1.98 x fuse (lateral +x (out) corner) FAIL
+t'    5.00: A    692 Iv   534089 Il  12361 Idz/sqrt +0.01 c (d' 10.85, z 264.1) fibre z 54.0 d'  7.4 | REV  2.94 FIB  1.97 | LIN  1.97 x fuse (lateral +x (out) corner) FAIL
+t'    5.25: A    683 Iv   527279 Il  12057 Idz/sqrt +0.01 c (d' 10.82, z 264.2) fibre z 54.1 d'  7.3 | REV  3.87 FIB  3.20 | LIN  3.21 x fuse (lateral +x (out) corner) 
+t'    5.50: A    671 Iv   519017 Il  11689 Idz/sqrt +0.01 c (d' 10.88, z 264.4) fibre z 54.3 d'  7.3 | REV  3.84 FIB  3.13 | LIN  3.14 x fuse (lateral +x (out) corner) 
+t'    5.75: A    665 Iv   514612 Il  11585 Idz/sqrt -0.00 c (d' 10.93, z 264.6) fibre z 54.4 d'  7.3 | REV  3.86 FIB  3.12 | LIN  3.13 x fuse (lateral +x (out) corner) 
+t'    6.00: A    659 Iv   509016 Il  11344 Idz/sqrt -0.00 c (d' 10.88, z 264.6) fibre z 54.4 d'  7.3 | REV  3.88 FIB  3.14 | LIN  3.15 x fuse (lateral +x (out) corner) 
+t'    6.25: A    660 Iv   507638 Il  11353 Idz/sqrt -0.00 c (d' 10.90, z 264.5) fibre z 54.2 d'  7.3 | REV  3.93 FIB  3.16 | LIN  3.17 x fuse (lateral +x (out) corner) 
+t'    6.50: A    658 Iv   504805 Il  11168 Idz/sqrt -0.00 c (d' 10.92, z 264.4) fibre z 54.0 d'  7.2 | REV  3.96 FIB  3.16 | LIN  3.17 x fuse (lateral +x (out) corner) 
+t'    6.75: A    660 Iv   505859 Il  11071 Idz/sqrt -0.00 c (d' 10.89, z 264.2) fibre z 53.8 d'  7.2 | REV  4.01 FIB  3.20 | LIN  3.20 x fuse (lateral +x (out) corner) 
+t'    7.00: A    660 Iv   504239 Il  11078 Idz/sqrt -0.01 c (d' 10.91, z 264.2) fibre z 53.7 d'  7.2 | REV  4.07 FIB  3.22 | LIN  3.22 x fuse (lateral +x (out) corner) 
+t'    7.25: A    663 Iv   506152 Il  10983 Idz/sqrt -0.01 c (d' 10.96, z 263.9) fibre z 53.3 d'  7.2 | REV  4.14 FIB  3.25 | LIN  3.25 x fuse (lateral +x (out) corner) 
+t'    7.50: A    665 Iv   506913 Il  10880 Idz/sqrt -0.01 c (d' 10.93, z 263.7) fibre z 53.1 d'  7.1 | REV  4.20 FIB  3.28 | LIN  3.28 x fuse (lateral +x (out) corner) 
+t'    7.75: A    677 Iv   515100 Il  11071 Idz/sqrt -0.01 c (d' 10.94, z 263.3) fibre z 52.6 d'  7.1 | REV  4.91 FIB  4.23 | LIN  4.52 x fuse (inward -x corner) 
+t'    8.00: A    691 Iv   524955 Il  11298 Idz/sqrt -0.02 c (d' 11.00, z 262.9) fibre z 52.1 d'  7.2 | REV  5.01 FIB  4.33 | LIN  4.62 x fuse (inward -x corner) 
+t'    8.25: A    715 Iv   543883 Il  11372 Idz/sqrt -0.04 c (d' 11.10, z 262.0) fibre z 51.1 d'  7.2 | REV  5.15 FIB  4.52 | LIN  4.81 x fuse (inward -x corner) 
+t'    8.50: A    707 Iv   536986 Il  11260 Idz/sqrt -0.02 c (d' 11.13, z 261.5) fibre z 50.4 d'  7.2 | REV  5.09 FIB  4.51 | LIN  4.79 x fuse (inward -x corner) 
+t'    8.75: A    698 Iv   528781 Il  11159 Idz/sqrt -0.03 c (d' 11.07, z 261.0) fibre z 49.8 d'  7.2 | REV  5.03 FIB  4.55 | LIN  4.84 x fuse (inward -x corner) 
+t'    9.00: A   1031 Iv   601728 Il  15319 Idz/sqrt -0.03 c (d' 11.11, z 255.1) fibre z 43.7 d'  7.1 | REV  6.45 FIB  6.79 | LIN  7.29 x fuse (inward -x corner) 
+  min REV: 2.06 at t' -12.0
+  min FIB: 1.87 at t' -4.75
+  min LIN: 1.91 at t' -4.75
+MIN plug (LIN) 1.91 x fuse at t' -4.75 (lateral +x (out) corner); 18 of 93 sections below 2.0 or not looked at
+EXIT=1

@@ -1,0 +1,30 @@
+spring k 0.0610 L0 44.45 LB 17.4 LC 14.5 drag 0.03: solid margin button 5.60 - Ls
+k 0.0610; Sb pre 1.65 rel 2.16; Sc pre 1.83 rel 2.33; ledge t' -3.35
+CONTROL (F >= 0, uncaptured; must equal l26/final.log): press mu.2   6.75/  8.25/  5.72 ; return mu.3 latched   1.91/  1.44/  2.54
+   l26 final.log: press mu.2 8.20/10.02/6.94 ; return 2.69/2.03/3.59  (l26 used Sc(REL+G) with G 0 = Sc(REL); same here)
+== CAPTURED (chosen: INT + TIPG)
+  press mu .2 (thumb -22/-27/-17):   6.67/  8.14/  5.64   mu .3:   7.76/ 10.46/  6.17
+  return mu .3 latched:   2.16/  1.79/  2.73   along the stroke min 1.79
+  insertion (lip, u (0.0, 0.5, 2.0, 4.0, 6.0, 8.3)) mu .2:   4.88/  5.05/  5.52/  6.10/  6.65/  7.25   mu .3:   6.36/  6.66/  7.51/  8.58/  9.60/ 10.73   (+1 N plug friction, l20 convention)
+  re-latch net at the bolt tip mu .3 (u 0.3/2/4/6/8.3):   2.11/  2.20/  2.31/  2.46/  2.63
+== NEGATIVE CONTROL: no front-plate guide (TIPG off) -> insertion must JAM
+  press mu .2 (thumb -22/-27/-17):   6.67/  8.14/  5.64   mu .3:   7.76/ 10.46/  6.17
+  return mu .3 latched:   1.91/  1.51/  2.62   along the stroke min 1.51
+  insertion (lip, u (0.0, 0.5, 2.0, 4.0, 6.0, 8.3)) mu .2:  13.90/ 14.18/ 15.67/ 17.50/ 19.21/ 21.07   mu .3:    JAM/   JAM/   JAM/   JAM/   JAM/   JAM   (+1 N plug friction, l20 convention)
+  re-latch net at the bolt tip mu .3 (u 0.3/2/4/6/8.3):   2.11/  2.20/  2.31/  2.46/  2.63
+== NEGATIVE CONTROL: no tip-bar / bolt contact (INT off) -> insertion must JAM or rise
+  press mu .2 (thumb -22/-27/-17):   6.82/  8.33/  5.77   mu .3:   8.20/ 11.05/  6.52
+  return mu .3 latched:   2.16/  1.79/  2.73   along the stroke min 1.79
+  insertion (lip, u (0.0, 0.5, 2.0, 4.0, 6.0, 8.3)) mu .2:  17.52/ 17.82/ 18.71/ 19.89/ 21.07/ 22.43   mu .3:    JAM/   JAM/   JAM/   JAM/   JAM/   JAM   (+1 N plug friction, l20 convention)
+  re-latch net at the bolt tip mu .3 (u 0.3/2/4/6/8.3):   2.04/  2.17/  2.31/  2.46/  2.63
+| target | result | verdict |
+|---|---|---|
+| press <= 12 @ mu 0.2 (thumb centre, +-5) | 8.14 worst | PASS |
+| press <= 15 @ mu 0.3 | 10.46 worst | PASS |
+| return >= 1.5 @ mu 0.3 | latched 1.79, stroke 1.79 | PASS |
+| insertion <= 25 @ mu 0.3 (+1 N plug) | 11.73 | PASS |
+| bolt re-latches by itself (>= 1.5 net @ mu 0.3, every u) | 2.11 min | PASS |
+uncaptured reference (lane 26): relatch   1.62  insert mu.3 peak   3.36
+  k x 0.85: press mu.3 worst 8.89 / return min 1.52 / insert mu.3 peak 9.12 / relatch min 1.79
+  k x 1.15: press mu.3 worst 12.02 / return min 2.06 / insert mu.3 peak 12.34 / relatch min 2.42
+EXIT=0

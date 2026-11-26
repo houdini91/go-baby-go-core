@@ -1548,3 +1548,761 @@ bigger bolt + pocket skin >= 2.5 every direction, then wobble, safety meshes, pr
 - PHASE 2: BLOCKED: Onshape signed out (see above), and Phase 1 stopped -> no FS changes written; the lane-19 pin-hole patch is still
   only a patch (cad/l19/fs_l19_pinholes.patch). FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY 977cbd15).
   Generated, not committed: l22/left_wing_grown_E8.stl (7.5 MB; regenerate with l22/bulge_grow.py 2.82).
+
+## Session 24 (CAD lane 23) 2026-11-25 -- Concept A E8, option (b): no link part, a bar/ramp on the button drives the bolt through one sliding angled contact
+Lane 23 started (base ebb33a9). Brief: lead message (lane 23) + lane20_brief.md + lane21_brief.md. Parts: button (+ bar/ramp) + bolt + one
+spring. Phase 1 = 3D fit search with control, press / 50 N stop / held-by-shape / spring / captive / return; then pinch, R1.5, print, coupon.
+Fallback (a) stacked 3D rocker. Phase 2 = Onshape sign-in check, else BLOCKED route (FS changes in git, unpushed).
+- started; progress section written first.
+- (b) RESULT 1, return force (l23/cam.py, one sliding contact, Coulomb mu at contact + bolt channel + button guide): with the spring on
+  the bolt (lane 22's (b)) the latched preload is <= 0.885 N (L0 >= 6.35 + 8.9 = 15.25 for 1 mm to solid), and the return factor
+  R/Fs peaks at ~1.06 at mu 0.3 for ANY contact angle (r 2-3; press self-locks there at mu 0.3 from r ~1.75) -> return <= 0.94 N
+  < 1.5 target. Physics bound: one spring type, spring on the bolt, cannot pass. Spring on the BUTTON (B ~7.1, r 1.26, preload 3.0 N)
+  passes press/return but needs a two-sided cam.
+- (b) RESULT 2, ASSEMBLY (l23/shadow.py -> shadow.log; control shadow_ctl.log): a one-piece button+bar can only be inserted along
+  U through its flat-face opening, so it lies in the face's U-shadow; the bolt enters only through its slot (t' >= -2.15, d' 12.9..18
+  latched). Whole-face shadow, every z 230-260: max reach t' -8.4 at usable d'; overlap with the bolt 0.0 mm2 at every z; with a
+  hidden assembly window cut forward to the throat: 5.7-6.3 mm2 (t' -14..-11, d' 12.9..16.9) vs >= 5.4 mm of contact slide needed.
+  Control (bolt region over the whole head): 28-82 mm2 at every z (instrument sees overlaps). => (b) cannot be assembled.
+- (a) stacked 3D rocker search running (l23/rocker3d.py P1|P2, CONTROL=1): plunger into the shadow, z-stacked arms, rocker through the
+  bolt slot. Instrument faults fixed before reading: room collapsed at z 236 (deleted release-shaft tunnel split the section) -> room
+  levels 231/244/252/258; 2D cross crash in the control.
+- (a) stacked rocker (l23/rocker3d.py; py = viewer .venv 3.12.3, shapely 2.2; 8cb5 export; room = filled carrier outline at z 231/244/252/
+  258 minus 1.2; forces calibrated to l21/link_press.py's rocker model). Results at base ebb33a9 + this lane's scripts:
+  | run | layouts | pass force targets | collision-free + assembly-ok | log |
+  |---|---|---|---|---|
+  | P1 real (spring on the bolt) | 186200 | 0 | 0 | rocker3d_P1.log |
+  | P1 CONTROL (unlimited room) | 220500 | 0 | 0 | rocker3d_ctl_P1.log -> the return/press bound (same physics as (b)): no rocker passes with the spring on the bolt |
+  | P2 real, 2 mm grid (spring on the button) | 39200 | 10464 | 0 | rocker3d_P2_s2.log |
+  | P2 CONTROL, 2 mm grid | 220500 | 58860 | 0 | rocker3d_ctl_P2.log |
+  CONTROL STATUS: NOT PROVEN. Instrument faults found by the control (fixed, in order): Ø4 trunnion on a 4.5 stub rejected every
+  P2 layout -> two Ø6 trunnions, stub 2 (hub R 4.5); tip R 1.5 < arm half-width 3.5 -> full-round ends (RHO 3.5; did NOT change the
+  control); 'plunger x rocker' 0.3 on every control row = the arm body tangent to the face at the rolling contact -> contact
+  neighbourhood 2 mm excluded (THE one fix the lead allowed). After it the control still finds 0: every row now shows
+  'plunger x rocker' 6.43 = my plunger model (a fixed 40 mm strip along -U behind the contact) runs through the rocker's own hub.
+  That is a remaining instrument fault, not a finding. Stopped there (lead). => (a) is UNDETERMINED; the real-room zeros are not evidence.
+  Best real P2 near-miss (rocker3d_P2_s2.log, pre-fix instrument; the 0.3 term is the fault above): pivot t' -12, d' 11, L1 5, L2 8,
+  sweep 68 deg, button 4.66 mm, press 11.4 N (mu 0.2 and 0.3), return 5.5 N, jam 3.4 MPa (all force targets PASS) but: rocker outside
+  the room 2.2, tip 2 short of the bolt 4.2, window floor 1.8 short of 1.5 mm skin, rocker 1.6 too long to turn in the plug after
+  insertion through the bolt slot, plunger face 1.0 outside the face shadow. Same in the full-grid run before the RHO change
+  (rocker3d_P2.log: pivot t' -11, d' 11: outside room 2.3, tip 2 short 3.2, turn 1.6).
+
+## HANDOFF (session 24 end, lane 23) -- read this first
+STATE: Phase 1 STOPPED (brief: neither (b) nor (a) fits/proven). No CAD, no FS changes, Phase 2 not started (lead: decision goes
+to the owner). Onshape not touched; FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY 977cbd15). The l19
+pin-hole patch is still only a patch.
+(b) no-link direct drive (button bar/ramp -> bolt), two independent blockers, both with numbers + controls:
+  1. RETURN >= 1.5 N @ mu 0.3 is impossible with the spring on the bolt (lane 22's (b)): preload <= 0.885 N, best return factor
+     1.06 -> <= 0.94 N for any contact angle (l23/cam.py). Moving the spring onto the button (r 1.26, B 7.1, preload 3.0 N) passes
+     press ~10.9 N / return ~3 N but needs a two-sided cam.
+  2. ASSEMBLY: a one-piece button+bar entering through the flat face lives in the face's U-shadow (reach t' <= -8.4 at usable
+     heights); the bolt enters through its slot (t' >= -2.15): overlap 0.0 mm2 at every z 230-260 (control 28-82 mm2). Only with a
+     hidden window cut in the plug's parent-side wall to the throat is there a 3 x 4 mm zone (t' -14..-11, d' 12.9..16.9), smaller
+     than the >= 5.4 mm contact slide. Section: l23/sec_shadow_8cb5.png.
+(a) stacked rocker: UNDETERMINED (control not proven, see above). Force side is fine with the spring on the button (P2); the
+  geometry near-misses are 2-4 mm each.
+OPTIONS for the owner/lead (not chosen): (i) 2-piece button (cap from the face + bar dropped in through a hidden window in the plug's
+  parent-side wall, snapped together inside) with the spring on the button -> 4 parts; (ii) rocker with the spring on the button,
+  after fixing the plunger model (plunger = its actual swept body, not a fixed 40 mm strip) and re-running the control; (iii) lane
+  20's D1: button on a second facet pressing along -d' (no link).
+Files: l23/cam.py, shadow.py (+ .log, _ctl.log), rocker3d.py (+ rocker3d_*.log), _secz.py, secz_8cb5.png, _sec_shadow.py,
+  sec_shadow_8cb5.png. Instrument version per log: rocker3d_P1 / _ctl_P1 / _P2_s2 = RHO 3.5, BEFORE the contact-exclusion fix;
+  rocker3d_ctl_P2 = AFTER it (current rocker3d.py); rocker3d_P2.log = killed (EXIT=143).
+
+## Session 25 (CAD lane 25) 2026-11-25 -- Concept A E8, DIRECT press: button on a ~37 deg angled patch, coaxial with the bolt (-d'), no link
+Lane 25 started (base 1f0a622). Brief: lane25_brief.md (+ lane20/21). Owner decisions fixed: straight push, E8 bolt 8 x 27 (z 230.5-257.5,
+120 mm2) square to the wall into the 16.3 bulge pocket; button presses the bolt directly along the bolt axis (-d'), flush in its own
+faired ~37 deg patch on the collar; captive, no wrong assembly, one spring. Phase 1 local (cad/l25/), Phase 2 Onshape.
+- started; progress section written first.
+- ONSHAPE CHECK (read only, 2026-11-25): the claude-in-chrome tab on the doc ('GbG_chair_forth | Side pads r5c X (review)') shows
+  no 'view only' banner and no 'Sign in' (page-text test: viewOnly false, signIn false) -> SIGNED IN. Not used (Phase 1 stopped).
+  No credentials typed. Tab closed. FS1 / Part Studio 1 / review assembly untouched (9f8fb109 / ASSEMBLY READY 977cbd15).
+- PHASE 1 (local, cad/l25/; 8cb5 export = 9f8f geometry; S frame, left side; ESTIMATES; py = ~/go-baby-go-core/models/seating/
+  laterals/viewer/.venv/bin/python 3.12.3, scipy linprog 'highs'):
+  LAYOUT FACT (l25/measure.py -> measure_8cb5.log): the patch is the plane d' 19.5 (= the plug's parent face; normal +d' = 37 deg to
+  the |x| 164.5 face). x = 165 meets it at t' -26.5 (z 231-257); the neck is t' -19.77, the mouth -14.27 -> cap t' ~-29..-15
+  (flush, the forward part on the fairing), centre t' ~-22. The bolt is t' -2.0..8.8 (pocket -2.2..9.3), centre 3.4.
+  => the thumb line and the bolt line are PARALLEL but ~25 mm apart in t'. The guide length along the travel (d') is only 7-9 mm
+  (the slider's lowest latched point = seat floor + 8.9; plug floor 3.7 in the throat). A rigid slider loaded at one line and
+  sprung at the other RACKS (drawer effect). Model: l25/direct.py, design.py, design2.py (rigid slider in (t', d'), guide contacts
+  on the t'-facing end faces, Coulomb friction, LP = the MOST favourable contact set, so every number below is a best case).
+  Controls: mu 0 with the thumb on the spring line -> press = spring, return = spring (10.00 / 1.00); thumb on the spring line,
+  mu 0.2 -> press = spring (no couple).
+  LEAD'S QUESTION ('the spring on the bolt returns both directly'): NO, two independent reasons:
+  (1) spring arithmetic, ANY layout (l25/direct.log PART A): the 0.6 x 16 spring (k 1.18, solid 5.35) over an 8.9 stroke with 1 mm
+      to solid must sit at L >= 15.25 -> preload <= 0.885 N (at release 10.68). Return can never exceed 0.885 N < 1.5, direct or
+      linked. 2 in parallel: preload 1.77 but 21.4 N at release; 2 in series: needs L >= 20.6 (fits only in the bolt, L 22.6:
+      preload 5.55, release 10.44).
+  (2) racking: with the spring on the bolt axis the press needs 19.6 N @ mu 0.2 / 24.1 @ 0.3 and the RETURN SELF-LOCKS at mu 0.3
+      (2 x 0.6x16 in series in the bolt: 19.2 / 23.6 N, return 5.55 @ mu 0, 3.23 @ 0.1, 0.91 @ 0.2, JAM @ 0.3; l25/direct.log).
+  | layout (all rigid, no link) | press mu.2 (<= 12) | press mu.3 (<= 15) | return mu.3 (>= 1.5) | insert mu.2 / mu.3 (<= 25) | log |
+  |---|---|---|---|---|---|
+  | A1 one-piece, 1 x 0.6x16 on the bolt axis | 19.6 | 24.1 | JAM | 11.4 / 16.6 | direct.log |
+  | A2 one-piece, 2 x 0.6x16 in series in the bolt | 19.2 | 23.6 | JAM | 11.1 / 16.3 | direct.log |
+  | A3 one-piece, 1 x 0.6x16 under the cap (L 15.25) | 11.6-13.6 (thumb -22 / -27 / -17) | 14.6 | 0.54 | 30.5 / 96.7 | design.log |
+  | A4 one-piece, NEW spring OD 6 x 0.5 x 25 (k ~0.46, est.) under the cap, L 16.5 | 8.4-9.9 | 10.6 | 2.40 | 22.1 / **70.0** | design.log |
+  | A4, k -30 % / +30 % | 5.9-6.9 / 10.9-12.8 | 7.4 / 13.8 | 1.68 / 3.12 | 15.4 / 49.0 ; 28.7 / 91.0 | design.log |
+  | A5 one-piece, NEW type under the cap AND in the bolt | 23.9 | 30.6 | 3.26 | 25.5 / 71.8 | design2.log |
+  | B two-part lost motion (bolt + own coaxial spring, NEW type L 22; button pushes a bolt ledge) | 10.2 (8.2-13.5) | 12.2 (9.1-18.4) | JAM (button pushed back through the ledge racks) | ~3.0 + band friction | design2.log |
+  | B + its own spring under the cap for the return | ~17.9 | - | ok | ok | design2.log (sum) |
+  No rigid layout passes press <= 12 @ 0.2 + return >= 1.5 @ 0.3 + insertion <= 25: the spring that serves the thumb must sit on
+  the thumb line, the spring that serves the lip must sit on the bolt line, and the two lines are 25 mm apart with 7-9 mm of guide.
+  Other checks (same E8 bolt + pocket, layout-independent):
+  | check | result | command -> log |
+  |---|---|---|
+  | strength, every direction (E8 bolt + 16.32 bulge pocket, unchanged) | identical to lane 22 line for line (forward lean 1.34, corner 1.35 ... bolt 3.34-13.6 x, plug 2.06-4.14 x): PASS | TAG=E8_l25 E=8 l25/strength_d.py -> strength_d_E8_l25.log (diff vs l22/strength_d_E8_l22.log: only the tag line) |
+  | held by shape @ mu 0.05 | bolt faces normal t' / z, travel d': 0 N along the travel (PASS); slider top recessed 0.3 below the plug face so a +d' load never presses it | design.log |
+  | 50 N forced press (A4) | free: skirt bottom lands on the seat floor at 8.9, 0.31 MPa; bolt jammed: the bar is a 20 mm cantilever, 5.6 MPa (<= 9, in the layer plane if printed on a z face): PASS | design.log |
+  | spring margin to solid | A4 2.6 mm (L at the stop 7.6, solid ~5.0 est.) PASS; 0.6x16 1.0 by construction | design.log |
+  | crown |x| | flush in the patch: x <= 164.5 + 0.3 x 0.61 = 164.68 at the cap's forward edge (PASS by layout) | measure_8cb5.log |
+  Sketch: l25/sec_layout_8cb5.png (z 244: patch, one-piece slider latched / at the stop, spring under the cap, the 25 mm offset).
+  New-spring caveat: OD 6 x 0.5 x 25 rate is an ESTIMATE (k = G d^4 / 8 D^3 n, 8 active coils); a new BOUGHT item (one type kept
+  if it replaces the 0.6 x 16 everywhere, which this concept allows since the 3 old springs go with the turn mechanism).
+  Also found (A4 / any one-piece slider dropped in through an open slot): the slot must be open over the throat (a bridge there
+  blocks assembly: the bolt end is 14.95-15.25 tall vs 14.6 under a bridge); with the button held down, the slot under the mouth
+  edge is 9.5 deep and closes to 0.65 on release -- reachable only from inside the pressed cap hole; not in the brief's pinch
+  check (connect motion), recorded.
+  => **STOP (brief): with no link, a hard rule fails in every layout (table). Smallest changes, for the lead / owner:**
+     (i) A4 + accept insertion at mu 0.3 as a DEVIATION settled on the coupon (22 N @ 0.2, near-jam 70 N @ 0.3), new spring type;
+     (ii) A4 with 'press to connect' (hold the button while pushing in: insertion = band friction only; press 8.4-9.9, return 2.4);
+     (iii) allow a link again (lane 21/22 rocker: did not fit; lane 23 (a) UNDETERMINED).
+  NOT RUN (stopped): wobble (lane 22: 0.90/0.94, the open slot also removes the +d' band over z 230.5-257.5: coupon variable),
+  pinch / kit-off trap / R1.5 / D3b / arm-rest meshes, print audit, coupon spec, 3/4 render, Phase 2.
+
+## HANDOFF (session 25 end, lane 25) -- read this first
+STATE: Phase 1 STOPPED (brief rule: a hard rule fails with no fix inside the decisions). Onshape SIGNED IN (checked, read only) but
+untouched: FS1 / Part Studio 1 / review assembly 9f8fb109 / ASSEMBLY READY 977cbd15; no scratch elements; no FS changes; the l19
+pin-hole patch is still only a patch. Commits local, NOT pushed.
+WHY: the patch puts the thumb at t' ~-22; the bolt is at t' 3.4: same direction, 25 mm apart; guide length along the travel 7-9 mm.
+A rigid button+bolt racks: spring on the bolt -> press 19-20 N and the return jams at mu 0.3; spring under the cap -> insertion
+70 N at mu 0.3 (22 at 0.2). Separately, the 0.6 x 16 spring cannot give 1.5 N return in ANY layout (preload <= 0.885 N).
+FILES: l25/measure.py (+ measure_8cb5.log), direct.py (+ direct.log), design.py (+ design.log), design2.py (+ design2.log),
+strength_d.py (+ strength_d_E8_l25.log), _sec0.py / sec0_8cb5.png, _sec_layout.py / sec_layout_8cb5.png.
+NEXT (if the owner picks (i) or (ii)): Phase 1 rest (meshes, print audit, coupon: add a mu / lube ladder for insertion), then Phase 2.
+
+## Session 26 (CAD lane 26) 2026-11-25 -- Concept A E8 direct press, TWO-PART layout (bolt + own spring; button + own spring; same spring type)
+Lane 26 started (base c8fe46e). Brief: lane 26 (lead message) + lane25_brief.md (+ lane20/21). Lead decisions: two-part lost motion,
+spring on the bolt (latch + click) + spring on the button (return, no side load), ONE spring type (may change), targets per brief;
+model validated against lane 25 first; Phase 1 time-boxed 45 min, STOP with numbers on a hard-rule fail. Files: cad/l26/.
+- started; progress section written first.
+- MODEL VALIDATED FIRST (l26/twopart.py -> validate.log; py = ~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python 3.12.3,
+  scipy linprog 'highs'; same LP method as l25, best contact set; the two parts solved JOINTLY, ledge force a shared unknown):
+  controls mu 0, thumb on the spring line: press 10.00 = spring 10, return 1.00 = spring 1; mu 0.2 on the spring line: 10.00 (no couple);
+  joint mu 0, thumb anywhere: press = Sb 5.20. Lane 25 two-part reproduced: press mu.2 10.21/13.45/8.23, mu.3 12.21/18.42/9.13
+  (l25: 18.41), return JAM/JAM/JAM. With the bolt part's own friction in (joint): 11.94/15.74/9.62.
+- FINDINGS on the way:
+  (1) the ledge belongs at the bolt front face t' -2: a bolt TAB reaching toward the button is worse at every length (probe.log:
+      per N of bolt spring, thumb -27, mu.3: TC -2 4.53, -14 7.76, -21 92, -25 JAM) -- the bolt's guide racks instead.
+  (2) **lane 25's well floor at d' 1.5 breaks through the child-side face**: under the skirt footprint the child face is at d' 2.96
+      (t' -29, z >= 243) .. -2.44 (t' -21) (l26/floor.py -> floor.log; 8cb5 L-L-LO). Floor = face + 1.2: 4.16 at t' -29 ..
+      -1.24 at t' -21. The skirt bottom now FOLLOWS that floor (+ the 8.9 stroke). It helps: the front guide is shorter but the rear
+      one longer, and the couple that matters gets the longer lever (bolt per N, thumb -27, mu.2: 3.03 -> 2.46; sweep4.log).
+  (3) a 0.6 x 16 or a 0.5 x 25 cannot pass: press at thumb +-5 needs a SOFT, long spring (sweep2.log: k >= 0.10 fails press;
+      sweep3/4.log). Stainless 0.35 is over-stressed (~1200 MPa); music wire is needed.
+  (4) G = 0 (the bolt's foot rests on the bar tips latched; the button is the bolt's up-stop) raises the return (the bolt preload
+      helps lift the button) without hurting the insertion (the lip pushes the bolt AWAY from the bar tips: lost motion one way).
+  (5) two button springs (same type, t' -24 + -19): return up, press up as well; best margin 2.1 % (twin.log) < one spring (below).
+- CHOSEN (l26/final.py -> final.log): bolt + own coaxial spring (t' 3.4, plug floor 3.7 -> bore top d' 25.7, Lb 22.0), foot
+  t' -5.3..-2 d' 12.9..15.0 under the bar tips; button = cap (patch, lane 25) + skirt t' -29..-21 (bottom follows floor + 8.9) +
+  bar t' -21..-2.2 (full z under the cap, 3 webs 4.0 wide from t' -15, joined by a tip bar t' -5..-2.2 d' 15.2..19.2) + own spring
+  at t' -23.5 (seat d' 3.41, top = cap underside 18.0, Lc 14.5); 2 fixed ribs 6.6 wide in the plug between the webs.
+  SPRING (ONE type, 2 per carrier): music wire OD 6.0 x 0.35 x free 45, 10 active, closed ends, solid 4.2;
+  k = G d^4 / (8 D^3 n) = 79000 x 0.35^4 / (8 x 5.65^3 x 10) = 0.0822 N/mm. tau at the stop 1181 MPa, at solid 1223 (MW 0.35
+  UTS ~2700-3000 -> 0.45 UTS 1200-1350: at the limit -> buy pre-set; coupon set test). BOM row flagged (BOM_r5c.md, NEW).
+  | target | result (thumb centre t' -22 / -27 / -17) | verdict | log |
+  |---|---|---|---|
+  | press <= 12 @ mu 0.2, thumb centre and +-5 | 8.20 / 10.02 / 6.94 | PASS | final.log |
+  | press <= 15 @ mu 0.3 (deviation cap) | 9.62 / 12.95 / 7.65 | PASS | final.log |
+  | return >= 1.5 @ mu 0.3 | latched 2.69 / 2.03 / 3.59; along the stroke min 2.06 | PASS | final.log |
+  | bolt re-latches by itself >= 1.5 net @ mu 0.3 | 1.86 (pre 1.89) | PASS | final.log |
+  | insertion <= 25 @ mu 0.3, with a click | bolt-only lead-in LP 4.0 + 1 plug friction = 5.0 (mu.2 3.7); bolt snaps out under 1.89-2.57 N | PASS | final.log |
+  | spring margin to solid >= 1 | button 1.40, bolt 8.90 | PASS | final.log |
+  | robustness, cavities NOT re-tuned | k x 0.85 .. x 1.15 and free 44 / 46: all PASS (worst: x 1.15 press mu.3 14.90; x 0.85 return 1.72, relatch 1.58) | PASS | final.log |
+  | 50 N forced press | free: skirt on the floor after 8.9 (bolt 0.9 clear), 0.33 MPa; bolt jammed: the bar tips stop on the foot; webs 7.7, full bar 7.0, foot 6.0 MPa (<= 9 = cross-layer 18 / 2) | PASS | final.log |
+  | held by shape @ mu 0.05 | bolt faces normal t' / z, travel d': 0 N along the travel (unchanged) | PASS | l25/design.log |
+  | 9.5 mm slot under the mouth edge (l25) | the bar crosses the plug face as 3 webs 4.0 between fixed ribs: pressed, each slot is 4.0 + 2 x 0.3 = **4.6 wide (< 5)**; tip zone t' -5..-2.2 is 2.8 long (t') | PASS (arithmetic) | sketch |
+  | wobble @ 60 mm (deviation allowed) | 0.880 one-sided (-t'), p-p t' 1.494 d' 0.928 z 0.670 (lane 22: 0.896); the open web slot costs nothing measurable | DEVIATION (coupon variable, as lane 22) | l26/wobble_b.py 0 / 1 -> wobble_b_s0.log 0.880, wobble_b_s1.log 0.946 (lane 22 s1 0.94) |
+  | strength (E8 bolt + pocket) | unchanged from lane 22 / 25 (same bolt section and pocket; the foot is on the bolt's inside) | PASS (cited) | l25/strength_d_E8_l25.log |
+  Captive / no wrong assembly / hidden openings (concept, arithmetic only -- verify in CAD):
+  - order: bolt (+ spring on a floor guide post) drops into its channel from the plug face; then the button drops in through the
+    patch opening, webs between the ribs, tips over the foot; 2 snap arms on the skirt's rear face (z ends, beside the spring) flex
+    in t' (in the layer plane), L 9, t 1.2, hook 0.6 -> strain 1.5 x 0.6 x 1.2 / 81 = 1.3 % (PETG ok); the hook stops under a 0.6
+    ledge in the well's rear wall = the button's up-stop; the bolt's up-stop is the button (foot under the tips). Both captive.
+  - wrong way: the button only fits its patch outline; the bolt's foot only fits the channel's front notch; a bolt flipped in d'
+    lands its solid end on the guide post and stands 8+ proud -> the button cannot go in (poka-yoke).
+  - openings: the plug-face channel and the patch hole, each filled by its own part; the web slots < 5. UNDETERMINED until CAD:
+    the snap ledge vs the floor slope, assembly clearance of the webs past the ribs with the bolt held down.
+  Print audit (arithmetic): button z-up (profile in t'-d', webs bridge 10 mm between the cap body and the tip bar <= 11, spring
+  bore horizontal -> teardrop, bar bending in the layer plane); bolt z-up (lead-in, foot in the profile; spring bore -> teardrop);
+  ribs are part of the carrier (its print orientation unchanged). UNDETERMINED until CAD: the snap hook overhang, the floor slope.
+  Safety on meshes: NOT RUN on new geometry (no new-part meshes exist yet; run in Phase 2 on the export with l15/checks.sh).
+  By construction / cited: D3b = 0 (floor = child face + 1.2, floor.log); |x| crown <= 164.68 (lane 25 patch); pinch (connect
+  motion) lane 20 5.5 neck = 0 mm2 outside the mouth (unchanged); kit-off trap: bolt protrudes 8.35 (lane 22 PASS), web slots
+  4.6 < 5; R1.5 on cap and bolt edges = a Phase 2 spec item; arm rest L-LO 9.1 < 12 still OPEN (unchanged by this lane).
+  Coupon spec (C, add to F3): socket slice + plug end with the bolt, button, both springs, ribs; variables: bolt channel clearance
+  0.10 / 0.15 / 0.20, pocket front clearance 0.15 / 0.20 / 0.30, web-rib clearance 0.2 / 0.3 / 0.4, dry vs PTFE (mu ladder).
+  Tests: C-SPR spring rate (force at L 22 and 13.4 on a kitchen scale + calipers; accept 0.070-0.095 N/mm) and free length after
+  1000 presses to the stop (accept >= 44); C-PRESS press at thumb centre / +-5 (accept <= 12, report mu-equivalent); C-RET the
+  button returns flush on its own from every depth, thumb at +-5; C-LATCH insertion force (<= 25) with an audible click, then the
+  bolt fully home (orange tell hidden) without help; C-PULL 700 N; C-JAM 50 N press with the bolt loaded; wobble at 60 mm vs BAND13.
+  Sketch: l26/sketch_twopart_8cb5.png (z 244 section + plug-face view of webs and ribs).
+- PHASE 1 RESULT: the two-part layout PASSES every force target with the new spring, with margin across k x 0.85-1.15 (best-case LP,
+  as lanes 20-25). Open: safety meshes on new geometry, snap / print details (need CAD). Phase 1 took ~25 min (14:38-15:03).
+- PHASE 2: NOT STARTED in this lane. This lane's context went to the model, sweeps and write-up; an FS1 rewrite (delete the turn
+  mechanism, new parts, 8 carriers, coupon, export + checks, assembly, shots, docs) does not fit in what is left, and a half-done
+  FS push would break the 'review assembly never breaks' rule. Onshape untouched (no sign-in check by this lane; lane 25 found it
+  signed in at ~14:00). FS1 / Part Studio 1 / review assembly as lane 25 left them (9f8fb109 / ASSEMBLY READY 977cbd15).
+
+## HANDOFF (session 26 end, lane 26) -- read this first
+STATE: Phase 1 PASS (l26/final.log table above); Phase 2 not started; Onshape untouched; commits local, NOT pushed.
+DESIGN TO BUILD (S frame, left side, E8): see the CHOSEN bullet + sketch l26/sketch_twopart_8cb5.png. Key numbers: bolt t' -2..8.8,
+d' 12.9..27.85 latched, z 230.5..257.5, foot t' -5.3..-2 d' 12.9..15.0, spring bore at t' 3.4 to d' 25.7 (teardrop), plug floor 3.7
++ guide post; button cap = lane 25 patch (d' 19.5, faired), skirt t' -29..-21 bottom = floor(t') + 8.9 with floor 4.16 @ -29 ..
+-1.24 @ -21 (floor.log), spring t' -23.5 seat d' 3.41 / top 18.0, bar t' -21..-2.2 d' 12.9..19.2 (webs 3 x 4.0 from t' -15, tip bar
+t' -5..-2.2 d' 15.2..19.2), 2 snap arms on the skirt's rear face; plug ribs 6.6 wide between the webs, ending at t' -5.3;
+stroke 8.9 to the floor; bolt release at 8.3. Spring: MW OD 6 x 0.35 x 45, 10 active (BOM row flagged NEW).
+NEXT: Phase 2 exactly as lane25_brief.md (scratch first; FS1: delete the turn mechanism + dead code, add the plug / bolt / button /
+2 springs / pocket / bulge / 5.5 neck / patch; l19 pin-hole patch; 8 carriers + coupon; export + l15/checks.sh incl. the safety
+meshes NOT run here (pinch, kit-off trap, R1.5, |x|, D3b, arm rest x 8); assembly + shots + ASSEMBLY READY; ACCEPTANCE / BOM /
+PRINT_GUIDE). Check in CAD: snap ledge vs the floor slope, webs past the ribs with the bolt held down, hook overhang.
+
+## Session 27 (CAD lane 27) 2026-11-25 -- Concept A E8 two-part direct press: PHASE 2 (Onshape build of lane 26's design)
+Lane 27 started (base 9e8f114). Brief: lane 27 (lead message) + lane25_brief.md Phase 2 (+ lane20/21). Build lane 26's CHOSEN design in
+'SCRATCH lane27' FS + PS first, then FS1; l19 pin-hole patch; 8 carriers + coupon; export + l15/checks.sh incl. the safety meshes;
+assembly + kit-off tab; shots cad/l27/; ACCEPTANCE / BOM / PRINT_GUIDE. Files: cad/l27/.
+- started; progress section written first.
+- ONSHAPE CHECK (2026-11-25, REST from a plain /api tab): sessioninfo 200, doc permissions OWNER/WRITE -> SIGNED IN. No credentials typed.
+  Part Studio 1 mv 9f8fb109 (unchanged since lane 17), Feature Studio 1 mv 24ab26fd.
+- FS rewrite (git 094c3b6 + fixes): turn mechanism + button B deleted with their dead code (teeth, bosses, catch + notch, release
+  shaft + arm, rear key plug, return springs + pegs + pockets, cam grooves, tooth recesses, 2 turn reliefs, tooth/boss/notch check
+  hooks, D1_CONTROL, dead helpers); l19 pin-hole patch applied (git apply, clean). Added: E8 bolt pocket + lane-22 growth (GROW_P 2.82
+  in bulgeProfile, 6 extra bulge stations), neck 5.5 (rear plane moved 5.25 forward), button FACET = plug face plane d' 19.5 cut over
+  the collar's parent side + crease round, latchX() (well / web slots / bolt channel / tell recess / snap recesses / seat boss / guide
+  post; button, bolt, tell, 2 springs). Arm-rest check poses -> straight push. Scripts: cad/l27/edit_*.py, dead.py.
+- SCRATCH lane27: FS f403d03e (compiles, 2 specs), PS 52ce79ca (REST copy of PS1; its FS1-namespace wing X + kit deleted, new ones
+  inserted from the scratch FS: wing FI2Yqoxu.., kit FnDY0JUX..). Gotchas met: intersectInto() CONSUMES its tool body (the envelope
+  copy vanished -> CANNOT_RESOLVE_ENTITIES); a REST feature update that regenerates > 330 s returns 500 but WAS applied this time
+  (namespace changed); the forward part of the cap sits on the crease round (d' ~18.2 at t' -29), so the first snap-arm layout (arms
+  hanging from the cap at the skirt front) cut through the cap -> arms moved to the skirt's z ends (t' -24.6..-21.6, L 8.1, flex in z
+  with the beam axis in the layer plane, hook into recesses in the well's z walls; tell set back 0.8 so the hook clears it).
+- SCRATCH BUILD scr27f (FS = git 4907870^, crease as a tangent-cylinder trim tool): kit BUILDS, Part Studio 45 parts (7 chair + 2 x 19:
+  carrier, button, bolt, tell, 2 springs, 2 screws, 2 nuts, depth, pad, ring, foam, cover, 4 carbon) -- the expected count with the
+  turn parts gone. Export (REST translation, metres) -> <scratchpad>/l27/stl_scr27f (45 STLs). Local checks (py = <scratchpad>/
+  l10venv/bin/python 3.12.3, trimesh 5.2.2; cmd: l27/latch_checks.py <scratchpad>/l27/stl_scr27f stl -> l27/latch_checks_scr27f.log,
+  instrument fixed -> _v2.log). ON THE scr27f GEOMETRY (before the fixes listed below):
+  | check | result | verdict |
+  |---|---|---|
+  | kit |x| max | carrier 164.50, button 164.50, tell 164.82, bolt 156.14 (wing 161.59) | PASS (<= 165) |
+  | static overlaps latched | car x btn / bolt / tell 0.000; spring x car 0.18 / 0.07 (end coil on the seat); **btn x bolt 3.99** (bolt foot front 0.15 into the web ends) ; **bolt x wing 7.02** (bolt rear-top corner inside the socket's rear guide WEDGE at d' 18.5-18.9, t' 7.5-8.8: the pocket started at d' 18.85) | 2 FAIL -> fixed in FS (FOOT t' -4.7; pocket from d' XD+XCLR-WEDGE-0.5), NOT rebuilt |
+  | press sweep 0 -> 8.9 (button + bolt together) | btn x car 0.000 up to 7.9, **0.27 at 8.9** (skirt lands on the floor: the hard stop; contact, check it is the floor face); bolt x car 0; bolt clears the wall at REL 8.3 (top 19.55, x wing 0) | PASS (stop) |
+  | assembly sweep (button +25 -> 0 with the bolt held at its stop) | outside the snap arms 0.000 at every step (webs past the ribs, tip bar past the foot); snap-arm zone 0.97-1.94 mm3 = the hooks against the well walls (they flex) | PASS |
+  | pressed openings | v1 metric wrong (z-run only); v2 joins the cap hole + web slots + tip zone into ONE region (25 x 28): the per-slot widths need a rib-zone metric -- web slots are 4.0 + 2 x 0.3 = 4.6 by construction | UNDETERMINED (instrument) |
+  | well floor skin | min 1.05 < 1.2 (1 mm samples of a curved child face) | FAIL -> FLOOR +0.2 in FS, NOT rebuilt |
+  | D3b (left wing child-side vertices d' < 2 vs the 8cb5 export) | max 0.057 mm (tessellation level) | PASS (mesh; the FS D3b check not run) |
+  | kit-off pocket | depth 8.38 from the wall (< 10), opening t' -2.25..7.5 x z 230.25..258 (v2; v1 rays started inside the wing) | PASS (lane 22 rule) |
+  | print (z-up button / bolt, tell flat) | button 401.9 mm2 of > 45 deg down-facing area (mostly web / slot BRIDGES <= 10, not split out yet), bolt 4.5, tell 0 | UNDETERMINED (needs a bridge-aware audit); the button spring bore was a plain cylinder -> teardrop in FS |
+  Kit warnings on scr27f: 8 collar-round edges could not take R1.5 (cylinder crease) + 48 convex edges in the collar re-check + 1 cap
+  edge. With the crease FILLET R8 (fs27e) only the 2 |x|-face top/bottom edges at t' -37 / -38 (d' ~10.5, z 268 / 218, dihedral 54)
+  failed -> git is back on the fillet (4907870); its full build (fs27g) was started in scratch at the end of this lane.
+
+## HANDOFF (session 27 end, lane 27) -- read this first
+STATE: Phase 2 PARTLY done. Feature Studio 1 / Part Studio 1 / review assembly / carrier tabs UNTOUCHED (FS1 mv 24ab26fd, PS1
+9f8fb109, ASSEMBLY READY 977cbd15 still stand). git (local, NOT pushed) = the new FS (turn mechanism gone, latch in, l19 patch) + the
+fixes above, NOT yet built in the fixed form. Onshape scratch elements LEFT IN PLACE for the next lane: Feature Studio 'SCRATCH
+lane27' f403d03e7c9c11431aa45063, Part Studio 'SCRATCH lane27' 52ce79cafcc2e93f2b901766 (wing X FI2YqoxugSbg3d2_2 + kit
+FnDY0JUXy7o5ODs_1 from the scratch FS; update the kit to a new FS microversion with REST updFeat -- it may return 500 after 330 s
+but it applied each time here). Loopback server stopped; tab closed.
+WHY NOT FINISHED: each scratch rebuild is ~4-6 min; four iterations went to real build faults (envelope consumed, snap arms through
+the crease-thin cap, rim-scan BAD_GEOMETRY, collar rounds) and the context ran out before FS1.
+NEXT (in order):
+ 1. Push git HEAD to the scratch FS, update the kit feature, read gbgSkipped / gbgKitErr (fsVar + putTxt to the loopback sink: the
+    extension blocks long JSON in the reply). Expect: the 2 |x|-face edges at t' -37/-38 (if they still fail: exclude the crease
+    edge from the collar-round batch and fillet the crease AFTER the collar rounds, or try crease R5).
+ 2. Export, re-run l27/latch_checks.py (and CTL=1 negative control: button +0.6 z must make sweep 4 fail), l20/pinch_push.py (connect
+    pinch on the real neck), l27/armrest_sweep.py on the 8 carriers (straight push), l12/carwing_depth.py, options/interfere.py (add
+    'spring' x 'bolt'/'button' as deliberate seats), kit_sharp R1.5 + its control. Write a rib-zone slot metric for 'pressed slots < 5'
+    and a bridge-aware print audit.
+ 3. Only then FS1 (2 specs, PS1 part count = 45 now, not 53: the review assembly's deleted-part instances must be removed in the same
+    step) + carriers + coupon + assembly + shots + ACCEPTANCE / BOM / PRINT_GUIDE (not touched this lane).
+OPEN DESIGN POINTS (for the lead): (a) the TELL shows orange only when the BUTTON is down; with the lane-26 lost motion a bolt that
+fails to extend by itself (kit seated, bolt stuck) moves no part the parent can see -- the tell does not catch that case; (b) the
+cap's forward ~2 mm sits on the crease round (d' ~18.2 at t' -29), so the cap top is not flat there; (c) plug section at the neck
+with the full bar head slot (d' 3.7..19.5 x z 230..258) is weaker than lane 20's PLUG_SEC (slot floor 5.45 -> 3.7): re-run the
+plug strength line.
+- LAST SCRATCH RUNS: fs27g / fs27h (crease FILLET R8 + the fixes): collar round leaves the 2 |x|-face edges (t' -35.7 z 269, t' -37.5
+  z 217, dihedral 54) at < R1.5, then the build stops after 'latch: bolt' with BAD_GEOMETRY (13 parts). Most likely an unguarded edge
+  evaluation in convexIn() during the carrier D1 re-check (the stage log has nothing after 'latch: bolt'); guarded in git HEAD
+  (fs27i), pushed to the scratch FS and the kit feature updated at the end of this lane -- RESULT NOT READ: start step 1 of the
+  HANDOFF by reading gbgKitErr / gbgSkipped of the scratch Part Studio.
+
+## Session 28 (CAD lane 28) 2026-11-25 -- Concept A E8 two-part: tell follows the bolt (C1), no silent fallbacks, crease-after-collar, plug strength, rebuild, then Phase 2
+Lane 28 started (base f40c331, lane 27 guardFail commit). Brief: lane 28 (lead message: decisions 1-6 + lane 25 Phase 2) + lane25/20/21 briefs + Session 27 HANDOFF.
+Files: cad/l28/ (+ the FS, checks, docs). Scratch: 'SCRATCH lane27' FS f403d03e / PS 52ce79ca (inherited; delete at the end).
+- started; progress section written first.
+- ONSHAPE (REST from a plain /api tab, loopback 127.0.0.1:4428 = <scratchpad>/l28/srv28.py): signed in (doc OWNER); no credentials typed.
+  Scratch PS at fs27i (lane 27's last push) had BUILT: 45 parts, no gbgKitErr. Re-synced the scratch FS to git f40c331 (fs28a).
+- DECISION 2 (BAD_GEOMETRY): fs28a (guardFail live) named the failing edges: 'GUARD opening-rim edge scan' x 3 at world (160.7,84.4,
+  299.2) (163.7,80.4,289.3) (162.8,83.7,298) + 'GUARD convexIn edge scan' at (162.8,83.7,298): all at the top end of the crease R8
+  fillet where it ran into the collar (z 289-299). ROOT CAUSE = the crease-FIRST fillet; with the crease filleted after the collar
+  rounds (decision 3) fs28b has NO guard warning (the edges are gone, not skipped). guardFail now also reports L and face count.
+  The collar D1 re-check loop had no stage (its throw read as 'latch: bolt') -> staged 'carrier: collar D1 re-check' + guarded.
+- DECISION 1 (C1 tell) -> l28/captured.py (+ .log). Capture the bolt foot in the button's tip block. FOUND: a button pulled at its
+  TIP (the bolt dragging it down on insertion) self-locks in the 8 mm skirt guide at mu >= 0.15 (tip pull at t' -3.35: mu .1 20.3 N,
+  mu .2 JAM) -- lane 25's racking physics. FIX inside the concept: guide the tip both ways -- the tip bar's rear face on the bolt's
+  front face (no relative d' motion when captured: frictionless) + a 0.7 front PLATE on the rib ends (t' -5.3 vs -5.45). Negative
+  controls: plate guide off -> insertion JAM at mu .3; bolt contact off -> JAM. Geometry (S, z-prismatic, full z): tip block t'
+  -5.3..-2.3 d' 12.9..19.2 minus the foot pocket t' -4.6.. d' 14.45..16.75 (tip bar over, plate in front, JAW under); foot t' -4.45
+  ..-2.0 d' 14.6..16.7. Pre-assembly: the foot slides into the pocket along z; the pair drops in -d'; z held by the channel.
+  | target | lane 26 (uncaptured) | lane 28 captured | verdict |
+  |---|---|---|---|
+  | press <= 12 @ mu .2 (thumb centre/+-5) | 8.20/10.02/6.94 | 8.10/9.90/6.86 | PASS |
+  | press <= 15 @ mu .3 | 9.62/12.95/7.65 | 9.36/12.61/7.44 | PASS |
+  | return >= 1.5 @ mu .3 | 2.03 min | 2.48 min (latched + stroke) | PASS |
+  | insertion <= 25 @ mu .3 (+1 plug) | 5.0 | 14.84 (mu .2 10.26) | PASS |
+  | bolt re-latches by itself @ mu .3 | 1.86 | 2.60 min over the stroke | PASS |
+  | k x 0.85 / x 1.15 | -- | press mu.3 10.72/14.50, return 2.11/2.85, insert 12.8/16.9, relatch 2.21/2.99 | PASS |
+  Tell: orange shows once the cap is >= ~1.6 below the facet (tell top d' 17.9) + 0.2 lost motion = a bolt short by >= ~1.8
+  (engagement < 6.5 of 8.35); measured on the mesh in latch_checks 3b. Strength at the stop: foot 3.1 MPa, tip bar 2.0, jaw 1.6
+  (cantilevers in the layer plane, <= 9).
+- DECISION 4 (plug strength, l28/plug_strength.py -> plug_strength_{ribs,full,tip}.log; lane 25's E8 contact model, section by a
+  0.02 grid, scaled by the ratio to lane 20's PLUG_SEC (control: grid on lane 20's slot A 1123 vs 1125, I 845558 vs 922000 -> ratio)):
+  real throat t' -13.27 (3 web slots 4.6 between the ribs) 2.16 x fuse PASS; full channel slot at the rib ends t' -5.45 2.02 PASS;
+  CONSERVATIVE one full slot d' 3.7-19.5 at the throat (not the real geometry: the ribs are there) 1.92 (< 2). Wing >= 1.34 x first
+  in every direction PASS. No slot / web change needed for the real geometry; the tip-zone margin is thin (2.02).
+- DECISION 3 (crease after the collar rounds): attempt 1 (fs28b): collar R1.5 on ALL 31 edges (0 failures; lane 27 had 2), crease
+  R8 on 3 edges; but the D1 re-check found 22 convex edges >= 10 deg (the crease ends at z ~205-211 / 283-301 + 4 arm-side neck-cut
+  edges at x ~115 that lane 27's builds had as well). Attempt 2 (fs28c): one more round pass (R1.5 / 1.0) over every edge >= 10 deg
+  left in the collar box, after the crease.
+- DECISION 3 result: attempt 1 + 2 (fs28c-e): collar round R1.5 on all 31 edges (0 failures), facet crease R8 (3 edges) AFTER it,
+  collar round 2 (15 edges, the crease ends + arm-side neck cut) -> the collar D1 re-check lists only the latch opening (below).
+  NAMED WARNING (kept in the feature message, not hidden): 'collar D1 re-check: 8 convex edges >= 10 deg still SHARP' = the well's
+  REAR WALL / rib fronts at the facet (S t' -14.7..-14.1, d' 19.1-19.5, z 229-259, 85-94 deg) after the opening-rim batch (R1) and a
+  rim pass 2 (46 edges). Under the cap when latched; exposed when the button is pressed / kit off. OPEN.
+- BAD_GEOMETRY (decision 2): the last guard warning (opening-rim scan, an edge L 20.8 at the crease top end) went away with
+  evEdgeTangentLine(arcLengthParameterization false) in the scans (fs28d, fs28e: no GUARD line). Fixed, not routed around.
+- FS1 PUSH 1 (git 2d3475b = <scratchpad>/l28/serve/fs1_l28a.fs; FS1 before = <scratchpad>/l28/serve/fs1_before_l28.fs): 2 specs;
+  PS1 wing + kit features re-pointed (REST, 164 s + 57 s): Part Studio 1 = 45 parts. SAME STEP: review assembly 4aa2e4aa -- 18
+  deleted-part instances removed (button / tell sleeve / rear key plug / release shaft / release arm / catch / 3 springs, x 2), 10
+  new parts inserted (button, bolt, tell strip, 2 springs, x 2): 45 instances, 0 missing; kit-off b6514e54 7/7, 0 missing.
+- CHECKS on PS1 ps1a (FS1 push 1 export, <scratchpad>/l28/stl_ps1a; py = <scratchpad>/l10venv/bin/python 3.12.3, trimesh 5.2.2):
+  latch_checks (l28/latch_checks.py -> latch_checks_ps1a.log + _CTL / _CTL5 / _CTL8 / _CTLT): |x| kit <= 164.50 (tell 164.10) PASS;
+  static overlaps 0 except the spring end coils on their seats (0.18 / 0.07, deliberate); press sweep clean, bolt clears the wall at
+  REL (0.000); 3b CAPTURE: the button follows the bolt (v = u - 0.1 at every u to 8.3) PASS, tell rays seen u 0/0.5/1/1.5/2/3/8.3 =
+  3/4/9/13/23/65/153 -> 3 rays LATCHED at the cap's front corner (S d' 15, t' -27..-28, the cap sits on the crease round there)
+  -> tell front end -28.6 -> -26.6 (fs1_l28b); 4 pair assembly 0.000 outside the snap arms PASS; 4b z pre-assembly 0.000 PASS;
+  5 slots pressed: seated-exposed (mouth) max inscribed 4.60 < 5 PASS; kit-off plug face 5.24 at the web-slot / tip-zone T junction,
+  depth 9.20 (< 10: lane 22 kit-off rule PASS); 6 floor skin 1.27 >= 1.2, D3b 0.057 (tessellation) PASS; 7 kit-off pocket 8.39 < 10
+  PASS. Controls: CTL (button +0.6 z) 4 FAIL 74.0 mm3 = sees it; CTL5 (6 x 6 notch in a rib) slot zone 6.62 = sees it; CTL8 (14 x 14
+  shelf) audit flags it (196 mm2 span 14); CTLT run used a too-small cube (left a 0.45 jaw sliver -> PASS): cube fixed, NOT re-run.
+  PRINT (l28/print_audit.py, bridge in any direction <= 11 + support under both ends): bolt PASS, tell PASS; button: 5 bridges
+  (largest 10.6 = the webs, cap -> tip block) PASS but 2 patches UNSUPPORTED: the button's base is 0.75 above the bed because the
+  z-low SNAP HOOK protrudes 0.75 below it (85 mm2 at S (15, -23, 230.5) + 13.6 mm2 at the tip block). OPEN: needs a 0.75 raft /
+  support under the base, or the z-low hook moved (e.g. inset the arm so the hook tip is flush with the base + a deeper recess).
+  R1.5 (l17/kit_sharp.py --scene, kit on, ps1a): carrier 0 reachable flagged features; BUTTON 1 reachable (L 605, R_est 0.6 = the
+  cap perimeter, built 'cap edge R1' < R1.5): OPEN; depth piece / pad shell / clip ring flags = pre-existing parts (not latch).
+  Control: --rmin 3.0 on the carriers flags 7846 mm vs 5183 mm (the R1.5-3 rounds become visible) = the instrument sees radius.
+  FS R1.5 re-check control: KIT_CONTROL build (fs28f_ctl, pass 2 skipped too) -> 43 sharp edges listed vs 8 nominal = sees it.
+  Pinch (l20/pinch_push.py): closing through 5 outside the mouth 0 mm2, min seated gap outside the mouth 5.54 PASS.
+  carwing (l12/carwing_depth.py): NEW 3.8 / 4.05 mm3, depth 0.48-0.50, at S d' 2.69-3.21 t' 1.2-5.6 z 241.8-246.2 = the bolt-spring
+  GUIDE POST bottom sticking out of the plug's inner face into the wing. FOUND with it: the plug's inner face tapers out (guide
+  wedge, d' 2.85 + 0.11 (t' + 1)) but the bolt channel floor was flat at 3.7: skin 1.2 at t' -3, 0.44 at t' 3, 0.01 at t' 7, THROUGH
+  behind (l28/channel_skin.py -> channel_skin_ps1a.log). FIX (fs1_l28b, git): channel floor = max(3.7, inner face + 1.0) (sloped),
+  bolt underside rises with it (bottom >= floor + 8.9 + 0.2: 12.9 -> 14.03 at the rear), post + spring from the sloped floor
+  (bolt spring 22.0 -> 21.37 latched): captured.py LB 21.37 -> press 10.02 / 12.78, return 2.49, insertion 14.90, relatch 2.65 PASS.
+- LEAD (looks): the 'two dark slot openings' at the wing-side edge of the button recess in review_parent_ps1a.png = the 3 WEB SLOTS
+  (4.6 wide, z 230.5-235.1 / 241.7-246.3 / 252.9-257.5) crossing the facet between the cap's rear edge (t' -15) and the wing's
+  leading edge (t' -14.27): the webs carry the button's press into the plug, so the slots must cross the mouth; with the cap
+  flush they read as dark slots 0.7-1.0 long (t') at the wing edge -- visible from a standing view (they face the parent). The two
+  'lines' along the facet = the R8 crease blend boundaries + the cap / opening rim rounds.
+- FS1 PUSH 2 (git = fs1_l28b: sloped channel floor, post / spring from it, bolt underside rises, tell front -26.6): scratch build
+  first (scr28g: channel skin >= 1.0 at every t' (0.91 at the wedge start t' -1), carwing 1.14 / 0.50 mm3), then FS1 (2 specs),
+  PS1 wing + kit re-pointed: 45 parts, NO part-id change -> review assembly 45 instances / 45 fixed / 0 missing, kit-off 7 / 7 / 0.
+  Carrier tabs left d305c538 + right 8af50fa6 re-pointed (set, wing, kit): 27 parts each (4 carriers + latch parts + hardware).
+  Coupon (scratch kit option COUPON, fs1_l28b) -> cad/stl/coupon (13 parts: plug end, socket slice, button / bolt / tell / 2 springs
+  (coupon), 6 clearance gauges). The latch clearance ladders of lane 26's coupon spec (channel 0.10/0.15/0.20, pocket front, web-rib)
+  are NOT in the coupon build yet: OPEN.
+- FINAL CHECKS on ps1b (= PS1 mv 75521f19 export; logs l28/*_ps1b.log): latch_checks all PASS (tell hidden latched: 0 rays; follow
+  PASS; pair assembly 0.000; slots at the mouth 4.60; kit-off 5.24 x 9.20 deep; floor skin 1.27; D3b 0.057; kit-off pocket 8.39);
+  controls CTL / CTL5 / CTL8 / CTLT all go red where they should (CTLT re-run with the fixed cube: follow FAIL). Print audit: bolt +
+  tell PASS, button 2 unsupported patches (the z-low snap hook, OPEN). pinch 0 mm2 / gap 5.51. carwing 1.14 / 0.50 (slivers).
+  channel skin >= 1.0. kit_sharp (--scene): button 1 reachable (cap perimeter R1, OPEN); carriers 6-7 reachable flagged features each
+  (largest 424 mm R_est 0.26 at S d' 9 t' -38.5 z 255; 221 mm R_est 0.67 at d' 17.4 t' -8.7 z 257): UNDETERMINED (no baseline run of
+  this mesh tool on a pre-lane-27 carrier; my ps1a parser skipped the carriers by a name bug, so ps1a is not a baseline either).
+  Arm rest x 8 (l27/armrest_sweep.py, straight push): HI 14.87-14.93, S-LO 12.75 / 12.69 PASS; L-LO 9.11 / 9.07 OPEN (as lane 17).
+  Carrier tabs: 'facet crease: no crease edge found' on one carrier per side (named warning; which one: not split per carrier) OPEN.
+- SHOTS cad/l28/: review_fullchair_ps1a.jpg, review_parent_ps1a.png, review_front_ps1a.png, review_kitoff_ps1a.png (browser,
+  Onshape review / kit-off tabs after push 1; push 2 changed only hidden latch geometry), close_button_u0 / u1.5 / u3_ps1a.png (local
+  render along the facet normal, bolt retracted 0 / 1.5 / 3: orange only when retracted), standing_parent_before_ps1b.png (3/4 kit-on
+  render = the 'before' for the lead's looks request).
+- Scratch 'SCRATCH lane27' FS + PS DELETED (REST 200 / 200). Loopback server and tab closed at the end.
+
+ASSEMBLY READY -- review assembly 4aa2e4aa (mv 7982cdc4c6e072f363108902): 45 instances, 45 fixed, 0 missing, 0 suppressed; kit-off
+b6514e54 (mv 5318de4aa87c71dbcafe66c2) 7 / 7 fixed; Part Studio 1 mv 75521f19e72d9b44f80b79d5; Feature Studio 1 mv
+4b7f6b6dc607f138488bf2da; carriers L d305c538 mv dace1636fd38ba4f2be26564, R 8af50fa6 mv 00e4170473800c996f424fb5; workspace mv as
+read 02193129c178b5e6c1bf3bdf. No Onshape version saved.
+
+## HANDOFF (session 28 end, lane 28) -- read this first
+STATE: Concept A (captured-foot two-part button + bolt) is BUILT in FS1 / PS1 / both carrier tabs / coupon; review + kit-off assemblies
+current and fixed. git local, NOT pushed. Lead decisions 1-6: done (numbers above); decision 3 left 8 latch-opening edges (named).
+NEXT (lead's looks request, 2026-11-25, NOT started):
+ (1) ANSWER: the 'two dark slot openings' = the 3 web slots (4.6 wide, z 230.5-235.1 / 241.7-246.3 / 252.9-257.5) where they cross the
+     facet between the cap's rear edge (t' -15) and the wing's leading edge (t' -14.27) / the collar's rear; they face the parent and
+     are visible from a standing view (standing_parent_before_ps1b.png). The extra lines = the R8 crease blend's two boundaries + the
+     opening rim R1 + cap edge R1 + the 0.25 cap gap.
+ (2) PROPOSAL to hide them: extend the CAP rearward over the slot mouths to the collar's rear edge (cap t' -29..-14.6; the ribs then
+     start under the cap: RIB_T0 -14.7 -> under the cap's new rear edge) so the facet shows only the cap outline; re-run captured.py
+     (the cap mass / guide unchanged), plug_strength (ribs shorter at the throat?), latch_checks 5 (slots at the mouth then covered).
+     Alternative: raise the web tops to the facet (d' 19.5) over t' -15..-14.27 so the slots are filled flush (3 small lines remain).
+ (3) lines: one facet blend = drop the opening rim to the cap gap only (rim round inside the gap), keep the crease R8 as the one blend.
+OTHER OPEN: button z-low snap hook 0.75 below the base (print support); cap perimeter R1 < 1.5; 8 sharp latch-opening edges; carrier
+'no crease edge' on one carrier per side; kit_sharp carrier flags UNDETERMINED; L-LO arm rest 9.1; latch ladders not in the coupon.
+
+## Session 29 (CAD lane 29) 2026-11-25 -- looks (hide the web slots, fewer lines), R1.5 safety (cap edge, latch-opening edges, mesh flags, 'no crease edge'), flat-printing button, coupon ladders, L-LO arm rest
+Lane 29 started (base d5dd302, lane 28 HANDOFF). Brief: lane 29 (lead message, items 1-5) + lane25/20/21 briefs + Session 28 HANDOFF.
+Files: cad/l29/ (+ the FS, checks, docs). Scratch: <scratchpad>/l29/. Onshape: SCRATCH lane29 FS + PS (to be made, deleted at the end).
+- started; progress section written first.
+- ONSHAPE (REST from a plain /api tab, loopback 127.0.0.1:4429 = <scratchpad>/l29/srv29.py): signed in (doc OWNER); no credentials typed.
+  Scratch: SFS 4522a69e4d8c293e39f20b1b SPS 23c5aae57da5c17dd6f34faf (REST copies of FS1 / PS1).
+- LOOKS, what shows (l29/render_close.py: orthographic close-ups with Onshape-style edge lines; before_standing / before_facet from
+  l28/stl_ps1b): the facet strip between the cap's rear edge (t' -15) and the wing shows the 3 web-slot mouths + 2 rib fronts. The
+  wing's mouth edge is ROUNDED (l29/mouth_probe.py on ps1b: wall inner face d' 19.85 from t' -11.9; d' 20.2 at -12.7; front face
+  -13.85 at d' 22-23), so the plug face is visible back to t' ~ -11.9 along the facet normal, not just to -14.27.
+- PLUG STRENGTH for hiding them under a cap PLATE (l29/plug_strength.py = l28's model + case 'lowrib': web slots full depth + ribs topped
+  at RIBTOP under the plate; CUT = section t'; py = ~/go-baby-go-core/.../.venv/bin/python 3.12.3 (shapely)):
+  | section | plug x fuse (min over 12 cases) |
+  |---|---|
+  | control: l28 'ribs' at -13.27 / 'full' at -13.27 | 2.16 / 1.92 (= lane 28's numbers) |
+  | ribs topped 8.4 (plate 2.0), slot floor 3.7: t' -14.5 / -13.27 / -12.5 / -11.8 | 2.01 / 2.00 / 1.99 / 1.98 FAIL |
+  | ribs topped 8.9 (plate 1.5), slot floor 3.7, t' -13.27 | 2.00 |
+  | ribs topped 8.4 + web-slot floor 4.7: t' -13.27 / -11.8 | 2.02 / 2.01 |
+  | ribs topped 8.4 + web-slot floor 5.3: t' -13.27 / -11.8 | 2.04 / 2.02 PASS (chosen; thin, like lane 28's tip zone 2.02) |
+  CHOSEN: cap plate t' -15 -> -12.0 (CAP_T1), 2.0 thick, top = the facet; ribs under it topped at d' 8.4 (t' -14.7..-11.75); web-slot
+  floor 3.7 -> 5.3 in the rib zone, webs' bottom 12.9 -> 14.4 (they only carry the press to the tip block).
+- PRINT (item 3) reasoning, recorded because the obvious fixes do not work: a hook that sticks out past the print face cannot print
+  flat; a hook kept inside the slide plane needs a carrier ledge above it inside the button's swept prism, which the cap sweeps
+  through over the 8.9 stroke (stroke 8.9 > the room under the cap: ledge >= hook top 10.6 vs cap bottom pressed 8.6); an internal
+  catch fails the same way (pocket top >= hook + 8.9 leaves a 0.7 cap); front/rear t' arms are too short (button depth 4.9-6.6 there).
+  The only geometric way out: a JOG -- the arm inset 0.75 so the hook tip is flush with the print face, and the well wall bulges in
+  0.75 over the arm's t' range (a rib of the thick wall, R1.5-able). On the LOW side the jog rib would block the tell strip's
+  insertion path (tell recess t' -26.6..-15.4 in the low wall), so: the jog is on the z-HIGH side and the button prints z-high face
+  DOWN (the low hook then points up in the print; the spring-bore teardrop flipped to -z). Bridges: the jog face 3.6 (t') and the arm
+  hook-pad -> root ~7 (d'), both <= 11.
+- R1.5 MESH FLAGS (item 2c): l17/kit_sharp.py --scene --reachonly --detail on the L-L-LO carrier: ps1b 111 reachable features 1598 mm
+  (l29/kitsharp_reach_ps1b.log) vs the LANE 17 export 8cb5 105 features 1302 mm (kitsharp_reach_8cb5.log) = the same order of size,
+  and the biggest groups sit at the same place (collar nose t' -39..-42 at the |x| face). l29/sharp_clusters.py (only breaks >= 20
+  deg = no round at all, clustered 3 mm, + the share of SLIVER facets < 0.3 mm high on the edge): ps1b 221 edges / 554 mm in 42
+  clusters, the large ones 58-100 % sliver facets = tessellation artefacts at fillet run-outs (the B-rep re-check in the FS finds no
+  convex edge >= 10 deg in the collar box other than the 8 latch-opening edges); 8cb5: 125 edges / 409 mm, same kind. Non-sliver ones:
+  (a) a 90 deg loop L 17.2 (Ø5.5 rim) at xyz (117-123, 40-43, 180-186) = the TENON end inside the depth piece's socket (depth piece
+  box x 91.9-127.8): the probe sphere fits in the enclosed cavity -> a false 'reachable' (no path from outside); present in 8cb5 too;
+  (b) single long 20-23 deg edges at S d' -2.1 t' -23.2 z 264 / 282 (8cb5: z 250 / 271) = a coarse chord across the collar loft's
+  smooth child-side face (no B-rep edge there). Real ones: the cap perimeter (R1, button) and the 8 latch-opening edges -> fixed below.
+- SCRATCH ITERATIONS (Feature Studio 'SCRATCH lane29 FS' 4522a69e, Part Studio 'SCRATCH lane29' 23c5aae5; the FS1-namespace wing + kit
+  features cannot be re-pointed to another Feature Studio by update ('Feature does not match'): deleted and re-added from the scratch FS):
+  fs29a: BOOLEAN_INVALID at 'latch: carrier cuts' = my jog-rib block made the env copy under the rib's own id prefix (solids(JR) took the
+  env copy too) -> separate ids. fs29b: BUILT, 45 parts; the 8 old latch-opening edges are gone (well rear wall now under the wing lip);
+  NEW: D1 re-check 4 sharp edges at the box jog rib's corners on the facet (z 257.4-258.8); cap edge R1 at the low arm bridge (t' -25.4);
+  plug-face slot edges R1 / R0.5 (t' -8.7, -4.2, -3.7). fs29c (cosine-spline jog, arm root 17.0, rim pass 2 from d' 16): FAILED (14 parts,
+  7 high-side rim edges un-roundable, then the button stage threw) -> switched approach (2 jog iterations = the anti-spin limit):
+  fs29d: polygon jog (straight ~14 deg ramps 3.0 long, exact planes), the outer web slots' z walls = the bolt channel's (a 0.15 step at
+  the tip zone caused the R0.5 / R1 rim edges there), deeper rim pass 2 only at the front wall.
+- CHECKS on scr29b (logs l29/*_scr29b.log, run l29/run_all.sh; py = <scratchpad>/l10venv 3.12.3, trimesh 5.2.2): |x| <= 164.50; static
+  overlaps 0 (spring seats 0.58 / 0.07); press sweep clean to the stop (0.284 at 8.9 = skirt on the floor, as lane 28); 3b the button
+  follows the bolt, tell hidden latched (0 rays), 3 / 11 / 49 / 132 rays at u 1.5 / 2 / 3 / 8.3; 4 pair assembly 0.000 outside the snap
+  arms; 6 floor skin 1.27, D3b 0.057; 7 kit-off pocket 8.39; PRINT button z-HIGH face DOWN: 0 unsupported, 5 bridges <= 9.9 PASS
+  (z-up run of the same mesh = the positive control: lane 28's 89.2 + 13.6 mm2 unsupported patches, CHECK). Section 5 split moved to
+  t' -11.25 (the pressed cap hole now runs to -11.75). Controls CTL / CTL5 / CTL8 / CTLT all red where they should be. pinch: closing
+  through 5 outside the mouth 0 mm2, min seated gap 5.52; carwing 0.24 / 0.24 / 0.02 mm3 slivers (= ps1b); channel skin = ps1b.
+- LATCH-EDGE REACH (item 2b, l29/latch_reach.py: Ø5.5 probe touching each latch-zone edge with R_est < 1.45 or break >= 45, swept straight
+  out 30 mm along the bisector, per state; positive control = ps1b; negative control CTL=1 = contact only, no sweep -> more reachable in
+  every state): ps1b kit on latched 22 edges / 76.8 mm, pressed 53 / 234.5 (incl. the 30.6 mm 127-deg knife edge where the well's front
+  wall meets the crease round, S t' -29.2 d' 16.8: never selected by the rim scans, which started at d' 18.9 / 17.9), kit off 55 / 179.0;
+  scr29b latched 18 / 28.7, pressed 39 / 141.9 (the knife edge still there in 29b, fixed in the FS from fs29c on). Pressed matters: the
+  cap sits 8.9 down, the pressing finger is IN the 14 x 27 x 8.9 pocket above it. The mesh R_est is fuzzy near 1.5 (an R1.5 round can
+  read 1.4): the B-rep list gbgLowR (every edge that got < its target radius, with its place) is the radius record; the probe gives
+  reachability.
+- fs29e / fs29f (jog ramp 2.0): WORSE (rim + cap rounds fell back to R0, 7 sharp edges: the steeper ramp's corners land next to the
+  snap-arm slot walls, 0.1 mm edges) -> back to ramp 3.0. fs29g = fs29d + the cap's FRONT edge selected for the cap round (it lies on
+  the crease round at d' ~17: sharp, break 52.8, reachable latched since lane 27, l29/latch_reach_scr29d.log): BUILT 45 parts, opening
+  rim R1.5, cap front edge rounded. Remaining B-rep low-R (gbgLowR): cap edge R1 t' -25.4 z 230.5 L 5.2 + jog L 1.1; rim R0.5 / R1
+  pieces t' -11.8 (x2, L 1.8 / 1.6), -11 (x2, L 0.6), -15.6 z 258.4 (L 6.3), jog (L 1.3); 2 obtuse 29-30 deg edges where the jog's front
+  ramp meets the crease round (D1 re-check). The mesh R_est cannot arbitrate these: the translation export draws an R1.5 round as ~2
+  facets of ~41 deg (l29/latch_reach_scr29g.log lists B-rep-R1.5 rim pieces), so gbgLowR is the record.
+- FS1 PUSH (fs29g = git HEAD FS; FS1 before = <scratchpad>/l29/serve/fs1_before_l29.fs): 2 specs. NOTE: in one workspace Onshape moves
+  every Part Studio's custom features to the Feature Studio's new microversion by itself (PS1, both carrier tabs regenerate on the
+  push; lane 28's explicit re-point was not needed). Part Studio 1: 45 parts, no feature error; review assembly 4aa2e4aa: 45 instances,
+  45 fixed, 0 suppressed, every instance's partId present in PS1 (no part-id change); kit-off b6514e54: 7 / 7 fixed.
+- LOOKS result (l29/render_close.py on scr29g, before = ps1b): after_facet_l29.png (along the facet normal) = cap outline + gap only,
+  no slot mouths; after_standing_l29.png (standing 3/4) = three small dark notches remain right at the wing edge (the slot mouths
+  behind the plate, t' -11.75..-11, under the wing's mouth round) -- much smaller than before, not a full hide.
+- FINAL CHECKS on the PS1 export ps1c (logs l29/*_ps1c.log, run l29/run_all.sh) = scr29g, identical: |x| <= 164.50; static overlaps 0
+  (spring seats 0.58 / 0.07); press sweep clean, 0.283 at the stop; tell hidden latched (0 rays), button follows the bolt; pair assembly
+  0.000; floor skin 1.27; D3b 0.057; kit-off pocket 8.39; kit-off plug face 5.24 x 9.20 deep (= lane 28, lane 22 kit-off rule PASS);
+  pinch: closing through 5 outside the mouth 0 mm2, min seated gap 5.52; carwing slivers 0.24 / 0.02 mm3 (= lane 28); channel skin =
+  lane 28; print button z-high face down: 4 bridges <= 9.9 + 1 flagged 3.6 bridge (stacked on the jog bridge) + 36 mm2 ramp (CHECK on
+  the coupon print); controls CTL / CTL5 / CTL8 / CTLT red; latch_reach ps1c latched 41 / 152.7 mm (mesh R_est fuzzy, see above).
+- SHOTS cad/l29/: before_standing_ps1b.png / before_facet_ps1b.png (before) vs after_standing_l29.png / after_facet_l29.png /
+  after_threeq_l29.png (scr29g = the FS1 content); ps1c_fullchair / ps1c_parent / ps1c_front / ps1c_threeq / ps1c_kitoff.png (local
+  renders of the PS1 export, l28/render.py), ps1c_close_{standing,facet}_latched, ps1c_close_facet_u3 (bolt 3 short: orange shows),
+  ps1c_close_facet_pressed, ps1c_close_kitoff.png (l29/render_close.py). Browser (Onshape) shots not taken this lane.
+- CARRIER TABS after the push (auto-regenerated): left d305c538 mv 5ed56236 26 parts, right 8af50fa6 mv f8a47e5c 27 parts: AR-x-L-HI
+  MISSING on both (BOOLEAN_BAD_INPUT at 'latch: carrier cuts'; 4 unnamed leftover bodies each). The 'no crease edge' warning is on
+  BOTH HI carriers per side (drop 22 and 44), not one: on HI the crease edge is taken by the collar-round batch before the R8 crease
+  step (HI blend R ~5.5-8.6 vs LO 6.4-11.9 in z sections, l29/crease_r_ps1c_L.log); the 5-point isCrease did not change that. On
+  L-HI the diagnostic lists NO convex edge near |x| 164.5 / d' 19.5 at all. Lane 28's tabs had no KitErr -> new in lane 29.
+  fs29h (intersectInto guard: skip the second subtraction when the target lies wholly inside) does NOT fix it (scratch, kit LONG/HIGH).
+- COUPON (fs29g, scratch kit option COUPON): FAILED at 'coupon: spring fixture' (BOOLEAN_SAME_INPUT: the sleeve's hole was created under
+  the sleeve's own id) -> fixed in git (fs29i), NOT rebuilt / exported. Latch ladders + PTFE pair built before that stage.
+
+ASSEMBLY READY -- review assembly 4aa2e4aa (mv e271021b56a0b3fbdb31f211): 45 instances, 45 fixed, 0 suppressed, every instance's partId
+in Part Studio 1; kit-off b6514e54 (mv b523f3e710ca6841a8902adb) 7 / 7 fixed; Part Studio 1 mv 84217d5fe17ccbf5f084bb7d (45 parts, no
+feature error); Feature Studio 1 mv fe9216e5e068e47fd750eef8 (= git fs29g, 2 specs). Carrier tabs: L-HI carriers missing (above).
+No Onshape version saved.
+
+## HANDOFF (session 29 end, lane 29) -- read this first
+STATE: FS1 / PS1 / review + kit-off assemblies = lane 29 design (cap plate over the slot mouths, lowered ribs + raised web-slot floor,
+z-high snap jog + button printed z-high face down, cap front edge + well front edge rounded, web-slot walls = channel walls). git
+local, NOT pushed; git HEAD FS = fs29i (fs29g + intersectInto guard + coupon sleeve fix) is AHEAD of FS1 (fs29g).
+Scratch LEFT IN PLACE for the repro: Feature Studio 'SCRATCH lane29 FS' 4522a69e4d8c293e39f20b1b (= fs29h), Part Studio 'SCRATCH lane29'
+23c5aae57da5c17dd6f34faf (kit feature FUzqKBN5AHwprp0_1 set to arm LONG / kit HIGH both sides = the failing case; wing FkWgyjmt16Z0YW3_2).
+NEXT (in order):
+ 1. L-HI carriers (regression): in scratch (kit LONG/HIGH), stage the 'latch: carrier cuts' block (well cut / jog rib tzPolyPrism +
+    intersectInto + union / seats) to find the failing boolean; note L-HI has NO convex edge near the |x| face / facet after the trims
+    (the whole parent-face geometry differs there) -- compare the L-HI collar with S-HI. Then push FS1 (check 2 specs, PS1 45 parts,
+    review 45/45, both carrier tabs 27 parts with 4 named carriers each) and re-export.
+ 2. Coupon: rebuild with fs29i (scratch kit option COUPON), export (expect 28 parts), PRINT_GUIDE / BOM already describe it.
+ 3. OPEN R1.5 (B-rep gbgLowR on PS1): cap edge R1 at the low arm bridge (t' -28..-22.8, L 5.2) and at the jog (L 1.1); rim R0.5 / R1
+    pieces at the plate's rear corners (t' -11.8 / -11, under the wing lip kit on), at t' -15.6 z 258.4 (L 6.3), at the jog (L 1.3); 2
+    obtuse 29-30 deg edges where the jog's front ramp meets the crease round. HI carriers: crease taken by the collar round (R3 path).
+ 4. Looks: from a standing 3/4 view three small notches remain at the wing edge (slot mouths t' -11.75..-11 under the wing's mouth
+    round); a full hide needs the plate under the bearing band (t' -11..-6.5) -- band / wobble trade, owner call.
+ 5. Print: the ramped jog leaves one 3.6 bridge stacked on the jog bridge + 36 mm2 of 14 deg ramp: check on the coupon print.
+DEVIATION for the owner: L-LO arm rest 9.1 (12 not reachable inside |x| <= 165: best route 9.86 model / ~10.4 built, a 22 mm arm only
+10.7; l29/armroute_scan.log).
+
+## Session 30 (CAD lane 30) 2026-11-25 -- L-HI carrier regression (root cause + fix), HI 'no crease edge', coupon rebuild, R1.5 low-radius edges, re-export + full checks
+Lane 30 started (base f03c7e7, lane 29 HANDOFF). Brief: lane 30 (lead message, items 1-4) + lane25/20/21 briefs + Session 29 HANDOFF.
+Files: cad/l30/ (+ the FS, checks, docs). Scratch: <scratchpad>/l30/ (loopback 127.0.0.1:4430 = l30/srv30.py). Onshape scratch = lane 29's
+SCRATCH lane29 FS 4522a69e / PS 23c5aae5 (inherited, kit LONG/HIGH; delete at the end).
+- started; progress section written first.
+- ONSHAPE (REST from a plain /api tab, loopback 127.0.0.1:4430): signed in (doc OWNER); no credentials typed. Scratch = lane 29's
+  SFS 4522a69e / SPS 23c5aae5 (kit LONG/HIGH both sides): reproduced 'latch: carrier cuts: BOOLEAN_BAD_INPUT' on fs29i (git HEAD).
+- ROOT CAUSE (item 1, bisect by staging every op of 'latch: carrier cuts' on L-HI, fs30a/b): the well cut 'wc' succeeds (body 98848.6
+  -> 83991.8 mm3); the lane 29 JOG RIB step 'intersectInto(rib, copy of the uncut carrier)' leaves the rib EMPTY ('jri done jr 0'),
+  and the union of the carrier with the (now dead) rib query throws BOOLEAN_BAD_INPUT. The rib does overlap the carrier: point probes
+  at (d' -2..19, t' -23.1, z 257.4 / 257.9) are inside BOTH the envelope and the rib, yet a direct opBoolean INTERSECTION of copies
+  gives 0 bodies = a kernel boolean failure on this collar's geometry (S-HI / LO carriers were fine). Lane 29's guard (skip when the
+  COPY is consumed) handled the opposite case (rib wholly inside) and was a silent skip.
+- FIX (fs30g, git): the rib is made by NOT cutting it: the jog prism is subtracted from the (sheared) well TOOL before the carrier cut,
+  B \ (W \ R) = (B \ W) u (R n B) = the same solid, no rib/envelope boolean at all. intersectInto: lane 29's silent skip -> a named
+  warning (copy consumed: 'target wholly inside, nothing trimmed') + a named regenError when the result is EMPTY (never a dead query).
+  First try fs30c-f built the jog prism BEFORE the W shear: the tell-recess tipBox and the W shear then threw 'Execution error'
+  (seen only because debug try-wraps reported it; that debug build's geometry was discarded) -> prism after the shear (= lane 29's
+  op order). fs30g on L-HI both sides: BUILT, 45 parts, both AR-x-L-HI carriers named, no kit error, no intersectInto warning.
+  Remaining named warnings on L-HI: 'facet crease: no crease edge found' (x2) + 'collar D1 re-check: 2 edges 29 / 30 deg' (x2).
+- HI 'no crease edge' (item 1, fs30h staged in scratch L-HI): crease edges on the body 3 before the collar round, 3 after it (R2.5),
+  0 after the ARM-SIDE neck-cut round (ceA): one of its edges (S d' -2.6 t' -20 z 284.6, 87.5 deg) shares a vertex with the crease
+  and its round took the crease. (Lane 29's 'collar round' diagnosis was the wrong step.) FIX (fs30i, git): the neck-cut-on-the-arm
+  round now runs AFTER the facet crease. L-HI both sides: 'facet crease R8 on 3 edges', no 'no crease edge' warning.
+  With the crease restored, the jog's front ramp meets the R8 round: NEW named warning 'button opening rim pass 2: 2 of 42 edges could
+  not take R0.5' at S (d' 18.3, t' -26, z 257.3, 43 deg, L 2.8) + (17.7, -27.6, 257.7, 52 deg, L 0.7), plus lane 29's 2 D1 edges 29 /
+  30 deg at world (160.9 81.9 257.5) / (161.8 80.9 257.7). OPEN (item 3).
+- ITEM 3 try 1 (fs30j, kept as <scratchpad>/l30/serve/fs30j_arcjog.fs): the jog ramps as tangent-arc S-curves (R 4.0, crossing the face
+  at 7 deg, run 3.5). WORSE: 'button opening rim: 10 of 53 edges could not take R1' + 'pass 2: 14 of 45 could not take R0.5' along
+  the whole z-high rim t' -25.8..-7.9 + 8 D1 edges (likely: the G1 arcs join the rim into one tangent chain, so one failure fails
+  the chain). Reverted to lane 29's straight ramps (fs30k = git). Flattening the wave out of the CAP is not possible inside the
+  concept: the cap sweeps d' 19.5 -> 8.6 over the rib's up-stop ledge (10.6), and the hook cannot move lower (pressed it would hit
+  the floor, FLOOR 0.6 at t' -24.6). Cap z-low edge R1 (t' -28..-22.8): the cap's top there IS the R8 crease round (down to d' ~17.9)
+  over the low arm (root d' 17.0): not yet fixed.
+- The 2 rim edges that take no round (rim pass 2, R0 at S (18.3, -26, 257.3) / (17.7, -27.6, 257.7)) are NOT new: lane 29's own PS1
+  vars (<scratchpad>/l29/serve/ps1_l29_vars.json) carry the identical warning (same edges, same L / dihedral) -- lane 29's HANDOFF
+  listed only 'jog (L 1.3)'. CORRECTION of my bisect note: fs30g on L-LO equals lane 29 there; neither lane-30 change adds them (the
+  L-LO carrier STL of PS1 differs from lane 29's ps1c by 382 tessellation lines / 9 bytes; latch_checks + latch_reach logs identical).
+  On HI they appear now because the crease exists there again.
+- FS1 PUSH (fs30k = git 76b58bf FS; FS1 before = <scratchpad>/l30/serve/fs1_before_l30.fs): 2 specs; PS1 45 parts, no kit error;
+  review assembly 45 instances / 45 fixed (occurrences) / 0 suppressed / every PS1 partId present; kit-off 7 / 7 fixed.
+  PS1 named warnings: 'button opening rim pass 2: 2 of 42 edges could not take R0.5' x2 (L, R) + 'collar D1 re-check: 2 edges 29 / 30
+  deg' x2. Microversions: PS1 3dc8959bbd673230b5a2eb37, FS1 e400c59ceabb771eb81f6801, review 5d8ea7a7e883c3b7dd26672d, kit-off
+  6514b69106fe72f3122468f8.
+- CARRIER TABS after the FS1 push (auto-regenerated): left d305c538 mv 4adbdef93b9e163f2836a162, right 8af50fa6 mv
+  b3104ce4f93dcdc1eefd8d87: 27 parts each = 4 named carriers (S-LO, S-HI, L-LO, L-HI) + latch parts + hardware + the 7 chair parts;
+  no kit error, NO leftover bodies (lane 29: 4 unnamed each), 'no crease edge' 0 times in either tab (facet crease R8 on 3 edges per
+  carrier), named warnings left: rim pass 2 (2 edges R0) + D1 re-check (2 edges 29 / 30 deg) per carrier (item 3, OPEN).
+- COUPON (item 2; scratch, fs30k, kit check set COUPON): BUILT, 28 named parts, no kit error: plug end, socket slice, button, bolt,
+  tell, 2 springs, 6 P / B gauges, the 9 lane-29 latch ladders (C 0.10 / 0.15 / 0.20, K 0.15 / 0.20 / 0.30, W 0.2 / 0.3 / 0.4), PTFE
+  button + bolt, spring fixture (base + post, cap, stop sleeves L 22 / L 13.4). Exported -> cad/stl/coupon (28 STL).
+- EXPORTS: PS1 ps1d (45 STL) + 8 carriers (from the tabs) + coupon -> <scratchpad>/l30/stl_ps1d (+ carriers/), cad/stl (local, ignored).
+- CHECKS on ps1d (bash l30/run_all.sh <scratchpad>/l30/stl_ps1d ps1d; py <scratchpad>/l10venv 3.12.3, trimesh 5.2.2; logs l30/*_ps1d.log, all
+  EXIT=0): latch_checks + the 4 controls CTL / CTL5 / CTL8 / CTLT, print_audit (+ z-up control), latch_reach (+ CTL), channel_skin:
+  IDENTICAL to lane 29's ps1c logs; pinch / carwing / kitsharp differ by tessellation only (pinch min seated gap 5.54 vs 5.52, closing
+  through 5 = 0 mm2). Arm rest x 8 (l27/armrest_sweep.py -> l30/armrest_ps1d.log): HI 14.81-14.93, S-LO 12.69 / 12.72, L-LO 9.10 / 9.08
+  (owner deviation, unchanged).
+- ITEM 3 PROBE (l30/edge_probe.py = l29 latch_reach's 5.5 probe swept 30 mm, aimed at each named low-R B-rep edge; CTL=1 contact-only =
+  the negative control; logs l30/edge_probe{,_CTL}_ps1d.log): EVERY listed edge is finger-reachable in some state:
+  | edge (S d' t' z) | latched | pressed | kit off pressed |
+  |---|---|---|---|
+  | rim pass 2 R0 #1 (18.3 -26 257.3, 43 deg) | 1/17 | 16/17 | 16/17 |
+  | rim pass 2 R0 #2 (17.7 -27.6 257.7, 52 deg) | 2/7 | 7/7 | 7/7 |
+  | D1 29 deg (19.4 -19.9 257.5) / D1 30 deg (19.5 -21.3 257.7) | 2/19, 14/43 | 16/19, 40/43 | 19/19, 42/43 |
+  | cap low edge R1 over the snap arm (19.2 -25.4 230.5, L 5.2) | 3/9 | 0/9 | 0/9 (latched kit off 3/9) |
+  | cap edge at the jog R1 (19.2 -21.9 257.5, L 1.1) | 1/9 | 0/9 | 0/9 |
+  | rim R0.5 t' -15.6 z 258.4 (L 6.3) | 0/1 | 0/1 | 1/1 |
+  | rim R0.5 t' -11.8 (z 230.1 / 257.9) | 0/48, 0/50 | 0/48, 0/50 | 19/48, 23/50 (kit off) |
+  The CTL run is >= the swept run in every cell (it sees contact). So no listed edge can be recorded as 'not reachable' (the t' -11.8
+  pieces are unreachable kit ON only). ITEM 3 NOT FIXED: OPEN (see HANDOFF).
+- SHOTS cad/l30/: onshape_review_fullchair_l30.jpg + onshape_review_kitoff_l30.jpg (BROWSER: the Onshape review / kit-off tabs after
+  the push; instance icons show the Part Studio's named warnings); local renders of the ps1d export: ps1d_fullchair (3/4 full chair),
+  ps1d_parent, ps1d_front, ps1d_kitoff (l28/render.py), ps1d_close_standing_latched (standing-view button close-up) + ps1d_close_threeq
+  (l29/render_close.py).
+- Scratch 'SCRATCH lane29' PS + 'SCRATCH lane29 FS' DELETED (REST 200 / 200; no SCRATCH element left, 21 elements). Tabs closed;
+  loopback server stopped by PID.
+- DOCS: ACCEPTANCE (lane 30 status block), BOM (lane 30 status line; no part-list change), PRINT_GUIDE (coupon built, 8 carriers).
+
+ASSEMBLY READY -- review assembly 4aa2e4aa (mv 5d8ea7a7e883c3b7dd26672d): 45 instances, 45 fixed, 0 suppressed, every instance's partId
+in Part Studio 1; kit-off b6514e54 (mv 6514b69106fe72f3122468f8) 7 / 7 fixed; Part Studio 1 mv 3dc8959bbd673230b5a2eb37 (45 parts, no
+kit error); Feature Studio 1 mv e400c59ceabb771eb81f6801 (= git FS fs30k, 2 specs); carriers L d305c538 mv 4adbdef93b9e163f2836a162,
+R 8af50fa6 mv b3104ce4f93dcdc1eefd8d87 (4 + 4 named carriers); workspace mv after the scratch delete 8f66cb367bf01403db724084.
+No Onshape version saved.
+
+## HANDOFF (session 30 end, lane 30) -- read this first
+STATE: FS1 = git FS (fs30k). All 8 carriers + PS1 + coupon build; review 45/45, kit-off 7/7. git local, NOT pushed. No scratch studios.
+DONE: L-HI regression (root cause: kernel-empty rib n envelope intersection -> union BAD_INPUT; rib now = not-cut, no boolean);
+HI crease (arm-side round moved after the crease); intersectInto guards named; coupon built + exported; battery + controls on ps1d.
+OPEN (item 3, R1.5 -- all reachable, cad/l30/edge_probe_ps1d.log):
+ a. 2 rim edges with NO round at the jog front ramp x crease R8 (S 18.3/-26/257.3, 17.7/-27.6/257.7; pre-existing on LO since lane 29,
+    now also on HI) + the 2 D1 edges 29 / 30 deg there. Ideas not yet tried: (i) a dedicated variable-radius / setback round on the
+    ramp x crease corner before the rim batch; (ii) extend the jog's FRONT end into the well's front wall (no front ramp; the print
+    then needs the inset region bridged from the rear ramp only: check the print audit); (iii) move the snap arms rearward out of the
+    crease band (t' -24.6..-21.6 -> ~ -20..-17: check SKIRT_T1 -21.0, the tell recess, the bar head).
+ b. cap low edge R1 over the low snap arm (the cap top is the crease round, d' ~17.9, over the slot top 17.0): lower SNAP[2] (root)
+    to ~16.0 (arm L 6.6, strain ~1.7 %: re-run captured.py / the press + insertion numbers) or move the arms out of the crease band (a.iii).
+ c. cap edge at the jog R1 (L 1.1); rim R0.5 at t' -15.6 (L 6.3); rim R0.5 at t' -11.8 (kit-off reachable only).
+ Anti-spin: the tangent-arc jog (fs30j) is a dead end (G1 chain fails as a whole).
+UNCHANGED: L-LO arm rest 9.1 (owner deviation); 3 small notches at the wing edge (owner call); looks / button concept / plate position.
+
+## Session 31 (CAD lane 31) 2026-11-25 -- R1.5 on every finger-reachable edge around the button cap + opening rim
+Lane 31 started (base 7405cd4, lane 30 HANDOFF). Brief: lane 31 (lead message: one item, R1.5 cap/rim; routes 1 snap arms out of the crease
+band, 2 jog front ramp, 3 special corner round; 2 attempts each, rebuild < 15 min) + lane25/20/21 briefs + Session 30 HANDOFF.
+Files: cad/l31/ (+ the FS, checks, docs). Scratch: <scratchpad>/l31/. Onshape: SCRATCH lane31 FS + PS (to be made, deleted at the end).
+- started; progress section written first.
+- ONSHAPE (REST from a plain /api tab, loopback 127.0.0.1:4431 = <scratchpad>/l31/srv31.py): signed in; no credentials typed. Scratch: SFS
+  ba1f1a0112d5db8dffeb5c0f / SPS 379095db1a78a9393bf8235d (REST copies of FS1 / PS1).
+- CREASE BAND (l31/cap_profile.py on <scratchpad>/l30/stl_ps1d): the cap top dips below the facet for t' < ~-24.3 (all z); flat d' 19.5
+  from -24 to -12. The jog (old arms t' -24.6..-21.6, ramps 3.0) ran -28.4..-17.8: its front ramp sat in the crease band.
+- ATTEMPT 1 (route 1 + the t' -11.8 step, fs31a): arms -> t' -20.6..-17.6 (bar zone, flat cap top), JOG_RAMP 3.0 -> 2.4 (jog t' -23.3..
+  -14.9 at the face: wholly on the flat facet, ends before RIB_T0 -14.7), a floor pocket under each arm (pressed arm bottom d' 0.5 <
+  CH_FLOOR 3.7; pocket to 0.3, child face ~-2.4), outer web-slot z walls start at the well walls at t' -11.75 and taper 0.1 to the
+  channel walls (cause guess for the t' -11.8 R0.5 pieces: the 0.1 step between well wall 0.25 and slot wall 0.15 clearance).
+- fs31a pushed to the scratch FS: compiles (2 feature specs, no error). The scratch PS re-point (delete + re-add the wing / kit features
+  from the scratch FS) did NOT run: the first try timed out in the tab (45 s eval limit); the background retry got HTTP 429.
+- BLOCKED (OBSERVED, not caused by a build error): every /api/partstudios/... call (features GET, PS1 included) returns 429 'Too many
+  requests', header retry-after 63993 s (~17.8 h from ~19:40 UTC 2026-11-25), x-rate-limit-remaining 0. Documents / elements / Feature Studio
+  endpoints still answer 200. No Part Studio regen, export, assembly or carrier read is possible until then. No UI workaround tried: an
+  STL export from the UI is a file download (needs the owner's OK) and the full check set needs ~50 STL exports.
+- LOCAL checks that do not need the build (attempt 1 geometry):
+  | check | result | verdict |
+  |---|---|---|
+  | press / return / insertion / re-latch (l28/captured.py LB 21.37 -> l31/captured_fs31a.log) | 10.02 / 12.78 mu.3 / 2.49 / 14.90 / 2.65; byte-identical to l28/captured_LB2137.log | PASS, but the model has NO snap-arm term (button contacts = the floor guides), so it cannot see the arm move: not evidence for or against it |
+  | plug strength, outer slot walls 230.25 / 257.75 (l31/plug_strength.py) | t' -11.8 lowrib 2.02 (control = lane 29 case 2.02, A 1119 -> 1118), t' -13.27 2.04, t' -11.0 full ribs 2.17 | PASS (thin, as lane 29) |
+  | snap strain (arithmetic, L = root 17.0 - bottom 9.4 = 7.6) | 1.5 x 0.5 x 1.0 / 7.6^2 = 1.30 % (lane 29's comment used L 7.8 -> 1.23 %: L is 7.6 since the root moved to 17.0) | PASS <= 1.5 |
+  | jog vs crease band (l31/cap_profile_ps1d.log) | jog face crossings t' -23.3 / -14.9; crease band t' < ~-24.3; RIB_T0 -14.7 | by construction, UNVERIFIED in CAD |
+  | arm-pocket skin (l26/floor.log child face t' -21: -2.44) | pocket floor 0.3 -> skin ~2.7 >= 1.2 | arithmetic |
+  | outer web slot width | 4.85 at the well end (was 4.75) | < 5 by arithmetic; latch_checks 5 NOT run |
+  NOT RUN (need the build): slots < 5 on the mesh, tell, pinch, print audit, latch_reach, edge check + targeted probe + controls, carriers,
+  coupon, review / kit-off.
+- Scratch 'SCRATCH lane31' PS + 'SCRATCH lane31 FS' DELETED (REST 200 / 200; 21 elements, none of mine left; the 2 'SP review ... (scratch)'
+  elements predate this lane). PS1 mv 3dc8959b / FS1 mv e400c59c = lane 30's: the review assembly was not touched. Tab closed; loopback
+  server stopped by PID (2762061).
+
+## HANDOFF (session 31 end, lane 31) -- read this first
+STATE: BLOCKED by the Onshape Part Studio API throttle (429, retry-after ~17.8 h from ~19:40 UTC 2026-11-25). Onshape = lane 30's ASSEMBLY
+READY state, unchanged (no FS1 push, no version). git: the FS = fs31a (attempt 1 below), compiles, NOT BUILT; FS1 is BEHIND git. Not pushed.
+NEXT (when /api/partstudios answers 200 again; check with one GET first):
+ 1. Scratch: copy FS1 + PS1, push git FS (fs31a) to the scratch FS, delete + re-add the wing / kit features from it (lane 29 note: update
+    cannot re-point to another FS). Run long calls in the background (window.bg pattern) and poll: they exceed the tab's 45 s eval limit.
+ 2. Read gbgSkipped / gbgLowR on L-LO and L-HI (kit feature params). Expect: no 'rim pass 2 ... R0.5', no 'D1 re-check 29 / 30 deg', no cap
+    edge R1, no rim R0.5 at t' -11.8. If the jog corners still take < R1.5 on the flat: route 3 (a dedicated round on the 4 jog bend
+    edges before the rim batch) is the next try; the tangent-arc jog (fs30j) is a known dead end.
+ 3. The t' -15.6 z 258.4 R0.5 rim piece (L 6.3): cause NOT found (not the slot step; z 258.4 is 0.65 outside the well wall). Read its
+    endpoints from gbgLowR after the build; the new rear jog crossing at -14.9 is close to it.
+ 4. Then the full check set (cad/l30/run_all.sh, with lane 30's edge probe re-aimed at the new gbgLowR list), FS1 push, carriers, coupon,
+    review 45/45, kit-off 7/7, shots in cad/l31/, ACCEPTANCE.
+EDGES STILL OPEN (all reachable, lane 30's cad/l30/edge_probe_ps1d.log, S frame left carrier):
+ | edge | location (d' t' z) | radius | reachable in |
+ |---|---|---|---|
+ | rim at the jog front ramp x crease R8 #1 | 18.3 -26.0 257.3 (43 deg, L 2.8) | none (R0) | latched 1/17, pressed 16/17, kit off 16/17 |
+ | rim at the jog front ramp x crease R8 #2 | 17.7 -27.6 257.7 (52 deg, L 0.7) | none (R0) | latched 2/7, pressed 7/7, kit off 7/7 |
+ | D1 edges there | 19.4 -19.9 257.5 / 19.5 -21.3 257.7 | 29 / 30 deg, unrounded | pressed 16/19, 40/43; kit off 19/19, 42/43 |
+ | cap low edge over the snap arm | 19.2 -25.4 230.5 (L 5.2) | R1 | latched 3/9 |
+ | cap edge at the jog | 19.2 -21.9 257.5 (L 1.1) | R1 | latched 1/9 |
+ | rim at t' -15.6 | 19.5 -15.6 258.4 (L 6.3) | R0.5 | kit off pressed 1/1 |
+ | rim at the plate rear corners | 18.9 -11.8 230.1 / 19.0 -11.8 257.9 (L 1.8 / 1.6) | R0.5 | kit off only: 19/48, 23/50 |
+UNCHANGED: L-LO arm rest 9.1 (owner deviation); the 3 small notches at the wing edge (owner call).
+
+## Session 32 (CAD lane 32) 2026-11-26 -- final fix round: plug strength sweep, stock spring, up-stop, standing tell, plate pinch, stowage, docs
+Lane 32 started (base 88fa8ff, lane 31 HANDOFF). Brief: <scratchpad>/lane32_brief.md + lane25/20/21 + reviews2/*.
+Files: cad/l32/ (+ the FS, checks, docs). Scratch: <scratchpad>/l32/. Onshape: SCRATCH lane32 FS + PS (Phase 2 only, after the 429 clears).
+- started; progress section written first.
+- ITEM 1 (plug strength, l32/): l32/strength_d.py = l28's + CUT_T for every case + plug_x(rows, sec, mode) on a REAL section (modes REV
+  = the reviewer's (real A / I, fibres 45 / 8.5 about (11, 255)), FIB = abs-sum at the real centroid + fibres, LIN = the beam stress
+  field over the real cells) + vectorised contacts. Control: CASE=ribs via l32/plug_strength.py is IDENTICAL to l31's (diff of logs).
+  l32/plug_sweep.py = the STANDING mesh-section sweep (t' -14..9 step 0.25, exit 1 below MIN). On lane 30's ps1d L-L-LO
+  (l32/plug_sweep_ps1d.log): REV min 1.71, FIB 1.45, LIN 1.47, all at the pins (t' -5.25..+0.5); throat REV 2.06-2.08 / LIN 2.04-2.07.
+  Local pin-move estimate (PINMOVE fills the old columns, cuts the new ones; control PINMOVE -3.2,-3.2 gives LIN 1.42 vs the mesh 1.47
+  = conservative): PIN_T +5.0 (flats +-t', nut top 13.6): REV >= 2.06 all along (min = throat), LIN 1.85 at t' 2.5; +5.5: LIN 1.91
+  but the hex is 0.1-0.5 from the plug's rear face (9.6-10.0). FINDING (inherent, not the pins): the latch zone t' -5.25..-0.5 (stadium
+  minus the full 3.7..19.5 x 230.2..257.8 channel, A 1030) is REV 2.07-2.35 but LIN 1.91-2.0: below 2.0 by the honest fibre methods.
+  No fix inside the owner decisions (bolt 8 x 27, stroke 8.9 set the channel); the coupon full-carrier corner pull settles it.
+  FS: PIN_T -3.2 -> +5.0, both nut hexes flats +-t' (rot 30).
+- ITEM 2 (stock spring): web research (catalogue pages opened: leespring.com product pages + US catalogue PDF; federnshop.com D-042J).
+  l28/captured.py changed IN PLACE: env K / L0 / LC + DRAG (bore drag fraction: +on press / insertion, -on return / re-latch);
+  control (no env) = l31/captured_fs31a.log byte-identical. Candidates, DRAG 0.03, LB 21.37 (logs l32/captured_<part>.log):
+  | spring (stock) | k N/mm | L0 | solid | press mu.2 / .3 | return | re-latch | insert | verdict |
+  |---|---|---|---|---|---|---|---|---|
+  | Lee CI 012EG 13 M (0.30 x OD 5.54) | 0.061 | 44.45 | 4.01 | 7.54 / 9.62 | 1.76 | 1.87 | 11.47 | PASS (k x .85: return 1.49) |
+  | Lee CI 012EG 12 M | 0.072 | 38.10 | 3.56 | 7.22 / 9.18 | 1.62 | 1.64 | 11.22 | PASS, thin (k x .85: 1.38 / 1.40) |
+  | Lee CI 012EG 11 M | 0.087 | 31.75 | 3.10 | 6.69 / 8.47 | 1.41 | 1.30 | 10.76 | FAIL return / re-latch |
+  | Gutekunst D-042J-03 (0.4 x 6.0) | 0.175 | 30.2 | ~4.2 | 12.46 / 15.76 | 2.56 | 2.29 | 19.37 | FAIL press |
+  | Lee LC 016C 14 M (0.41 x 6.10) | 0.193 | 31.75 | 4.14 | 14.84 / 18.80 | 3.12 | 2.89 | 22.66 | FAIL press |
+  CHOSEN: CI 012EG 13 M with the bolt spring's bore top 25.7 -> 23.73 (LB 19.4): press 7.84 / 10.03, return 1.77, re-latch 1.99,
+  insertion 11.60; k x 0.85: return 1.51 / re-latch 1.69; k x 1.15: press mu.3 11.54 (l32/captured_CI012EG13M_LB19.4.log).
+  Margin to solid: button 14.5 - 8.9 = 5.6 vs 4.01 = 1.59; bolt 10.5 vs 4.01. Max force 2.37 N < Lee load at solid 2.49 N.
+  FS: SPR_B / SPR_ID, bore r 3.3 -> 3.05 (Lee hole 5.94), end-coil GRIP r 2.66 x 1.2 at each part's bore top (springs ride in their
+  part: assembly not blind), button-spring guide pin r 2.2 to d' 8.0 on its boss (buckling L0/D 8.5; the bolt spring has its post),
+  coupon fixture stops 19.4 / 14.5.
+- ITEM 3 (up-stop): POCKET tip clearance 0.35 -> 0.0 (latched, the bolt top lands on the wing's pocket floor; the button lands on the
+  bolt foot via the tip bar's 0.05) + HOOK_FREE 0.45 (snap ledge above the hook's latched top): connects slam into the wing, not
+  the hooks; the hooks carry only the kit-off preload (cap 0.5 proud kit-off). Snap strain unchanged 1.30 % (L 7.6, 0.5 overlap).
+- ITEM 5 (plate pinch): wing lip over the plate's path measured on ps1d (ray +d' at z 233-250): no wing for t' <= -14, d' 21.0 at
+  -13.5, 20.3 at -13, 20.0 at -12.5, 19.9 at -12. PLATE false: the cap ends at its own rear end BTN_T[1] -15 (1.1 short of the lip);
+  lane 28's well end (RIB_T0) back, ribs full height (no lowrib section: plug stronger there), outer-slot taper from RIB_T0.
+  LOOKS COST: the 3 web slots (4.6 wide) show again in the facet between the cap and the mouth (t' -14.7..-12, partly under the lip).
+- ITEM 4b (tell strip): real SNAP: a bump r 0.5 (0.3 proud, 0.15 interference) on each end, dimples in the recess end walls.
+- ITEM 4 (second, standing-visible tell): NOT BUILT. Analysis: the button moves along -d' = world (-0.80, -0.61, 0); the flat face's
+  normal is +x, so a window there looks along (-0.80 d', +0.61 t'): the skirt front face slides IN its own plane past the window and
+  an orange band on it is seen only for u ~0.5 .. ~4 (band 15.15-17.0 under the crease) and chair colour again beyond (u 8.3 = bolt
+  fully out would read 'latched': unsafe). The collar top is ~46 above the well (z 304 vs 257.5). A correct standing tell needs a
+  motion reverser (a lever flag = a new part) or a sight-line change: owner decision. OPEN.
+- ITEM 6 (stowage): NOT BUILT. Candidate: a 2-cap pocket on the depth piece's carrier-facing face (x 115, 15 x 22.6, covered when
+  assembled; the M5 x 20 pins do not fit there). OPEN (needs a look at the depth piece's internals in CAD).
+- ITEM 7 + 8 docs: PRINT_GUIDE r5c section rewritten (stale lane 28 mv removed, assembly with spring grips / tell snap / pins at the
+  rear, 'fit the pads before seating the child; keep children's hands clear while connecting', static-pin release note, coupon tests
+  C-HOOK 500 connects + 24 h 60 C, C-PULL full carrier corner pull pins OUT, press at both cap ends in t' and z, C-SPR 19.4 / 14.5);
+  BOM rows (button, bolt coupon units, tell orange PETG, coupon, spring stock part + 16 + 8, closed ends, materials).
+- ONSHAPE (08:45 UTC, own tab, plain /api page; REST with the raw XSRF cookie; loopback 127.0.0.1:4432 = <scratchpad>/l32/srv32.py):
+  signed in (sessioninfo 200); no credentials typed. Part Studio API NOT touched (429 window until ~13:30 UTC).
+  - FS COMPILE CHECK: FS1 copied to 'SCRATCH lane32 FS' (e ca56901159a29ff8a4ecb2d6); git FS (= <scratchpad>/l32/serve/fs32a.fs,
+    git 328ac69) pushed: contents read back identical (273722 chars), featurespecs 2 -> compiles. NOT BUILT (no Part Studio call).
+  - AUDIT ITEM 4 (lead): branch 'Assembly 1' (e 88a86efd) had support_left_wing <1> / support_right_wing <1> with partId '' (Part
+    Studio 1 no longer makes them; no mate referenced them). Both DELETED by REST (200 / 200): 18 -> 16 instances, 0 broken.
+
+## Session 33 (CAD lane 33) 2026-11-26 -- Phase 2: build + owner/lead decisions (plug deviation, collar-top tell, cap plate, stowage) + audit
+Lane 33 started (base a4ff5db, STATE.md + lane32_brief Phase 2). Files: cad/l33/ (+ the FS, checks, docs). Scratch: <scratchpad>/l33/
+(loopback 127.0.0.1:4432 = <scratchpad>/l33/srv33.py, PID in srv33.pid). Onshape: Chrome signed in (sessioninfo 200, 11:20 UTC); Part
+Studio API not touched before 13:32 UTC (lane 31's 429 window).
+- OWNER (2026-11-26): plug kept at the 348 N fuse; plug 1.85-1.91x (stricter) / 2.06x (reviewer) = accepted DEVIATION, the coupon's
+  full-carrier pull decides.
+- PLATE vs LIP (l33/lip_start.py on lane 30's ps1d, l33/lip_start_ps1d.log): +d' rays from the plate path (55 z rows) first meet the
+  wing at t' -13.8 (d' 21.78); none at t' <= -13.9. A plate ending >= 1 mm short of the lip ends at t' <= -14.85, which is the cap's
+  own rear end (-15.0) and in front of the slot mouths (RIB_T0 -14.7): no moving plate can satisfy both the 1 mm rule and hide the
+  slots. A fixed bridge over the slot mouths blocks the button's drop-in assembly (the webs enter the slots along -d').
