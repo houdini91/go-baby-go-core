@@ -1754,6 +1754,19 @@ export function buildDepth(context is Context, id is Id, zp is number, xe is num
     const xj = xe - JS_DX;  const yb = YAX + ARM_W / 2;
     cylAx(context, K + "js", vector(xj, yb + 1, zp), vector(xj, YAX - 3.0, zp), M5_CLEAR / 2);
     fCone(context, K + "jsk", { "bottomCenter" : v3(xj, yb - (CSK_M5_R - 2.75), zp), "topCenter" : v3(xj, yb + 0.05, zp), "bottomRadius" : 2.75 * millimeter, "topRadius" : CSK_M5_R * millimeter });
+    // lane 33 (lead decision: STOWAGE): parking pockets for the spare pin caps in the sleeve floor (the face the tenon tip covers,
+    // STEP_GAP away: hidden and captive once the kit is assembled). Each = the service seat: a 90 deg cone for the cap's cone + a
+    // M5_CLEAR hole for its crush-rib stem (the same press fit as in the carrier). Two pockets at z +-6 (D1-D3); D0's pad nut pockets
+    // reach to ~x 114 at z +-7..15, so D0 gets ONE pocket on the axis.
+    {
+        const xsb = xe - TEN_L - STEP_GAP;
+        const zo = xs > 100.0 ? [0.0] : [-6.0, 6.0];
+        for (var i = 0; i < size(zo); i += 1)
+        {
+            fCone(context, K + ("pk" ~ i), { "bottomCenter" : v3(xsb - 2.6, YAX, zp + zo[i]), "topCenter" : v3(xsb + 0.05, YAX, zp + zo[i]), "bottomRadius" : 2.75 * millimeter, "topRadius" : 5.4 * millimeter });
+            cylAx(context, K + ("ph" ~ i), vector(xsb - 2.5, YAX, zp + zo[i]), vector(xsb - 6.0, YAX, zp + zo[i]), M5_CLEAR / 2);
+        }
+    }
     opBoolean(context, id + "cutop", { "tools" : qUnion([solids(context, K), solids(context, P)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
     // the joint-screw cone leaves two zero-volume crumbs on the back face (y 49): keep the big piece, drop crumbs < 1 mm3
     var big = undefined;  var vb = -1;  var crumbs = [];
@@ -1874,6 +1887,18 @@ const HOOK_FREE = 0.45;   // lane 32: the snap ledge sits this far above the hoo
 const SNAP = [-20.6, -17.6, 17.0, 9.4, 1.0, 0.8, 0.75];   // lane 29: root d' 17.5 -> 17.0 (cap bridge over the arm 2.0 -> 2.5: the cap edge took only R1 there); L 7.8, strain 1.5 x 0.5 x 1.0 / 7.8^2 = 1.23 %
 const TELL_SNAP = [0.5, 0.3];   // lane 32: tell-strip end bump: radius, proud of the end face (recess clearance 0.15 -> 0.15 interference)
 const TELL = [-26.6, -15.4, 11.2, 17.0, 1.2, 0.8];   // lane 28: top 17.9 -> 17.0 (scr28d: 27 oblique rays saw orange LATCHED down the rim-round V); front -28.6 -> -26.6 (ps1a: 3 rays at the cap's front corner on the crease round)               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall (> the hook's 0.5 into it)
+// lane 33 (owner 2026-11-26): STANDING-VIEW TELL on the collar TOP. An orange FLAG (separate printed part, snapped into a socket in the
+// button's z-high face, so it moves with the button) rises through a channel in the collar to a head just under the collar top. A
+// window (8 along d' x 3.2 along t') opens the top over the head's path: LATCHED the head sits TF_G past the window's +d' end, under
+// the top skin (nothing orange shows); a button held down by a short bolt (u ~ shortfall - 0.2) slides the head -d' into the window
+// (orange from u > TF_G, still in the window at full stroke). Site: the collar dome t' -24.0..-20.8 (top z 302.3..305.9; >= 1.2 skin over the cavity,
+// l33/collar_top_ps1d.log), in front of the z-high snap arm; the window's -t' wall is chamfered 30 deg (a standing parent at the
+// side-front (600, -350, 1300) looks ~30 deg off vertical, mostly along -t'). Assembly: press the button >= 2.3, drop the flag in
+// through the window, push its foot into the button socket (2 detent bumps), release. Missing flag: the window never shows orange.
+const TF_T = [-24.0, -20.8];  const TF_C = 0.3;                 // window / head cavity t'; clearance (the head is TF_T -+ TF_C)
+const TF_WIN = [7.0, 15.0];  const TF_G = 0.1;  const TF_L = 2.0;  // window d'; latched head starts TF_G past the window, length d'
+const TF_HZ = [299.3, 300.8];  const TF_ST = -22.2;  const TF_FOOT = 254.6;   // head z; stem t' end (stem t' TF_T[0] + TF_C .. TF_ST); stem bottom z
+const TF_SNAP = [0.5, 0.25];  const TF_CH = 30.0;               // foot detent bump r, proud (0.15 interference over the 0.1 socket clearance); window -t' wall chamfer (deg)
 const COL_REAR_NORING = [-14.7699, 0.023, 0.0005];                              // lane 12: collar rear plane t' = a + b d' + c z, now INSIDE the lip ring (the ring is the collar's back; was -14.7699 + 0.023 d' + 0.0005 z)
 const BAND13 = 0.15;  const RAMP13 = 1.5;                                  // lane 13: bearing-band clearance per side (COUPON VARIABLE, F3 ladder) and end ramp
 const BANDS13 = [[-11.0, -6.5, 2.246, 19.791, 4.6, 17.0], [2.0, 6.0, 3.20, 18.75, 4.6, 17.0]];   // t0, t1, -d' wall ref, +d' wall ref (face = ref -/+ BAND13), inner d' of the ramp (inside the plug)
@@ -2095,8 +2120,17 @@ function latchX(context is Context, id is Id, body is Query) returns map
         }
         opTransform(context, WT + "sh", { "bodies" : solids(context, WT), "transform" : shearS() });
     }
+    // lane 33: tell-flag channel (the stem's swept path, from the well top), head cavity, and the window up through the collar top
+    const TC = id + "tfc";
+    {
+        const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;
+        tipBox(context, TC + "ch", h0 - STROKE - TF_C, h1 + TF_C, TF_T[0], TF_ST + TF_C, z1 - 0.5, TF_HZ[0] - 0.19);
+        tipBox(context, TC + "cv", h0 - STROKE - TF_C, h1 + TF_C, TF_T[0], TF_T[1], TF_HZ[0] - 0.2, TF_HZ[1] + 0.3);
+        tzPolyPrism(context, TC + "wn", [[TF_T[0], TF_HZ[1] + 0.29], [TF_T[1], TF_HZ[1] + 0.29], [TF_T[1], 320.0], [TF_T[0] - (320.0 - TF_HZ[1] - 0.29) * tan(TF_CH * degree), 320.0]], TF_WIN[0], TF_WIN[1]);
+        opTransform(context, TC + "sh", { "bodies" : solids(context, TC), "transform" : shearS() });
+    }
     stage(context, "latch: carrier cuts");
-    opBoolean(context, id + "wc", { "tools" : qUnion([solids(context, W), solids(context, WT)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
+    opBoolean(context, id + "wc", { "tools" : qUnion([solids(context, W), solids(context, WT), solids(context, TC)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
     // seats: button spring boss (floor -> CSPR[2]), bolt spring guide post (channel floor -> BPOST[1]), united with the carrier
     const SE = id + "se";
     cylAx(context, SE + "b", Q(-6.0, CSPR[0], CSPR[1]), Q(CSPR[2], CSPR[0], CSPR[1]), SPR_B[0] / 2);
@@ -2131,6 +2165,18 @@ function latchX(context is Context, id is Id, body is Query) returns map
         }
         if (size(rim2) > 0) roundEdgesR(context, id + "rim2", rim2, "button opening rim pass 2", 1, [1.5, 1.0, 0.5]);
         stage(context, "latch: opening rim pass 2: " ~ size(rim2) ~ " edges");
+    }
+    // lane 33: the tell window's top rim (finger-reachable on the collar top): R1.5 / 1.0 / 0.5 edge by edge
+    {
+        var wr = [];
+        for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
+        {
+            var q = [0, 0, 0];  var cv = false;
+            try { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "tell window rim scan", e); }
+            if (cv && q[2] > TF_HZ[1] + 1.0 && q[1] > TF_T[0] - 6.0 && q[1] < TF_T[1] + 0.5 && q[0] > TF_WIN[0] - 0.5 && q[0] < TF_WIN[1] + 0.5) wr = append(wr, e);
+        }
+        if (size(wr) > 0) roundEdgesR(context, id + "twr", wr, "tell window rim", 1, [1.5, 1.0, 0.5]);
+        else warn(context, "tell window rim: no edges found");
     }
 
     // ---- BUTTON (Q, sheared at the end) ----
@@ -2175,6 +2221,16 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const aq = qUnion([button, solids(context, AR)]);
     opBoolean(context, AR + "u", { "tools" : aq, "operationType" : BooleanOperationType.UNION });
     const btn = one(context, aq, "button + snap arms");
+    // lane 33: socket for the tell flag's foot in the z-high face (+ 2 detent dimples in its d' walls)
+    const TK = id + "tfk";
+    {
+        const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;  const tc = (TF_T[0] + TF_C + TF_ST) / 2;
+        tipBox(context, TK + "s", h0 - 0.1, h1 + 0.1, TF_T[0] + TF_C - 0.1, TF_ST + 0.1, TF_FOOT - 0.1, BTN_Z[1] + 1.0);
+        fSphere(context, TK + "d0", { "center" : Q(h0 - TF_SNAP[1] + TF_SNAP[0], tc, TF_FOOT + 1.2) * millimeter, "radius" : (TF_SNAP[0] + 0.05) * millimeter });
+        fSphere(context, TK + "d1", { "center" : Q(h1 + TF_SNAP[1] - TF_SNAP[0], tc, TF_FOOT + 1.2) * millimeter, "radius" : (TF_SNAP[0] + 0.05) * millimeter });
+        opTransform(context, TK + "sh", { "bodies" : solids(context, TK), "transform" : shearS() });
+        opBoolean(context, TK + "x", { "tools" : solids(context, TK), "targets" : btn, "operationType" : BooleanOperationType.SUBTRACTION });
+    }
     // carrier snap recesses in the well's z walls: from below the hook's stop position up to the ledge (the hook's latched top)
     const RC = id + "rc";
     for (var k = 0; k < 2; k += 1)
@@ -2231,6 +2287,18 @@ function latchX(context is Context, id is Id, body is Query) returns map
     opBoolean(context, id + "tlu", { "tools" : qUnion([solids(context, id + "tl"), solids(context, id + "tlb0"), solids(context, id + "tlb1")]), "operationType" : BooleanOperationType.UNION });
     opTransform(context, id + "tls", { "bodies" : solids(context, id + "tl"), "transform" : shearS() });
     const tell = one(context, solids(context, id + "tl"), "tell");
+    // ---- lane 33: TELL FLAG (orange; stem + head; foot detent bumps on its d' faces; prints flat on its -t' face) ----
+    const TFG = id + "tfg";
+    {
+        const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;  const tc = (TF_T[0] + TF_C + TF_ST) / 2;
+        tipBox(context, TFG + "h", h0, h1, TF_T[0] + TF_C, TF_T[1] - TF_C, TF_HZ[0], TF_HZ[1]);
+        tipBox(context, TFG + "s", h0, h1, TF_T[0] + TF_C, TF_ST, TF_FOOT, TF_HZ[0] + 0.01);
+        fSphere(context, TFG + "b0", { "center" : Q(h0 - TF_SNAP[1] + TF_SNAP[0], tc, TF_FOOT + 1.2) * millimeter, "radius" : TF_SNAP[0] * millimeter });
+        fSphere(context, TFG + "b1", { "center" : Q(h1 + TF_SNAP[1] - TF_SNAP[0], tc, TF_FOOT + 1.2) * millimeter, "radius" : TF_SNAP[0] * millimeter });
+        opBoolean(context, TFG + "u", { "tools" : solids(context, TFG), "operationType" : BooleanOperationType.UNION });
+        opTransform(context, TFG + "sh", { "bodies" : solids(context, TFG), "transform" : shearS() });
+    }
+    const flag = one(context, solids(context, TFG), "tell flag");
 
     // ---- SPRINGS (reference tubes at their installed lengths: bolt 22.0, button 14.59) ----
     const SP = id + "sp";
@@ -2242,7 +2310,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     opBoolean(context, SP + "xc", { "tools" : solids(context, SP + "ci"), "targets" : solids(context, SP + "c"), "operationType" : BooleanOperationType.SUBTRACTION });
     opTransform(context, SP + "sh", { "bodies" : qUnion([solids(context, SP + "b"), solids(context, SP + "c")]), "transform" : shearS() });
     opDeleteBodies(context, id + "envd", { "entities" : env });
-    return { "button" : btn, "bolt" : bolt, "tell" : tell, "springs" : [solids(context, SP + "b"), solids(context, SP + "c")],
+    return { "button" : btn, "bolt" : bolt, "tell" : tell, "flag" : flag, "springs" : [solids(context, SP + "b"), solids(context, SP + "c")],
              "info" : "latch: opening rim R" ~ rimR ~ ", cap edge R" ~ cpR ~ ", bolt tip R" ~ bR ~ ", lead-in to d' " ~ r1(dRear) ~ " at the rear" };
 }
 // Built on the LEFT side; `wing` = the left wing X (or the mirrored copy of the right one). zs = +1 LOW, -1 HIGH.
@@ -2506,7 +2574,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         carbon = evaluateQuery(context, qUnion([solids(context, id + "cf20"), solids(context, id + "cf21"), solids(context, id + "cf22"), solids(context, id + "cf23")]));
     }
     setVariable(context, "gbgCarrier", "collar " ~ growRoute ~ ", facet crease R" ~ crR ~ ", collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ roundToPrecision(dO[0], 2) ~ "/" ~ roundToPrecision(dO[1], 2) ~ ", " ~ lt.info ~ ", latch inside edges not rounded " ~ nIn);
-    return { "carrier" : body, "button" : lt.button, "bolt" : lt.bolt, "tell" : lt.tell, "springs" : lt.springs, "screws" : screws, "nuts" : nuts, "caps" : caps,
+    return { "carrier" : body, "button" : lt.button, "bolt" : lt.bolt, "tell" : lt.tell, "flag" : lt.flag, "springs" : lt.springs, "screws" : screws, "nuts" : nuts, "caps" : caps,
              "carbon" : carbon, "xe" : xe, "zp" : zp, "dO" : dO };
 }
 // the wing's pin holes (both positions): 90 deg countersink Ø10.4 + Ø5.5 through the outer wall into the socket. sx = side.
@@ -2749,7 +2817,7 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
     const S = sideL(s);
     const nm = {
         "carrier" : "GBG-SP-AR-" ~ S ~ "-" ~ armCode(cfg.drop) ~ "-" ~ flipCode(cfg.zs) ~ "-r5c carrier",
-        "button" : "GBG-SP-BT-r5c button", "bolt" : "GBG-SP-BL-r5c bolt", "tell" : "GBG-SP-TS-r5c tell strip (orange)",
+        "button" : "GBG-SP-BT-r5c button", "bolt" : "GBG-SP-BL-r5c bolt", "tell" : "GBG-SP-TS-r5c tell strip (orange)", "flag" : "GBG-SP-TF-r5c tell flag (orange)",
         "depth" : "GBG-SP-DP-" ~ depthCode(xs) ~ "-" ~ tiltCode(cfg.deg, s) ~ "-r5c depth piece",
         "pad" : "GBG-SP-PD-r5c pad shell", "ring" : "GBG-SP-RG-r5c clip ring" };
     var jobs = [];
@@ -2765,7 +2833,7 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
         if (cfg.deg != 0) { op = (rot * (op * millimeter)) / millimeter;  np = rot.linear * np; }
         jobs = append(jobs, [pad, op, vector(0, 1, 0), np, "PD r5c", 5.0]);
     }
-    var all = [car.carrier, car.button, car.bolt, car.tell, dp, pad, ring];
+    var all = [car.carrier, car.button, car.bolt, car.tell, car.flag, dp, pad, ring];
     all = concatenateArrays([all, car.springs, car.screws, car.nuts, car.caps, car.carbon]);
     if (cfg.cushion) all = concatenateArrays([all, [soft.foam, soft.cover]]);
     if (s < 0) opTransform(context, id + "mir", { "bodies" : qUnion(all), "transform" : mirX() });
@@ -2781,10 +2849,10 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
 }
 function nameSideX(context is Context, r is map, foam is number)
 {
-    for (var k in ["carrier", "button", "bolt", "tell", "depth", "pad", "ring"]) name(context, r[k], r.names[k]);
+    for (var k in ["carrier", "button", "bolt", "tell", "flag", "depth", "pad", "ring"]) name(context, r[k], r.names[k]);
     // review appearances (lane 27): the tell orange; the button in chair colour with the printed kit parts (light blue-grey); bought
     // hardware steel grey
-    paint(context, r.tell, color(1.0, 0.42, 0.16));
+    paint(context, qUnion([r.tell, r.flag]), color(1.0, 0.42, 0.16));
     paint(context, qUnion([r.carrier, r.button, r.bolt, r.depth, r.pad, r.ring, qUnion(r.caps)]), color(0.70, 0.76, 0.84));
     nameSprings(context, r.springs, "reference, bought");
     for (var i = 0; i < 2; i += 1)
@@ -2823,7 +2891,7 @@ function buildCarrierSetX(context is Context, id is Id, s is number, carbon is b
         if (s < 0) { src = copyOf(context, sid + "wm", src); opTransform(context, sid + "wmx", { "bodies" : src, "transform" : mirX() }); }
         const car = buildCarrierX(context, sid + "car", src, drop, zs, carbon);
         if (s < 0) opDeleteBodies(context, sid + "dwm", { "entities" : src });
-        opDeleteBodies(context, sid + "dx", { "entities" : qUnion(concatenateArrays([[car.button, car.bolt, car.tell], car.springs, car.screws, car.nuts, car.caps])) });
+        opDeleteBodies(context, sid + "dx", { "entities" : qUnion(concatenateArrays([[car.button, car.bolt, car.tell, car.flag], car.springs, car.screws, car.nuts, car.caps])) });
         const keep = concatenateArrays([[car.carrier], car.carbon]);
         if (s < 0) opTransform(context, sid + "mir", { "bodies" : qUnion(keep), "transform" : mirX() });
         if (engr)
@@ -2869,7 +2937,7 @@ function buildCouponX(context is Context, id is Id, engr is boolean) returns str
     var plugEnd = undefined;  var bv = 0;  var crumbs = [];
     for (var b in evaluateQuery(context, qBodyType(qUnion([car.carrier, qCreatedBy(id + "car", EntityType.BODY)]), BodyType.SOLID)))
     {
-        if (size(evaluateQuery(context, qIntersection([qUnion([b]), qUnion([car.button, car.bolt, car.tell, qUnion(car.springs)])]))) > 0) continue;
+        if (size(evaluateQuery(context, qIntersection([qUnion([b]), qUnion([car.button, car.bolt, car.tell, car.flag, qUnion(car.springs)])]))) > 0) continue;
         const v = evVolume(context, { "entities" : b }) / millimeter ^ 3;
         if (v > bv) { if (plugEnd != undefined) crumbs = append(crumbs, plugEnd); plugEnd = b; bv = v; } else if (v < 50) crumbs = append(crumbs, b);
     }
@@ -2965,6 +3033,7 @@ function buildCouponX(context is Context, id is Id, engr is boolean) returns str
     name(context, slice, "GBG-SP-CPN-W-r5c coupon socket slice");
     name(context, car.button, "GBG-SP-BT-r5c button (coupon)");  name(context, car.bolt, "GBG-SP-BL-r5c bolt (coupon)");
     name(context, car.tell, "GBG-SP-TS-r5c tell strip (orange) (coupon)");
+    opDeleteBodies(context, id + "tfdel", { "entities" : car.flag });   // lane 33: the coupon tests the plug / latch, not the collar-top tell
     nameSprings(context, car.springs, "coupon, bought");
     for (var k = 0; k < size(gauges); k += 1) name(context, gauges[k], gnames[k]);
     name(context, ptB, "GBG-SP-BT-r5c button (coupon, PTFE)");  name(context, ptL, "GBG-SP-BL-r5c bolt (coupon, PTFE)");
@@ -3049,7 +3118,7 @@ function armRestCheck(context is Context, id is Id, s is number, drop0 is number
         const cid = id + ("c" ~ armCode(drop) ~ flipCode(zs));   // no "-" in an Id
         stage(context, "arm-rest check " ~ code);
         const car = buildCarrierX(context, cid + "car", wing, drop, zs, false);
-        opDeleteBodies(context, cid + "dx", { "entities" : qUnion(concatenateArrays([[car.button, car.bolt, car.tell], car.springs, car.screws, car.nuts, car.caps])) });
+        opDeleteBodies(context, cid + "dx", { "entities" : qUnion(concatenateArrays([[car.button, car.bolt, car.tell, car.flag], car.springs, car.screws, car.nuts, car.caps])) });
         const pc = prof([car.carrier]);
         const vc = verdict(pc.d);
         if (pc.d[size(pc.d) - 1] < 12 || vc.c) nBad += 1;
@@ -3092,8 +3161,8 @@ function checkAllX(context is Context, id is Id, definition is map, s is number,
         try
         {
             const r = buildSideX(context, sid + "k", { "s" : s, "drop" : drop, "zs" : zs, "padOff" : po, "deg" : deg, "xs" : xs, "foam" : 30, "cushion" : true, "carbon" : false, "engrave" : false });
-            const kit = concatenateArrays([[r.carrier, r.button, r.bolt, r.tell, r.depth, r.pad, r.ring, r.foam, r.cover], r.springs, r.screws]);
-            const names = ["carrier", "button", "bolt", "tell", "depth", "pad", "ring", "foam", "cover", "spring bolt", "spring button", "screw 1", "screw 2"];
+            const kit = concatenateArrays([[r.carrier, r.button, r.bolt, r.tell, r.flag, r.depth, r.pad, r.ring, r.foam, r.cover], r.springs, r.screws]);
+            const names = ["carrier", "button", "bolt", "tell", "flag", "depth", "pad", "ring", "foam", "cover", "spring bolt", "spring button", "screw 1", "screw 2"];
             for (var b in kit) maxX = max(maxX, abs(s > 0 ? evBox3d(context, { "topology" : b }).maxCorner[0] / millimeter : evBox3d(context, { "topology" : b }).minCorner[0] / millimeter));
             msg = clashes(context, sid + "cl", names, kit, others, n <= 1);
             opTransform(context, sid + "press", { "bodies" : r.button, "transform" : transform(vector(-s * dirD()[0], -dirD()[1], 0) * STROKE * millimeter) });   // lane 27: the button presses along -d' (sheared: z part ~0)
@@ -3540,8 +3609,8 @@ export const gbgSidePadX = defineFeature(function(context is Context, id is Id, 
                 {
                     stage(context, "kit D1 re-check");
                     const S = sideL(s);
-                    info = info ~ S ~ " " ~ kitAudit(context, [r.carrier, r.button, r.bolt, r.tell, r.depth, r.pad, r.ring, r.caps[0], r.caps[1]],
-                        [S ~ "car", S ~ "btn", S ~ "bolt", S ~ "tell", S ~ "depth", S ~ "pad", S ~ "ring", S ~ "cap222", S ~ "cap266"]) ~ "; ";
+                    info = info ~ S ~ " " ~ kitAudit(context, [r.carrier, r.button, r.bolt, r.tell, r.flag, r.depth, r.pad, r.ring, r.caps[0], r.caps[1]],
+                        [S ~ "car", S ~ "btn", S ~ "bolt", S ~ "tell", S ~ "flag", S ~ "depth", S ~ "pad", S ~ "ring", S ~ "cap222", S ~ "cap266"]) ~ "; ";
                 }
                 stage(context, "pins / caps");
                 const dq = definition.pins == XPins.PINS ? qUnion(r.caps) : qUnion(concatenateArrays([r.screws, r.nuts]));
