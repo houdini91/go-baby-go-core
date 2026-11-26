@@ -9,13 +9,13 @@ Scratch FS 'SCRATCH lane32 FS' e ca56901159a29ff8a4ecb2d6 = git FS (compiles, no
    Bolt LB 19.4: press 7.84 / 10.03 (<= 12 / 15), return 1.77, re-latch 1.99 (>= 1.5), insertion 11.6 (<= 25), solid margin 1.59.
 3. Up-stop: POCKET tip clearance 0 (bolt on the pocket floor), HOOK_FREE 0.45.
 4. Tell strip snaps in (end bumps). Standing tell NOT built (OPEN: needs an owner decision; see PROGRESS).
-5. Plate removed (PLATE false). Web slots show again (looks).
+5. Plate removed (PLATE false). Web slots show again.
 6. Stowage NOT built (OPEN).
-7-8. PRINT_GUIDE and BOM done. ACCEPTANCE not yet updated.
+7-8. PRINT_GUIDE + BOM done; ACCEPTANCE not yet.
 
 ## Phase 2 (in order)
 1. Check one PS GET for a 429.
-2. Scratch PS: copy PS1, delete and re-add the wing + kit features from SFS. Read the warnings.
+2. Scratch PS: copy PS1, delete and re-add the wing + kit features from SFS.
 3. Fix, then push FS1. Check: 2 specs, part count, review 4aa2e4aa all fixed 0 missing, kit-off b6514e54.
 4. Carriers 4+4, coupon. One export.
 5. Run l30/run_all.sh + l15/checks.sh (plug sweep) + edge probe + controls.
