@@ -55,3 +55,4 @@ Notes
   does NOT release (the pins hold the plug). Take the pins out first. This is on the label and in PRINT_GUIDE (release).
 - **Pins and caps when not used** are small loose parts. Lane 32: OPEN (no stowage pocket built yet, see ACCEPTANCE lane 32); until then keep them in a closed bag away from the child.
 - **Materials:** PETG in the chair colour (all printed parts but the tell) and **PETG orange** (the 8 tell strips + the coupon's).
+- Lane 36: no part-list change; carrier and depth-piece engravings removed (number in the file name / PRINT_GUIDE); button shown charcoal in CAD only.

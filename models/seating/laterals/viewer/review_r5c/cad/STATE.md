@@ -1,25 +1,25 @@
-# r5c X state (lane 35 HANDOFF: BLOCKED, Onshape signed out ~19:36 UTC)
-git: HEAD (this commit, after 9dbb028). Not pushed.
-Onshape: FS1 = fs35d (= git FS, FS mv 08a18ec7), PS1 mv fd680507 = 47 parts (45 + 2 tell flags), specs 2, gbgKitErr empty (14:17 UTC).
-ALL 38 kit partIds changed; the 7 chair ids did not. Review asm 4aa2e4aa: rebuild (delete gone ids, insert new parts)
-died mid-run ('Failed to fetch', session lost): PROBABLY PARTIAL. Kit-off b6514e54: chair only, expected intact (unchecked).
-Scratch still exists: 'SCRATCH lane35 PS' b6c545ea991035eaff00bf75 + 'SCRATCH lane32 FS' (SFS) = fs35d. Delete both.
-
-## Cause of lane 34's failed push (l35/kit_err_fs34a.json)
-Never c5a33a9: lanes 31-33 code was never built. 1) fSphere(Vector centre) = precondition fail (wants a Query) ->
-'latch: tools: Execution error'; now opSphere AFTER shearS (fSphereS). 2) lane 32 commented out const BPOST ->
-undefined at 'latch: carrier cuts'. 3) bolt grip tool BL+"sg" never sheared/cut -> loose 'Part 11/32'.
-The kit failure is only a feature WARNING: psStatus.bad stays empty; check parts + gbgKitErr.
+# r5c X state (lane 36 HANDOFF, context limit)
+git: HEAD = lane 36 commit. Not pushed. FS git = fs36d.
+Onshape: FS1 = fs36d if l36/progress.txt says "fs36d FS1 ok" (else fs36c). Scratch 'SCRATCH lane35 PS' b6c545ea + 'SCRATCH lane32 FS' ca569011 still exist: delete.
+Review asm 4aa2e4aa: LEFT kit seated, RIGHT kit pulled out 60 mm along -t' (world -36.50, -47.62, 0) as one group (lead). All fixed.
+ After every push: asmChk (missing partIds -> reinsert), re-apply the right transform to new right instances, Fix all (UI).
+Built lane 36: foam inside the cover (hollow concentric R7.5, 0.5 clear); collar round 3 after latchX (D1 23 -> 9 sharp:
+ 7 inside the head cavity, 2 at the mouth top); flag channel cut after the rim passes; button painted charcoal (display only);
+ carrier + depth-piece engravings REMOVED (owner: whole or none; no clean face fits a 3 mm number).
+New checks: SK/scripts/checks/foam_cover.py, engrave_face.py (controls in l36/*.log).
 
 ## Next
-1. Owner signs in. asmChk REV/KOFF; rerun asm_rebuild (l35 helpers in PROGRESS-free form: delete instances whose
-   partId is gone, POST /instances for missing PS1 parts), Fix all in the UI, 0 missing. Send ASSEMBLY UPDATED.
-2. Audit: gbgSkipped (l35/build_scratch_fs35d.json): button opening rim 1 edge < R1, pass 2: 4 < R0.5 (t' -19..-25,
-   z 257.8 = flag channel at the well top); collar D1 re-check 23 sharp convex edges (incl. 156 79 299 = flag window).
-   Carrier-tab 'Carrier set' errors: recheck (same latch code, likely fixed by fs35d).
-3. One export, run_checks.sh + l34/pin_skin_probe.py + pinch + render_stand + plug sweep (>= 2.0); shots l35/.
-4. Pin stowage: lane 33 found no hidden 21 mm face on every depth piece: NOT cheap, OPEN.
-5. ACCEPTANCE/BOM/PRINT_GUIDE, delete scratch, commit.
+1. Export PS1 + both carrier tabs ONCE; run_checks.sh full + foam_cover + engrave_face (CTL=1) + pinch.py; shots l36/.
+2. Coupon build: not run this lane (built via checkSet COUPON in a PS1 copy).
+3. ACCEPTANCE/BOM/PRINT_GUIDE lane 36 lines are in; refresh with the check table.
+
+## OPEN (owner / redesign)
+- Collar + button redesign (flush collar, oval button) supersedes: 9 sharp collar edges, rim 1+4 slivers, bolt tip 3, pinch spot
+  d' 2.8 t' -17.2 z 236 (~1 mm2, seed-dependent; pinch_push/probe 0).
+- Static pin head (DIN 7991 r 4.95 at t' +5) reaches t' 10.0 = plug tip: ~0.05 mm countersink wall (owner screenshot "sphere").
+- Pin stowage: no cheap place (lanes 33/35).
+- Pad 'PD r5c' + coupon engravings not checked by engrave_face.
 ## Pitfalls
-- Never type credentials. Machine slept 14:20-19:36 UTC mid-REST.
-- First assembly insert after a push waits minutes.
+- Never re-eval helpers.js in a page with a running bg(): it resets window.R and the result is lost.
+- REST occurrencetransforms refuses FIXED instances: unfix in UI first.
+API: MCP 1793 at start, 0 MCP calls this lane (browser only).

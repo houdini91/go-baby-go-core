@@ -1707,10 +1707,22 @@ export function buildCushion(context is Context, id is Id, xs is number, zc is n
     for (var e in evaluateQuery(context, qOwnedByBody(cv, EntityType.EDGE)))
         if (evBox3d(context, { "topology" : e }).maxCorner[0] < (shellXi(10, xs) - foam / 2) * millimeter) rim = append(rim, e);
     finishEdges(context, id + "r", qUnion(rim), min(10.0, foam * 0.8 + 2), "cover rim round");
-    // hollow it: everything inside the cover that the shell + foam occupy
-    planStrip(context, id + "hs", xs, -foam, SHELL_T + 2, zc - PAD_H / 2 - 6, zc + PAD_H / 2 + 6);
+    // hollow it: everything inside the cover that the shell + foam occupy.
+    // lane 36 (owner: the foam showed through the cover): the hollow was a SHARP box (outline inset 0, child face at -foam) inside the
+    // cover's R10 rim: its corner lay 10.26 from the round's centre (inset 7.5, -foam + 7), past the R10 skin, so the cover was cut
+    // open along the whole rim and the foam showed. Now the hollow's child face sits CF_CLR past the foam and its child edges take the
+    // round concentric with the cover's (R = rOut - 2.5 = 7.5 at foam 20, centre at inset 7.5, -foam + 7, as the cover's and the foam's): cover wall 2.5
+    // all round (= its sides), foam >= CF_CLR (0.5) inside it everywhere (sides 0.5, face 0.5, rim 0.5). The shell seat (inset 0) is unchanged.
+    const rOut = min(10.0, foam * 0.8 + 2);  const CF_CLR = 0.5;
+    planStrip(context, id + "hs", xs, -foam - CF_CLR, SHELL_T + 2, zc - PAD_H / 2 - 6, zc + PAD_H / 2 + 6);
     yzPrism(context, id + "ho", padOutlineYZ(zc, 0), xs - 80, xs + 20);
     intersectInto(context, id + "h", solids(context, id + "ho"), solids(context, id + "hs"));
+    {
+        var hrim = [];
+        for (var e in evaluateQuery(context, qOwnedByBody(solids(context, id + "ho"), EntityType.EDGE)))
+            if (evBox3d(context, { "topology" : e }).maxCorner[0] < (shellXi(10, xs) - foam / 2) * millimeter) hrim = append(hrim, e);
+        mustFillet(context, id + "hr", qUnion(hrim), rOut - 2.5, "cover hollow rim round (foam inside the cover)");   // no silent fallback: a failure is an error
+    }
     opBoolean(context, id + "hc", { "tools" : solids(context, id + "ho"), "targets" : cv, "operationType" : BooleanOperationType.SUBTRACTION });
     return { "foam" : fm, "cover" : cv };
 }
@@ -2141,7 +2153,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
         opTransform(context, TC + "sh", { "bodies" : solids(context, TC), "transform" : shearS() });
     }
     stage(context, "latch: carrier cuts");
-    opBoolean(context, id + "wc", { "tools" : qUnion([solids(context, W), solids(context, WT), solids(context, TC)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
+    opBoolean(context, id + "wc", { "tools" : qUnion([solids(context, W), solids(context, WT)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });   // lane 36: the flag channel (TC) is cut AFTER the opening-rim rounds (below)
     // seats: button spring boss (floor -> CSPR[2]), bolt spring guide post (channel floor -> BPOST[1]), united with the carrier
     const SE = id + "se";
     cylAx(context, SE + "b", Q(-6.0, CSPR[0], CSPR[1]), Q(CSPR[2], CSPR[0], CSPR[1]), SPR_B[0] / 2);
@@ -2177,6 +2189,12 @@ function latchX(context is Context, id is Id, body is Query) returns map
         if (size(rim2) > 0) roundEdgesR(context, id + "rim2", rim2, "button opening rim pass 2", 1, [1.5, 1.0, 0.5]);
         stage(context, "latch: opening rim pass 2: " ~ size(rim2) ~ " edges");
     }
+    // lane 36: the flag channel + head cavity + window, cut AFTER both opening-rim passes. Cut before them (lanes 33-35), the rim
+    // fillets on the well mouth ran into the well ceiling beside the channel (d' 17.4..19.5) in 0.3-0.8 mm slivers no radius could take
+    // (l35 gbgSkipped: rim 1 edge < R1, pass 2: 4 < R0.5 at t' -19..-25, z 257.8). The channel's own edges at the ceiling are at
+    // d' <= 17.4: latch-inside (button flush), rounded where possible by collar round 3 (carrier, after latchX).
+    stage(context, "latch: flag channel cut (after the rim)");
+    opBoolean(context, id + "tcx", { "tools" : solids(context, TC), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
     // lane 33: the tell window's top rim (finger-reachable on the collar top): R1.5 / 1.0 / 0.5 edge by edge
     {
         var wr = [];
@@ -2550,6 +2568,22 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     }
     // ---- lane 27: the latch (well, bar slot, bolt channel; button, bolt, tell, springs)
     const lt = latchX(context, id + "lx", body);
+    // lane 36: collar round 3 (after the latch cuts): the flag channel / head cavity / window and the outer web slots leave convex
+    // edges >= 10 deg in the collar box (l35: 23, the D1 re-check below listed them). Same set as the re-check (latch-inside edges
+    // apart), R1.5 / 1.0 / 0.5 edge by edge; convex rounds only remove material, so no latch / flag clearance shrinks. Failures warn.
+    {
+        var post3 = [];
+        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1))
+        {
+            var qe = [0, 0, 0];  try { qe = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "edge midpoint (collar round 3)", e); }
+            if (qe[0] < PATCH_D - 0.6 && qe[1] > BTN_T[0] - 1.5 && qe[2] > BTN_Z[0] - 3.0 && qe[2] < BTN_Z[1] + 3.0) continue;   // latch-inside: as the re-check
+            var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral (collar round 3)", e); }
+            if (a < 0 || a >= 10) post3 = append(post3, e);
+        }
+        if (KIT_CONTROL) post3 = [];                                      // the negative control leaves the collar sharp: pass 3 must not hide it
+        if (size(post3) > 0) roundEdgesR(context, id + "cr3", post3, "collar round 3 (after the latch cuts)", 1, [1.5, 1.0, 0.5]);
+        stage(context, "collar round 3: " ~ size(post3) ~ " edges");
+    }
     // lane 17: kit-side D1 RE-CHECK (lane 16's wing fix, applied to the carrier): after the rounds, any convex edge >= 10 deg left
     // in the collar / neck / facet zone is a WARNING with its location (KIT_CONTROL skips the round: this must then warn). Lane 27:
     // the latch's INSIDE edges (below the facet in the well / slots, d' < PATCH_D - 0.6 in the latch box) are not finger-reachable
@@ -2848,11 +2882,15 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
     if (cfg.engrave)
     {
         // carrier: plug's inner face (d' -1.5 side) at mid height, hidden in the socket
-        jobs = append(jobs, [car.carrier, QS(XD[0], -12.0, 236.0), dirT(), -dirD(), "AR-" ~ S ~ "-" ~ armCode(cfg.drop) ~ "-" ~ flipCode(cfg.zs) ~ " r5c", 3.0]);
+        // lane 36 (owner: "have it or not, but no in between"; >= 3 mm characters, >= 1 mm margin on ONE clean hidden face): NO carrier
+        // engraving. Lane 35's ran out of the socket past the mouth and across the band relief (partial, broken). The plug's inner face
+        // (d' 2.5, l36/engrave_face_*.log depth map) is flat only on t' -6.0..-2.5 (3.5 wide) and -13.5..-11.5: a 3 mm text + 2 x 1 mm
+        // margin needs 5. The part number is in the STL / file name and PRINT_GUIDE.
         const xb = shellXi(PS_Y, xs) + SHELL_T;
         var o = vector(xb, (DV_FRONT + FOOT_Y[1]) / 2 + 1, car.zp);  var n = vector(-1, 0, 0);
         if (cfg.deg != 0) { o = (rot * (o * millimeter)) / millimeter;  n = rot.linear * n; }
-        jobs = append(jobs, [dp, o, vector(0, 1, 0), n, "DP-" ~ depthCode(xs) ~ "-" ~ tiltCode(cfg.deg, s) ~ " r5c", 2.6]);
+        // lane 36: NO depth-piece engraving: it was 2.6 mm high (< the owner's 3 mm minimum) and its face is not checked clean
+        if (false) jobs = append(jobs, [dp, o, vector(0, 1, 0), n, "DP-" ~ depthCode(xs) ~ "-" ~ tiltCode(cfg.deg, s) ~ " r5c", 2.6]);
         var op = vector(shellXi(10, xs), 10, zc);  var np = vector(-1, 0, 0);
         if (cfg.deg != 0) { op = (rot * (op * millimeter)) / millimeter;  np = rot.linear * np; }
         jobs = append(jobs, [pad, op, vector(0, 1, 0), np, "PD r5c", 5.0]);
@@ -2878,6 +2916,7 @@ function nameSideX(context is Context, r is map, foam is number)
     // hardware steel grey
     paint(context, qUnion([r.tell, r.flag]), color(1.0, 0.42, 0.16));
     paint(context, qUnion([r.carrier, r.button, r.bolt, r.depth, r.pad, r.ring, qUnion(r.caps)]), color(0.70, 0.76, 0.84));
+    paint(context, r.button, color(0.16, 0.18, 0.24));   // lane 36 (owner review): button cap shown CHARCOAL so it reads against the chair (display only: printed in the chair colour)
     nameSprings(context, r.springs, "reference, bought");
     for (var i = 0; i < 2; i += 1)
     {
@@ -2918,11 +2957,7 @@ function buildCarrierSetX(context is Context, id is Id, s is number, carbon is b
         opDeleteBodies(context, sid + "dx", { "entities" : qUnion(concatenateArrays([[car.button, car.bolt, car.tell, car.flag], car.springs, car.screws, car.nuts, car.caps])) });
         const keep = concatenateArrays([[car.carrier], car.carbon]);
         if (s < 0) opTransform(context, sid + "mir", { "bodies" : qUnion(keep), "transform" : mirX() });
-        if (engr)
-        {
-            const m = s < 0 ? -1 : 1;  const o = QS(XD[0], -12.0, 236.0);  const xd = dirT();  const n = -dirD();
-            engrave(context, sid + "e", car.carrier, vector(m * o[0], o[1], o[2]), vector(m * xd[0], xd[1], xd[2]), vector(m * n[0], n[1], n[2]), code ~ " r5c", 3.0, 0.4);
-        }
+        // lane 36: no carrier engraving (see buildSideX: no clean face fits a whole 3 mm number; the code is in the file name)
         name(context, car.carrier, "GBG-SP-" ~ code ~ "-r5c carrier");
         paint(context, car.carrier, color(0.70, 0.76, 0.84));
         for (var i = 0; i < size(car.carbon); i += 1) name(context, car.carbon[i], "GBG-SP-CF2-r5c carbon pin Ø2 x " ~ PIN_L ~ " (" ~ code ~ ")");

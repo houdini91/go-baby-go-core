@@ -1,0 +1,6 @@
+side x-: foam V 128218 mm3 A 17217 mm2 (watertight cover True); volume outside 3525.99 mm3 (11 of 400 pts: in cover material 11, escaping 0); visible surface 0.00 mm2 (0 of 400 pts)
+   out at e.g. (-65.3 -1.4 142.8) (-65.5 -1.7 198.1) (-66.7 30.2 167.3) (-66.5 26.3 167.6) (-66.6 17.3 150.9) (-66.4 16.0 177.3)
+side x+: foam V 128217 mm3 A 17217 mm2 (watertight cover True); volume outside 6410.85 mm3 (20 of 400 pts: in cover material 20, escaping 0); visible surface 0.00 mm2 (0 of 400 pts)
+   out at e.g. (78.7 54.5 159.1) (74.4 21.9 212.2) (65.6 -2.2 138.3) (74.4 41.3 134.0) (67.8 29.1 136.3) (80.5 55.0 183.1)
+RESULT FAIL (gate: 0 foam points outside the cover, 0 foam surface points visible) CTL=1
+EXIT=1

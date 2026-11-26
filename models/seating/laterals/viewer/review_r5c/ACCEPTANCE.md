@@ -596,3 +596,12 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [x] G4 Nothing merged. The owner reviews first.  
   **PASS** -- nothing merged.
   Lane 15: still true (committed locally, not pushed, not merged).
+
+### Lane 36 status (2026-11-26)
+- Foam inside the cover: cause = the cover hollow's sharp corner cut through the R10 rim; fixed (concentric R7.5, foam 0.5 clear).
+  foam_cover.py: old export FAIL (~2,000 mm2 visible), fs36b 0 / 1 seam ray (0.09 mm coincident contact, set apart at 0.15); CTL1/CTL2 FAIL as required.
+- Engravings: carrier + depth piece REMOVED (partial / < 3 mm); engrave_face.py control on lane 35's text: PARTIAL = FAIL.
+- Collar D1: 23 -> 9 sharp (collar round 3); rim slivers 1+4 unchanged: superseded by the collar / button redesign (OPEN).
+- Pinch: pinch_push 0, pinch_probe 0, design-cycle pinch.py ~1 mm2 at d' 2.8 t' -17.2 z 236 on some seeds (OPEN, redesign).
+- Static pin head reaches the plug tip (t' 10.0): ~0.05 mm wall (OPEN). Nut bore concentric (0.00 mm). Both sides seated, symmetric.
+- Full battery + shots on the final export: NOT run this lane (context limit) -> next lane.

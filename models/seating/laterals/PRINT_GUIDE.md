@@ -108,3 +108,9 @@ Use the STLs named by part number (`GBG-SP-<code>-<variant>-r5.stl`), exported f
 **Taking the button out (service):** pry the sleeve out at its split with a pick, press the button, push the flange past the barb with the pick and lift the button out of the top.
 
 **Fits to check on the coupon first:** sleeve snap (0.3/side), the latch click and the cam-in of the 45° lead-in, the barb, the crush ribs (0.3), the rail's snap bump, the nut crush ribs.
+
+## Part numbers (lane 36)
+- The carriers (all 8: AR-{L,R}-{L,S}-{LO,HI}) and the depth pieces (DP-*) carry **no engraved part number** (owner: a whole number on
+  one clean hidden face, or none; no face fits a 3 mm number with a 1 mm margin). Keep the part number in the STL file name and write it
+  on the part with a marker after printing. The pad shell keeps "PD r5c" (not yet checked by engrave_face.py).
+- The button prints in the chair colour; the charcoal in the CAD views is display only.

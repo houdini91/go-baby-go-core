@@ -1,0 +1,12 @@
+lane36 base edf757f; FS1 fs35d (FS mv 08a18ec7), PS1 mv fd680507 47 parts; MCP remaining at start 1793; 19:38 UTC Chrome SIGNED OUT, waiting (<=45 min, recheck/3 min)
+19:41 UTC recheck: still signed out -> STOP per brief step 1 (no Onshape/MCP work done; MCP 1793 unchanged)
+19:53 UTC lane36 resumed: session valid (sessioninfo 200 w/ id; tab was stale /signin). MCP remaining 1793 at start. Step 2 asm rebuild starting.
+19:55 UTC ASSEMBLY UPDATED sent: REV mv a339fc25 47/47 fixed 0 miss 0 sup (inserted Rj9D); KOFF 7 ok. Next: step 4 edges.
+20:00 UTC fs36a (git FS edit: TC cut after rim passes; collar round 3 after latchX) -> scratch SFS push
+POSE: both sides identical (identity transforms, mirrored bboxes, car-wing 0.093, btn-car 0.15) -> sent to main, no change.
+FOAM (lead): cause = cover hollow was a sharp box; its corner (10.26 from the R10 rim centre) cut through the cover skin along the rim.
+  fix in git FS (buildCushion): hollow face -foam-0.5 + concentric rim round R(rOut-2.5)=7.5; foam 0.5 inside everywhere; mustFillet.
+  new check: SK/scripts/checks/foam_cover.py (CTL=1 foam +1.0, CTL=2 cover band hole).
+PINCH (lead): run design-cycle pinch.py + our pinch_probe/pinch_push on the new export; spot d'2.8 t'-17.2 z236.
+20:15 scratch fs36a: 47 parts, kitErr empty; collar D1 23->9 (7 inside head cavity z299-302, 2 mouth top 26-30deg); rim 1+4 unchanged (NOT channel-caused). fs36b (= fs36a + foam hollow fix) -> scratch
+20:44 FS1 = fs36c (foam hollow + collar round 3 + TC after rim + button charcoal) pushed (chain aborted by me after the FS1 push to fold in the engraving). fs36d = fs36c - carrier/depth engravings -> scratch then FS1
