@@ -22,14 +22,13 @@ Scratch FS 'SCRATCH lane32 FS' e ca56901159a29ff8a4ecb2d6 = git FS (compiles, 2 
 6. Review colours, shots in cad/l32 (3 or more in the browser), ACCEPTANCE, delete the scratch, commit.
 
 ## Lead audit items
-(1) PS1 errors Sketch 33 / Fillet 15 / Fillet 18 (not Main's Sweep 3 / Fillet 13 / Fillet 14): find out whose they are and fix.
+(1) PS1 errors Sketch 33 / Fillet 15 / 18 (not Main's): whose? fix.
 (2) Carrier set L/R errors in both carrier tabs.
 (3) Skipped R0.5 rim rounds.
 (4) DONE: Assembly 1 support_left/right_wing removed (18 -> 16, 0 broken).
 
 ## Pitfalls
-- Raw XSRF cookie value.
-- Update can't re-point a feature to another FS: delete and re-add it.
-- Calls over 45 s: use bg + the loopback sink. Helpers are in <scratchpad>/l32/serve/helpers.js (server srv32.py, port 4432, currently stopped).
+- Raw XSRF cookie; update can't re-point a feature to another FS (delete + re-add).
+- Calls over 45 s: use bg + the loopback sink. Helpers: <scratchpad>/l32/serve/helpers.js (srv32.py :4432, stopped).
 - Stop on any 429.
 - Run the plug sweep with the core venv (shapely).
