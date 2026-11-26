@@ -605,3 +605,27 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - Pinch: pinch_push 0, pinch_probe 0, design-cycle pinch.py ~1 mm2 at d' 2.8 t' -17.2 z 236 on some seeds (OPEN, redesign).
 - Static pin head reaches the plug tip (t' 10.0): ~0.05 mm wall (OPEN). Nut bore concentric (0.00 mm). Both sides seated, symmetric.
 - Full battery + shots on the final export: NOT run this lane (context limit) -> next lane.
+
+### Lane 37 status (2026-11-27): r5c-flush-oval built (D-sp-012), FS1 = fs37d, PS1 mv 9a607e8a, export stl_37d
+| check | result | control |
+|---|---|---|
+| PS1 parts / specs / kitErr | 47 / 2 / empty; carrier tabs 27 + 27 ok | - |
+| Pinch (design-cycle pinch.py, 3 seeds) | 0 / 0 / 0 mm2 (lane-36 spot gone: it was the removed carrier engraving) | overtravel 1.9: FAIL (sees) |
+| pinch_push / pinch_probe | min seated gap 5.54 / 0 probe closures | - |
+| Plug sweep REV / LIN / HI | 2.07 (t' -1.75) / 1.91 / >= 2.0 | ps1d NC: RED by the gate |
+| D3b (wing child face vs fs36b) | 0.023 mm max (mesh noise) | - |
+| abs(x) max | carrier 164.50, button 164.35 (<= 165) | - |
+| Well floor skin / channel skin | 1.26 / 1.00 (unchanged) | - |
+| Latch press sweep | 0 overlaps u 0-7.9; 0.18 mm3 btn x car at the stop (u 8.9) | CTL runs EXIT 1 |
+| Latch assembly sweep (drop-in) | **FAIL 0.74 mm3 at u 8, ~0.16 at u 1-6 (not located)** | - |
+| Tell strip | orange from u 1.0 (2 rays), 11 rays at u 1.5 | - |
+| Arm rest | L-L-LO 9.08 (accepted D-sp-002), others >= 12.7 | - |
+| Engraving 'PD r5c' (engrave_any.py, new) | PASS both sides (whole, one clean face) | fs36b pad + lane 35 carrier text: FAIL |
+| Coupon 'CPN-P' / 'CPN-W' | **FAIL** (glyphs full depth, box not on one clean face) | as above |
+| Kit-off trap probe | 20.2 mm (identical to fs36b: pre-existing, provisional) | slot control FAIL (sees) |
+| Collar D1 re-check | 9 sharp (7 in the flag head cavity as before, 2 new 20-22 deg at the well's low end) | - |
+| Forces / stall (concepts/B, paper) | press 10.10 N mu 0.2, min 8.27, return 1.83, stall 1.02-1.16x | controls FAIL |
+| Groove (flush_measure) | collar top at the rear 305.5 -> 302.9, bottom 205.4 -> 206.6; parent facet still 162.3-162.5 vs wing 161.5 at t' -22..-21 (NOT fixed) | - |
+Deviations: groove only top + bottom (parent side = button facet = plug face; design call); button prints on its -t' face
+(~1.8 mm of > 45 deg arc at the stadium ends); tell strip shortened to 5.2 mm; bulge rear fade 25 (ID asked >= 30); BTN_CLR 0.25
+(ID 0.35); flag window NOT moved (the R4.5 roll clears it, skin >= 2.1).

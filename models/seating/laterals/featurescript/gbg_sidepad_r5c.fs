@@ -42,9 +42,9 @@ const POCKET = [0.2, 0.5, 0.0, 0.25];                            // pocket clear
 // (the wing), and the button lands on the bolt foot (tip bar 0.05 over it); the snap hooks get HOOK_FREE above their latched top, so
 // a connect no longer slams the pair into the 0.5 hooks and the 4.45 N spring preload sits on the wing, not on the hooks. The hooks
 // only retain the pair kit-off (cap then HOOK_FREE + 0.05 proud of the facet).
-const GROW_P = 2.82;  const GROW_T = [-3.2, 10.3];  const GROW_Z = [229.25, 258.75];  const GROW_F = [10.0, 12.0, 12.0];  const GROW_D = [20.3, 3.0];   // lane 22 bulge growth over the pocket: plateau + C2 quintic fades (front / rear / z); parent wall only (weight 0 at d' <= 20.3, 1 at 23.3)
+const GROW_P = 2.82;  const GROW_T = [-3.2, 10.3];  const GROW_Z = [229.25, 258.75];  const GROW_F = [11.0, 25.0, 15.0];  const GROW_D = [20.3, 3.0];   // lane 22 bulge growth over the pocket: plateau + C2 quintic fades (front / rear / z); parent wall only (weight 0 at d' <= 20.3, 1 at 23.3)
 const BULGE = 13.5;  const BULGE_Z = [199.0, 338.0];  const BULGE_IN = 0.4;  const BULGE_FIL = 4.0;   // spec starts at z 189.5: below z 199 the wing's inner corner meets the arm rest (no plain blade section to offset)
-const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 225.0, 229.25, 240.0, 248.0, 258.75, 264.0, 270.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
+const BULGE_ST = [199.0, 202.0, 206.0, 210.0, 214.0, 220.0, 225.0, 229.25, 240.0, 248.0, 258.75, 264.0, 270.0, 275.0, 285.0, 298.0, 308.0, 318.0, 324.0, 338.0];
 const LIP_R = 3.0;
 const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;  const ROOF_RR = 2.0;  const ROOF_ANG = 46.0;   // socket loft starts in front of the bulged face; teardrop roof ramps up from ROOF_T0 behind the mouth over ROOF_RAMP, ridge R ROOF_RR
 const PIN_L = 22.0;                                             // Ø2 tenon pins (lane 8: 29 -> 22; at 16 into the curved LONG/LOW arm the lower inboard pin broke out of the arm side at x_e + 12.7)
@@ -581,6 +581,8 @@ function bulgeB(z is number) returns number { return BULGE * ss5((z - BULGE_Z[0]
 // flat front face, a translation of the outer-front corner and the outer face).
 function bulgeW(d is number, t is number) returns number { return ss5((d - 3.0) / 5.0) * ss5((36.0 - t) / 20.0); }
 // lane 27: the lane-22 growth over the bolt pocket (l22/bulge_grow.py): GROW_P on the plateau, C2 quintic fades
+// lane 37 (owner D-sp-012 'top bump: keep it, longer softer fades'): fades 10 / 12 / 12 -> 11 (front: from the leading face) / 25 (rear)
+// / 15 (z); + bulge station z 275 inside the new upper fade (258.75 .. 273.75)
 function fade1(x is number, a is number, b is number, fa is number, fb is number) returns number { return x < a ? ss5(1 - (a - x) / fa) : (x > b ? ss5(1 - (x - b) / fb) : 1.0); }
 function growG(t is number, z is number) returns number { return GROW_P * fade1(t, GROW_T[0], GROW_T[1], GROW_F[0], GROW_F[1]) * fade1(z, GROW_Z[0], GROW_Z[1], GROW_F[2], GROW_F[2]); }
 // pose of the plug: rotate by phi (deg, + = rear up) about the pitch axis (along d' through t' PIV[0], z PIV[1]), then slide out
@@ -1783,8 +1785,8 @@ export function buildDepth(context is Context, id is Id, zp is number, xe is num
         const zo = xs > 100.0 ? [0.0] : [-6.0, 6.0];
         for (var i = 0; i < size(zo); i += 1)
         {
-            fCone(context, K + ("pk" ~ i), { "bottomCenter" : v3(xsb - 2.6, YAX, zp + zo[i]), "topCenter" : v3(xsb + 0.05, YAX, zp + zo[i]), "bottomRadius" : 2.75 * millimeter, "topRadius" : 5.4 * millimeter });
-            cylAx(context, K + ("ph" ~ i), vector(xsb - 2.5, YAX, zp + zo[i]), vector(xsb - 6.0, YAX, zp + zo[i]), M5_CLEAR / 2);
+            fCone(context, K + ("pk" ~ i), { "bottomCenter" : v3(xsb - CSK_H - 0.1, YAX, zp + zo[i]), "topCenter" : v3(xsb + 0.05, YAX, zp + zo[i]), "bottomRadius" : PIN_BR * millimeter, "topRadius" : (PIN_BR + CSK_H + 0.15) * millimeter });   // lane 37: the M3 cap
+            cylAx(context, K + ("ph" ~ i), vector(xsb - CSK_H, YAX, zp + zo[i]), vector(xsb - CSK_H - 3.5, YAX, zp + zo[i]), PIN_BR);
         }
     }
     opBoolean(context, id + "cutop", { "tools" : qUnion([solids(context, K), solids(context, P)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
@@ -1813,25 +1815,36 @@ function keepOnlyX(context is Context, id is Id, q is Query, x1 is number, w is 
 // fixed ribs) and the button well + collar (plug + 4.5 all round; parent side = ONE facet: the plug face plane d' 19.5 faired into
 // the |x| 164.5 face) + r5b arm + tenon; the collar ends at the 5.5 mm NECK in front of the wing. Separate parts (lane 26, two-part
 // direct press): BOLT (+ its spring) and BUTTON (cap flush in the facet + skirt + bar of 3 webs + tip bar, 2 snap arms; + its
-// spring), the orange TELL strip, 2 x the ONE spring type (STOCK Lee Spring CI 012EG 13 M, music wire OD 5.54 x 0.30 x 44.45, reference), 2 x M5x20 DIN 7991 + 2 x M5
+// spring), the orange TELL strip, 2 x the ONE spring type (STOCK Lee Spring CI 012EG 13 M, music wire OD 5.54 x 0.30 x 44.45, reference), 2 x M3x20 DIN 7991 (lane 37, was M5) + 2 x M3
 // nut (reference), 2 x flush cone caps.
 const PLUG_T0 = T_FRONT - 8.0;                                         // plug body starts inside the collar
 const COL_W = 4.5;  const COL_T0 = T_FRONT - 9.0;               // collar: plug stadium + 4.5, front face 9 in front of the mouth
-const SF_ON = true;  const SF_R = 5.6;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
-const SF_RO = 6.9;  const SF_H3 = 2.5;                                             // lane 19: spot-face rim radius on the face (centred on the pin axis); loft run-on above the face plane
+const COL_ROLL = [4.5, 0.4, -19.3];   // lane 37 (A1): rear roll radius, arc start above / below the collar's nominal top / bottom (the loft overshoots 0.2 there: fs37c left a 146 deg step), t' where the arc turns vertical (>= the rear plane's max over d': no sliver at the rear face)
+const SF_ON = true;  const SF_R = 3.4;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
+const SF_RO = 4.7;  const SF_H3 = 2.5;                                             // lane 19: spot-face rim radius on the face (centred on the pin axis); loft run-on above the face plane
 // lane 32 (reviews2 mech-strength finding 1): PIN_T -3.2 -> +5.0. At -3.2 the Ø5.5 bores + the 8 AF nut columns (inner face to the nut
 // top) lined up with the bolt channel / tip-block slot: mesh sections 1.45-1.8 x fuse (l32/plug_sweep_ps1d.log). At +5.0 (rear of the
 // latch zone, low moment) the local estimate (l32/plug_sweep.py PINMOVE -3.2,5 HEXFLAT NUT_TOP 13.6) gives the reviewer's method >= 2.06
 // all along (min = the throat); both hexes now FLATS facing +-t' (rot 30): t' extent +-4.0, 1.0 under the plug's rear face (9.6-10.0).
-const PIN_T = 5.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
+// lane 37 (D-sp-012 D): M5 -> M3 x 20 DIN 7991 + M3 nut (home stock, chair size). The M5 head (r 4.95) at t' +5 reached t' 10 = the
+// plug tip (~0.05 countersink wall, owner 'sphere'); the M3 head r 3.0 leaves XT_END - PIN_T - CSK_R2 = 2.0. Bore Ø3.4, countersink
+// r PIN_BR .. CSK_R2 over CSK_H (90 deg), nut AF 5.5 x 2.4, spot-face land r SF_R.
+const PIN_T = 5.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 3.0;  const CSK_H = 1.3;  const PIN_LEN = 20.0;  const NUT_T = 2.4;
+const PIN_BR = 1.7;  const PIN_NUT_AF = 5.5;  const PIN_HEAD_R = 2.95;  const PIN_HEAD_K = 1.65;  const PIN_SHANK_R = 1.5;
 const KIT_XMAX = 164.5;
 // ---- lane 27: latch (lane 26 l26/final.py + sketch_twopart_8cb5.png), S frame, LATCHED; Q frame built, sheared with the kit
 const PATCH_D = XD[1];                                           // the button facet = the plug's parent face plane d' 19.5 (37 deg to the |x| 164.5 face)
 const NECK = 5.5;                                                // collar rear 5.5 in front of the wing (lane 20 pinch: straight push)
 const STROKE = 8.9;  const REL = 8.3;                            // button / bolt stroke to the hard stop (skirt on the floor); bolt clears the wall at 8.3
-const BTN_T = [-29.0, -15.0];  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.25;   // cap outline in the facet, clearance per side
+// lane 37 (D-sp-012 B, owner 'the nice round oval-like button'): the cap is the r5b 12 x 24 STADIUM (long axis z, t' -27..-15,
+// z 232..256, semicircle ends r 6, centred t' -21 / z 244) with a thumb scoop; BTN_T = its t' extent. BTN_Z stays the bar / tip-block z
+// range (= the bolt foot, z 230.5..257.5): the bar under the cap is cut to the stadium, the tip block lives in the bolt channel.
+const BTN_T = [-27.0, -15.0];  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.25;   // cap outline in the facet, clearance per side
+const STAD = [-21.0, 244.0, 6.0, 12.0];                          // lane 37: stadium t' centre, z centre, end radius, straight length (z)
+const SCOOP = [1.2, 0.75, 6.0, 2.0];                             // lane 37: thumb scoop depth, offset +t' (rearward), sphere R, z stretch (ellipsoid 7.2 x 14.4 chord)
 const SKIRT_T1 = -21.0;  const BAR_D = [12.9, 19.2];  const TIP = [-5.3, -2.3, 16.75];  // skirt t' BTN_T[0]..SKIRT_T1; bar d'; tip block t' and tip-bar bottom d'
-const WEBS = [[230.8, 234.8], [242.0, 246.0], [253.2, 257.2]];  const WEB_T = [-15.0, -5.0];  const WEB_CLR = 0.3;   // 3 webs (z) between 2 fixed ribs 6.6
+const WEBS = [[235.8, 240.1], [247.9, 252.2]];  const WEB_T = [-15.0, -5.0];  const WEB_CLR = 0.3;   // lane 37: 2 webs 4.3 x >= 6.8 deep in 4.9 slots (concepts/B: stall 1.02-1.16x at 6.8)
+const WEB_SLOT_T0 = -17.0;                                       // lane 37: the web slots start inside the stadium well (the stadium's rear arc is at t' -15.0..-15.4 over the webs)
 const RIB_T0 = -14.7;  const RIB_T1 = -5.45;                     // the ribs (plug) run t' RIB_T0..RIB_T1 between the web slots
 // lane 29 (looks: 'many lines around the button'): the CAP is carried rearward as a 2 mm PLATE over the web-slot mouths to CAP_T1, just
 // under the start of the wing's mouth round (wall inner face d' 19.85 from t' -11.9, l29/mouth_probe.py), so the facet shows only the
@@ -1847,7 +1860,7 @@ const CAP_T1 = -15.0;  const CAP_TH = 2.0;  const RIB_LO = XD[1] - CAP_TH - 8.9 
 // lane 29 (print: the z-low hook stood 0.75 proud of the base): the button prints with its z-HIGH face on the bed; the z-high snap arm
 // is inset JOG so its hook tip is flush with that face, and the well's z-high wall bulges in by JOG over the arm's t' range (the 'jog':
 // a rib of the thick wall, R1.5-able). The low arm is unchanged (its hook protrudes upward in the print).
-const JOG = 0.75;  const JOG_RAMP = 2.4;   // lane 31: 3.0 -> 2.4 so the whole jog (front crossing t' -23.3 .. rear crossing -14.9) lies on the flat facet (crease band t' < ~-24.3, l31/cap_profile.log) and ends before the rib zone (RIB_T0 -14.7)
+const JOG = 0.0;  const JOG_RAMP = 2.4;   // lane 37: NO jog: the stadium button prints on its flat -t' face (12 x 6 straight side), not on a z face   // lane 31: 3.0 -> 2.4 so the whole jog (front crossing t' -23.3 .. rear crossing -14.9) lies on the flat facet (crease band t' < ~-24.3, l31/cap_profile.log) and ends before the rib zone (RIB_T0 -14.7)
 // lane 29 note:   // lane 29: jog depth; straight ramps each side of the arm's t' range (~14 deg in plan). fs29e tried 2.0: worse (rim + cap rounds fell back to R0, 7 sharp edges)
 // lane 29: prism of a closed (t', z) polygon at constant d', extruded along d' from d0 to d1 (Q frame, unsheared like tipBox); the
 // sketch plane is spanned by Q's t' axis and world z. Exact planes: the fitted-spline jog of fs29c broke the opening-rim rounds.
@@ -1861,6 +1874,28 @@ function tzPolyPrism(context is Context, id is Id, pts is array, d0 is number, d
     skSolve(sk);
     opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : dirD(), "endBound" : BoundingType.BLIND, "endDepth" : (d1 - d0) * millimeter });
     opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
+}
+// lane 37: the stadium (grown by g) as a prism along d' from d0 to d1 (Q frame, like tzPolyPrism; 2 lines + 2 arcs)
+function tzStadium(context is Context, id is Id, g is number, d0 is number, d1 is number)
+{
+    const o = Q(d0, 0, 0);  const ex = normalize(Q(d0, 1, 0) - o);  const ez = vector(0, 0, 1);  const nn = normalize(cross(ex, ez));
+    const p2 = function(t, z) { const p = Q(d0, t, z) - o;  return vector(dot(p, ex), dot(p, ez)) * millimeter; };
+    const tc = STAD[0];  const r = STAD[2] + g;  const zl = STAD[1] - STAD[3] / 2;  const zh = STAD[1] + STAD[3] / 2;
+    const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(o * millimeter, nn, ex) });
+    skLineSegment(sk, "l0", { "start" : p2(tc - r, zl), "end" : p2(tc - r, zh) });
+    skArc(sk, "a0", { "start" : p2(tc - r, zh), "mid" : p2(tc, zh + r), "end" : p2(tc + r, zh) });
+    skLineSegment(sk, "l1", { "start" : p2(tc + r, zh), "end" : p2(tc + r, zl) });
+    skArc(sk, "a1", { "start" : p2(tc + r, zl), "mid" : p2(tc, zl - r), "end" : p2(tc - r, zl) });
+    skSolve(sk);
+    opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : dirD(), "endBound" : BoundingType.BLIND, "endDepth" : (d1 - d0) * millimeter });
+    opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
+}
+// lane 37: the stadium's z ends over a t' range (grown by g): [highest bottom, lowest top] = where a z-end arm of that t' width fits inside
+function stadZ(t0 is number, t1 is number, g is number) returns array
+{
+    const r = STAD[2] + g;  const w = max(abs(t0 - STAD[0]), abs(t1 - STAD[0]));
+    const h = sqrt(max(0, r * r - w * w));
+    return [STAD[1] - STAD[3] / 2 - h, STAD[1] + STAD[3] / 2 + h];
 }
 // lane 29: the jog outline in (t', z) for a face at zf (button: BTN_Z[1]; carrier rib: z1 = the same outline BTN_CLR further out): flat
 // JOG deep over the arm's t' range, straight ramps JOG_RAMP long running 0.5 on past the face (they cross it: no tangency), closed at zc
@@ -1893,7 +1928,7 @@ const SPR_B = [5.54, 0.30, 44.45, 0.061];  const SPR_ID = 4.93;  const SPR_BORE 
 const BGUIDE = [2.2, 8.0];                                       // lane 32: button-spring guide pin on the boss: r, top d' (pressed bore top 9.1)
 const BSPR = [3.4, 244.0, 23.73];   // lane 32: bore top 25.7 -> 23.73 (installed 21.37 -> 19.4: preload for the softer stock spring)
 const BPOST = [2.2, 9.7];          // bolt spring guide post r, top d' (lane 35: restored; lane 32's BSPR edit had commented it out -> undefined at 'latch: carrier cuts')
-const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button spring: t', z, seat d', top (cap underside) d'
+const CSPR = [-21.0, 244.0, 3.41, 18.0];   // lane 37: under the cap centre (concepts/B: at -23.5 the centre press is 7.98 N < 8)                         // button spring: t', z, seat d', top (cap underside) d'
 // 2 snap arms at the skirt's z ends (lower / upper), hanging from under the cap: t' range, root d', bottom d', thickness (z), slot
 // behind (z), hook protrusion (z). They flex in z with the beam axis along d' = in the layer plane of the z-up print; the hook's
 // flat top under the well wall's ledge is the button's up-stop (latched); a 45 deg lead-in below. Arm L 8.1, wall interference
@@ -1904,9 +1939,11 @@ const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button sprin
 // below the bar-zone floor CH_FLOOR: a floor POCKET under each arm (ARM_POCKET) to SNAP[3] - STROKE - 0.2 (child face ~ -2.4: skin ~2.7).
 // L, thickness, hook unchanged: strain 1.5 x 0.5 x 1.0 / 7.6^2 = 1.30 %.
 const HOOK_FREE = 0.45;   // lane 32: the snap ledge sits this far above the hook's latched top (the up-stop is the bolt on the pocket floor)
-const SNAP = [-20.6, -17.6, 17.0, 9.4, 1.0, 0.8, 0.75];   // lane 29: root d' 17.5 -> 17.0 (cap bridge over the arm 2.0 -> 2.5: the cap edge took only R1 there); L 7.8, strain 1.5 x 0.5 x 1.0 / 7.8^2 = 1.23 %
+const SNAP = [-22.5, -19.5, 17.0, 9.4, 1.0, 0.8, 0.75];
+// lane 37: per-arm t' ranges (low arm centred on the stadium end; the high arm 1.5 rearward, clear of the tell-flag stem t' -23.7..-22.2)
+const SNAP_T = [[-22.5, -19.5], [-21.0, -18.0]];   // lane 29: root d' 17.5 -> 17.0 (cap bridge over the arm 2.0 -> 2.5: the cap edge took only R1 there); L 7.8, strain 1.5 x 0.5 x 1.0 / 7.8^2 = 1.23 %
 const TELL_SNAP = [0.5, 0.3];   // lane 32: tell-strip end bump: radius, proud of the end face (recess clearance 0.15 -> 0.15 interference)
-const TELL = [-26.6, -15.4, 11.2, 17.0, 1.2, 0.8];   // lane 28: top 17.9 -> 17.0 (scr28d: 27 oblique rays saw orange LATCHED down the rim-round V); front -28.6 -> -26.6 (ps1a: 3 rays at the cap's front corner on the crease round)               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall (> the hook's 0.5 into it)
+const TELL = [-23.6, -18.4, 11.2, 17.0, 1.2, 0.8];   // lane 37: t' -26.6..-15.4 -> -23.6..-18.4 (under the stadium's low end)   // lane 28: top 17.9 -> 17.0 (scr28d: 27 oblique rays saw orange LATCHED down the rim-round V); front -28.6 -> -26.6 (ps1a: 3 rays at the cap's front corner on the crease round)               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall (> the hook's 0.5 into it)
 // lane 33 (owner 2026-11-26): STANDING-VIEW TELL on the collar TOP. An orange FLAG (separate printed part, snapped into a socket in the
 // button's z-high face, so it moves with the button) rises through a channel in the collar to a head just under the collar top. A
 // window (8 along d' x 3.2 along t') opens the top over the head's path: LATCHED the head sits TF_G past the window's +d' end, under
@@ -1917,7 +1954,7 @@ const TELL = [-26.6, -15.4, 11.2, 17.0, 1.2, 0.8];   // lane 28: top 17.9 -> 17.
 // through the window, push its foot into the button socket (2 detent bumps), release. Missing flag: the window never shows orange.
 const TF_T = [-24.0, -20.8];  const TF_C = 0.3;                 // window / head cavity t'; clearance (the head is TF_T -+ TF_C)
 const TF_WIN = [7.0, 15.0];  const TF_G = 0.1;  const TF_L = 2.0;  // window d'; latched head starts TF_G past the window, length d'
-const TF_HZ = [299.3, 300.8];  const TF_ST = -22.2;  const TF_FOOT = 254.6;   // head z; stem t' end (stem t' TF_T[0] + TF_C .. TF_ST); stem bottom z
+const TF_HZ = [299.3, 300.8];  const TF_ST = -22.2;  const TF_FOOT = 252.4;   // lane 37: foot 254.6 -> 252.4 (the stadium's top at the stem is z 255.4..255.9)   // head z; stem t' end (stem t' TF_T[0] + TF_C .. TF_ST); stem bottom z
 const TF_SNAP = [0.5, 0.25];  const TF_CH = 30.0;               // foot detent bump r, proud (0.15 interference over the 0.1 socket clearance); window -t' wall chamfer (deg)
 const COL_REAR_NORING = [-14.7699, 0.023, 0.0005];                              // lane 12: collar rear plane t' = a + b d' + c z, now INSIDE the lip ring (the ring is the collar's back; was -14.7699 + 0.023 d' + 0.0005 z)
 const BAND13 = 0.15;  const RAMP13 = 1.5;                                  // lane 13: bearing-band clearance per side (COUPON VARIABLE, F3 ladder) and end ramp
@@ -2021,13 +2058,13 @@ function pinFace(context is Context, wing is Query, z is number) returns number
     for (var k = 0; k < 8; k += 1)
     {
         const a = k * PI / 4 * radian;
-        const off = (up * cos(a) + vv * sin(a)) * 3.2;
+        const off = (up * cos(a) + vv * sin(a)) * 2.4;                  // lane 37: M3 (cone r 1.7 .. 3.0)
         if (off[2] > 1.6) continue;                                     // the bore's teardrop roof runs out through the top of the cone
         const hk = evRaycast(context, { "entities" : wing, "ray" : line((cw + ax * 40 + off) * millimeter, -ax) });
         if (size(hk) > 0) { const sk = 40 - hk[0].distance / millimeter;  smin = smin == undefined ? sk : min(smin, sk); }
     }
     if (smin == undefined) throw regenError("Side pad X: countersink not found at the pin z " ~ z);
-    const so = smin + CSK_H - 0.45;                                     // cone: r = 2.75 + (s - (so - CSK_H))
+    const so = smin + CSK_H - (2.4 - PIN_BR);                           // cone: r = PIN_BR + (s - (so - CSK_H)) (lane 37: M3)
     const a = pinAxisF();  const l = leanV();
     const ma = norm(vector(a[0] + l[0] * a[2], a[1] + l[1] * a[2], a[2]));
     return XD[1] + XCLR + so * dot(a, dirD()) / ma;
@@ -2084,30 +2121,34 @@ function latchX(context is Context, id is Id, body is Query) returns map
     stage(context, "latch: tools");
     const env = copyOf(context, id + "env", body);                       // the uncut carrier: the button's top = the facet
     const W = id + "w";                                                  // carrier cut tools (Q, sheared below)
-    const z0 = BTN_Z[0] - BTN_CLR;  const z1 = BTN_Z[1] + BTN_CLR;
+    const z0 = STAD[1] - STAD[3] / 2 - STAD[2] - BTN_CLR;  const z1 = STAD[1] + STAD[3] / 2 + STAD[2] + BTN_CLR;   // lane 37: the stadium well's z ends
     var well = [[30.0, BTN_T[0] - BTN_CLR]];
     for (var p in FLOOR) well = append(well, [p[1], p[0]]);
     well = concatenateArrays([well, PLATE ? [[CH_FLOOR, FLOOR[size(FLOOR) - 1][0]], [CH_FLOOR, RIB_T0], [RIB_LO, RIB_T0], [RIB_LO, CAP_T1 + BTN_CLR], [30.0, CAP_T1 + BTN_CLR]]   // lane 29: + the lowered-rib zone under the cap plate
                                       : [[CH_FLOOR, FLOOR[size(FLOOR) - 1][0]], [CH_FLOOR, RIB_T0], [30.0, RIB_T0]]]);   // lane 32: no plate (= lane 28's well end)
     dtPrism(context, W + "wl", well, z0, z1);
+    // lane 37: the well is the stadium (+ BTN_CLR) in plan: the (d', t') profile prism cut to the stadium prism
+    tzStadium(context, W + "ws", BTN_CLR, -12.0, 32.0);
+    intersectInto(context, W + "wsi", solids(context, W + "wl"), qCreatedBy(W + "ws" + "ex", EntityType.BODY));
+    // lane 37: the button spring now sits under the cap centre (t' -21), half over the bar zone (floor CH_FLOOR 3.7 > its seat 3.41):
+    // a seat pocket (r SPR_BORE) down to the seat
+    cylAx(context, W + "cs", Q(CSPR[2], CSPR[0], CSPR[1]), Q(CH_FLOOR + 2.0, CSPR[0], CSPR[1]), SPR_BORE);
     // lane 31: the outer slots' z walls start at the WELL's walls (z0 / z1) where the well ends (CAP_T1 + BTN_CLR) and taper to the bolt
     // channel's (0.1 over t' -11.75..-5.35, 0.9 deg): the 0.1 step at the well's rear end left R0.5 rim pieces at the plate's rear
     // corners (t' -11.8, kit-off reachable, l30/edge_probe_ps1d.log); lane 29's step at the tip zone stays removed.
-    for (var i = 0; i < size(WEBS); i += 1)
-    {
-        if (i > 0 && i < size(WEBS) - 1)
-            tipBox(context, W + ("ws" ~ i), WEB_FLOOR, 30.0, RIB_T0 - 0.1, RIB_T1 + 0.1, WEBS[i][0] - WEB_CLR, WEBS[i][1] + WEB_CLR);   // lane 29: raised floor (plug strength)
-    }
+    for (var i = 0; i < size(WEBS); i += 1)   // lane 37: 2 plain slots (no tapered outer slots), from inside the stadium well
+        tipBox(context, W + ("wsl" ~ i), WEB_FLOOR, 30.0, WEB_SLOT_T0, RIB_T1 + 0.1, WEBS[i][0] - WEB_CLR, WEBS[i][1] + WEB_CLR);   // lane 29: raised floor (plug strength)
     // lane 31: floor POCKET under each snap arm (the arms now sit in the bar zone, floor CH_FLOOR): pressed, the arm bottom reaches
     // SNAP[3] - STROKE = 0.5; pocket to 0.2 under it, z from the wall recess across the arm + its inner slot, t' the arm's slot range
     for (var k = 0; k < 2; k += 1)
     {
-        const zo = k == 0 ? BTN_Z[0] : BTN_Z[1] - JOG;  const sg = k == 0 ? 1 : -1;
-        const zw = k == 0 ? z0 : z1 - JOG;  const zi = zo + sg * (SNAP[4] + SNAP[5]);
-        tipBox(context, W + ("ap" ~ k), SNAP[3] - STROKE - 0.2, CH_FLOOR + 0.5, SNAP[0] - 0.3, SNAP[1] + 0.3, min(zw - sg * 0.01, zi), max(zw - sg * 0.01, zi));
+        const sz = stadZ(SNAP_T[k][0], SNAP_T[k][1], 0);   // lane 37: the arm's outer face = the stadium end over the arm's t' width
+        const zo = sz[k];  const sg = k == 0 ? 1 : -1;
+        const zw = zo - sg * BTN_CLR;  const zi = zo + sg * (SNAP[4] + SNAP[5]);
+        tipBox(context, W + ("ap" ~ k), SNAP[3] - STROKE - 0.2, CH_FLOOR + 0.5, SNAP_T[k][0] - 0.3, SNAP_T[k][1] + 0.3, min(zw - sg * 0.01, zi), max(zw - sg * 0.01, zi));
     }
     dtPrism(context, W + "ch", [[CH_FLOOR, RIB_T1], [CH_FLOOR, chT(CH_FLOOR)], [chFloor(BOLT[1] + CH_CLR), BOLT[1] + CH_CLR], [30.0, BOLT[1] + CH_CLR], [30.0, RIB_T1]], BOLT[4] - CH_CLR, BOLT[5] + CH_CLR);   // lane 28: sloped floor
-    tipBox(context, W + "tr", TELL[2] - 0.15, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.05);
+    tipBox(context, W + "tr", TELL[2] - 0.15, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.7);   // lane 37: + 0.7 into the stadium's curved low end
     opTransform(context, W + "sh", { "bodies" : solids(context, W), "transform" : shearS() });
     stage(context, "latch: tools: W sheared");
     for (var k = 0; k < 2; k += 1)   // lane 32: the tell strip SNAPS in: a dimple in each end wall of its recess for the strip's end bumps (lane 35: after the shear)
@@ -2116,6 +2157,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     // carrier cut (B \ (W \ R) = (B \ W) u (R n B), the same solid). Lane 29 added R n env after the cut: on the L-HI collar the kernel
     // returned an EMPTY intersection of the overlapping rib and envelope (probe: both contain (d' 2..19, t' -23.1, z 257.4 / 257.9),
     // a direct INTERSECTION gave 0 bodies) and the union then threw BOOLEAN_BAD_INPUT at 'latch: carrier cuts' (both carrier tabs).
+    if (JOG > 0)   // lane 37: no jog with the stadium button
     {
         const JR = id + "jr";
         tzPolyPrism(context, JR, jogPoly(z1, z1 + 0.3), -3.0, 30.0);   // lane 29: the jog outline (fs29d: straight ramps; fs29b box: 4 sharp corners; fs29c spline: rim rounds failed)
@@ -2128,6 +2170,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     // lane 31: the 2 tapered outer web slots (tzPolyPrism after the W shear, sheared on their own: lane 30 saw a tzPolyPrism built before
     // the W shear make the shear throw)
     const WT = id + "wt";
+    if (size(WEBS) == 3)   // lane 37: the 3-web layout only (2 webs: plain slots above)
     {
         const i2 = size(WEBS) - 1;
         if (PLATE)
@@ -2147,13 +2190,13 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const TC = id + "tfc";
     {
         const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;
-        tipBox(context, TC + "ch", h0 - STROKE - TF_C, h1 + TF_C, TF_T[0], TF_ST + TF_C, z1 - 0.5, TF_HZ[0] - 0.19);
+        tipBox(context, TC + "ch", h0 - STROKE - TF_C, h1 + TF_C, TF_T[0], TF_ST + TF_C, TF_FOOT + 1.0, TF_HZ[0] - 0.19);   // lane 37: from inside the stadium well (z1 - 0.5 was above its top at the stem)
         tipBox(context, TC + "cv", h0 - STROKE - TF_C, h1 + TF_C, TF_T[0], TF_T[1], TF_HZ[0] - 0.2, TF_HZ[1] + 0.3);
         tzPolyPrism(context, TC + "wn", [[TF_T[0], TF_HZ[1] + 0.29], [TF_T[1], TF_HZ[1] + 0.29], [TF_T[1], 320.0], [TF_T[0] - (320.0 - TF_HZ[1] - 0.29) * tan(TF_CH * degree), 320.0]], TF_WIN[0], TF_WIN[1]);
         opTransform(context, TC + "sh", { "bodies" : solids(context, TC), "transform" : shearS() });
     }
     stage(context, "latch: carrier cuts");
-    opBoolean(context, id + "wc", { "tools" : qUnion([solids(context, W), solids(context, WT)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });   // lane 36: the flag channel (TC) is cut AFTER the opening-rim rounds (below)
+    opBoolean(context, id + "wc", { "tools" : qUnion([solids(context, W), qBodyType(qCreatedBy(WT, EntityType.BODY), BodyType.SOLID)]), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });   // lane 36: the flag channel (TC) is cut AFTER the opening-rim rounds (below)
     // seats: button spring boss (floor -> CSPR[2]), bolt spring guide post (channel floor -> BPOST[1]), united with the carrier
     const SE = id + "se";
     cylAx(context, SE + "b", Q(-6.0, CSPR[0], CSPR[1]), Q(CSPR[2], CSPR[0], CSPR[1]), SPR_B[0] / 2);
@@ -2215,11 +2258,14 @@ function latchX(context is Context, id is Id, body is Query) returns map
     for (var p in FLOOR) if (p[0] > BTN_T[0] + 0.01 && p[0] < SKIRT_T1 - 0.01) bp = append(bp, [p[1] + STROKE, p[0]]);
     bp = concatenateArrays([bp, [[FLOOR[size(FLOOR) - 1][1] + STROKE, SKIRT_T1], [BAR_D[0], SKIRT_T1], [BAR_D[0], BTN_T[1]], [30.0, BTN_T[1]]]]);
     dtPrism(context, B + "sk", bp, BTN_Z[0], BTN_Z[1]);
+    // lane 37: cap + skirt + bar = the stadium in plan (the webs and the tip block stay outside it, behind)
+    tzStadium(context, B + "st", 0, -12.0, 32.0);
+    intersectInto(context, B + "sti", solids(context, B + "sk"), qCreatedBy(B + "st" + "ex", EntityType.BODY));
     // lane 33 (lead decision 2026-11-26, plate conflict): the cap ends at BTN_T[1] -15.0 (<= the lip start -13.8 - 1: l33/lip_start_ps1d.log,
     // no pinch under the lip) and the web TOPS rise flush with the facet (the button is trimmed to the uncut carrier below: top = d'
     // 19.5, was BAR_D[1] 19.2): the 3 slot mouths in front of the mouth read as one surface with hairline gaps (lane 28's fallback).
     // The fixed ribs already run full height. Under the wing the web tops clear the mouth wall (d' 19.85) by 0.35.
-    for (var i = 0; i < size(WEBS); i += 1) tipBox(context, B + ("wb" ~ i), WEB_FLOOR + STROKE + 0.2, PATCH_D + 1.0, WEB_T[0] - 0.5, WEB_T[1], WEBS[i][0], WEBS[i][1]);   // lane 29: bottom raised with the slot floor
+    for (var i = 0; i < size(WEBS); i += 1) tipBox(context, B + ("wb" ~ i), WEB_FLOOR + STROKE + 0.2, PATCH_D + 1.0, WEB_T[0] - 1.5, WEB_T[1], WEBS[i][0], WEBS[i][1]);   // lane 37: from 1.5 inside the stadium (its rear arc is at t' -15.0..-15.4 over the webs)   // lane 29: bottom raised with the slot floor
     if (PLATE) tipBox(context, B + "pl", PATCH_D - CAP_TH, 30.0, BTN_T[1] - 0.5, CAP_T1, BTN_Z[0], BTN_Z[1]);   // lane 29: the cap PLATE over the slot mouths (top = the facet, below)
     tipBox(context, B + "tb", TIP[2], BAR_D[1], TIP[0], TIP[1], BTN_Z[0], BTN_Z[1]);                 // tip bar (over the foot)
     tipBox(context, B + "tp", BAR_D[0], TIP[2] + 0.01, TIP[0], JAW[0], BTN_Z[0], BTN_Z[1]);          // lane 28: front plate
@@ -2229,26 +2275,37 @@ function latchX(context is Context, id is Id, body is Query) returns map
     opBoolean(context, B + "u", { "tools" : bq, "operationType" : BooleanOperationType.UNION });
     const button = one(context, bq, "button");
     intersectInto(context, B + "top", button, copyOf(context, B + "ec", env));   // the cap's top = the facet (flush)
+    // lane 37 (ID B): thumb SCOOP in the cap: an ellipsoid (sphere R SCOOP[2] stretched x SCOOP[3] along z) SCOOP[0] deep, its centre
+    // SCOOP[1] rearward of the cap centre; the rim (convex, ~37 deg) takes the cap-edge R1.5 below
+    {
+        const SC = id + "scp";
+        const c = Q(PATCH_D + SCOOP[2] - SCOOP[0], STAD[0] + SCOOP[1], STAD[1]);
+        opSphere(context, SC + "s", { "center" : c * millimeter, "radius" : SCOOP[2] * millimeter });
+        opTransform(context, SC + "z", { "bodies" : qCreatedBy(SC + "s", EntityType.BODY), "transform" : scaleNonuniformly(1, 1, SCOOP[3], coordSystem(c * millimeter, dirD(), vector(0, 0, 1))) });
+        opTransform(context, SC + "sh", { "bodies" : qCreatedBy(SC + "s", EntityType.BODY), "transform" : shearS() });
+        opBoolean(context, SC + "x", { "tools" : qCreatedBy(SC + "s", EntityType.BODY), "targets" : button, "operationType" : BooleanOperationType.SUBTRACTION });
+        if (size(evaluateQuery(context, qBodyType(button, BodyType.SOLID))) != 1) throw regenError("latch: the thumb scoop split the button");
+    }
     // spring bore + snap arms (slot behind each arm, z gaps beside it; the hook is added back)
     const BC = id + "bc";
     tdHole(context, BC + "sb", Q(BAR_D[0] - STROKE - 5.0, CSPR[0], CSPR[1]), Q(CSPR[3] - SPR_GRIP[1], CSPR[0], CSPR[1]), SPR_BORE, vector(0, 0, -1));
     tdHole(context, BC + "sg", Q(CSPR[3] - SPR_GRIP[1] - 0.1, CSPR[0], CSPR[1]), Q(CSPR[3], CSPR[0], CSPR[1]), SPR_GRIP[0], vector(0, 0, -1));   // lane 32: end-coil grip   // lane 29: printed z-high face DOWN: teardrop points -z (up in the print)
     for (var k = 0; k < 2; k += 1)
     {
-        const zo = k == 0 ? BTN_Z[0] : BTN_Z[1] - JOG;  const sg = k == 0 ? 1 : -1;   // the arm's outer face; sg points into the button (lane 29: z-high arm inset JOG)
+        const zo = stadZ(SNAP_T[k][0], SNAP_T[k][1], 0)[k];  const sg = k == 0 ? 1 : -1;   // the arm's outer face; sg points into the button (lane 37: the stadium end)
         const za = zo + sg * (SNAP[4] + SNAP[5]);
-        tipBox(context, BC + ("ag" ~ k), -5.0, SNAP[2], SNAP[0] - 0.3, SNAP[1] + 0.3, min(zo - sg * 1.0, za), max(zo - sg * 1.0, za));
-        if (k == 1) tzPolyPrism(context, BC + "jg", jogPoly(BTN_Z[1], BTN_Z[1] + 1.0), -6.0, 30.0);   // lane 29: the jog through the whole button (straight ramps)
+        tipBox(context, BC + ("ag" ~ k), -5.0, SNAP[2], SNAP_T[k][0] - 0.3, SNAP_T[k][1] + 0.3, min(zo - sg * 2.0, za), max(zo - sg * 2.0, za));
+        if (k == 1 && JOG > 0) tzPolyPrism(context, BC + "jg", jogPoly(BTN_Z[1], BTN_Z[1] + 1.0), -6.0, 30.0);   // lane 29: the jog through the whole button (straight ramps)
     }
     opTransform(context, BC + "sh", { "bodies" : solids(context, BC), "transform" : shearS() });
     opBoolean(context, BC + "x", { "tools" : solids(context, BC), "targets" : button, "operationType" : BooleanOperationType.SUBTRACTION });
     const AR = id + "ar";
     for (var k = 0; k < 2; k += 1)
     {
-        const zo = k == 0 ? BTN_Z[0] : BTN_Z[1] - JOG;  const sg = k == 0 ? 1 : -1;   // lane 29: z-high arm inset JOG
-        tipBox(context, AR + ("a" ~ k), SNAP[3], SNAP[2] + 0.2, SNAP[0], SNAP[1], min(zo, zo + sg * SNAP[4]), max(zo, zo + sg * SNAP[4]));
+        const zo = stadZ(SNAP_T[k][0], SNAP_T[k][1], 0)[k];  const sg = k == 0 ? 1 : -1;   // lane 37: the stadium end
+        tipBox(context, AR + ("a" ~ k), SNAP[3], SNAP[2] + 0.2, SNAP_T[k][0], SNAP_T[k][1], min(zo, zo + sg * SNAP[4]), max(zo, zo + sg * SNAP[4]));
         const zh = zo - sg * SNAP[6];
-        dzPrism(context, AR + ("h" ~ k), [[SNAP[3], zo + sg * 0.01], [SNAP[3] + SNAP[6], zh], [SNAP[3] + SNAP[6] + 0.4, zh], [SNAP[3] + SNAP[6] + 0.4, zo + sg * 0.01]], SNAP[0], SNAP[1]);   // 45 deg lead-in below, flat up-stop on top
+        dzPrism(context, AR + ("h" ~ k), [[SNAP[3], zo + sg * 0.01], [SNAP[3] + SNAP[6], zh], [SNAP[3] + SNAP[6] + 0.4, zh], [SNAP[3] + SNAP[6] + 0.4, zo + sg * 0.01]], SNAP_T[k][0], SNAP_T[k][1]);   // 45 deg lead-in below, flat up-stop on top
     }
     opTransform(context, AR + "sh", { "bodies" : solids(context, AR), "transform" : shearS() });
     const aq = qUnion([button, solids(context, AR)]);
@@ -2268,8 +2325,8 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const RC = id + "rc";
     for (var k = 0; k < 2; k += 1)
     {
-        const zw = k == 0 ? z0 : z1 - JOG;  const sg = k == 0 ? 1 : -1;   // lane 29: z-high: the jog rib's face
-        tipBox(context, RC + ("r" ~ k), SNAP[3] - STROKE - 0.2, SNAP[3] + SNAP[6] + 0.4 + 0.05 + HOOK_FREE, SNAP[0] - 0.3, SNAP[1] + 0.3, min(zw + sg * 0.01, zw - sg * (SNAP[6] - BTN_CLR + 0.3)), max(zw + sg * 0.01, zw - sg * (SNAP[6] - BTN_CLR + 0.3)));
+        const sg = k == 0 ? 1 : -1;  const zw = stadZ(SNAP_T[k][0], SNAP_T[k][1], 0)[k] - sg * BTN_CLR;   // lane 37: the well wall at the arm
+        tipBox(context, RC + ("r" ~ k), SNAP[3] - STROKE - 0.2, SNAP[3] + SNAP[6] + 0.4 + 0.05 + HOOK_FREE, SNAP_T[k][0] - 0.3, SNAP_T[k][1] + 0.3, min(zw + sg * 0.5, zw - sg * (SNAP[6] - BTN_CLR + 0.3)), max(zw + sg * 0.5, zw - sg * (SNAP[6] - BTN_CLR + 0.3)));   // lane 37: 0.5 into the well (the curved wall)
     }
     opTransform(context, RC + "sh", { "bodies" : solids(context, RC), "transform" : shearS() });
     opBoolean(context, RC + "x", { "tools" : solids(context, RC), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
@@ -2382,8 +2439,8 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         const nd = d - PIN_LEN;
         stage(context, "pin " ~ i ~ " face d' " ~ r1(d) ~ ", nut h " ~ r1(nd + NUT_T + 0.2 - (XD[0] - 2.0)));
         // lane 9: hole + nut pocket on the TRUE pin axis (world, PW / pinAxis), not sheared (the sheared pocket tilted the nut)
-        cylAx(context, id + ("pn" ~ i) + "h", PW(nd + 3.5, PIN_Z[i]), PW(XD[1] + 1.0, PIN_Z[i]), M5_CLEAR / 2);
-        hexRibsR(context, id + ("pn" ~ i) + "n", vector(0, 0, 0) + PW((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_Z[i]), pinAxis(1), M5_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0), 30);   // lane 32: both flats facing +-t' (t' extent 4.0: clear of the plug's rear face)
+        cylAx(context, id + ("pn" ~ i) + "h", PW(nd + 2.0, PIN_Z[i]), PW(XD[1] + 1.0, PIN_Z[i]), PIN_BR);   // lane 37: M3
+        hexRibsR(context, id + ("pn" ~ i) + "n", vector(0, 0, 0) + PW((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_Z[i]), pinAxis(1), PIN_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0), 30);   // lane 32: both flats facing +-t' (t' extent 4.0: clear of the plug's rear face)
     }
     stage(context, "carrier: bearing bands (lane 13)");
     // lane 13: d' BEARING BANDS (lead decision 2): flat d' faces BAND13 off the socket wall's closest point (S, l13/bands13.py on
@@ -2423,10 +2480,11 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // lane 14 (D1): HI carriers: nose section d' 4.2 -> 2.5, z 229..253 -> 227..255, R 2.0 -> 2.5, so the rising arm leaves through
     // the cap's flat middle (the old rounded corner left a near-tangent sliver no R1.5 round could take); LO keeps the old nose
     const nose = zs < 0 ? [2.5, 227.0, 255.0, 2.5] : [4.2, 229.0, 253.0, 2.0];
-    const cl = [[-42.4, nose[0], fx(-42.4) + 3.0, nose[1], nose[2], nose[3]], [-41.0, 3.0, fx(-41.0) + 3.0, 224.0, 258.0, 3.0], [-38.5, 2.5, fx(-38.5) + 3.0, 218.0, 266.0, 5.0],
+    var cl = [[-42.4, nose[0], fx(-42.4) + 3.0, nose[1], nose[2], nose[3]], [-41.0, 3.0, fx(-41.0) + 3.0, 224.0, 258.0, 3.0], [-38.5, 2.5, fx(-38.5) + 3.0, 218.0, 266.0, 5.0],
                 [-33.0, 2.5, fx(-33.0) + 3.0, 213.0, 273.0, 7.0], [-27.0, 2.5, fx(-27.0) + 3.0, 209.0, 288.0, 9.0],
-                [COL_T0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0], [-14.0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0],
-                [-9.0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0]];   // lane 12: to t' -9 (the lip ring is clipped by the collar's outline)
+                [COL_T0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0]];
+    cl = append(cl, [-14.0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0]);
+    cl = append(cl, [-9.0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0]);   // lane 12: to t' -9 (the lip ring is clipped by the collar's outline)
     var csecs = [];
     for (var c in cl) csecs = append(csecs, { "c" : Q((c[1] + c[2]) / 2, c[0], (c[3] + c[4]) / 2), "n" : dirT(), "w" : c[2] - c[1], "h" : c[4] - c[3], "r" : c[5], "x" : dirD() });
     rrLoft(context, id + "col", csecs, false, false);
@@ -2471,10 +2529,24 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         // lane 27: the button FACET = the plug's parent face plane d' PATCH_D carried forward until it meets the |x| KIT_XMAX face
         // (everything at d' > PATCH_D goes: behind the crease the x face is outside it, in front of it the x trim already cut it)
         sBox(context, id + "pt", PATCH_D, 80.0, -80.0, 40.0, 150.0, 350.0);
+        // lane 37 (D-sp-012 A1, owner 'a nice round groove like the pommel'): the collar's REAR rolls into the neck at the top ('ear')
+        // and the bottom: R COL_ROLL quarter rounds made by cutting (box minus a cylinder along d'), not by fillets (fs37a: an R3-4
+        // fillet of the rear perimeter failed: the ring narrows to 0 where it meets the facet; fs37b: extra loft sections broke the
+        // collar rounds upstream). d' >= -2.2 only (the LO arm passes the rear plane at d' < -2); the child side keeps its ring (the
+        // button-well floor = child face + 1.2) and the parent side is the facet (= the plug face). Rolls only remove material.
+        for (var k = 0; k < 2; k += 1)
+        {
+            const sg = k == 0 ? 1 : -1;  const zt = (k == 0 ? XZ[1] + COL_W : XZ[0] - COL_W) + sg * COL_ROLL[1];
+            const zc = zt - sg * COL_ROLL[0];  const tc = COL_ROLL[2] - COL_ROLL[0];
+            const RL = id + ("rl" ~ k);
+            sBox(context, RL + "b", -2.2, 40.0, tc, tc + 30.0, k == 0 ? zc : zc - 40.0, k == 0 ? zc + 40.0 : zc);
+            cylAx(context, RL + "c", QS(-12.0, tc, zc), QS(42.0, tc, zc), COL_ROLL[0]);
+            opBoolean(context, RL + "x", { "tools" : solids(context, RL + "c"), "targets" : qCreatedBy(RL + "b" + "b", EntityType.BODY), "operationType" : BooleanOperationType.SUBTRACTION });
+        }
         const v0 = evVolume(context, { "entities" : outer }) / millimeter ^ 3;
         const bb = evBox3d(context, { "topology" : solids(context, id + "rp") });
         stage(context, "trim: outer " ~ r1(v0) ~ " mm3, rear tool box " ~ toString(bb.minCorner / millimeter) ~ ".." ~ toString(bb.maxCorner / millimeter) ~ ", plane o " ~ toString(o) ~ " n " ~ toString(n));
-        opBoolean(context, id + "trm", { "tools" : qUnion([solids(context, id + "rp"), solids(context, id + "xt"), qCreatedBy(id + "pt" + "b", EntityType.BODY)]), "targets" : outer, "operationType" : BooleanOperationType.SUBTRACTION });
+        opBoolean(context, id + "trm", { "tools" : qUnion([solids(context, id + "rp"), solids(context, id + "xt"), qCreatedBy(id + "pt" + "b", EntityType.BODY), qCreatedBy(id + "rl0" + "b" + "b", EntityType.BODY), qCreatedBy(id + "rl1" + "b" + "b", EntityType.BODY)]), "targets" : outer, "operationType" : BooleanOperationType.SUBTRACTION });
         var vs = "";
         for (var b in evaluateQuery(context, qBodyType(qUnion([outer, qCreatedBy(id + "col", EntityType.BODY), qCreatedBy(id + "arm", EntityType.BODY), qCreatedBy(id + "ten", EntityType.BODY)]), BodyType.SOLID))) vs = vs ~ r1(evVolume(context, { "entities" : b }) / millimeter ^ 3) ~ " ";
         stage(context, "trim: after " ~ vs);
@@ -2509,6 +2581,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         opBoolean(context, id + "cu", { "tools" : qUnion([outerB, plug]), "operationType" : BooleanOperationType.UNION });
     }
     var body = one(context, qContainsPoint(qBodyType(qUnion([outerB, plug, ring]), BodyType.SOLID), QS(15.0, -8.0, 228.0) * millimeter), "carrier");   // lane 9: (XDC, 0, XZC) is now in a return-spring pocket
+    const rollR = COL_ROLL[0] ~ " top + bottom (cutters)";   // lane 37 A1
     // child-safe rounds on the collar / neck / trim (before the latch cuts)
     stage(context, "carrier: collar rounds");
     var ce = convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1);   // lane 27: + the neck cut on the LO arm (d' to -38, z to 171)   // lane 12: + 1.0 (the lip ring's outer back edge, t' to -14.2 on the parent side)
@@ -2610,15 +2683,15 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     for (var i = 0; i < 2; i += 1)
     {
         const z = PIN_Z[i];  const d = dO[i];  const nd = d - PIN_LEN;
-        fCone(context, id + ("sh" ~ i), { "bottomCenter" : PW(d - 2.7, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.5 * millimeter, "topRadius" : 4.95 * millimeter });
-        cylAx(context, id + ("ss" ~ i), PW(nd, z), PW(d - 2.6, z), 2.5);
+        fCone(context, id + ("sh" ~ i), { "bottomCenter" : PW(d - PIN_HEAD_K, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : PIN_SHANK_R * millimeter, "topRadius" : PIN_HEAD_R * millimeter });
+        cylAx(context, id + ("ss" ~ i), PW(nd, z), PW(d - PIN_HEAD_K + 0.1, z), PIN_SHANK_R);
         opBoolean(context, id + ("su" ~ i), { "tools" : qUnion([solids(context, id + ("sh" ~ i)), solids(context, id + ("ss" ~ i))]), "operationType" : BooleanOperationType.UNION });
-        hexPrismR(context, id + ("nt" ~ i), vector(0, 0, 0) + PW(nd + NUT_T / 2, z), pinAxis(1), M5_NUT_AF, NUT_T, 30);   // lane 32: = the pocket (flats +-t')
-        cylAx(context, id + ("nh" ~ i), PW(nd - 1, z), PW(nd + NUT_T + 1, z), 2.5);
+        hexPrismR(context, id + ("nt" ~ i), vector(0, 0, 0) + PW(nd + NUT_T / 2, z), pinAxis(1), PIN_NUT_AF, NUT_T, 30);   // lane 32: = the pocket (flats +-t')
+        cylAx(context, id + ("nh" ~ i), PW(nd - 1, z), PW(nd + NUT_T + 1, z), PIN_SHANK_R);
         opBoolean(context, id + ("nx" ~ i), { "tools" : solids(context, id + ("nh" ~ i)), "targets" : solids(context, id + ("nt" ~ i)), "operationType" : BooleanOperationType.SUBTRACTION });
-        fCone(context, id + ("ck" ~ i), { "bottomCenter" : PW(d - CSK_H, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });
-        cylAx(context, id + ("cm" ~ i), PW(d - CSK_H - 3.0, z), PW(d - CSK_H + 0.1, z), 2.6);   // lane 16: stem 5.0 -> 3.0 (it reached into the plug's path: up to 0.37 deep at phi -3; cut 1.3 still 0.14, cut 2.0 clears: l16/capsweep16_ca99.log)
-        cylAx(context, id + ("cb" ~ i), PWt(d - CSK_H - 2.5, z, 2.6), PWt(d - CSK_H, z, 2.6), 0.3);
+        fCone(context, id + ("ck" ~ i), { "bottomCenter" : PW(d - CSK_H, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : PIN_BR * millimeter, "topRadius" : (PIN_BR + CSK_H - 0.05) * millimeter });
+        cylAx(context, id + ("cm" ~ i), PW(d - CSK_H - 3.0, z), PW(d - CSK_H + 0.1, z), PIN_BR - 0.1);   // lane 16: stem 5.0 -> 3.0 (it reached into the plug's path: up to 0.37 deep at phi -3; cut 1.3 still 0.14, cut 2.0 clears: l16/capsweep16_ca99.log)
+        cylAx(context, id + ("cb" ~ i), PWt(d - CSK_H - 2.5, z, PIN_BR - 0.1), PWt(d - CSK_H, z, PIN_BR - 0.1), 0.25);
         opBoolean(context, id + ("cu" ~ i), { "tools" : qUnion([solids(context, id + ("ck" ~ i)), solids(context, id + ("cm" ~ i)), solids(context, id + ("cb" ~ i))]), "operationType" : BooleanOperationType.UNION });
         screws = append(screws, solids(context, id + ("sh" ~ i)));  nuts = append(nuts, solids(context, id + ("nt" ~ i)));  caps = append(caps, solids(context, id + ("ck" ~ i)));
     }
@@ -2631,7 +2704,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
             cylAx(context, id + ("cf2" ~ i), vector(xe + TPIN_X0, YAX + TPIN[i][0], zp + TPIN[i][1]), vector(xe + TPIN_X0 + PIN_L, YAX + TPIN[i][0], zp + TPIN[i][1]), 1.0);
         carbon = evaluateQuery(context, qUnion([solids(context, id + "cf20"), solids(context, id + "cf21"), solids(context, id + "cf22"), solids(context, id + "cf23")]));
     }
-    setVariable(context, "gbgCarrier", "collar " ~ growRoute ~ ", facet crease R" ~ crR ~ ", collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ roundToPrecision(dO[0], 2) ~ "/" ~ roundToPrecision(dO[1], 2) ~ ", " ~ lt.info ~ ", latch inside edges not rounded " ~ nIn);
+    setVariable(context, "gbgCarrier", "collar " ~ growRoute ~ ", rear roll R" ~ rollR ~ ", facet crease R" ~ crR ~ ", collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ roundToPrecision(dO[0], 2) ~ "/" ~ roundToPrecision(dO[1], 2) ~ ", " ~ lt.info ~ ", latch inside edges not rounded " ~ nIn);
     return { "carrier" : body, "button" : lt.button, "bolt" : lt.bolt, "tell" : lt.tell, "flag" : lt.flag, "springs" : lt.springs, "screws" : screws, "nuts" : nuts, "caps" : caps,
              "carbon" : carbon, "xe" : xe, "zp" : zp, "dO" : dO };
 }
@@ -2723,9 +2796,9 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink; rim s " ~ r1(smin) ~ ".." ~ r1(smax) ~ "; face plane at r" ~ SF_RO ~ " s " ~ roundToPrecision(c0, 2) ~ " tilt " ~ r1(acos(dot(ax, nf)) / degree) ~ " deg); ";
         // countersink cone (from the land)
         const ca = cw + ax * (land - CSK_H);  const cb = cw + ax * (land + 0.5);
-        fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H + 0.5) * millimeter });
+        fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : PIN_BR * millimeter, "topRadius" : (PIN_BR + CSK_H + 0.5) * millimeter });
         // hole + rounded entry, revolved
-        const rh = M5_CLEAR / 2;
+        const rh = PIN_BR;                                                   // lane 37: M3 (was M5_CLEAR / 2)
         const x0 = -0.25;
         const sk = newSketchOnPlane(context, id + ("s" ~ i), { "sketchPlane" : plane(cw * millimeter, up, ax) });
         const P = function(x, y) { return vector(x, y) * millimeter; };
@@ -2891,9 +2964,17 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
         if (cfg.deg != 0) { o = (rot * (o * millimeter)) / millimeter;  n = rot.linear * n; }
         // lane 36: NO depth-piece engraving: it was 2.6 mm high (< the owner's 3 mm minimum) and its face is not checked clean
         if (false) jobs = append(jobs, [dp, o, vector(0, 1, 0), n, "DP-" ~ depthCode(xs) ~ "-" ~ tiltCode(cfg.deg, s) ~ " r5c", 2.6]);
-        var op = vector(shellXi(10, xs), 10, zc);  var np = vector(-1, 0, 0);
-        if (cfg.deg != 0) { op = (rot * (op * millimeter)) / millimeter;  np = rot.linear * np; }
-        jobs = append(jobs, [pad, op, vector(0, 1, 0), np, "PD r5c", 5.0]);
+        // lane 37 (owner "whole or none"; l37 engrave_any.py): the 5 mm text at y 10 lay on the shell's curved flank (the face falls
+        // 1.7 mm across it): 5 of 9 glyph walls 0.07-0.29 deep = PARTIAL. Now 4 mm text at y 42, z zc - 12, where the inner face is
+        // flattest (the superellipse apex y YC_REF 34 .. 50, l37 depth map: 87.40-87.49), on the face's own TANGENT plane there
+        // (raycast + face normal), so the 0.4 depth is full on every glyph.
+        var op = vector(shellXi(42, xs) - 10, 42, zc - 12);  var ud = vector(1, 0, 0);  var tu = vector(0, 1, 0);
+        if (cfg.deg != 0) { op = (rot * (op * millimeter)) / millimeter;  ud = rot.linear * ud;  tu = rot.linear * tu; }
+        const ph = evRaycast(context, { "entities" : pad, "ray" : line(op * millimeter, ud) });
+        if (size(ph) == 0) throw regenError("Side pad X: pad engraving face not found");
+        const pn = evFaceTangentPlane(context, { "face" : ph[0].entity, "parameter" : ph[0].parameter }).normal;
+        const np = dot(pn, ud) > 0 ? -pn : pn;                                            // out of the face, toward the child (-x on the left)
+        jobs = append(jobs, [pad, ph[0].intersection / millimeter, normalize(tu - np * dot(tu, np)), np, "PD r5c", 4.0]);
     }
     var all = [car.carrier, car.button, car.bolt, car.tell, car.flag, dp, pad, ring];
     all = concatenateArrays([all, car.springs, car.screws, car.nuts, car.caps, car.carbon]);
@@ -2920,8 +3001,8 @@ function nameSideX(context is Context, r is map, foam is number)
     nameSprings(context, r.springs, "reference, bought");
     for (var i = 0; i < 2; i += 1)
     {
-        name(context, r.screws[i], "GBG-SP-HW-M5x20K static pin M5x20 DIN 7991 z " ~ PIN_Z[i] ~ " (reference, stock)");
-        name(context, r.nuts[i], "GBG-SP-HW-M5N nut M5 z " ~ PIN_Z[i] ~ " (reference, stock)");
+        name(context, r.screws[i], "GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z " ~ PIN_Z[i] ~ " (reference, stock)");
+        name(context, r.nuts[i], "GBG-SP-HW-M3N nut M3 z " ~ PIN_Z[i] ~ " (reference, stock)");
         name(context, r.caps[i], "GBG-SP-PC-r5c pin cap z " ~ PIN_Z[i] ~ " (fit when the pin is not used)");
         paint(context, qUnion([r.screws[i], r.nuts[i]]), color(0.55, 0.57, 0.6));
     }

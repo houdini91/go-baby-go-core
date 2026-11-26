@@ -2317,3 +2317,10 @@ Studio API not touched before 13:32 UTC (lane 31's 429 window).
   floor is ~10 mm). OPEN.
 - PINCH PROBE (l33/pinch_probe.py = reviews2 probe.py, STL dir arg) NEGATIVE CONTROL on lane 30's ps1d (plate to -12), U 8.9: 13 centres under the wing lip (t' -13.5, d' 14.5..17.5, clearance 3.53) = RED as required (l33/pinch_probe_ps1d_NC.log).
 - LEAD CORRECTION (audit item 1): Sweep 3, Sketch 33, Fillet 13 / 14 / 15 / 18 are in error on Main and in V11 (Nov 12) = PRE-EXISTING chair errors, not ours: NOT fixed (owner decision); listed in ACCEPTANCE. Audit items left: 2 (carrier-set errors) + 3 (skipped rounds).
+
+## Session 37 (oval lane) 2026-11-26/27 -- r5c-flush-oval build (D-sp-012)
+- fs37a: rear-perimeter fillet roll R4/3.5/3 FAILED (ring narrows to 0 at the facet). fs37b: loft z-taper sections broke the collar
+  rounds upstream (collar R0 on 26 edges, crease R3). fs37c: cylinder cutters R3.5 -> a 146 deg step at the arc start (loft
+  overshoot 0.2). fs37d: R4.5, arc start 0.4 above/below, vertical at t' -19.3 -> collar R1.5 on 36 edges, crease R8. Pushed to FS1.
+- Checks + table: viewer/review_r5c/ACCEPTANCE.md lane 37 block; logs l37/checks; new skill tools engrave_any.py, render_view.py;
+  fixed latch_checks spring name, kit_sharp/latch_reach nan.

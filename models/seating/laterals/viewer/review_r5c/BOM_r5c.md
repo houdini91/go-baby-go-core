@@ -35,8 +35,8 @@ for items already there before adding). STOCK = from the home stock (screws and 
 |---|---|---|---|---|---|
 | GBG-SP-SP-r5c | **STOCK spring (lane 32): Lee Spring CI 012EG 13 M** (https://www.leespring.com/product/compression-spring-ci012eg13m-music-wire): music wire 0.30 (0.012"), OD 5.54, ID 4.93, free length 44.45, rate 0.061 N/mm (Lee +-10 %), solid 4.01, 12.14 total / 10.14 active coils, **ends closed (squared), not ground**, load at solid 2.49 N (the design never reaches 2.37 N). Replaces lane 26's 0.35 x 6 x 45, which was likely a custom part. The ONE spring type: 1 bolt + 1 button per carrier. Forces with it (cad/l32/captured_CI012EG13M_LB19.4.log, bore drag included): press 7.8 / 10.0 N (mu 0.2 / 0.3), return 1.77, re-latch 1.99, insertion 11.6. Alternatives with the same fit but NOT passing the press target (stiffer): Gutekunst D-042J-03 (federnshop.com, 0.4 x 6.0 x 30.2, 0.175 N/mm: press 12.5 N) and Lee LC 016C 14 M (0.41 x 6.10 x 31.75, 0.193 N/mm: press 14.8 N); Lee CI 012EG 12 M (38.1, 0.072 N/mm) passes with less return margin (1.62) | 2 | 2 | 16 + 8 (coupon pair 2, PTFE pair 2, rate test 2, set test 2) | BOUGHT (stock part) |
 | GBG-SP-CF2-r5c | Carbon rod Ø2, cut to 22 (13 in the tenon, 9 in the arm), cut in the gauge's Ø2 lane | 4 | 4 | 32 + 8 spare (about 1 m of Ø2 rod: 40 x 22 = 880 mm + kerf) | BOUGHT (Ø2 carbon rod) |
-| GBG-SP-HW-M5x20K | Static pin M5 x 20 DIN 7991 countersunk (optional; else the flush caps) | 2 | 2 | 16 | STOCK |
-| GBG-SP-HW-M5N | M5 nut (static pins; captive in the plug, crush ribs) | 2 | 2 | 16 | STOCK |
+| GBG-SP-HW-M3x20K | Static pin M3 x 20 DIN 7991 countersunk (optional; else the flush caps). Lane 37: M5 -> M3 (the M5 head reached the plug tip; M3 leaves a 2.0 wall) | 2 | 2 | 16 | STOCK (chair size) |
+| GBG-SP-HW-M3N | M3 nut (static pins; captive in the plug, crush ribs; lane 37) | 2 | 2 | 16 | STOCK (chair size) |
 | GBG-SP-HW-M5x12C | Tenon screw M5 x 12 countersunk + M5 nut (joint lock) | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-HW-M5x12C | Pad screw M5 x 12 DIN 7991 countersunk (owner rule; the same screw as the tenon screw; lane 17, was M5 x 10 ISO 7380) + M5 nut | - | 1 + 1 | 2 + 2 | STOCK (confirm the count in stock: 2 per side now) |
 | GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
@@ -47,7 +47,7 @@ for items already there before adding). STOCK = from the home stock (screws and 
 Notes
 - Per carrier the parts are captive: the bolt's foot slides into the button's pocket along z, the pair drops in and the button's 2 snap arms click under their ledges (PRINT_GUIDE assembly order).
 - The springs are the same type everywhere (owner rule): 2 per carrier (lane 26 two-part bolt + button; the turn mechanism's 3 go); no second spring size in the kit. (Phase 2 rewrites the rest of this BOM for the final parts.)
-- Screws and nuts are all M5 from stock; the screw tips end inside the nuts (C4).
+- Screws and nuts are M5 (tenon, pad) and M3 (static pins, lane 37) from stock, both chair sizes; the screw tips end inside the nuts (C4).
 - The coupon uses 8 springs (lane 32): the coupon pair, the PTFE pair, 2 for the rate test, 2 for the 1000-press set test (which wrecks its sample); no screws.
 - **Spare fuse pins:** the carbon tenon pins are the designed weak point (they shear first in a hard side load). Keep 8 spare pins
   cut to 22 (one carrier's set of 4 per side) with the kit; a broken set is replaced by pushing the stubs out and bonding new pins.

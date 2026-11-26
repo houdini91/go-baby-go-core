@@ -1,0 +1,20 @@
+== fs36b (before) world-x max: carrier per t' band (t' -24..-19) vs wing t' -14..-12 (parent side, by z band)
+  z 205-230: 163.45 162.93 162.25 161.57 160.98  | wing 161.48
+  z 230-258: 163.02 162.35 162.14 161.64 161.00  | wing 161.46
+  z 258-290: 163.50 163.08 162.46 161.75 161.15  | wing 161.53
+  z 290-310: 163.49 163.12 162.48 161.73 161.14  | wing 161.59
+  t' -24: collar z max 303.25 min 200.93
+  t' -23: collar z max 304.92 min 205.36
+  t' -22: collar z max 305.69 min 205.24
+  t' -21: collar z max 305.80 min 205.17
+  t' -20: collar z max 305.54 min 205.45
+== fs37d (after) world-x max: carrier per t' band (t' -24..-19) vs wing t' -14..-12 (parent side, by z band)
+  z 205-230: 163.48 162.94 162.28 161.58 160.96  | wing 161.51
+  z 230-258: 163.53 162.98 162.31 161.60 161.05  | wing 161.52
+  z 258-290: 163.53 163.09 162.46 161.75 161.16  | wing 161.53
+  z 290-310: 163.50 163.12 162.50 161.77 161.13  | wing 161.59
+  t' -24: collar z max 303.16 min 201.40
+  t' -23: collar z max 304.30 min 205.36
+  t' -22: collar z max 304.34 min 205.33
+  t' -21: collar z max 303.92 min 205.76
+  t' -20: collar z max 302.87 min 206.60

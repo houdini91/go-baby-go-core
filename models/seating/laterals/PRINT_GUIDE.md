@@ -12,7 +12,7 @@ orientation below in the slicer. Overhang audit: `cad/l29/print_audit.py` (logs 
 |---|---|---|---|
 | WG wing reprint (L / R) | upright, as the chair's wing | slicer supports outside only: the bulge's outboard underside | inside the socket nothing needs support (teardrop roofs, bridges <= 11) |
 | AR carrier (8) | **upright as fitted** (plug standing, collar down) | tree supports outside only: the plug floor arch, the collar underside, the arm, the tenon | the plug's d' faces and bearing bands print as walls; plug bending stays in the layer plane. Not on the parent face, not on the plug's side |
-| BT button (cap + skirt + 3 webs + tip block with the foot pocket + 2 snap arms) | **z-HIGH face down** (the long side WITH the shallow 0.75 jog on the bed) | none | lane 32: the cap no longer runs on as a plate over the web slots (it closed on a finger under the wing lip); the spring bore ends in a 1.2 mm GRIP that holds the spring's end coil |
+| BT button (lane 37: 12 x 24 STADIUM cap with a thumb scoop + skirt + 2 webs + tip block with the foot pocket + 2 snap arms) | **front (-t') face down** (the flat 12 x ~6 straight side of the stadium; no jog any more) | none (brim advised: 25 mm tall on a small foot) | lane 37: the stadium's end arcs start tangent to the bed (~1.8 mm of > 45 deg arc at each end, r 6): accepted as a small bridge-like start; the print audit models only the old z-face-down orientation (UNDETERMINED for the new one). Old lane-29/32 notes for the z-high face no longer apply. |
 | BL bolt (8 x 27, 30 deg lead-in, foot) | **z up** | none | spring bore teardrop + end-coil grip at its top |
 | TS tell strip | flat, its d' face on the bed | none | **orange PETG**. Lane 32: it SNAPS into its recess (a bump on each end) |
 | TF tell flag (lane 33) | flat, its -t' face on the bed (stem + head lie flat) | none | **orange PETG**. The standing-view tell: its foot snaps into a socket in the button's z-high face (2 detent bumps) |
@@ -32,7 +32,7 @@ press is above 12 N (lane 32 model with the stock spring and bore drag: press 7.
 **Assembly order (one way only; the parts are captive once the pair is in):**
 1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with high-Tg epoxy; let it cure.
    Cut 4 more as spares (the pins are the designed weak point).
-2. Press the two M5 nuts into the plug's nut pockets from the plug's inner face (crush ribs; lane 32: the pockets sit near the
+2. Press the two M3 nuts (lane 37: static pins are M3 x 20 now) into the plug's nut pockets from the plug's inner face (crush ribs; lane 32: the pockets sit near the
    plug's rear end), and the tenon's M5 nut into its side slot.
 3. PTFE as above (only if needed).
 4. Push the orange tell strip into its recess in the lower wall of the button well until both end bumps click.
@@ -57,13 +57,13 @@ press is above 12 N (lane 32 model with the stock spring and bore drag: press 7.
   15 mm and rearward about 19 mm, and the collar closes from 12 mm to 5.5 mm in front of the wing: owner decision 2026-11-26.)
 - Push the plug straight into the mouth (no turn); the bolt rides its lead-in and clicks into the pocket. The orange tell shows
   while the bolt is held in and hides only when the bolt is fully out (latched). Look at the button after every connect.
-- Then either fit the two M5 x 20 static pins from the parent side into the plug's nuts, or press the two flush caps in.
+- Then either fit the two M3 x 20 static pins (lane 37, was M5) from the parent side into the plug's nuts, or press the two flush caps in.
 
 **Release:** press the button fully (orange shows), pull the kit straight out.
 - **With the static pins fitted the kit does NOT release, even though the button sinks and shows orange.** Orange then means
   "the latch is open", not "the kit is free": take both pins out first. Never pull hard against the pins.
 - Spare caps (lane 33): park them in the pockets in the depth piece's tenon socket floor (cone first, press until the stem's
-  rib grips) BEFORE fitting the depth piece onto the tenon; the tenon then covers them. Spare M5 x 20 pins + nuts: no pocket yet
+  rib grips) BEFORE fitting the depth piece onto the tenon; the tenon then covers them. Spare M3 x 20 pins + nuts: no pocket yet
   (see ACCEPTANCE, lane 33 open item): keep them out of the child's reach. Never leave pins or caps loose near the child.
 - **Collar-top window (lane 33):** a standing parent can check the latch from above: any orange in the small window on the top
   of the collar means the bolt is NOT home. A window that shows no orange even with the button pressed means the flag is missing.
