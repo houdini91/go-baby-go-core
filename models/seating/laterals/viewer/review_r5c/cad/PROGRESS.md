@@ -2306,3 +2306,12 @@ Studio API not touched before 13:32 UTC (lane 31's 429 window).
   wing at t' -13.8 (d' 21.78); none at t' <= -13.9. A plate ending >= 1 mm short of the lip ends at t' <= -14.85, which is the cap's
   own rear end (-15.0) and in front of the slot mouths (RIB_T0 -14.7): no moving plate can satisfy both the 1 mm rule and hide the
   slots. A fixed bridge over the slot mouths blocks the button's drop-in assembly (the webs enter the slots along -d').
+- LEAD DECISION (plate conflict): keep the pinch rule; the plate ends <= -14.85 (= the cap's own end -15.0, PLATE stays false); hide
+  the slot mouths with lane 28's fallback: web tops flush with the facet (FS: web box to d' 20.5, trimmed to the uncut carrier =
+  19.5; was 19.2), ribs already full height; the cap-edge R1.5 pass now also takes the web-top edges (t' < WEB_T[1] + 0.1).
+- FS (git): fs33a = collar-top TELL FLAG (new orange part GBG-SP-TF, snapped into a button socket; channel + head cavity + window
+  3.2 x 8 in the collar dome t' -24.0..-20.8, -t' wall chamfered 30 deg; window rim R1.5/1/0.5) + cap STOWAGE pockets in the depth
+  piece's tenon-socket floor (2 at z +-6; D0 1 on the axis); fs33b = + flush web tops. Both pushed to the scratch FS (= lane 32's
+  'SCRATCH lane32 FS'): compile, 2 specs. NOT BUILT yet (Part Studio API until 13:33).
+- Pins stowage: NOT built (no hidden face with the 21 mm depth an M5 x 20 needs on every depth piece; D0's solid behind the socket
+  floor is ~10 mm). OPEN.
