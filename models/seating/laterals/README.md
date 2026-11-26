@@ -13,27 +13,40 @@ Onshape views (branch `sidepads-r5c-x`):
 Evidence, line by line: `viewer/review_r5c/ACCEPTANCE.md`. CAD log: `viewer/review_r5c/cad/PROGRESS.md`. BOM:
 `viewer/review_r5c/BOM_r5c.md`. Plan state: [ROUND5_PLAN.md](ROUND5_PLAN.md) "Round 5c". Print + assembly: [PRINT_GUIDE.md](PRINT_GUIDE.md).
 
-## What it is (Round 5c, mount X)
-- **Wing reprint (GBG-SP-WG-{L,R}-r5c):** the wing stays whole. A closed stadium mouth in the leading edge (17 x 90 plug + 0.35)
-  opens into a swept socket: straight throat, cam bosses on both walls, two side teeth (pull-out), a catch notch in the floor and
-  a teardrop roof (flanks 46 deg in the world, prints upright). The extra thickness is a faired bulge on the parent side only; the
+## What it is (Round 5c, mount X, Concept A latch)
+- **Wing reprint (GBG-SP-WG-{L,R}-r5c):** the wing stays whole. A closed stadium socket sits in the leading edge (17 x 90 plug
+  + 0.35), with a teardrop roof so it prints upright. The extra thickness is a faired bulge on the parent side only; the
   child-side face is the original wing's. The old r5b tongue slot, latch groove, cheek swell and W2 clamp holes are gone or filled.
-- **Carrier (GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c):** a 17 x 90 stadium plug (cam grooves, side-tooth recesses, two 0.15/side
-  bearing bands, a catch pocket, two return-spring pockets, two captive M5 nuts), a collar that closes the mouth, the button pod on
-  the parent side (t' -27.5, z 244), and the r5b 22 x 31 arm + 16 x 24 tenon (4 x Ø2 x 22 carbon pins).
-- **Connect:** push in at -15 deg, the cams turn it 15 deg (the last 9 deg as a pure rotation), click. **Release:** press the
-  button (11.0 N at mu 0.2; dry PTFE), the return springs turn it back, pull it out.
-- **Button B (GBG-SP-BT-r5c)** 12 x 24 stadium, square push, thumb scoop, flush in the collar's flat parent face, orange tell
-  sleeve visible only when not latched; captive on the release arm (GBG-SP-RA), which turns the release shaft (GBG-SP-RD,
-  from the rear, closed by the rear key plug GBG-SP-RK) and lifts the catch (GBG-SP-CT).
-- **Springs:** one type, OD 6 x 0.6 x 16, three per carrier. **Static pins:** optional M5 x 20 DIN 7991 x 2, else the flush caps
-  GBG-SP-PC-r5c.
+- **Carrier x 8 (GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c):** a prismatic 17 x 90 plug, a 5.5 neck (the collar never closes on the
+  wing), the latch, two captive M5 nuts for the static pins, and the r5b 22 x 31 arm + 16 x 24 tenon (carbon pins).
+- **Connect: a straight push** along the socket axis, with no turn and no cams. The bolt clicks home by itself. **Release:**
+  press the button and pull the pad straight out.
+- **Latch (two parts, captive):** an **8 x 27 bolt** slides out of the plug into a pocket in the wing's **parent-side bulge**.
+  The **button** sits in a ~37 deg facet on the collar (R8 crease). The bolt's foot is captured in the button's tip block, so a
+  bolt that is not fully home holds the button down. Each part has its own spring.
+- **Springs: 2 per carrier, ONE stock type for both parts:** Lee Spring **CI 012EG 13 M** (0.30 wire x OD 5.54 x 44.45 free,
+  0.061 N/mm). Lane 32 model: press ~7.8 / 10.0 N (limits 12 / 15), self re-latch ~2.0 N, insertion ~11.6 N (final values in
+  ACCEPTANCE.md). Dry PTFE on the sliding faces; the coupon measures the real forces.
+- **Tells:** an **orange tell on the button** shows in the button well whenever the bolt is not fully home and is hidden when
+  latched. A **collar-top tell window** (small orange flag GBG-SP-TF under a window in the collar top) lets a standing parent
+  check from above: any orange means NOT latched (final geometry in ACCEPTANCE.md).
+- **Static pins (optional):** 2 x **M5 x 20 DIN 7991**, from the parent side, heads flush, into the captive nuts; otherwise the
+  flush caps GBG-SP-PC-r5c. **Stowage:** a pocket in the depth piece's tenon-socket floor holds the unused caps under the tenon
+  (final values in ACCEPTANCE.md; a stowage place for spare pins is still open).
 - **Depth piece, pad, clip ring, foam, cover:** as r5b (section below), renumbered -r5c. See ROUND5_PLAN 5c.12 for the D0 depth.
+- **Use:** **fit the pads before the child sits in the chair**, and keep hands clear while connecting (the push moves the pad
+  inboard).
+- **Coupon** (kit option "Test coupon"): latch ladders, a PTFE pair and a spring fixture. Print it and pass its tests before
+  printing a carrier set.
 
-## Open for the owner / the lead (details in ROUND5_PLAN "Round 5c" and ACCEPTANCE.md)
-Catch-notch strength (B3: the lead's vertical-wall fix cannot reach the bar with the 3.36 release lift), the release clearance at
-the catch's ends, the D0 depth piece's nut-pocket wall, the pinch at the collar during connect, the lip ring, the wobble target,
-press force at mu 0.3, the stray scratch tabs. The independent reviews (G1) and the local review page (G3) are not done yet.
+Print, assembly and coupon tests: [PRINT_GUIDE.md](PRINT_GUIDE.md). Evidence and final numbers:
+[ACCEPTANCE.md](viewer/review_r5c/ACCEPTANCE.md). Build pack for printing: [release/GbG_SidePads_r5c_BuildPack.pdf](release/GbG_SidePads_r5c_BuildPack.pdf)
+(+ [checklist](release/GbG_SidePads_r5c_Checklist.pdf)).
+
+## Open for the owner / the lead (details in ACCEPTANCE.md and cad/STATE.md)
+Owner deviations: the L-LO arm rest gap (9.1 < 12), the A3 bulge start, the 60 C strength case, the plug strength factor (the
+coupon's full-carrier pull to 348 N decides). Open: R1.5 on some cap / opening-rim edges, the D1 / D2 pinch at the mouth lip,
+stowage for spare pins, and the first coupon print. The final status is in ACCEPTANCE.md.
 
 ---
 
