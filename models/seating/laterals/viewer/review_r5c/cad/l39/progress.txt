@@ -1,0 +1,4 @@
+lane 39 start 2026-11-27 base 043c3d7 PS1 mv 9a607e8a FS1=fs37d MCP remaining 1787 (budget 60)
+01:35 fs39a scratch (SFS c692bf78 / SPS ea4d3727): 9 parts, kit error 'the skin cut split the carrier (0 solids)' (transient body query lost in the skin cut) -> fs39b re-finds the carrier by its point + crumbs
+01:43 fs39b scratch: 47 parts, kitErr empty, BUT collar round R0 (5 of 22 < R1.5: nose cap knife 160-163 deg at t' -37.4 after the 5 mm rearward nose shift; long x-face/top edge t' -29 z 278 R0.5 only), D1 re-check 13 sharp; skin-cut crumb 19.8 mm3 -> fs39c: nose sections keep t', shift in d' by 3.9 (lane 38 'move inward')
+01:50 fs39c scratch: 47 parts, nose OK; open: flag channel breaks the skin (x 161.4 d' 16.8 t' -24 z 258-298, 127 deg, L 40.7); collar bottom/top near the crease x rear roll: 2 edges < R1.5 (d 10.4 t -22.2 z 205.3 49 deg; d -1 t -23.3 z 205.1), top (d 10.5 t -20 z 302.4 33 deg) R0; D1 re-check 16 -> fs39d: TF_WIN -2.0
