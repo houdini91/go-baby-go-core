@@ -16,9 +16,10 @@ run wallskin $V l11/wall_skin.py "$D"
 # GATE REV (the reviewer's method) >= 2.0 all along; LIN (beam stress field, honest fibres) reported, gated >= 1.9 (the latch-zone
 # channel floor, inherent: l32 PROGRESS). Negative control: lane 30's ps1d export (pins at t' -3.2) MUST fail the REV gate (exit 1).
 # GBG_CORE_VENV: a venv with shapely (default: GBG_VENV, else <viewer>/.venv)
+# OUT is absolute: l32/plug_sweep.py (through l28/strength_d.py) changes the working directory before it writes its JSON.
 G=${GBG_CORE_VENV:-${GBG_VENV:-$(cd ../.. && pwd)/.venv}}/bin/python
-run plugsweep env OUT=l15 TAGS=${T}_REV GATE=REV MIN=2.0 $G l32/plug_sweep.py "$D" "GBG-SP-AR-L-L-LO-r5c carrier"
-run plugsweep_LIN env OUT=l15 TAGS=${T}_LIN GATE=LIN MIN=1.9 $G l32/plug_sweep.py "$D" "GBG-SP-AR-L-L-LO-r5c carrier"
-run plugsweep_HI env OUT=l15 TAGS=${T}_HI GATE=REV MIN=2.0 $G l32/plug_sweep.py "$D/carriers" "GBG-SP-AR-L-L-HI-r5c carrier"
-run plugsweep_NC env OUT=l15 TAGS=${T}_NC GATE=REV MIN=2.0 $G l32/plug_sweep.py "${GBG_NC_STL:-${GBG_STL_DIR:-$PWD/stl}/l30/stl_ps1d}" "GBG-SP-AR-L-L-LO-r5c carrier"
+run plugsweep env OUT=$PWD/l15 TAGS=${T}_REV GATE=REV MIN=2.0 $G l32/plug_sweep.py "$D" "GBG-SP-AR-L-L-LO-r5c carrier"
+run plugsweep_LIN env OUT=$PWD/l15 TAGS=${T}_LIN GATE=LIN MIN=1.9 $G l32/plug_sweep.py "$D" "GBG-SP-AR-L-L-LO-r5c carrier"
+run plugsweep_HI env OUT=$PWD/l15 TAGS=${T}_HI GATE=REV MIN=2.0 $G l32/plug_sweep.py "$D/carriers" "GBG-SP-AR-L-L-HI-r5c carrier"
+run plugsweep_NC env OUT=$PWD/l15 TAGS=${T}_NC GATE=REV MIN=2.0 $G l32/plug_sweep.py "${GBG_NC_STL:-${GBG_STL_DIR:-$PWD/stl}/l30/stl_ps1d}" "GBG-SP-AR-L-L-LO-r5c carrier"
 grep -q "EXIT=1" l15/plugsweep_NC_$T.log && echo "plugsweep negative control: RED as required" || echo "plugsweep negative control: NOT RED -> the sweep is blind"
