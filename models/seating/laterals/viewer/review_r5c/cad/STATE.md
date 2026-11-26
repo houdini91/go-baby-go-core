@@ -1,25 +1,22 @@
-# r5c X state (lane 36 HANDOFF, context limit)
-git: HEAD = lane 36 commit. Not pushed. FS git = fs36d.
-Onshape: FS1 = fs36d (PS1 mv cf51b6e7, 47 parts, kitErr empty). Scratch studios deleted.
-Review asm 4aa2e4aa: LEFT kit seated, RIGHT kit pulled out 60 mm along -t' (world -36.50, -47.62, 0) as one group (lead). All fixed.
- After every push: asmChk (missing partIds -> reinsert), re-apply the right transform to new right instances, Fix all (UI).
-Built lane 36: foam inside the cover (hollow concentric R7.5, 0.5 clear); collar round 3 after latchX (D1 23 -> 9 sharp:
- 7 inside the head cavity, 2 at the mouth top); flag channel cut after the rim passes; button painted charcoal (display only);
- carrier + depth-piece engravings REMOVED (owner: whole or none; no clean face fits a 3 mm number).
-New checks: SK/scripts/checks/foam_cover.py, engrave_face.py (controls in l36/*.log).
-
+# r5c X state (tab lane, after lane 36)
+git: HEAD = tab-lane commit. Not pushed. FS git = fs36d. Notes: cad/tabs_l37t/.
+Onshape: FS1 = fs36d, PS1 47 parts. Tabs renamed + 4 folders (Chair, Headrest, Pommel, Side pads); r5/scratch tabs deleted.
+ONE assembly = "Chair – Assembly" (88a86efd, was Assembly 1): 16 chair/headrest/pommel + 40 side-pad inst, all fixed.
+ Side-pad instances + ids + transforms: cad/tabs_l37t/chair_assembly_sidepad_instances.txt. LEFT 20 at identity (seated),
+ RIGHT 20 at absolute T = [1,0,0,-0.036498318, 0,1,0,-0.0476221878, 0,0,1,0] m (60 mm out along -t').
+ Re-sync after an FS1 push that changes part ids: delete the 40 GBG-SP-* instances, insert the new PS1 GBG-SP parts
+ (REST POST .../instances per partId), occurrencetransforms the right-side ones with T (unfix first), Fix all (UI).
+Review asm 4aa2e4aa ("Side pads – Assembly r5c") + kit-off: still intact (47 / 7, all fixed); redundant, await lead OK.
 ## Next
-1. Export PS1 + both carrier tabs ONCE; run_checks.sh full + foam_cover + engrave_face (CTL=1) + pinch.py; shots l36/.
-2. Coupon build: not run this lane (built via checkSet COUPON in a PS1 copy).
-3. ACCEPTANCE/BOM/PRINT_GUIDE lane 36 lines are in; refresh with the check table.
-
-## OPEN (owner / redesign)
-- Collar + button redesign (flush collar, oval button) supersedes: 9 sharp collar edges, rim 1+4 slivers, bolt tip 3, pinch spot
-  d' 2.8 t' -17.2 z 236 (~1 mm2, seed-dependent; pinch_push/probe 0).
-- Static pin head (DIN 7991 r 4.95 at t' +5) reaches t' 10.0 = plug tip: ~0.05 mm countersink wall (owner screenshot "sphere").
-- Pin stowage: no cheap place (lanes 33/35).
-- Pad 'PD r5c' + coupon engravings not checked by engrave_face.
+1. Lead: OK to delete "Side pads – Assembly r5c"; kit-off -> "Chair – Assembly (kit off)" (+ headrest, pommel)?
+2. After the oval redesign push: re-sync Chair – Assembly (above).
+3. Export + run_checks (lane 36 Next 1-3 still open).
+## OPEN (owner)
+- Lane 36 OPEN list unchanged (collar/button redesign, pin head wall, pin stowage, engrave_face).
+- Side pads All parts / Print layout: needs an r5c FS view option. Headrest print_ prefix: FS has no name parameter.
+- Pommel colour (external doc) and newer pommel version link. Main PS errors Sweep 3, Fillet 13/14 (not fixed).
 ## Pitfalls
-- Never re-eval helpers.js in a page with a running bg(): it resets window.R and the result is lost.
-- REST occurrencetransforms refuses FIXED instances: unfix in UI first.
-API: MCP 1793 at start, 0 MCP calls this lane (browser only).
+- Metadata POSTs (rename, appearance) take 20-60 s each server-side while a lane regenerates; run in bg.
+- Tab-manager right-click menu stopped opening; drag rows onto an item INSIDE a folder to move into it.
+- "SCRATCH lane37 oval" tabs belong to the oval lane.
+API: 0 MCP calls (browser only, ~70 REST), no 429.
