@@ -1,6 +1,6 @@
 # lane 29: the full local battery on an export. usage: bash l29/run_all.sh <stl dir> <tag>
-cd ~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad
-D=$1; T=$2; S=/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad; V=$S/l10venv/bin/python
+cd "$(dirname "$(readlink -f "$0")")/.."
+D=$1; T=$2; S=${GBG_STL_DIR:-$PWD/stl}; V=${GBG_VENV:-$(cd ../.. && pwd)/.venv}/bin/python
 r() { local n=$1; shift; { timeout 1800 "$@" > l29/${n}_$T.log 2>&1; echo "EXIT=$?" >> l29/${n}_$T.log; }; }
 r latch_checks $V -u l29/latch_checks.py $D $S/stl_8cb5 &
 for c in CTL CTL5 CTL8 CTLT; do r latch_checks_$c env $c=1 $V -u l29/latch_checks.py $D & done

@@ -5,7 +5,7 @@
 #   in sign (compression on the tips, tension on the jaw); same LP best-contact-set method (scipy highs), the two parts solved jointly.
 #   New joint cases: insertion (the lip drives the bolt, the bolt drags the button down), re-latch (both rise on both springs).
 # Control: with F >= 0 (uncaptured, engaged) the press / return must reproduce l26/final.log (8.20 / 10.02 / 6.94; 2.69 / 2.03 / 3.59).
-# usage: <py> l28/captured.py   (py = ~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python)
+# usage: <py> l28/captured.py   (py = $GBG_VENV/bin/python)
 import sys, os, numpy as np
 from scipy.optimize import linprog
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'l26'); sys.path.insert(0, H)

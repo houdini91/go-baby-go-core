@@ -3,9 +3,9 @@
 # phase B = the last 12 mm of push while rotating -15 -> 0 about the pitch axis (TP, ZP). Pose (phi, sh) maps plug-local
 # (t, z) to S: rotate by phi about (TP, ZP), then slide out by sh along (cos phi, sin phi) reversed (inverse of to_local).
 # Uses the mock's own meshes (xi_kit.stl seated, xi_wing.stl) from the main checkout. Run with the main checkout's venv:
-#   /home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python beak_path.py
+#   $GBG_VENV/bin/python beak_path.py   (GBG_VENV default: <viewer>/.venv)
 import sys, json, math, numpy as np
-MAIN = '/home/mikey/go-baby-go-core/models/seating/laterals/viewer'
+import os; MAIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')   # the viewer/ folder
 sys.path.insert(0, MAIN + '/options')
 from lib5 import to_mf, tf, W2S, box, T_FRONT
 import trimesh

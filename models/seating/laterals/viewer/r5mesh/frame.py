@@ -1,7 +1,7 @@
 import numpy as np, trimesh, json
 P0=np.array([131.3,80.7]);AXH=np.array([0.79577626,0.60559074]);TH=np.array([-0.6083053,0.79370313])
 SH=np.array([(244.25-227.8)*0.8/32.9,(244.25-227.8)*2.7/32.9])
-WING='/home/mikey/research/onshape/gobabygo/chair_mesh/chair_left_wing.stl'
+import os; WING=os.path.join(os.environ.get('GBG_CHAIR_MESH', os.path.expanduser('~/research/onshape/gobabygo/chair_mesh')), 'chair_left_wing.stl')
 def Q(d,t,z):
     d=np.asarray(d,float);t=np.asarray(t,float);z=np.asarray(z,float)
     x=P0[0]+(d+2)*AXH[0]+t*TH[0]+SH[0]; y=P0[1]+(d+2)*AXH[1]+t*TH[1]+SH[1]

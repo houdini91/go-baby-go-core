@@ -1,6 +1,6 @@
 import numpy as np, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from load import load, load_orig; from render import render,P0,AXH,TH,SH
-OUT='/home/mikey/go-baby-go-core/models/seating/laterals/viewer/review_r4/designer/'
+import os; OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')+'/'
 def toF(tr):
     q=tr[...,:2]-P0-SH; return np.stack([q@AXH-2, q@TH, tr[...,2]],-1)
 which=sys.argv[1]; side=sys.argv[2]

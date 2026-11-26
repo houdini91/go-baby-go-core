@@ -1,7 +1,7 @@
 # lane 14: l13/checks.sh with the logs in l15/
 # lane 13 (from l12/checks.sh, logs to l13/, + lipgap3 + carbon skin). usage: bash l13/checks.sh <stl dir> <tag>
 # lane 12: the local check battery on one export. usage: bash l12/checks.sh <stl dir> <tag>   (writes l12/<check>_<tag>.log)
-D=$(readlink -f "$1"); T=$2; V=/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l10venv/bin/python
+D=$(readlink -f "$1"); T=$2; V=${GBG_VENV:-$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)/.venv}/bin/python
 cd "$(dirname "$0")/.."
 run() { local n=$1; shift; { "$@" > l15/${n}_$T.log 2>&1; echo "EXIT=$?" >> l15/${n}_$T.log; }; echo "== $n"; tail -12 l15/${n}_$T.log; }
 run carwing $V l12/carwing_depth.py "$D"
@@ -15,9 +15,10 @@ run wallskin $V l11/wall_skin.py "$D"
 # lane 32 (reviews2 mech-strength finding 1): STANDING plug mesh-section sweep t' -14..9 (l32/plug_sweep.py; needs shapely: core venv).
 # GATE REV (the reviewer's method) >= 2.0 all along; LIN (beam stress field, honest fibres) reported, gated >= 1.9 (the latch-zone
 # channel floor, inherent: l32 PROGRESS). Negative control: lane 30's ps1d export (pins at t' -3.2) MUST fail the REV gate (exit 1).
-G=~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python
+# GBG_CORE_VENV: a venv with shapely (default: GBG_VENV, else <viewer>/.venv)
+G=${GBG_CORE_VENV:-${GBG_VENV:-$(cd ../.. && pwd)/.venv}}/bin/python
 run plugsweep env OUT=l15 TAGS=${T}_REV GATE=REV MIN=2.0 $G l32/plug_sweep.py "$D" "GBG-SP-AR-L-L-LO-r5c carrier"
 run plugsweep_LIN env OUT=l15 TAGS=${T}_LIN GATE=LIN MIN=1.9 $G l32/plug_sweep.py "$D" "GBG-SP-AR-L-L-LO-r5c carrier"
 run plugsweep_HI env OUT=l15 TAGS=${T}_HI GATE=REV MIN=2.0 $G l32/plug_sweep.py "$D/carriers" "GBG-SP-AR-L-L-HI-r5c carrier"
-run plugsweep_NC env OUT=l15 TAGS=${T}_NC GATE=REV MIN=2.0 $G l32/plug_sweep.py /tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l30/stl_ps1d "GBG-SP-AR-L-L-LO-r5c carrier"
+run plugsweep_NC env OUT=l15 TAGS=${T}_NC GATE=REV MIN=2.0 $G l32/plug_sweep.py "${GBG_NC_STL:-${GBG_STL_DIR:-$PWD/stl}/l30/stl_ps1d}" "GBG-SP-AR-L-L-LO-r5c carrier"
 grep -q "EXIT=1" l15/plugsweep_NC_$T.log && echo "plugsweep negative control: RED as required" || echo "plugsweep negative control: NOT RED -> the sweep is blind"

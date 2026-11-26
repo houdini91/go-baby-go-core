@@ -7,7 +7,7 @@
 #   catch        bearing area = 11 wide x the height where the catch's front face meets the notch's front wall (the wall has a
 #                top round and the catch a 45 deg tip chamfer), instead of 11 x the full 3.0 drop
 #   plug         the measured sections (area, inertia, centroid) at t' -7.27 / -3 / 0 / 4, each with only the loads behind it
-# usage: ~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python l14/xb_strength.py   (writes l14/xb_strength.json)
+# usage: $GBG_VENV/bin/python l14/xb_strength.py   (writes l14/xb_strength.json)
 import os, sys, json, math
 HERE = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'exhaust'))
 src = open(os.path.join(EX, 'xi_strength.py')).read().replace("HERE = os.path.dirname(os.path.abspath(__file__))", "HERE = %r" % EX, 1).rsplit("OUT = {'model'", 1)[0]

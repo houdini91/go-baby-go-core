@@ -1,5 +1,5 @@
 import sys, re
-P = '/home/mikey/gbg-wt/r5c-x/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs'
+import os; P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'featurescript', 'gbg_sidepad_r5c.fs')
 s = open(P).read()
 def drop(name):
     global s

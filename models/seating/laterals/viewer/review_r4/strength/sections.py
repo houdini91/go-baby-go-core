@@ -1,7 +1,7 @@
 # Side-pad v1.1 strength review r4: slice the real carrier mesh (Onshape tessellation, ps1 = P1 LOW, D0)
 # square to the arm path, then a hand beam model with / without carbon.  Scratch only.
 import json, numpy as np, math, sys
-RAW = '/home/mikey/go-baby-go-core/models/seating/laterals/viewer/raw/'
+import os; RAW = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'raw') + '/'
 def load(f):
     d = json.load(open(RAW + f + '.json'))
     return np.array([fc['vertices'] for b in d for fa in b['faces'] for fc in fa['facets']], float) * 1000.0

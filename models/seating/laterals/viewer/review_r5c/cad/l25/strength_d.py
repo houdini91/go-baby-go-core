@@ -13,7 +13,7 @@
 # D1T = D1 with a 27-tall bolt.
 # lane 21 copy: D1T default; arm AND tenon fuse per load direction from l21/armfwd.json (DIRFUSE=0: the r5b lateral fuse constants);
 # env E (engagement), ZB 'z0,z1' (bolt band) for the smallest-fix scan. usage: [TAG=..] [E=..] [ZB=..] <py> l21/strength_d.py
-# (lane 20 usage) A_VARIANT=U1|U2|D1 ~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python l20/strength_a.py [mu]  (writes l20/strength_a_<VAR>.json)
+# (lane 20 usage) A_VARIANT=U1|U2|D1 $GBG_VENV/bin/python l20/strength_a.py [mu]  (writes l20/strength_a_<VAR>.json)
 import os, sys, json, math
 MU_ARG = float(sys.argv[1]) if len(sys.argv) > 1 else 0.2
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'l20')); import spec_a as S

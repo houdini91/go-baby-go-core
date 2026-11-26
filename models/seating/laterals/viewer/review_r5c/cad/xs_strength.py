@@ -5,7 +5,7 @@
 # friction (mu) tilts it further toward t. Same xi contact model otherwise. Tooth: protrusion p (d'), height hz (z, 45 deg
 # underside), length Lt (t'); bending sigma = Kt 6 Ft p / (hz Lt^2) <= 40, shear 1.5 Ft / (hz Lt) <= 22, bearing on half the face
 # F / (p hz / 2) <= 25, Kt 1.5. Two teeth share the load (inner and outer wall patches in the model).
-# Run: /home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python xs_strength.py
+# Run: $GBG_VENV/bin/python xs_strength.py
 import os, sys, json, math
 HERE5C = os.path.dirname(os.path.abspath(__file__)); EX = os.path.abspath(os.path.join(HERE5C, '..', '..', 'exhaust'))
 src = open(os.path.join(EX, 'xi_strength.py')).read().replace("HERE = os.path.dirname(os.path.abspath(__file__))", "HERE = %r" % EX, 1).rsplit("OUT = {'model'", 1)[0]

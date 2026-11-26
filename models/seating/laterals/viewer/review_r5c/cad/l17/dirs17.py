@@ -3,7 +3,7 @@
 # Directions in chair coordinates: forward pull -y (child pulls the pad forward / the pad is caught), upward +z, down -z, back +y.
 # usage: <py> l17/dirs17.py
 import os, sys, json, math
-XB = os.path.expanduser('~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l14/xb_strength.py')
+XB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'l14', 'xb_strength.py')
 s = open(XB).read()
 head = s.split("FUSE = 348.0; B = 25.0; TT = 6.0")[0]
 HERE = os.path.dirname(XB)

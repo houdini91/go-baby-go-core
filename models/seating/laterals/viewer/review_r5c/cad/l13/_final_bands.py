@@ -1,4 +1,4 @@
-import sys; sys.argv=['x','/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/stl_70b4']
+import sys, os; sys.argv=['x', os.path.join(os.environ.get('GBG_STL_DIR', 'stl'), 'stl_70b4')]
 __file__='l13/bands13.py'
 exec(open('l13/_backsearch.py').read().split("SKIP[:] = []")[0].split("__file__='l13/bands13.py'")[1])
 SKIP[:] = []

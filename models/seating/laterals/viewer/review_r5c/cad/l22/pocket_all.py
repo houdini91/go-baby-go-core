@@ -6,7 +6,7 @@
 # Plus a closest-point check from the 5 faces (all directions, incl. diagonals) to wing triangles NOT on the socket's own wall
 # (triangle centroid d' > 20.3, i.e. excludes the socket cavity surfaces the pocket opens onto).
 # Growth needed G = max(0, 2.5 + 0.1 margin - raw tip skin), outer face pushed along +d'. World |x| of the grown face via QS.
-# usage: <py> l22/pocket_all.py   (py = ~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python)
+# usage: <py> l22/pocket_all.py   (py = $GBG_VENV/bin/python)
 import sys, os, numpy as np, trimesh
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'l9')); import sframe
 w = sframe.loadS('left_wing.stl')

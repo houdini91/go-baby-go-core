@@ -1,6 +1,6 @@
 #!/bin/bash
 # lane 12: the local check battery on one export. usage: bash l12/checks.sh <stl dir> <tag>   (writes l12/<check>_<tag>.log)
-D=$(readlink -f "$1"); T=$2; V=/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l10venv/bin/python
+D=$(readlink -f "$1"); T=$2; V=${GBG_VENV:-$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)/.venv}/bin/python
 cd "$(dirname "$0")/.."
 run() { local n=$1; shift; { "$@" > l12/${n}_$T.log 2>&1; echo "EXIT=$?" >> l12/${n}_$T.log; }; echo "== $n"; tail -12 l12/${n}_$T.log; }
 run carwing $V l12/carwing_depth.py "$D"

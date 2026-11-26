@@ -10,7 +10,7 @@
 # (r5 strength.md:55), the carbon fuse unchanged.
 # Variants (env A_VARIANT): U1 = as specified (one bolt, travel along -x); U2 = two bolt tongues; D1 = bolt square to the wall;
 # D1T = D1 with a 27-tall bolt.
-# usage: A_VARIANT=U1|U2|D1 ~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python l20/strength_a.py [mu]  (writes l20/strength_a_<VAR>.json)
+# usage: A_VARIANT=U1|U2|D1 $GBG_VENV/bin/python l20/strength_a.py [mu]  (writes l20/strength_a_<VAR>.json)
 import os, sys, json, math
 MU_ARG = float(sys.argv[1]) if len(sys.argv) > 1 else 0.2
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import spec_a as S

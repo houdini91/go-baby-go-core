@@ -3,7 +3,7 @@
 # lane 14: l13/checks.sh with the logs in l17/
 # lane 13 (from l12/checks.sh, logs to l13/, + lipgap3 + carbon skin). usage: bash l13/checks.sh <stl dir> <tag>
 # lane 12: the local check battery on one export. usage: bash l12/checks.sh <stl dir> <tag>   (writes l12/<check>_<tag>.log)
-D=$(readlink -f "$1"); T=$2; V=/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l10venv/bin/python
+D=$(readlink -f "$1"); T=$2; V=${GBG_VENV:-$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)/.venv}/bin/python
 cd "$(dirname "$0")/.."
 run() { local n=$1; shift; { "$@" > l17/${n}_$T.log 2>&1; echo "EXIT=$?" >> l17/${n}_$T.log; }; echo "== $n"; tail -12 l17/${n}_$T.log; }
 run carwing $V l12/carwing_depth.py "$D"

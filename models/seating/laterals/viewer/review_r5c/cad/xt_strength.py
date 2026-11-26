@@ -5,7 +5,7 @@
 # Tooth capacity (wing): root shear 1.5 F / (w h) <= 22; root bending sigma = Kt * (F h / 2) / (w h^2 / 6), Kt 1.5 (R1.5 root),
 # against an ACROSS-LAYER allowable (the root is a layer plane): 20 MPa (= 0.5 x 40, assumed) and 40 MPa (along-layer value of
 # the method, optimistic bound); bearing F / (w h) <= 25. Requirement (manager): tooth gives at >= 2 x 348 N = 696 N pad load.
-# Run: /home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python xt_strength.py
+# Run: $GBG_VENV/bin/python xt_strength.py
 import os, sys, json, math
 HERE5C = os.path.dirname(os.path.abspath(__file__))
 EX = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'exhaust'))

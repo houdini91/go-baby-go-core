@@ -7,7 +7,7 @@
 # plug) applied at the bottom corner (lever h). Root: shear 1.5 Ft / (w L) <= 22; across-layer tension
 # Kt * 6 Ft h / (w L^2) - Fz_up / (w L) <= 20 (Kt 1.5, the upward push compresses the root); bearing on the flank F / (w * 2) <= 25
 # (2 mm band of the R1.5 corner). Also reported: catch, plug, wing dent and first-gives from the same run.
-# Run: /home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python xw_strength.py
+# Run: $GBG_VENV/bin/python xw_strength.py
 import os, sys, json, math
 HERE5C = os.path.dirname(os.path.abspath(__file__))
 EX = os.path.abspath(os.path.join(HERE5C, '..', '..', 'exhaust'))

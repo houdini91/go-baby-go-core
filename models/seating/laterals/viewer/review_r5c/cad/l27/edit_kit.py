@@ -1,6 +1,6 @@
 # lane 27: kit-side FS edits: turn mechanism + button B out; E8 bolt + two-part direct-press button (lane 26) in.
 import sys
-P = '/home/mikey/gbg-wt/r5c-x/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs'
+import os; P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'featurescript', 'gbg_sidepad_r5c.fs')
 s = open(P).read()
 def rep(old, new, cnt=1):
     global s

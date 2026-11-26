@@ -1,6 +1,6 @@
 # Fix candidate: drop the beak; hang a TOOTH from the socket ceiling (wing) and cut its swept path (phase B, plug frame) as a
 # recess in the plug top. Check that the beak-less plug passes the tooth in phase A for every sh, and size the recess.
-#   /home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python beak_fix_tooth.py
+#   $GBG_VENV/bin/python beak_fix_tooth.py
 import sys, json, math, numpy as np
 exec(open('beak_path.py').read().split("out = {")[0])
 plug_nb = plug - box(-30, 40, 9.0, 40, 299.0, 330)                  # the mock plug without its beak

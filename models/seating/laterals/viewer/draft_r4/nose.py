@@ -7,7 +7,7 @@ def stl(f):
     d=open(f,'rb').read(); n=struct.unpack('<I',d[80:84])[0]
     a=np.frombuffer(d[84:84+n*50],dtype=np.dtype([('n','<3f4'),('v','<9f4'),('a','<u2')]))
     v=a['v'].reshape(-1,3,3).astype(float); return v*1000 if v.max()<5 else v
-W=stl('/home/mikey/research/onshape/gobabygo/chair_mesh/chair_left_wing.stl')
+import os; W=stl(os.path.join(os.environ.get('GBG_CHAIR_MESH', os.path.expanduser('~/research/onshape/gobabygo/chair_mesh')), 'chair_left_wing.stl'))
 def slice_z(z):
     segs=[]
     for tri in W:

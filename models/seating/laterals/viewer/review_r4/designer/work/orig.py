@@ -1,6 +1,6 @@
 import numpy as np, sys
 from load import load, load_orig; from render import render
-OUT='/home/mikey/go-baby-go-core/models/seating/laterals/viewer/review_r4/designer/'
+import os; OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')+'/'
 tgt=np.array([135,70,270])
 def eyeFrom(az,el,dist=900,t=tgt):
     a=np.radians(az); e=np.radians(el); return t+dist*np.array([np.cos(e)*np.cos(a),np.cos(e)*np.sin(a),np.sin(e)])

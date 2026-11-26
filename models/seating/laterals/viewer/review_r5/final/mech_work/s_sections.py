@@ -2,7 +2,7 @@
 #  (a) voids (holes/slits) in the tip box the FS fills (d' -14..34, t' -20..40) per z
 #  (b) regions solid in the z-240 section but void at z  -> the FS 'p240' lean-prism would FILL them (z 207-270)
 import sys, json, numpy as np
-sys.path.insert(0, '/home/mikey/go-baby-go-core/models/seating/laterals/viewer/r5mesh')
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'r5mesh'))
 import manifold3d as mf
 from frame import M_W2F
 from wingfix import repaired_wing

@@ -1,5 +1,5 @@
 import sys,numpy as np
-sys.path.insert(0,'/home/mikey/go-baby-go-core/models/seating/laterals/viewer/review_r4/designer/work')
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'review_r4', 'designer', 'work'))
 from load import load, load_orig
 from slice import slice_z
 P0=np.array([131.3,80.7]);AXH=np.array([0.79577626,0.60559074]);TH=np.array([-0.6083053,0.79370313])

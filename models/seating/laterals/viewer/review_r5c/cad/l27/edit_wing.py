@@ -1,6 +1,6 @@
 # lane 27: wing-side FS edits (turn mechanism out, E8 bolt pocket + bulge growth in). Run once on the git FS.
 import re, sys
-P = '/home/mikey/gbg-wt/r5c-x/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs'
+import os; P = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'featurescript', 'gbg_sidepad_r5c.fs')
 s = open(P).read()
 def rep(old, new, cnt=1):
     global s

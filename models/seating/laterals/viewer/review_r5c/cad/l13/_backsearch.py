@@ -1,4 +1,4 @@
-import sys; sys.argv=['x','/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/stl_70b4']
+import sys, os; sys.argv=['x', os.path.join(os.environ.get('GBG_STL_DIR', 'stl'), 'stl_70b4')]
 __file__='l13/bands13.py'
 src=open('l13/bands13.py').read().split('# sanity')[0]; exec(src)
 # the plug's d'-prism cuts (cam grooves, tooth recesses, pockets) seen in a thin slab just inside the plug side, extruded across d'

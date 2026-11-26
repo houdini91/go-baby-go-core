@@ -2,7 +2,7 @@
 # (review_r5/cad/strength_r5b/sf_r5b.py arm_sf: analytic rounded-rect sections 22 x 31/30 at u 0.3..L, Tsai-Hill X by layer angle,
 # Kt 1.55 at the root, S 22; tenon_sf for the fuse), all 8 arm/kit/pad configs, at the pad centre (lean) AND the pad corners.
 # Also re-derives the lateral lean / corner values (must reproduce 1.90 / 1.24) as the method check.
-# usage: ~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python l21/armfwd.py
+# usage: $GBG_VENV/bin/python l21/armfwd.py
 import os, sys, json, numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
 SB = os.path.abspath(os.path.join(H, '..', '..', '..', 'review_r5', 'cad', 'strength_r5b'))
