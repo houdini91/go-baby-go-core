@@ -2295,3 +2295,14 @@ Files: cad/l32/ (+ the FS, checks, docs). Scratch: <scratchpad>/l32/. Onshape: S
     git 328ac69) pushed: contents read back identical (273722 chars), featurespecs 2 -> compiles. NOT BUILT (no Part Studio call).
   - AUDIT ITEM 4 (lead): branch 'Assembly 1' (e 88a86efd) had support_left_wing <1> / support_right_wing <1> with partId '' (Part
     Studio 1 no longer makes them; no mate referenced them). Both DELETED by REST (200 / 200): 18 -> 16 instances, 0 broken.
+
+## Session 33 (CAD lane 33) 2026-11-26 -- Phase 2: build + owner/lead decisions (plug deviation, collar-top tell, cap plate, stowage) + audit
+Lane 33 started (base a4ff5db, STATE.md + lane32_brief Phase 2). Files: cad/l33/ (+ the FS, checks, docs). Scratch: <scratchpad>/l33/
+(loopback 127.0.0.1:4432 = <scratchpad>/l33/srv33.py, PID in srv33.pid). Onshape: Chrome signed in (sessioninfo 200, 11:20 UTC); Part
+Studio API not touched before 13:32 UTC (lane 31's 429 window).
+- OWNER (2026-11-26): plug kept at the 348 N fuse; plug 1.85-1.91x (stricter) / 2.06x (reviewer) = accepted DEVIATION, the coupon's
+  full-carrier pull decides.
+- PLATE vs LIP (l33/lip_start.py on lane 30's ps1d, l33/lip_start_ps1d.log): +d' rays from the plate path (55 z rows) first meet the
+  wing at t' -13.8 (d' 21.78); none at t' <= -13.9. A plate ending >= 1 mm short of the lip ends at t' <= -14.85, which is the cap's
+  own rear end (-15.0) and in front of the slot mouths (RIB_T0 -14.7): no moving plate can satisfy both the 1 mm rule and hide the
+  slots. A fixed bridge over the slot mouths blocks the button's drop-in assembly (the webs enter the slots along -d').
