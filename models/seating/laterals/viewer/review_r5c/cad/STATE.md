@@ -1,34 +1,17 @@
-# r5c X lane 32 state
-git: Phase 1 = 57a0d11 (this file in the next commit). Not pushed. Onshape: FS1 mv e400c59c, PS1 mv 3dc8959b (lane 30; FS1 behind git).
-Scratch FS 'SCRATCH lane32 FS' e ca56901159a29ff8a4ecb2d6 = git FS (compiles, not built).
+# r5c X state (lane 33 HANDOFF, no build)
+git: HEAD (this commit). Not pushed. Onshape UNCHANGED: FS1 mv e400c59c, PS1 mv 3dc8959b (lane 30). Scratch FS 'SCRATCH lane32 FS' (SFS
+ca569011...) = fs33b (compiles, 2 specs, NOT built). No scratch PS. No PS API call made by lane 33.
 
-## Phase 1 changes (FS + scripts; full numbers in PROGRESS Session 32)
-1. Pins PIN_T -3.2 -> +5.0, both hexes flats +-t'. Sweep cad/l32/plug_sweep.py (in l15/checks.sh).
-   ps1d: REV 1.71 / LIN 1.47. Estimate at +5: REV >= 2.06 (PASS), LIN 1.85. Latch zone LIN 1.91 (inherent).
-2. Spring Lee CI 012EG 13 M (leespring.com page + catalogue): 0.30 x OD 5.54 x 44.45, 0.061 N/mm, solid 4.01.
-   Bolt LB 19.4: press 7.84 / 10.03 (<= 12 / 15), return 1.77, re-latch 1.99 (>= 1.5), insertion 11.6 (<= 25), solid margin 1.59.
-3. Up-stop: POCKET tip clearance 0 (bolt on the pocket floor), HOOK_FREE 0.45.
-4. Tell strip snaps in (end bumps). Standing tell NOT built (OPEN: needs an owner decision; see PROGRESS).
-5. Plate removed (PLATE false). Web slots show again.
-6. Stowage NOT built (OPEN).
-7-8. PRINT_GUIDE + BOM done; ACCEPTANCE not yet.
+## In the git FS, not built (fs31a + lane 32 + lane 33)
+- fs31a R1.5 edge fixes; lane 32: pins t' +5, Lee spring, up-stop, tell snap, PLATE false.
+- Plate (lead): cap end -15.0 (lip starts -13.8, l33/lip_start_ps1d.log); web tops FLUSH with facet (cap-edge R1.5 pass covers them).
+- Collar-top tell: new orange part GBG-SP-TF (flag in a button socket), channel + cavity + window 3.2x8 in collar dome t' -24..-20.8.
+- Stowage: 2 cap pockets in the depth piece's tenon-socket floor (D0: 1). Pin stowage OPEN.
+- Audit 1: the 6 PS1 errors are pre-existing on Main: leave them; list in ACCEPTANCE.
 
-## Phase 2 (in order)
-1. Check one PS GET for a 429.
-2. Scratch PS: copy PS1, delete and re-add the wing + kit features from SFS.
-3. Fix, then push FS1. Check: 2 specs, part count, review 4aa2e4aa all fixed 0 missing, kit-off b6514e54.
-4. Carriers 4+4, coupon. One export.
-5. Run l30/run_all.sh + l15/checks.sh (plug sweep) + edge probe + controls.
-6. Review colours, shots in cad/l32 (3 or more in the browser), ACCEPTANCE, delete the scratch, commit.
-
-## Lead audit items
-(1) PS1 errors Sketch 33 / Fillet 15 / 18 (not Main's): whose? fix.
-(2) Carrier set L/R errors in both carrier tabs.
-(3) Skipped R0.5 rim rounds.
-(4) DONE: Assembly 1 support_left/right_wing removed (18 -> 16, 0 broken).
-
-## Pitfalls
-- Raw XSRF cookie; update can't re-point a feature to another FS (delete + re-add).
-- Calls over 45 s: use bg + the loopback sink. Helpers: <scratchpad>/l32/serve/helpers.js.
-- Stop on any 429.
-- Run the plug sweep with the core venv (shapely).
+## Next (skill gobabygo-onshape-cad)
+1. One parts(PS1) GET (429?). copyEl PS1 -> SCRATCH PS; repointAll(SPS, FS1, SFS); bg + settle.
+2. Fix; cmp; push FS1; check specs 2, parts (+2 flags), review 4aa2e4aa fixed/0 missing (+ add flag instances), kit-off.
+3. Carrier tabs (audit 2), skipped rounds (audit 3), coupon; one export.
+4. run_checks.sh + l15/checks.sh + l33/pinch_probe.py (NC l33/pinch_probe_ps1d_NC.log RED) + l33/render_stand.py (eye 600,-350,1300).
+5. Shots, ACCEPTANCE/BOM, delete scratch, commit.
