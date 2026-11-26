@@ -2315,3 +2315,4 @@ Studio API not touched before 13:32 UTC (lane 31's 429 window).
   'SCRATCH lane32 FS'): compile, 2 specs. NOT BUILT yet (Part Studio API until 13:33).
 - Pins stowage: NOT built (no hidden face with the 21 mm depth an M5 x 20 needs on every depth piece; D0's solid behind the socket
   floor is ~10 mm). OPEN.
+- PINCH PROBE (l33/pinch_probe.py = reviews2 probe.py, STL dir arg) NEGATIVE CONTROL on lane 30's ps1d (plate to -12), U 8.9: 13 centres under the wing lip (t' -13.5, d' 14.5..17.5, clearance 3.53) = RED as required (l33/pinch_probe_ps1d_NC.log).
