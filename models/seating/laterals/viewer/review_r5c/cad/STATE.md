@@ -1,17 +1,25 @@
-# r5c X state (lane 33 HANDOFF, no build)
-git: HEAD (this commit). Not pushed. Onshape UNCHANGED: FS1 mv e400c59c, PS1 mv 3dc8959b (lane 30). Scratch FS 'SCRATCH lane32 FS' (SFS
-ca569011...) = fs33b (compiles, 2 specs, NOT built). No scratch PS. No PS API call made by lane 33.
+# r5c X state (lane 35 HANDOFF: BLOCKED, Onshape signed out ~19:36 UTC)
+git: HEAD (this commit, after 9dbb028). Not pushed.
+Onshape: FS1 = fs35d (= git FS, FS mv 08a18ec7), PS1 mv fd680507 = 47 parts (45 + 2 tell flags), specs 2, gbgKitErr empty (14:17 UTC).
+ALL 38 kit partIds changed; the 7 chair ids did not. Review asm 4aa2e4aa: rebuild (delete gone ids, insert new parts)
+died mid-run ('Failed to fetch', session lost): PROBABLY PARTIAL. Kit-off b6514e54: chair only, expected intact (unchecked).
+Scratch still exists: 'SCRATCH lane35 PS' b6c545ea991035eaff00bf75 + 'SCRATCH lane32 FS' (SFS) = fs35d. Delete both.
 
-## In the git FS, not built (fs31a + lane 32 + lane 33)
-- fs31a R1.5 edge fixes; lane 32: pins t' +5, Lee spring, up-stop, tell snap, PLATE false.
-- Plate (lead): cap end -15.0 (lip starts -13.8, l33/lip_start_ps1d.log); web tops FLUSH with facet (cap-edge R1.5 pass covers them).
-- Collar-top tell: new orange part GBG-SP-TF (flag in a button socket), channel + cavity + window 3.2x8 in collar dome t' -24..-20.8.
-- Stowage: 2 cap pockets in the depth piece's tenon-socket floor (D0: 1). Pin stowage OPEN.
-- Audit 1: the 6 PS1 errors are pre-existing on Main: leave them; list in ACCEPTANCE.
+## Cause of lane 34's failed push (l35/kit_err_fs34a.json)
+Never c5a33a9: lanes 31-33 code was never built. 1) fSphere(Vector centre) = precondition fail (wants a Query) ->
+'latch: tools: Execution error'; now opSphere AFTER shearS (fSphereS). 2) lane 32 commented out const BPOST ->
+undefined at 'latch: carrier cuts'. 3) bolt grip tool BL+"sg" never sheared/cut -> loose 'Part 11/32'.
+The kit failure is only a feature WARNING: psStatus.bad stays empty; check parts + gbgKitErr.
 
-## Next (skill gobabygo-onshape-cad)
-1. One parts(PS1) GET (429?). copyEl PS1 -> SCRATCH PS; repointAll(SPS, FS1, SFS); bg + settle.
-2. Fix; cmp; push FS1; check specs 2, parts (+2 flags), review 4aa2e4aa fixed/0 missing (+ add flag instances), kit-off.
-3. Carrier tabs (audit 2), skipped rounds (audit 3), coupon; one export.
-4. run_checks.sh + l15/checks.sh + l33/pinch_probe.py (NC l33/pinch_probe_ps1d_NC.log RED) + l33/render_stand.py (eye 600,-350,1300).
-5. Shots, ACCEPTANCE/BOM, delete scratch, commit.
+## Next
+1. Owner signs in. asmChk REV/KOFF; rerun asm_rebuild (l35 helpers in PROGRESS-free form: delete instances whose
+   partId is gone, POST /instances for missing PS1 parts), Fix all in the UI, 0 missing. Send ASSEMBLY UPDATED.
+2. Audit: gbgSkipped (l35/build_scratch_fs35d.json): button opening rim 1 edge < R1, pass 2: 4 < R0.5 (t' -19..-25,
+   z 257.8 = flag channel at the well top); collar D1 re-check 23 sharp convex edges (incl. 156 79 299 = flag window).
+   Carrier-tab 'Carrier set' errors: recheck (same latch code, likely fixed by fs35d).
+3. One export, run_checks.sh + l34/pin_skin_probe.py + pinch + render_stand + plug sweep (>= 2.0); shots l35/.
+4. Pin stowage: lane 33 found no hidden 21 mm face on every depth piece: NOT cheap, OPEN.
+5. ACCEPTANCE/BOM/PRINT_GUIDE, delete scratch, commit.
+## Pitfalls
+- Never type credentials. Machine slept 14:20-19:36 UTC mid-REST.
+- First assembly insert after a push waits minutes.
