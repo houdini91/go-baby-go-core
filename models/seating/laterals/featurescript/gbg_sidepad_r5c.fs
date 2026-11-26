@@ -1782,7 +1782,11 @@ const PLUG_T0 = T_FRONT - 8.0;                                         // plug b
 const COL_W = 4.5;  const COL_T0 = T_FRONT - 9.0;               // collar: plug stadium + 4.5, front face 9 in front of the mouth
 const SF_ON = true;  const SF_R = 5.6;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
 const SF_RO = 6.9;  const SF_H3 = 2.5;                                             // lane 19: spot-face rim radius on the face (centred on the pin axis); loft run-on above the face plane
-const PIN_T = -3.2;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
+// lane 32 (reviews2 mech-strength finding 1): PIN_T -3.2 -> +5.0. At -3.2 the Ø5.5 bores + the 8 AF nut columns (inner face to the nut
+// top) lined up with the bolt channel / tip-block slot: mesh sections 1.45-1.8 x fuse (l32/plug_sweep_ps1d.log). At +5.0 (rear of the
+// latch zone, low moment) the local estimate (l32/plug_sweep.py PINMOVE -3.2,5 HEXFLAT NUT_TOP 13.6) gives the reviewer's method >= 2.06
+// all along (min = the throat); both hexes now FLATS facing +-t' (rot 30): t' extent +-4.0, 1.0 under the plug's rear face (9.6-10.0).
+const PIN_T = 5.0;  const PIN_Z = [222.0, 266.0];  const CSK_R2 = 5.2;  const CSK_H = 2.45;  const PIN_LEN = 20.0;  const NUT_T = 4.0;
 const KIT_XMAX = 164.5;
 // ---- lane 27: latch (lane 26 l26/final.py + sketch_twopart_8cb5.png), S frame, LATCHED; Q frame built, sheared with the kit
 const PATCH_D = XD[1];                                           // the button facet = the plug's parent face plane d' 19.5 (37 deg to the |x| 164.5 face)
@@ -2238,7 +2242,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         stage(context, "pin " ~ i ~ " face d' " ~ r1(d) ~ ", nut h " ~ r1(nd + NUT_T + 0.2 - (XD[0] - 2.0)));
         // lane 9: hole + nut pocket on the TRUE pin axis (world, PW / pinAxis), not sheared (the sheared pocket tilted the nut)
         cylAx(context, id + ("pn" ~ i) + "h", PW(nd + 3.5, PIN_Z[i]), PW(XD[1] + 1.0, PIN_Z[i]), M5_CLEAR / 2);
-        hexRibsR(context, id + ("pn" ~ i) + "n", vector(0, 0, 0) + PW((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_Z[i]), pinAxis(1), M5_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0), i == 0 ? 30 : 0);   // z222: flat toward the catch pocket (>= 0.8)
+        hexRibsR(context, id + ("pn" ~ i) + "n", vector(0, 0, 0) + PW((XD[0] - 2.0 + nd + NUT_T + 0.2) / 2, PIN_Z[i]), pinAxis(1), M5_NUT_AF, nd + NUT_T + 0.2 - (XD[0] - 2.0), 30);   // lane 32: both flats facing +-t' (t' extent 4.0: clear of the plug's rear face)
     }
     stage(context, "carrier: bearing bands (lane 13)");
     // lane 13: d' BEARING BANDS (lead decision 2): flat d' faces BAND13 off the socket wall's closest point (S, l13/bands13.py on
@@ -2444,7 +2448,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         fCone(context, id + ("sh" ~ i), { "bottomCenter" : PW(d - 2.7, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.5 * millimeter, "topRadius" : 4.95 * millimeter });
         cylAx(context, id + ("ss" ~ i), PW(nd, z), PW(d - 2.6, z), 2.5);
         opBoolean(context, id + ("su" ~ i), { "tools" : qUnion([solids(context, id + ("sh" ~ i)), solids(context, id + ("ss" ~ i))]), "operationType" : BooleanOperationType.UNION });
-        hexPrismR(context, id + ("nt" ~ i), vector(0, 0, 0) + PW(nd + NUT_T / 2, z), pinAxis(1), M5_NUT_AF, NUT_T, i == 0 ? 30 : 0);
+        hexPrismR(context, id + ("nt" ~ i), vector(0, 0, 0) + PW(nd + NUT_T / 2, z), pinAxis(1), M5_NUT_AF, NUT_T, 30);   // lane 32: = the pocket (flats +-t')
         cylAx(context, id + ("nh" ~ i), PW(nd - 1, z), PW(nd + NUT_T + 1, z), 2.5);
         opBoolean(context, id + ("nx" ~ i), { "tools" : solids(context, id + ("nh" ~ i)), "targets" : solids(context, id + ("nt" ~ i)), "operationType" : BooleanOperationType.SUBTRACTION });
         fCone(context, id + ("ck" ~ i), { "bottomCenter" : PW(d - CSK_H, z) * millimeter, "topCenter" : PW(d - 0.05, z) * millimeter, "bottomRadius" : 2.75 * millimeter, "topRadius" : (2.75 + CSK_H - 0.05) * millimeter });

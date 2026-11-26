@@ -2238,3 +2238,19 @@ EDGES STILL OPEN (all reachable, lane 30's cad/l30/edge_probe_ps1d.log, S frame 
  | rim at t' -15.6 | 19.5 -15.6 258.4 (L 6.3) | R0.5 | kit off pressed 1/1 |
  | rim at the plate rear corners | 18.9 -11.8 230.1 / 19.0 -11.8 257.9 (L 1.8 / 1.6) | R0.5 | kit off only: 19/48, 23/50 |
 UNCHANGED: L-LO arm rest 9.1 (owner deviation); the 3 small notches at the wing edge (owner call).
+
+## Session 32 (CAD lane 32) 2026-11-26 -- final fix round: plug strength sweep, stock spring, up-stop, standing tell, plate pinch, stowage, docs
+Lane 32 started (base 88fa8ff, lane 31 HANDOFF). Brief: <scratchpad>/lane32_brief.md + lane25/20/21 + reviews2/*.
+Files: cad/l32/ (+ the FS, checks, docs). Scratch: <scratchpad>/l32/. Onshape: SCRATCH lane32 FS + PS (Phase 2 only, after the 429 clears).
+- started; progress section written first.
+- ITEM 1 (plug strength, l32/): l32/strength_d.py = l28's + CUT_T for every case + plug_x(rows, sec, mode) on a REAL section (modes REV
+  = the reviewer's (real A / I, fibres 45 / 8.5 about (11, 255)), FIB = abs-sum at the real centroid + fibres, LIN = the beam stress
+  field over the real cells) + vectorised contacts. Control: CASE=ribs via l32/plug_strength.py is IDENTICAL to l31's (diff of logs).
+  l32/plug_sweep.py = the STANDING mesh-section sweep (t' -14..9 step 0.25, exit 1 below MIN). On lane 30's ps1d L-L-LO
+  (l32/plug_sweep_ps1d.log): REV min 1.71, FIB 1.45, LIN 1.47, all at the pins (t' -5.25..+0.5); throat REV 2.06-2.08 / LIN 2.04-2.07.
+  Local pin-move estimate (PINMOVE fills the old columns, cuts the new ones; control PINMOVE -3.2,-3.2 gives LIN 1.42 vs the mesh 1.47
+  = conservative): PIN_T +5.0 (flats +-t', nut top 13.6): REV >= 2.06 all along (min = throat), LIN 1.85 at t' 2.5; +5.5: LIN 1.91
+  but the hex is 0.1-0.5 from the plug's rear face (9.6-10.0). FINDING (inherent, not the pins): the latch zone t' -5.25..-0.5 (stadium
+  minus the full 3.7..19.5 x 230.2..257.8 channel, A 1030) is REV 2.07-2.35 but LIN 1.91-2.0: below 2.0 by the honest fibre methods.
+  No fix inside the owner decisions (bolt 8 x 27, stroke 8.9 set the channel); the coupon full-carrier corner pull settles it.
+  FS: PIN_T -3.2 -> +5.0, both nut hexes flats +-t' (rot 30).
