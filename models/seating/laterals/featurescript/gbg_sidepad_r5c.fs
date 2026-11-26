@@ -1805,7 +1805,12 @@ const RIB_T0 = -14.7;  const RIB_T1 = -5.45;                     // the ribs (pl
 // cap outline + its gap; under the plate the ribs are topped at RIB_LO (plate bottom - STROKE - 0.2). To keep the plug >= 2 x fuse
 // at the lowered section (l29/plug_strength.py: 1.98 with the old slot floor) the web slots in the rib zone get a raised floor
 // WEB_FLOOR (webs' bottom WEB_FLOOR + STROKE + 0.2): 2.02 / 2.04 x fuse at t' -11.8 / -13.27.
-const CAP_T1 = -12.0;  const CAP_TH = 2.0;  const RIB_LO = XD[1] - CAP_TH - 8.9 - 0.2;  const WEB_FLOOR = 5.3;
+// lane 32 (reviews2 design-safety finding 4, PINCH): at full press the plate (t' -15..-12) returned UNDER the wing's mouth lip (the lip
+// overhangs the plate's path from t' ~ -13.9: d' 20.9 at -13.5, 20.0 at -12.5; l32 PROGRESS) and closed on a 5.5 probe. The plate now
+// ends 1.1 short of the lip = at the cap's own rear end (PLATE false: CAP_T1 = BTN_T[1]); the ribs run full height from RIB_T0 again
+// and the 3 web slots (4.6, < 5) show in the facet between the cap and the mouth (t' -14.7 .. -12), partly under the lip.
+const PLATE = false;
+const CAP_T1 = -15.0;  const CAP_TH = 2.0;  const RIB_LO = XD[1] - CAP_TH - 8.9 - 0.2;  const WEB_FLOOR = 5.3;
 // lane 29 (print: the z-low hook stood 0.75 proud of the base): the button prints with its z-HIGH face on the bed; the z-high snap arm
 // is inset JOG so its hook tip is flush with that face, and the well's z-high wall bulges in by JOG over the arm's t' range (the 'jog':
 // a rib of the thick wall, R1.5-able). The low arm is unchanged (its hook protrudes upward in the print).
@@ -1867,6 +1872,7 @@ const CSPR = [-23.5, 244.0, 3.41, 18.0];                         // button sprin
 // L, thickness, hook unchanged: strain 1.5 x 0.5 x 1.0 / 7.6^2 = 1.30 %.
 const HOOK_FREE = 0.45;   // lane 32: the snap ledge sits this far above the hook's latched top (the up-stop is the bolt on the pocket floor)
 const SNAP = [-20.6, -17.6, 17.0, 9.4, 1.0, 0.8, 0.75];   // lane 29: root d' 17.5 -> 17.0 (cap bridge over the arm 2.0 -> 2.5: the cap edge took only R1 there); L 7.8, strain 1.5 x 0.5 x 1.0 / 7.8^2 = 1.23 %
+const TELL_SNAP = [0.5, 0.3];   // lane 32: tell-strip end bump: radius, proud of the end face (recess clearance 0.15 -> 0.15 interference)
 const TELL = [-26.6, -15.4, 11.2, 17.0, 1.2, 0.8];   // lane 28: top 17.9 -> 17.0 (scr28d: 27 oblique rays saw orange LATCHED down the rim-round V); front -28.6 -> -26.6 (ps1a: 3 rays at the cap's front corner on the crease round)               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall (> the hook's 0.5 into it)
 const COL_REAR_NORING = [-14.7699, 0.023, 0.0005];                              // lane 12: collar rear plane t' = a + b d' + c z, now INSIDE the lip ring (the ring is the collar's back; was -14.7699 + 0.023 d' + 0.0005 z)
 const BAND13 = 0.15;  const RAMP13 = 1.5;                                  // lane 13: bearing-band clearance per side (COUPON VARIABLE, F3 ladder) and end ramp
@@ -2036,7 +2042,8 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const z0 = BTN_Z[0] - BTN_CLR;  const z1 = BTN_Z[1] + BTN_CLR;
     var well = [[30.0, BTN_T[0] - BTN_CLR]];
     for (var p in FLOOR) well = append(well, [p[1], p[0]]);
-    well = concatenateArrays([well, [[CH_FLOOR, FLOOR[size(FLOOR) - 1][0]], [CH_FLOOR, RIB_T0], [RIB_LO, RIB_T0], [RIB_LO, CAP_T1 + BTN_CLR], [30.0, CAP_T1 + BTN_CLR]]]);   // lane 29: + the lowered-rib zone under the cap plate
+    well = concatenateArrays([well, PLATE ? [[CH_FLOOR, FLOOR[size(FLOOR) - 1][0]], [CH_FLOOR, RIB_T0], [RIB_LO, RIB_T0], [RIB_LO, CAP_T1 + BTN_CLR], [30.0, CAP_T1 + BTN_CLR]]   // lane 29: + the lowered-rib zone under the cap plate
+                                      : [[CH_FLOOR, FLOOR[size(FLOOR) - 1][0]], [CH_FLOOR, RIB_T0], [30.0, RIB_T0]]]);   // lane 32: no plate (= lane 28's well end)
     dtPrism(context, W + "wl", well, z0, z1);
     // lane 31: the outer slots' z walls start at the WELL's walls (z0 / z1) where the well ends (CAP_T1 + BTN_CLR) and taper to the bolt
     // channel's (0.1 over t' -11.75..-5.35, 0.9 deg): the 0.1 step at the well's rear end left R0.5 rim pieces at the plate's rear
@@ -2056,6 +2063,8 @@ function latchX(context is Context, id is Id, body is Query) returns map
     }
     dtPrism(context, W + "ch", [[CH_FLOOR, RIB_T1], [CH_FLOOR, chT(CH_FLOOR)], [chFloor(BOLT[1] + CH_CLR), BOLT[1] + CH_CLR], [30.0, BOLT[1] + CH_CLR], [30.0, RIB_T1]], BOLT[4] - CH_CLR, BOLT[5] + CH_CLR);   // lane 28: sloped floor
     tipBox(context, W + "tr", TELL[2] - 0.15, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.05);
+    for (var k = 0; k < 2; k += 1)   // lane 32: the tell strip SNAPS in: a dimple in each end wall of its recess for the strip's end bumps
+        fSphere(context, W + ("td" ~ k), { "center" : Q((TELL[2] + TELL[3]) / 2, TELL[k] + (k == 0 ? -1 : 1) * (0.15 - TELL_SNAP[0] + TELL_SNAP[1]), z0 - TELL[5] - TELL[4] / 2) * millimeter, "radius" : (TELL_SNAP[0] + 0.05) * millimeter });
     opTransform(context, W + "sh", { "bodies" : solids(context, W), "transform" : shearS() });
     // lane 30: the jog RIB on the well's z-high wall is made by NOT cutting it: the jog prism is subtracted from the well tool before the
     // carrier cut (B \ (W \ R) = (B \ W) u (R n B), the same solid). Lane 29 added R n env after the cut: on the L-HI collar the kernel
@@ -2074,8 +2083,16 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const WT = id + "wt";
     {
         const i2 = size(WEBS) - 1;
-        tzPolyPrism(context, WT + "s0", [[RIB_T0 - 0.1, z0], [CAP_T1 + BTN_CLR, z0], [RIB_T1 + 0.1, BOLT[4] - CH_CLR], [RIB_T1 + 0.1, WEBS[0][1] + WEB_CLR], [RIB_T0 - 0.1, WEBS[0][1] + WEB_CLR]], WEB_FLOOR, 30.0);
-        tzPolyPrism(context, WT + "s2", [[RIB_T0 - 0.1, WEBS[i2][0] - WEB_CLR], [RIB_T1 + 0.1, WEBS[i2][0] - WEB_CLR], [RIB_T1 + 0.1, BOLT[5] + CH_CLR], [CAP_T1 + BTN_CLR, z1], [RIB_T0 - 0.1, z1]], WEB_FLOOR, 30.0);
+        if (PLATE)
+        {
+            tzPolyPrism(context, WT + "s0", [[RIB_T0 - 0.1, z0], [CAP_T1 + BTN_CLR, z0], [RIB_T1 + 0.1, BOLT[4] - CH_CLR], [RIB_T1 + 0.1, WEBS[0][1] + WEB_CLR], [RIB_T0 - 0.1, WEBS[0][1] + WEB_CLR]], WEB_FLOOR, 30.0);
+            tzPolyPrism(context, WT + "s2", [[RIB_T0 - 0.1, WEBS[i2][0] - WEB_CLR], [RIB_T1 + 0.1, WEBS[i2][0] - WEB_CLR], [RIB_T1 + 0.1, BOLT[5] + CH_CLR], [CAP_T1 + BTN_CLR, z1], [RIB_T0 - 0.1, z1]], WEB_FLOOR, 30.0);
+        }
+        else
+        {   // lane 32: no plate: the outer slots taper from the well walls at the well's end (RIB_T0 - 0.1) to the bolt channel's
+            tzPolyPrism(context, WT + "s0", [[RIB_T0 - 0.1, z0], [RIB_T1 + 0.1, BOLT[4] - CH_CLR], [RIB_T1 + 0.1, WEBS[0][1] + WEB_CLR], [RIB_T0 - 0.1, WEBS[0][1] + WEB_CLR]], WEB_FLOOR, 30.0);
+            tzPolyPrism(context, WT + "s2", [[RIB_T0 - 0.1, WEBS[i2][0] - WEB_CLR], [RIB_T1 + 0.1, WEBS[i2][0] - WEB_CLR], [RIB_T1 + 0.1, BOLT[5] + CH_CLR], [RIB_T0 - 0.1, z1]], WEB_FLOOR, 30.0);
+        }
         opTransform(context, WT + "sh", { "bodies" : solids(context, WT), "transform" : shearS() });
     }
     stage(context, "latch: carrier cuts");
@@ -2124,7 +2141,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     bp = concatenateArrays([bp, [[FLOOR[size(FLOOR) - 1][1] + STROKE, SKIRT_T1], [BAR_D[0], SKIRT_T1], [BAR_D[0], BTN_T[1]], [30.0, BTN_T[1]]]]);
     dtPrism(context, B + "sk", bp, BTN_Z[0], BTN_Z[1]);
     for (var i = 0; i < size(WEBS); i += 1) tipBox(context, B + ("wb" ~ i), WEB_FLOOR + STROKE + 0.2, BAR_D[1], WEB_T[0] - 0.5, WEB_T[1], WEBS[i][0], WEBS[i][1]);   // lane 29: bottom raised with the slot floor
-    tipBox(context, B + "pl", PATCH_D - CAP_TH, 30.0, BTN_T[1] - 0.5, CAP_T1, BTN_Z[0], BTN_Z[1]);   // lane 29: the cap PLATE over the slot mouths (top = the facet, below)
+    if (PLATE) tipBox(context, B + "pl", PATCH_D - CAP_TH, 30.0, BTN_T[1] - 0.5, CAP_T1, BTN_Z[0], BTN_Z[1]);   // lane 29: the cap PLATE over the slot mouths (top = the facet, below)
     tipBox(context, B + "tb", TIP[2], BAR_D[1], TIP[0], TIP[1], BTN_Z[0], BTN_Z[1]);                 // tip bar (over the foot)
     tipBox(context, B + "tp", BAR_D[0], TIP[2] + 0.01, TIP[0], JAW[0], BTN_Z[0], BTN_Z[1]);          // lane 28: front plate
     tipBox(context, B + "tj", BAR_D[0], JAW[1], JAW[0] - 0.01, TIP[1], BTN_Z[0], BTN_Z[1]);          // lane 28: jaw (under the foot)
@@ -2206,6 +2223,12 @@ function latchX(context is Context, id is Id, body is Query) returns map
 
     // ---- TELL (orange strip in the lower wall of the well, set back TELL[5]: hidden under the rim with the cap flush) ----
     tipBox(context, id + "tl", TELL[2], TELL[3] - 0.15, TELL[0], TELL[1], z0 - TELL[5] - TELL[4], z0 - TELL[5]);
+    // lane 32 (reviews2 design-safety finding 5): the strip is a real SNAP, not a loose drop-in: a bump (r TELL_SNAP[0], proud
+    // TELL_SNAP[1] past the end face, 0.15 interference over the recess clearance) on each end, mid-thickness, into the recess end walls'
+    // dimples. Pushed in along -z, the bumps ride over the recess's top edge and click into the dimples.
+    for (var k = 0; k < 2; k += 1)
+        fSphere(context, id + ("tlb" ~ k), { "center" : Q((TELL[2] + TELL[3]) / 2, TELL[k] + (k == 0 ? -1 : 1) * (TELL_SNAP[1] - TELL_SNAP[0]), z0 - TELL[5] - TELL[4] / 2) * millimeter, "radius" : TELL_SNAP[0] * millimeter });
+    opBoolean(context, id + "tlu", { "tools" : qUnion([solids(context, id + "tl"), solids(context, id + "tlb0"), solids(context, id + "tlb1")]), "operationType" : BooleanOperationType.UNION });
     opTransform(context, id + "tls", { "bodies" : solids(context, id + "tl"), "transform" : shearS() });
     const tell = one(context, solids(context, id + "tl"), "tell");
 
@@ -2833,7 +2856,7 @@ const LADDER_P = [0.25, 0.35, 0.45];  const LADDER_B = [0.10, 0.15, 0.25];  cons
 // bolt CHANNEL (z and rear clearance c per side; kit CH_CLR 0.15), K = the bolt's top in the wing POCKET (front clearance c; kit
 // POCKET[0] 0.20), W = a web in a web SLOT (c per side; kit WEB_CLR 0.3). Spring-rate fixture: base + guide post, cap, stop sleeves
 // at the installed lengths (button 14.5 / bolt 21.4 rounded to the lane 26 test points L 22 and L 13.4).
-const LADDER_C = [0.10, 0.15, 0.20];  const LADDER_K = [0.15, 0.20, 0.30];  const LADDER_W = [0.2, 0.3, 0.4];  const SPR_STOPS = [22.0, 13.4];
+const LADDER_C = [0.10, 0.15, 0.20];  const LADDER_K = [0.15, 0.20, 0.30];  const LADDER_W = [0.2, 0.3, 0.4];  const SPR_STOPS = [19.4, 14.5];   // lane 32: the stock spring's installed lengths (bolt 19.4, button 14.5): read F = k (44.45 - L) -> k 0.055-0.067 (Lee +-10 %)
 function buildCouponX(context is Context, id is Id, engr is boolean) returns string
 {
     var out = "";

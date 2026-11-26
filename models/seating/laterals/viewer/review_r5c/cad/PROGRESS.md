@@ -2254,3 +2254,38 @@ Files: cad/l32/ (+ the FS, checks, docs). Scratch: <scratchpad>/l32/. Onshape: S
   minus the full 3.7..19.5 x 230.2..257.8 channel, A 1030) is REV 2.07-2.35 but LIN 1.91-2.0: below 2.0 by the honest fibre methods.
   No fix inside the owner decisions (bolt 8 x 27, stroke 8.9 set the channel); the coupon full-carrier corner pull settles it.
   FS: PIN_T -3.2 -> +5.0, both nut hexes flats +-t' (rot 30).
+- ITEM 2 (stock spring): web research (catalogue pages opened: leespring.com product pages + US catalogue PDF; federnshop.com D-042J).
+  l28/captured.py changed IN PLACE: env K / L0 / LC + DRAG (bore drag fraction: +on press / insertion, -on return / re-latch);
+  control (no env) = l31/captured_fs31a.log byte-identical. Candidates, DRAG 0.03, LB 21.37 (logs l32/captured_<part>.log):
+  | spring (stock) | k N/mm | L0 | solid | press mu.2 / .3 | return | re-latch | insert | verdict |
+  |---|---|---|---|---|---|---|---|---|
+  | Lee CI 012EG 13 M (0.30 x OD 5.54) | 0.061 | 44.45 | 4.01 | 7.54 / 9.62 | 1.76 | 1.87 | 11.47 | PASS (k x .85: return 1.49) |
+  | Lee CI 012EG 12 M | 0.072 | 38.10 | 3.56 | 7.22 / 9.18 | 1.62 | 1.64 | 11.22 | PASS, thin (k x .85: 1.38 / 1.40) |
+  | Lee CI 012EG 11 M | 0.087 | 31.75 | 3.10 | 6.69 / 8.47 | 1.41 | 1.30 | 10.76 | FAIL return / re-latch |
+  | Gutekunst D-042J-03 (0.4 x 6.0) | 0.175 | 30.2 | ~4.2 | 12.46 / 15.76 | 2.56 | 2.29 | 19.37 | FAIL press |
+  | Lee LC 016C 14 M (0.41 x 6.10) | 0.193 | 31.75 | 4.14 | 14.84 / 18.80 | 3.12 | 2.89 | 22.66 | FAIL press |
+  CHOSEN: CI 012EG 13 M with the bolt spring's bore top 25.7 -> 23.73 (LB 19.4): press 7.84 / 10.03, return 1.77, re-latch 1.99,
+  insertion 11.60; k x 0.85: return 1.51 / re-latch 1.69; k x 1.15: press mu.3 11.54 (l32/captured_CI012EG13M_LB19.4.log).
+  Margin to solid: button 14.5 - 8.9 = 5.6 vs 4.01 = 1.59; bolt 10.5 vs 4.01. Max force 2.37 N < Lee load at solid 2.49 N.
+  FS: SPR_B / SPR_ID, bore r 3.3 -> 3.05 (Lee hole 5.94), end-coil GRIP r 2.66 x 1.2 at each part's bore top (springs ride in their
+  part: assembly not blind), button-spring guide pin r 2.2 to d' 8.0 on its boss (buckling L0/D 8.5; the bolt spring has its post),
+  coupon fixture stops 19.4 / 14.5.
+- ITEM 3 (up-stop): POCKET tip clearance 0.35 -> 0.0 (latched, the bolt top lands on the wing's pocket floor; the button lands on the
+  bolt foot via the tip bar's 0.05) + HOOK_FREE 0.45 (snap ledge above the hook's latched top): connects slam into the wing, not
+  the hooks; the hooks carry only the kit-off preload (cap 0.5 proud kit-off). Snap strain unchanged 1.30 % (L 7.6, 0.5 overlap).
+- ITEM 5 (plate pinch): wing lip over the plate's path measured on ps1d (ray +d' at z 233-250): no wing for t' <= -14, d' 21.0 at
+  -13.5, 20.3 at -13, 20.0 at -12.5, 19.9 at -12. PLATE false: the cap ends at its own rear end BTN_T[1] -15 (1.1 short of the lip);
+  lane 28's well end (RIB_T0) back, ribs full height (no lowrib section: plug stronger there), outer-slot taper from RIB_T0.
+  LOOKS COST: the 3 web slots (4.6 wide) show again in the facet between the cap and the mouth (t' -14.7..-12, partly under the lip).
+- ITEM 4b (tell strip): real SNAP: a bump r 0.5 (0.3 proud, 0.15 interference) on each end, dimples in the recess end walls.
+- ITEM 4 (second, standing-visible tell): NOT BUILT. Analysis: the button moves along -d' = world (-0.80, -0.61, 0); the flat face's
+  normal is +x, so a window there looks along (-0.80 d', +0.61 t'): the skirt front face slides IN its own plane past the window and
+  an orange band on it is seen only for u ~0.5 .. ~4 (band 15.15-17.0 under the crease) and chair colour again beyond (u 8.3 = bolt
+  fully out would read 'latched': unsafe). The collar top is ~46 above the well (z 304 vs 257.5). A correct standing tell needs a
+  motion reverser (a lever flag = a new part) or a sight-line change: owner decision. OPEN.
+- ITEM 6 (stowage): NOT BUILT. Candidate: a 2-cap pocket on the depth piece's carrier-facing face (x 115, 15 x 22.6, covered when
+  assembled; the M5 x 20 pins do not fit there). OPEN (needs a look at the depth piece's internals in CAD).
+- ITEM 7 + 8 docs: PRINT_GUIDE r5c section rewritten (stale lane 28 mv removed, assembly with spring grips / tell snap / pins at the
+  rear, 'fit the pads before seating the child; keep children's hands clear while connecting', static-pin release note, coupon tests
+  C-HOOK 500 connects + 24 h 60 C, C-PULL full carrier corner pull pins OUT, press at both cap ends in t' and z, C-SPR 19.4 / 14.5);
+  BOM rows (button, bolt coupon units, tell orange PETG, coupon, spring stock part + 16 + 8, closed ends, materials).
