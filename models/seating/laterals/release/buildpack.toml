@@ -1,0 +1,122 @@
+# Build pack manifest: which single source feeds which section of the PDF.
+# Paths are relative to models/seating/laterals/. Nothing in here is a design fact:
+# it only points at the files that hold the facts.
+#
+# Part kinds:
+#   file + heading      the body under that heading (up to the next heading of the same or a higher level)
+#   file + start [+ end] from the first line matching `start` (regex, kept) to the first line matching `end` (dropped);
+#                       no end = up to the next blank line
+#   file                the whole file
+#   kind = bom_printed | bom_bought | bom_notes | history
+# confirmed = false     the section shows current (pre-final) content: it gets a TO FILL banner until someone checks
+#                       it against the final CAD and sets confirmed = true.
+
+[pack]
+title          = "GbG Side Pads r5c - Build Pack"
+version        = "r5c"
+status         = "DRAFT - pre-final CAD (the latch is being redesigned)"
+release_date   = ""          # TO FILL: the date the owner releases this pack
+onshape        = ""          # TO FILL: Onshape doc, branch / version and Part Studio microversion of the final CAD
+cover_image    = "review/cover.png"
+bom            = "viewer/review_r5c/BOM_r5c.md"
+print_guide    = "PRINT_GUIDE.md"
+stl_list       = "stl/README.md"
+out            = "release/GbG_SidePads_r5c_BuildPack.pdf"
+checklist_out  = "release/GbG_SidePads_r5c_Checklist.pdf"
+
+[[section]]
+id = "what"
+title = "What it is and the safety rules"
+confirmed = false
+parts = [
+  { file = "README.md", heading = "## What it is (Round 5c" },
+  { file = "release/src/safety.md" },
+]
+
+[[section]]
+id = "bom"
+title = "Parts list (BOM)"
+confirmed = false
+parts = [
+  { file = "viewer/review_r5c/BOM_r5c.md", start = '^\*\*Bought / stock flags\.\*\*' },
+  { kind = "bom_printed" },
+  { kind = "bom_bought" },
+  { kind = "bom_notes" },
+]
+
+[[section]]
+id = "print"
+title = "Print settings per part"
+confirmed = false
+parts = [
+  { file = "PRINT_GUIDE.md", start = '^\*\*Print the coupon first\*\*' },
+  { file = "PRINT_GUIDE.md", start = '^\| Part \| Orientation' },
+  { file = "PRINT_GUIDE.md", start = '^\*\*Slicer modifiers' },
+  { file = "PRINT_GUIDE.md", start = '^\*\*Dry PTFE' },
+  { file = "release/src/print_settings.md" },
+]
+
+[[section]]
+id = "gauge"
+title = "Rod cutting gauge (carbon pins)"
+confirmed = false
+parts = [ { file = "release/src/rod_gauge.md" } ]
+images = [ { file = "../headrest/review/rod_cutting_gauge.png", caption = "Rod cutting gauge v2 (shared with the headrest and the pommel); the Ø2 lane cuts the side-pad pins" } ]
+
+[[section]]
+id = "assembly"
+title = "Assembly"
+confirmed = false
+parts = [ { file = "PRINT_GUIDE.md", start = '^\*\*Assembly order', end = '^\*\*Release:\*\*' } ]
+images = [
+  { file = "review/assembly_parts.png",   caption = "All the parts of one side, laid out and labelled by part number" },
+  { file = "review/assembly_carrier.png", caption = "The carrier with its latch parts fitted" },
+  { file = "review/assembly_pad.png",     caption = "Depth piece, pad, foam, cover and clip ring" },
+  { file = "review/fitted_on_chair.png",  caption = "The kit fitted on the chair" },
+]
+
+[[section]]
+id = "fitting"
+title = "Fitting to the chair: heights and depth pieces"
+confirmed = false
+parts = [
+  { file = "release/src/fitting.md" },
+  { file = "ROUND5_PLAN.md", heading = "### 3.4 Heights" },
+  { file = "ROUND5_PLAN.md", heading = "### 3.5 Depth pieces" },
+]
+images = [ { file = "review/heights.png", caption = "The six pad heights H1-H6 and the depth pieces D0-D3" } ]
+
+[[section]]
+id = "parents"
+title = "Connect and release (for parents)"
+confirmed = false
+parts = [
+  { file = "release/src/connect_release.md" },
+  { file = "PRINT_GUIDE.md", start = '^\*\*Release:\*\*' },
+]
+images = [
+  { file = "review/connect.png", caption = "Connecting the kit" },
+  { file = "review/latched_check.png", caption = "How to see that it is latched" },
+  { file = "review/release.png", caption = "Releasing the kit" },
+]
+
+[[section]]
+id = "tests"
+title = "Test plan (coupon and load tests)"
+confirmed = false
+parts = [ { file = "ROUND5_PLAN.md", heading = "### 5c tests" } ]
+
+[[section]]
+id = "deviations"
+title = "Deviations"
+confirmed = false
+parts = [ { file = "REVIEW.md", heading = "## Deviations already listed for the owner" } ]
+
+[[section]]
+id = "history"
+title = "Revision history"
+confirmed = true
+parts = [
+  { file = "release/CHANGELOG.md" },
+  { kind = "history", file = "REVIEW.md" },
+]
