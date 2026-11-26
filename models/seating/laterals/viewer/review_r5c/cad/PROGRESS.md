@@ -2324,3 +2324,11 @@ Studio API not touched before 13:32 UTC (lane 31's 429 window).
   overshoot 0.2). fs37d: R4.5, arc start 0.4 above/below, vertical at t' -19.3 -> collar R1.5 on 36 edges, crease R8. Pushed to FS1.
 - Checks + table: viewer/review_r5c/ACCEPTANCE.md lane 37 block; logs l37/checks; new skill tools engrave_any.py, render_view.py;
   fixed latch_checks spring name, kit_sharp/latch_reach nan.
+
+## Lane 38 (flush, 2026-11-27) - STOPPED at the concept gate, no Onshape change
+- Joint step fs37d (l38/step_before_after.log): +0.07..+0.23 at t' -21..-19, +1.4..+1.5 at -23..-21, +2.9..3.0 forward of -25.
+- Flush concept (skin x <= 161.4 + R8 blend into the facet, collar + button, l38/skin.py on the fs37d meshes): step -0.11..-0.19;
+  pinch 0 mm2 x 3 seeds (controls red, l38/pinch); |x| 161.4. Press at the front-end thumb 12.78 N mu .2 (normal push) / 12.10 (axial),
+  gate 12: FAIL (l38/flush_forces.py, press_vs_step.log: 12 N needs +0.8 mm proud). Spring grip skin 0 (stack -2.05 needed), low
+  snap-arm bridge 0.8 (needs t' +0.6). Drop-in 'overlap' located = the snap hooks outside latch_checks' stale arm zone; skill fixed,
+  fs37d rest 0.000 PASS, CTL 36.2 FAIL (l38/checks). MCP 1787 -> 1787.
