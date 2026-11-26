@@ -1,13 +1,13 @@
 # r5c X lane 32 state
-git: Phase 1 = 57a0d11 (this file in the next commit). Not pushed. Onshape: FS1 mv e400c59c, PS1 mv 3dc8959b (= lane 30; FS1 is BEHIND git).
-Scratch FS 'SCRATCH lane32 FS' e ca56901159a29ff8a4ecb2d6 = git FS (compiles, 2 specs, NOT built).
+git: Phase 1 = 57a0d11 (this file in the next commit). Not pushed. Onshape: FS1 mv e400c59c, PS1 mv 3dc8959b (lane 30; FS1 behind git).
+Scratch FS 'SCRATCH lane32 FS' e ca56901159a29ff8a4ecb2d6 = git FS (compiles, not built).
 
 ## Phase 1 changes (FS + scripts; full numbers in PROGRESS Session 32)
 1. Pins PIN_T -3.2 -> +5.0, both hexes flats +-t'. Sweep cad/l32/plug_sweep.py (in l15/checks.sh).
    ps1d: REV 1.71 / LIN 1.47. Estimate at +5: REV >= 2.06 (PASS), LIN 1.85. Latch zone LIN 1.91 (inherent).
 2. Spring Lee CI 012EG 13 M (leespring.com page + catalogue): 0.30 x OD 5.54 x 44.45, 0.061 N/mm, solid 4.01.
    Bolt LB 19.4: press 7.84 / 10.03 (<= 12 / 15), return 1.77, re-latch 1.99 (>= 1.5), insertion 11.6 (<= 25), solid margin 1.59.
-3. Up-stop: POCKET tip clearance 0 (bolt on the pocket floor), HOOK_FREE 0.45. Snap strain 1.30 %.
+3. Up-stop: POCKET tip clearance 0 (bolt on the pocket floor), HOOK_FREE 0.45.
 4. Tell strip snaps in (end bumps). Standing tell NOT built (OPEN: needs an owner decision; see PROGRESS).
 5. Plate removed (PLATE false). Web slots show again (looks).
 6. Stowage NOT built (OPEN).
