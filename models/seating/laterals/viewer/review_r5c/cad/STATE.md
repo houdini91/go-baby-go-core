@@ -1,13 +1,12 @@
-# r5c X lane 32 state (Phase 1 done; Phase 2 not started)
+# r5c X lane 32 state
 git: Phase 1 = 57a0d11 (this file in the next commit). Not pushed. Onshape: FS1 mv e400c59c, PS1 mv 3dc8959b (= lane 30; FS1 is BEHIND git).
 Scratch FS 'SCRATCH lane32 FS' e ca56901159a29ff8a4ecb2d6 = git FS (compiles, 2 specs, NOT built). Delete it at the end.
 
 ## Phase 1 changes (FS + scripts; full numbers in PROGRESS Session 32)
-1. Pins PIN_T -3.2 -> +5.0, both hexes flats +-t'. Sweep cad/l32/plug_sweep.py (in l15/checks.sh; NC = l30 ps1d must FAIL).
+1. Pins PIN_T -3.2 -> +5.0, both hexes flats +-t'. Sweep cad/l32/plug_sweep.py (in l15/checks.sh).
    ps1d: REV 1.71 / LIN 1.47. Estimate at +5: REV >= 2.06 (PASS), LIN 1.85. Latch zone LIN 1.91 is inherent (finding).
-2. Spring Lee CI 012EG 13 M (leespring.com product page + US catalogue PDF): 0.30 x OD 5.54 x 44.45, 0.061 N/mm, solid 4.01.
+2. Spring Lee CI 012EG 13 M (leespring.com page + catalogue): 0.30 x OD 5.54 x 44.45, 0.061 N/mm, solid 4.01.
    Bolt LB 19.4: press 7.84 / 10.03 (<= 12 / 15), return 1.77, re-latch 1.99 (>= 1.5), insertion 11.6 (<= 25), solid margin 1.59.
-   Bore 6.1, end-coil grips, button guide pin. Alternatives that fail press: Gutekunst D-042J-03, Lee LC 016C 14 M.
 3. Up-stop: POCKET tip clearance 0 (bolt on the pocket floor), HOOK_FREE 0.45. Snap strain 1.30 %.
 4. Tell strip snaps in (end bumps). Standing tell NOT built (OPEN: needs an owner decision; see PROGRESS).
 5. Plate removed (PLATE false). Web slots show again (looks).
