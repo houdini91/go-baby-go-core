@@ -1,5 +1,5 @@
 # r5c X state (lane 39 flush skin, 2026-11-27) - STOPPED before FS1 (4 scratch builds; FS1 / PS1 / assemblies untouched)
-git: HEAD = lane 39 commit. FS git = fs39d (NOT built clean). FS1 = fs37d (l39/serve copy cmp-identical), PS1 mv 9a607e8a, 47 parts.
+git: HEAD = lane 39 commit. FS git = fs39d (NOT built clean). FS1 = fs37d, PS1 mv 9a607e8a, 47 parts.
 Scratch kept: SCRATCH lane39 FS c692bf78c876a7921d2c1a94 / PS ea4d3727f798579d2adb1f0e (features point at the scratch FS; it holds fs39d = broken).
 ## Built in git (D-sp-016)
 skinCutter(): x>=161.4 box + R8 crease spandrel CUT (a fillet can't: the crease t' -20.6 is 1.2 in front of the collar rear; MCP stub
@@ -19,4 +19,4 @@ t' -24, z 258-298, 127 deg, L 40.7); collar bottom/top where the R8 blend meets 
 - test_feature drops the console on ANY notice (unused catch var, unused local): compose + check before sending.
 - settle(PS, 47) never ends when the kit fails: use settle(PS, null) + fsVar.
 - l38 concept missed: tell recess roof 0.19, flag channel through the skin, blend x roll edges.
-API: MCP 1787 -> 1734 (53 of 60); browser ~40 calls, no 429.
+API: MCP 1787 -> 1733 (54 of 60); browser ~40 calls, no 429.
