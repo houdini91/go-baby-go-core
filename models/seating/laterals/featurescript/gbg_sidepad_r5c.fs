@@ -2413,7 +2413,10 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     rrLoft(context, id + "arm", secs, true, true);
     const xe = armAt(p, p.L).p[0];
     rrLoft(context, id + "ten", [sec(vector(xe + 0.5, YAX, zp), vector(-1, 0, 0), TEN_W, TEN_H, TEN_R), sec(vector(xe - TEN_L, YAX, zp), vector(-1, 0, 0), TEN_W, TEN_H, TEN_R)], false, false);
-    const oq = qUnion([solids(context, id + "col"), solids(context, id + "arm"), solids(context, id + "ten")]);
+    // lane 34: the tenon joins AFTER the rear / parent-face trims: lane 27's NECK move put the rear plane through the tenon tip (the +y
+    // face cut back to y +2 over x_e - 13 .. - 6: the +y pin bores lay open, carbon_skin -3.6). The tenon sits inside the depth
+    // piece's sleeve (hidden), so no collar trim applies to it.
+    const oq = qUnion([solids(context, id + "col"), solids(context, id + "arm")]);
     opBoolean(context, id + "ou", { "tools" : oq, "operationType" : BooleanOperationType.UNION });
     const outer = one(context, oq, "collar + arm");
     stage(context, "carrier: arm root (before the trims, lane 9)");
@@ -2445,6 +2448,11 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         var vs = "";
         for (var b in evaluateQuery(context, qBodyType(qUnion([outer, qCreatedBy(id + "col", EntityType.BODY), qCreatedBy(id + "arm", EntityType.BODY), qCreatedBy(id + "ten", EntityType.BODY)]), BodyType.SOLID))) vs = vs ~ r1(evVolume(context, { "entities" : b }) / millimeter ^ 3) ~ " ";
         stage(context, "trim: after " ~ vs);
+    }
+    {
+        const tq = qBodyType(qCreatedBy(id + "ten", EntityType.BODY), BodyType.SOLID);
+        if (size(evaluateQuery(context, tq)) != 1) throw regenError("Side pad X: the tenon is not one solid before its union (" ~ size(evaluateQuery(context, tq)) ~ ")");
+        opBoolean(context, id + "tnu", { "tools" : qUnion([outer, tq]), "operationType" : BooleanOperationType.UNION });
     }
     const growRoute = "neck " ~ NECK ~ " (rear plane t' = " ~ (COL_REAR_NORING[0] - (NECK - 0.25)) ~ " + " ~ COL_REAR_NORING[1] ~ " d' + " ~ COL_REAR_NORING[2] ~ " z)";
     var outerB = outer;
