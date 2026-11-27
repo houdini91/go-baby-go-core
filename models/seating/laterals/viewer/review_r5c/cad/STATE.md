@@ -1,19 +1,22 @@
-# r5c X state (lane 44, 2026-11-27) - STOPPED at gate 3: option B (D-sp-019) fails R1.5 at rise 1.6 / 2.5 / 3.0; no build, no push, no export
-git: HEAD = lane 44 commit. FS git = fs39d + flag lowered 2.0 (D-sp-017; NOT built). FS1 = fs37d, PS1 mv 9a607e8a, 47 parts, assemblies
-untouched. Scratch kept: SFS c692bf78 / SPS ea4d3727 (fs39d). No browser step ran (no sign-in check needed).
-## Lane 44 (l44/progress.txt, l44/stub44.fs; DECISIONS D-sp-019 lane 44 = REOPENED BY EVIDENCE)
-- skinCutterRise: whole finished skin raised delta x smoothstep(t' -24 -> -19.5) along +d' (one extruded cutter, spline in the zone).
-- delta 1.6: 7 rear-zone edges sharp (rear strip 1.3-1.4 < 1.85 set-back). 2.5 / 3.0: strip 2.3 / 2.8 yet 5 still sharp (batch, per half,
-  ladder all fail): roll x raised-skin corners (d' 19.4-20.5, t' -21.1..-22, z ~207 / ~302, a 87-95) + the rear strip chain.
-- Step: 0 at t' <= -24, max +0.70 / +1.33 / +1.66 at t' -19.7 (B is proud near the rear on the x side too).
-- Control delta 0 (same code): RED (lane 41's corner set, 7). x-plane x loft edges t' -33/-29 (a 53-56) sharp in ALL runs incl. control.
-## Next (owner via lead; design gate 3, not CAD)
-1. Owner/lead: B as decided cannot meet R1.5. Options: fix the roll x skin corner itself (end the loft roll before the crease zone / cut
-   ball vertex blend at the 2 rear corners: untested, ~2 MCP calls), keep A (FS1, proud), or C (4 sharp, breaks R1.5).
-2. Before any flush build: check the x-plane x loft edges (t' -33/-29) in a real scratch build (stub has no arm).
-## Deviations to record at build: nose 3.9 d', tell strip 4.0, front press ~12.8 N (D-sp-016), flag lowered 2.0 (D-sp-017).
+# r5c X state (lane 46, 2026-11-27) - D-sp-020 pod + flush (iii) in GIT ONLY; BLOCKED: Onshape signed out (no scratch build, no push)
+git: HEAD = lane 46 commit. FS git = fs46 (below). FS1 = fs37d, PS1 mv 9a607e8a, 47 parts, assemblies untouched.
+Scratch kept: SFS c692bf78c876a7921d2c1a94 / SPS ea4d3727f798579d2adb1f0e (named 'SCRATCH lane39', still fs39d).
+## fs46 (git, l46/progress.txt)
+- Flush: lane 41 (iii) COL_DL loft sections, roll cutters removed; x trim at KIT_XMAX; skin cut C(161.4) as fs39d.
+- Pod: podJoin = UNCUT carrier copy x podFrustum (x-axis stadium: base 28x40 t'xz on skin, crown 16x28 at x 164.6, prism to x 150)
+  - C(164.5), unioned after the skin cut; podRounds R5..2 (gbgPod); skinD = A surface over the crown (latch selectors).
+- Loose pod crumb (8.95 mm3, d' 19.5 t' -19.9 z 244) deleted if <= POD_LOOSE_MAX 12 (gbgPodVol). Seen in stub calls 4-5 ONLY with the
+  stub bug below: may not exist in the real build. Check the export for a notch there.
+- Catch vars all used (bundles notice-free). No comment-swallowed declarations.
+## MCP stub (l46/stub46.fs, 6 calls): pod NOT yet proven. Call 6 ran clean but measured flush-only (stub bug: lazy b0, fixed, not re-run).
+  Flush data (call 6, no arm): forward x-plane x loft edge t' -34.5 z 214 -> R0.75 (fails R1.5); t' -29 one >= R1.5; rear corner all >= R1.5.
+## Next (in order)
+1. Owner signs Onshape in (browser at cad.onshape.com/signin). 2. Optional: 1 MCP run of the fixed stub46 (PROUD, POD ROUNDS).
+3. Push fs46 to SFS, settle SPS, fsVar gbgKitErr/gbgSkipped/gbgPod/gbgPodVol/gbgLowR. 4. Then the lane 46 brief steps 3-8.
+## Open owner decisions: none new. Forward edge t' -34.5 R0.75 (stub) = report if the real build agrees (not exempt).
+## Deviations to record at build: nose 3.9 d', tell strip 4.0, flag lowered 2.0 (D-sp-017); 4 rear-corner edges R0.5-1 (D-sp-020).
 ## Pitfalls
-- ANY notice drops the MCP console (all l44 calls notice-free).
-- Per-edge loops skip edges re-created by neighbours: re-scan with fresh queries.
-- Stub nose edges (t' -42.4, -42) fail without the arm: ignore.
-API: MCP 1610 -> 1565 (45 of 60: 5 test_feature + 3 usage); browser 0 calls, no 429.
+- Stub: evaluate a query BEFORE copyOf, else later booleans hit the copy too. opBoolean INTERSECTION result is not tracked by input queries.
+- 'skin cutter minus frustum' -> NON_MANIFOLD (spandrel faces on the facet plane): add the pod, never spare it from the cutter.
+- ANY notice drops the MCP console. The session banner 'reconnect' goes to the sign-in page.
+API: MCP 1547 -> 1493 (54 of 60: 6 test_feature + 3 usage); browser: no 429; signed out mid-lane.
