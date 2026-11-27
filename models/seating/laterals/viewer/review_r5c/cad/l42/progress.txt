@@ -1,0 +1,24 @@
+lane 42 start 2026-11-27 base c54a047 PS1 mv 9a607e8a FS1=fs37d MCP remaining 1655 (budget 60)
+- paper (geo42.py): crease (x 161.4 x facet d' 19.5) at t' -20.81 (z 205) .. -20.32 (z 304); rear plane at d' 19.5 t' -19.47..-19.42
+  -> crease is 0.95-1.34 IN FRONT of the rear plane; R8 set-back on the facet 2.68 -> blend tangent T2 at t' -18.1..-17.6 (behind the rear plane).
+- (b) KILLED on paper: "blend ends >= 2 before the rear plane" needs T2 <= -21.45, i.e. crease <= -24.1 (R8) and even R0 needs the crease
+  <= -21.45: the crease is at -20.3..-20.8. Only moving SKIN_X (flush) or PATCH_D (facet, approved) moves it. (a)+(b) therefore = (a).
+- cusp diagnosis: the rear face is a crescent between the collar outline (cut at d' 19.5) and the plug arc (r 8.5, tangent to d' 19.5 at
+  z 218.5 / 291.5): width 0.01 @ z 292, 0.13 @ 293, 0.75 @ 295 -> any fillet of rear x facet/blend runs out at a tangent cusp.
+- (a') = the cut vertex blend made where it has room: skin-cut the collar and the plug SEPARATELY, round the collar's rear rim + its
+  skin-edge corners on the collar ALONE (no cusp: the collar is solid, its rear face is a full plane), THEN union the plug. The union
+  only adds concave seams (plug arc out of the rim round); the straight part refills (plug face = facet = same cutter surface).
+- MCP call 1 (case 3 a', real plug): collar-alone order removes the rear x facet cusp edges (lane 41 a 99-101 gone). Left: stale per-edge skips on the collar (blend x loft 17/-21.1/206.5 a68, 16.7/-21.2/303.7 a75), child rim d' -2.0 outside box, NEW plug scallop x arc edge d 19.4 t -19 z 217.5 a 17.8 L2.9 (behind rear plane). Post-union round failed 20 (cascade). -> call 2: nose-free batch, re-scans, box d' -2.5, plug-alone round.
+- MCP call 2 (case 3 a' v2: nose-free batch, 3 re-scans, box d' -2.5, plug-alone round): PLUG-ALONE scallop x arc 2 edges -> R3 (fixed).
+  COLLAR ALONE: 6 edges, batch R0, and 5 fail EVERY radius 3..1.5 one by one: child rim (d -2 t -20 z 255 L119 a 89.6), x-plane x loft
+  top/bottom (12.2/-30/275.5 L58.6 a54; 8.5/-35.1/214.8 L33.9 a50), blend x loft top/bottom (16.7/-21.2/303.7 L7.9 a75; 17/-21.1/206.5 L7.2 a68).
+  Cause: (iii)'s roll turns vertical at t' -19.3 ~ the rear plane (-19.45): the collar's top/bottom meet the rear face nearly TANGENT, so the rear
+  rim is one tangent chain whose dihedral -> 0 at the crest; every chain that propagates into it fails. After the union the plug splits that
+  chain (why lane 41 got further). => (a') trades the cusp for a vanishing-dihedral rim. Time box (20 min) spent.
+- MCP call 3 (control, case 2 = lane 41 iii, lane 41 order): console dropped by an 'unused variable fails' notice (STATE pitfall) - wasted ~9 req.
+- MCP call 4 (control re-run): RED. collar round per-edge, 14 failed attempts; REAR-CORNER SHARP 4: (16.5 -24.3 301 L4.6 a72.7) (18.8 -21.4 207 L4.1 a81.3)
+  (19.3 -19.6 209.7 L2.9 a98.5) (19 -20.3 299.4 L5.9 a98.8) = lane 41 call 6 exactly. Instrument not blind.
+- VERDICT: no candidate passes. (b) impossible on paper; (a)+(b) = (a); (a') fails (collar-alone rim chain, dihedral -> 0 where (iii)'s roll
+  meets the rear plane tangentially). STOP per brief: no scratch build, no FS1 push, no export. Render l42/l42_closest_result.png (render_l42.py).
+- stub42.fs: case 3 = (a') v2 (set caseN 3 to rerun); the shipped control text = case 2 without the k==3 block / 'fails' var.
+- API: MCP 1655 -> 1619 (36 of 60, 4 test_feature). Browser: 0 calls.
