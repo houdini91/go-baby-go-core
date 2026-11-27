@@ -1,22 +1,21 @@
-# r5c X state (lane 39 flush skin, 2026-11-27) - STOPPED before FS1 (4 scratch builds; FS1 / PS1 / assemblies untouched)
-git: HEAD = lane 39 commit. FS git = fs39d (NOT built clean). FS1 = fs37d, PS1 mv 9a607e8a, 47 parts.
-Scratch kept: SCRATCH lane39 FS c692bf78c876a7921d2c1a94 / PS ea4d3727f798579d2adb1f0e (features point at the scratch FS; it holds fs39d = broken).
-## Built in git (D-sp-016)
-skinCutter(): x>=161.4 box + R8 crease spandrel CUT (a fillet can't: the crease t' -20.6 is 1.2 in front of the collar rear; MCP stub
-l39/stub_skin*.fs), t'<-14.6, on the whole carrier after the plug union; carrier re-found by its point + crumbs (19.8 mm3).
-Nose sections 0/1 shifted -3.9 d' (2: -1.95), t' kept. CSPR/BGUIDE -2.05; SNAP_T low +0.6; TELL front -22.4 (roof was 0.19,
-l39/tell_roof.log); TF_WIN -2.0 (flag channel broke the skin); stadium teardrop ends (tzStadium); CPN-P/W labels removed;
-rim / cap / latch-inside selectors use skinD(); crease check = sharp 25-50 deg edges only; no isCrease filter on the collar round.
-## Scratch results
-fs39b (nose -5 t'): knife nose 160-163 deg. fs39c (47 parts, kitErr empty): nose OK; flag channel open through the skin (x 161.4,
-t' -24, z 258-298, 127 deg, L 40.7); collar bottom/top where the R8 blend meets the R4.5 rear roll: R0.5 / R0 (d 10.4 t -22.2 z 205.3
-49 deg L 19; d -1 t -23.3 z 205.1; d 10.5 t -20 z 302.4 33 deg); D1 re-check 16 sharp. fs39d: 'latch: tools: flag channel: Execution error'.
+# r5c X state (lane 40, 2026-11-27) - STOPPED: both roll x blend approaches failed in the MCP stub; no scratch build, no FS1 push
+git: HEAD = lane 40 commit. FS git = fs39d + TF_WIN revert (NOT built). FS1 = fs37d, PS1 mv 9a607e8a, 47 parts, assemblies untouched.
+Scratch kept: SFS c692bf78c876a7921d2c1a94 / SPS ea4d3727f798579d2adb1f0e (hold fs39d).
+## Lane 40 findings
+- Sharp corner edges are roll x LOFT top/bottom (along d', L 19-21, 48-93 deg) + roll x rear plane (29 deg), not mainly roll x blend.
+  The R8 blend spans t' -23.4..-17.9 = the whole roll (l40/skin_geom.py), so the collar round fails at their parent ends.
+- A1 (one fused cutter, roll R4.5) and A2 (fused + roll R8): tool junction R0, collar R1.5 batch R0 (l40/stub_roll_result.log;
+  stub plug = box). 2 approaches -> stop: DESIGN problem.
+- Flag: fs39d 'Execution error' = lane 39 edit bug (const TF_G / TF_L swallowed by a // comment), not the 2 mm move. Reverted
+  per lead (TF_WIN [7, 15], consts restored). At d' 15 the channel breaks the skin (wall -0.7); lowered 2.0 the wall is >= 1.3
+  (l40/flag_wall.log); moving in t' needs t' >= -21.3 (past the collar rear). Lead to choose: lower 2.0 or drop the flag.
 ## Next
-1. Debug fs39d flag channel (MCP stub of the TC tools at TF_WIN 5..13), or move the flag in t' instead (design call).
-2. Blend x roll edges: design-cycle (roll radius / roll start vs crease) - R1.5 rule fails as built in fs39c.
-3. Then: scratch build -> FS1 push -> post-push checks -> export + full checks -> shots -> ACCEPTANCE / BOM / PRINT_GUIDE.
+1. design-cycle: roll start / last loft sections (t' -27, COL_T0) so the roll is tangent to the loft and clear of the R8 blend
+   (or end the blend before the roll), proven locally on sections; then a stub with the REAL plugBody, not a box.
+2. Flag decision (above); then the lane 39/40 queue: scratch build -> FS1 push -> post-push -> export + checks -> shots -> docs.
+## Deviations to record (lane 39, unchanged): nose 3.9 d', tell strip 4.0, front-end press ~12.8 N (D-sp-016).
 ## Pitfalls
-- test_feature drops the console on ANY notice (unused catch var, unused local): compose + check before sending.
-- settle(PS, 47) never ends when the kit fails: use settle(PS, null) + fsVar.
-- l38 concept missed: tell recess roof 0.19, flag channel through the skin, blend x roll edges.
-API: MCP 1787 -> 1733 (54 of 60); browser ~40 calls, no 429.
+- test_feature: 4 cases with edge-by-edge fillet fallbacks > 300 s MCP client timeout (result lost, requests spent): batch only.
+- ANY notice drops the console (rrLoft's unused catch var when hand-editing a bundle).
+- Consts after a // on the same line vanish: grep them after editing comments.
+API: MCP 1733 -> 1707 (26 of 40); browser 0 calls, no 429.
