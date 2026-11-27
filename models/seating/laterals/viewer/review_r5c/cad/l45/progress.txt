@@ -1,0 +1,19 @@
+lane 45 start 13:13 base 1c2c260 PS1 mv 9a607e8a FS1=fs37d; budget 20 MCP / 25 min; task: rise 2.5 + (1) cut ball blend at roll x skin corners before collar rounds, (2) end collar top/bottom roll before crease zone; measure x-plane x loft edges t' -33/-29
+- MCP call 1 (case 1125 = opt 1, rise 2.5, notices []): FAIL. Ball cut R2 (lofted spandrel, 9 stations + 1.5 past the rear end) ran ok on both
+  roll x skin corner edges (20.2 -21.2 302 L9.3 a94.5) (20.2 -21.6 207.9 L9.5 a87.3), but left: its two border edges NOT tangent (a 38.6-42.9,
+  L 6-8: d' 18.1-20.8 t' -21.1..-21.6, both z) + front-end stub edges (t' -23.1..-24.7, L 0.3-2.1, a 79-97) + the rear-face x top chain
+  (21.8 -19.4 283 L26 a100; 21.9 -19.4 243 L55 a95; 21.6 -19.5 212 a94). R1.5 per edge + 2 re-passes: REAR-ZONE SHARP 17.
+  FWD x-plane x loft: (13.1 -28.8 277.8 L55 a53) R0, (9.4 -34 214 L28 a56) R0 (also R0 before the cut: (12.4 -29.7) (8.6 -35)).
+- Call text = slimmed stub (call45.fs; caseN default = the case run). stub45.fs = full stub44 + the same edits (not sent).
+- MCP call 2 (case 2125 = opt 2, rise 2.5, notices []): FAIL. Loft level to -9 (no dl falls) + lane 37 roll cutters [4.5, 0.4, -19.3] ended at
+  d' 13 (box d' -2.2..13), so at the skin corner the top is level. REAR-ZONE SHARP 7 after R1.5 per edge + 2 re-passes:
+  rear strip x top chain (21.9 -19.4 234 L46 a102) (21.8 -19.3 285 L20 a106) (21.8 -19.3 266 L18 a103) - all R0 although the strip is 2.3 wide;
+  level top x raised skin (21.2 -20.7 208.6 L6 a83) (20.9 -20.6 300.4 L11 a101) R0; roll-end step corners (16.6 -24.1 302 a55) (18.2 -23 206 a68) R0.
+  The roll-end step itself (d' 13, a 87-92, L 2.5-4.5) also is a ledge (not flowing) - would need a fade even if it rounded.
+  FWD x-plane x loft: (12.5 -29.6 277 L52 a53) R0, (9.7 -33.6 214 L29 a56) R0.
+=> BOTH FAIL. The x-plane x loft edges (t' -33/-29, a 53-56) fail R1.5 in both (and in all lane 44 runs): independent of the rear corner.
+   The rear strip chain at the rear plane fails R0 in every variant (rolled, level, ball-cut): the common cause is the raised skin x rear
+   face x top/bottom 3-face corners, not the roll. STOP (no build, no push).
+- API: 1565 -> 1547 (18 used: 2 test_feature + 2 usage). Browser 0.
+- call text: stub45.fs (full stub44 + the lane 45 edits) is the logic record; the sent text was a slimmed copy (no case 0/1, no tear,
+  eStr/eQ helpers, rounding as stub44 call 1/2: batch [3..1.5], then per edge longest-first [3..1.5], then 2 re-passes R1.5).
