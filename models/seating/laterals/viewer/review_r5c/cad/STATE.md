@@ -1,21 +1,18 @@
-# r5c X state (lane 40, 2026-11-27) - STOPPED: both roll x blend approaches failed in the MCP stub; no scratch build, no FS1 push
-git: HEAD = lane 40 commit. FS git = fs39d + TF_WIN revert (NOT built). FS1 = fs37d, PS1 mv 9a607e8a, 47 parts, assemblies untouched.
-Scratch kept: SFS c692bf78c876a7921d2c1a94 / SPS ea4d3727f798579d2adb1f0e (hold fs39d).
-## Lane 40 findings
-- Sharp corner edges are roll x LOFT top/bottom (along d', L 19-21, 48-93 deg) + roll x rear plane (29 deg), not mainly roll x blend.
-  The R8 blend spans t' -23.4..-17.9 = the whole roll (l40/skin_geom.py), so the collar round fails at their parent ends.
-- A1 (one fused cutter, roll R4.5) and A2 (fused + roll R8): tool junction R0, collar R1.5 batch R0 (l40/stub_roll_result.log;
-  stub plug = box). 2 approaches -> stop: DESIGN problem.
-- Flag: fs39d 'Execution error' = lane 39 edit bug (const TF_G / TF_L swallowed by a // comment), not the 2 mm move. Reverted
-  per lead (TF_WIN [7, 15], consts restored). At d' 15 the channel breaks the skin (wall -0.7); lowered 2.0 the wall is >= 1.3
-  (l40/flag_wall.log); moving in t' needs t' >= -21.3 (past the collar rear). Lead to choose: lower 2.0 or drop the flag.
+# r5c X state (lane 41, 2026-11-27) - STOPPED at gate 3: no rear-corner fix passed R1.5; no scratch build, no FS1 push
+git: HEAD = lane 41 commit. FS git = fs39d + flag lowered 2.0 (D-sp-017, TF_G/TF_L on own lines; NOT built). FS1 = fs37d, PS1 mv 9a607e8a,
+47 parts, assemblies untouched. Scratch kept: SFS c692bf78 / SPS ea4d3727 (hold fs39d) for the next build.
+## Lane 41 findings (l41/progress.txt, l41/l41_closest_result.png, MCP stub l41/stub41.fs = REAL stadium plug + skin cutter + trims)
+- (i) REJECTED on paper (4.1-4.5 step on a 1.64 strip). (ii) 10 corner edges, batch R0.
+- (iii) loft carries the roll (sections -21.0/-19.9/-18.5 lowered 0.6/1.9/4.3, no roll cutters): no roll x loft edges, crest = R4.5 roll
+  within 0.06. Still 3-6 edges < R1.5 (order-dependent), ALL at the parent rear corner d' 18.8-19.4, t' -24.3..-19.4 (facet = plug face ->
+  ring width 0; R8 blend meets the rear plane). D-sp-018 REOPENED BY EVIDENCE.
 ## Next
-1. design-cycle: roll start / last loft sections (t' -27, COL_T0) so the roll is tangent to the loft and clear of the R8 blend
-   (or end the blend before the roll), proven locally on sections; then a stub with the REAL plugBody, not a box.
-2. Flag decision (above); then the lane 39/40 queue: scratch build -> FS1 push -> post-push -> export + checks -> shots -> docs.
-## Deviations to record (lane 39, unchanged): nose 3.9 d', tell strip 4.0, front-end press ~12.8 N (D-sp-016).
+1. design-cycle gate 3 on the parent rear corner, (iii) as base: (a) cut vertex blend on the skin cutter's rear end, (b) blend ends >= 2 before
+   the rear plane, (c) facet 0.5-1 proud near the rear (owner). Stub: case 2 of l41/stub41.fs + one change; ONE case per call (~8 req).
+2. Then the lane 39/40 queue: scratch build -> FS1 push -> post-push -> export + checks -> shots -> docs (ACCEPTANCE/BOM/PRINT_GUIDE).
+## Deviations to record at build: nose 3.9 d', tell strip 4.0, front press ~12.8 N (D-sp-016), flag lowered 2.0 (D-sp-017).
 ## Pitfalls
-- test_feature: 4 cases with edge-by-edge fillet fallbacks > 300 s MCP client timeout (result lost, requests spent): batch only.
-- ANY notice drops the console (rrLoft's unused catch var when hand-editing a bundle).
-- Consts after a // on the same line vanish: grep them after editing comments.
-API: MCP 1733 -> 1707 (26 of 40); browser 0 calls, no 429.
+- 'box' is a FS keyword: a local named box = 'no features found'. Unused catch var / BOOLEAN_SAME_INPUT notices drop the console.
+- Stub nose edges (t' -42.4, -34.5) fail without the arm: ignore them, they are not the rear corner.
+- Profile rays must follow the lean (QS(d,t,0)-QS(d,t,1)), not world -z (off by ~2.8 in t').
+API: MCP 1707 -> 1655 (52 of 60, 6 test_feature); browser 0 calls, no 429.

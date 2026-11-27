@@ -2008,7 +2008,9 @@ const TELL = [-22.4, -18.4, 11.2, 17.0, 1.2, 0.8];   // lane 39: front -23.6 -> 
 // side-front (600, -350, 1300) looks ~30 deg off vertical, mostly along -t'). Assembly: press the button >= 2.3, drop the flag in
 // through the window, push its foot into the button socket (2 detent bumps), release. Missing flag: the window never shows orange.
 const TF_T = [-24.0, -20.8];  const TF_C = 0.3;                 // window / head cavity t'; clearance (the head is TF_T -+ TF_C)
-const TF_WIN = [7.0, 15.0];  const TF_G = 0.1;  const TF_L = 2.0;   // window d'; latched head starts TF_G past the window, length d'. Lane 40: lane 39's -2.0 d' move REVERTED (lead; it gave fs39d 'latch: tools: flag channel: Execution error'). OPEN: at d' 15 the channel top 17.4 has skin wall -0.7..1.45 over t' -24..-20.8 (l40/flag_wall.log); >= 1.2 needs t' >= -21.3 (window would run past the collar rear -19.3) or >= 1.9 lower -> lead rule: drop the collar-top flag (tell strip stays), NOT built yet
+const TF_WIN = [7.0 - 2.0, 15.0 - 2.0];   // lane 41 (lead decision, D-sp-017): the whole flag (window, head, stem, socket) 2.0 lower in d': at d' 15 the channel top 17.4 broke the flush skin (wall -0.7, l40/flag_wall.log); lowered, the wall is >= 1.3 over t' -24..-20.8
+const TF_G = 0.1;   // latched head starts TF_G past the window's +d' end (own line: lane 39's comment swallowed it, fs39d 'flag channel: Execution error')
+const TF_L = 2.0;   // head length along d' (own line, see TF_G)
 const TF_HZ = [299.3, 300.8];  const TF_ST = -22.2;  const TF_FOOT = 252.4;   // lane 37: foot 254.6 -> 252.4 (the stadium's top at the stem is z 255.4..255.9)   // head z; stem t' end (stem t' TF_T[0] + TF_C .. TF_ST); stem bottom z
 const TF_SNAP = [0.5, 0.25];  const TF_CH = 30.0;               // foot detent bump r, proud (0.15 interference over the 0.1 socket clearance); window -t' wall chamfer (deg)
 const COL_REAR_NORING = [-14.7699, 0.023, 0.0005];                              // lane 12: collar rear plane t' = a + b d' + c z, now INSIDE the lip ring (the ring is the collar's back; was -14.7699 + 0.023 d' + 0.0005 z)
