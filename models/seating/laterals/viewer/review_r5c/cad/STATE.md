@@ -10,10 +10,10 @@ Scratch kept: SFS c692bf78c876a7921d2c1a94 / SPS ea4d3727f798579d2adb1f0e (still
 ## MCP stub (l46/stub46.fs, 6 calls): pod NOT yet proven. Call 6 ran clean but measured flush-only (stub bug: lazy b0, fixed, not re-run).
   Flush data (call 6, no arm): forward x-plane x loft edge t' -34.5 z 214 -> R0.75 (fails R1.5); t' -29 one >= R1.5; rear corner all >= R1.5.
 ## Next (in order)
-1. Owner signs Onshape in (browser at cad.onshape.com/signin). 2. Optional: 1 MCP run of the fixed stub46 (PROUD, POD ROUNDS).
+1. Owner signs Onshape in (browser at cad.onshape.com/signin). 2. Optional: 1 MCP run of fixed stub46.
 3. Push fs46 to SFS, settle SPS, fsVar gbgKitErr/gbgSkipped/gbgPod/gbgPodVol/gbgLowR. 4. Then the lane 46 brief steps 3-8.
 ## Open owner decisions: none new. Forward edge t' -34.5 R0.75 (stub) = report if the real build agrees (not exempt).
-## Deviations to record at build: nose 3.9 d', tell strip 4.0, flag lowered 2.0 (D-sp-017); 4 rear-corner edges R0.5-1 (D-sp-020).
+## Deviations to record at build: nose 3.9 d', tell strip 4.0, flag lowered 2.0; 4 rear-corner edges R0.5-1 (D-sp-020).
 ## Pitfalls
 - Stub: evaluate a query BEFORE copyOf, else later booleans hit the copy too. opBoolean INTERSECTION result is not tracked by input queries.
 - 'skin cutter minus frustum' -> NON_MANIFOLD (spandrel faces on the facet plane): add the pod, never spare it from the cutter.
