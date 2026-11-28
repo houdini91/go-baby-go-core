@@ -41,10 +41,10 @@ def parts(after, side='L', kitOn=True, pad=True, chair=False, pull=0.0, cut=None
         P = R
     return P
 
-def V(name, tgt, dirn, hh, W, H, **kw):
+def V(name, tgt, dirn, hh, W, H, up=(0, 0, 1), **kw):
     out = {}
     for after in (False, True):
-        img = render(parts(after, **kw), tgt, dirn, hh, W=W, H=H, label=('AFTER  ' if after else 'BEFORE  ') + name, sub=SUB[after])
+        img = render(parts(after, **kw), tgt, dirn, hh, W=W, H=H, up=up, label=('AFTER  ' if after else 'BEFORE  ') + name, sub=SUB[after])
         fn = os.path.join(OUTD, f'{name.split()[0]}_{"after" if after else "before"}.png'); img.save(fn); out[after] = img; print(fn)
     return out
 
@@ -59,13 +59,15 @@ def comp(name, imgs, shot, title):
     fn = os.path.join(OUTD, name); c.save(fn); print(fn)
 
 par = -Sdir([1, 0, 0])
+import glob
+REDO = os.environ.get('REDO')
 a = V('A parent view', S2W([26, -12, 248]), par, 64, 760, 1250)
 b = V('B top close-up', S2W([26, -15, 302]), par, 17.7, 1224, 792)
 c = V('C chair 3/4', [0, 70, 235], np.array([-0.45, 0.78, -0.45]), 175, 1200, 1000, side='both', pull=45.0, chair=True)
 d = V('D button close-up', S2W([18, -22, 244]), np.array([-1.0, 0, 0]), 26, 1200, 1000)
 e = V('E kit-off mouth', S2W([9, -14, 255]), Sdir([-0.55, 1, -0.35]), 70, 1200, 1000, kitOn=False)
 f = V('F front view along the push', S2W([8, -14, 258]), Sdir([0, 1, 0]), 72, 1000, 1200)
-g = V('G latch cut-away z 244', S2W([8, -14, 244]), np.array([0, 0, -1.0]), 40, 1200, 1000, cut=(S2W([0, 0, 244.5]), np.array([0, 0, 1.0])))
+g = V('G latch cut-away z 244', S2W([8, -14, 244]), np.array([0, 0, -1.0]), 40, 1200, 1000, up=tuple(Sdir([0, 1, 0])), cut=(S2W([0, 0, 244.5]), np.array([0, 0, 1.0])))
 SH = '/home/mikey/Pictures/Screenshots/'
 comp('A_compare.png', a, SH + 'Screenshot from 2026-11-28 20-17-44.png', 'Parent view: Onshape fs37d (owner) | before (ps1d) | after (lane 47 build)')
 comp('B_compare.png', b, SH + 'Screenshot from 2026-11-28 20-20-54.png', 'Top close-up: Onshape fs37d (owner) | before (ps1d) | after (lane 47 build)')

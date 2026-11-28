@@ -3105,12 +3105,13 @@ function PQt(d is number, z is number, dt is number) returns Vector
 }
 // static-pin holes: ONE revolve per pin = the Ø5.5 hole from inside the socket (entry edge rounded R1.5 by the pin-edge rounds
 // pass), teardrop roof, plus the DIN 7991 countersink on the outer face. Axis = pinAxis.
+// lane 47: the concentric-rim version (world-x view line, common R) made the WING X feature ERROR in the build (FS1 fs47d: wing
+// unmodified, socket missing; seen in the export, not in psStatus); reverted to the lane-46 pinHoles: audit #5 NOT done (deviation)
 function pinHoles(context is Context, id is Id, wing is Query, sx is number)
 {
     var tools = [];
     var info = "";
     var sfs = [];
-    var meas = [];   // lane 47 (#5): pass 1 measures both pins, pass 2 builds with ONE rim radius (both rings the same size)
     for (var i = 0; i < 2; i += 1)
     {
         const z = PIN_Z[i];
@@ -3149,28 +3150,9 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         c0 = c0 / 24;  gx = gx / (12 * SF_RO);  gy = gy / (12 * SF_RO);  // plane s = c0 + gx X + gy Y (X along up, Y along vv)
         const nf = normalize(ax - up * gx - vv * gy);
         if (c0 - land < 0.2) throw regenError("Side Pad Wing X: spot-face plane below the land at the pin z " ~ z);
-        // lane 47 (audit #5, owner 'outer ring off-centre'): the rim circle is centred where the VIEW line through the land centre
-        // (world x = the parent's view) meets the face plane, so land and rim are concentric seen from the parent side.
-        // Its radius holds the screw head's path (r PIN_HEAD_R + 0.3 along the axis, an ellipse 1 / cos(tilt) long in the face plane):
-        // R = max(SF_RO, offset + (PIN_HEAD_R + 0.3) / cos(tilt) + 0.2), the larger of the two pins for both.
-        const c2a = cw + ax * c0;  const lc = cw + ax * land;
-        const vx = vector(sx, 0, 0);                                         // the parent's view (world x; MCP C: nf is ~ the axis on the bulge, so the view is NOT nf)
-        const c2 = lc + vx * (dot(c2a - lc, nf) / dot(vx, nf));
-        const tilt = acos(min(1, abs(dot(ax, nf))));
-        const off = norm(c2 - c2a);
-        meas = append(meas, { "z" : z, "ax" : ax, "cw" : cw, "so" : so, "land" : land, "nf" : nf, "c2" : c2, "off" : off, "tilt" : tilt, "smin" : smin, "smax" : smax, "c0" : c0,
-                              "rneed" : max(SF_RO, off + (PIN_HEAD_R + 0.3) / cos(tilt) + 0.2) });
-    }
-    var RO = SF_RO;  for (var m in meas) RO = max(RO, m.rneed);
-    setVariable(context, "gbgPinRim", "rim R " ~ roundToPrecision(RO, 2) ~ " (offsets " ~ roundToPrecision(meas[0].off, 2) ~ " / " ~ roundToPrecision(meas[1].off, 2) ~ ", tilt " ~ r1(meas[0].tilt / degree) ~ " / " ~ r1(meas[1].tilt / degree) ~ " deg)");
-    for (var i = 0; i < 2; i += 1)
-    {
-        const m = meas[i];  const z = m.z;  const ax = m.ax;  const cw = m.cw;  const so = m.so;  const land = m.land;  const nf = m.nf;  const c2 = m.c2;
-        const smin = m.smin;  const smax = m.smax;  const c0 = m.c0;
-        const up = normalize(cross(ax, vector(0, 0, 1)));
         sfs = append(sfs, [cw, ax, land]);
-        const c3 = c2 + nf * SF_H3;
-        const pr = [[cw + ax * land, ax, SF_R], [c2, nf, RO], [c3, nf, RO + SF_H3]];
+        const c2 = cw + ax * c0;  const c3 = c2 + ax * (SF_H3 / dot(ax, nf));
+        const pr = [[cw + ax * land, ax, SF_R], [c2, nf, SF_RO], [c3, nf, SF_RO + SF_H3]];
         var prof = [];
         for (var j = 0; j < 3; j += 1)
         {
@@ -3181,7 +3163,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         }
         opLoft(context, id + ("sf" ~ i), { "profileSubqueries" : prof, "bodyType" : ToolBodyType.SOLID });
         for (var j = 0; j < 3; j += 1) opDeleteBodies(context, id + ("sf" ~ i ~ "d" ~ j), { "entities" : qCreatedBy(id + ("sf" ~ i ~ "p" ~ j), EntityType.BODY) });
-        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink; rim s " ~ r1(smin) ~ ".." ~ r1(smax) ~ "; face plane at r" ~ SF_RO ~ " s " ~ roundToPrecision(c0, 2) ~ " tilt " ~ r1(acos(dot(ax, nf)) / degree) ~ " deg, rim R" ~ roundToPrecision(RO, 2) ~ " off " ~ roundToPrecision(m.off, 2) ~ "); ";
+        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink; rim s " ~ r1(smin) ~ ".." ~ r1(smax) ~ "; face plane at r" ~ SF_RO ~ " s " ~ roundToPrecision(c0, 2) ~ " tilt " ~ r1(acos(dot(ax, nf)) / degree) ~ " deg); ";
         // countersink cone (from the land)
         const ca = cw + ax * (land - CSK_H);  const cb = cw + ax * (land + 0.5);
         fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : PIN_BR * millimeter, "topRadius" : (PIN_BR + CSK_H + 0.5) * millimeter });
@@ -3215,7 +3197,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         {
             const m = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter - cw;
             const a = dot(m, ax);  const r = norm(m - ax * a);
-            if (a > land + 0.15 && r > SF_R + 0.15 && r < RO + 8.0 && evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) rim = append(rim, e);
+            if (a > land + 0.15 && r > SF_R + 0.15 && r < SF_R + 8.0 && evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) rim = append(rim, e);
         }
         var rr = 0;
         for (var r0 in [2.0, 1.5])
