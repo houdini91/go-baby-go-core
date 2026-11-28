@@ -7,3 +7,4 @@ lane 47 start 20:53 base ca8cb69 FS git fs46, FS1 fs37d, PS1 mv 9a607e8a; task D
 21:21 button + S3 hold coded (git 6013925); paper fit margin +0.29/+0.30 (COL_D3B_IN 0.05 costs 0.05); stub D 70 KB composed
 21:26 SIGNED IN (waiter fired; sessioninfo 200). MCP D (1 call): LOFT_INVALID (rect -38.5 -> hold -33); fix = 2 blend stations (-37 s0.45, -35 s0.8), -38.5 dropped. Scratch push fs47a -> SFS + repointAll SPS + settle (bg push_a)
 21:31 scratch push_a: pushed (330 KB, specs 2), repointed, settle ok 65 s, SPS 10 parts; gbgKitErr = collar spline loft LOFT_INVALID (9 stations). Wing X built (no error). Diagnose in MCP (variants).
+21:34 MCP E (variants): any rect->6-corner transition = LOFT_INVALID; MCP F: all-6-corner stations loft OK LO+HI (vol 93.1k). git e04fca2. Scratch push fs47b (bg push_b)

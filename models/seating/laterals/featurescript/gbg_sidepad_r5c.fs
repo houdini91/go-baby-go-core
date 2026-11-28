@@ -1830,7 +1830,7 @@ const COL_W = 4.5;  const COL_T0 = T_FRONT - 9.0;               // collar: plug 
 const COL_N = 96;
 const COL_OUT = [[-6.7, 204.5, 2.5], [14.9, 204.5, 4.0], [26.5, 212.5, 2.0], [26.5, 306.7, 2.0], [8.3, 333.6, 3.0], [-7.05, 328.8, 3.0]];
 const COL_OUT_T = [-13.0];   // lane 47 MCP A: two equal stations (-14 / -12.5) met the rear face at 54 deg (seam R1.5 failed): ONE station 1.2 behind the seam with the loft's end tangent along t' (COL_END_MAG), so the side runs into the seam parallel to the wing's sides
-const COL_END_MAG = 1.0;
+const COL_END_MAG = 1.0;  const COL_START_MAG = 0.5;   // lane 47 (fs47b): the nose cap met the flaring sides at 46-62 deg (no round): the loft now starts along +t'
 // lane 47 (S3 + lead): the collar's child half holds the wing outline straight forward from the seam to COL_EXT_T (one parameter),
 // child face on the D3b tip-tangent plane d' = COL_D3B[0] + COL_D3B[1] z (+ COL_D3B_IN inside it), tapering to the seam outline
 // (COL_OUT, child d' ~ -6.06 - 0.00305 z) over the last stations; in front of COL_EXT_T the loft blends into the nose / arm.
@@ -2044,7 +2044,7 @@ const STROKE = 8.9;  const REL = 8.3;                            // button / bol
 // range (= the bolt foot, z 230.5..257.5): the bar under the cap is cut to the stadium, the tip block lives in the bolt channel.
 const BTN_T = [-28.063, -16.146];  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.45;   // lane 47 (D-sp-021, S/S2): the 15 x 32 oval projected along d' (t' 11.9 x z 32), gap 0.45
 const STAD = [-22.1045, 244.0, 5.9585, 20.083];   // lane 47: oval t' centre, z centre, end radius, straight length (z 228..260)
-const DISH = [1.2, 11.0, 26.0];   // lane 47 (S2 d): concave dish, deepest 1.2 at the oval centre, no tilt (axis = the skin normal, world x); chords on the face: across (y), along z
+const DISH = [1.2, 9.0, 26.0];   // fs47b: chord 11 left 2 mm to the rim: the cap's rear wedge (53 deg) took only R1 -> 9 (3 mm)   // lane 47 (S2 d): concave dish, deepest 1.2 at the oval centre, no tilt (axis = the skin normal, world x); chords on the face: across (y), along z
 // lane 47 (S2 + S3 + lead 2026-11-28): TWO button springs (the one Lee type) at t' BSP_T, z BSP_Z, installed BSP_INST (lead: 14.3); carrier
 // seat = the child face (D3b plane line) + 1.2; the button carries their tops in a LUG (t' LUG_T, bore r BSP_BORE, roof LUG_ROOF 1.0
 // (lead), wall LUG_WALL) that runs forward of the oval under the collar skin (gap LUG_GAP); front floor WELL_FLOOR_F under t' < RIB2[0];
@@ -2685,7 +2685,7 @@ function colBlendC(s is number, c is array) returns array
 }
 // lane 47 (MCP E: a 4-corner rect nose lofted into the 6-corner outline gave LOFT_INVALID): the nose stations are the hold outline
 // scaled to the old nose rects' size about their centres (same corners at every station: [t, s, d centre, z centre] per LO / HI)
-const COL_NOSE_LO = [[-42.4, 0.18, 1.95, 234.8], [-41.0, 0.26, 1.31, 231.1]];   // child side / z span = the old nose rects (d' 0.3 / -0.9, z 229..253 / 224..258)
+const COL_NOSE_LO = [[-42.4, 0.18, 0.36, 234.8], [-41.0, 0.26, 1.31, 231.1]];   // child side / z span = the old nose rects (d' 0.3 / -0.9, z 229..253 / 224..258); scratch fs47b: the LO nose cap (d' 0.3..2.9 after the skin cut) was too narrow for its rounds (7 sharp): child side -> d' -1.0 (cap 3.9)
 const COL_NOSE_HI = [[-42.4, 0.22, 0.24, 233.1], [-41.0, 0.26, 1.31, 231.1]];   // HI nose: d' -1.4, z 227..255
 // lane 47 (S3): the hold outline = COL_OUT with its child side on the D3b plane line (+ COL_D3B_IN)
 function colHold() returns array
@@ -2760,7 +2760,7 @@ function colLoft(context is Context, id is Id, st is array)
         skSolve(sk);
         profs = append(profs, qSketchRegion(id + ("s" ~ i)));  sks = append(sks, qCreatedBy(id + ("s" ~ i), EntityType.BODY));
     }
-    const di = [{ "profileIndex" : size(st) - 1, "vector" : dirT(), "magnitude" : COL_END_MAG, "tangentToPlane" : false }];
+    const di = [{ "profileIndex" : 0, "vector" : dirT(), "magnitude" : COL_START_MAG, "tangentToPlane" : false }, { "profileIndex" : size(st) - 1, "vector" : dirT(), "magnitude" : COL_END_MAG, "tangentToPlane" : false }];
     try { opLoft(context, id + "loft", { "profileSubqueries" : profs, "bodyType" : ToolBodyType.SOLID, "derivativeInfo" : di }); }
     catch (e) { throw regenError("collar: the spline loft failed (" ~ size(st) ~ " stations): " ~ toString(e)); }
     opDeleteBodies(context, id + "dsk", { "entities" : qUnion(sks) });
