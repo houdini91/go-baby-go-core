@@ -629,3 +629,23 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 Deviations: groove only top + bottom (parent side = button facet = plug face; design call); button prints on its -t' face
 (~1.8 mm of > 45 deg arc at the stadium ends); tell strip shortened to 5.2 mm; bulge rear fade 25 (ID asked >= 30); BTN_CLR 0.25
 (ID 0.35); flag window NOT moved (the R4.5 roll clears it, skin >= 2.1).
+
+### Lane 47 status (2026-11-28/29): D-sp-021 / D-sp-022 fix set built (fs47g), S2 + S3 button, scratch first, FS1 integration
+Built in git (laterals-r5c-x, local only) and in Onshape FS1 (fs47g): see cad/l47/progress.txt for every step and number.
+- Collar: ONE closed-spline loft (6-corner stations) to the wing's leading-face outline (#1 #2 #8), seam 0.40 two-level (SEAM_T -14.3 / -13.8), no facet / no pod (#7, D-sp-020 exception removed), seam edge R1.5 (both sides R1.5: even soft V), child half held on the D3b plane line to t' -33 (S3, COL_EXT_T).
+- Button (S2 + S3 + lead): 15 x 32 oval flush in the skin, gap 0.45, 1.2 mm centred dish (chord 9 x 26), 2 Lee CI 012EG 13 M at t' -28 z 236/252 installed 14.3 (lead), lug roof 1.0 (lead), front floor d' -2.0, rib t' -21 + fin, notch, web slots roofed (#4), bolt spring 16.5. Tell flag removed (#6 #21): the orange strip in the well is the tell.
+- Forces on the built constants (forces.py + concepts/S2 spec, cad/l47/forces/): TH 0 / 17.5 / 37.3 PASS (worst mu.2 11.79, mu.3 14.63, centre min 8.14, return 3.97, re-latch 1.675, solid 1.39); spring rate x0.98 (TH 17.5) min 7.98 FAIL, x1.02 (TH 37.3) 12.03 FAIL: **marginal; weigh 2 stock springs: 1.84 N (188 g) each at 14.3 mm** (0.061 x (44.45 - 14.3); Lee +-10 % = 1.66..2.02). Controls red.
+- Fit (paper, from the FS constants): skin over the lug front 1.80 / 1.79 (rule 1.5: +0.30 / +0.29), seat skin 1.2 to the D3b line.
+
+Deviations / named exceptions (lane 47):
+| item | what | why |
+|---|---|---|
+| #5 pin rings | NOT changed (lane 46 spot-face) | the concentric-rim version put the wing X feature in ERROR in the build; reverted |
+| #9 mouth lip | NOT changed (LIP_RS 3.0..1.5 as fs37d) | LIP_RS [1.5] put the wing X feature in ERROR in the build; reverted. Kit-on the collar covers the lip ring |
+| oval rear rim (named exception, lead) | well rim along the oval's rear long edge (t' -15.7, z ~238-250, 20 mm): largest even radius of RIM_REAR_RS (measured: see below) | the strip to the seam is 1.9 mm on the face; the seam's R1.5 wedge (52.6 deg) uses 3.0 (S4 1: no oval move passes the forces) |
+| nose cap | 7 convex edges at t' -42.4 (d' -1..2.9, z 229-251) without R1.5 | 3 lane attempts + S4's buried-nose stations (MCP J/K: every variant LOFT_INVALID): S4 lane to re-prove |
+| #11 arm / collar crease | LO arm-root concave edge (d' -6.2, t' -23.1, z 205.1, L 115, 115 deg) takes no round (R0) | R6..1.5 tried; child-bottom corner R6 (MCP L) no change |
+| collar child face at the seam | the hold sits on the D3b tip-tangent plane (0.05 inside), ~0.5 outside the wing face's child EDGE at the seam (-6.8) before tapering to it at t' -13 | spring seat skin needs the plane line (S3) |
+| collar bottom | outline clipped at z 204.5 (as the approved mock-up) | the wing face continues below to the leg |
+| #19 bulge crease | not changed | G2 ss5 fade by construction; the line is the bulge end (tangent edge display) |
+| #20 bolt-pocket slots kit-off | not changed | optional |
