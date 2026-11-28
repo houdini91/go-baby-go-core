@@ -2044,7 +2044,11 @@ const STROKE = 8.9;  const REL = 8.3;                            // button / bol
 // range (= the bolt foot, z 230.5..257.5): the bar under the cap is cut to the stadium, the tip block lives in the bolt channel.
 const BTN_T = [-28.063, -16.146];  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.45;   // lane 47 (D-sp-021, S/S2): the 15 x 32 oval projected along d' (t' 11.9 x z 32), gap 0.45
 const STAD = [-22.1045, 244.0, 5.9585, 20.083];   // lane 47: oval t' centre, z centre, end radius, straight length (z 228..260)
-const DISH = [1.2, 9.0, 26.0];   // fs47b: chord 11 left 2 mm to the rim: the cap's rear wedge (53 deg) took only R1 -> 9 (3 mm)   // lane 47 (S2 d): concave dish, deepest 1.2 at the oval centre, no tilt (axis = the skin normal, world x); chords on the face: across (y), along z
+const DISH = [1.2, 9.0, 26.0];
+// lane 47 (lead decision, NAMED EXCEPTION 'oval rear rim', like the D-sp-020 corners): the well rim along the oval's rear long edge
+// (t' -15.7, z ~238-250, 20 mm) sits 1.9 mm (on the face) from the seam whose R1.5 wedge uses 3.0: it takes the largest of RIM_REAR_RS
+// that fits along its whole length (S4 1: no oval move passes the force rules). Measured in the build: see gbgLowR / ACCEPTANCE.
+const RIM_REAR_RS = [1.5, 1.0, 0.75, 0.5];   // fs47b: chord 11 left 2 mm to the rim: the cap's rear wedge (53 deg) took only R1 -> 9 (3 mm)   // lane 47 (S2 d): concave dish, deepest 1.2 at the oval centre, no tilt (axis = the skin normal, world x); chords on the face: across (y), along z
 // lane 47 (S2 + S3 + lead 2026-11-28): TWO button springs (the one Lee type) at t' BSP_T, z BSP_Z, installed BSP_INST (lead: 14.3); carrier
 // seat = the child face (D3b plane line) + 1.2; the button carries their tops in a LUG (t' LUG_T, bore r BSP_BORE, roof LUG_ROOF 1.0
 // (lead), wall LUG_WALL) that runs forward of the oval under the collar skin (gap LUG_GAP); front floor WELL_FLOOR_F under t' < RIB2[0];
@@ -2467,7 +2471,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
             var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral (opening-rim pass 2)" ~ " " ~ toString(err), e); }
             if (a < 0 || a >= 10) rim2 = append(rim2, e);
         }
-        if (size(rim2) > 0) roundEdgesR(context, id + "rim2", rim2, "button opening rim pass 2", 1, [1.5, 1.0, 0.5]);
+        if (size(rim2) > 0) roundEdgesR(context, id + "rim2", rim2, "button opening rim pass 2", 1, RIM_REAR_RS);
         stage(context, "latch: opening rim pass 2: " ~ size(rim2) ~ " edges");
     }
     // lane 36: the flag channel + head cavity + window, cut AFTER both opening-rim passes. Cut before them (lanes 33-35), the rim
