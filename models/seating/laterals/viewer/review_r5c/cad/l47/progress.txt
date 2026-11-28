@@ -4,3 +4,6 @@ lane 47 start 20:53 base ca8cb69 FS git fs46, FS1 fs37d, PS1 mv 9a607e8a; task D
 21:09 MCP A (1 call): loft OK both cases, seam levels -14.7/-14.2 exact, x max 161.4, 1 solid. FAIL: LO seam edge R1.5 on 5/10 (side meets rear face at 54 deg: flare not tangent), HI nose 3 sliver edges (arm root R4). Fix: one outline station -13 + end tangent along t'; HI root R2.5 list
 21:13 MCP B: LO-S + HI-L clean: seam R1.5 both, 0 sharp left, rear t' -14.7/-14.2, extents at t'-15.5 child -6.2 parent 22.8 top 327; LO arm root R3 (R6 tried), HI R2.5. Committed 1a352e4
 21:14 MCP C: pin flare loft LOFT_INVALID on a stand-in whose face is 37 deg to the axis (wrong stand-in AND wrong view: on the real bulge nf ~ axis, the parent view is world x). Fix: rim centre on the world-x view line; stand-in face normal ~ axis
+21:21 button + S3 hold coded (git 6013925); paper fit margin +0.29/+0.30 (COL_D3B_IN 0.05 costs 0.05); stub D 70 KB composed
+21:26 SIGNED IN (waiter fired; sessioninfo 200). MCP D (1 call): LOFT_INVALID (rect -38.5 -> hold -33); fix = 2 blend stations (-37 s0.45, -35 s0.8), -38.5 dropped. Scratch push fs47a -> SFS + repointAll SPS + settle (bg push_a)
+21:31 scratch push_a: pushed (330 KB, specs 2), repointed, settle ok 65 s, SPS 10 parts; gbgKitErr = collar spline loft LOFT_INVALID (9 stations). Wing X built (no error). Diagnose in MCP (variants).

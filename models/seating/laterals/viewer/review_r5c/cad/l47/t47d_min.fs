@@ -401,7 +401,12 @@ export function guardFail(context is Context, what is string, e)
     var nf = "?";  try silent { nf = size(evaluateQuery(context, qAdjacent(e, AdjacencyType.EDGE, EntityType.FACE))); }
     warn(context, "GUARD " ~ what ~ ": edge evaluation failed at " ~ at ~ " (L " ~ l ~ ", " ~ nf ~ " faces)");
 }
-export function webRoof() returns number { const q0 = QS(0, BTN_T[1] + BTN_CLR, 244.0);  export const q1 = QS(1, BTN_T[1] + BTN_CLR, 244.0);  return (SKIN_X - q0[0]) / (q1[0] - q0[0]) - WEB_ROOF; }
+export function webRoof() returns number
+{
+    const q0 = QS(0, BTN_T[1] + BTN_CLR, 244.0);
+    const q1 = QS(1, BTN_T[1] + BTN_CLR, 244.0);
+    return (SKIN_X - q0[0]) / (q1[0] - q0[0]) - WEB_ROOF;
+}
 export function chFloor(t is number) returns number { return max(CH_FLOOR, XD[0] + XCLR + 0.11 * (t + 1.0) + CH_SKIN); }
 export function chT(d is number) returns number { return (d - CH_SKIN - XD[0] - XCLR) / 0.11 - 1.0; }
 export function latchX(context is Context, id is Id, body is Query) returns map

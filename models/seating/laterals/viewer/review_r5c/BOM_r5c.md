@@ -2,6 +2,14 @@
 
 Source: Part Studio 1 (branch sidepads-r5c-x, mv 75521f19e72d9b44f80b79d5, lane 28: Concept A straight push; the turn mechanism's release shaft / arm / rear key plug / catch / 3 springs are gone) part names = the part numbers below; the 8 carriers
 
+**Lane 47 status (2026-11-28, D-sp-021 / D-sp-022, fs47):** part-list changes:
+- **Tell flag GBG-SP-TF-r5c: REMOVED** (#6 / #21). The orange tell strip in the button well is the only tell.
+- **Springs: 3 per carrier** (was 2): 1 bolt + **2 button springs** side by side (S2: the same Lee CI 012EG 13 M, still ONE type). Button springs installed at **14.3** (lead decision), bolt spring at **16.5** (was 19.4). Full kit 24 + coupon.
+- **Button GBG-SP-BT-r5c:** one 15 x 32 oval flush in the parent skin (no pod, no rim, no pocket), a 1.2 mm centred dish, 2 spring lugs under the collar skin, a fin that bears on a fixed rib. **Print colour: a contrasting PETG, default charcoal (orange is reserved for the tell; owner may pick another)** (#14). It is no longer the chair colour.
+- **Carrier GBG-SP-AR-*:** the collar now runs flush to the wing (seam 0.40), its child half carries the wing outline forward to t' -33 (S3); no pod / facet.
+- **Wing GBG-SP-WG-*:** mouth lip one constant R1.5; pin spot-face rings centred as seen from the parent side (bigger outer ring, see ACCEPTANCE lane 47).
+- **Weigh the springs before assembly:** 2 stock springs squeezed to 14.3 mm should each read **1.84 N (188 g)** on a kitchen scale (0.061 N/mm x (44.45 - 14.3) = 1.839 N nominal; Lee +-10 % = 1.66..2.02 N). The button force window is marginal (S2: passes only within -1.5 / +2 % of the catalogue rate): pick the 2 closest to nominal.
+
 **Lane 32 status (2026-11-26):** the spring is now a STOCK part (Lee CI 012EG 13 M); static pins moved to t' +5 (plug strength); the bolt's top is the up-stop; the cap plate is gone; tell strip snaps in; coupon / spring counts updated. Part list otherwise unchanged.
 
 **Lane 30 status (2026-11-25):** no part-list change. Part Studio 1 mv 3dc8959bbd673230b5a2eb37 (FS1 mv e400c59ceabb771eb81f6801);

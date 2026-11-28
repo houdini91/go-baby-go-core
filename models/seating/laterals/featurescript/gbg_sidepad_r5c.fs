@@ -1834,6 +1834,7 @@ const COL_END_MAG = 1.0;
 // lane 47 (S3 + lead): the collar's child half holds the wing outline straight forward from the seam to COL_EXT_T (one parameter),
 // child face on the D3b tip-tangent plane d' = COL_D3B[0] + COL_D3B[1] z (+ COL_D3B_IN inside it), tapering to the seam outline
 // (COL_OUT, child d' ~ -6.06 - 0.00305 z) over the last stations; in front of COL_EXT_T the loft blends into the nose / arm.
+const COL_BLEND = [[-37.0, 0.45], [-35.0, 0.8]];  const COL_BLEND_C = [5.0, 245.0];   // MCP D: rect -38.5 -> hold -33 gave LOFT_INVALID: 2 blend stations = the hold outline scaled s about COL_BLEND_C (the -38.5 rect dropped)
 const COL_EXT_T = -33.0;  const COL_HOLD_TS = [-33.0, -28.0, -23.0, -18.0];  const COL_D3B = [-6.53, -0.00323];  const COL_D3B_IN = 0.05;
 const COL_Z1 = 340.0;                                          // lane 47: the collar-round boxes reach the outline's top (z 333.6)
 // lane 47 (D-sp-021: NECK 5.5 -> SEAM): the collar's rear face copies the wing's leading face (two levels, ps1d: t' SEAM_T[0] for
@@ -2326,7 +2327,12 @@ function isCrease(context is Context, e is Query) returns boolean
     return r;
 }
 // lane 47: the web-slot roof d' under the skin between the oval and the seam (skin at the oval's rear end minus WEB_ROOF)
-function webRoof() returns number { const q0 = QS(0, BTN_T[1] + BTN_CLR, 244.0);  const q1 = QS(1, BTN_T[1] + BTN_CLR, 244.0);  return (SKIN_X - q0[0]) / (q1[0] - q0[0]) - WEB_ROOF; }
+function webRoof() returns number
+{
+    const q0 = QS(0, BTN_T[1] + BTN_CLR, 244.0);
+    const q1 = QS(1, BTN_T[1] + BTN_CLR, 244.0);
+    return (SKIN_X - q0[0]) / (q1[0] - q0[0]) - WEB_ROOF;
+}
 function chFloor(t is number) returns number { return max(CH_FLOOR, XD[0] + XCLR + 0.11 * (t + 1.0) + CH_SKIN); }
 function chT(d is number) returns number { return (d - CH_SKIN - XD[0] - XCLR) / 0.11 - 1.0; }    // t' where chFloor reaches d
 // lane 27: the latch of lane 26 (two-part direct press, l26/final.py), cut into the carrier `body` (sheared, after its rounds) and
@@ -2669,6 +2675,18 @@ function rectCorners(d0 is number, d1 is number, z0 is number, z1 is number, r i
     const rr = min(r, min(d1 - d0, z1 - z0) / 2 - 0.05);
     return [[d0, z0, rr], [d1, z0, rr], [d1, z1, rr], [d0, z1, rr]];
 }
+// lane 47: a blend station = the hold outline scaled s about COL_BLEND_C (corner radii scaled, >= 1.5)
+function colBlend(s is number) returns array { return colBlendC(s, COL_BLEND_C); }
+function colBlendC(s is number, c is array) returns array
+{
+    var k = [];
+    for (var p in colHold()) k = append(k, [c[0] + (p[0] - c[0]) * s, c[1] + (p[1] - c[1]) * s, max(1.5, p[2] * s)]);
+    return k;
+}
+// lane 47 (MCP E: a 4-corner rect nose lofted into the 6-corner outline gave LOFT_INVALID): the nose stations are the hold outline
+// scaled to the old nose rects' size about their centres (same corners at every station: [t, s, d centre, z centre] per LO / HI)
+const COL_NOSE_LO = [[-42.4, 0.18, 1.95, 234.8], [-41.0, 0.26, 1.31, 231.1]];   // child side / z span = the old nose rects (d' 0.3 / -0.9, z 229..253 / 224..258)
+const COL_NOSE_HI = [[-42.4, 0.22, 0.24, 233.1], [-41.0, 0.26, 1.31, 231.1]];   // HI nose: d' -1.4, z 227..255
 // lane 47 (S3): the hold outline = COL_OUT with its child side on the D3b plane line (+ COL_D3B_IN)
 function colHold() returns array
 {
@@ -2820,20 +2838,11 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // >= 0.25 gap to the wing's front, no boolean with the wing). The parent side is trimmed by the |x| = KIT_XMAX plane
     // (ONE flat face carried forward); the button sits flush in it.
     stage(context, "carrier: collar loft");
-    const fx = function(t) { return (SKIN_X - Q(0, t, 0)[0]) / dirD()[0]; };   // lane 39: the skin plane (was KIT_XMAX)        // d' of the trim plane at t' (z-free in Q)
-    // lane 14 (D1): HI carriers: nose section d' 4.2 -> 2.5, z 229..253 -> 227..255, R 2.0 -> 2.5, so the rising arm leaves through
-    // the cap's flat middle (the old rounded corner left a near-tangent sliver no R1.5 round could take); LO keeps the old nose
-    const nose = zs < 0 ? [2.5, 227.0, 255.0, 2.5] : [4.2, 229.0, 253.0, 2.0];
-    // lane 39: the skin plane lies NOSE_DD (3.9) lower in d' than the old 164.5 face. Lane 38: the nose sections move INWARD with it
-    // (scratch fs39b moved them 5 mm rearward instead: knife edges 160-163 deg at the nose cap, no R1.5; the front t' is kept now):
-    // sections 0 / 1 shift by NOSE_DD in d' (both bounds: the fs37d nose cross-section, 3.9 nearer the child side), section 2 by half
-    const NOSE_DD = (KIT_XMAX - SKIN_X) / dirD()[0];
-    var cl = [[-42.4, nose[0] - NOSE_DD, fx(-42.4) + 3.0, nose[1], nose[2], nose[3]], [-41.0, 3.0 - NOSE_DD, fx(-41.0) + 3.0, 224.0, 258.0, 3.0], [-38.5, 2.5 - NOSE_DD / 2, fx(-38.5) + 3.0, 218.0, 266.0, 5.0],
-                [-33.0, 2.5, fx(-33.0) + 3.0, 213.0, 273.0, 7.0], [-27.0, 2.5, fx(-27.0) + 3.0, 209.0, 288.0, 9.0],
-                [COL_T0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0]];
+    // lane 47: the old rounded-rect stations (nose, -38.5, -33, -27, COL_T0; lanes 14 / 38 / 39) are replaced by the 6-corner stations below
     // lane 47: the collar = ONE closed-spline loft (colLoft): the front stations above (rounded rects as before), then the wing outline
     var cs = [];
-    for (var c in cl) if (c[0] < COL_EXT_T - 0.5) cs = append(cs, { "t" : c[0], "cs" : rectCorners(c[1], c[2], c[3], c[4], c[5]) });   // lane 47: the nose stations in front of the hold
+    for (var nz in (zs < 0 ? COL_NOSE_HI : COL_NOSE_LO)) cs = append(cs, { "t" : nz[0], "cs" : colBlendC(nz[1], [nz[2], nz[3]]) });   // lane 47: the nose stations (MCP E)
+    for (var b in COL_BLEND) cs = append(cs, { "t" : b[0], "cs" : colBlend(b[1]) });
     for (var t in COL_HOLD_TS) cs = append(cs, { "t" : t, "cs" : colHold() });
     for (var t in COL_OUT_T) cs = append(cs, { "t" : t, "cs" : COL_OUT });
     colLoft(context, id + "col", cs);

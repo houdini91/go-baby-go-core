@@ -6,6 +6,13 @@ block: Concept A straight push, metres). The 8 carriers come from the two carrie
 (8 carriers), `.../stl/coupon/`, `.../stl/caps/` (2 pin caps). They are in **chair coordinates**: turn each part to the
 orientation below in the slicer. Overhang audit: `cad/l29/print_audit.py` (logs per lane in cad/l3x/).
 
+## Lane 47 changes (D-sp-021 / D-sp-022)
+- **Fit pads with the child out of the seat.** The collar now closes flush onto the wing (a 0.4 mm seam), so the last millimetres of the push close a gap a finger could be in. That is an adult fitting step only (D-sp-021): push the pad home with the seat empty, then seat the child.
+- **No tell flag** (TF part removed). The orange tell strip in the button well is the only tell: orange visible next to the oval = not latched.
+- **Button (BT):** one 15 x 32 oval with a 1.2 mm dish, 2 spring lugs at its front end and a fin under the cap. Print it in a **contrasting colour (default charcoal)**, front (-t') face down as before; check the lugs need no support in the slicer (UNDETERMINED until the print audit of the lane 47 export).
+- **Springs:** 3 per carrier (1 bolt + 2 button), all Lee CI 012EG 13 M. Weigh the 2 button springs first: 1.84 N (188 g) each at 14.3 mm. Drop each into its seat bore (over the guide pin) before the button goes in.
+- **Spring fixture stop sleeves:** L 16.5 (bolt) and L 14.3 (button), was 19.4 / 14.5.
+
 **Print the coupon first** (ROUND5_PLAN 5c.17 and the coupon tests below): it sets the clearances, the press force and the click.
 
 | Part | Orientation | Supports | Notes |
