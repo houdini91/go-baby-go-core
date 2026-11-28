@@ -759,7 +759,7 @@ function sockHW(t is number) returns number { return XA + XCLR - WEDGE * ss5((t 
 // wing's front face t' measured at that point (ray). lipG is a circle R LIP_R that crosses the front face at LIP_ANG to the
 // face's plane and runs on straight in front of it, so the lip has no edge to fillet (the crossing angle is measured after).
 const LIP_N = 48;  const LIP_ANG = 5.0;  const LIP_TILT = 3.5;   // lip radius per point: the largest of LIP_RS whose crossing sits where the face tilts <= LIP_TILT deg
-const LIP_RS = [1.5];   // lane 47 (#9): one constant R1.5 lip all round (was [3.0, 2.5, 2.0, 1.5])  const LIP_PIN_R = 2.0;
+const LIP_RS = [3.0, 2.5, 2.0, 1.5];   // lane 47: [1.5] (#9, one constant lip) put the WING X feature in ERROR (scratch fs47e, pinHoles already reverted): back to the fs37d list; #9 = deviation  const LIP_PIN_R = 2.0;
 function lipG(u is number, R is number) returns number
 {
     const us = R * cos(LIP_ANG * degree);
