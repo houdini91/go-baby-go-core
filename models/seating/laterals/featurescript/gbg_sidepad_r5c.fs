@@ -1830,7 +1830,7 @@ const COL_W = 4.5;  const COL_T0 = T_FRONT - 9.0;               // collar: plug 
 const COL_N = 96;
 const COL_OUT = [[-6.7, 204.5, 2.5], [14.9, 204.5, 4.0], [26.5, 212.5, 2.0], [26.5, 306.7, 2.0], [8.3, 333.6, 3.0], [-7.05, 328.8, 3.0]];
 const COL_OUT_T = [-13.0];   // lane 47 MCP A: two equal stations (-14 / -12.5) met the rear face at 54 deg (seam R1.5 failed): ONE station 1.2 behind the seam with the loft's end tangent along t' (COL_END_MAG), so the side runs into the seam parallel to the wing's sides
-const COL_END_MAG = 1.0;  const COL_START_MAG = 0.5;   // lane 47 (fs47b): the nose cap met the flaring sides at 46-62 deg (no round): the loft now starts along +t'
+const COL_END_MAG = 1.0;  const COL_START_MAG = 0.0;   // lane 47: fs47c tried a start tangent 0.5 along +t' (nose cap edges then took R1.5) but the long skin x roof edge (t' -42..-14, z ~306) fell from R1.5 to R0.5: OFF (0 = no start condition)
 // lane 47 (S3 + lead): the collar's child half holds the wing outline straight forward from the seam to COL_EXT_T (one parameter),
 // child face on the D3b tip-tangent plane d' = COL_D3B[0] + COL_D3B[1] z (+ COL_D3B_IN inside it), tapering to the seam outline
 // (COL_OUT, child d' ~ -6.06 - 0.00305 z) over the last stations; in front of COL_EXT_T the loft blends into the nose / arm.
@@ -2760,7 +2760,8 @@ function colLoft(context is Context, id is Id, st is array)
         skSolve(sk);
         profs = append(profs, qSketchRegion(id + ("s" ~ i)));  sks = append(sks, qCreatedBy(id + ("s" ~ i), EntityType.BODY));
     }
-    const di = [{ "profileIndex" : 0, "vector" : dirT(), "magnitude" : COL_START_MAG, "tangentToPlane" : false }, { "profileIndex" : size(st) - 1, "vector" : dirT(), "magnitude" : COL_END_MAG, "tangentToPlane" : false }];
+    var di = [{ "profileIndex" : size(st) - 1, "vector" : dirT(), "magnitude" : COL_END_MAG, "tangentToPlane" : false }];
+    if (COL_START_MAG > 0) di = append(di, { "profileIndex" : 0, "vector" : dirT(), "magnitude" : COL_START_MAG, "tangentToPlane" : false });
     try { opLoft(context, id + "loft", { "profileSubqueries" : profs, "bodyType" : ToolBodyType.SOLID, "derivativeInfo" : di }); }
     catch (e) { throw regenError("collar: the spline loft failed (" ~ size(st) ~ " stations): " ~ toString(e)); }
     opDeleteBodies(context, id + "dsk", { "entities" : qUnion(sks) });
