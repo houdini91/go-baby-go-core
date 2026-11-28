@@ -1,0 +1,4 @@
+lane 47 start 20:53 base ca8cb69 FS git fs46, FS1 fs37d, PS1 mv 9a607e8a; task D-sp-021/022 full fix set
+20:53 NEEDS SIGN-IN (Chrome tab on cad.onshape.com/signin). Browser steps wait; background waiter l47/signin_wait.sh checks every 2 min. MCP remaining 1493 at start.
+21:05 FS edits (git, uncommitted): collar spline loft to wing outline + COL_CHILD param, SEAM prism 0.40 two-level, no facet/pod, seam edge R1.5, LIP_RS [1.5], TF_ON false, pin rims concentric (2-pass, common R), ARM_ROOT_RS R6.. ; gate 6 S2 button misfit reported (l47/fitS2.py); stub A composed 47 KB
+21:09 MCP A (1 call): loft OK both cases, seam levels -14.7/-14.2 exact, x max 161.4, 1 solid. FAIL: LO seam edge R1.5 on 5/10 (side meets rear face at 54 deg: flare not tangent), HI nose 3 sliver edges (arm root R4). Fix: one outline station -13 + end tangent along t'; HI root R2.5 list

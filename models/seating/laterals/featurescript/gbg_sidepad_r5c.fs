@@ -50,7 +50,7 @@ const SOCK_T0 = -30.0;  const ROOF_T0 = 6.0;  const ROOF_RAMP = 3.0;  const ROOF
 const PIN_L = 22.0;                                             // Ø2 tenon pins (lane 8: 29 -> 22; at 16 into the curved LONG/LOW arm the lower inboard pin broke out of the arm side at x_e + 12.7)
 // ---------------- arm (v1.1 path) ----------------
 const TAPER_T = -14.0;  const DC = 9.4;  const YEND = 35.0;  const ARM_HOLD = 8.0;   // lane 17: LOW arms run level for 8 mm before the drop (arm-rest clearance)
-const ARM_W = 22.0;  const ARM_H = 31.0;  const ARM_H_END = 30.0;  const ARM_R = 10.5;  const GROW = 3.0;  const ROOT_R = 2.5;   // arm root round (the 22 x 31 arm leaves 2.5 of nose face on the long arm)
+const ARM_W = 22.0;  const ARM_H = 31.0;  const ARM_H_END = 30.0;  const ARM_R = 10.5;  const GROW = 3.0;  const ROOT_R = 2.5;  const ARM_ROOT_RS = [6.0, 5.0, 4.0, 3.0, 2.5, 2.0, 1.5];   // lane 47 (#11): LO carriers (the arm leaves the collar bottom): the largest blend that works, R6 first; HI keeps ROOT_R (MCP A: R4+ left 3 sliver edges on the small nose cap)   // arm root round (the 22 x 31 arm leaves 2.5 of nose face on the long arm)
 const YAX = YEND + GROW;
 const DROPS = [22.0, 44.0];
 // ---------------- joint ----------------
@@ -759,7 +759,7 @@ function sockHW(t is number) returns number { return XA + XCLR - WEDGE * ss5((t 
 // wing's front face t' measured at that point (ray). lipG is a circle R LIP_R that crosses the front face at LIP_ANG to the
 // face's plane and runs on straight in front of it, so the lip has no edge to fillet (the crossing angle is measured after).
 const LIP_N = 48;  const LIP_ANG = 5.0;  const LIP_TILT = 3.5;   // lip radius per point: the largest of LIP_RS whose crossing sits where the face tilts <= LIP_TILT deg
-const LIP_RS = [3.0, 2.5, 2.0, 1.5];  const LIP_PIN_R = 2.0;
+const LIP_RS = [1.5];   // lane 47 (#9): one constant R1.5 lip all round (was [3.0, 2.5, 2.0, 1.5])  const LIP_PIN_R = 2.0;
 function lipG(u is number, R is number) returns number
 {
     const us = R * cos(LIP_ANG * degree);
@@ -1821,6 +1821,26 @@ const PLUG_T0 = T_FRONT - 8.0;                                         // plug b
 const COL_W = 4.5;  const COL_T0 = T_FRONT - 9.0;               // collar: plug stadium + 4.5, front face 9 in front of the mouth
 const COL_DL = [[-21.0, 0.6], [-19.9, 1.9], [-18.5, 4.3], [-14.0, 4.3], [-9.0, 4.3]];   // lane 46 (lane 41 (iii)): rear sections t' and the drop from the collar's top / bottom (the loft carries the roll)
 // lane 46: COL_ROLL (lane 37 roll cutters R4.5) removed: the loft carries the roll (COL_DL)
+// lane 47 (D-sp-021/022, audit #1 #2 #7 #8): the collar is ONE smooth loft of closed-spline sections (COL_N points of a rounded
+// polygon, uniform arc length, every section starting on its parent side at mid-height), so no section seams / facet lines run
+// down the collar. Its rear stations COL_OUT_T = the wing's leading-face outline (concepts/S dims.json collar_rear_outline_proposed,
+// the ps1d wing section at t' -13.5; clipped at z 204.5 like the approved mock-up; the parent side pushed out to d' 26.5 so the
+// skin plane x SKIN_X makes the parent face to the seam). [d', z, corner R], counter-clockwise from the child-bottom corner.
+// COL_DL (the lane 41 rear roll) is no longer used. COL_CHILD (lead, S3 re-proof pending): sections at t' >= COL_CHILD[0] hold
+// the child side at d' COL_CHILD[1] (a section is added at COL_CHILD[0]); COL_CHILD[0] >= COL_OUT_T[0] = off (the approved
+// mock-up: the child side flares from COL_T0 to the outline).
+const COL_N = 96;
+const COL_OUT = [[-6.7, 204.5, 2.5], [14.9, 204.5, 4.0], [26.5, 212.5, 2.0], [26.5, 306.7, 2.0], [8.3, 333.6, 3.0], [-7.05, 328.8, 3.0]];
+const COL_OUT_T = [-13.0];   // lane 47 MCP A: two equal stations (-14 / -12.5) met the rear face at 54 deg (seam R1.5 failed): ONE station 1.2 behind the seam with the loft's end tangent along t' (COL_END_MAG), so the side runs into the seam parallel to the wing's sides
+const COL_END_MAG = 1.0;
+const COL_CHILD = [0.0, -7.05];
+const COL_Z1 = 340.0;                                          // lane 47: the collar-round boxes reach the outline's top (z 333.6)
+// lane 47 (D-sp-021: NECK 5.5 -> SEAM): the collar's rear face copies the wing's leading face (two levels, ps1d: t' SEAM_T[0] for
+// d' < SEAM_DSTEP[0], SEAM_T[1] for d' > SEAM_DSTEP[1], a ramp between) SEAM in front of it (concepts/S PROOFS A: nose overtravel
+// +0.28, pull-back -0.20). The LO arm below d' SEAM_ARM_D keeps the old rear plane t' -20.0 (outside the wing outline).
+const SEAM = 0.40;  const SEAM_T = [-14.3, -13.8];  const SEAM_DSTEP = [9.0, 10.0];  const SEAM_ARM_D = -7.6;  const SEAM_ARM_T = -20.0;
+const SEAM_EDGE_R = [1.5];                                     // the collar's rear edge (both sides R1.5: an even soft V, lead D-sp-022)
+const FACET_ON = false;                                        // lane 47 (#7): no 37 deg button facet: the parent face is the skin plane to the seam
 const SF_ON = true;  const SF_R = 3.4;  const SF_D = 0.3;                             // pin spot-face: land radius (head Ø10.4 + 1.3), depth below the bulge's lowest point
 const SF_RO = 4.7;  const SF_H3 = 2.5;                                             // lane 19: spot-face rim radius on the face (centred on the pin axis); loft run-on above the face plane
 // lane 32 (reviews2 mech-strength finding 1): PIN_T -3.2 -> +5.0. At -3.2 the Ø5.5 bores + the 8 AF nut columns (inner face to the nut
@@ -1849,6 +1869,7 @@ function skinDx(t is number, z is number, SX is number) returns number
 {
     const x0 = QS(0, t, z)[0];  const xd = QS(1, t, z)[0] - x0;  const xt = QS(0, t + 1, z)[0] - x0;
     const dx = (SX - x0) / xd;  const m = -xt / xd;           // the x plane's d' here and its slope dd'/dt' (> 0)
+    if (!FACET_ON) return dx;                                 // lane 47: no facet: the skin is the x plane
     const tc = t + (PATCH_D - dx) / m;  const A = atan(m);  const sb = SKIN_R * tan(A / 2);
     if (t >= tc + sb) return PATCH_D;
     if (t <= tc + sb - SKIN_R * sin(A)) return min(PATCH_D, dx);
@@ -1863,6 +1884,15 @@ function skinDx(t is number, z is number, SX is number) returns number
 function skinCutter(context is Context, id is Id) returns Query { return skinCutterX(context, id, SKIN_X); }
 function skinCutterX(context is Context, id is Id, SX is number) returns Query
 {
+    if (!FACET_ON)
+    {   // lane 47: no facet: the cutter is the x >= SX half-space in front of SKIN_T
+        fCuboid(context, id + "x", { "corner1" : v3(SX, -400, -400), "corner2" : v3(SX + 300, 400, 800) });
+        sBox(context, id + "r", -200.0, 200.0, SKIN_T, 300.0, -100.0, 600.0);
+        opBoolean(context, id + "m", { "tools" : qCreatedBy(id + "r" + "b", EntityType.BODY), "targets" : solids(context, id + "x"), "operationType" : BooleanOperationType.SUBTRACTION });
+        const qx = solids(context, id + "x");
+        if (size(evaluateQuery(context, qx)) != 1) throw regenError("skin cutter: " ~ size(evaluateQuery(context, qx)) ~ " solids (expected 1)");
+        return qx;
+    }
     const p0 = QS(10.0, -20.0, 244.0);  const s0 = toS(p0);
     const g = vector(toS(p0 + vector(1, 0, 0))[0] - s0[0], toS(p0 + vector(0, 1, 0))[0] - s0[0], toS(p0 + vector(0, 0, 1))[0] - s0[0]);
     const n1 = vector(1, 0, 0);  const c1 = SX;
@@ -1893,7 +1923,7 @@ function skinCutterX(context is Context, id is Id, SX is number) returns Query
 // the skin normal (world x): a stadium (long axis z) CROWN at x POD_X[1] and a BASE on the skin x POD_X[0], ruled flanks (y 23 deg,
 // z 28 deg to the skin: no shelf), centred on the button centre (S d' PATCH_D, t' STAD[0], z STAD[1]) projected along x. Sizes in
 // the skin plane: crown = the 16 x 28 (t' x z) of the explainer, base = 28 x 40; a t' width w on the skin is w * POD_TY in y.
-const POD_ON = true;
+const POD_ON = false;   // lane 47 (D-sp-021 supersedes D-sp-020): no pod
 const POD_X = [161.4, 164.6];  const POD_X0_DEEP = 150.0;  const POD_TY = 1.2566;          // crown plane just over the A top (164.5); dy/dt' along the skin at fixed x
 const POD_CROWN = [16.0, 28.0];  const POD_BASE = [28.0, 40.0];  // t' width x z height (stadia)
 const POD_R = [5.0, 4.0, 3.0, 2.0];  const POD_LOOSE_MAX = 12.0;                              // lane 46: fairing rounds tried on the pod's foot (concave) and crown (convex)
@@ -2129,6 +2159,7 @@ const TELL = [-22.4, -18.4, 11.2, 17.0, 1.2, 0.8];   // lane 39: front -23.6 -> 
 // l33/collar_top_ps1d.log), in front of the z-high snap arm; the window's -t' wall is chamfered 30 deg (a standing parent at the
 // side-front (600, -350, 1300) looks ~30 deg off vertical, mostly along -t'). Assembly: press the button >= 2.3, drop the flag in
 // through the window, push its foot into the button socket (2 detent bumps), release. Missing flag: the window never shows orange.
+const TF_ON = false;   // lane 47 (#6 / #21, D-sp-022): the collar-top tell flag is dropped; the orange tell is the strip in the well
 const TF_T = [-24.0, -20.8];  const TF_C = 0.3;                 // window / head cavity t'; clearance (the head is TF_T -+ TF_C)
 const TF_WIN = [7.0 - 2.0, 15.0 - 2.0];   // lane 41 (lead decision, D-sp-017): the whole flag (window, head, stem, socket) 2.0 lower in d': at d' 15 the channel top 17.4 broke the flush skin (wall -0.7, l40/flag_wall.log); lowered, the wall is >= 1.3 over t' -24..-20.8
 const TF_G = 0.1;   // latched head starts TF_G past the window's +d' end (own line: lane 39's comment swallowed it, fs39d 'flag channel: Execution error')
@@ -2367,6 +2398,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     stage(context, "latch: tools: flag channel");
     // lane 33: tell-flag channel (the stem's swept path, from the well top), head cavity, and the window up through the collar top
     const TC = id + "tfc";
+    if (TF_ON)   // lane 47: no flag
     {
         const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;
         tipBox(context, TC + "ch", h0 - STROKE - TF_C, h1 + TF_C, TF_T[0], TF_ST + TF_C, TF_FOOT + 1.0, TF_HZ[0] - 0.19);   // lane 37: from inside the stadium well (z1 - 0.5 was above its top at the stem)
@@ -2416,8 +2448,9 @@ function latchX(context is Context, id is Id, body is Query) returns map
     // (l35 gbgSkipped: rim 1 edge < R1, pass 2: 4 < R0.5 at t' -19..-25, z 257.8). The channel's own edges at the ceiling are at
     // d' <= 17.4: latch-inside (button flush), rounded where possible by collar round 3 (carrier, after latchX).
     stage(context, "latch: flag channel cut (after the rim)");
-    opBoolean(context, id + "tcx", { "tools" : solids(context, TC), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
+    if (TF_ON) opBoolean(context, id + "tcx", { "tools" : solids(context, TC), "targets" : body, "operationType" : BooleanOperationType.SUBTRACTION });
     // lane 33: the tell window's top rim (finger-reachable on the collar top): R1.5 / 1.0 / 0.5 edge by edge
+    if (TF_ON)
     {
         var wr = [];
         for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
@@ -2492,6 +2525,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const btn = one(context, aq, "button + snap arms");
     // lane 33: socket for the tell flag's foot in the z-high face (+ 2 detent dimples in its d' walls)
     const TK = id + "tfk";
+    if (TF_ON)
     {
         const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;  const tc = (TF_T[0] + TF_C + TF_ST) / 2;
         tipBox(context, TK + "s", h0 - 0.1, h1 + 0.1, TF_T[0] + TF_C - 0.1, TF_ST + 0.1, TF_FOOT - 0.1, BTN_Z[1] + 1.0);
@@ -2559,6 +2593,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
     const tell = one(context, solids(context, id + "tl"), "tell");
     // ---- lane 33: TELL FLAG (orange; stem + head; foot detent bumps on its d' faces; prints flat on its -t' face) ----
     const TFG = id + "tfg";
+    if (TF_ON)
     {
         const h0 = TF_WIN[1] + TF_G;  const h1 = h0 + TF_L;  const tc = (TF_T[0] + TF_C + TF_ST) / 2;
         tipBox(context, TFG + "h", h0, h1, TF_T[0] + TF_C, TF_T[1] - TF_C, TF_HZ[0], TF_HZ[1]);
@@ -2568,7 +2603,7 @@ function latchX(context is Context, id is Id, body is Query) returns map
         fSphereS(context, TFG + "b1", Q(h1 + TF_SNAP[1] - TF_SNAP[0], tc, TF_FOOT + 1.2), TF_SNAP[0]);
         opBoolean(context, TFG + "u", { "tools" : solids(context, TFG), "operationType" : BooleanOperationType.UNION });
     }
-    const flag = one(context, solids(context, TFG), "tell flag");
+    const flag = TF_ON ? one(context, solids(context, TFG), "tell flag") : qNothing();
 
     // ---- SPRINGS (reference tubes at their installed lengths: bolt 22.0, button 14.59) ----
     const SP = id + "sp";
@@ -2582,6 +2617,99 @@ function latchX(context is Context, id is Id, body is Query) returns map
     opDeleteBodies(context, id + "envd", { "entities" : env });
     return { "button" : btn, "bolt" : bolt, "tell" : tell, "flag" : flag, "springs" : [solids(context, SP + "b"), solids(context, SP + "c")],
              "info" : "latch: opening rim R" ~ rimR ~ ", cap edge R" ~ cpR ~ ", bolt tip R" ~ bR ~ ", lead-in to d' " ~ r1(dRear) ~ " at the rear" };
+}
+// lane 47: rounded rect [d0, d1, z0, z1, r] -> rounded-polygon corners (counter-clockwise from the child-bottom corner)
+function rectCorners(d0 is number, d1 is number, z0 is number, z1 is number, r is number) returns array
+{
+    const rr = min(r, min(d1 - d0, z1 - z0) / 2 - 0.05);
+    return [[d0, z0, rr], [d1, z0, rr], [d1, z1, rr], [d0, z1, rr]];
+}
+// lane 47: hold the child side at COL_CHILD[1] from COL_CHILD[0] rearward (adds a station at COL_CHILD[0]); off when COL_CHILD[0] >= COL_OUT_T[0]
+function colChild(cs is array) returns array
+{
+    if (COL_CHILD[0] >= COL_OUT_T[0]) return cs;
+    var out = [];  var added = false;
+    for (var i = 0; i < size(cs); i += 1)
+    {
+        var c = cs[i];
+        if (c.t >= COL_CHILD[0] - 0.01 && c.cs != COL_OUT)
+        {
+            var k = [];  for (var j = 0; j < size(c.cs); j += 1) k = append(k, [(j == 0 || j == size(c.cs) - 1) ? COL_CHILD[1] : c.cs[j][0], c.cs[j][1], c.cs[j][2]]);
+            c = { "t" : c.t, "cs" : k };
+        }
+        if (!added && c.t > COL_CHILD[0] + 0.5 && i > 0) out = append(out, { "t" : COL_CHILD[0], "cs" : c.cs });   // the hold starts here
+        if (c.t >= COL_CHILD[0] - 0.5) added = true;
+        out = append(out, c);
+    }
+    return out;
+}
+// lane 47: COL_N points [d', z] round a rounded polygon (corners [d, z, r], counter-clockwise), uniform in arc length, starting where
+// the path crosses z = mid-height on its +d' (parent) side
+function rpolyPts(cs is array, n is number) returns array
+{
+    const m = size(cs);
+    var segs = [];   // [kind 0 line / 1 arc, length, a, b | centre, r, a0, a1]
+    var t1s = [];  var t2s = [];  var cen = [];  var rad = [];  var ang = [];
+    for (var i = 0; i < m; i += 1)
+    {
+        const p = vector(cs[i][0], cs[i][1]);  const pa = vector(cs[(i + m - 1) % m][0], cs[(i + m - 1) % m][1]);  const pb = vector(cs[(i + 1) % m][0], cs[(i + 1) % m][1]);
+        const u1 = normalize(pa - p);  const u2 = normalize(pb - p);
+        const th = acos(max(-1, min(1, dot(u1, u2)))) / 2;               // half the corner angle (radian value)
+        const r = cs[i][2];  const L = r / tan(th);
+        t1s = append(t1s, p + u1 * L);  t2s = append(t2s, p + u2 * L);
+        const cc = p + normalize(u1 + u2) * (r / sin(th));  cen = append(cen, cc);  rad = append(rad, r);
+        const a0 = atan2((p + u1 * L - cc)[1], (p + u1 * L - cc)[0]);  var a1 = atan2((p + u2 * L - cc)[1], (p + u2 * L - cc)[0]);
+        var da = (a1 - a0) / radian;  while (da < 0) da += 2 * PI;  while (da > 2 * PI) da -= 2 * PI;   // counter-clockwise turn
+        ang = append(ang, [a0 / radian, da]);
+    }
+    for (var i = 0; i < m; i += 1)
+    {
+        segs = append(segs, { "arc" : true, "c" : cen[i], "r" : rad[i], "a0" : ang[i][0], "da" : ang[i][1], "L" : rad[i] * ang[i][1] });
+        const a = t2s[i];  const b = t1s[(i + 1) % m];
+        if (dot(b - a, vector(cs[(i + 1) % m][0] - cs[i][0], cs[(i + 1) % m][1] - cs[i][1])) < 0) throw regenError("collar section: corner radii overlap on edge " ~ i);
+        segs = append(segs, { "arc" : false, "a" : a, "b" : b, "L" : norm(b - a) });
+    }
+    var tot = 0;  for (var g in segs) tot += g.L;
+    var zmin = 1e9;  var zmax = -1e9;  for (var p in cs) { zmin = min(zmin, p[1]);  zmax = max(zmax, p[1]); }
+    const zm = (zmin + zmax) / 2;
+    // start: the first line segment going UP across zm (the parent side, counter-clockwise)
+    var s0 = undefined;  var acc = 0;
+    for (var g in segs)
+    {
+        if (s0 == undefined && !g.arc && g.a[1] <= zm && g.b[1] > zm) s0 = acc + g.L * (zm - g.a[1]) / (g.b[1] - g.a[1]);
+        acc += g.L;
+    }
+    if (s0 == undefined) throw regenError("collar section: no parent side crosses mid-height z " ~ zm);
+    var out = [];
+    for (var k = 0; k < n; k += 1)
+    {
+        var sv = s0 + tot * k / n;  if (sv >= tot) sv -= tot;
+        var j = 0;  while (j < size(segs) - 1 && sv > segs[j].L) { sv -= segs[j].L;  j += 1; }
+        const g = segs[j];  const f = g.L > 1e-9 ? sv / g.L : 0;
+        if (g.arc) { const a = (g.a0 + g.da * f) * radian;  out = append(out, [g.c[0] + g.r * cos(a), g.c[1] + g.r * sin(a)]); }
+        else out = append(out, [g.a[0] + (g.b[0] - g.a[0]) * f, g.a[1] + (g.b[1] - g.a[1]) * f]);
+    }
+    return out;
+}
+// lane 47: ONE loft through closed fitted splines (stations { t, cs }), sketched in Q on planes normal to t' (sheared by the caller)
+function colLoft(context is Context, id is Id, st is array)
+{
+    var profs = [];  var sks = [];
+    for (var i = 0; i < size(st); i += 1)
+    {
+        const sk = newSketchOnPlane(context, id + ("s" ~ i), { "sketchPlane" : plane(Q(0, st[i].t, 0) * millimeter, -dirT(), dirD()) });
+        var sp = [];
+        for (var p in rpolyPts(st[i].cs, COL_N)) sp = append(sp, vector(p[0], p[1]) * millimeter);
+        sp = append(sp, sp[0]);
+        skFitSpline(sk, "sp", { "points" : sp });
+        skSolve(sk);
+        profs = append(profs, qSketchRegion(id + ("s" ~ i)));  sks = append(sks, qCreatedBy(id + ("s" ~ i), EntityType.BODY));
+    }
+    const di = [{ "profileIndex" : size(st) - 1, "vector" : dirT(), "magnitude" : COL_END_MAG, "tangentToPlane" : false }];
+    try { opLoft(context, id + "loft", { "profileSubqueries" : profs, "bodyType" : ToolBodyType.SOLID, "derivativeInfo" : di }); }
+    catch (e) { throw regenError("collar: the spline loft failed (" ~ size(st) ~ " stations): " ~ toString(e)); }
+    opDeleteBodies(context, id + "dsk", { "entities" : qUnion(sks) });
+    if (size(evaluateQuery(context, solids(context, id))) != 1) throw regenError("collar: the spline loft gave " ~ size(evaluateQuery(context, solids(context, id))) ~ " solids");
 }
 // Built on the LEFT side; `wing` = the left wing X (or the mirrored copy of the right one). zs = +1 LOW, -1 HIGH.
 export function buildCarrierX(context is Context, id is Id, wing is Query, drop is number, zs is number, showCarbon is boolean) returns map
@@ -2666,12 +2794,12 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     var cl = [[-42.4, nose[0] - NOSE_DD, fx(-42.4) + 3.0, nose[1], nose[2], nose[3]], [-41.0, 3.0 - NOSE_DD, fx(-41.0) + 3.0, 224.0, 258.0, 3.0], [-38.5, 2.5 - NOSE_DD / 2, fx(-38.5) + 3.0, 218.0, 266.0, 5.0],
                 [-33.0, 2.5, fx(-33.0) + 3.0, 213.0, 273.0, 7.0], [-27.0, 2.5, fx(-27.0) + 3.0, 209.0, 288.0, 9.0],
                 [COL_T0, XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W, XZ[1] + COL_W, 10.0]];
-    // lane 46 (D-sp-020 flush part = lane 41 candidate (iii), D-sp-018): NO roll cutters; the loft's last sections carry the rear roll
-    // (top / bottom fall along the old R COL_ROLL arc: crest within 0.06 of it, l41 call 4) to t' -9 (the lip ring is clipped by the collar's outline)
-    for (var s in COL_DL) cl = append(cl, [s[0], XDC - XA - COL_W, XDC + XA + COL_W, XZ[0] - COL_W + s[1], XZ[1] + COL_W - s[1], 10.0]);
-    var csecs = [];
-    for (var c in cl) csecs = append(csecs, { "c" : Q((c[1] + c[2]) / 2, c[0], (c[3] + c[4]) / 2), "n" : dirT(), "w" : c[2] - c[1], "h" : c[4] - c[3], "r" : c[5], "x" : dirD() });
-    rrLoft(context, id + "col", csecs, false, false);
+    // lane 47: the collar = ONE closed-spline loft (colLoft): the front stations above (rounded rects as before), then the wing outline
+    var cs = [];
+    for (var c in cl) if (c[0] < COL_OUT_T[0] - 0.01) cs = append(cs, { "t" : c[0], "cs" : rectCorners(c[1], c[2], c[3], c[4], c[5]) });
+    for (var t in COL_OUT_T) cs = append(cs, { "t" : t, "cs" : COL_OUT });
+    cs = colChild(cs);
+    colLoft(context, id + "col", cs);
     opTransform(context, id + "cps", { "bodies" : solids(context, id + "col"), "transform" : shearS() });
     // lane 13: NO lip ring (DEVIATION: lane 12's lofts and lane 13's offset/thicken of the mouth faces both fail in Onshape; see
     // PROGRESS session 14). The collar keeps the rear plane COL_REAR_NORING (>= 0.25 to the wing front).
@@ -2695,7 +2823,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     var rootE = [];
     for (var e in evaluateQuery(context, qIntersection([qOwnedByBody(outer, EntityType.EDGE), qAdjacent(qCreatedBy(id + "arm", EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE)])))
         if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONCAVE && size(evaluateQuery(context, qIntersection([qAdjacent(e, AdjacencyType.EDGE, EntityType.FACE), qCreatedBy(id + "ten", EntityType.FACE)]))) == 0) rootE = append(rootE, e);   // lane 8: not round the tenon (hidden in the depth piece)
-    const rr = size(rootE) > 0 ? roundEdgesR(context, id + "ar", rootE, "arm root round", 1, [ROOT_R, 2.0, 1.5]) : 0;
+    const rr = size(rootE) > 0 ? roundEdgesR(context, id + "ar", rootE, "arm root round", 1, zs > 0 ? ARM_ROOT_RS : [ROOT_R, 2.0, 1.5]) : 0;
     // the wing's front at the mouth (for the round box below)
     const f1 = rayS(context, wing, XD[0] - XCLR - 0.3, -60.0, XZC, 0, 1);
     const f2 = rayS(context, wing, XD[1] + XCLR + 0.3, -60.0, XZC, 0, 1);
@@ -2704,15 +2832,15 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     stage(context, "carrier: rear plane + parent face");
     {
         // rear trim: everything behind t' = a + b d' + c z (normal n in Q), then the parent-face trim |x| >= KIT_XMAX (world)
-        const CR = [COL_REAR_NORING[0] - (NECK - 0.25), COL_REAR_NORING[1], COL_REAR_NORING[2]];   // lane 27: the 5.5 NECK (lane 20: no gap closes through 5 on a straight push) = the old >= 0.25 plane moved NECK - 0.25 forward
-        const o = Q(XDC, CR[0] + CR[1] * XDC + CR[2] * XZC, XZC);
-        const n = normalize(dirT() - dirD() * CR[1] - vector(0, 0, 1) * CR[2]);
-        fCuboid(context, id + "rp", { "corner1" : v3(-300, -300, 0), "corner2" : v3(300, 300, 300) });
-        opTransform(context, id + "rpt", { "bodies" : solids(context, id + "rp"), "transform" : shearS() * toWorld(coordSystem(o * millimeter, normalize(cross(vector(0, 0, 1), n)), n)) });
+        // lane 47: the SEAM prism (Q, sheared): everything behind the wing face's two levels minus SEAM (the LO arm: old plane)
+        const tC = SEAM_T[0] - SEAM;  const tP = SEAM_T[1] - SEAM;
+        dtPrism(context, id + "rp", [[-90.0, SEAM_ARM_T], [SEAM_ARM_D, SEAM_ARM_T], [SEAM_ARM_D, tC], [SEAM_DSTEP[0], tC], [SEAM_DSTEP[1], tP], [90.0, tP], [90.0, 80.0], [-90.0, 80.0]], 100.0, 420.0);
+        opTransform(context, id + "rpt", { "bodies" : solids(context, id + "rp"), "transform" : shearS() });
+        const o = Q(XDC, tC, XZC);  const n = dirT();
         fCuboid(context, id + "xt", { "corner1" : v3(POD_ON ? KIT_XMAX : SKIN_X, -400, -400), "corner2" : v3(400, 400, 800) });   // lane 46: the A face (the skin cut makes the flush skin outside the pod)   // lane 39: the skin (was KIT_XMAX)
         // lane 27: the button FACET = the plug's parent face plane d' PATCH_D carried forward until it meets the |x| KIT_XMAX face
         // (everything at d' > PATCH_D goes: behind the crease the x face is outside it, in front of it the x trim already cut it)
-        sBox(context, id + "pt", PATCH_D, 80.0, -80.0, 40.0, 150.0, 350.0);
+        if (FACET_ON) sBox(context, id + "pt", PATCH_D, 80.0, -80.0, 40.0, 150.0, 350.0);   // lane 47: no facet trim
         // lane 37 (D-sp-012 A1, owner 'a nice round groove like the pommel'): the collar's REAR rolls into the neck at the top ('ear')
         // and the bottom: R COL_ROLL quarter rounds made by cutting (box minus a cylinder along d'), not by fillets (fs37a: an R3-4
         // fillet of the rear perimeter failed: the ring narrows to 0 where it meets the facet; fs37b: extra loft sections broke the
@@ -2732,7 +2860,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
         if (size(evaluateQuery(context, tq)) != 1) throw regenError("Side pad X: the tenon is not one solid before its union (" ~ size(evaluateQuery(context, tq)) ~ ")");
         opBoolean(context, id + "tnu", { "tools" : qUnion([outer, tq]), "operationType" : BooleanOperationType.UNION });
     }
-    const growRoute = "neck " ~ NECK ~ " (rear plane t' = " ~ (COL_REAR_NORING[0] - (NECK - 0.25)) ~ " + " ~ COL_REAR_NORING[1] ~ " d' + " ~ COL_REAR_NORING[2] ~ " z)";
+    const growRoute = "seam " ~ SEAM ~ " (rear t' " ~ (SEAM_T[0] - SEAM) ~ " / " ~ (SEAM_T[1] - SEAM) ~ " at d' " ~ SEAM_DSTEP[0] ~ "/" ~ SEAM_DSTEP[1] ~ "; spline loft to the wing outline, child hold " ~ COL_CHILD[0] ~ ")";
     var outerB = outer;
     {
         var big = undefined;  var bv = 0;  var crumbs = [];
@@ -2783,7 +2911,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     const podR = podRounds(context, id + "pdr", body);
     // child-safe rounds on the collar / neck / trim (before the latch cuts)
     stage(context, "carrier: collar rounds");
-    var ce = convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1);   // lane 27: + the neck cut on the LO arm (d' to -38, z to 171)   // lane 12: + 1.0 (the lip ring's outer back edge, t' to -14.2 on the parent side)
+    var ce = convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, COL_Z1], 1);   // lane 27: + the neck cut on the LO arm (d' to -38, z to 171)   // lane 12: + 1.0 (the lip ring's outer back edge, t' to -14.2 on the parent side)
     if (KIT_CONTROL && size(ce) > 0)
     {
         // lane 17 negative control: skip the WHOLE collar round (leaving one edge out of the batch did not work: the fillet's tangent
@@ -2795,8 +2923,17 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     }
     var ceA = [];  var ceC = [];                                          // lane 27: the neck cut on the arm (d' < -2) rounds on its own
     // lane 39: no crease filter: the crease is cut (skinCutter); the collar's rear-face edges next to it must take the collar round (MCP stub)
-    for (var e in ce) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "collar/arm split" ~ " " ~ toString(err), e); }  if (q[0] < -2.0 || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
+    var ceR = [];                                                         // lane 47: the collar's rear (seam) edges: R SEAM_EDGE_R after the rest
+    for (var e in ce) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "collar/arm split" ~ " " ~ toString(err), e); }  if (q[1] > SEAM_T[0] - SEAM - 0.6) ceR = append(ceR, e); else if ((q[0] < -2.0 && q[0] < COL_OUT[0][0] - 0.5) || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
     const cr = size(ceC) > 0 ? roundEdgesR(context, id + "cr", ceC, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
+    var seamR = 0;
+    {
+        var rq = [];   // re-scan: the collar round re-made the rear loop
+        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, COL_Z1], 1)) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "seam edge scan" ~ " " ~ toString(err), e); }  if (q[1] > SEAM_T[0] - SEAM - 0.6) rq = append(rq, e); }
+        if (KIT_CONTROL) rq = [];
+        seamR = size(rq) > 0 ? roundEdgesR(context, id + "csr", rq, "collar seam edge", 1, SEAM_EDGE_R) : 0;
+        if (size(rq) == 0) warn(context, "collar seam edge: no rear edges found");
+    }
     // lane 28 (lead decision 3): the crease between the |x| face and the button facet: ONE soft round (largest that works), AFTER the
     // collar round (lane 30: and BEFORE the arm-side neck-cut round, below) (lane 27 filleted it first: the |x| face's top / bottom edges at t' -37 (z 268 / 217) then could not take R1.5)
     // lane 39: the crease round is CUT by skinCutter (before the collar rounds); here only a check that no sharp crease is left
@@ -2814,7 +2951,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // z ~205-211 / 283-301 + the arm-side neck cut at x ~115): round every convex edge >= 10 deg left in the collar box, once
     {
         var post = [];
-        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1))
+        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, COL_Z1], 1))
         {
             var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral (collar round 2)" ~ " " ~ toString(err), e); }
             if (a < 0 || a >= 10) post = append(post, e);
@@ -2830,7 +2967,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     // apart), R1.5 / 1.0 / 0.5 edge by edge; convex rounds only remove material, so no latch / flag clearance shrinks. Failures warn.
     {
         var post3 = [];
-        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1))
+        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, COL_Z1], 1))
         {
             var qe = [0, 0, 0];  try { qe = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "edge midpoint (collar round 3)" ~ " " ~ toString(err), e); }
             if (qe[0] < skinD(qe[1], qe[2]) - 0.6 && qe[1] > BTN_T[0] - 1.5 && qe[2] > BTN_Z[0] - 3.0 && qe[2] < BTN_Z[1] + 3.0) continue;   // latch-inside: as the re-check
@@ -2849,7 +2986,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     stage(context, "carrier: collar D1 re-check");
     {
         var left = [];  var where = "";
-        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, 315.0], 1))
+        for (var e in convexIn(context, body, [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, COL_Z1], 1))
         {
             const qe = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter);   // (convexIn returned it: it evaluated there)
             if (qe[0] < skinD(qe[1], qe[2]) - 0.6 && qe[1] > BTN_T[0] - 1.5 && qe[2] > BTN_Z[0] - 3.0 && qe[2] < BTN_Z[1] + 3.0) { nIn += 1;  continue; }
@@ -2888,7 +3025,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
             cylAx(context, id + ("cf2" ~ i), vector(xe + TPIN_X0, YAX + TPIN[i][0], zp + TPIN[i][1]), vector(xe + TPIN_X0 + PIN_L, YAX + TPIN[i][0], zp + TPIN[i][1]), 1.0);
         carbon = evaluateQuery(context, qUnion([solids(context, id + "cf20"), solids(context, id + "cf21"), solids(context, id + "cf22"), solids(context, id + "cf23")]));
     }
-    setVariable(context, "gbgCarrier", "collar " ~ growRoute ~ ", rear roll " ~ rollR ~ ", pod [" ~ podR ~ "], facet crease R" ~ crR ~ ", collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ roundToPrecision(dO[0], 2) ~ "/" ~ roundToPrecision(dO[1], 2) ~ ", " ~ lt.info ~ ", latch inside edges not rounded " ~ nIn);
+    setVariable(context, "gbgCarrier", "collar " ~ growRoute ~ ", seam edge R" ~ seamR ~ ", rear roll " ~ rollR ~ ", pod [" ~ podR ~ "], facet crease R" ~ crR ~ ", collar R" ~ cr ~ " (" ~ size(ce) ~ " edges), arm root R" ~ rr ~ ", mouth cut t' " ~ r1(tCut) ~ ", pin faces d' " ~ roundToPrecision(dO[0], 2) ~ "/" ~ roundToPrecision(dO[1], 2) ~ ", " ~ lt.info ~ ", latch inside edges not rounded " ~ nIn);
     return { "carrier" : body, "button" : lt.button, "bolt" : lt.bolt, "tell" : lt.tell, "flag" : lt.flag, "springs" : lt.springs, "screws" : screws, "nuts" : nuts, "caps" : caps,
              "carbon" : carbon, "xe" : xe, "zp" : zp, "dO" : dO };
 }
@@ -2926,6 +3063,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
     var tools = [];
     var info = "";
     var sfs = [];
+    var meas = [];   // lane 47 (#5): pass 1 measures both pins, pass 2 builds with ONE rim radius (both rings the same size)
     for (var i = 0; i < 2; i += 1)
     {
         const z = PIN_Z[i];
@@ -2964,9 +3102,27 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         c0 = c0 / 24;  gx = gx / (12 * SF_RO);  gy = gy / (12 * SF_RO);  // plane s = c0 + gx X + gy Y (X along up, Y along vv)
         const nf = normalize(ax - up * gx - vv * gy);
         if (c0 - land < 0.2) throw regenError("Side Pad Wing X: spot-face plane below the land at the pin z " ~ z);
+        // lane 47 (audit #5, owner 'outer ring off-centre'): the rim circle is centred where the VIEW line through the land centre
+        // (along the face normal nf = the parent's view) meets the face plane, so land and rim are concentric seen from the parent side.
+        // Its radius holds the screw head's path (r PIN_HEAD_R + 0.3 along the axis, an ellipse 1 / cos(tilt) long in the face plane):
+        // R = max(SF_RO, offset + (PIN_HEAD_R + 0.3) / cos(tilt) + 0.2), the larger of the two pins for both.
+        const c2a = cw + ax * c0;  const lc = cw + ax * land;
+        const c2 = lc + nf * dot(c2a - lc, nf);
+        const tilt = acos(min(1, abs(dot(ax, nf))));
+        const off = norm(c2 - c2a);
+        meas = append(meas, { "z" : z, "ax" : ax, "cw" : cw, "so" : so, "land" : land, "nf" : nf, "c2" : c2, "off" : off, "tilt" : tilt, "smin" : smin, "smax" : smax, "c0" : c0,
+                              "rneed" : max(SF_RO, off + (PIN_HEAD_R + 0.3) / cos(tilt) + 0.2) });
+    }
+    var RO = SF_RO;  for (var m in meas) RO = max(RO, m.rneed);
+    setVariable(context, "gbgPinRim", "rim R " ~ roundToPrecision(RO, 2) ~ " (offsets " ~ roundToPrecision(meas[0].off, 2) ~ " / " ~ roundToPrecision(meas[1].off, 2) ~ ", tilt " ~ r1(meas[0].tilt / degree) ~ " / " ~ r1(meas[1].tilt / degree) ~ " deg)");
+    for (var i = 0; i < 2; i += 1)
+    {
+        const m = meas[i];  const z = m.z;  const ax = m.ax;  const cw = m.cw;  const so = m.so;  const land = m.land;  const nf = m.nf;  const c2 = m.c2;
+        const smin = m.smin;  const smax = m.smax;  const c0 = m.c0;
+        const up = normalize(cross(ax, vector(0, 0, 1)));
         sfs = append(sfs, [cw, ax, land]);
-        const c2 = cw + ax * c0;  const c3 = c2 + ax * (SF_H3 / dot(ax, nf));
-        const pr = [[cw + ax * land, ax, SF_R], [c2, nf, SF_RO], [c3, nf, SF_RO + SF_H3]];
+        const c3 = c2 + nf * SF_H3;
+        const pr = [[cw + ax * land, ax, SF_R], [c2, nf, RO], [c3, nf, RO + SF_H3]];
         var prof = [];
         for (var j = 0; j < 3; j += 1)
         {
@@ -2977,7 +3133,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         }
         opLoft(context, id + ("sf" ~ i), { "profileSubqueries" : prof, "bodyType" : ToolBodyType.SOLID });
         for (var j = 0; j < 3; j += 1) opDeleteBodies(context, id + ("sf" ~ i ~ "d" ~ j), { "entities" : qCreatedBy(id + ("sf" ~ i ~ "p" ~ j), EntityType.BODY) });
-        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink; rim s " ~ r1(smin) ~ ".." ~ r1(smax) ~ "; face plane at r" ~ SF_RO ~ " s " ~ roundToPrecision(c0, 2) ~ " tilt " ~ r1(acos(dot(ax, nf)) / degree) ~ " deg); ";
+        info = info ~ "pin z" ~ z ~ ": wall " ~ r1(so) ~ " (" ~ r1(land - CSK_H) ~ " after the spot-face " ~ r1(so - land) ~ " + countersink; rim s " ~ r1(smin) ~ ".." ~ r1(smax) ~ "; face plane at r" ~ SF_RO ~ " s " ~ roundToPrecision(c0, 2) ~ " tilt " ~ r1(acos(dot(ax, nf)) / degree) ~ " deg, rim R" ~ roundToPrecision(RO, 2) ~ " off " ~ roundToPrecision(m.off, 2) ~ "); ";
         // countersink cone (from the land)
         const ca = cw + ax * (land - CSK_H);  const cb = cw + ax * (land + 0.5);
         fCone(context, id + ("k" ~ i), { "bottomCenter" : ca * millimeter, "topCenter" : cb * millimeter, "bottomRadius" : PIN_BR * millimeter, "topRadius" : (PIN_BR + CSK_H + 0.5) * millimeter });
@@ -3011,7 +3167,7 @@ function pinHoles(context is Context, id is Id, wing is Query, sx is number)
         {
             const m = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter - cw;
             const a = dot(m, ax);  const r = norm(m - ax * a);
-            if (a > land + 0.15 && r > SF_R + 0.15 && r < SF_R + 8.0 && evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) rim = append(rim, e);
+            if (a > land + 0.15 && r > SF_R + 0.15 && r < RO + 8.0 && evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX) rim = append(rim, e);
         }
         var rr = 0;
         for (var r0 in [2.0, 1.5])
@@ -3176,7 +3332,7 @@ export function buildSideX(context is Context, id is Id, cfg is map) returns map
 }
 function nameSideX(context is Context, r is map, foam is number)
 {
-    for (var k in ["carrier", "button", "bolt", "tell", "flag", "depth", "pad", "ring"]) name(context, r[k], r.names[k]);
+    for (var k in ["carrier", "button", "bolt", "tell", "flag", "depth", "pad", "ring"]) if (TF_ON || k != "flag") name(context, r[k], r.names[k]);   // lane 47: no flag
     // review appearances (lane 27): the tell orange; the button in chair colour with the printed kit parts (light blue-grey); bought
     // hardware steel grey
     paint(context, qUnion([r.tell, r.flag]), color(1.0, 0.42, 0.16));
@@ -3356,7 +3512,7 @@ function buildCouponX(context is Context, id is Id, engr is boolean) returns str
     name(context, slice, "GBG-SP-CPN-W-r5c coupon socket slice");
     name(context, car.button, "GBG-SP-BT-r5c button (coupon)");  name(context, car.bolt, "GBG-SP-BL-r5c bolt (coupon)");
     name(context, car.tell, "GBG-SP-TS-r5c tell strip (orange) (coupon)");
-    opDeleteBodies(context, id + "tfdel", { "entities" : car.flag });   // lane 33: the coupon tests the plug / latch, not the collar-top tell
+    if (TF_ON) opDeleteBodies(context, id + "tfdel", { "entities" : car.flag });   // lane 47: no flag   // lane 33: the coupon tests the plug / latch, not the collar-top tell
     nameSprings(context, car.springs, "coupon, bought");
     for (var k = 0; k < size(gauges); k += 1) name(context, gauges[k], gnames[k]);
     name(context, ptB, "GBG-SP-BT-r5c button (coupon, PTFE)");  name(context, ptL, "GBG-SP-BL-r5c bolt (coupon, PTFE)");
@@ -3484,8 +3640,8 @@ function checkAllX(context is Context, id is Id, definition is map, s is number,
         try
         {
             const r = buildSideX(context, sid + "k", { "s" : s, "drop" : drop, "zs" : zs, "padOff" : po, "deg" : deg, "xs" : xs, "foam" : 30, "cushion" : true, "carbon" : false, "engrave" : false });
-            const kit = concatenateArrays([[r.carrier, r.button, r.bolt, r.tell, r.flag, r.depth, r.pad, r.ring, r.foam, r.cover], r.springs, r.screws]);
-            const names = ["carrier", "button", "bolt", "tell", "flag", "depth", "pad", "ring", "foam", "cover", "spring bolt", "spring button", "screw 1", "screw 2"];
+            const kit = concatenateArrays([TF_ON ? [r.carrier, r.button, r.bolt, r.tell, r.flag, r.depth, r.pad, r.ring, r.foam, r.cover] : [r.carrier, r.button, r.bolt, r.tell, r.depth, r.pad, r.ring, r.foam, r.cover], r.springs, r.screws]);
+            const names = concatenateArrays([TF_ON ? ["carrier", "button", "bolt", "tell", "flag"] : ["carrier", "button", "bolt", "tell"], ["depth", "pad", "ring", "foam", "cover", "spring bolt", "spring button", "screw 1", "screw 2"]]);   // lane 47: no flag
             for (var b in kit) maxX = max(maxX, abs(s > 0 ? evBox3d(context, { "topology" : b }).maxCorner[0] / millimeter : evBox3d(context, { "topology" : b }).minCorner[0] / millimeter));
             msg = clashes(context, sid + "cl", names, kit, others, n <= 1);
             opTransform(context, sid + "press", { "bodies" : r.button, "transform" : transform(vector(-s * dirD()[0], -dirD()[1], 0) * STROKE * millimeter) });   // lane 27: the button presses along -d' (sheared: z part ~0)
