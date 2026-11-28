@@ -1,21 +1,16 @@
-# r5c X state (lane 46, 2026-11-27) - D-sp-020 pod + flush (iii) in GIT ONLY; BLOCKED: Onshape signed out (no scratch build, no push)
-git: HEAD = lane 46 commit. FS git = fs46 (below). FS1 = fs37d, PS1 mv 9a607e8a, 47 parts, assemblies untouched.
-Scratch kept: SFS c692bf78c876a7921d2c1a94 / SPS ea4d3727f798579d2adb1f0e (still fs39d).
-## fs46 (git, l46/progress.txt)
-- Flush: lane 41 (iii) COL_DL loft sections, roll cutters removed; x trim at KIT_XMAX; skin cut C(161.4) as fs39d.
-- Pod: podJoin = UNCUT carrier copy x podFrustum (x-axis stadium: base 28x40 t'xz on skin, crown 16x28 at x 164.6, prism to x 150)
-  - C(164.5), unioned after the skin cut; podRounds R5..2 (gbgPod); skinD = A surface over the crown (latch selectors).
-- Loose pod crumb (8.95 mm3, d' 19.5 t' -19.9 z 244) deleted if <= POD_LOOSE_MAX 12 (gbgPodVol). Seen only with the stub bug below;
-  check the real build / export there.
-## MCP stub (l46/stub46.fs, 6 calls): pod NOT yet proven. Call 6 ran clean but measured flush-only (stub bug: lazy b0, fixed, not re-run).
-  Flush data (call 6, no arm): forward x-plane x loft edge t' -34.5 z 214 -> R0.75 (fails R1.5); t' -29 one >= R1.5; rear corner all >= R1.5.
-## Next (in order)
-1. Owner signs Onshape in (browser at cad.onshape.com/signin). 2. Optional: 1 MCP run of fixed stub46.
-3. Push fs46 to SFS, settle SPS, fsVar gbgKitErr/gbgSkipped/gbgPod/gbgPodVol/gbgLowR. 4. Then the lane 46 brief steps 3-8.
-## Open owner decisions: none new. Forward edge t' -34.5 R0.75 (stub) = report if the real build agrees (not exempt).
-## Deviations to record at build: nose 3.9 d', tell strip 4.0, flag lowered 2.0; 4 rear-corner edges R0.5-1 (D-sp-020).
+# r5c X state (lane 47, 2026-11-29) - D-sp-021/022 fix set + S2/S3 button, fs47h (git HEAD); FS1 push in progress (see l47/progress.txt)
+FS1 = fs47h when push_h lands (was fs47d with the wing X in ERROR 23:05-01:30). Scratch SFS/SPS = fs47h.
+## Built
+Collar 6-corner spline loft to the wing outline + S3 child hold (COL_EXT_T -33), seam 0.40 two-level + R1.5, no facet/pod/flag,
+button 15x32 oval (2 Lee @ t' -28 z 236/252, install 14.3, roof 1.0, rib t' -21, dish 1.2, roofed slots), bolt LB 16.5, LIP_RS [1.5], concentric pin rims.
+## Open / deviations (ACCEPTANCE lane 47)
+nose cap 7 sharp (provisional, S5 solver), #11 crease R0 (provisional), oval rear rim = named exception (largest of 1.5..0.5),
+child face 0.5 over the wing face edge at the seam (D3b plane), forces marginal (+-2 % k): weigh springs 1.84 N @ 14.3.
+## Next
+1. push_h verdict (postPush + fstat) -> Chair Assembly ids (carriers / springs re-insert if missing) -> export -> run_checks -> l47/render/views47.py.
+2. S5 nose.patch (lead) -> scratch -> FS1.
 ## Pitfalls
-- Stub: evaluate a query BEFORE copyOf, else later booleans hit the copy too. opBoolean INTERSECTION result is not tracked by input queries.
-- 'skin cutter minus frustum' -> NON_MANIFOLD (spandrel faces on the facet plane): add the pod, never spare it from the cutter.
-- The session banner 'reconnect' goes to the sign-in page.
-API: MCP 1547 -> 1493 (54 of 60: 6 test_feature + 3 usage); browser: no 429; signed out mid-lane.
+- A same-line edit can comment out the next decl (LIP_PIN_R): grep '//.*const X =' after every patch.
+- featureStates = array of {key,value}; postPush (fixed helpers) reads it. Kit regen ~20-30 min per push.
+- Carrier partIds change on topology changes: the assembly instances go missing; re-insert + transform + Fix.
+API: MCP 1493 -> ~1360 (lane ~130 of 250); browser no 429.

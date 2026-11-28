@@ -2688,10 +2688,22 @@ function colBlendC(s is number, c is array) returns array
     for (var p in colHold()) k = append(k, [c[0] + (p[0] - c[0]) * s, c[1] + (p[1] - c[1]) * s, max(1.5, p[2] * s)]);
     return k;
 }
-// lane 47 (MCP E: a 4-corner rect nose lofted into the 6-corner outline gave LOFT_INVALID): the nose stations are the hold outline
-// scaled to the old nose rects' size about their centres (same corners at every station: [t, s, d centre, z centre] per LO / HI)
-const COL_NOSE_LO = [[-42.4, 0.18, 0.36, 234.8], [-41.0, 0.26, 1.31, 231.1]];   // child side / z span = the old nose rects (d' 0.3 / -0.9, z 229..253 / 224..258); scratch fs47b: the LO nose cap (d' 0.3..2.9 after the skin cut) was too narrow for its rounds (7 sharp): child side -> d' -1.0 (cap 3.9)
-const COL_NOSE_HI = [[-42.4, 0.22, 0.24, 233.1], [-41.0, 0.26, 1.31, 231.1]];   // HI nose: d' -1.4, z 227..255
+// S5 (concepts/S5 PROOFS.md): NO nose stations. The collar loft STARTS at a COL_BLEND station (COL_START_T: LO -37, HI -35), so its
+// front is a flat start cap that the arm passes through; the arm root round + the collar rounds then leave 0 sharp edges (MCP B/D/E,
+// LO-S/LO-L/HI-S/HI-L). The old nose (lane 47 MCP E: stations at -42.4/-41 = a 4 mm fin on the arm) left 7 sharp cap edges and made
+// the #11 root crease (d' -6.2 t' -23.1 z 205) refuse R1.5; buried-nose (S4 colBlendC2) and apex-vertex lofts were LOFT_INVALID (MCP A).
+// HI starts at -35: from -37 the high arm leaves 4 cap-edge slivers (t' -37, z 261-280) that take no R1.5 (MCP B/D).
+const COL_START_T = [-37.0, -35.0];   // [LO, HI]: the first COL_BLEND station used
+function colStations(zs is number) returns array
+{
+    const t0 = zs < 0 ? COL_START_T[1] : COL_START_T[0];
+    var cs = [];
+    for (var b in COL_BLEND) if (b[0] >= t0 - 0.01) cs = append(cs, { "t" : b[0], "cs" : colBlend(b[1]) });
+    if (size(cs) == 0 || abs(cs[0].t - t0) > 0.01) throw regenError("collar: COL_START_T " ~ t0 ~ " is not a COL_BLEND station");
+    for (var t in COL_HOLD_TS) cs = append(cs, { "t" : t, "cs" : colHold() });
+    for (var t in COL_OUT_T) cs = append(cs, { "t" : t, "cs" : COL_OUT });
+    return cs;
+}
 // lane 47 (S3): the hold outline = COL_OUT with its child side on the D3b plane line (+ COL_D3B_IN)
 function colHold() returns array
 {
@@ -2846,12 +2858,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop 
     stage(context, "carrier: collar loft");
     // lane 47: the old rounded-rect stations (nose, -38.5, -33, -27, COL_T0; lanes 14 / 38 / 39) are replaced by the 6-corner stations below
     // lane 47: the collar = ONE closed-spline loft (colLoft): the front stations above (rounded rects as before), then the wing outline
-    var cs = [];
-    for (var nz in (zs < 0 ? COL_NOSE_HI : COL_NOSE_LO)) cs = append(cs, { "t" : nz[0], "cs" : colBlendC(nz[1], [nz[2], nz[3]]) });   // lane 47: the nose stations (MCP E)
-    for (var b in COL_BLEND) cs = append(cs, { "t" : b[0], "cs" : colBlend(b[1]) });
-    for (var t in COL_HOLD_TS) cs = append(cs, { "t" : t, "cs" : colHold() });
-    for (var t in COL_OUT_T) cs = append(cs, { "t" : t, "cs" : COL_OUT });
-    colLoft(context, id + "col", cs);
+    colLoft(context, id + "col", colStations(zs));   // S5: no nose stations; LO starts at -37, HI at -35 (COL_START_T)
     opTransform(context, id + "cps", { "bodies" : solids(context, id + "col"), "transform" : shearS() });
     // lane 13: NO lip ring (DEVIATION: lane 12's lofts and lane 13's offset/thicken of the mouth faces both fail in Onshape; see
     // PROGRESS session 14). The collar keeps the rear plane COL_REAR_NORING (>= 0.25 to the wing front).

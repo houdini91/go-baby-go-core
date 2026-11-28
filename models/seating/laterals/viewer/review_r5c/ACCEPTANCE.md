@@ -631,7 +631,7 @@ Deviations: groove only top + bottom (parent side = button facet = plug face; de
 (ID 0.35); flag window NOT moved (the R4.5 roll clears it, skin >= 2.1).
 
 ### Lane 47 status (2026-11-28/29): D-sp-021 / D-sp-022 fix set built (fs47g), S2 + S3 button, scratch first, FS1 integration
-Built in git (laterals-r5c-x, local only) and in Onshape FS1 (fs47g): see cad/l47/progress.txt for every step and number.
+Built in git (laterals-r5c-x, local only) and in Onshape FS1 (fs47h): see cad/l47/progress.txt for every step and number.
 - Collar: ONE closed-spline loft (6-corner stations) to the wing's leading-face outline (#1 #2 #8), seam 0.40 two-level (SEAM_T -14.3 / -13.8), no facet / no pod (#7, D-sp-020 exception removed), seam edge R1.5 (both sides R1.5: even soft V), child half held on the D3b plane line to t' -33 (S3, COL_EXT_T).
 - Button (S2 + S3 + lead): 15 x 32 oval flush in the skin, gap 0.45, 1.2 mm centred dish (chord 9 x 26), 2 Lee CI 012EG 13 M at t' -28 z 236/252 installed 14.3 (lead), lug roof 1.0 (lead), front floor d' -2.0, rib t' -21 + fin, notch, web slots roofed (#4), bolt spring 16.5. Tell flag removed (#6 #21): the orange strip in the well is the tell.
 - Forces on the built constants (forces.py + concepts/S2 spec, cad/l47/forces/): TH 0 / 17.5 / 37.3 PASS (worst mu.2 11.79, mu.3 14.63, centre min 8.14, return 3.97, re-latch 1.675, solid 1.39); spring rate x0.98 (TH 17.5) min 7.98 FAIL, x1.02 (TH 37.3) 12.03 FAIL: **marginal; weigh 2 stock springs: 1.84 N (188 g) each at 14.3 mm** (0.061 x (44.45 - 14.3); Lee +-10 % = 1.66..2.02). Controls red.
@@ -640,12 +640,14 @@ Built in git (laterals-r5c-x, local only) and in Onshape FS1 (fs47g): see cad/l4
 Deviations / named exceptions (lane 47):
 | item | what | why |
 |---|---|---|
-| #5 pin rings | NOT changed (lane 46 spot-face) | the concentric-rim version put the wing X feature in ERROR in the build; reverted |
-| #9 mouth lip | NOT changed (LIP_RS 3.0..1.5 as fs37d) | LIP_RS [1.5] put the wing X feature in ERROR in the build; reverted. Kit-on the collar covers the lip ring |
+| #5 pin rings | rim circle centred on the world-x view line through the land centre, one common radius for both pins (MCP M: builds, rim R2); measured offsets in gbgPinRim | - (an earlier wing ERROR was blamed on this; the real cause was the LIP_PIN_R line, see below) |
+| #9 mouth lip | one constant R1.5 (LIP_RS [1.5]) | kit-on the collar covers the lip ring; kit-off the lip is even |
 | oval rear rim (named exception, lead) | well rim along the oval's rear long edge (t' -15.7, z ~238-250, 20 mm): largest even radius of RIM_REAR_RS (measured: see below) | the strip to the seam is 1.9 mm on the face; the seam's R1.5 wedge (52.6 deg) uses 3.0 (S4 1: no oval move passes the forces) |
-| nose cap | 7 convex edges at t' -42.4 (d' -1..2.9, z 229-251) without R1.5 | 3 lane attempts + S4's buried-nose stations (MCP J/K: every variant LOFT_INVALID): S4 lane to re-prove |
-| #11 arm / collar crease | LO arm-root concave edge (d' -6.2, t' -23.1, z 205.1, L 115, 115 deg) takes no round (R0) | R6..1.5 tried; child-bottom corner R6 (MCP L) no change |
+| nose cap (PROVISIONAL deviation) | 7 convex edges at t' -42.4 (d' -1..2.9, z 229-251) without R1.5 | 3 lane attempts + S4's buried-nose stations (MCP J/K: every variant LOFT_INVALID); an MCP solver lane (S5) is trying other techniques |
+| #11 arm / collar crease (PROVISIONAL deviation) | LO arm-root concave edge (d' -6.2, t' -23.1, z 205.1, L 115, 115 deg) takes no round (R0) | R6..1.5 tried; child-bottom corner R6 (MCP L) no change |
 | collar child face at the seam | the hold sits on the D3b tip-tangent plane (0.05 inside), ~0.5 outside the wing face's child EDGE at the seam (-6.8) before tapering to it at t' -13 | spring seat skin needs the plane line (S3) |
 | collar bottom | outline clipped at z 204.5 (as the approved mock-up) | the wing face continues below to the leg |
 | #19 bulge crease | not changed | G2 ss5 fade by construction; the line is the bulge end (tangent edge display) |
 | #20 bolt-pocket slots kit-off | not changed | optional |
+
+Incident (lane 47): FS1 fs47d (~23:05-01:30) built with the WING X feature in ERROR (wing unmodified, no socket, chair print supports kept as 2 extra parts). Cause: my LIP_RS edit turned the rest of its source line, `const LIP_PIN_R = 2.0;`, into a comment -> undefined -> 'wingX: socket tool: Execution error'. postPush reported ok because psStatus read featureStates as a map (the API returns an array of {key, value}) and the gbgKitErr regex never matched: both fixed in the skill's helpers.js by the lead. Assemblies were repaired by REST (re-inserted carriers + button-2 springs, deleted dead carrier / flag instances, UI Fix).
