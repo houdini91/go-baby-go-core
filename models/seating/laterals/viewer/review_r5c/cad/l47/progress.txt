@@ -18,3 +18,14 @@ lane 47 start 20:53 base ca8cb69 FS git fs46, FS1 fs37d, PS1 mv 9a607e8a; task D
 23:56 MCP L (#11 a: COL_OUT child-bottom R2.5 -> R6): crease edge (d -6.8/-5.5 t -24.4/-22.9 z 208.6/206.3, 115-117 deg) still no R1.5 on LO-S/LO-L; seam R1.5 OK -> #11 deviation (crease, no round), (b) not tried (larger order change). Rim pass 2 list + 0.75 committed (fs47f).
 23:56 scratch fs47e (pinHoles reverted): wing X STILL ERROR (fstat read correctly) -> cause = LIP_RS [1.5] (only other wing diff vs fs46). Reverted (#9 deviation) -> fs47g: scratch push then FS1 push in one chain (push_g)
 00:17 ROOT CAUSE found in the SPS UI: 'wingX: socket tool: Execution error' = LIP_PIN_R swallowed into my LIP_RS comment (same line). #5 and #9 NOT the cause: both restored (MCP M: concentric pin rims build, rim R2). fs47h -> push_h (scratch, fstat, then FS1 + new postPush)
+00:41 S5 nose.patch applied (fs47i, git 19b5920); waiting for push_h2 (fs47h scratch -> FS1) before the fs47i scratch -> FS1 cycle. MCP on my stubs skipped: S5 ran MCP E on the composed patched code; the scratch build is the full-code test
+01:17 push_h2: SPS fs47h wing X = WARNING (OK, no ERROR) -> FS1 fs47h pushed (330742 B); the chain then died on 'Failed to fetch' in settle. push_i (fs47i S5) running in scratch.
+01:xx Onshape recovered from the 500/503 window (~23:00-01:00; likely my overlapping PS1 + SPS regens).
+ver_h (PS1 = fs47h): wing X WARNING, kit WARNING, 47 parts, kitErr false; postPush VERDICT FAIL: 5 features in ERROR: Sweep 3, Fillet 13, 14, 15, 18
+  (chair features, not ours; NOT yet known if pre-existing or caused by the wing change). gbgSkipped (fs47h): arm root round #11 crease
+  (d -6.2 t -23.1 z 205.1) + collar round / round 2 / round 3 nose edges at t' -42.4 (the known 7) + button opening rim 5 of 8 at R1.
+ver_i (SCRATCH = fs47i, S5 nose.patch): wing X WARNING, kit WARNING; gbgSkipped = ONLY 'button opening rim: 5 of 8 edges could not take R1'
+  (oval rear rim, the named exception): the #11 crease and every nose edge skip are GONE. gbgLowR: collar round R2.5 at t' -42.5 z 208.9 L 56
+  (arm-side, >= 1.5 OK), button rim pass 2 R0.5 (exception), latch-cut R1 at t' -31.1 z 236/252 (lug pockets, inside).
+errs (GET /features PS1 + SPS to check the 5 ERRORs): 429 retry-after 66071 s (~18 h). STOPPED all Onshape work per the brief.
+NOT done: fs47i -> FS1, assemblies, export, run_checks, shots. FS1 still = fs47h with the 5-ERROR verdict unexplained.
