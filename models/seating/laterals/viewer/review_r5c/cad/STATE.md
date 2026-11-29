@@ -1,5 +1,6 @@
 # r5c X state (lane 49, 2026-11-29) - fs47i pushed then REVERTED; PS1 will not load (429 likely)
 git HEAD = fs47i (S5 nose) + lane 48/49 docs. FS1 = fs47h (43bdcb1, sha checked after reload). SFS/SPS (SCRATCH lane39) = fs47i built.
+## Lane 50 re-run (22:04Z): STOP 504. pushFS(SFS, fs47i identical bytes) OK, then the scratch PS regen did not finish: first GET /parts hung 900 s -> 504 (1207 s total). Governor STOP until 22:54Z; lock held by l50 until ~22:49Z. No scratch pass recorded -> FS1 gate closed. FS1 = fs47h, PS1 untouched. cad/l50/progress.txt
 ## Lane 50 (21:40): BLOCKED - Onshape signed out (401 on 2nd REST call; UI shows Sign in, view-only). Nothing edited; FS1 still fs47h; plan below unchanged. cad/l50/progress.txt
 ## Lane 49
 - UI editor push (Ace, 2 hunks, sha == 19b5920) to FS1 worked; PS1 then 'Loading studio data' ~30 min -> page error (e57384a6...).
