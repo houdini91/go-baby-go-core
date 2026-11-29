@@ -1,18 +1,16 @@
-# r5c X state (lane 48, 2026-11-29 ~07:00) - fs47i NOT pushed: no safe route while browser REST is 429
-git HEAD = fs47i (S5 nose.patch) + lane 48 docs. FS1 = fs47h (unchanged). SFS/SPS (SCRATCH lane39) = fs47i built.
-## Verified in the UI (lane 48, no /api)
-- PS1 fs47h: 47 parts; red = Sweep 3, Sketch 33, Fillet 13/14/15/18 (also red in SCRATCH -> pre-existing Main) + wing/kit (Finish-skipped report, built).
-- Review asm 56 inst, 0 red/missing, one kit in one out; kit-off 16, 0 red.
-- fs47i scratch: only skip = button opening rim 5/8 R1 (named exception), no SHARP, no LOFT_INVALID, seam 0.4.
-## Why not pushed
-FS1 = 331 KB. MCP put_featurescript needs the full code inline (~100k output tokens, no cmp): forbidden by the skill.
-## Next (in order)
-1. 429 clears (~retry-after 52700 s from 06:50 -> ~21:30 29 Nov): browser pushFS fs47i -> FS1 (cmp with SFS), postPush 47..49.
-   (Or, with lead/owner OK: UI paste into FS1 editor from a loopback file; revert = paste fs47h 43bdcb1.)
-2. Assemblies 56/0 missing, kit-off 16 -> 3. export + run_checks -> 4. shots (owner angles, push front, in/out, mouth, button, collar vs fs37d, latch section)
-5. ACCEPTANCE: drop nose/#11 deviations if the mesh R1.5 probe agrees.
+# r5c X state (lane 49, 2026-11-29) - fs47i pushed then REVERTED; PS1 will not load (429 likely)
+git HEAD = fs47i (S5 nose) + lane 48/49 docs. FS1 = fs47h (43bdcb1, sha checked after reload). SFS/SPS (SCRATCH lane39) = fs47i built.
+## Lane 49
+- UI editor push (Ace, 2 hunks, sha == 19b5920) to FS1 worked; PS1 then 'Loading studio data' ~30 min -> page error (e57384a6...).
+- Reverted FS1 to fs47h (sha == 43bdcb1); PS1 again errored after 641 s (bab3b219...) -> NOT fs47i-specific.
+- Control: SCRATCH PS (no FS change, cached) loads in 10 s, 236 feat / 47 parts. Lead: account-wide 429 blocks the PS1 regen too.
+- Review asm / kit-off: NOT checked; likely show the kit failing until PS1 regenerates.
+## Next (after ~21:30, 429 cleared)
+1. Open PS1 alone; wait for its regen to fs47h (bg watcher, not model polling). postPush 47; assemblies 56/0 missing, kit-off 16.
+2. Then push fs47i (pushFS or the UI-editor hunk route, cl49/progress.txt), postPush, assemblies; revert = fs47h.
+3. export + run_checks -> 4. shots -> 5. ACCEPTANCE: drop nose/#11 deviations if the R1.5 probe agrees.
 ## Pitfalls
-- UI feature list: warnings with a report also render red (ns-list-item-error); read the tooltip, not the colour.
+- A UI-editor commit to FS1 triggers a full PS1 regen; under 429 it never finishes. Do not touch FS1 while REST is 429.
+- UI feature list: warnings with a report render red; read the tooltip.
 - Never overlap two full regens. grep '//.*const X =' after every patch.
-- Lane 47 stubs (stub47i/j) hardcode the OLD nose stations: stale for fs47i; write new stubs if MCP checks are needed.
-API: MCP 1340 -> 1339 (lane 48 used 1 call: get_api_usage). Browser REST 429 (not called).
+API: MCP 1339 (lane 49: 0 calls). Browser page-script REST: 0 calls. Onshape 429 still active (lead).
