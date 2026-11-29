@@ -651,3 +651,14 @@ Deviations / named exceptions (lane 47):
 | #20 bolt-pocket slots kit-off | not changed | optional |
 
 Incident (lane 47): FS1 fs47d (~23:05-01:30) built with the WING X feature in ERROR (wing unmodified, no socket, chair print supports kept as 2 extra parts). Cause: my LIP_RS edit turned the rest of its source line, `const LIP_PIN_R = 2.0;`, into a comment -> undefined -> 'wingX: socket tool: Execution error'. postPush reported ok because psStatus read featureStates as a map (the API returns an array of {key, value}) and the gbgKitErr regex never matched: both fixed in the skill's helpers.js by the lead. Assemblies were repaired by REST (re-inserted carriers + button-2 springs, deleted dead carrier / flag instances, UI Fix).
+
+### Lane 48 status (2026-11-29 ~07:00): UI-only verification; fs47i NOT on FS1 (push route blocked)
+Evidence: cad/l48/progress.txt. No /api call from the browser; read-only UI (feature list DOM, hover tooltips, instance lists).
+- PS1 (FS1 = fs47h): 236 features, Parts (47). Red rows = Sweep 3, Sketch 33, Fillet 13/14/15/18 (chair Main) + Wing X + kit.
+  The same 6 Main rows are red in SCRATCH lane39 PS (different FS) -> **pre-existing, not caused by the wing** (lane 47 blocker closed).
+  Wing X / kit rows are red because the UI shows the Finish-skipped report; both built (socket + kit parts present). fs47h report = arm root #11 crease, nose 7 SHARP, button rim 5/8.
+- Chair – Assembly 88a86efd: 56 instances, none red or missing; one kit seated, one out. Kit-off b6514e54: 16 instances, none red.
+- fs47i (SCRATCH lane39 PS, UI tooltip parsed): Finish skipped = ONLY 'button opening rim 5 of 8 edges R1' (named exception); no SHARP list,
+  no LOFT_INVALID, collar seam 0.4 (t' -14.7 / -14.2). Control: the same parse on PS1 (fs47h) lists the arm root, nose and SHARP edges.
+- **PENDING export (REST 429):** interference, pinch sweep, foam_cover, print audit, R1.5 edge probe on the mesh, shots of the final FS1.
+- **BLOCKED:** fs47i -> FS1. FS1 is 331 KB; mcp put_featurescript takes the code inline (model output, ~100k tokens, not byte-checkable). The skill forbids it (§4/§5). Routes: browser pushFS after the 429 clears, or an owner/lead-approved UI paste.

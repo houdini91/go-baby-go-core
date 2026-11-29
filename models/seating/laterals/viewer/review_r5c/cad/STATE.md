@@ -1,18 +1,18 @@
-# r5c X state (lane 47, 2026-11-29) - STOPPED on browser 429 (retry-after 66071 s, ~18 h from ~01:40)
-git HEAD = fs47i (S5 nose.patch on fs47h 43bdcb1). FS1 = fs47h. Scratch SFS/SPS = fs47i (built: wing/kit WARNING, kitErr empty).
-## Built
-fs47h on FS1: collar 6-corner spline loft + S3 hold, seam 0.40 two-level R1.5, no facet/pod/flag, 15x32 oval button (2 Lee, install 14.3,
-roof 1.0, rib -21, dish 1.2), bolt 16.5, LIP_RS [1.5], concentric pin rims.
-fs47i (scratch only): S5 collar start -37 LO / -35 HI: nose + #11 skips gone; only skip left = oval rear rim (named exception).
-## OPEN BLOCKER
-PS1 postPush verdict FAIL: chair features Sweep 3, Fillet 13/14/15/18 in ERROR. Unknown if pre-existing or from the wing change.
-First call after the 429 clears: GET /features on PS1 + SPS (feature index vs Wing X). If caused by fs47h: revert FS1 to
-l47/serve/fs1_before_l47.fs and report; do not push fs47i until explained.
-## Next (after 429 clears)
-1. resolve blocker -> 2. fs47i -> FS1 (one push), postPush -> 3. Chair Assembly 56/0 missing (re-insert carriers if ids moved), kit-off 16
--> 4. one export, run_checks -> 5. views47 shots + collar front vs fs37d -> 6. ACCEPTANCE numbers, drop nose/#11 if R1.5 probe agrees.
+# r5c X state (lane 48, 2026-11-29 ~07:00) - fs47i NOT pushed: no safe route while browser REST is 429
+git HEAD = fs47i (S5 nose.patch) + lane 48 docs. FS1 = fs47h (unchanged). SFS/SPS (SCRATCH lane39) = fs47i built.
+## Verified in the UI (lane 48, no /api)
+- PS1 fs47h: 47 parts; red = Sweep 3, Sketch 33, Fillet 13/14/15/18 (also red in SCRATCH -> pre-existing Main) + wing/kit (Finish-skipped report, built).
+- Review asm 56 inst, 0 red/missing, one kit in one out; kit-off 16, 0 red.
+- fs47i scratch: only skip = button opening rim 5/8 R1 (named exception), no SHARP, no LOFT_INVALID, seam 0.4.
+## Why not pushed
+FS1 = 331 KB. MCP put_featurescript needs the full code inline (~100k output tokens, no cmp): forbidden by the skill.
+## Next (in order)
+1. 429 clears (~retry-after 52700 s from 06:50 -> ~21:30 29 Nov): browser pushFS fs47i -> FS1 (cmp with SFS), postPush 47..49.
+   (Or, with lead/owner OK: UI paste into FS1 editor from a loopback file; revert = paste fs47h 43bdcb1.)
+2. Assemblies 56/0 missing, kit-off 16 -> 3. export + run_checks -> 4. shots (owner angles, push front, in/out, mouth, button, collar vs fs37d, latch section)
+5. ACCEPTANCE: drop nose/#11 deviations if the mesh R1.5 probe agrees.
 ## Pitfalls
-- Never overlap two full regens (PS1 + SPS): gave ~2 h of 500/503.
-- grep '//.*const X =' after every patch (LIP_PIN_R incident).
-- featureStates = array {key,value}; use the fixed postPush verdict.
-API: MCP 1493 -> 1340 remaining (lane 153). Browser: 429 at ~01:40, retry-after 66071 s.
+- UI feature list: warnings with a report also render red (ns-list-item-error); read the tooltip, not the colour.
+- Never overlap two full regens. grep '//.*const X =' after every patch.
+- Lane 47 stubs (stub47i/j) hardcode the OLD nose stations: stale for fs47i; write new stubs if MCP checks are needed.
+API: MCP 1340 -> 1339 (lane 48 used 1 call: get_api_usage). Browser REST 429 (not called).

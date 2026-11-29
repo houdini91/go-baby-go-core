@@ -1,0 +1,7 @@
+lane 48 start 06:49 base cd6f1da (fs47i), FS1 expected fs47h; MCP remaining 1340; browser REST 429 (no /api calls this lane)
+07:00 put_featurescript of FS1 (331 KB) = inline model output, not byte-checkable -> NOT done (skill §4/§5). Step 1 (get) skipped too: content confirmed from the UI report text (fs47h signature: #11 crease, nose 7 SHARP).
+07:05 UI PS1: 47 parts; red Sweep 3, Sketch 33, Fillet 13/14/15/18 + wing X + kit (tooltip = Finish skipped report). SCRATCH PS same 6 Main reds -> pre-existing.
+07:10 Review asm 56 inst, no red/missing names, one in one out; kit-off 16 no red.
+07:12 SCRATCH fs47i kit tooltip parsed: skips = button opening rim 5/8 R1 only; no SHARP; no LOFT_INVALID; seam 0.4.
+Step 5 MCP stubs skipped: stub47i/j hardcode old nose stations (stale for fs47i); the scratch full build is the stronger evidence.
+Step 6 shots skipped: FS1 not at fs47i. BOM/PRINT_GUIDE unchanged (no geometry change verified on FS1).
