@@ -13,12 +13,15 @@
 - **No sharp edges.** Before first use, run a finger over every edge a child or a parent can touch, with the kit on and with it off.
   Sand off any burr, string or support scar. [CHECK after final CAD: the R1.5 round on every finger-reachable edge is still OPEN in
   ACCEPTANCE (lanes 30-31)]
-- **Fit the pads BEFORE seating the child.** Connect both pads with the chair empty.
-- **Keep hands clear while connecting**, the child's and your own. The push moves the pad about 15 mm inwards and 19 mm back, and the
-  collar closes from 12 mm to 5.5 mm in front of the wing (PRINT_GUIDE, owner decision 2026-11-26).
+- **Fit the pads with the child OUT of the seat.** Connect (and release) both pads with the chair empty, then seat the child.
+  The collar closes flush onto the wing at the end of the push: the seam between them is a pinch point only an adult's hands meet,
+  during fitting (owner decision D-sp-021: the 5 mm pinch rule no longer applies to this one seam; it still applies to every other
+  moving gap).
+- **Keep hands clear while connecting**, your own fingers off the wing's front edge. The push moves the pad about 15 mm inwards and
+  19 mm back, and the collar closes onto the wing.
 - **The static pins lock the kit.** With the two M5 pins in, the button still sinks and shows orange, but the kit does NOT come out.
   Take both pins out before you release. Never pull hard against the pins.
-- **Tug test after every connect.** Check that no orange shows (button well and collar-top window), then pull the pad firmly
+- **Tug test after every connect.** Check that no orange shows in the button well, then pull the pad firmly
   straight back out, the way it went in: it must not move. [OWNER CONFIRM: the tug force; no number is given in the design docs]
 - **Small loose parts** (spare pins, caps, screws) go in their pockets or a closed kit bag, never loose near the child.
 - **Broken carbon pin = do not use.** The carbon pins are the designed weak point. If a pad is knocked hard and goes loose at the arm,

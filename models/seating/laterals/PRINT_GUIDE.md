@@ -7,15 +7,16 @@ block: Concept A straight push, metres). The 8 carriers come from the two carrie
 orientation below in the slicer. Overhang audit: `cad/l29/print_audit.py` (logs per lane in cad/l3x/).
 
 **Print the coupon first** (ROUND5_PLAN 5c.17 and the coupon tests below): it sets the clearances, the press force and the click.
+**Before printing anything, weigh 2 stock springs** at 14.3 mm (build pack test plan, test 0): the 2-spring oval button holds its
+force rules only within about -1.5 / +2 % of the nominal spring rate (D-sp-022, S2).
 
 | Part | Orientation | Supports | Notes |
 |---|---|---|---|
 | WG wing reprint (L / R) | upright, as the chair's wing | slicer supports outside only: the bulge's outboard underside | inside the socket nothing needs support (teardrop roofs, bridges <= 11) |
 | AR carrier (8) | **upright as fitted** (plug standing, collar down) | tree supports outside only: the plug floor arch, the collar underside, the arm, the tenon | the plug's d' faces and bearing bands print as walls; plug bending stays in the layer plane. Not on the parent face, not on the plug's side |
-| BT button (cap + skirt + 3 webs + tip block with the foot pocket + 2 snap arms) | **z-HIGH face down** (the long side WITH the shallow 0.75 jog on the bed) | none | lane 32: the cap no longer runs on as a plate over the web slots (it closed on a finger under the wing lip); the spring bore ends in a 1.2 mm GRIP that holds the spring's end coil |
+| BT button (15 x 32 oval cap + skirt + 2 webs + tip block with the foot pocket + 2 snap arms + spring lug) | **z-HIGH face down** [CHECK after final CAD: the print face of the lane 47 oval button] | none | lane 47: one 15 x 32 oval with a 1.2 mm thumb dish; the lug forward of the oval holds the 2 button springs, each bore ends in a 1.2 mm GRIP that holds the spring's end coil |
 | BL bolt (8 x 27, 30 deg lead-in, foot) | **z up** | none | spring bore teardrop + end-coil grip at its top |
 | TS tell strip | flat, its d' face on the bed | none | **orange PETG**. Lane 32: it SNAPS into its recess (a bump on each end) |
-| TF tell flag (lane 33) | flat, its -t' face on the bed (stem + head lie flat) | none | **orange PETG**. The standing-view tell: its foot snaps into a socket in the button's z-high face (2 detent bumps) |
 | PC pin cap (0 or 2) | flat outer face on the bed (cone up) | none | only when the static pins are not used |
 | DP depth piece | joint end down | as r5b, on the hidden side | the review setting is D1; do not print **D0** until ROUND5_PLAN 5c.12 is settled |
 | PD pad shell | child side down | tree supports on the child side only | pad screw M5 x 12 DIN 7991 in a countersink |
@@ -27,34 +28,36 @@ throat to rear), the bolt pocket in the wing's bulge (socket wall t' -2..10, z 2
 (the defined weak point: keep it as specified so it breaks where intended).
 
 **Dry PTFE (BOM GBG-SP-PT-r5c):** optional, a light coat on the bolt's sides and the button's skirt / webs only if the coupon's dry
-press is above 12 N (lane 32 model with the stock spring and bore drag: press 7.8 N at mu 0.2, 10.0 at mu 0.3; insertion 11.6 N).
+press is above 12 N (lane 47 model, 2-spring oval button: press 8.7 N at the oval centre, 11.3 N worst at mu 0.2, 14.6 N worst at mu 0.3;
+insertion 4.4 N).
 
-**Assembly order (one way only; the parts are captive once the pair is in):**
+**Assembly order (one way only; the parts are captive once the pair is in).** Fit and remove the pads with the child OUT of the
+seat: the collar closes flush onto the wing at the end of the push (D-sp-021), so this is an adult-only step.
 1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with high-Tg epoxy; let it cure.
    Cut 4 more as spares (the pins are the designed weak point).
 2. Press the two M5 nuts into the plug's nut pockets from the plug's inner face (crush ribs; lane 32: the pockets sit near the
    plug's rear end), and the tenon's M5 nut into its side slot.
 3. PTFE as above (only if needed).
 4. Push the orange tell strip into its recess in the lower wall of the button well until both end bumps click.
-5. Springs (the ONE stock type, Lee CI 012EG 13 M): push one spring's end into the BOLT's spring bore until the end coil grips;
-   push the other into the BUTTON's bore the same way. Each spring now hangs from its part (no loose spring at step 7).
+5. Springs (the ONE stock type, Lee CI 012EG 13 M; 3 per carrier, from the weighed batch): push one spring's end into the BOLT's
+   spring bore until the end coil grips (installed length 16.5); push the other TWO into the two bores in the BUTTON's lug (forward
+   of the oval) the same way (installed length 14.3). Each spring now hangs from its part (no loose spring at step 7).
 6. Slide the bolt's foot into the button's foot pocket ALONG z (from either end; the bolt is symmetric in z). Bolt + button are now
    one pair: the button follows the bolt both ways.
-7. Drop the pair in from the parent side: the bolt's spring over its guide post, the button's spring over its guide pin on the boss,
-   the webs between the ribs, the cap into the well; push until the two snap arms click under their ledges.
-7b. Lane 33, tell flag: press the button down about 3 mm and hold it; drop the orange flag in through the small window on the TOP
-   of the collar, foot first, and push its foot into the socket in the button until it clicks (2 bumps). Let go: the flag slides
-   under the collar top and the window shows no orange.
-8. Check: press the button (bolt goes in, orange shows in the well AND in the collar-top window), let go (orange hidden in both). Kit OFF the cap stands about 0.5 proud of the
-   facet: that is right (lane 32: on the chair the bolt's top lands on the pocket floor and the cap sits flush; the snap arms then
+7. Drop the pair in from the parent side: the bolt's spring over its guide post, the button's two springs over their two guide pins,
+   the webs into their slots, the button's notch over the rib, the oval cap into the well; push until the two snap arms click under
+   their ledges.
+8. Check: press the button (bolt goes in, orange shows in the well), let go (orange hidden). Kit OFF the oval cap stands about
+   0.5 proud of the collar's face: that is right (lane 32: on the chair the bolt's top lands on the pocket floor and the cap sits flush; the snap arms then
    only keep the pair in when the kit is off).
 9. Depth piece onto the tenon, M5 x 12 countersunk. The two M5 nuts into the foot's pockets; slide the pad's rail into a groove
    until the snap bump clicks; M5 x 12 countersunk (DIN 7991, flush) from the child side.
 10. Foam + cover; press the clip ring in until the barb clicks.
 
 **Connecting (parent instructions):**
-- **Fit the pads before seating the child; keep children's hands clear while connecting.** (The push moves the pad inboard about
-  15 mm and rearward about 19 mm, and the collar closes from 12 mm to 5.5 mm in front of the wing: owner decision 2026-11-26.)
+- **Fit the pads with the child out of the seat; keep children's hands clear while connecting.** (The push moves the pad inboard
+  about 15 mm and rearward about 19 mm, and the collar closes flush onto the wing with one even soft seam: owner decisions D-sp-021 /
+  D-sp-022, 2026-11-28. The 5 mm pinch rule no longer applies to this seam: it is an adult-only fitting step.)
 - Push the plug straight into the mouth (no turn); the bolt rides its lead-in and clicks into the pocket. The orange tell shows
   while the bolt is held in and hides only when the bolt is fully out (latched). Look at the button after every connect.
 - Then either fit the two M5 x 20 static pins from the parent side into the plug's nuts, or press the two flush caps in.
@@ -65,8 +68,6 @@ press is above 12 N (lane 32 model with the stock spring and bore drag: press 7.
 - Spare caps (lane 33): park them in the pockets in the depth piece's tenon socket floor (cone first, press until the stem's
   rib grips) BEFORE fitting the depth piece onto the tenon; the tenon then covers them. Spare M5 x 20 pins + nuts: no pocket yet
   (see ACCEPTANCE, lane 33 open item): keep them out of the child's reach. Never leave pins or caps loose near the child.
-- **Collar-top window (lane 33):** a standing parent can check the latch from above: any orange in the small window on the top
-  of the collar means the bolt is NOT home. A window that shows no orange even with the button pressed means the flag is missing.
 
 **Coupon tests (lane 32 additions in bold):**
 - C-PRESS: press force with the thumb at the cap's centre and at **both ends of the cap in t' AND in z** (dry, then PTFE); <= 12 N.
@@ -76,7 +77,7 @@ press is above 12 N (lane 32 model with the stock spring and bore drag: press 7.
 - **C-PULL: a full printed CARRIER (not the coupon plug end) in a printed wing, latched, static pins OUT (the empty pin bores are the
   worst case), pulled at a pad CORNER in the lateral direction to the 348 N fuse load: the carrier must not crack before the fuse.**
   (The coupon plug end cannot prove the plug's strength.)
-- C-SPR: the spring fixture (stop sleeves L 19.4 bolt / L 14.5 button): F = k (44.45 - L); accept k 0.055-0.067 N/mm (Lee +-10 %).
+- C-SPR: the spring fixture (stop sleeves L 16.5 bolt / L 14.3 button): F = k (44.45 - L); accept k 0.055-0.067 N/mm (Lee +-10 %).
 - The clearance ladders (P / B / C / K / W gauges): the tightest one that slides freely sets the value.
 
 ---

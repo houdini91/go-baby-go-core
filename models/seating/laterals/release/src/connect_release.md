@@ -1,17 +1,18 @@
 ## For parents: putting the side pads on and taking them off
 
-Source: `PRINT_GUIDE.md` ("Connecting", "Release", assembly step 8). Do this with the chair empty and the child's hands away from the wing.
+Source: `PRINT_GUIDE.md` ("Connecting", "Release", assembly step 8). **Do this with the child out of the seat**: the collar closes
+flush onto the wing at the end of the push.
 
 <div class="pboxes">
 <div class="pbox"><h3>1 Connect</h3><ol>
 <li>Seat the child only after both pads are on.</li>
 <li>Hold the carrier by its arm. Line the plug up with the mouth in the wing's front edge.</li>
 <li>Push it <b>straight in</b>. Do not turn it. It clicks when the bolt goes home.</li>
-<li>Look: no orange in the button well, no orange in the small window on top of the collar.</li>
+<li>Look: no orange in the button well.</li>
 <li>Fit the two M5 x 20 static pins from the parent side, or press the two flush caps in.</li>
 </ol></div>
 <div class="pbox"><h3>2 Check (every time)</h3><ul>
-<li><b>No orange anywhere</b> = latched. The button cap sits flush with its facet.</li>
+<li><b>No orange in the button well</b> = latched. The oval button sits flush in the collar's face, and the collar sits flush on the wing.</li>
 <li><b>Tug test:</b> pull the pad firmly straight back out, the way it went in. It must not move.</li>
 <li>Orange still showing? The bolt is not home. Do not seat the child: pull the kit out, push it in again and check again.</li>
 <li>Kit off the chair, the cap stands about 0.5 mm proud: that is right.</li>
@@ -27,11 +28,11 @@ Source: `PRINT_GUIDE.md` ("Connecting", "Release", assembly step 8). Do this wit
 <li>While you push in, orange shows; it hides when the bolt clicks home.</li>
 <li>With the static pins in, the button still shows orange when pressed, but the kit is <b>not</b> free: orange means "latch open",
 not "kit free".</li>
-<li>The collar-top window shows no orange even with the button pressed? The tell flag is missing: do not use until it is refitted
-(assembly step 7b).</li>
+<li>No orange in the well even with the button pressed? The tell strip is missing: do not use until it is refitted
+(assembly step 4).</li>
 </ul></div>
 </div>
 
 **Spare caps** park in the pockets in the depth piece's tenon socket floor before the depth piece goes on the tenon.
 **Spare pins and nuts** have no pocket yet: keep them in a closed bag out of the child's reach.
-[CHECK after final CAD: the lane 33 stowage pockets and the collar-top window are not built yet]
+[CHECK after final CAD: the lane 33 stowage pockets are not built yet]

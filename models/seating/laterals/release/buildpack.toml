@@ -14,7 +14,7 @@
 [pack]
 title          = "GbG Side Pads r5c - Build Pack"
 version        = "r5c"
-status         = "DRAFT - text written for Concept A; waiting for the final CAD (images, microversions, CHECK items)"
+status         = "DRAFT - text updated for D-sp-021 / D-sp-022 (flush collar, 15 x 32 oval button, 2 button springs, no tell flag); waiting for the final CAD export (images, microversions, CHECK items)"
 release_date   = ""          # TO FILL: the date the owner releases this pack
 onshape        = ""          # TO FILL: Onshape doc, branch / version and Part Studio microversion of the final CAD
 cover_image    = "review/cover.png"
@@ -71,7 +71,8 @@ confirmed = false
 parts = [ { file = "PRINT_GUIDE.md", start = '^\*\*Assembly order', end = '^\*\*Release:\*\*' } ]
 images = [
   { file = "review/assembly_parts.png",   caption = "All the parts of one side, laid out and labelled by part number" },
-  { file = "review/assembly_carrier.png", caption = "The carrier with its latch parts fitted" },
+  { file = "review/assembly_carrier.png", caption = "The carrier with its latch parts fitted: bolt, oval button, its 2 springs and the orange tell strip" },
+  { file = "review/collar_seam.png",      caption = "Kit on: the collar flush on the wing with one even soft seam (parent side)" },
   { file = "review/assembly_pad.png",     caption = "Depth piece, pad, foam, cover and clip ring" },
   { file = "review/fitted_on_chair.png",  caption = "The kit fitted on the chair" },
 ]
@@ -96,7 +97,7 @@ parts = [
 ]
 images = [
   { file = "review/connect.png", caption = "Connecting the kit" },
-  { file = "review/latched_check.png", caption = "How to see that it is latched" },
+  { file = "review/latched_check.png", caption = "How to see that it is latched: no orange in the button well" },
   { file = "review/release.png", caption = "Releasing the kit" },
 ]
 
@@ -105,6 +106,7 @@ id = "tests"
 title = "Test plan (coupon and load tests)"
 confirmed = true
 parts = [ { file = "release/src/tests.md" } ]
+images = [ { file = "review/spring_weigh.png", caption = "Test 0: weighing a stock spring pressed to 14.3 mm on a kitchen scale" } ]
 
 [[section]]
 id = "deviations"

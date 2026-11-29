@@ -1,19 +1,29 @@
 ## Test plan
 
 Print and test the coupon (GBG-SP-CPN-r5c) **before** any production part. Then test the first full set before a child uses it.
-Sources: `PRINT_GUIDE.md` (coupon tests), `ROUND5_PLAN.md` (5c tests T1, T2, T11, T12; §5), `viewer/review_r5c/cad/STATE.md` (forces).
+Sources: `PRINT_GUIDE.md` (coupon tests), `ROUND5_PLAN.md` (5c tests T1, T2, T11, T12; §5), `viewer/review_r5c/cad/STATE.md` and
+`viewer/review_r5c/cad/l47/forces/` (forces of the lane 47 build), `DECISIONS.md` D-sp-022 (S2 / S3 spring updates).
+
+### Before printing: weigh 2 stock springs
+
+The 2-spring oval button passes the force rules only within about -1.5 / +2 % of the nominal spring rate (D-sp-022, S2), so check
+the springs before any part is printed.
+
+| # | Test | How | Pass |
+|---|---|---|---|
+| 0 | Spring weigh | Take 2 springs from the Lee CI 012EG 13 M stock. Stand each on a kitchen scale and press it down with a flat plate to **14.3 mm** (a 14.3 mm spacer next to the spring stops the plate) | About 1.9 N each (model: 0.061 N/mm x (44.45 - 14.3) = 1.84 N, about 188 g on the scale, at the nominal rate): [CHECK after final CAD: the exact force at 14.3 mm and its pass band, from l47 ACCEPTANCE (not written yet): TBD]. Outside the band: do not print; report it (the button layout needs a re-check) |
 
 ### Coupon tests (before production parts)
 
 | # | Test | How | Pass |
 |---|---|---|---|
-| 1 | C-SPR spring rate | Spring fixture, stop sleeves L 19.4 (bolt) / L 14.5 (button): F = k (44.45 - L) on a kitchen scale | k 0.055-0.067 N/mm (Lee ±10 %) |
+| 1 | C-SPR spring rate | Spring fixture, stop sleeves L 16.5 (bolt) / L 14.3 (button): F = k (44.45 - L) on a kitchen scale | k 0.055-0.067 N/mm (Lee ±10 %); for the button springs see test 0 |
 | 2 | Clearance ladders | Plug P, bands B, bolt channel C (0.10 / 0.15 / 0.20), pocket front K (0.15 / 0.20 / 0.30), web slot W (0.2 / 0.3 / 0.4) | The tightest gauge that slides freely sets each value |
-| 3 | C-PRESS press force | Thumb at the cap's centre and at both ends of the cap in t' and in z; dry, then with dry PTFE | ≤ 12 N (model: 7.8 N at mu 0.2, 10.0 N at mu 0.3). PTFE only if dry is above 12 N |
-| 4 | Insertion | Blind one-hand push-in through the full stroke | ≤ 25 N, no binding (model 11.6 N) |
-| 5 | C-RET / C-RELATCH | Let go from every point of the stroke | The button returns and the bolt re-latches by itself (model: return 1.77 N, re-latch 1.99 N, bar ≥ 1.5) |
+| 3 | C-PRESS press force | Thumb at the oval's centre and at both ends of the oval in t' and in z; dry, then with dry PTFE | ≤ 12 N (model, lane 47: 8.7 N at the centre and 11.3 N at the worst point at mu 0.2; 14.6 N worst at mu 0.3). PTFE only if dry is above 12 N |
+| 4 | Insertion | Blind one-hand push-in through the full stroke | ≤ 25 N, no binding (model 4.4 N at mu 0.3) |
+| 5 | C-RET / C-RELATCH | Let go from every point of the stroke | The button returns and the bolt re-latches by itself (model, lane 47: return 3.97 N, re-latch 1.68 N, bar ≥ 1.5) |
 | 6 | Wobble | Plug in the socket slice, 20 N rock at 60 mm, with the ladder gauges | Target ≤ 0.5 mm; CAD gives about 0.9 (Deviations): pick the clearances from the ladders |
-| 7 | C-HOOK | 500 connects at room temperature, then 24 h at 60 °C with the pair in, kit off | No whitening or set at the hooks and the up-stop; the cap still flush when connected |
+| 7 | C-HOOK | 500 connects at room temperature, then 24 h at 60 °C with the pair in, kit off | No whitening or set at the hooks and the up-stop; the oval still flush when connected |
 | 8 | C-PULL | A full printed carrier (not the coupon plug end) in a printed wing, latched, static pins OUT, pulled at a pad corner sideways to the 348 N fuse load | The carrier does not crack before the carbon fuse |
 
 ### Before use (the first full set)
