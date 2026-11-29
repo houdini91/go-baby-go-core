@@ -1,5 +1,6 @@
 # r5c X state (lane 49, 2026-11-29) - fs47i pushed then REVERTED; PS1 will not load (429 likely)
 git HEAD = fs47i (S5 nose) + lane 48/49 docs. FS1 = fs47h (43bdcb1, sha checked after reload). SFS/SPS (SCRATCH lane39) = fs47i built.
+## Lane 50 (21:40): BLOCKED - Onshape signed out (401 on 2nd REST call; UI shows Sign in, view-only). Nothing edited; FS1 still fs47h; plan below unchanged. cad/l50/progress.txt
 ## Lane 49
 - UI editor push (Ace, 2 hunks, sha == 19b5920) to FS1 worked; PS1 then 'Loading studio data' ~30 min -> page error (e57384a6...).
 - Reverted FS1 to fs47h (sha == 43bdcb1); PS1 again errored after 641 s (bab3b219...) -> NOT fs47i-specific.

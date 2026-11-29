@@ -1,0 +1,7 @@
+2026-11-29 21:38:10 l50 start: read BRIEF.md
+21:39:52 step 0: governor STOP none, lock free, l50 0/60; MCP get_api_usage remaining 1340 (used 1160/2500). gate fs47i: mcp PASS, fs1 REFUSED (no scratch pass) as expected.
+Local: git FS sha 84fe00ce...e370 331011 B == fs47i; fs47h from 43bdcb1 sha 405ab658...b34f. loopback 4432 serve=/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l50/serve. Closed tab 693427820; window.LANE=l50, helpers loaded in 693427756.
+REST 1: GET elements 200 (SFS = c692bf78c876a7921d2c1a94, SPS ea4d3727; PS1 mv 4f93edc0, FS1 mv 269aba44, SFS mv 9a3eeeac).
+REST 2: GET SFS contents -> 401 (85 ms). UI banner: 'Your Onshape session has timed out... Click here to reconnect' -> clicked -> 'Document permissions have changed. Refresh the browser' -> reloaded on the SFS tab.
+After reload: header shows 'Sign in' / 'Create account' and 'This document was shared via a link and is view only' -> SIGNED OUT.
+BLOCKED: Onshape signed out. No credentials typed. No Onshape edit made: FS1 = fs47h untouched, SFS/SPS untouched, no regen started. Steps 1-7 not run.
