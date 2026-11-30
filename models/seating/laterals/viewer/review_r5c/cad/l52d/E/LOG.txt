@@ -15,3 +15,16 @@ PROOF   loftemu_proof.log: current LO 36/96 curves folded (1.68 mm), HI 51/96 (1
         in all three parameterizations. Patch applies (patch + cmp), fs_modules verify BYTE-IDENTICAL round trip.
 OPEN    CAD lane: MCP test of colloft_bundle.fs (fs_modules compose colStations colLoft, 10.4 KB) with stub stations for LO and HI
         (1 solid, no LOFT_INVALID), then the export: kit_sharp + ks3 on the box above must show 0 LOW-R; collar rounds without new gbgLowR.
+
+CHECK-TOOL FIXES (skill ~/.claude/skills/gobabygo-onshape-cad/scripts/checks; originals in the session scratchpad; logs in E/tools/)
+1 latch_checks.py D3b: compared every wing vertex at d' < 2, which includes the socket mouth / lip (an intended change), so l51
+  reported 0.676 mm. Now: the child face only (FS keepPt 'inner' box + vertex normal facing -d'). stl_l51 vs stl_l47: 0.0000 mm over
+  167 vertices. Control D3B_CTL=1 (old wing +0.10 d'): reads 0.1000 (red, as it must). 0 vertices -> COULD NOT LOOK.
+2 channel_skin.py: a ray starting inside solid (no channel at t' 9) was reported as 0.00 THROUGH. Now an inside-start ray (odd +d'
+  hit parity) is skipped and counted; t' 9 reads 'no channel'. Control CH_CTL=1 (2 mm hole through the floor at t' 3): t' 3 reads 0.00
+  THROUGH (red). Other rows unchanged (1.20 / 1.24 / 1.00: the 1.0 at t' -1..8 is the real item 9 finding, fixed by CH_SKIN 1.25).
+3 latch_checks.py s8 print audit: audited the button z-high face down; PRINT_GUIDE says front (-t') face down. Now: button +t' up
+  (BTN_UP overrides), bolt z up, tell d' face down, and the carrier upright (z up) added. Button: 1 unsupported patch (121 mm2, span
+  6.7, 3.1 above the bed: the floating front face = PRINT_GUIDE OPEN review #4) instead of 7 in the wrong orientation (BTN_UP=0,0,-1).
+  CTL8 shelf -> 2 unsupported (red). Carrier upright: 9 unsupported / > 11 (largest 208 mm2 at the plug floor arch) = the tree
+  supports PRINT_GUIDE already lists; reported, not a new finding.
