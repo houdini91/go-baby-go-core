@@ -17,25 +17,26 @@ Evidence, line by line: `viewer/review_r5c/ACCEPTANCE.md`. CAD log: `viewer/revi
 - **Wing reprint (GBG-SP-WG-{L,R}-r5c):** the wing stays whole. A closed stadium socket sits in the leading edge (17 x 90 plug
   + 0.35), with a teardrop roof so it prints upright. The extra thickness is a faired bulge on the parent side only; the
   child-side face is the original wing's. The old r5b tongue slot, latch groove, cheek swell and W2 clamp holes are gone or filled.
-- **Carrier x 8 (GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c):** a prismatic 17 x 90 plug, a 5.5 neck (the collar never closes on the
-  wing), the latch, two captive M5 nuts for the static pins, and the r5b 22 x 31 arm + 16 x 24 tenon (carbon pins).
+- **Carrier x 8 (GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c):** a prismatic 17 x 90 plug, a collar that follows the wing's leading-face
+  outline and closes flush onto it (an even soft-V seam, about 0.4 mm seated; D-sp-021 / 022), the latch, two captive M3 nuts for
+  the static pins, and the r5b 22 x 31 arm + 16 x 24 tenon (carbon pins).
 - **Connect: a straight push** along the socket axis, with no turn and no cams. The bolt clicks home by itself. **Release:**
   press the button and pull the pad straight out.
-- **Latch (two parts, captive):** an **8 x 27 bolt** slides out of the plug into a pocket in the wing's **parent-side bulge**.
-  The **button** sits in a ~37 deg facet on the collar (R8 crease). The bolt's foot is captured in the button's tip block, so a
-  bolt that is not fully home holds the button down. Each part has its own spring.
-- **Springs: 2 per carrier, ONE stock type for both parts:** Lee Spring **CI 012EG 13 M** (0.30 wire x OD 5.54 x 44.45 free,
-  0.061 N/mm). Lane 32 model: press ~7.8 / 10.0 N (limits 12 / 15), self re-latch ~2.0 N, insertion ~11.6 N (final values in
-  ACCEPTANCE.md). Dry PTFE on the sliding faces; the coupon measures the real forces.
-- **Tells:** an **orange tell on the button** shows in the button well whenever the bolt is not fully home and is hidden when
-  latched. A **collar-top tell window** (small orange flag GBG-SP-TF under a window in the collar top) lets a standing parent
-  check from above: any orange means NOT latched (final geometry in ACCEPTANCE.md).
-- **Static pins (optional):** 2 x **M5 x 20 DIN 7991**, from the parent side, heads flush, into the captive nuts; otherwise the
-  flush caps GBG-SP-PC-r5c. **Stowage:** a pocket in the depth piece's tenon-socket floor holds the unused caps under the tenon
-  (final values in ACCEPTANCE.md; a stowage place for spare pins is still open).
+- **Latch (Concept A, two parts, captive):** an **8 x 27 bolt** slides out of the plug into a pocket in the wing's **parent-side
+  bulge**. The **button** is one ~15 x 32 oval flush in the collar skin (1.2 mm dish, no pod, no facet), printed in a contrasting
+  PETG (default charcoal). The bolt's foot is captured in the button's tip block, so a bolt that is not fully home holds the
+  button down.
+- **Springs: 3 per carrier (1 bolt + 2 button), ONE stock type:** Lee Spring **CI 012EG 13 M** (0.30 wire x OD 5.54 x 44.45
+  free, 0.061 N/mm). The 2-spring button is marginal on spring rate: **weigh 2 stock springs before printing** (PRINT_GUIDE).
+  Dry PTFE on the sliding faces; the coupon measures the real forces (final values in ACCEPTANCE.md).
+- **Tell:** an **orange strip in the button well** shows whenever the bolt is not fully home and is hidden when latched. The
+  earlier collar-top tell flag (D-sp-003 / 017) was dropped in D-sp-022.
+- **Static pins (optional):** 2 x **M3 x 20 DIN 7991** + M3 nuts (D-sp-015, was M5), from the parent side, heads flush;
+  otherwise the flush caps GBG-SP-PC-r5c. **Stowage:** pockets in the depth piece's tenon-socket floor hold the unused caps under
+  the tenon; spare pins have no pocket yet.
 - **Depth piece, pad, clip ring, foam, cover:** as r5b (section below), renumbered -r5c. See ROUND5_PLAN 5c.12 for the D0 depth.
-- **Use:** **fit the pads before the child sits in the chair**, and keep hands clear while connecting (the push moves the pad
-  inboard).
+- **Use:** **fit the pads with the child out of the seat**, and keep hands clear of the collar-to-wing seam while pushing (the
+  push moves the pad inboard).
 - **Coupon** (kit option "Test coupon"): latch ladders, a PTFE pair and a spring fixture. Print it and pass its tests before
   printing a carrier set.
 

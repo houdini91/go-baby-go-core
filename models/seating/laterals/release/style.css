@@ -23,6 +23,9 @@ table.bom td.pn { white-space: normal; word-break: break-word; min-width: 30mm; 
 .flag { display: inline-block; font-size: 6.8pt; font-weight: bold; padding: 0.2mm 1.2mm; border-radius: 1mm; color: #fff; background: #777; }
 .flag.buy { background: #c0392b; }
 .flag.stock { background: #2b7a3d; }
+.flag.owner { background: #6c3fa0; }
+.tofill-i.check { background: #dfeaff; color: #1d4f91; }
+.tofill-i.owner { background: #eadcff; color: #4f2a85; }
 .tofill { border: 1.6px dashed #d9822b; background: #fff6e8; padding: 2mm 3mm; margin: 2.5mm 0; border-radius: 1.5mm; break-inside: avoid; }
 .tofill .tf-h { font-weight: bold; color: #b0601a; font-size: 8pt; letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 0.8mm; }
 .tofill p { margin: 0.5mm 0; }
@@ -57,3 +60,8 @@ table.bought td:nth-child(1) { width: 27mm; } table.bought td:nth-child(3), tabl
 table.bought td:nth-child(5) { width: 24mm; }
 thead { display: table-header-group; }
 h2 + table { break-before: avoid; }
+.pboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3mm 0; }
+.pbox { border: 1.4px solid #2b5d8a; border-radius: 2mm; padding: 2mm 3mm; break-inside: avoid; background: #f6f9fc; }
+.pbox h3 { margin: 0 0 1.5mm 0; color: #2b5d8a; }
+.pbox ol, .pbox ul { margin: 0; padding-left: 5mm; }
+.pbox li { margin: 0.8mm 0; }

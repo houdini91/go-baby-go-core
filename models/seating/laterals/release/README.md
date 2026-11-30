@@ -23,16 +23,20 @@ source/heading, and a checklist longer than one page. `--strict-stl` also fails 
 | Section | Source |
 |---|---|
 | Cover | `buildpack.toml [pack]` (version, status, release date, Onshape version), `review/cover.png`, git HEAD |
-| What it is / safety | `README.md` § What it is; `release/src/safety.md` |
+| What it is / safety | `release/src/what_it_is.md` (Concept A; the design README still describes the turn mechanism); `release/src/safety.md` |
 | BOM, checklist | `viewer/review_r5c/BOM_r5c.md` (printed / bought tables, notes); orientation joined from the `PRINT_GUIDE.md` part table by code |
-| Print settings | `PRINT_GUIDE.md` (coupon-first line, part table, modifiers, PTFE); `release/src/print_settings.md` |
+| Print settings | `PRINT_GUIDE.md` (coupon-first line, part table, modifiers, PTFE); `release/src/print_settings.md` (filament + strength zones per part, the GA tool orientation via `[pack] print_extra`) |
 | Rod gauge | `release/src/rod_gauge.md`; pin length = `SIDEPAD_PIN2_L` in `headrest/generator/rod_cutting_gauge.py`; counts from the BOM |
 | Assembly | `PRINT_GUIDE.md` assembly order; `review/assembly_*.png`, `review/fitted_on_chair.png` |
 | Fitting | `release/src/fitting.md`; `ROUND5_PLAN.md` §3.4 heights, §3.5 depth pieces; `review/heights.png` |
-| Connect / release | `release/src/connect_release.md`; `PRINT_GUIDE.md` release paragraph; `review/connect.png` etc. |
-| Test plan | `ROUND5_PLAN.md` § 5c tests |
-| Deviations | `REVIEW.md` § Deviations already listed for the owner |
+| Connect / release | `release/src/connect_release.md` (the four parent boxes, from the `PRINT_GUIDE.md` connect / release text); `review/connect.png` etc. |
+| Test plan | `release/src/tests.md` (PRINT_GUIDE coupon tests + ROUND5_PLAN 5c.T1/T2/T11/T12; ROUND5_PLAN § 5c tests still lists the turn mechanism) |
+| Deviations | `release/src/deviations.md` (from ACCEPTANCE lanes 28-30, STATE lane 32, PRINT_GUIDE; REVIEW.md § Deviations is the lane 15 list) |
 | Revision history | `release/CHANGELOG.md` + the dated top-level headings of `REVIEW.md` |
+
+Two more markers fail the check like TO FILL, so nothing unsettled slips into a release: `[CHECK after final CAD: ...]` for a value
+the CAD lane may still change, and `[OWNER CONFIRM: ...]` for a fact only the owner can settle (also as a BOM Source cell starting
+`OWNER CONFIRM`). Remove the marker once the value is checked.
 
 Source text can use `{{const:<file>:<NAME>}}` (a Python constant) and `{{bom:<part no.>:<column>}}`.
 

@@ -6,8 +6,25 @@
   been checked by the child's PT/OT.
 - **PETG for every printed part.** PLA only for a throwaway fit check: it creeps and cracks under load and in a hot car.
 - **Print the test coupon first**, and do not print production parts before it passes.
-- **Small loose parts** (spare pins, caps, screws) go in the kit bag, never loose near the child.
 - Wear a mask (FFP3), goggles and gloves when cutting carbon rod; cut outside or over a damp cloth.
 
-> TO FILL: the design-specific safety rules of the final latch (pinch points while connecting, what must be checked before
-> every drive, any parts that must never be left out). Write them in this file, `release/src/safety.md`.
+### Rules for this design
+
+- **No sharp edges.** Before first use, run a finger over every edge a child or a parent can touch, with the kit on and with it off.
+  Sand off any burr, string or support scar. [CHECK after final CAD: the R1.5 round on every finger-reachable edge is still OPEN in
+  ACCEPTANCE (lanes 30-31)]
+- **Fit the pads with the child OUT of the seat.** Connect (and release) both pads with the chair empty, then seat the child.
+  The collar closes flush onto the wing at the end of the push: the seam between them is a pinch point only an adult's hands meet,
+  during fitting (owner decision D-sp-021: the 5 mm pinch rule no longer applies to this one seam; it still applies to every other
+  moving gap).
+- **Keep hands clear while connecting**, your own fingers off the wing's front edge. The push moves the pad about 15 mm inwards and
+  19 mm back, and the collar closes onto the wing.
+- **The static pins lock the kit.** With the two M3 pins in, the button still sinks and shows orange, but the kit does NOT come out.
+  Take both pins out before you release. Never pull hard against the pins.
+- **Tug test after every connect.** Check that no orange shows in the button well, then pull the pad firmly
+  straight back out, the way it went in: it must not move. [OWNER CONFIRM: the tug force; no number is given in the design docs]
+- **Small loose parts** (spare pins, caps, screws) go in their pockets or a closed kit bag, never loose near the child.
+- **Broken carbon pin = do not use.** The carbon pins are the designed weak point. If a pad is knocked hard and goes loose at the arm,
+  replace the pins from the spares (BOM notes) before the next use.
+- **Hot car.** At 60 °C the PETG strength margins fall about 3 times while the carbon fuse does not, so in a hot car the plastic gives
+  before the fuse (Deviations). [OWNER CONFIRM: the parent rule for a hot chair]
