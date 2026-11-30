@@ -1,0 +1,17 @@
+lane 40 MCP stub t_roll2 (l40/t_roll2.fs, edited by hand from compose: rrLoft without the try/catch, batch-only rounds;
+the first 4-case run with roundEdgesR edge-by-edge timed out the MCP client at 300 s, result lost).
+Stand-ins: collar loft as buildCarrierX (HI nose, lane 39 NOSE_DD), real rear plane, skin x box + facet trim, plug = BOX d' 2.5..19.5
+(the real plug is a stadium: the box's own corners at d' 19.5, t' -18.5..-19.7 add sharp edges, so the R0 batch results are
+partly a stub artifact; the corner edge list below is the useful part).
+A1 = option (a): ONE cutter = skinCutter U top roll U bottom roll (R4.5), its 30 concave edges in the corner zones rounded on the
+     TOOL: batch R3 / R1.5 both FAILED (R0). Collar round R1.5 batch on 38 edges: FAILED. Corner sharp-left 27, among them
+     (d 8.3 t -23.1 z 304.8 L 19 a 65.4) and (d 10.3 t -22.2 z 205.3 L 19.1 a 48.6) = the fs39c edge, (d 11.6 t -19.6 z 301.7 L 19 a 28.8),
+     (d 12 t -19.6 z 207.6 L 17.8 a 29.3).
+A2 = option (a) + (c): same with roll R8: tool junction R0, collar round R0, corner sharp-left 25, among them
+     (d 6.5 t -23.7 z 303.8 L 21.2 a 92.6), (d 7.8 t -23.7 z 205.7 L 20.8 a 65.5).
+FINDING: the long sharp corner edges run ALONG d' across the whole collar width (L 19-21, midpoints d' 6-12): they are where the roll
+cylinder meets the collar LOFT's top / bottom (the loft is still rising 288 -> 304.5 between t' -27 and COL_T0 -23.27 and the roll
+arc starts at -23.8 / -27.3), and where the roll meets the rear trim plane (t' -19.6, 29 deg). Fusing the roll with the skin blend
+does not touch them. In fs37d the collar round took them; with the skin cut their parent-side ends now finish in the R8 blend
+(t' -23.4..-17.9 = the whole roll span, l40/skin_geom.py) and the round fails there. => a DESIGN problem (roll start vs loft
+sections vs blend), back to design-cycle step 3 with these numbers; not more CAD variants (lead rule: 2 approaches max).

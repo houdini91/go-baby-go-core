@@ -1,0 +1,12 @@
+/home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python /home/mikey/.claude/skills/gobabygo-design-cycle/scripts/pinch.py /tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l37o/stl_37d --moving GBG-SP-AR-L-L-LO-r5c carrier --fixed left_wing,left_arm_rest --frame r5c_S --push 0,1,0 --keep t < -13.77 --seed 3 --concept built-l37
+GBG-SP-AR-L-L-LO-r5c carrier: 9356 leading-face points within 30 of the fixed parts (~4365 mm2), 16 poses, push 60 along [0. 1. 0.]
+  closing through 5: 0 mm2
+  seated: min gap 5.54; 5-12 band 1886 mm2 (information)
+
+== pinch [built-l37]  (90 s)
+| rule | measured | limit | verdict | note |
+|---|---|---|---|---|
+| PINCH-5 | 0.0 | <= 0.0 mm2 | PASS | min seated gap 5.54; 5-12 band seated 1886 mm2 |
+| control: overtravel 1.90 mm past the seat (closest point < 4 mm) | FAIL | must be FAIL | OK, the instrument sees | closing area 771 mm2 |
+VERDICT PASS
+RESULT {"check": "pinch", "concept": "built-l37", "verdict": "PASS", "rows": [{"rule": "PINCH-5", "value": 0.0, "limit": "<= 0.0 mm2", "verdict": "PASS", "note": "min seated gap 5.54; 5-12 band seated 1886 mm2"}], "controls": [{"name": "overtravel 1.90 mm past the seat (closest point < 4 mm)", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "closing area 771 mm2"}], "info": {"points": 9356, "area_per_point": 0.4665943279903053, "min_seated_gap": 5.541609817628829, "band_5_12": 1885.5076794088238}}

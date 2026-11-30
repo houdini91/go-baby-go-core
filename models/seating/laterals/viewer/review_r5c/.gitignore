@@ -1,0 +1,5 @@
+# l51 docs lane (print_merge review #8): local STL exports and render caches stay out of git.
+# Each export folder keeps only its README (the source / microversion record). Regenerate the STLs from Onshape.
+cad/stl_l*/*
+!cad/stl_l*/README.md
+cad/l47/render/*.pkl

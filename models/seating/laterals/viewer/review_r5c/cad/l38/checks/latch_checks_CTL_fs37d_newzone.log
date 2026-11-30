@@ -1,0 +1,53 @@
+parts: {'car': 'GBG-SP-AR-L-L-LO-r5c carrier.stl', 'btn': 'GBG-SP-BT-r5c button.stl', 'bolt': 'GBG-SP-BL-r5c bolt.stl', 'tell': 'GBG-SP-TS-r5c tell strip (orange).stl', 'sb': 'GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, reference, bought).stl', 'sc': 'GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button, reference, bought).stl'} CONTROLS: ['CTL']
+1 |x| max (world): car 164.50, btn 164.35, bolt 156.14, tell 161.07, sb 151.84, sc 162.12; left wing 161.59  (target kit <= 165)
+2 static overlaps (mm3, latched): carxbtn 39.669, carxbolt 0.000, carxtell 0.000, carxsb 0.432, carxsc 0.000, btnxbolt 0.000, btnxtell 0.000, btnxsb 0.000, btnxsc 4.430, boltxtell 0.000, boltxsb 1.734, boltxsc 0.000, tellxsb 0.000, tellxsc 0.000, sbxsc 0.000 ; bolt x wing 0.000; carrier x wing 1.142
+3 press sweep u: btn x car / bolt x car / btn x bolt / bolt x wing / btn x tell (mm3)
+   u 0.00: 39.669 / 0.000 / 0.000 / 0.000 / 0.000
+   u 0.99: 40.153 / 0.000 / 0.000 / 0.000 / 0.000
+   u 1.98: 39.808 / 0.000 / 0.000 / 0.000 / 0.000
+   u 2.97: 40.129 / 0.000 / 0.000 / 0.000 / 0.000
+   u 3.96: 40.760 / 0.000 / 0.000 / 0.000 / 0.000
+   u 4.94: 41.367 / 0.000 / 0.000 / 0.000 / 0.000
+   u 5.93: 42.063 / 0.000 / 0.000 / 0.000 / 0.000
+   u 6.92: 42.181 / 0.000 / 0.000 / 0.000 / 0.000
+   u 7.91: 42.192 / 0.000 / 0.000 / 0.000 / 0.000
+   u 8.90: 42.980 / 0.000 / 0.000 / 0.000 / 0.000
+   bolt at REL 8.3: top d' 19.55 vs socket wall ~19.85 -> x wing 0.000; bolt at the stop over-travel 0.0: button skirt on the floor
+3b capture / tell: bolt retracted u -> button follow-down v (jaw) / tell rays seen (of 3 x 3 x 20 x 43 per pose)
+    ['hits at u 0 (S d t z):', (np.float64(13.7), np.float64(-22.4), np.float64(231.0)), (np.float64(15.1), np.float64(-20.9), np.float64(231.0)), (np.float64(12.2), np.float64(-22.5), np.float64(231.0)), (np.float64(14.8), np.float64(-22.0), np.float64(231.0)), (np.float64(14.8), np.float64(-19.9), np.float64(231.0)), (np.float64(13.7), np.float64(-20.2), np.float64(231.0)), (np.float64(13.7), np.float64(-19.5), np.float64(231.0)), (np.float64(15.1), np.float64(-21.0), np.float64(231.0))]
+   u 0.00: v 0.00  tell rays 9
+   u 0.50: v 0.40  tell rays 15
+   u 1.00: v 0.90  tell rays 17
+   u 1.50: v 1.40  tell rays 25
+   u 2.00: v 1.90  tell rays 33
+   u 3.00: v 2.90  tell rays 44
+   u 8.30: v 8.20  tell rays 50
+   => button follows the bolt (v >= u - 0.3 from u 0.5): PASS; tell hidden when latched (u 0): FAIL (9 rays)
+4 assembly sweep (button + bolt as a pair from +25 to latched): u: rest x car / snap-arm zone x car / bolt x car
+   u 25.00: 0.000 / 0.000 / 0.000
+   u 20.00: 0.000 / 0.000 / 0.000
+   u 15.00: 0.000 / 0.000 / 0.000
+   u 12.00: 0.000 / 0.000 / 0.000
+   u 10.00: 0.723 / 0.112 / 0.000
+   u  8.00: 1.185 / 2.308 / 0.000
+   u  6.00: 2.965 / 2.967 / 0.000
+   u  5.00: 5.064 / 3.334 / 0.000
+   u  4.00: 8.003 / 3.678 / 0.000
+   u  3.00: 14.001 / 3.810 / 0.000
+   u  2.00: 20.881 / 4.021 / 0.000
+   u  1.50: 24.940 / 4.229 / 0.000
+   u  1.00: 29.420 / 3.966 / 0.000
+   u  0.50: 33.627 / 3.525 / 0.000
+   u  0.25: 35.253 / 3.478 / 0.000
+   u  0.00: 36.223 / 3.446 / 0.000
+   => the pair past the ribs, the channel and the plug: worst overlap outside the snap arms 36.223 mm3 (FAIL)
+4b pre-assembly: the bolt slides along z into the button's foot pocket: worst btn x bolt 0.000 mm3 (PASS); held in z in the carrier by the channel (z clearance 0.15 vs pocket length 27)
+5 pressed (button + bolt at the stop): open regions > 5 deep: per region the max inscribed diameter, and in the slot zone (t' > -11.25, lane 29)
+   kit-off only (plug face): max inscribed 6.25 at t' -4.25 z 237.60, depth there 9.29; max depth in the zone 15.80
+   region 1: t' -27.2..-4.2 z 230.4..257.6  max inscribed 13.19  (in the slot zone 6.25)
+   => slots when pressed: max inscribed diameter in the slot zone 6.25 at t' -4.25 z 237.60 (target < 5): FAIL; the cap hole itself (t' < -14) is the 14 x 27 hole, > 12 = no finger trap
+6 well floor skin (child face -> first inner face, under the skirt): min 1.26 (target >= 1.2), n 1182
+7 kit-off: bolt pocket depth from the wall 8.04 (< 10 = no finger trap), opening t' -2.25..9.25 x z 230.25..258.00
+8 print btn z-high face down: sloped overhang 45-80 deg 93.1 mm2; flat down-faces: 5 bridges <= 11 supported both ends (largest span 10.2); UNSUPPORTED / > 11: 5 [(19.4, 3.0, 2.3, 0, (11.8, -20.2, 255.8)), (3.6, 0.4, 1.6, 0, (13.6, -21.9, 256.5)), (2.2, 1.1, 1.7, 0, (17.6, -20.1, 256.4)), (1.8, 0.4, 1.5, 0, (10.9, -21.4, 256.6)), (1.2, 0.4, 1.6, 0, (10.4, -19.5, 256.5))] -> CHECK
+8 print bolt z up: sloped overhang 45-80 deg 28.1 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+8 print tell d face down: sloped overhang 45-80 deg 0.2 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS

@@ -1,0 +1,748 @@
+{
+ "label": "l51",
+ "stl": "../../stl_l51",
+ "pairs": [
+  {
+   "a": "FM-20-r5c foam 20 mm",
+   "b": "PD-r5c pad shell",
+   "side": "L",
+   "vol": 713.061,
+   "world": [
+    83.9,
+    14.3,
+    171.9
+   ],
+   "S": [
+    -78.0,
+    -21.2,
+    171.9
+   ],
+   "size": [
+    7.18,
+    80.39,
+    78.85
+   ],
+   "kind": "kit-kit",
+   "note": "soft foam: contact / squeeze"
+  },
+  {
+   "a": "FM-20-r5c foam 20 mm (1)",
+   "b": "PD-r5c pad shell (1)",
+   "side": "R",
+   "vol": 692.256,
+   "world": [
+    -83.9,
+    14.3,
+    171.9
+   ],
+   "S": [
+    -78.0,
+    -21.2,
+    171.9
+   ],
+   "size": [
+    7.18,
+    80.39,
+    78.85
+   ],
+   "kind": "kit-kit",
+   "note": "soft foam: contact / squeeze"
+  },
+  {
+   "a": "CV-r5c neoprene cover 3 mm",
+   "b": "PD-r5c pad shell",
+   "side": "L",
+   "vol": 145.238,
+   "world": [
+    85.0,
+    14.1,
+    172.0
+   ],
+   "S": [
+    -77.3,
+    -22.0,
+    172.0
+   ],
+   "size": [
+    9.79,
+    81.88,
+    79.92
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: 3 mm neoprene modelled unsqueezed (it compresses)"
+  },
+  {
+   "a": "CV-r5c neoprene cover 3 mm (1)",
+   "b": "PD-r5c pad shell (1)",
+   "side": "R",
+   "vol": 145.232,
+   "world": [
+    -85.0,
+    14.1,
+    172.0
+   ],
+   "S": [
+    -77.3,
+    -22.0,
+    172.0
+   ],
+   "size": [
+    9.79,
+    81.88,
+    79.92
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: 3 mm neoprene modelled unsqueezed (it compresses)"
+  },
+  {
+   "a": "PD-r5c pad shell",
+   "b": "RG-r5c clip ring",
+   "side": "L",
+   "vol": 27.741,
+   "world": [
+    88.6,
+    14.2,
+    172.5
+   ],
+   "S": [
+    -74.4,
+    -24.1,
+    172.5
+   ],
+   "size": [
+    6.88,
+    66.3,
+    65.4
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: clip-ring barb snap (0.4)"
+  },
+  {
+   "a": "PD-r5c pad shell (1)",
+   "b": "RG-r5c clip ring (1)",
+   "side": "R",
+   "vol": 27.741,
+   "world": [
+    -88.6,
+    14.2,
+    172.5
+   ],
+   "S": [
+    -74.4,
+    -24.1,
+    172.5
+   ],
+   "size": [
+    6.88,
+    66.3,
+    65.4
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: clip-ring barb snap (0.4)"
+  },
+  {
+   "a": "DP-D1-T0-r5c depth piece",
+   "b": "PD-r5c pad shell",
+   "side": "L",
+   "vol": 9.509,
+   "world": [
+    92.0,
+    33.4,
+    181.1
+   ],
+   "S": [
+    -60.5,
+    -11.5,
+    181.1
+   ],
+   "size": [
+    0.07,
+    24.44,
+    44.51
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: coincident contact face (tessellation film <= 0.1 thick)"
+  },
+  {
+   "a": "DP-D1-T0-r5c depth piece (1)",
+   "b": "PD-r5c pad shell (1)",
+   "side": "R",
+   "vol": 9.276,
+   "world": [
+    -92.0,
+    33.4,
+    181.1
+   ],
+   "S": [
+    -60.5,
+    -11.5,
+    181.1
+   ],
+   "size": [
+    0.07,
+    24.44,
+    44.51
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: coincident contact face (tessellation film <= 0.1 thick)"
+  },
+  {
+   "a": "CV-r5c neoprene cover 3 mm",
+   "b": "FM-20-r5c foam 20 mm",
+   "side": "L",
+   "vol": 7.693,
+   "world": [
+    82.7,
+    14.4,
+    172.0
+   ],
+   "S": [
+    -78.9,
+    -20.4,
+    172.0
+   ],
+   "size": [
+    9.08,
+    79.99,
+    78.98
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: 3 mm neoprene modelled unsqueezed (it compresses)"
+  },
+  {
+   "a": "CV-r5c neoprene cover 3 mm (1)",
+   "b": "FM-20-r5c foam 20 mm (1)",
+   "side": "R",
+   "vol": 7.693,
+   "world": [
+    -82.7,
+    14.4,
+    172.0
+   ],
+   "S": [
+    -78.9,
+    -20.4,
+    172.0
+   ],
+   "size": [
+    9.08,
+    79.99,
+    78.98
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: 3 mm neoprene modelled unsqueezed (it compresses)"
+  },
+  {
+   "a": "BT-r5c button",
+   "b": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 2, bought)",
+   "side": "L",
+   "vol": 1.762,
+   "world": [
+    156.5,
+    67.9,
+    252.0
+   ],
+   "S": [
+    7.6,
+    -28.0,
+    252.0
+   ],
+   "size": [
+    4.31,
+    5.16,
+    5.48
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "BT-r5c button (1)",
+   "b": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 2, bought) (1)",
+   "side": "R",
+   "vol": 1.762,
+   "world": [
+    -156.5,
+    67.9,
+    252.0
+   ],
+   "S": [
+    7.6,
+    -28.0,
+    252.0
+   ],
+   "size": [
+    4.31,
+    5.16,
+    5.48
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "BT-r5c button",
+   "b": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 1, bought)",
+   "side": "L",
+   "vol": 1.76,
+   "world": [
+    156.4,
+    66.5,
+    236.0
+   ],
+   "S": [
+    7.7,
+    -28.0,
+    236.0
+   ],
+   "size": [
+    4.31,
+    5.16,
+    5.51
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "BT-r5c button (1)",
+   "b": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 1, bought) (1)",
+   "side": "R",
+   "vol": 1.76,
+   "world": [
+    -156.4,
+    66.5,
+    236.0
+   ],
+   "S": [
+    7.7,
+    -28.0,
+    236.0
+   ],
+   "size": [
+    4.31,
+    5.16,
+    5.51
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "BL-r5c bolt",
+   "b": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, bought)",
+   "side": "L",
+   "vol": 1.733,
+   "world": [
+    147.4,
+    99.7,
+    244.0
+   ],
+   "S": [
+    20.2,
+    3.4,
+    244.0
+   ],
+   "size": [
+    4.31,
+    5.16,
+    5.51
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "BL-r5c bolt (1)",
+   "b": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, bought) (1)",
+   "side": "R",
+   "vol": 1.733,
+   "world": [
+    -147.4,
+    99.7,
+    244.0
+   ],
+   "S": [
+    20.2,
+    3.4,
+    244.0
+   ],
+   "size": [
+    4.31,
+    5.16,
+    5.51
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "HW-M3x20K static pin M3x20 DIN 7991 z 266",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 1.12,
+   "world": [
+    150.0,
+    106.9,
+    265.5
+   ],
+   "S": [
+    25.5,
+    6.0,
+    265.5
+   ],
+   "size": [
+    10.33,
+    7.5,
+    5.88
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "HW-M3x20K static pin M3x20 DIN 7991 z 222",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 1.095,
+   "world": [
+    149.9,
+    103.0,
+    221.5
+   ],
+   "S": [
+    25.5,
+    6.0,
+    221.5
+   ],
+   "size": [
+    10.38,
+    7.44,
+    5.88
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "left_wing",
+   "side": "L",
+   "vol": 1.071,
+   "world": [
+    138.5,
+    93.3,
+    252.6
+   ],
+   "S": [
+    8.8,
+    3.1,
+    252.6
+   ],
+   "size": [
+    10.32,
+    9.65,
+    85.1
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "HW-M3x20K static pin M3x20 DIN 7991 z 222 (1)",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 1.014,
+   "world": [
+    -153.2,
+    104.4,
+    221.5
+   ],
+   "S": [
+    28.9,
+    5.2,
+    221.5
+   ],
+   "size": [
+    3.92,
+    4.68,
+    5.88
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "HW-M3x20K static pin M3x20 DIN 7991 z 266 (1)",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 1.009,
+   "world": [
+    -153.2,
+    108.3,
+    265.5
+   ],
+   "S": [
+    28.9,
+    5.2,
+    265.5
+   ],
+   "size": [
+    3.91,
+    4.68,
+    5.88
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "right_wing",
+   "side": "R",
+   "vol": 1.005,
+   "world": [
+    -138.0,
+    93.2,
+    252.6
+   ],
+   "S": [
+    8.3,
+    3.3,
+    252.6
+   ],
+   "size": [
+    11.64,
+    8.98,
+    85.12
+   ],
+   "kind": "kit-chair",
+   "note": ""
+  },
+  {
+   "a": "DP-D1-T0-r5c depth piece",
+   "b": "RG-r5c clip ring",
+   "side": "L",
+   "vol": 0.645,
+   "world": [
+    92.0,
+    38.2,
+    202.2
+   ],
+   "S": [
+    -58.8,
+    -9.1,
+    202.2
+   ],
+   "size": [
+    0.05,
+    14.49,
+    7.07
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "DP-D1-T0-r5c depth piece (1)",
+   "b": "RG-r5c clip ring (1)",
+   "side": "R",
+   "vol": 0.645,
+   "world": [
+    -92.0,
+    38.2,
+    202.2
+   ],
+   "S": [
+    -58.8,
+    -9.1,
+    202.2
+   ],
+   "size": [
+    0.05,
+    14.49,
+    7.07
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, bought)",
+   "side": "L",
+   "vol": 0.432,
+   "world": [
+    133.9,
+    91.2,
+    244.0
+   ],
+   "S": [
+    4.3,
+    4.8,
+    244.0
+   ],
+   "size": [
+    1.68,
+    2.64,
+    5.48
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: spring end coil seated on its peg / in its pocket"
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, bought) (1)",
+   "side": "R",
+   "vol": 0.432,
+   "world": [
+    -133.9,
+    91.2,
+    244.0
+   ],
+   "S": [
+    4.3,
+    4.8,
+    244.0
+   ],
+   "size": [
+    1.68,
+    2.64,
+    5.48
+   ],
+   "kind": "kit-kit",
+   "note": "deliberate: spring end coil seated on its peg / in its pocket"
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "HW-M3N nut M3 z 266",
+   "side": "L",
+   "vol": 0.264,
+   "world": [
+    138.6,
+    96.9,
+    266.5
+   ],
+   "S": [
+    10.3,
+    4.9,
+    266.5
+   ],
+   "size": [
+    5.39,
+    5.91,
+    6.46
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "HW-M3N nut M3 z 266 (1)",
+   "side": "R",
+   "vol": 0.264,
+   "world": [
+    -138.6,
+    96.9,
+    266.5
+   ],
+   "S": [
+    10.3,
+    4.9,
+    266.5
+   ],
+   "size": [
+    5.39,
+    5.91,
+    6.46
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "AR-L-L-LO-r5c carrier",
+   "b": "HW-M3N nut M3 z 222",
+   "side": "L",
+   "vol": 0.262,
+   "world": [
+    138.5,
+    93.0,
+    222.5
+   ],
+   "S": [
+    10.3,
+    4.9,
+    222.5
+   ],
+   "size": [
+    5.39,
+    5.93,
+    6.48
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  },
+  {
+   "a": "AR-R-L-LO-r5c carrier",
+   "b": "HW-M3N nut M3 z 222 (1)",
+   "side": "R",
+   "vol": 0.262,
+   "world": [
+    -138.5,
+    93.0,
+    222.5
+   ],
+   "S": [
+    10.3,
+    4.9,
+    222.5
+   ],
+   "size": [
+    5.39,
+    5.93,
+    6.48
+   ],
+   "kind": "kit-kit",
+   "note": ""
+  }
+ ],
+ "exposure": [
+  {
+   "part": "CF2-r5c carbon pin \u00d82 x 22",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "CF2-r5c carbon pin \u00d82 x 22 (1)",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "CF2-r5c carbon pin \u00d82 x 22 (2)",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "CF2-r5c carbon pin \u00d82 x 22 (3)",
+   "exposed_pct": 0.0,
+   "n": 600
+  },
+  {
+   "part": "FM-20-r5c foam 20 mm",
+   "exposed_pct": 0.3,
+   "n": 600,
+   "where_S": [
+    -92.1,
+    -30.4,
+    211.3
+   ],
+   "where_world": [
+    78.4,
+    1.9,
+    211.3
+   ]
+  },
+  {
+   "part": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, bought)",
+   "exposed_pct": 0.0,
+   "n": 431
+  },
+  {
+   "part": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 1, bought)",
+   "exposed_pct": 0.0,
+   "n": 442
+  },
+  {
+   "part": "SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 2, bought)",
+   "exposed_pct": 0.0,
+   "n": 444
+  }
+ ]
+}

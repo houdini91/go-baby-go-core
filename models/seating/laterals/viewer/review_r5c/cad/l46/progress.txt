@@ -1,0 +1,15 @@
+lane 46 start 23:09 base 4080eb5 PS1 mv 9a607e8a FS1=fs37d; MCP remaining 1547 (budget 60); task D-sp-020 pod + flush (iii) + rear corners R0.5-1
+- step 1: no declarations swallowed by comments (regex over code vs comments: 0). Notices: 20 catch vars unused -> every catch now uses its var (bundles notice-free, MCP calls 2-5 notices []).
+- FS edits (git): skinD/skinCutter parametrised (skinDx/skinCutterX by x plane); skinD pod-aware (A surface over the crown); COL_DL = lane 41 (iii) sections,
+  roll cutters + COL_ROLL removed; x trim at KIT_XMAX when POD_ON; pod = podFrustum (x-axis stadium frustum: base 28x40 t'xz on the skin x 161.4,
+  crown 16x28 at 164.6, + prism of the base down to x 150) x the UNCUT carrier copy - C(164.5), unioned after the flush skin cut (podJoin);
+  podRounds (foot concave / crown convex, R5..2, recorded in gbgPod); loose pod crumbs listed + deleted up to POD_LOOSE_MAX 12 mm3.
+- MCP 1 (pod as 'skin cutter minus frustum'): notices only (unused catch vars) + BOOLEAN_NON_MANIFOLD_RESULT at the skin cut -> pod rebuilt as an ADD.
+- MCP 2: CANNOT_RESOLVE_ENTITIES after opBoolean INTERSECTION (result not tracked) -> subtract (big box - frustum) from the copy instead.
+- MCP 3: 2 solids after the union (1 loose piece). MCP 4: loose = 8.95 mm3 at d' 19.5 t' -19.9 z 243.8. MCP 5 (+ deep prism): same 8.95.
+- MCP 6 (loose <= 12 deleted): ran clean (notices []) BUT INVALID for the pod: stub bug (b0 lazy query -> the skin cut also cut the copy `pre`),
+  so it measured a FLUSH-only carrier: PROUD 0 everywhere (pod not tested). Useful flush data: collar round per edge: only LOWR = x-plane x loft
+  edge (d 9 t -34.5 z 214.3 L 35.7) R0.75; the t' -29 one took >= R1.5; NO rear-corner failures (all >= R1.5 in round 1/2, stub, no arm);
+  failures only the stub nose t' -42.4 (no arm, known artefact). Stub fixed in stub46.fs (evaluate b0), not re-run (budget).
+- BROWSER: tab showed 'session timed out'; clicking the banner's reconnect link led to cad.onshape.com/signin -> SIGNED OUT. No credentials typed.
+  BLOCKED: scratch build, FS1 push, assembly checks, export, checks, shots. Loopback stopped.

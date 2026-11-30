@@ -17,7 +17,7 @@ P = {}
 for n in names():
     tm = load(n); M = to_mf(tm)
     P[n] = dict(tm=tm, mf=M, side=side(n, tm), chair=n in CHAIR, bb=tm.bounds)
-def deliberate(a, b, v):
+def deliberate(a, b, v, thick=9.0):
     s = (a + ' | ' + b).lower()
     if 'spring' in s and ('carrier' in s or 'catch' in s): return 'deliberate: spring end coil seated on its peg / in its pocket'
     if 'nut m5' in s and 'carrier' in s: return 'deliberate: M5 nut crush ribs (press fit)'
@@ -25,6 +25,9 @@ def deliberate(a, b, v):
     if 'clip ring' in s and 'pad shell' in s: return 'deliberate: clip-ring barb snap (0.4)'
     if 'neoprene' in s and ('clip ring' in s or 'pad shell' in s or 'foam' in s): return 'deliberate: 3 mm neoprene modelled unsqueezed (it compresses)'
     if 'foam' in s and ('pad shell' in s or 'clip ring' in s): return 'soft foam: contact / squeeze'
+    # lane 34: the depth piece's foot is cut by planStrip = the pad shell's own back spline (shellXi + SHELL_T): a coincident contact
+    # face; the two meshes of that curved face overlap by a film <= 0.07 (lane 30 export: 5.6 mm3, x 91.93..92.00). Thicker = a clash.
+    if 'depth piece' in s and 'pad shell' in s and thick <= 0.1: return 'deliberate: coincident contact face (tessellation film <= 0.1 thick)'
     return ''
 rows = []
 keys = list(P)
@@ -39,7 +42,7 @@ for a, b in itertools.combinations(keys, 2):
     cS = (W2S @ np.r_[c * (1 if c[0] > 0 else np.array([-1, 1, 1])), 1])[:3]          # right side mirrored into the left S frame
     rows.append(dict(a=short(a), b=short(b), side=A['side'] if A['side'] != 'C' else B['side'], vol=round(v, 3), world=np.round(c, 1).tolist(),
                      S=np.round(cS, 1).tolist(), size=np.round(bb[3:] - bb[:3], 2).tolist(), kind='kit-chair' if (A['chair'] or B['chair']) else 'kit-kit',
-                     note=deliberate(a, b, v)))
+                     note=deliberate(a, b, v, float(min(bb[3:] - bb[:3])))))
 print(f'[{time.time() - t0:.0f}s] pairs done: {len(rows)}', flush=True)
 # ---- exposure of parts that should be hidden (left side only; the right is its mirror)
 HIDDEN = ('carbon pin', 'release rod', 'release shaft', 'spring', 'catch', 'nut M5', 'foam')

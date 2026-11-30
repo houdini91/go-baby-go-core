@@ -1,0 +1,11 @@
+GBG-SP-AR-L-L-LO-r5c carrier.stl: 9319 leading-face points within 30 of the fixed parts (~4295 mm2), 16 poses, push 60 along [0. 1. 0.]
+  closing through 5: 0 mm2
+  seated: min gap 5.54; 5-12 band 1874 mm2 (information)
+
+== pinch [flush-skin-l38]  (97 s)
+| rule | measured | limit | verdict | note |
+|---|---|---|---|---|
+| PINCH-5 | 0.0 | <= 0.0 mm2 | PASS | min seated gap 5.54; 5-12 band seated 1874 mm2 |
+| control: overtravel 1.90 mm past the seat (closest point < 4 mm) | FAIL | must be FAIL | OK, the instrument sees | closing area 760 mm2 |
+VERDICT PASS
+RESULT {"check": "pinch", "concept": "flush-skin-l38", "verdict": "PASS", "rows": [{"rule": "PINCH-5", "value": 0.0, "limit": "<= 0.0 mm2", "verdict": "PASS", "note": "min seated gap 5.54; 5-12 band seated 1874 mm2"}], "controls": [{"name": "overtravel 1.90 mm past the seat (closest point < 4 mm)", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "closing area 760 mm2"}], "info": {"points": 9319, "area_per_point": 0.4609066329972647, "min_seated_gap": 5.5427485324832615, "band_5_12": 1874.0463697668783}}

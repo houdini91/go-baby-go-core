@@ -1,0 +1,121 @@
+{
+ "concept": "A1 as BUILT (lane 37 export): collar z-roll + wing unchanged lip",
+ "verdict": "UNDETERMINED",
+ "missing": [
+  "fit",
+  "forces",
+  "strength",
+  "assembly",
+  "print"
+ ],
+ "checks": [
+  {
+   "check": "pinch",
+   "concept": "built-l37",
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 0.0,
+     "limit": "<= 0.0 mm2",
+     "verdict": "PASS",
+     "note": "min seated gap 5.55; 5-12 band seated 1886 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 1.90 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 757 mm2"
+    }
+   ],
+   "info": {
+    "points": 9323,
+    "area_per_point": 0.4665943279903053,
+    "min_seated_gap": 5.545693443575896,
+    "band_5_12": 1885.5076794088238
+   },
+   "name": "pinch connect BUILT seed 1",
+   "kind": "pinch",
+   "log": "proofs_A1_built/proof_pinch_connect_BUILT_seed_1.log",
+   "seconds": 267
+  },
+  {
+   "check": "pinch",
+   "concept": "built-l37",
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 0.0,
+     "limit": "<= 0.0 mm2",
+     "verdict": "PASS",
+     "note": "min seated gap 5.55; 5-12 band seated 1925 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 1.90 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 782 mm2"
+    }
+   ],
+   "info": {
+    "points": 9420,
+    "area_per_point": 0.4665943279903053,
+    "min_seated_gap": 5.548702561102472,
+    "band_5_12": 1925.1681972879996
+   },
+   "name": "pinch connect BUILT seed 2",
+   "kind": "pinch",
+   "log": "proofs_A1_built/proof_pinch_connect_BUILT_seed_2.log",
+   "seconds": 266
+  },
+  {
+   "check": "pinch",
+   "concept": "built-l37",
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 0.0,
+     "limit": "<= 0.0 mm2",
+     "verdict": "PASS",
+     "note": "min seated gap 5.54; 5-12 band seated 1886 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 1.90 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 771 mm2"
+    }
+   ],
+   "info": {
+    "points": 9356,
+    "area_per_point": 0.4665943279903053,
+    "min_seated_gap": 5.541609817628829,
+    "band_5_12": 1885.5076794088238
+   },
+   "name": "pinch connect BUILT seed 3",
+   "kind": "pinch",
+   "log": "proofs_A1_built/proof_pinch_connect_BUILT_seed_3.log",
+   "seconds": 245
+  },
+  {
+   "verdict": "UNDETERMINED",
+   "reason": "no RESULT line (crash or time-box): a crash is not a result",
+   "rows": [],
+   "name": "probe kit-off trap (BUILT wing)",
+   "kind": "probe",
+   "log": "proofs_A1_built/proof_probe_kit-off_trap_(BUILT_wing).log",
+   "seconds": 3
+  }
+ ]
+}

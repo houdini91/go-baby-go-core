@@ -2306,3 +2306,29 @@ Studio API not touched before 13:32 UTC (lane 31's 429 window).
   wing at t' -13.8 (d' 21.78); none at t' <= -13.9. A plate ending >= 1 mm short of the lip ends at t' <= -14.85, which is the cap's
   own rear end (-15.0) and in front of the slot mouths (RIB_T0 -14.7): no moving plate can satisfy both the 1 mm rule and hide the
   slots. A fixed bridge over the slot mouths blocks the button's drop-in assembly (the webs enter the slots along -d').
+- LEAD DECISION (plate conflict): keep the pinch rule; the plate ends <= -14.85 (= the cap's own end -15.0, PLATE stays false); hide
+  the slot mouths with lane 28's fallback: web tops flush with the facet (FS: web box to d' 20.5, trimmed to the uncut carrier =
+  19.5; was 19.2), ribs already full height; the cap-edge R1.5 pass now also takes the web-top edges (t' < WEB_T[1] + 0.1).
+- FS (git): fs33a = collar-top TELL FLAG (new orange part GBG-SP-TF, snapped into a button socket; channel + head cavity + window
+  3.2 x 8 in the collar dome t' -24.0..-20.8, -t' wall chamfered 30 deg; window rim R1.5/1/0.5) + cap STOWAGE pockets in the depth
+  piece's tenon-socket floor (2 at z +-6; D0 1 on the axis); fs33b = + flush web tops. Both pushed to the scratch FS (= lane 32's
+  'SCRATCH lane32 FS'): compile, 2 specs. NOT BUILT yet (Part Studio API until 13:33).
+- Pins stowage: NOT built (no hidden face with the 21 mm depth an M5 x 20 needs on every depth piece; D0's solid behind the socket
+  floor is ~10 mm). OPEN.
+- PINCH PROBE (l33/pinch_probe.py = reviews2 probe.py, STL dir arg) NEGATIVE CONTROL on lane 30's ps1d (plate to -12), U 8.9: 13 centres under the wing lip (t' -13.5, d' 14.5..17.5, clearance 3.53) = RED as required (l33/pinch_probe_ps1d_NC.log).
+- LEAD CORRECTION (audit item 1): Sweep 3, Sketch 33, Fillet 13 / 14 / 15 / 18 are in error on Main and in V11 (Nov 12) = PRE-EXISTING chair errors, not ours: NOT fixed (owner decision); listed in ACCEPTANCE. Audit items left: 2 (carrier-set errors) + 3 (skipped rounds).
+
+## Session 37 (oval lane) 2026-11-26/27 -- r5c-flush-oval build (D-sp-012)
+- fs37a: rear-perimeter fillet roll R4/3.5/3 FAILED (ring narrows to 0 at the facet). fs37b: loft z-taper sections broke the collar
+  rounds upstream (collar R0 on 26 edges, crease R3). fs37c: cylinder cutters R3.5 -> a 146 deg step at the arc start (loft
+  overshoot 0.2). fs37d: R4.5, arc start 0.4 above/below, vertical at t' -19.3 -> collar R1.5 on 36 edges, crease R8. Pushed to FS1.
+- Checks + table: viewer/review_r5c/ACCEPTANCE.md lane 37 block; logs l37/checks; new skill tools engrave_any.py, render_view.py;
+  fixed latch_checks spring name, kit_sharp/latch_reach nan.
+
+## Lane 38 (flush, 2026-11-27) - STOPPED at the concept gate, no Onshape change
+- Joint step fs37d (l38/step_before_after.log): +0.07..+0.23 at t' -21..-19, +1.4..+1.5 at -23..-21, +2.9..3.0 forward of -25.
+- Flush concept (skin x <= 161.4 + R8 blend into the facet, collar + button, l38/skin.py on the fs37d meshes): step -0.11..-0.19;
+  pinch 0 mm2 x 3 seeds (controls red, l38/pinch); |x| 161.4. Press at the front-end thumb 12.78 N mu .2 (normal push) / 12.10 (axial),
+  gate 12: FAIL (l38/flush_forces.py, press_vs_step.log: 12 N needs +0.8 mm proud). Spring grip skin 0 (stack -2.05 needed), low
+  snap-arm bridge 0.8 (needs t' +0.6). Drop-in 'overlap' located = the snap hooks outside latch_checks' stale arm zone; skill fixed,
+  fs37d rest 0.000 PASS, CTL 36.2 FAIL (l38/checks). MCP 1787 -> 1787.

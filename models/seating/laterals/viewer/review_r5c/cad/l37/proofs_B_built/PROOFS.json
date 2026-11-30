@@ -1,0 +1,229 @@
+{
+ "concept": "B: stadium 12 x 24 cap t' -27..-15, 2 webs 4.3 x 6.8 in 4.9 slots, button spring at t' -21 (pick)",
+ "verdict": "UNDETERMINED",
+ "missing": [
+  "fit",
+  "pinch",
+  "assembly",
+  "print"
+ ],
+ "checks": [
+  {
+   "check": "forces",
+   "concept": "oval_forces.py",
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PRESS-MU02",
+     "value": 10.095,
+     "limit": "<= 12.0 N",
+     "verdict": "PASS",
+     "note": "worst of thumb -22/-27/-17"
+    },
+    {
+     "rule": "PRESS-MU03",
+     "value": 13.058,
+     "limit": "<= 15.0 N",
+     "verdict": "PASS",
+     "note": "worst of thumb -22/-27/-17"
+    },
+    {
+     "rule": "PRESS-MIN",
+     "value": 8.266,
+     "limit": ">= 8.0 N",
+     "verdict": "PASS",
+     "note": "thumb at the cap centre"
+    },
+    {
+     "rule": "RETURN",
+     "value": 1.825,
+     "limit": ">= 1.5 N",
+     "verdict": "PASS",
+     "note": "latched and along the stroke"
+    },
+    {
+     "rule": "RELATCH",
+     "value": 1.86,
+     "limit": ">= 1.5 N",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "rule": "INSERT",
+     "value": 5.003,
+     "limit": "<= 25.0 N",
+     "verdict": "PASS",
+     "note": "mu .3, LP peak + 1 N plug friction"
+    },
+    {
+     "rule": "SPRING-SOLID",
+     "value": 1.4,
+     "limit": ">= 1.0 mm",
+     "verdict": "PASS",
+     "note": "bolt / button spring at the stop"
+    },
+    {
+     "rule": "SPRING-ONE",
+     "value": 1,
+     "limit": "<= 1 types",
+     "verdict": "PASS",
+     "note": "MW OD 6 x 0.35 x 45, 10 active, closed ends (k 0.0822 N/mm, solid 4.20; music wire, G 79 GPa (lane 26 final.py))"
+    },
+    {
+     "rule": "VALID-MU0",
+     "value": 0.0,
+     "limit": "<= 0.01 N",
+     "verdict": "PASS",
+     "note": "41 solves re-run at mu 0 vs virtual work"
+    }
+   ],
+   "controls": [
+    {
+     "name": "lane 25 layout return (known JAM) judged by RETURN",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "reproduces l25/design2.log"
+    },
+    {
+     "name": "guides tilted 10 deg (they do work): the mu-0 validation must fail",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "max error 0.628 N"
+    }
+   ],
+   "info": {},
+   "name": "forces thumb centre +-5",
+   "kind": "forces",
+   "log": "proofs_B_built/proof_forces_thumb_centre_+-5.log",
+   "seconds": 2
+  },
+  {
+   "check": "forces",
+   "concept": "oval_forces.py",
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PRESS-MU02",
+     "value": 10.095,
+     "limit": "<= 12.0 N",
+     "verdict": "PASS",
+     "note": "worst of thumb -22/-27/-17"
+    },
+    {
+     "rule": "PRESS-MU03",
+     "value": 13.058,
+     "limit": "<= 15.0 N",
+     "verdict": "PASS",
+     "note": "worst of thumb -22/-27/-17"
+    },
+    {
+     "rule": "PRESS-MIN",
+     "value": 8.266,
+     "limit": ">= 8.0 N",
+     "verdict": "PASS",
+     "note": "thumb at the cap centre"
+    },
+    {
+     "rule": "RETURN",
+     "value": 1.825,
+     "limit": ">= 1.5 N",
+     "verdict": "PASS",
+     "note": "latched and along the stroke"
+    },
+    {
+     "rule": "RELATCH",
+     "value": 1.86,
+     "limit": ">= 1.5 N",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "rule": "INSERT",
+     "value": 5.003,
+     "limit": "<= 25.0 N",
+     "verdict": "PASS",
+     "note": "mu .3, LP peak + 1 N plug friction"
+    },
+    {
+     "rule": "SPRING-SOLID",
+     "value": 1.4,
+     "limit": ">= 1.0 mm",
+     "verdict": "PASS",
+     "note": "bolt / button spring at the stop"
+    },
+    {
+     "rule": "SPRING-ONE",
+     "value": 1,
+     "limit": "<= 1 types",
+     "verdict": "PASS",
+     "note": "MW OD 6 x 0.35 x 45, 10 active, closed ends (k 0.0822 N/mm, solid 4.20; music wire, G 79 GPa (lane 26 final.py))"
+    },
+    {
+     "rule": "VALID-MU0",
+     "value": 0.0,
+     "limit": "<= 0.01 N",
+     "verdict": "PASS",
+     "note": "41 solves re-run at mu 0 vs virtual work"
+    }
+   ],
+   "controls": [
+    {
+     "name": "lane 25 layout return (known JAM) judged by RETURN",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "reproduces l25/design2.log"
+    },
+    {
+     "name": "guides tilted 10 deg (they do work): the mu-0 validation must fail",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "max error 0.628 N"
+    }
+   ],
+   "info": {},
+   "name": "forces thumb at the oval ends",
+   "kind": "forces",
+   "log": "proofs_B_built/proof_forces_thumb_at_the_oval_ends.log",
+   "seconds": 2
+  },
+  {
+   "check": "strength",
+   "concept": "B pick: 2 webs 4.3 x 6.8 (vs today 3 webs)",
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "STR-STALL",
+     "value": 1.162,
+     "limit": ">= 1.0 x",
+     "verdict": "PASS",
+     "note": "today 3 webs 4.0 x 6.3, lever 12.3: 7.75 MPa vs 9; l26"
+    },
+    {
+     "rule": "STR-STALL",
+     "value": 1.02,
+     "limit": ">= 1.0 x",
+     "verdict": "PASS",
+     "note": "oval 2 webs 4.3 x 6.8 (bar 0.5 deeper): 8.83 MPa vs 9; mech"
+    }
+   ],
+   "controls": [
+    {
+     "name": "CONTROL old turn-in catch notch, 14 mm2 bearing (STR-LATCH 0.63)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "61.71 MPa vs 45; capacity 219 N; 60 C 0.21; control"
+    }
+   ],
+   "info": {},
+   "name": "strength (stall, webs)",
+   "kind": "strength",
+   "log": "proofs_B_built/proof_strength_(stall,_webs).log",
+   "seconds": 0
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+env EDGE=1 /home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python /home/mikey/.claude/skills/gobabygo-design-cycle/scripts/forces.py oval_forces.py
+oval cap t -27.0..-15.0, rear guide -21.0, spring -21.0, thumbs (-21.0, -26.0, -16.0)
+spring k 0.0822 N/mm, solid 4.20; bolt 1.89/2.57/2.62 N, button 2.51/3.19/3.24 N
+press mu .2 (thumb -22/-27/-17):   8.27/ 10.09/  7.00   lane 26:   8.20 /  10.02 /   6.94
+press mu .3                    :   9.69/ 13.06/  7.71   lane 26:   9.62 /  12.95 /   7.65
+return mu .3 latched           :   2.51/  1.82/  3.40   lane 26:   2.69 /   2.03 /   3.59
+return along the stroke (min)  : 1.85   lane 26: 2.06
+re-latch mu .3                 : 1.86   lane 26: 1.86
+insertion mu .2 / .3           : 3.74 / 5.00   lane 26: 3.74 / 5.00
+lane 25 layout (known FAIL): press mu .2   9.74/ 12.65/  7.92  lane 25: 10.21/13.45/8.23 ; return mu .3    JAM/   JAM/   JAM  lane 25: JAM/JAM/JAM
+
+== forces [oval_forces.py]  (1 s)
+| rule | measured | limit | verdict | note |
+|---|---|---|---|---|
+| PRESS-MU02 | 10.095 | <= 12.0 N | PASS | worst of thumb -22/-27/-17 |
+| PRESS-MU03 | 13.058 | <= 15.0 N | PASS | worst of thumb -22/-27/-17 |
+| PRESS-MIN | 8.266 | >= 8.0 N | PASS | thumb at the cap centre |
+| RETURN | 1.825 | >= 1.5 N | PASS | latched and along the stroke |
+| RELATCH | 1.86 | >= 1.5 N | PASS |  |
+| INSERT | 5.003 | <= 25.0 N | PASS | mu .3, LP peak + 1 N plug friction |
+| SPRING-SOLID | 1.4 | >= 1.0 mm | PASS | bolt / button spring at the stop |
+| SPRING-ONE | 1 | <= 1 types | PASS | MW OD 6 x 0.35 x 45, 10 active, closed ends (k 0.0822 N/mm, solid 4.20; music wire, G 79 GPa (lane 26 final.py)) |
+| VALID-MU0 | 0.0 | <= 0.01 N | PASS | 41 solves re-run at mu 0 vs virtual work |
+| control: lane 25 layout return (known JAM) judged by RETURN | FAIL | must be FAIL | OK, the instrument sees | reproduces l25/design2.log |
+| control: guides tilted 10 deg (they do work): the mu-0 validation must fail | FAIL | must be FAIL | OK, the instrument sees | max error 0.628 N |
+VERDICT PASS
+RESULT {"check": "forces", "concept": "oval_forces.py", "verdict": "PASS", "rows": [{"rule": "PRESS-MU02", "value": 10.095, "limit": "<= 12.0 N", "verdict": "PASS", "note": "worst of thumb -22/-27/-17"}, {"rule": "PRESS-MU03", "value": 13.058, "limit": "<= 15.0 N", "verdict": "PASS", "note": "worst of thumb -22/-27/-17"}, {"rule": "PRESS-MIN", "value": 8.266, "limit": ">= 8.0 N", "verdict": "PASS", "note": "thumb at the cap centre"}, {"rule": "RETURN", "value": 1.825, "limit": ">= 1.5 N", "verdict": "PASS", "note": "latched and along the stroke"}, {"rule": "RELATCH", "value": 1.86, "limit": ">= 1.5 N", "verdict": "PASS", "note": ""}, {"rule": "INSERT", "value": 5.003, "limit": "<= 25.0 N", "verdict": "PASS", "note": "mu .3, LP peak + 1 N plug friction"}, {"rule": "SPRING-SOLID", "value": 1.4, "limit": ">= 1.0 mm", "verdict": "PASS", "note": "bolt / button spring at the stop"}, {"rule": "SPRING-ONE", "value": 1, "limit": "<= 1 types", "verdict": "PASS", "note": "MW OD 6 x 0.35 x 45, 10 active, closed ends (k 0.0822 N/mm, solid 4.20; music wire, G 79 GPa (lane 26 final.py))"}, {"rule": "VALID-MU0", "value": 0.0, "limit": "<= 0.01 N", "verdict": "PASS", "note": "41 solves re-run at mu 0 vs virtual work"}], "controls": [{"name": "lane 25 layout return (known JAM) judged by RETURN", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "reproduces l25/design2.log"}, {"name": "guides tilted 10 deg (they do work): the mu-0 validation must fail", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "max error 0.628 N"}], "info": {}}

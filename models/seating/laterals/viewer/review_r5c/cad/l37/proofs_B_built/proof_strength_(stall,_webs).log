@@ -1,0 +1,14 @@
+/home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python /home/mikey/.claude/skills/gobabygo-design-cycle/scripts/strength.py oval_strength.json
+item                                         kind       stress  allow  margin  capacity  rule value
+today 3 webs 4.0 x 6.3, lever 12.3           bend         7.75    9.0    1.16         -  STR-STALL 1.16
+oval 2 webs 4.3 x 6.8 (bar 0.5 deeper)       bend         8.83    9.0    1.02         -  STR-STALL 1.02
+CONTROL old turn-in catch notch, 14 mm2 bear bearing     61.71   45.0    0.73     219 N  STR-LATCH 0.63   [CONTROL]
+
+== strength [B pick: 2 webs 4.3 x 6.8 (vs today 3 webs)]  (0 s)
+| rule | measured | limit | verdict | note |
+|---|---|---|---|---|
+| STR-STALL | 1.162 | >= 1.0 x | PASS | today 3 webs 4.0 x 6.3, lever 12.3: 7.75 MPa vs 9; l26 |
+| STR-STALL | 1.02 | >= 1.0 x | PASS | oval 2 webs 4.3 x 6.8 (bar 0.5 deeper): 8.83 MPa vs 9; mech |
+| control: CONTROL old turn-in catch notch, 14 mm2 bearing (STR-LATCH 0.63) | FAIL | must be FAIL | OK, the instrument sees | 61.71 MPa vs 45; capacity 219 N; 60 C 0.21; control |
+VERDICT PASS
+RESULT {"check": "strength", "concept": "B pick: 2 webs 4.3 x 6.8 (vs today 3 webs)", "verdict": "PASS", "rows": [{"rule": "STR-STALL", "value": 1.162, "limit": ">= 1.0 x", "verdict": "PASS", "note": "today 3 webs 4.0 x 6.3, lever 12.3: 7.75 MPa vs 9; l26"}, {"rule": "STR-STALL", "value": 1.02, "limit": ">= 1.0 x", "verdict": "PASS", "note": "oval 2 webs 4.3 x 6.8 (bar 0.5 deeper): 8.83 MPa vs 9; mech"}], "controls": [{"name": "CONTROL old turn-in catch notch, 14 mm2 bearing (STR-LATCH 0.63)", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "61.71 MPa vs 45; capacity 219 N; 60 C 0.21; control"}], "info": {}}
