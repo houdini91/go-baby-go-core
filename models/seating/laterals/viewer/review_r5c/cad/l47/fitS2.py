@@ -1,6 +1,6 @@
 # lane 47: does the S2 layout fit the carrier? d' extent (child face .. top) of the LEFT carrier along t' at z 236/244/252 (ps1d STL, S frame)
 import sys, glob, numpy as np, trimesh
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks'); import sframe as S
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-onshape-cad/scripts/checks')); import sframe as S
 D = 'stl'
 fs = [f for f in glob.glob(D + '/*carrier*.stl')]
 for f in fs:

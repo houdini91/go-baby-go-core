@@ -1,6 +1,6 @@
 # parent-face profile in the S frame: max d' of wing / carrier / button per (t' bin, z band), L side
 import sys, numpy as np, trimesh
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks'); import sframe as S
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-onshape-cad/scripts/checks')); import sframe as S
 d = sys.argv[1]
 def samp(m, n=400000):
     p, _ = trimesh.sample.sample_surface_even(m, n, seed=1); return S.toS(p)

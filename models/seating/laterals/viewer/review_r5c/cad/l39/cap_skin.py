@@ -3,7 +3,7 @@
 # body, zo = the stadium end at the arm). usage: cap_skin.py <stl dir> [gate] [low=t0,t1] [high=t0,t1]
 # EXIT 1 = a zone under the gate; 2 = UNDETERMINED (no ray entered material in a zone).
 import sys, numpy as np, trimesh
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks'); import sframe as S
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-onshape-cad/scripts/checks')); import sframe as S
 d = sys.argv[1]; gate = float(sys.argv[2]) if len(sys.argv) > 2 else 1.2
 args = dict(a.split('=') for a in sys.argv[3:])
 f, m = S.left(d, 'GBG-SP-BT-r5c button')

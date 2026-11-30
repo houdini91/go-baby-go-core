@@ -68,6 +68,6 @@ d = V('D button close-up', S2W([18, -22, 244]), np.array([-1.0, 0, 0]), 26, 1200
 e = V('E kit-off mouth', S2W([9, -14, 255]), Sdir([-0.55, 1, -0.35]), 70, 1200, 1000, kitOn=False)
 f = V('F front view along the push', S2W([8, -14, 258]), Sdir([0, 1, 0]), 72, 1000, 1200)
 g = V('G latch cut-away z 244', S2W([8, -14, 244]), np.array([0, 0, -1.0]), 40, 1200, 1000, up=tuple(Sdir([0, 1, 0])), cut=(S2W([0, 0, 244.5]), np.array([0, 0, 1.0])))
-SH = '/home/mikey/Pictures/Screenshots/'
+SH = os.environ.get('GBG_SHOTS_DIR', os.path.expanduser('~/Pictures/Screenshots')) + '/'
 comp('A_compare.png', a, SH + 'Screenshot from 2026-11-28 20-17-44.png', 'Parent view: Onshape fs37d (owner) | before (ps1d) | after (lane 47 build)')
 comp('B_compare.png', b, SH + 'Screenshot from 2026-11-28 20-20-54.png', 'Top close-up: Onshape fs37d (owner) | before (ps1d) | after (lane 47 build)')

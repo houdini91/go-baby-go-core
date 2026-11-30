@@ -4,7 +4,7 @@
 # with the edges that stay < R1.5 in the MCP stub marked. usage: python render_l43.py <stl dir> <out.png> [delta]
 import sys, os, numpy as np, trimesh, manifold3d as m3
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../l38'); import skin as K
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks'); import sframe as S
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-onshape-cad/scripts/checks')); import sframe as S
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 d, out = sys.argv[1], sys.argv[2]; DELTA = float(sys.argv[3]) if len(sys.argv) > 3 else 1.6

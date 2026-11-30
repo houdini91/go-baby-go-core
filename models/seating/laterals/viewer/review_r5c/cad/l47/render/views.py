@@ -1,6 +1,6 @@
 """All before/after renders for D-sp-021. Run after build_after.py.  venv/bin/python views.py"""
 from scene import *
-import pickle, json
+import os, pickle, json
 from PIL import Image
 A = pickle.load(open(os.path.join(HERE, 'A.pkl'), 'rb'))
 meta = json.load(open(os.path.join(HERE, 'after_meta.json')))
@@ -80,6 +80,6 @@ def comp(name, imgs, shot, title):
     fn = os.path.join(R, name); c.save(fn); print(fn)
 
 
-SH = '/home/mikey/Pictures/Screenshots/'
+SH = os.environ.get('GBG_SHOTS_DIR', os.path.expanduser('~/Pictures/Screenshots')) + '/'
 comp('A_compare.png', a, SH + 'Screenshot from 2026-11-28 20-17-44.png', 'Parent view: Onshape now | ps1d export | concept mock-up (approximate)')
 comp('B_compare.png', b, SH + 'Screenshot from 2026-11-28 20-20-54.png', 'Top close-up: Onshape now | ps1d export | concept mock-up (approximate)')

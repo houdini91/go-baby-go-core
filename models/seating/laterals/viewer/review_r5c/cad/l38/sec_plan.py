@@ -1,6 +1,6 @@
 # plan sections (world xy) of wing + carrier + button at given z; L side; prints and plots
 import sys, numpy as np, trimesh, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks'); import sframe as S
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-onshape-cad/scripts/checks')); import sframe as S
 d = sys.argv[1]; tag = sys.argv[2]; zs = [float(z) for z in sys.argv[3].split(',')]
 parts = {'wing': S.load_dir(d, 'left_wing'), 'carrier': S.left(d, 'GBG-SP-AR-L-L-LO-r5c carrier')[1],
          'button': S.left(d, 'GBG-SP-BT-r5c button')[1]}

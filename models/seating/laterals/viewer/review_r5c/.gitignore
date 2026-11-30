@@ -3,3 +3,10 @@
 cad/stl_l*/*
 !cad/stl_l*/README.md
 cad/l47/render/*.pkl
+# merge-prep hygiene (2026-11-30): MCP test stubs / scratch FeatureScript copies in the lane folders are lane
+# scaffolding (the shipping FS is featurescript/gbg_sidepad_r5c.fs). They stay in the tagged lane history.
+cad/l*/*.fs
+# session tooling (browser sign-in waiter) does not ship
+cad/l*/signin_wait.sh
+# render / analysis caches anywhere in the lane folders
+cad/**/*.pkl

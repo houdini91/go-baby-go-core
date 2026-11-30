@@ -1,8 +1,8 @@
 # lane 33: reviews2 probe.py (5.5 probe in the space the button returns into, + wing / carrier overhang), STL dir as argv[2].
 import sys,trimesh,numpy as np
 from scipy.spatial import cKDTree
-sys.path.insert(0,'/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l9'); import sframe
-S=(sys.argv[2].rstrip('/') + '/') if len(sys.argv) > 2 else '/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l30/stl_ps1d/'
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../l9')); import sframe
+S=(sys.argv[2].rstrip('/') + '/') if len(sys.argv) > 2 else os.path.join(os.environ.get('GBG_STL_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../stl')), 'l30', 'stl_ps1d') + '/'
 def L(n): m=trimesh.load(S+n,force='mesh'); m.apply_scale(1000); return m
 d=sframe.QS(1,0,244)-sframe.QS(0,0,244); d/=np.linalg.norm(d)
 w=L('left_wing.stl'); c=L('GBG-SP-AR-L-L-LO-r5c carrier.stl'); b0=L('GBG-SP-BT-r5c button.stl')

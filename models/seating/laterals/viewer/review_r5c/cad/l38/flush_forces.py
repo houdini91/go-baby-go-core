@@ -2,8 +2,8 @@
 R blend, the 37 deg facet behind it) at the skin point; the button's front guide shortened to the wall left under the skin.
 env: EDGE=1 thumbs at the stadium ends (t' -26 / -16), XFRONT = front-guide top d' (skin at t' -27.25)."""
 import os, sys, math, numpy as np
-sys.path.insert(0, os.path.expanduser('~/research/onshape/gobabygo/addons/sidepads/r5c-flush-oval/concepts/B'))
-os.chdir(os.path.expanduser('~/research/onshape/gobabygo/addons/sidepads/r5c-flush-oval/concepts/B'))
+sys.path.insert(0, os.path.join(os.environ.get('GBG_RESEARCH', os.path.expanduser('~/research/onshape/gobabygo')), 'addons/sidepads/r5c-flush-oval/concepts/B'))
+os.chdir(os.path.join(os.environ.get('GBG_RESEARCH', os.path.expanduser('~/research/onshape/gobabygo')), 'addons/sidepads/r5c-flush-oval/concepts/B'))
 import oval_forces as ov
 base = ov.base
 TC = float(os.environ.get('TCREASE', -20.62)); R = float(os.environ.get('RBL', 8.0)); A = math.radians(37.4)

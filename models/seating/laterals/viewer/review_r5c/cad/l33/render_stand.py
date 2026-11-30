@@ -2,7 +2,7 @@
 # perspective z-buffer renderer (own), edge lines from normal breaks; usage: render.py stl_dir out.png eye_x eye_y eye_z tgt_x tgt_y tgt_z fov [--press U] [--kitoff] [--carrier path] [--noside R]
 import sys, os, glob, numpy as np, trimesh
 from PIL import Image
-sys.path.insert(0, '/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l9'); import sframe
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../l9')); import sframe
 A = sys.argv; D, OUT = A[1], A[2]; E = np.array(list(map(float, A[3:6]))); T = np.array(list(map(float, A[6:9]))); FOV = float(A[9])
 U_ = float(A[A.index('--press')+1]) if '--press' in A else 0.0; KITOFF = '--kitoff' in A
 CAR = A[A.index('--carrier')+1] if '--carrier' in A else None

@@ -4,11 +4,13 @@ FeatureScript: `featurescript/gbg_sidepad_r5c.fs` (r5b kept as `gbg_sidepad_r5.f
 Feature Studio **"Feature Studio 1"** on Onshape branch **`sidepads-r5c-x`** (Main and `sidepads-v1` untouched). Nothing is merged.
 Git branch `laterals-r5c-x`.
 
-Onshape views (branch `sidepads-r5c-x`):
-- **Part Studio 1**: chair + both wing reprints + the review kit (both sides AR-*-L-LO, depth D1, tilt 0, 20 mm foam), 53 parts.
-- **Side pads r5c X (review)** / **(review, kit off)**: assemblies of Part Studio 1, every instance fixed, review colours.
-- **Side pads r5c X - carriers left (4)** / **- carriers right (4)**: the 8 carriers AR-{L,R}-{S,L}-{LO,HI}-r5c with their pins.
-- The kit feature's option **Check every setting... = Test coupon (F3)** builds the coupon (socket slice + plug end + ladders).
+Onshape views (branch `sidepads-r5c-x`, tabs renamed by the 11-26 tab lane; see `viewer/review_r5c/cad/tabs_l37t/tabs_after.md`):
+- **Chair – Part Studio** (was Part Studio 1): chair + both wing reprints + the review kit, 47 parts.
+- **Chair – Assembly** (56 instances, one kit seated, one out) and **Chair – Assembly (kit off)** (16 instances).
+- **Side pads – Feature Studio r5c** (was Feature Studio 1), **Side pads – Carriers left r5c / right r5c**.
+- **Status (lane 51):** the current design fs47i is built and checked on the SCRATCH Part Studio only; Feature Studio r5c still
+  holds fs47h until the FS push + full regen (cad/STATE.md "Next"). Final status in ACCEPTANCE.md.
+- The kit feature's option **Check every setting... = Test coupon (F3)** builds the coupon (not yet exported from fs47i).
 
 Evidence, line by line: `viewer/review_r5c/ACCEPTANCE.md`. CAD log: `viewer/review_r5c/cad/PROGRESS.md`. BOM:
 `viewer/review_r5c/BOM_r5c.md`. Plan state: [ROUND5_PLAN.md](ROUND5_PLAN.md) "Round 5c". Print + assembly: [PRINT_GUIDE.md](PRINT_GUIDE.md).
@@ -45,10 +47,10 @@ Print, assembly and coupon tests: [PRINT_GUIDE.md](PRINT_GUIDE.md). Evidence and
 (+ [checklist](release/GbG_SidePads_r5c_Checklist.pdf)).
 
 ## Open for the owner / the lead (details in ACCEPTANCE.md and cad/STATE.md)
-Owner deviations: the L-LO arm rest gap (9.1 < 12), the A3 bulge start, the 60 C strength case, the plug strength factor (the
-coupon's full-carrier pull to 348 N decides). Open: R1.5 on some cap / opening-rim edges, the D1 / D2 pinch at the mouth lip,
-stowage for spare pins, and the first coupon print. The final status is in ACCEPTANCE.md.
-
+Owner deviations: the L-LO arm rest gap (accepted 9.1; fs47i measures 7.7), the A3 bulge start, the 60 C strength case, the
+12.8 N press at the oval's front end (D-sp-016). Rulings needed (lane 51): D3b on the mouth-lip line, carbon / channel skin 1.0,
+the named R1.5 exceptions. Open: the fs47i FS push + regen in the Chair – Part Studio, the HI carriers and coupon export, spare-pin
+stowage, and the first coupon print.
 ---
 
 # Archive: Round 5b

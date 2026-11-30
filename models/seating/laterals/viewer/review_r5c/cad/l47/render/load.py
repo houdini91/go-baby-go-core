@@ -1,7 +1,7 @@
 import sys, pickle, os, numpy as np
-sys.path.insert(0,'/home/mikey/.claude/skills/gobabygo-design-cycle/scripts')
+sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-design-cycle/scripts'))
 from gbg.common import part, frame, in_frame
-D='/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl'
+D=os.environ.get('GBG_STL_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../stl'))
 specs={'wingL':'left_wing','wingR':'right_wing','base':'base','mid':'mid_back','top':'top_back','armL':'left_arm_rest','armR':'right_arm_rest'}
 for s,st in [('L','L'),('R','R')]:
     specs.update({f'car{s}':f'GBG-SP-AR-{s}-L-LO-r5c carrier' if s=='L' else 'GBG-SP-AR-R-L-LO-r5c carrier',

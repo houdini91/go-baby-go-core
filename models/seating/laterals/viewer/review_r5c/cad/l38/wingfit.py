@@ -1,5 +1,5 @@
 import sys, numpy as np, trimesh
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks'); import sframe as S
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-onshape-cad/scripts/checks')); import sframe as S
 d = sys.argv[1]
 m = S.load_dir(d, 'left_wing'); p, fi = trimesh.sample.sample_surface_even(m, 2000000, seed=1); n = m.face_normals[fi]; q = S.toS(p)
 # parent-face points near the mouth with normal ~ +x

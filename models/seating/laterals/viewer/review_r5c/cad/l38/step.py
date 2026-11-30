@@ -1,6 +1,6 @@
 # step along the joint: kit (carrier + button) world-x max per z band at t' bins minus the wing's crown x (t' -13.5..-10), LEFT
 import sys, numpy as np, trimesh
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks'); import sframe as S
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-onshape-cad/scripts/checks')); import sframe as S
 def pts(m, n): p, _ = trimesh.sample.sample_surface_even(m, n, seed=1); return p, S.toS(p)
 for tag, d in zip(sys.argv[1::2], sys.argv[2::2]):
     wp, wq = pts(S.load_dir(sys.argv[2], 'left_wing'), 1500000)

@@ -1,6 +1,6 @@
 # l38 flush skin: K_r = {x <= XW} ∩ {d' <= PD} with the convex crease rounded R (exact 2-plane wedge), world mm, LEFT side.
 import sys, numpy as np, trimesh, manifold3d as m3
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks'); import sframe as S
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-onshape-cad/scripts/checks')); import sframe as S
 def planes(XW, PD):
     # d'(p) affine: grad via finite differences of toS
     p0 = np.array([150.0, 80.0, 244.0]); g = np.array([(S.toS(p0 + e)[0, 0] - S.toS(p0)[0, 0]) for e in np.eye(3)])

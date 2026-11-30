@@ -1,5 +1,5 @@
 import sys, pickle, os, numpy as np
-sys.path.insert(0, '/home/mikey/.claude/skills/gobabygo-design-cycle/scripts')
+import os; sys.path.insert(0, os.path.join(os.environ.get('GBG_SKILLS', os.path.expanduser('~/.claude/skills')), 'gobabygo-design-cycle/scripts'))
 from gbg.common import frame
 from rlib import *
 HERE = os.path.dirname(os.path.abspath(__file__))
