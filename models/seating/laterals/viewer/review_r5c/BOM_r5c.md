@@ -49,8 +49,8 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | GBG-SP-HW-M5x12C | Pad screw M5 x 12 DIN 7991 countersunk (the same screw as the tenon screw) + **1 M5 nut** in the depth piece's pocket under the groove the pad rail uses | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
 | GBG-SP-PT-r5c | Dry PTFE spray: OPTIONAL, only if the coupon's dry press is > 12 N | a light coat | - | 1 can | BOUGHT only if needed |
-| GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | as the r5b cushion |
-| GBG-SP-CV-r5c | Neoprene 3 mm cover (no sew) | - | 1 | 2 | as the r5b cushion |
+| GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | BOUGHT (owner substitutes from stock if they have it) |
+| GBG-SP-CV-r5c | Neoprene 3 mm cover (no sew) | - | 1 | 2 | BOUGHT (owner substitutes from stock if they have it) |
 
 Screw and nut totals for the fitted kit: M3 x 20 DIN 7991 x 16 (optional), M3 nut x 16, M5 x 12 DIN 7991 x 4, M5 nut x 4.
 

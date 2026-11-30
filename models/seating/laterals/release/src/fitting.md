@@ -13,7 +13,8 @@ Do the first fitting with the child's PT/OT. Fit with the chair empty, and seat 
 5. **Choose the depth piece D0-D3.** It sets how far in the pad sits: pad back at x 104 / 92 / 80 / 68 (D0 = furthest out,
    D3 = closest to the child). With the 20 mm foam the gap between the two pads at the chest centre is D0 153, D1 129, D2 105,
    D3 81 mm (ACCEPTANCE D7b). D1 is the review setting. Do not print D0 until ROUND5_PLAN 5c.12 is settled (PRINT_GUIDE).
-   [OWNER CONFIRM: the rule for choosing the depth with the PT/OT; ACCEPTANCE D7b (pad gap vs chest breadth 138-190 mm) is open]
+   **Depth rule:** pick the depth piece that leaves the pads lightly touching the child's sides with the foam just compressed,
+   never squeezing. If even D0 squeezes, the child has outgrown the pads.
 6. **Choose the tilt foot: 0, 8 or 15 deg.** The 8 and 15 deg feet come in A / B mirror pairs: A = left top-in / right top-out,
    B = the mirror (ROUND5_PLAN §8). For both pads tipped in at the top, use A on the left and B on the right. A tilt moves the contact
    point by up to 8.9 mm at 15 deg (ROUND5_PLAN 5.2): re-check the 25-50 mm below the armpit after choosing it.

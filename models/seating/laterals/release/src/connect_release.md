@@ -13,7 +13,7 @@ flush onto the wing at the end of the push.
 </ol></div>
 <div class="pbox"><h3>2 Check (every time)</h3><ul>
 <li><b>No orange in the button well</b> = latched. The oval button sits flush in the collar's face, and the collar sits flush on the wing.</li>
-<li><b>Tug test:</b> pull the pad firmly straight back out, the way it went in. It must not move.</li>
+<li><b>Tug test:</b> pull the pad firmly with one hand away from the chair. It must not move or click, and the orange must not show.</li>
 <li>Orange still showing? The bolt is not home. Do not seat the child: pull the kit out, push it in again and check again.</li>
 <li>Kit off the chair, the cap stands about 0.5 mm proud: that is right.</li>
 </ul></div>

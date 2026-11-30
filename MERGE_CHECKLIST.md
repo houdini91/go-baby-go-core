@@ -55,7 +55,8 @@ Why squash PR A: 350+ lane commits carry no review value. Keep the history on a 
       shots, s4hi from earlier lanes). Trial-merge it here again (same rule) and re-scan its lane folder (.fs stubs, paths, caches).
 - [ ] The lane 54 / design items from STATE "Next": the E residual fin (t' -37.0 z 284, 1.4 mm reachable); latch §5 slot zone 5.59
       (< 5); kit_sharp 61 features / 3141 mm and latch_reach 56 edges / 145 mm (improved, still FAIL); the web-slot notches.
-- [ ] Owner rulings: arm rest L-LO **7.45** vs the accepted 7.5; the two 4.9 x 1 mm web-slot notches at the oval rear rim (shot
+- [x] Arm rest L-LO 7.45: accepted deviation (lead decision).
+- [ ] Rulings still open: the two 4.9 x 1 mm web-slot notches at the oval rear rim (shot
       `cad/l53/shots/03`); latch §4 pair drop-in 0.051 mm3 (strict < 0.01, mesh level); the collar-top flag dropped (D-sp-022 vs
       D-sp-003); plug sweep HI UNDETERMINED (no HI carrier in the kit PS).
 - [ ] Tab clean-up lane (STATE "Next" 4): PS1's fate (suppress the kit feature, not delete), re-point Chair – Assembly (88a86efd,
@@ -90,7 +91,7 @@ Done on r5c-mergeprep (passes 1-3). Still open for the owner:
 
 ## Release PDFs (run on the merged tree, 23a5796)
 `python3 models/seating/laterals/release/build.py` wrote the BuildPack (21 pages) and the Checklist (1 page); `--selftest` PASSED.
-`--check` gives **EXIT 1: 35 problems** (28 TO FILL + 7 missing images) and 1 warning (36 STLs not in `stl/`; they come from the final
+`--check` gives **EXIT 1: 27 problems** (20 TO FILL + 7 missing images; was 35 before the lead's rulings) and 1 warning (36 STLs not in `stl/`; they come from the final
 export). Pass 2 had 43.
 - Done this pass: sources for the lane 53 design (deviations 1, 5, 7-11; press 13.2 N in tests / PRINT_GUIDE / BOM; spring position;
   the three Onshape tabs on the cover and in "What it is"), the stale "lane 33 stowage pockets not built" CHECKs removed, and 4 images
@@ -101,8 +102,8 @@ export). Pass 2 had 43.
 - CAD checks: R1.5 on reachable edges (kit_sharp 61), H1-H6 heights (last on lane 15 carriers), slice times / grams, the spring force
   at 14.3 mm and its pass band in ACCEPTANCE, deviation 4 (lane 32 strength estimate), deviation 5 notches and 11 slot zone after
   lane 54.
-- Owner: arm rest 7.45, web-slot notches, the tug force, the parent rule for a hot chair, the depth-choice rule with the PT/OT (D7b),
-  BOUGHT / STOCK for the foam GBG-SP-FM / cover GBG-SP-CV.
+- Lead decided (2026-11-30, owner's "decide like an expert" rule) and filled in: arm rest 7.45 accepted, tug test, hot-chair rule, depth
+  rule, foam / cover BOUGHT (owner substitutes from stock). Still open: the web-slot notches (lane 54 is fixing them).
 - Assembly section `confirmed = false`: check it against the final PRINT_GUIDE, then set it in buildpack.toml.
 
 ## Onshape (doc 3dffc9f60676d33d64824a88; browser only, stop on any 429 / 504; the owner's OK before anything touches Main)

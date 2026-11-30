@@ -21,10 +21,10 @@
   19 mm back, and the collar closes onto the wing.
 - **The static pins lock the kit.** With the two M3 pins in, the button still sinks and shows orange, but the kit does NOT come out.
   Take both pins out before you release. Never pull hard against the pins.
-- **Tug test after every connect.** Check that no orange shows in the button well, then pull the pad firmly
-  straight back out, the way it went in: it must not move. [OWNER CONFIRM: the tug force; no number is given in the design docs]
+- **Tug test after every connect.** After connecting, pull the pad firmly with one hand away from the chair.
+  It must not move or click, and the orange must not show in the button well.
 - **Small loose parts** (spare pins, caps, screws) go in their pockets or a closed kit bag, never loose near the child.
 - **Broken carbon pin = do not use.** The carbon pins are the designed weak point. If a pad is knocked hard and goes loose at the arm,
   replace the pins from the spares (BOM notes) before the next use.
 - **Hot car.** At 60 °C the PETG strength margins fall about 3 times while the carbon fuse does not, so in a hot car the plastic gives
-  before the fuse (Deviations). [OWNER CONFIRM: the parent rule for a hot chair]
+  before the fuse (Deviations). In hot weather, check the chair and pads aren't hot before seating the child.
