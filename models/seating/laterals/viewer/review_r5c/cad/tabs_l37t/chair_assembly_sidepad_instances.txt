@@ -1,0 +1,43 @@
+# Chair – Assembly (e 88a86efd05bd47afe857cda0): 40 side-pad instances from PS1 1c89007a (mv cf51b6e7). side, instanceId, partId, name, translation mm.
+# R transform (absolute, 4x4 row-major): [1,0,0,-0.036498318, 0,1,0,-0.0476221878, 0,0,1,0, 0,0,0,1]  (60 mm out along -t', same as review asm 4aa2e4aa)
+L M3KDaSCM0dopBJBRO R4qD GBG-SP-AR-L-L-LO-r5c carrier <1> 0.00,0.00,0.00
+L MY38ekkxODaUor3If RmwD GBG-SP-HW-M5x20K static pin M5x20 DIN 7991 z 0.00,0.00,0.00
+L Mq5eUArUd5OiDeu7j RvwD GBG-SP-HW-M5N nut M5 z 222 (reference, stock 0.00,0.00,0.00
+L MjLUHN2GNmxi8xa+h RFxD GBG-SP-HW-M5x20K static pin M5x20 DIN 7991 z 0.00,0.00,0.00
+L MMkXCz1zSB3GxvR7g ROxD GBG-SP-HW-M5N nut M5 z 266 (reference, stock 0.00,0.00,0.00
+L M7S90qwnUL+1uHNSu RGyD GBG-SP-CF2-r5c carbon pin Ø2 x 22 <1> 0.00,0.00,0.00
+L Mn8feHqxan9DBeNXX RKyD GBG-SP-CF2-r5c carbon pin Ø2 x 22 <2> 0.00,0.00,0.00
+L M6rGVQfFtjEiHYXiH ROyD GBG-SP-CF2-r5c carbon pin Ø2 x 22 <3> 0.00,0.00,0.00
+L MGae842JnCOP7NGFC RSyD GBG-SP-CF2-r5c carbon pin Ø2 x 22 <4> 0.00,0.00,0.00
+L MA8ud6GK58obRxEtd R1zD GBG-SP-DP-D1-T0-r5c depth piece <1> 0.00,0.00,0.00
+L M1MlPQVSir510wjB8 R9zD GBG-SP-PD-r5c pad shell <1> 0.00,0.00,0.00
+L M9rpKHVbiqwaLoF4q R70D GBG-SP-RG-r5c clip ring <1> 0.00,0.00,0.00
+L MZ4FyGvkDKhOo0az9 Rc1D GBG-SP-FM-20-r5c foam 20 mm (reference, not  0.00,0.00,0.00
+L MoX4ZrmU8EvFrsH1m Ro1D GBG-SP-CV-r5c neoprene cover 3 mm (reference 0.00,0.00,0.00
+R M8k5PQz9b1lsj5w0n Rm4D GBG-SP-AR-R-L-LO-r5c carrier <1> -36.50,-47.62,0.00
+R MMAsqV1uOglICzHFg RU+D GBG-SP-HW-M5x20K static pin M5x20 DIN 7991 z -36.50,-47.62,0.00
+R MDCd2RQTY1mAym/Rr Rd+D GBG-SP-HW-M5N nut M5 z 222 (reference, stock -36.50,-47.62,0.00
+R M7yhg0KCBuIoLDvNt Rz+D GBG-SP-HW-M5x20K static pin M5x20 DIN 7991 z -36.50,-47.62,0.00
+R Mq8K1L1Y06PRCjhYA R8+D GBG-SP-HW-M5N nut M5 z 266 (reference, stock -36.50,-47.62,0.00
+R MN7oe1XVQaSWIOVMT R0/D GBG-SP-CF2-r5c carbon pin Ø2 x 22 <5> -36.50,-47.62,0.00
+R MFKlFSTBR0HsB6EOB R4/D GBG-SP-CF2-r5c carbon pin Ø2 x 22 <6> -36.50,-47.62,0.00
+R MCqBVsseqrpsFG7Bt R8/D GBG-SP-CF2-r5c carbon pin Ø2 x 22 <7> -36.50,-47.62,0.00
+R MGn6iBJNlmeGpzxzt ZAABD GBG-SP-CF2-r5c carbon pin Ø2 x 22 <8> -36.50,-47.62,0.00
+R MFLtrJntAlft9bpVL ZkBBD GBG-SP-DP-D1-T0-r5c depth piece <2> -36.50,-47.62,0.00
+R MVPaONdR2TRMG338U ZsBBD GBG-SP-PD-r5c pad shell <2> -36.50,-47.62,0.00
+R MkNxdLWATwBckIVmF ZqCBD GBG-SP-RG-r5c clip ring <2> -36.50,-47.62,0.00
+R MqMmEpPWBxn8czqKg ZLDBD GBG-SP-FM-20-r5c foam 20 mm (reference, not  -36.50,-47.62,0.00
+R MWMspKdgWzbemg8qk ZXDBD GBG-SP-CV-r5c neoprene cover 3 mm (reference -36.50,-47.62,0.00
+L MG+I8WTI3eMl1vzHG RitD GBG-SP-BT-r5c button <1> 0.00,0.00,0.00
+L MR9XV4Mqtcf9xy+dQ RZvD GBG-SP-BL-r5c bolt <1> 0.00,0.00,0.00
+L M8FjP82cYYfhPdkEB RwvD GBG-SP-TS-r5c tell strip (orange) <1> 0.00,0.00,0.00
+L M0gU6sfHNGcNhikQh RHwD GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5. 0.00,0.00,0.00
+L MvAez7qP9FkP9YJzW RPwD GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5. 0.00,0.00,0.00
+R MZ42Drguw5yFHu6oe RQ7D GBG-SP-BT-r5c button <2> -36.50,-47.62,0.00
+R MwzA37tAGQPwj9K0U RH9D GBG-SP-BL-r5c bolt <2> -36.50,-47.62,0.00
+R Mojf4qJzvOs3Xn69E Re9D GBG-SP-TS-r5c tell strip (orange) <2> -36.50,-47.62,0.00
+R MyX6bikAWSxX3DLVe R19D GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5. -36.50,-47.62,0.00
+R MZpWF7z0Lz/u+AaWp R99D GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5. -36.50,-47.62,0.00
+L MBm7oDSP6vEg3xSgS R5vD GBG-SP-TF-r5c tell flag (orange) <1> 0.00,0.00,0.00
+R MKkv2PKjUttblmeYB Rn9D GBG-SP-TF-r5c tell flag (orange) <2> -36.50,-47.62,0.00
+40 suppressed 0

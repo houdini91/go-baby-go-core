@@ -1,34 +1,17 @@
-# r5c X lane 32 state
-git: Phase 1 = 57a0d11 (this file in the next commit). Not pushed. Onshape: FS1 mv e400c59c, PS1 mv 3dc8959b (lane 30; FS1 behind git).
-Scratch FS 'SCRATCH lane32 FS' e ca56901159a29ff8a4ecb2d6 = git FS (compiles, not built).
-
-## Phase 1 changes (FS + scripts; full numbers in PROGRESS Session 32)
-1. Pins PIN_T -3.2 -> +5.0, both hexes flats +-t'. Sweep cad/l32/plug_sweep.py (in l15/checks.sh).
-   ps1d: REV 1.71 / LIN 1.47. Estimate at +5: REV >= 2.06 (PASS), LIN 1.85. Latch zone LIN 1.91 (inherent).
-2. Spring Lee CI 012EG 13 M (leespring.com page + catalogue): 0.30 x OD 5.54 x 44.45, 0.061 N/mm, solid 4.01.
-   Bolt LB 19.4: press 7.84 / 10.03 (<= 12 / 15), return 1.77, re-latch 1.99 (>= 1.5), insertion 11.6 (<= 25), solid margin 1.59.
-3. Up-stop: POCKET tip clearance 0 (bolt on the pocket floor), HOOK_FREE 0.45.
-4. Tell strip snaps in (end bumps). Standing tell NOT built (OPEN: needs an owner decision; see PROGRESS).
-5. Plate removed (PLATE false). Web slots show again.
-6. Stowage NOT built (OPEN).
-7-8. PRINT_GUIDE + BOM done; ACCEPTANCE not yet.
-
-## Phase 2 (in order)
-1. Check one PS GET for a 429.
-2. Scratch PS: copy PS1, delete and re-add the wing + kit features from SFS.
-3. Fix, then push FS1. Check: 2 specs, part count, review 4aa2e4aa all fixed 0 missing, kit-off b6514e54.
-4. Carriers 4+4, coupon. One export.
-5. Run l30/run_all.sh + l15/checks.sh (plug sweep) + edge probe + controls.
-6. Review colours, shots in cad/l32 (3 or more in the browser), ACCEPTANCE, delete the scratch, commit.
-
-## Lead audit items
-(1) PS1 errors Sketch 33 / Fillet 15 / 18 (not Main's): whose? fix.
-(2) Carrier set L/R errors in both carrier tabs.
-(3) Skipped R0.5 rim rounds.
-(4) DONE: Assembly 1 support_left/right_wing removed (18 -> 16, 0 broken).
-
+# r5c X state (lane 51, 2026-11-30)
+git: fs47i (sha 84fe00ce) + l51 docs. FS1 = fs47h (untouched). PS1 untouched since l49. SFS c692bf78 / SPS ea4d3727 (SCRATCH lane39) = fs47i BUILT.
+## Lane 51
+- Scratch PS was loaded at start (236 feat, 47 parts). postPush: only pre-existing Main ERRORs (Sweep 3, Fillet 13/14/15/18), kitErr none.
+- Governor: scratch pass recorded for fs47i -> `gate fs1` PASS (mcp + scratch).
+- Export: cad/stl_l51 from the SCRATCH (mv 435cac48; no support wings). Checks: cad/l51/checks; table in ACCEPTANCE.md lane 51.
+- Nose cap clean on the mesh (l47 nose features gone). Open fails (most same as l47): tell 6 rays, pair drop-in 53 mm3, slot 5.59,
+  carbon skin 1.00, channel skin 1.00/THROUGH t' 9, arm rest L-LO 7.7 (< accepted 9.1), D3b 0.64 on the mouth-lip line only, print btn CHECK.
+## Next
+1. Lead/owner: rule on D3b-at-lip, arm rest 7.7, carbon/channel skin (gate 6 = design-cycle, not CAD).
+2. FS1 push of fs47i (pushFS, gate open) -> PS1 full regen: the 504 risk. Prefer the kit-only Part Studio (fast-architecture) first.
+3. Then assemblies 56/0 + kit-off 16, export from PS1, re-run checks incl. HI carriers.
 ## Pitfalls
-- Raw XSRF cookie; update can't re-point a feature to another FS (delete + re-add).
-- Calls over 45 s: use bg + the loopback sink. Helpers: <scratchpad>/l32/serve/helpers.js.
-- Stop on any 429.
-- Run the plug sweep with the core venv (shapely).
+- A forced chair-history regen (scratch or PS1) can exceed 1200 s -> /parts 504 -> STOP. Don't force regens.
+- stl_l47 has the wing-in-ERROR geometry (carrier x wing 16221 mm3): don't use it as a D3b / fit baseline; use l37o/stl_37d.
+- edge_probe target list T is stale for fs47i (rim targets find 0 mesh edges).
+API: MCP 1340 -> 1340 (l51: 0 MCP calls besides usage). REST (governor): lane l51 used 10/60 (200:10); STOP none.

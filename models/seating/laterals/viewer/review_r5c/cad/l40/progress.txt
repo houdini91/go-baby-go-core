@@ -1,0 +1,10 @@
+lane 40 start base 03db4b4 PS1 mv 9a607e8a FS1=fs37d MCP remaining 1733 (budget 40)
+- geometry: l40/skin_geom.py (port of Q/QS/skinD): the skin crease t' -20.3..-20.8 for z 205..305; the R8 blend spans t' -23.4..-17.9,
+  i.e. the whole rear-roll span (-23.8..-19.3).
+- MCP stub run 1 (4 cases, edge-by-edge rounds): client timeout 300 s, no result. Run 2: compile notice only (unused catch var in
+  rrLoft). Run 3 (t_roll2, approaches A1 fused cutter R4.5 and A2 fused + roll R8): BOTH FAIL (l40/stub_roll_result.log). STOP per lead rule.
+- flag: l40/flag_wall.log. FOUND: fs39d's 'flag channel: Execution error' was an edit bug, not the 2 mm move: lane 39 put
+  'const TF_G = 0.1; const TF_L = 2.0;' AFTER the '//' of its TF_WIN comment, so TF_G / TF_L were undefined. Lead rule applied anyway:
+  TF_WIN reverted to [7, 15] with TF_G / TF_L restored (git only). At d' 15 the wall over the channel is -0.7..1.45 (breaks through);
+  lowered 2.0 (lane 39) it would be >= 1.3 over t' -24..-20.8 -> lead to choose: lower 2.0 (now that the consts are fixed) or drop.
+- No browser step, no scratch build, FS1 / PS1 / assemblies untouched. Scratch tabs kept (SFS c692bf78 / SPS ea4d3727, hold fs39d).

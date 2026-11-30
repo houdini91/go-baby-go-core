@@ -596,3 +596,101 @@ two bounded attempts failed); WOBBLE (F11: 0.77-0.82 at 60 mm under a 20 N rock 
 - [x] G4 Nothing merged. The owner reviews first.  
   **PASS** -- nothing merged.
   Lane 15: still true (committed locally, not pushed, not merged).
+
+### Lane 36 status (2026-11-26)
+- Foam inside the cover: cause = the cover hollow's sharp corner cut through the R10 rim; fixed (concentric R7.5, foam 0.5 clear).
+  foam_cover.py: old export FAIL (~2,000 mm2 visible), fs36b 0 / 1 seam ray (0.09 mm coincident contact, set apart at 0.15); CTL1/CTL2 FAIL as required.
+- Engravings: carrier + depth piece REMOVED (partial / < 3 mm); engrave_face.py control on lane 35's text: PARTIAL = FAIL.
+- Collar D1: 23 -> 9 sharp (collar round 3); rim slivers 1+4 unchanged: superseded by the collar / button redesign (OPEN).
+- Pinch: pinch_push 0, pinch_probe 0, design-cycle pinch.py ~1 mm2 at d' 2.8 t' -17.2 z 236 on some seeds (OPEN, redesign).
+- Static pin head reaches the plug tip (t' 10.0): ~0.05 mm wall (OPEN). Nut bore concentric (0.00 mm). Both sides seated, symmetric.
+- Full battery + shots on the final export: NOT run this lane (context limit) -> next lane.
+
+### Lane 37 status (2026-11-27): r5c-flush-oval built (D-sp-012), FS1 = fs37d, PS1 mv 9a607e8a, export stl_37d
+| check | result | control |
+|---|---|---|
+| PS1 parts / specs / kitErr | 47 / 2 / empty; carrier tabs 27 + 27 ok | - |
+| Pinch (design-cycle pinch.py, 3 seeds) | 0 / 0 / 0 mm2 (lane-36 spot gone: it was the removed carrier engraving) | overtravel 1.9: FAIL (sees) |
+| pinch_push / pinch_probe | min seated gap 5.54 / 0 probe closures | - |
+| Plug sweep REV / LIN / HI | 2.07 (t' -1.75) / 1.91 / >= 2.0 | ps1d NC: RED by the gate |
+| D3b (wing child face vs fs36b) | 0.023 mm max (mesh noise) | - |
+| abs(x) max | carrier 164.50, button 164.35 (<= 165) | - |
+| Well floor skin / channel skin | 1.26 / 1.00 (unchanged) | - |
+| Latch press sweep | 0 overlaps u 0-7.9; 0.18 mm3 btn x car at the stop (u 8.9) | CTL runs EXIT 1 |
+| Latch assembly sweep (drop-in) | **FAIL 0.74 mm3 at u 8, ~0.16 at u 1-6 (not located)** | - |
+| Tell strip | orange from u 1.0 (2 rays), 11 rays at u 1.5 | - |
+| Arm rest | L-L-LO 9.08 (accepted D-sp-002), others >= 12.7 | - |
+| Engraving 'PD r5c' (engrave_any.py, new) | PASS both sides (whole, one clean face) | fs36b pad + lane 35 carrier text: FAIL |
+| Coupon 'CPN-P' / 'CPN-W' | **FAIL** (glyphs full depth, box not on one clean face) | as above |
+| Kit-off trap probe | 20.2 mm (identical to fs36b: pre-existing, provisional) | slot control FAIL (sees) |
+| Collar D1 re-check | 9 sharp (7 in the flag head cavity as before, 2 new 20-22 deg at the well's low end) | - |
+| Forces / stall (concepts/B, paper) | press 10.10 N mu 0.2, min 8.27, return 1.83, stall 1.02-1.16x | controls FAIL |
+| Groove (flush_measure) | collar top at the rear 305.5 -> 302.9, bottom 205.4 -> 206.6; parent facet still 162.3-162.5 vs wing 161.5 at t' -22..-21 (NOT fixed) | - |
+Deviations: groove only top + bottom (parent side = button facet = plug face; design call); button prints on its -t' face
+(~1.8 mm of > 45 deg arc at the stadium ends); tell strip shortened to 5.2 mm; bulge rear fade 25 (ID asked >= 30); BTN_CLR 0.25
+(ID 0.35); flag window NOT moved (the R4.5 roll clears it, skin >= 2.1).
+
+### Lane 47 status (2026-11-28/29): D-sp-021 / D-sp-022 fix set built (fs47g), S2 + S3 button, scratch first, FS1 integration
+Built in git (laterals-r5c-x, local only) and in Onshape FS1 (fs47h): see cad/l47/progress.txt for every step and number.
+- Collar: ONE closed-spline loft (6-corner stations) to the wing's leading-face outline (#1 #2 #8), seam 0.40 two-level (SEAM_T -14.3 / -13.8), no facet / no pod (#7, D-sp-020 exception removed), seam edge R1.5 (both sides R1.5: even soft V), child half held on the D3b plane line to t' -33 (S3, COL_EXT_T).
+- Button (S2 + S3 + lead): 15 x 32 oval flush in the skin, gap 0.45, 1.2 mm centred dish (chord 9 x 26), 2 Lee CI 012EG 13 M at t' -28 z 236/252 installed 14.3 (lead), lug roof 1.0 (lead), front floor d' -2.0, rib t' -21 + fin, notch, web slots roofed (#4), bolt spring 16.5. Tell flag removed (#6 #21): the orange strip in the well is the tell.
+- Forces on the built constants (forces.py + concepts/S2 spec, cad/l47/forces/): TH 0 / 17.5 / 37.3 PASS (worst mu.2 11.79, mu.3 14.63, centre min 8.14, return 3.97, re-latch 1.675, solid 1.39); spring rate x0.98 (TH 17.5) min 7.98 FAIL, x1.02 (TH 37.3) 12.03 FAIL: **marginal; weigh 2 stock springs: 1.84 N (188 g) each at 14.3 mm** (0.061 x (44.45 - 14.3); Lee +-10 % = 1.66..2.02). Controls red.
+- Fit (paper, from the FS constants): skin over the lug front 1.80 / 1.79 (rule 1.5: +0.30 / +0.29), seat skin 1.2 to the D3b line.
+
+Deviations / named exceptions (lane 47):
+| item | what | why |
+|---|---|---|
+| #5 pin rings | rim circle centred on the world-x view line through the land centre, one common radius for both pins (MCP M: builds, rim R2); measured offsets in gbgPinRim | - (an earlier wing ERROR was blamed on this; the real cause was the LIP_PIN_R line, see below) |
+| #9 mouth lip | one constant R1.5 (LIP_RS [1.5]) | kit-on the collar covers the lip ring; kit-off the lip is even |
+| oval rear rim (named exception, lead) | well rim along the oval's rear long edge (t' -15.7, z ~238-250, 20 mm): largest even radius of RIM_REAR_RS (measured: see below) | the strip to the seam is 1.9 mm on the face; the seam's R1.5 wedge (52.6 deg) uses 3.0 (S4 1: no oval move passes the forces) |
+| nose cap (PROVISIONAL deviation) | 7 convex edges at t' -42.4 (d' -1..2.9, z 229-251) without R1.5 | 3 lane attempts + S4's buried-nose stations (MCP J/K: every variant LOFT_INVALID); an MCP solver lane (S5) is trying other techniques |
+| #11 arm / collar crease (PROVISIONAL deviation) | LO arm-root concave edge (d' -6.2, t' -23.1, z 205.1, L 115, 115 deg) takes no round (R0) | R6..1.5 tried; child-bottom corner R6 (MCP L) no change |
+| collar child face at the seam | the hold sits on the D3b tip-tangent plane (0.05 inside), ~0.5 outside the wing face's child EDGE at the seam (-6.8) before tapering to it at t' -13 | spring seat skin needs the plane line (S3) |
+| collar bottom | outline clipped at z 204.5 (as the approved mock-up) | the wing face continues below to the leg |
+| #19 bulge crease | not changed | G2 ss5 fade by construction; the line is the bulge end (tangent edge display) |
+| #20 bolt-pocket slots kit-off | not changed | optional |
+
+Incident (lane 47): FS1 fs47d (~23:05-01:30) built with the WING X feature in ERROR (wing unmodified, no socket, chair print supports kept as 2 extra parts). Cause: my LIP_RS edit turned the rest of its source line, `const LIP_PIN_R = 2.0;`, into a comment -> undefined -> 'wingX: socket tool: Execution error'. postPush reported ok because psStatus read featureStates as a map (the API returns an array of {key, value}) and the gbgKitErr regex never matched: both fixed in the skill's helpers.js by the lead. Assemblies were repaired by REST (re-inserted carriers + button-2 springs, deleted dead carrier / flag instances, UI Fix).
+
+### Lane 48 status (2026-11-29 ~07:00): UI-only verification; fs47i NOT on FS1 (push route blocked)
+Evidence: cad/l48/progress.txt. No /api call from the browser; read-only UI (feature list DOM, hover tooltips, instance lists).
+- PS1 (FS1 = fs47h): 236 features, Parts (47). Red rows = Sweep 3, Sketch 33, Fillet 13/14/15/18 (chair Main) + Wing X + kit.
+  The same 6 Main rows are red in SCRATCH lane39 PS (different FS) -> **pre-existing, not caused by the wing** (lane 47 blocker closed).
+  Wing X / kit rows are red because the UI shows the Finish-skipped report; both built (socket + kit parts present). fs47h report = arm root #11 crease, nose 7 SHARP, button rim 5/8.
+- Chair – Assembly 88a86efd: 56 instances, none red or missing; one kit seated, one out. Kit-off b6514e54: 16 instances, none red.
+- fs47i (SCRATCH lane39 PS, UI tooltip parsed): Finish skipped = ONLY 'button opening rim 5 of 8 edges R1' (named exception); no SHARP list,
+  no LOFT_INVALID, collar seam 0.4 (t' -14.7 / -14.2). Control: the same parse on PS1 (fs47h) lists the arm root, nose and SHARP edges.
+- **PENDING export (REST 429):** interference, pinch sweep, foam_cover, print audit, R1.5 edge probe on the mesh, shots of the final FS1.
+- **BLOCKED:** fs47i -> FS1. FS1 is 331 KB; mcp put_featurescript takes the code inline (model output, ~100k tokens, not byte-checkable). The skill forbids it (§4/§5). Routes: browser pushFS after the 429 clears, or an owner/lead-approved UI paste.
+
+### Lane 51 status (2026-11-30): fs47i verified on the SCRATCH Part Studio, export + local checks + shots (FS1/PS1 untouched)
+**Source = SCRATCH lane39 PS** (e ea4d3727, mv 435cac48) on SFS c692bf78 = fs47i (sha 84fe00ce...e370). FS1 is still fs47h; nothing here is on PS1 / the review assembly yet.
+Evidence: cad/l51/progress.txt, cad/l51/checks/*_l51.log, export cad/stl_l51 (README), shots cad/l51/shots.
+- Scratch build: loaded in the UI before the lane started (236 features, Parts (47)). postPush: specs 2, parts 47/47, gbgKitErr none, no missing state; ERROR = Sweep 3, Fillet 13/14/15/18 only (pre-existing Main; Sketch 33 now WARNING). Kit + Wing X = WARNING (Finish-skipped report: only 'button opening rim 5 of 8 edges R1'). Governor scratch pass recorded for fs47i -> FS1 gate open.
+- Nose cap: the l47 kit_sharp nose features (t' -38..-40, R_est 0.10/0.16, reach 242/219 mm per carrier) are GONE. Carrier reachable sharp length 3146 -> 1221 mm (L+R), bolt 122 -> 0 mm.
+
+| check | l51 | target | verdict |
+|---|---|---|---|
+| kit \|x\| | 161.40 (wing 161.59) | <= 165 | PASS |
+| plug sweep REV / LIN | 2.07 @ t' -1.75 / 1.92 @ -4.75 (NC control 1.71, EXIT 1, json) | >= 2.0 / 1.9 | PASS |
+| plug sweep HI | no HI carrier in the scratch PS | | UNDETERMINED |
+| pinch_probe (u 8.9) | 0 centres under an overhang (control ps1d: 13) | 0 | PASS (tool crash on 0 ray hits fixed in the skill) |
+| pinch_push | closing through 5 outside the mouth 0 mm2; min seated gap outside the mouth 5.81 (l47 7.86) | 0 | PASS |
+| latch §3b capture | follows (CTLT red) | follow | PASS |
+| latch §3b tell latched | 6 rays (CTL 18) | 0 | FAIL (same as l47) |
+| latch §4 pair drop-in | 53.0 mm3 outside the snap arms (CTL 84.4) | < 0.01 | FAIL (same as l47) |
+| latch §5 slot zone pressed | 5.59 (CTL5 6.60) | < 5 | FAIL (same as l47) |
+| latch §6 well skin | 1.24 | >= 1.2 | PASS |
+| D3b wing child face | 0.642 vs fs37d export (0.676 vs stl_l47; self 0.000); all 97 moved vertices on the mouth-lip line t' -13.9..-14.1, d' 1.4..1.75 | 0 | FAIL strict / lip only: ruling needed |
+| latch §7 kit-off pocket | depth 8.04 | < 10 | PASS |
+| print audit button | 7 unsupported regions -> CHECK (CTL8 8) ; bolt, tell PASS | 0 | FAIL (same as l47) |
+| kit_sharp R1.5 probe | 47 reachable listed features, 2764 mm (l47 50 / 4932); CTL --rmin 3 flags more | 0 reachable < R1.45 | FAIL (improved) |
+| edge_probe named edges | cap jog R1 (L 1.1, break 8.7) reachable latched + kit-off (as l47); rim R0.5 targets: 0 mesh edges found | none reachable | FAIL / targets stale |
+| latch_reach | kit on latched 108 edges 263 mm (l47 96 / 239) | 0 | FAIL (CTL red only for pressed states) |
+| carbon skin | 1.00 (CTL SKIN=3 red) | >= 1.2 | FAIL (same as l47; l16 had 1.40) |
+| channel skin | 1.00 at t' -1..8, THROUGH at t' 9 | >= 1.2, no THROUGH | FAIL (same as l47) |
+| carwing | L 1.07 / R 0.82 mm3, depth <= 0.19, thick <= 0.05 | slivers | PASS (2 bits 0.38-0.45 mm3 > 0.3) |
+| arm rest (straight push) | L-LO 7.72 / R 7.83, closes 12, never 5 | L-LO 9.1 accepted (D-sp-002) | FAIL (below the accepted 9.1) |
+| interference | non-deliberate: button x button springs 1.76, bolt x spring 1.73, M3 pin x wing 1.1, carrier x wing 1.07, depth piece x clip ring 0.65, carrier x M3 nut 0.26 mm3 | only deliberate | FAIL strict (all <= 1.8 mm3) |
+| lipgap3 under collar | min 0.10 p50 0.42 p95 0.90 | per brief | info |
+Not run: kit-off view in the browser (the scratch has no kit-off assembly; local wing-only render L3 instead), assemblies (they read PS1).

@@ -1,0 +1,3 @@
+{"name": "lane 47 BUILT (fs47: springs t' -28.0 installed 14.3, front wall t' -28.063 floor -2.0, rear wall -16.146 floor 3.7, rib -21.0 floor -2.0, cap over the rib 2.4, bolt LB 16.5)",
+ "LB": 16.5, "springs": [[-28.0, 14.3], [-28.0, 14.3]], "dish": 1.2,
+ "guides": [[-28.063, "F", -2.0], [-16.146, "R", 3.7], [-21.0, "Ri", -2.0]]}
