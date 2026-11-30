@@ -1,17 +1,23 @@
-# r5c X state (lane 51, 2026-11-30)
-git: fs47i (sha 84fe00ce) + l51 docs. FS1 = fs47h (untouched). PS1 untouched since l49. SFS c692bf78 / SPS ea4d3727 (SCRATCH lane39) = fs47i BUILT.
-## Lane 51
-- Scratch PS was loaded at start (236 feat, 47 parts). postPush: only pre-existing Main ERRORs (Sweep 3, Fillet 13/14/15/18), kitErr none.
-- Governor: scratch pass recorded for fs47i -> `gate fs1` PASS (mcp + scratch).
-- Export: cad/stl_l51 from the SCRATCH (mv 435cac48; no support wings). Checks: cad/l51/checks; table in ACCEPTANCE.md lane 51.
-- Nose cap clean on the mesh (l47 nose features gone). Open fails (most same as l47): tell 6 rays, pair drop-in 53 mm3, slot 5.59,
-  carbon skin 1.00, channel skin 1.00/THROUGH t' 9, arm rest L-LO 7.7 (< accepted 9.1), D3b 0.64 on the mouth-lip line only, print btn CHECK.
-## Next
-1. Lead/owner: rule on D3b-at-lip, arm rest 7.7, carbon/channel skin (gate 6 = design-cycle, not CAD).
-2. FS1 push of fs47i (pushFS, gate open) -> PS1 full regen: the 504 risk. Prefer the kit-only Part Studio (fast-architecture) first.
-3. Then assemblies 56/0 + kit-off 16, export from PS1, re-run checks incl. HI carriers.
-## Pitfalls
-- A forced chair-history regen (scratch or PS1) can exceed 1200 s -> /parts 504 -> STOP. Don't force regens.
-- stl_l47 has the wing-in-ERROR geometry (carrier x wing 16221 mm3): don't use it as a D3b / fit baseline; use l37o/stl_37d.
-- edge_probe target list T is stale for fs47i (rim targets find 0 mesh edges).
-API: MCP 1340 -> 1340 (l51: 0 MCP calls besides usage). REST (governor): lane l51 used 10/60 (200:10); STOP none.
+# r5c X state (lane 53, 2026-11-30)
+git: sidepads-r5c-x HEAD <see git log> (not pushed). FS in git = featurescript/gbg_sidepad_r5c.fs (fs52d_merged + E + l53 drop-in fix); FS-kit text = mk_kitps.sh (FS + ChairPS import + gbgChairImport tail).
+Onshape: FS-kit e 1805b88d (fs53k4 sha c6d73b8a) -> Kit PS e 0ecd7053 mv 87b63560 (47 parts). Wing source = SCRATCH lane39 PS e ea4d3727 mv 435cac48 (keep it!). Review = "Side pads – Review r5c (kit PS)" e cd952528 (47/47 fixed, 0 missing). FS1/PS1 untouched (fs47h; PS1 does not load). Chair – Assembly / kit-off still read PS1.
+API: MCP 1340 -> 1331; REST lane l53 used 47/60 (brief cap 40 exceeded: Derived dead ends), STOP none.
+Last export: cad/stl_l53 = Kit PS mv 87b63560; checks cad/l53/checks (tag l53).
+Kit-only regen after an FS-kit push: 180 s (DOM). Push = loopback pushFS(FSK, mk_kitps.sh output); features follow the FS mv by themselves.
+
+## Next (in order)
+1. E residual fin (t' -37.0 z 284, 1.4 mm, reachable): design lane (E was a loft estimate).
+2. Arm rest L-LO 7.45 vs accepted 7.5: owner glance (was 7.72 before E).
+3. latch §5 slot zone 5.59 (< 5 target), kit_sharp / latch_reach residuals.
+4. Tab clean-up lane: PS1 fate, Chair – Assembly + kit-off re-point to the Kit PS.
+
+## Open owner decisions
+- Two 4.9 x 1 mm web-slot notches at the oval rear rim (drop-in fix) - look at shot l53/shots/03.
+
+## Accepted deviations
+- R0.5-1 oval rim + seam; R1.5 mouth edge; slicer support under one hidden button face; arm rest 7.5; press 12.3-13.3 N (springs t' -24.3).
+
+## Live pitfalls
+- getProperty is refused inside a regen: gbgChairImport picks parts by creating feature (SPS kit FwBY1a6kBSCoXQn_2).
+- governor caps featurescript evals at 4/h: read kit warnings from the tooltip (DOM).
+- std Derived: REST JSON 400, UI picker hangs in this workspace.
