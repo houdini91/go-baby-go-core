@@ -54,7 +54,7 @@ for items already there before adding). STOCK = from the home stock (screws and 
 
 Screw and nut totals for the fitted kit: M3 x 20 DIN 7991 x 16 (optional), M3 nut x 16, M5 x 12 DIN 7991 x 4, M5 nut x 4.
 
-## Notes
+Notes
 - **Spring count, source:** the FS builds 3 springs per carrier (`nameSprings`: bolt, button 1, button 2; `BSP_Z` = two button
   springs) and stl_l51 holds 3 per side; 8 carriers x 3 = 24 (the lane 47 BOM header said "Full kit 24 + coupon"). Coupon: 3 in
   the coupon plug end + 3 for the PTFE run + 2 for the rate test + 2 for the 1000-press set test (which wrecks its sample) = 10
