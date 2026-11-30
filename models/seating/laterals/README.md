@@ -26,8 +26,8 @@ Evidence, line by line: `viewer/review_r5c/ACCEPTANCE.md`. CAD log: `viewer/revi
 - **Button B (GBG-SP-BT-r5c)** 12 x 24 stadium, square push, thumb scoop, flush in the collar's flat parent face, orange tell
   sleeve visible only when not latched; captive on the release arm (GBG-SP-RA), which turns the release shaft (GBG-SP-RD,
   from the rear, closed by the rear key plug GBG-SP-RK) and lifts the catch (GBG-SP-CT).
-- **Springs:** one type, OD 6 x 0.6 x 16, three per carrier. **Static pins:** optional M5 x 20 DIN 7991 x 2, else the flush caps
-  GBG-SP-PC-r5c.
+- **Springs:** one stock type, Lee Spring CI 012EG 13 M, three per carrier (lane 47: 1 bolt + 2 button). **Static pins:** optional
+  M3 x 20 DIN 7991 x 2 + M3 nuts (lane 37, was M5), else the flush caps GBG-SP-PC-r5c.
 - **Depth piece, pad, clip ring, foam, cover:** as r5b (section below), renumbered -r5c. See ROUND5_PLAN 5c.12 for the D0 depth.
 
 ## Open for the owner / the lead (details in ROUND5_PLAN "Round 5c" and ACCEPTANCE.md)

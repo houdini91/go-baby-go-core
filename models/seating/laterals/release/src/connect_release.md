@@ -9,7 +9,7 @@ flush onto the wing at the end of the push.
 <li>Hold the carrier by its arm. Line the plug up with the mouth in the wing's front edge.</li>
 <li>Push it <b>straight in</b>. Do not turn it. It clicks when the bolt goes home.</li>
 <li>Look: no orange in the button well.</li>
-<li>Fit the two M5 x 20 static pins from the parent side, or press the two flush caps in.</li>
+<li>Fit the two M3 x 20 static pins from the parent side, or press the two flush caps in.</li>
 </ol></div>
 <div class="pbox"><h3>2 Check (every time)</h3><ul>
 <li><b>No orange in the button well</b> = latched. The oval button sits flush in the collar's face, and the collar sits flush on the wing.</li>

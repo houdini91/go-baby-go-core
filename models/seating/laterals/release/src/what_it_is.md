@@ -19,7 +19,7 @@ Sources: `viewer/review_r5c/BOM_r5c.md`, `PRINT_GUIDE.md`, `viewer/review_r5c/ca
   the bolt (installed at 16.5 mm). No other spring size is in the kit. Release: press the button, pull the kit straight out.
 - **One orange tell, in the button well.** The tell strip (GBG-SP-TS-r5c) in the well around the button shows orange whenever the
   bolt is not fully home. No orange in the well = latched. (The collar-top tell flag of the earlier drafts is gone.)
-- **Two optional static pins** (M5 x 20 DIN 7991, into captive nuts in the plug) lock the kit in place. Their screw rings
+- **Two optional static pins** (M3 x 20 DIN 7991, into captive M3 nuts in the plug) lock the kit in place. Their screw rings
   (spot faces) on the parent side are concentric with the holes as seen from the parent side. When the pins are not used, two flush pin caps (GBG-SP-PC-r5c) close the holes. Spare caps park in pockets in the depth piece, under the tenon
   [CHECK after final CAD: the lane 33 stowage pockets are not built yet].
 - **Designed weak point.** Four carbon pins (Ø2 x 22) join the tenon to the arm. In a hard side knock they shear first, before the

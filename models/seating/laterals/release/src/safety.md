@@ -19,7 +19,7 @@
   moving gap).
 - **Keep hands clear while connecting**, your own fingers off the wing's front edge. The push moves the pad about 15 mm inwards and
   19 mm back, and the collar closes onto the wing.
-- **The static pins lock the kit.** With the two M5 pins in, the button still sinks and shows orange, but the kit does NOT come out.
+- **The static pins lock the kit.** With the two M3 pins in, the button still sinks and shows orange, but the kit does NOT come out.
   Take both pins out before you release. Never pull hard against the pins.
 - **Tug test after every connect.** Check that no orange shows in the button well, then pull the pad firmly
   straight back out, the way it went in: it must not move. [OWNER CONFIRM: the tug force; no number is given in the design docs]
