@@ -1,0 +1,26 @@
+
+// ===================================================================================================================
+// l53 (kit-only Part Studio "Side pads – Kit r5c"): the chair + both wings come from the already-built SCRATCH lane39 PS (fs47i wing),
+// instantiated from its cached build (like a Derived feature: the UI picker hung on this workspace, and the REST derive JSON was refused).
+// The kit feature (gbgSidePadX) follows in the same Part Studio, so findWing / armRestCheck see the same bodies at the same placement.
+// Only FS-kit (this file = gbg_sidepad_r5c.fs + this tail, with the ChairPS import after the header) carries it; FS1 does not.
+// ===================================================================================================================
+const CHAIR_PARTS = ["left_arm_rest", "base", "left_wing", "top_back", "mid_back", "right_arm_rest", "right_wing"];
+annotation { "Feature Type Name" : "GbG chair import (wing source: SCRATCH lane39 PS)" }
+export const gbgChairImport = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition { annotation { "Name" : "Keep all bodies (debug)" } definition.keepAll is boolean; }
+    {
+        const inst = newInstantiator(id + "i");
+        const q = addInstance(inst, { "buildFunction" : ChairPS::build, "partQuery" : qBodyType(qEverything(EntityType.BODY), BodyType.SOLID), "configuration" : {} } as PartStudioData, { "name" : "c" });
+        instantiate(context, inst);
+        var del = [];  var kept = [];
+        for (var b in evaluateQuery(context, q))
+        {
+            const n = getProperty(context, { "entity" : b, "propertyType" : PropertyType.NAME });
+            var keep = false;  for (var c in CHAIR_PARTS) if (c == n) keep = true;
+            if (keep) kept = append(kept, n); else del = append(del, b);
+        }
+        if (!definition.keepAll && size(del) > 0) opDeleteBodies(context, id + "d", { "entities" : qUnion(del) });
+        if (size(kept) != size(CHAIR_PARTS)) throw regenError("chair import: " ~ size(kept) ~ " of " ~ size(CHAIR_PARTS) ~ " chair parts found: " ~ toString(kept));
+        reportFeatureInfo(context, id, "chair import: " ~ size(kept) ~ " chair parts, " ~ size(del) ~ " other bodies dropped");
+    }, { "keepAll" : false });

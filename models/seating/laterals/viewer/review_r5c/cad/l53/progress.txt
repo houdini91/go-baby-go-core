@@ -1,0 +1,6 @@
+2026-11-30T13:18:37+02:00 l53 start: base 19359d7; FS = fs52d_merged + E applied; governor STOP none lock free; next MCP usage
+2026-11-30T13:20:38+02:00 MCP 1340 start. E MCP test_feature (t_col.fs 11.9 KB): LO 8 stations 1 solid vol 91074.7; HI 7 stations 1 solid vol 87981.3; no LOFT_INVALID. Drop-in fix: BSP_T -28 -> -24.3, LUG_T inside oval (lugsOut false: no lug / no pocket), web-slot mouth opened over the 0.7x1 mm skin sliver (WEB_OPEN_T1 -14.0).
+- Onshape: FS-kit "Side pads – FS kit r5c" e 1805b88d086204eeb7d2ec30 created; push fs53a (specs 2), then fs53k = FS + ChairPS import + gbgChairImport tail (specs 3, mv eb110dd1). Kit PS "Side pads – Kit r5c" e 0ecd70533490150301523185 created.
+- DEVIATION (tooling): std Derived could not be made: REST importDerived JSON -> 400 'Error processing json'; UI Derived picker hung on 'Select Part Studio' (>30 s spinner). Replaced by gbgChairImport (instantiator of SCRATCH lane39 PS mv 435cac48 build, keeps the 7 chair parts by name, throws if not 7). Same effect as a Derived (cached build of that mv), pinned to that mv.
+- Review assembly 4aa2e4aa does not exist any more in the workspace (elements list, 15 elements): a new review assembly is made instead.
+- Governor: own stale lock from fs53a push (page reload lost holder) released via gov unlock (holder prhn9msdc).
