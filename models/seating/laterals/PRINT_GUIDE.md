@@ -12,6 +12,9 @@ each part to the orientation below in the slicer. Overhang audit: `cad/l29/print
 push close a gap a finger could be in. That is an adult fitting step only (D-sp-021): push the pad home with the seat empty, then
 seat the child.
 
+**Before printing anything, weigh 2 stock springs** at 14.3 mm (build pack test plan, test 0): the 2-spring oval button holds its
+force rules only within about -1.5 / +2 % of the nominal spring rate (D-sp-022, S2).
+
 **Print the coupon first** (ROUND5_PLAN 5c.17 and the coupon tests below): it sets the clearances, the press force and the click.
 
 | Part | Orientation | Supports | Notes |
@@ -34,7 +37,8 @@ throat to rear), the bolt pocket in the wing's bulge (socket wall t' -2..10, z 2
 (the defined weak point: keep it as specified so it breaks where intended).
 
 **Dry PTFE (BOM GBG-SP-PT-r5c):** optional, a light coat on the bolt's sides and the button's skirt / webs only if the coupon's dry
-press is above 12 N.
+press is above 12 N (lane 47 model, `cad/l47/forces/built_TH0.log`, 2-spring oval button: press 8.7 N at the oval centre, 11.3 N
+worst at mu 0.2, 14.6 N worst at mu 0.3; return 3.97 N, re-latch 1.68 N, insertion 4.4 N).
 
 **Assembly order (one way only; the parts are captive once the pair is in):**
 1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with high-Tg epoxy; let it cure.
