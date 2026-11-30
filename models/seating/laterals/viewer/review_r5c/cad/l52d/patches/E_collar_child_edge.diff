@@ -1,0 +1,14 @@
+--- a/fs52d_merged.fs
++++ b/fs52d_merged.fs
+@@ -1835,7 +1835,10 @@
+ // lane 47 (S3 + lead): the collar's child half holds the wing outline straight forward from the seam to COL_EXT_T (one parameter),
+ // child face on the D3b tip-tangent plane d' = COL_D3B[0] + COL_D3B[1] z (+ COL_D3B_IN inside it), tapering to the seam outline
+ // (COL_OUT, child d' ~ -6.06 - 0.00305 z) over the last stations; in front of COL_EXT_T the loft blends into the nose / arm.
+-const COL_BLEND = [[-37.0, 0.45], [-35.0, 0.8]];  const COL_BLEND_C = [5.0, 245.0];   // MCP D: rect -38.5 -> hold -33 gave LOFT_INVALID: 2 blend stations = the hold outline scaled s about COL_BLEND_C (the -38.5 rect dropped)
++const COL_BLEND = [[-37.0, 0.45], [-35.0, 0.8], [-34.0, 0.95]];  const COL_BLEND_C = [5.0, 245.0];   // MCP D: rect -38.5 -> hold -33 gave LOFT_INVALID: 2 blend stations = the hold outline scaled s about COL_BLEND_C (the -38.5 rect dropped)
++// l52d E (child-side knife edge, stl_l51 t' -35..-37 d' -2..-5 z 277-307, 128 mm): 0.8 at -35 -> 1.0 at -33 bent the loft's iso-curves
++// back ~1.7 mm in t' (a fold the collar rounds could not take, l52d/E/loftemu.py chord). The -34 station 0.95 = the l51 surface there (0.957),
++// so the look holds; emulated folds 0 for LO and HI (chord / centripetal / uniform). -37 / -35 stay the COL_START_T stations.
+ const COL_EXT_T = -33.0;  const COL_HOLD_TS = [-33.0, -28.0, -23.0, -18.0];  const COL_D3B = [-6.53, -0.00323];  const COL_D3B_IN = 0.05;
+ const COL_Z1 = 340.0;                                          // lane 47: the collar-round boxes reach the outline's top (z 333.6)
+ // lane 47 (D-sp-021: NECK 5.5 -> SEAM): the collar's rear face copies the wing's leading face (two levels, ps1d: t' SEAM_T[0] for
