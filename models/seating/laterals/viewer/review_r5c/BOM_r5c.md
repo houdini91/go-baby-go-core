@@ -64,7 +64,8 @@ Notes
   (0.061 x (44.45 - 14.3) = 1.839 N; Lee +-10 % = 1.66..2.02 N). The button force window is marginal (S2: it passes only within
   -1.5 / +2 % of the catalogue rate): use the 2 closest to nominal for each button. The bolt spring at 16.5 reads 1.70 N (174 g).
 - **Forces of the lane 47 build** (`cad/l47/forces/built_TH0.log`): press 8.7 N at the oval centre, 11.3 N worst at mu 0.2,
-  14.6 N worst at mu 0.3; return 3.97, re-latch 1.68, insertion 4.4 N (all PASS).
+  14.6 N worst at mu 0.3; return 3.97, re-latch 1.68, insertion 4.4 N (all PASS). **Lane 53** moved the 2 button springs 4 mm
+  rearward (t' -24.3) so the button drops in: press about 13.2 N worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N).
 - Per carrier the parts are captive: the bolt's foot slides into the button's pocket along z, the pair drops in and the button's
   2 snap arms click under their ledges (PRINT_GUIDE assembly order).
 - The springs are the same type everywhere (owner rule); no second spring size in the kit.

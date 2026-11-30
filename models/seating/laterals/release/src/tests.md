@@ -2,7 +2,7 @@
 
 Print and test the coupon (GBG-SP-CPN-r5c) **before** any production part. Then test the first full set before a child uses it.
 Sources: `PRINT_GUIDE.md` (coupon tests), `ROUND5_PLAN.md` (5c tests T1, T2, T11, T12; §5), `viewer/review_r5c/cad/STATE.md` and
-`viewer/review_r5c/cad/l47/forces/` (forces of the lane 47 build), `DECISIONS.md` D-sp-022 (S2 / S3 spring updates).
+`viewer/review_r5c/cad/l47/forces/` (forces of the lane 47 build), `viewer/review_r5c/ACCEPTANCE.md` lane 53 (press with the springs moved rearward), `DECISIONS.md` D-sp-022 (S2 / S3 spring updates).
 
 ### Before printing: weigh 2 stock springs
 
@@ -19,7 +19,7 @@ the springs before any part is printed.
 |---|---|---|---|
 | 1 | C-SPR spring rate | Spring fixture, stop sleeves L 16.5 (bolt) / L 14.3 (button): F = k (44.45 - L) on a kitchen scale | k 0.055-0.067 N/mm (Lee ±10 %); for the button springs see test 0 |
 | 2 | Clearance ladders | Plug P, bands B, bolt channel C (0.10 / 0.15 / 0.20), pocket front K (0.15 / 0.20 / 0.30), web slot W (0.2 / 0.3 / 0.4) | The tightest gauge that slides freely sets each value |
-| 3 | C-PRESS press force | Thumb at the oval's centre and at both ends of the oval in t' and in z; dry, then with dry PTFE | ≤ 12 N (model, lane 47: 8.7 N at the centre and 11.3 N at the worst point at mu 0.2; 14.6 N worst at mu 0.3). PTFE only if dry is above 12 N |
+| 3 | C-PRESS press force | Thumb at the oval's centre and at both ends of the oval in t' and in z; dry, then with dry PTFE | ≤ 12 N target. Model, lane 53 (button springs at t' -24.3): about **13.2 N at the worst point at mu 0.2** (interpolated; accepted band 12.3-13.3 N, deviation 8), about 16-17 N at mu 0.3. Record the measured value; PTFE if dry is above 12 N |
 | 4 | Insertion | Blind one-hand push-in through the full stroke | ≤ 25 N, no binding (model 4.4 N at mu 0.3) |
 | 5 | C-RET / C-RELATCH | Let go from every point of the stroke | The button returns and the bolt re-latches by itself (model, lane 47: return 3.97 N, re-latch 1.68 N, bar ≥ 1.5) |
 | 6 | Wobble | Plug in the socket slice, 20 N rock at 60 mm, with the ladder gauges | Target ≤ 0.5 mm; CAD gives about 0.9 (Deviations): pick the clearances from the ladders |

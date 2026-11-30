@@ -21,7 +21,7 @@ force rules only within about -1.5 / +2 % of the nominal spring rate (D-sp-022, 
 |---|---|---|---|
 | WG wing reprint (L / R) | upright, as the chair's wing | slicer supports outside only: the bulge's outboard underside | inside the socket nothing needs support (teardrop roofs, bridges <= 11) |
 | AR carrier (8) | **upright as fitted** (plug standing, collar down) | tree supports outside only: the plug floor arch, the collar underside, the arm, the tenon | the plug's d' faces and bearing bands print as walls; plug bending stays in the layer plane. **OPEN (review #3):** the l51 audit finds about 920 mm2 of support on the part inside the latch cavity (flat roofs 13.7-16 wide); the CAD fix is 45 deg / teardrop roofs |
-| BT button (~15 x 32 oval, 1.2 dish, 2 spring lugs, fin, 2 snap arms) | **front (-t') face down** | none planned; brim advised | **charcoal PETG** (or another contrasting colour; not orange, not the chair colour). **OPEN (review #4):** in this orientation only the 2 lugs (13.5 mm2) touch the bed and the front face floats 3.0 mm above it, on a 28.7 mm tall part. Until the CAD makes the lug undersides flush with the -t' face, check it in the slicer and add support under the front face if needed |
+| BT button (~15 x 32 oval, 1.2 dish, 2 spring lugs, fin, 2 snap arms) | **front (-t') face down** | none planned; brim advised | **charcoal PETG** (or another contrasting colour; not orange, not the chair colour). Lane 53 print audit: 0 unsupported faces (springs moved, no lug under the skin). Owner-accepted: a slicer support under one hidden button face if the slicer asks for it |
 | BL bolt (8 x 27, 30 deg lead-in, foot) | **z up** | none | spring bore teardrop + end-coil grip at its top |
 | TS tell strip | flat, its d' face on the bed | none | **orange PETG**. It SNAPS into its recess in the well's lower wall (a bump on each end) |
 | PC pin cap (0 or 2) | flat outer face on the bed (cone up) | none | only when the static pins are not used |
@@ -37,8 +37,9 @@ throat to rear), the bolt pocket in the wing's bulge (socket wall t' -2..10, z 2
 (the defined weak point: keep it as specified so it breaks where intended).
 
 **Dry PTFE (BOM GBG-SP-PT-r5c):** optional, a light coat on the bolt's sides and the button's skirt / webs only if the coupon's dry
-press is above 12 N (lane 47 model, `cad/l47/forces/built_TH0.log`, 2-spring oval button: press 8.7 N at the oval centre, 11.3 N
-worst at mu 0.2, 14.6 N worst at mu 0.3; return 3.97 N, re-latch 1.68 N, insertion 4.4 N).
+press is above 12 N. Lane 53 model (button springs moved 4 mm rearward to t' -24.3 so the button drops in): press about 13.2 N
+worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N), about 16-17 N at mu 0.3. Lane 47 model before the move
+(`cad/l47/forces/built_TH0.log`): 8.7 N at the oval centre, 11.3 N worst at mu 0.2; return 3.97 N, re-latch 1.68 N, insertion 4.4 N.
 
 **Assembly order (one way only; the parts are captive once the pair is in):**
 1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with high-Tg epoxy; let it cure.

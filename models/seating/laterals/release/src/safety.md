@@ -11,8 +11,8 @@
 ### Rules for this design
 
 - **No sharp edges.** Before first use, run a finger over every edge a child or a parent can touch, with the kit on and with it off.
-  Sand off any burr, string or support scar. [CHECK after final CAD: the R1.5 round on every finger-reachable edge is still OPEN in
-  ACCEPTANCE (lanes 30-31)]
+  Sand off any burr, string or support scar. [CHECK after final CAD: R1.5 on every finger-reachable edge is still OPEN: lane 53 kit_sharp
+  lists 61 reachable features (3141 mm) and latch_reach 56 edges; the named exceptions are deviations 7 and 9]
 - **Fit the pads with the child OUT of the seat.** Connect (and release) both pads with the chair empty, then seat the child.
   The collar closes flush onto the wing at the end of the push: the seam between them is a pinch point only an adult's hands meet,
   during fitting (owner decision D-sp-021: the 5 mm pinch rule no longer applies to this one seam; it still applies to every other

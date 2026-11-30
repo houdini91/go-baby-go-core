@@ -35,4 +35,3 @@ not "kit free".</li>
 
 **Spare caps** park in the pockets in the depth piece's tenon socket floor before the depth piece goes on the tenon.
 **Spare pins and nuts** have no pocket yet: keep them in a closed bag out of the child's reach.
-[CHECK after final CAD: the lane 33 stowage pockets are not built yet]

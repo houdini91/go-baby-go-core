@@ -14,9 +14,9 @@
 [pack]
 title          = "GbG Side Pads r5c - Build Pack"
 version        = "r5c"
-status         = "DRAFT - text updated for D-sp-021 / D-sp-022 (flush collar, 15 x 32 oval button, 2 button springs, no tell flag); waiting for the final CAD export (images, microversions, CHECK items)"
+status         = "DRAFT - text updated for the lane 53 build (kit-only Part Studio; button springs 4 mm rearward, press about 13.2 N; tell hidden when latched; carbon / channel skin 1.50 / 1.25); waiting for lane 54 and the final CAD export (images, version, CHECK items)"
 release_date   = ""          # TO FILL: the date the owner releases this pack
-onshape        = ""          # TO FILL: Onshape doc, branch / version and Part Studio microversion of the final CAD
+onshape        = "GbG_chair_forth (3dffc9f6...), branch sidepads-r5c-x: Part Studio \"Side pads – Kit r5c\" mv 87b63560 (lane 53), FeatureScript \"Side pads – FS kit r5c\", assembly \"Side pads – Review r5c (kit PS)\". Version \"r5c X\" not saved yet"   # replace with the saved version id + final Kit PS microversion after lane 54
 cover_image    = "review/cover.png"
 bom            = "viewer/review_r5c/BOM_r5c.md"
 print_guide    = "PRINT_GUIDE.md"
