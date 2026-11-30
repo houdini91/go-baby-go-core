@@ -10,3 +10,5 @@ cad/l*/*.fs
 cad/l*/signin_wait.sh
 # render / analysis caches anywhere in the lane folders
 cad/**/*.pkl
+# local export cache (absolute worktree / scratchpad paths of each STL export; machine-local)
+cad/stl_cache.json

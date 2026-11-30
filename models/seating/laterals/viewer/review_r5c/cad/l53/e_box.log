@@ -1,0 +1,12 @@
+# E box t' -37.5..-34.5 z 277..307, stl_l53
+part GBG-SP-AR-L-L-LO-r5c carrier.stl
+flagged 267 edges, 365.5 mm; sharp(>=20) 40.9 mm; reachable 132.6 mm
+d' -4.6..7.4  t' -37.0..-35.2  z 277.9..305.8  max break 167.6
+# same box stl_l51 (control: must flag)
+part GBG-SP-AR-L-L-LO-r5c carrier.stl
+flagged 353 edges, 571.0 mm; sharp(>=20) 156.6 mm; reachable 182.2 mm
+d' -4.7..7.7  t' -37.3..-35.2  z 277.4..307.0  max break 170.3
+# rmin 3 on stl_l53 box (blind check: must flag more)
+part GBG-SP-AR-L-L-LO-r5c carrier.stl
+flagged 304 edges, 502.7 mm; sharp(>=20) 40.9 mm; reachable 260.1 mm
+d' -6.2..7.5  t' -37.0..-34.5  z 277.9..306.3  max break 167.6

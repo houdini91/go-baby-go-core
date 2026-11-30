@@ -43,7 +43,8 @@ The export tags in log names (e.g. `_b897`, `_ps1d`) are Part Studio microversio
 | l49 | 11-29 | fs47i pushed to FS1 through the UI editor (sha-matched), PS1 never loaded (429) -> reverted to fs47h. | `l49/progress.txt` |
 | l50 | 11-29..30 | Blocked (signed out), then a governor STOP (504 after a 1207 s scratch regen). No change. | `l50/progress.txt` |
 | l51 | 11-30 | fs47i verified on the SCRATCH Part Studio (only Main's pre-existing errors), export stl_l51 (README only in git), full local checks + shots; docs lane rewrote BOM / PRINT_GUIDE to fs47i and listed the repo weight. | `l51/checks/*_l51.log`, `l51/REPO_WEIGHT.md`, `l51/shots/` |
-| l52 | 11-30 | (in progress at the time of writing, lane 52b) final shots for the release PDFs in `l52/shots`. | - |
+| l52 | 11-30 | fs47i on FS1 again: PS1 never loaded in > 45 min (l52 / l52b), FS1 reverted to fs47h, stopped by the lead. | `l52/BRIEF.md` |
+| l53 | 11-30 | Kit-only Part Studio "Side pads – Kit r5c" (gbgChairImport from the SCRATCH lane39 PS + FS-kit "Side pads – FS kit r5c", `featurescript/mk_kitps.sh`), every pending fix built (springs t' -24.3 drop-in, tell hidden latched, carbon / channel skin 1.50 / 1.25, collar E fold mostly fixed), export stl_l53, review assembly "Side pads – Review r5c (kit PS)". PS1 / FS1 untouched. | `l53/progress.txt`, `l53/checks/*_l53.log`, `l53/dropin/sim_l53.log`, `l53/shots/` |
 
 Lane folders hold MCP test stubs (`*.fs`) while a lane runs; they are ignored by `../.gitignore` and are not tracked (the shipping FS is `featurescript/gbg_sidepad_r5c.fs`). Export folders `stl_l*/` keep only their README.
 
