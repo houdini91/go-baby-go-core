@@ -1,18 +1,17 @@
-# r5c X state (lane 49, 2026-11-29) - fs47i pushed then REVERTED; PS1 will not load (429 likely)
-git HEAD = fs47i (S5 nose) + lane 48/49 docs. FS1 = fs47h (43bdcb1, sha checked after reload). SFS/SPS (SCRATCH lane39) = fs47i built.
-## Lane 50 re-run (22:04Z): STOP 504. pushFS(SFS, fs47i identical bytes) OK, then the scratch PS regen did not finish: first GET /parts hung 900 s -> 504 (1207 s total). Governor STOP until 22:54Z; lock held by l50 until ~22:49Z. No scratch pass recorded -> FS1 gate closed. FS1 = fs47h, PS1 untouched. cad/l50/progress.txt
-## Lane 50 (21:40): BLOCKED - Onshape signed out (401 on 2nd REST call; UI shows Sign in, view-only). Nothing edited; FS1 still fs47h; plan below unchanged. cad/l50/progress.txt
-## Lane 49
-- UI editor push (Ace, 2 hunks, sha == 19b5920) to FS1 worked; PS1 then 'Loading studio data' ~30 min -> page error (e57384a6...).
-- Reverted FS1 to fs47h (sha == 43bdcb1); PS1 again errored after 641 s (bab3b219...) -> NOT fs47i-specific.
-- Control: SCRATCH PS (no FS change, cached) loads in 10 s, 236 feat / 47 parts. Lead: account-wide 429 blocks the PS1 regen too.
-- Review asm / kit-off: NOT checked; likely show the kit failing until PS1 regenerates.
-## Next (after ~21:30, 429 cleared)
-1. Open PS1 alone; wait for its regen to fs47h (bg watcher, not model polling). postPush 47; assemblies 56/0 missing, kit-off 16.
-2. Then push fs47i (pushFS or the UI-editor hunk route, cl49/progress.txt), postPush, assemblies; revert = fs47h.
-3. export + run_checks -> 4. shots -> 5. ACCEPTANCE: drop nose/#11 deviations if the R1.5 probe agrees.
+# r5c X state (lane 51, 2026-11-30)
+git: fs47i (sha 84fe00ce) + l51 docs. FS1 = fs47h (untouched). PS1 untouched since l49. SFS c692bf78 / SPS ea4d3727 (SCRATCH lane39) = fs47i BUILT.
+## Lane 51
+- Scratch PS was loaded at start (236 feat, 47 parts). postPush: only pre-existing Main ERRORs (Sweep 3, Fillet 13/14/15/18), kitErr none.
+- Governor: scratch pass recorded for fs47i -> `gate fs1` PASS (mcp + scratch).
+- Export: cad/stl_l51 from the SCRATCH (mv 435cac48; no support wings). Checks: cad/l51/checks; table in ACCEPTANCE.md lane 51.
+- Nose cap clean on the mesh (l47 nose features gone). Open fails (most same as l47): tell 6 rays, pair drop-in 53 mm3, slot 5.59,
+  carbon skin 1.00, channel skin 1.00/THROUGH t' 9, arm rest L-LO 7.7 (< accepted 9.1), D3b 0.64 on the mouth-lip line only, print btn CHECK.
+## Next
+1. Lead/owner: rule on D3b-at-lip, arm rest 7.7, carbon/channel skin (gate 6 = design-cycle, not CAD).
+2. FS1 push of fs47i (pushFS, gate open) -> PS1 full regen: the 504 risk. Prefer the kit-only Part Studio (fast-architecture) first.
+3. Then assemblies 56/0 + kit-off 16, export from PS1, re-run checks incl. HI carriers.
 ## Pitfalls
-- A UI-editor commit to FS1 triggers a full PS1 regen; under 429 it never finishes. Do not touch FS1 while REST is 429.
-- UI feature list: warnings with a report render red; read the tooltip.
-- Never overlap two full regens. grep '//.*const X =' after every patch.
-API: MCP 1339 (lane 49: 0 calls). Browser page-script REST: 0 calls. Onshape 429 still active (lead).
+- A forced chair-history regen (scratch or PS1) can exceed 1200 s -> /parts 504 -> STOP. Don't force regens.
+- stl_l47 has the wing-in-ERROR geometry (carrier x wing 16221 mm3): don't use it as a D3b / fit baseline; use l37o/stl_37d.
+- edge_probe target list T is stale for fs47i (rim targets find 0 mesh edges).
+API: MCP 1340 -> 1340 (l51: 0 MCP calls besides usage). REST (governor): lane l51 used 10/60 (200:10); STOP none.

@@ -662,3 +662,35 @@ Evidence: cad/l48/progress.txt. No /api call from the browser; read-only UI (fea
   no LOFT_INVALID, collar seam 0.4 (t' -14.7 / -14.2). Control: the same parse on PS1 (fs47h) lists the arm root, nose and SHARP edges.
 - **PENDING export (REST 429):** interference, pinch sweep, foam_cover, print audit, R1.5 edge probe on the mesh, shots of the final FS1.
 - **BLOCKED:** fs47i -> FS1. FS1 is 331 KB; mcp put_featurescript takes the code inline (model output, ~100k tokens, not byte-checkable). The skill forbids it (§4/§5). Routes: browser pushFS after the 429 clears, or an owner/lead-approved UI paste.
+
+### Lane 51 status (2026-11-30): fs47i verified on the SCRATCH Part Studio, export + local checks + shots (FS1/PS1 untouched)
+**Source = SCRATCH lane39 PS** (e ea4d3727, mv 435cac48) on SFS c692bf78 = fs47i (sha 84fe00ce...e370). FS1 is still fs47h; nothing here is on PS1 / the review assembly yet.
+Evidence: cad/l51/progress.txt, cad/l51/checks/*_l51.log, export cad/stl_l51 (README), shots cad/l51/shots.
+- Scratch build: loaded in the UI before the lane started (236 features, Parts (47)). postPush: specs 2, parts 47/47, gbgKitErr none, no missing state; ERROR = Sweep 3, Fillet 13/14/15/18 only (pre-existing Main; Sketch 33 now WARNING). Kit + Wing X = WARNING (Finish-skipped report: only 'button opening rim 5 of 8 edges R1'). Governor scratch pass recorded for fs47i -> FS1 gate open.
+- Nose cap: the l47 kit_sharp nose features (t' -38..-40, R_est 0.10/0.16, reach 242/219 mm per carrier) are GONE. Carrier reachable sharp length 3146 -> 1221 mm (L+R), bolt 122 -> 0 mm.
+
+| check | l51 | target | verdict |
+|---|---|---|---|
+| kit \|x\| | 161.40 (wing 161.59) | <= 165 | PASS |
+| plug sweep REV / LIN | 2.07 @ t' -1.75 / 1.92 @ -4.75 (NC control 1.71, EXIT 1, json) | >= 2.0 / 1.9 | PASS |
+| plug sweep HI | no HI carrier in the scratch PS | | UNDETERMINED |
+| pinch_probe (u 8.9) | 0 centres under an overhang (control ps1d: 13) | 0 | PASS (tool crash on 0 ray hits fixed in the skill) |
+| pinch_push | closing through 5 outside the mouth 0 mm2; min seated gap outside the mouth 5.81 (l47 7.86) | 0 | PASS |
+| latch §3b capture | follows (CTLT red) | follow | PASS |
+| latch §3b tell latched | 6 rays (CTL 18) | 0 | FAIL (same as l47) |
+| latch §4 pair drop-in | 53.0 mm3 outside the snap arms (CTL 84.4) | < 0.01 | FAIL (same as l47) |
+| latch §5 slot zone pressed | 5.59 (CTL5 6.60) | < 5 | FAIL (same as l47) |
+| latch §6 well skin | 1.24 | >= 1.2 | PASS |
+| D3b wing child face | 0.642 vs fs37d export (0.676 vs stl_l47; self 0.000); all 97 moved vertices on the mouth-lip line t' -13.9..-14.1, d' 1.4..1.75 | 0 | FAIL strict / lip only: ruling needed |
+| latch §7 kit-off pocket | depth 8.04 | < 10 | PASS |
+| print audit button | 7 unsupported regions -> CHECK (CTL8 8) ; bolt, tell PASS | 0 | FAIL (same as l47) |
+| kit_sharp R1.5 probe | 47 reachable listed features, 2764 mm (l47 50 / 4932); CTL --rmin 3 flags more | 0 reachable < R1.45 | FAIL (improved) |
+| edge_probe named edges | cap jog R1 (L 1.1, break 8.7) reachable latched + kit-off (as l47); rim R0.5 targets: 0 mesh edges found | none reachable | FAIL / targets stale |
+| latch_reach | kit on latched 108 edges 263 mm (l47 96 / 239) | 0 | FAIL (CTL red only for pressed states) |
+| carbon skin | 1.00 (CTL SKIN=3 red) | >= 1.2 | FAIL (same as l47; l16 had 1.40) |
+| channel skin | 1.00 at t' -1..8, THROUGH at t' 9 | >= 1.2, no THROUGH | FAIL (same as l47) |
+| carwing | L 1.07 / R 0.82 mm3, depth <= 0.19, thick <= 0.05 | slivers | PASS (2 bits 0.38-0.45 mm3 > 0.3) |
+| arm rest (straight push) | L-LO 7.72 / R 7.83, closes 12, never 5 | L-LO 9.1 accepted (D-sp-002) | FAIL (below the accepted 9.1) |
+| interference | non-deliberate: button x button springs 1.76, bolt x spring 1.73, M3 pin x wing 1.1, carrier x wing 1.07, depth piece x clip ring 0.65, carrier x M3 nut 0.26 mm3 | only deliberate | FAIL strict (all <= 1.8 mm3) |
+| lipgap3 under collar | min 0.10 p50 0.42 p95 0.90 | per brief | info |
+Not run: kit-off view in the browser (the scratch has no kit-off assembly; local wing-only render L3 instead), assemblies (they read PS1).

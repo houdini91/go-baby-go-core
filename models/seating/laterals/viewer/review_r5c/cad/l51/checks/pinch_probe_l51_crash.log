@@ -1,0 +1,8 @@
+U 8.9: probe-5.5 centres free 17526, of which in the space the button returns into: 4726
+   S d' 10.0 21.5 t' -27.5 -17.0 z 230.0 257.0
+Traceback (most recent call last):
+  File "/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks/pinch_probe.py", line 32, in <module>
+    dist=np.full(len(P_),np.inf); dist[ri]=np.linalg.norm(loc-P_[ri],axis=1)
+                                                          ~~~^~~~~~~
+ValueError: operands could not be broadcast together with shapes (0,) (0,3) 
+EXIT=1
