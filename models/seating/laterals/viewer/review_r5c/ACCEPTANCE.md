@@ -694,3 +694,32 @@ Evidence: cad/l51/progress.txt, cad/l51/checks/*_l51.log, export cad/stl_l51 (RE
 | interference | non-deliberate: button x button springs 1.76, bolt x spring 1.73, M3 pin x wing 1.1, carrier x wing 1.07, depth piece x clip ring 0.65, carrier x M3 nut 0.26 mm3 | only deliberate | FAIL strict (all <= 1.8 mm3) |
 | lipgap3 under collar | min 0.10 p50 0.42 p95 0.90 | per brief | info |
 Not run: kit-off view in the browser (the scratch has no kit-off assembly; local wing-only render L3 instead), assemblies (they read PS1).
+
+### Lane 53 status (2026-11-30): kit-only Part Studio + every pending fix in one FS-kit build (PS1 / FS1 not touched)
+**Source = "Side pads – Kit r5c"** (e 0ecd7053, mv 87b63560): `gbgChairImport` (7 chair parts from SCRATCH lane39 PS mv 435cac48, fs47i wing) + `gbgSidePadX` from "Side pads – FS kit r5c" (e 1805b88d, fs53k4 = git FS a3f7206+ + kit-PS tail). Review assembly "Side pads – Review r5c (kit PS)" e cd952528: 47 instances, 47 fixed, 0 missing, PS colours.
+Evidence: cad/l53/progress.txt, cad/l53/checks/*_l53.log, cad/l53/dropin/sim_l53.log, cad/l53/e_box.log, export cad/stl_l53, shots cad/l53/shots.
+Kit-only regen after an FS-kit push: Parts (47) 180 s after the push (DOM watcher, 0 REST). PS1 before: 170-210 s on fs47h, never loaded in > 45 min on fs47i (l52/l52b).
+
+| check | l53 | l51 | verdict |
+|---|---|---|---|
+| kit \|x\| | 161.40 | 161.40 | PASS |
+| D3b child face (fixed tool) | 0.000 (wing STLs byte-identical to stl_l51) | - | PASS |
+| button drop-in (verify_dropin sim, straight) | 0.000 mm3 rigid (arms 0.035, flex zone) | 61.4 (same tool, = control) | PASS |
+| latch §4 pair drop-in | 0.051 mm3 (CTL 44.5) | 53.0 | PASS in practice / strict FAIL (< 0.01): mesh-level |
+| latch §3b tell latched (item 1) | 0 rays (CTL 10) | 6 | PASS |
+| latch §5 slot zone pressed | 5.59 (CTL5 6.60) | 5.59 | FAIL (unchanged, not in this lane) |
+| latch §6 / §7 | well skin 18.58 / kit-off pocket 8.04 | 1.24 / 8.04 | PASS |
+| carbon skin (item 8) | 1.50 (CTL red) | 1.00 | PASS |
+| channel skin (item 9) | 1.25, no THROUGH | 1.00 + THROUGH | PASS |
+| E collar box t' -37.5..-34.5 z 277..307 | sharp 40.9 mm, 1 reachable fin 1.4 mm at t' -37.0 z 284 (break 168) | 156.6 mm | IMPROVED, not 0: OPEN (design lane) |
+| kit_sharp reachable (sum of reach) | 61 features / 3141 mm (CTL 11575) | 61 / 3985 | FAIL (improved) |
+| latch_reach kit on latched | 56 edges 145 mm | 108 / 263 | FAIL (improved) |
+| plug sweep REV / LIN | 2.08 / 1.92 (NC 1.71 EXIT 1) | 2.07 / 1.92 | PASS |
+| plug sweep HI | no HI carrier in the kit PS | | UNDETERMINED |
+| pinch_probe / pinch_push | 0 centres / closing5 0 mm2, min gap 5.71 | 0 / 5.81 | PASS |
+| print audit (PRINT_GUIDE orientations) | button 0 unsupported, bolt / tell PASS | button 7 | PASS |
+| carwing | 0.26 / 0.19 / 0.02 mm3, depth <= 0.19 | | PASS |
+| arm rest straight push | L-LO 7.45 / R 7.93 | 7.72 / 7.83 | L 0.05 under the accepted 7.5: owner glance |
+| interference | 0 unexplained pairs | | PASS |
+| lipgap3 | min 0.12, p95 <= 0.73 | | info |
+Deviations: springs t' -24.3 (press ~13.2 N mu .2, interpolated, accepted band 12.3-13.3; measure on the coupon); web-slot mouth opened 1 mm over each web at the oval rear rim (two 4.9 x 1 mm notches, visible close up, shot 03); rounds below first radius named in the Finish warning (rim pass 2 R0.5 t -15.7 z 244 L 7.2; collar round 3 R1 L 4.3; collar R2.5 fallback t -42.4 L 56).

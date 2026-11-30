@@ -1,0 +1,32 @@
+{
+ "sps": {
+  "mv": "435cac4830bc76bb104fc2d2",
+  "dir": "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l51",
+  "zip": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l51/serve/sps_435cac48.zip",
+  "t": "2026-11-30T10:23:00"
+ },
+ "ps1": {
+  "mv": "f7b92cb502fa6efa49a588be",
+  "dir": "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l47",
+  "zip": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l47/serve/ps1_f7b92cb5.zip",
+  "t": "2026-11-28T23:26:29"
+ },
+ "carL": {
+  "mv": "2684eb9fec4c96fe41b57d54",
+  "dir": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l37o/stl_37d/carriers",
+  "zip": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l37o/serve/carL_2684eb9f.zip",
+  "t": "2026-11-27T00:08:22"
+ },
+ "carR": {
+  "mv": "e8374356647f2fd8ccd89724",
+  "dir": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l37o/stl_37d/carriersR",
+  "zip": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l37o/serve/carR_e8374356.zip",
+  "t": "2026-11-27T00:08:22"
+ },
+ "kps": {
+  "mv": "87b63560ef4041fcd83d7e85",
+  "dir": "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l53",
+  "zip": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l53/serve/kps_87b63560.zip",
+  "t": "2026-11-30T13:55:37"
+ }
+}

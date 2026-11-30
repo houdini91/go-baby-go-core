@@ -1,0 +1,55 @@
+parts: {'car': 'GBG-SP-AR-L-L-LO-r5c carrier.stl', 'btn': 'GBG-SP-BT-r5c button.stl', 'bolt': 'GBG-SP-BL-r5c bolt.stl', 'tell': 'GBG-SP-TS-r5c tell strip (orange).stl', 'sb': 'GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, reference, bought).stl', 'sc': 'GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 1, reference, bought).stl'} CONTROLS: ['CTL8']
+1 |x| max (world): car 161.40, btn 161.40, bolt 156.14, tell 160.33, sb 149.73, sc 156.35; left wing 161.59  (target kit <= 165)
+2 static overlaps (mm3, latched): carxbtn 0.000, carxbolt 0.000, carxtell 0.000, carxsb 0.432, carxsc 0.000, btnxbolt 0.000, btnxtell 0.000, btnxsb 0.000, btnxsc 1.761, boltxtell 0.000, boltxsb 1.736, boltxsc 0.000, tellxsb 0.000, tellxsc 0.000, sbxsc 0.000 ; bolt x wing 0.000; carrier x wing 1.071
+3 press sweep u: btn x car / bolt x car / btn x bolt / bolt x wing / btn x tell (mm3)
+   u 0.00: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 0.99: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 1.98: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 2.97: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 3.96: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 4.94: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 5.93: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 6.92: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 7.91: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 8.90: 0.007 / 0.000 / 0.000 / 0.000 / 0.000
+   bolt at REL 8.3: top d' 19.55 vs socket wall ~19.85 -> x wing 0.000; bolt at the stop over-travel 0.0: button skirt on the floor
+3b capture / tell: bolt retracted u -> button follow-down v (jaw) / tell rays seen (of 3 x 3 x 20 x 43 per pose)
+    ['hits at u 0 (S d t z):']
+   u 0.00: v 0.00  tell rays 0
+   u 0.50: v 0.40  tell rays 1
+   u 1.00: v 0.90  tell rays 2
+   u 1.50: v 1.40  tell rays 10
+   u 2.00: v 1.90  tell rays 11
+   u 3.00: v 2.90  tell rays 23
+   u 8.30: v 8.20  tell rays 23
+   => button follows the bolt (v >= u - 0.3 from u 0.5): PASS; tell hidden when latched (u 0): PASS (0 rays)
+4 assembly sweep (button + bolt as a pair from +25 to latched): u: rest x car / snap-arm zone x car / bolt x car
+   u 25.00: 0.000 / 0.000 / 0.000
+   u 20.00: 0.000 / 0.000 / 0.000
+   u 15.00: 0.000 / 0.000 / 0.000
+   u 12.00: 0.000 / 0.000 / 0.000
+   u 10.00: 0.013 / 0.005 / 0.000
+   u  8.00: 0.051 / 0.006 / 0.000
+   u  6.00: 0.042 / 0.006 / 0.000
+   u  5.00: 0.029 / 0.006 / 0.000
+   u  4.00: 0.028 / 0.006 / 0.000
+   u  3.00: 0.028 / 0.005 / 0.000
+   u  2.00: 0.027 / 0.004 / 0.000
+   u  1.50: 0.026 / 0.004 / 0.000
+   u  1.00: 0.025 / 0.003 / 0.000
+   u  0.50: 0.000 / 0.000 / 0.000
+   u  0.25: 0.000 / 0.000 / 0.000
+   u  0.00: 0.000 / 0.000 / 0.000
+   => the pair past the ribs, the channel and the plug: worst overlap outside the snap arms 0.051 mm3 (FAIL)
+4b pre-assembly: the bolt slides along z into the button's foot pocket: worst btn x bolt 0.000 mm3 (PASS); held in z in the carrier by the channel (z clearance 0.15 vs pocket length 27)
+5 pressed (button + bolt at the stop): open regions > 5 deep: per region the max inscribed diameter, and in the slot zone (t' > -11.25, lane 29)
+   kit-off only (plug face): max inscribed 5.59 at t' -4.25 z 238.00, depth there 9.20; max depth in the zone 15.80
+   region 1: t' -31.0..-4.2 z 226.0..261.9  max inscribed 31.00  (in the slot zone 5.59)
+   => slots when pressed: max inscribed diameter in the slot zone 5.59 at t' -4.25 z 238.00 (target < 5): FAIL; the cap hole itself (t' < -14) is the 14 x 27 hole, > 12 = no finger trap
+6 well floor skin (child face -> first inner face, under the skirt): min 18.58 (target >= 1.2), n 106
+7 kit-off: bolt pocket depth from the wall 8.04 (< 10 = no finger trap), opening t' -2.25..9.25 x z 230.25..258.00
+8 print btn up (S) 0,1,0 +CTL8 shelf: sloped overhang 45-80 deg 74.2 mm2; flat down-faces: 10 bridges <= 11 supported both ends (largest span 6.3); UNSUPPORTED / > 11: 1 [(14.0, 1.0, 5.9, 0, (28.4, -22.2, 238.5))] -> CHECK
+8 print bolt up (S) 0,0,1: sloped overhang 45-80 deg 19.2 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+8 print tell up (S) -1,0,0: sloped overhang 45-80 deg 0.2 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+8 print car up (S) 0,0,1: sloped overhang 45-80 deg 1396.1 mm2; flat down-faces: 20 bridges <= 11 supported both ends (largest span 10.2); UNSUPPORTED / > 11: 9 [(205.1, 14.4, 89.6, 0, (12.9, -1.3, 257.7)), (130.0, 10.5, 2.9, 0, (-32.7, -25.7, 171.0)), (105.7, 11.8, 36.5, 0, (4.7, -20.0, 204.5)), (51.6, 3.1, 42.1, 0, (10.2, -5.1, 210.1)), (6.9, 2.4, 0.6, 0, (-22.6, -30.7, 168.7)), (6.7, 1.0, 3.1, 0, (-35.4, -31.1, 171.1))] -> CHECK
+EXIT=0
