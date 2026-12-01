@@ -28,5 +28,11 @@
   "dir": "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l53",
   "zip": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l53/serve/kps_87b63560.zip",
   "t": "2026-11-30T13:55:37"
+ },
+ "caea4e3db6467da1ae7c75c4": {
+  "mv": "l54-carset",
+  "dir": "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l54/carriers",
+  "zip": "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l54/serve/car_l54.zip",
+  "t": "2026-11-30T14:52:53"
  }
 }

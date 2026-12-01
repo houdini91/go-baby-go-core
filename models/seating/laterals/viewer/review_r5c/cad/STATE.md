@@ -1,23 +1,30 @@
-# r5c X state (lane 53, 2026-11-30)
-git: sidepads-r5c-x HEAD <see git log> (not pushed). FS in git = featurescript/gbg_sidepad_r5c.fs (fs52d_merged + E + l53 drop-in fix); FS-kit text = mk_kitps.sh (FS + ChairPS import + gbgChairImport tail).
-Onshape: FS-kit e 1805b88d (fs53k4 sha c6d73b8a) -> Kit PS e 0ecd7053 mv 87b63560 (47 parts). Wing source = SCRATCH lane39 PS e ea4d3727 mv 435cac48 (keep it!). Review = "Side pads – Review r5c (kit PS)" e cd952528 (47/47 fixed, 0 missing). FS1/PS1 untouched (fs47h; PS1 does not load). Chair – Assembly / kit-off still read PS1.
-API: MCP 1340 -> 1331; REST lane l53 used 47/60 (brief cap 40 exceeded: Derived dead ends), STOP none.
-Last export: cad/stl_l53 = Kit PS mv 87b63560; checks cad/l53/checks (tag l53).
-Kit-only regen after an FS-kit push: 180 s (DOM). Push = loopback pushFS(FSK, mk_kitps.sh output); features follow the FS mv by themselves.
+# r5c X state (lane 54, 2026-11-30)
+git: sidepads-r5c-x (local). FS unchanged since l53 (fs53k4); FS-kit e 1805b88d mv d727c44b. Kit PS e 0ecd7053 mv 87b63560 (47).
+Carriers (kit-only, no chair history): e caea4e3d mv b891ddac, CAR_L + CAR_R = 8 carriers + 32 pins + 7 chair. Export cad/stl_l54.
+Review e cd952528: 47/47 fixed; right kit 70 mm out along -t', left latched.
+Old carrier tabs d305c538 / 8af50fa6 NOT deleted (retire rename hung, state unknown). PS1 / FS1 untouched.
+
+## Standing rule: review assemblies
+One side's kit latched; the other side's whole kit (20 inst.) pulled 60-80 mm straight out along -t' (L: TH, R: x mirrored); everything fixed; a shot of each side.
 
 ## Next (in order)
-1. E residual fin (t' -37.0 z 284, 1.4 mm, reachable): design lane (E was a loft estimate).
-2. Arm rest L-LO 7.45 vs accepted 7.5: owner glance (was 7.72 before E).
-3. latch §5 slot zone 5.59 (< 5 target), kit_sharp / latch_reach residuals.
-4. Tab clean-up lane: PS1 fate, Chair – Assembly + kit-off re-point to the Kit PS.
+1. ONE FS-kit push, MCP stub first (new MCP budget): (a) collar top 333.6 -> ~320 (COL_OUT top corners; nothing below z 305; wall over roof >= 4.5);
+   (b) wavy top 334.3 at t' -31 (blend overshoot); (c) LO start cap edge takes no round (E fin + D mark + S-LO warnings); (d) owner sliver +
+   V-notch (locate in UI first). Spec: cad/l54/progress.txt.
+2. Wing BULGE_Z[1] 338 -> 320: SCRATCH lane39 PS only, once, at the end.
+3. Chair – Assembly + kit-off: any REST read hangs (PS1). Rebuild from Kit PS + SCRATCH PS, or owner decides.
+4. Then delete the old carrier tabs (check the UI first).
 
 ## Open owner decisions
-- Two 4.9 x 1 mm web-slot notches at the oval rear rim (drop-in fix) - look at shot l53/shots/03.
+- Rear-rim notches: not clearable invisibly (l54/webtrim.py). The design lane owns the button/opening.
 
 ## Accepted deviations
-- R0.5-1 oval rim + seam; R1.5 mouth edge; slicer support under one hidden button face; arm rest 7.5; press 12.3-13.3 N (springs t' -24.3).
+- R0.5-1 oval rim + seam; R1.5 mouth edge; press 12.3-13.3 N; arm rest L-LO 7.45 (kit PS); slot zone 5.59.
 
 ## Live pitfalls
-- getProperty is refused inside a regen: gbgChairImport picks parts by creating feature (SPS kit FwBY1a6kBSCoXQn_2).
-- governor caps featurescript evals at 4/h: read kit warnings from the tooltip (DOM).
-- std Derived: REST JSON 400, UI picker hangs in this workspace.
+- Don't REST-read anything that depends on PS1 (Chair – Assembly, old carrier tabs): 300-500 s hangs.
+- Assembly occurrencetransforms refuses fixed instances: unfix in the UI, move, re-fix.
+- plug_sweep.py chdirs: pass absolute paths (else NO MESH).
+- featurescript class 4/h shared: a throttled call waits silently in gfetch.
+
+API: MCP 1331 -> ~1313 (2 test_feature; cap 15 overrun by ~3). REST l54 28/60 (2 aborted status 0), STOP none.
