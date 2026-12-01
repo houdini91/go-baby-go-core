@@ -1,0 +1,166 @@
+{
+ "source_fs": "featurescript/gbg_sidepad_r5c.fs",
+ "fs_constants": {
+  "PAD_Y0": -27.0,
+  "PAD_Y1": 55.0,
+  "PAD_H": 80.0,
+  "SHELL_T": 4.5,
+  "A_REF": 85.0,
+  "B_REF": 88.0,
+  "YC_REF": 34.0,
+  "WRAP": 0.7,
+  "SE_P": 4.0,
+  "GROOVE": [
+   3.2,
+   7.6
+  ],
+  "GROOVE_D": 2.5,
+  "RING": [
+   5.6,
+   7.6,
+   2.1
+  ],
+  "BARB": 0.6,
+  "UNDERCUT": 8.4,
+  "COVER_T": 3.0,
+  "PS_Y": 32.5,
+  "BARB_LEAD": 0.6
+ },
+ "foam": {
+  "outline_mm": [
+   81.9,
+   79.0
+  ],
+  "area_cm2": 60.0,
+  "layers": 2,
+  "layer_t_mm": 10.0,
+  "bevel_mm": 5.0,
+  "bevel_margin_inside_cover_rim_mm": 0.22,
+  "front_curl_mm": 7.2,
+  "developed_vs_projected_length_mm": [
+   82.88,
+   82.0
+  ]
+ },
+ "cover_20": {
+  "stack_mm": 20.0,
+  "wrap_mm": 40.4,
+  "marks_mm": {
+   "face_edge": 0.0,
+   "side_start": 13.4,
+   "back_edge": 29.4,
+   "groove_lip": 36.1,
+   "end": 40.4
+  },
+  "face_edge_inset_mm": 7.5,
+  "darts": 8,
+  "dart_width_at_edge_mm": 31.0,
+  "dart_relief_in_groove_mm": 1.5,
+  "seam_glued_to_wrap_mm": 35.1,
+  "dart_width_at_back_edge_mm": 16.3,
+  "edge_length_after_darts_mm": 255.9,
+  "groove_line_length_mm": 255.9,
+  "pattern_bbox_mm": [
+   148.7,
+   145.8
+  ],
+  "pattern_area_cm2": 154.3
+ },
+ "cover_22": {
+  "stack_mm": 22.0,
+  "wrap_mm": 42.4,
+  "marks_mm": {
+   "face_edge": 0.0,
+   "side_start": 13.4,
+   "back_edge": 31.4,
+   "groove_lip": 38.1,
+   "end": 42.4
+  },
+  "face_edge_inset_mm": 7.5,
+  "darts": 8,
+  "dart_width_at_edge_mm": 32.6,
+  "dart_relief_in_groove_mm": 1.5,
+  "seam_glued_to_wrap_mm": 37.1,
+  "dart_width_at_back_edge_mm": 17.8,
+  "edge_length_after_darts_mm": 255.9,
+  "groove_line_length_mm": 255.9,
+  "pattern_bbox_mm": [
+   152.7,
+   149.8
+  ],
+  "pattern_area_cm2": 160.2
+ },
+ "printed_parts": [
+  {
+   "file": "foam_template_part_2mm.stl",
+   "status": "Error.NoError",
+   "volume_cm3": 6.6,
+   "size_mm": [
+    81.9,
+    79.0,
+    2.0
+   ],
+   "watertight": true
+  },
+  {
+   "file": "foam_bevel_guide.stl",
+   "status": "Error.NoError",
+   "volume_cm3": 20.3,
+   "size_mm": [
+    71.9,
+    69.0,
+    8.0
+   ],
+   "watertight": true,
+   "note": "convex outline: hull exact (hull/area - 1 = -0.0000)"
+  },
+  {
+   "file": "cover_template_part_2mm.stl",
+   "status": "Error.NoError",
+   "volume_cm3": 27.2,
+   "size_mm": [
+    148.7,
+    145.8,
+    2.0
+   ],
+   "watertight": true
+  }
+ ],
+ "stl_check": {
+  "stl": "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l61/GBG-SP-PD-r5c pad shell.stl",
+  "status": "LOOKED",
+  "y_range": [
+   -27.0,
+   55.0
+  ],
+  "z_height": 79.97,
+  "outline_ok": true,
+  "groove_inset_mesh_vs_fs": [
+   [
+    3.31,
+    8.01
+   ],
+   [
+    3.2,
+    7.6
+   ]
+  ],
+  "groove_depth_mesh_vs_fs": [
+   2.77,
+   2.5
+  ],
+  "ring_y_inset": [
+   5.6,
+   5.6
+  ],
+  "ring_ok": true,
+  "child_face_arc_mesh_vs_gen_mm": [
+   76.64,
+   76.65
+  ],
+  "child_face_sag_front_mesh_vs_gen_mm": [
+   6.55,
+   6.33
+  ]
+ }
+}

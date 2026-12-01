@@ -88,7 +88,7 @@ The wing tip leans (+3.2° in d, +3.95° in t). A z-mirrored nose would sit 2.3 
 
 ## Carbon, foam, cover
 - Carbon: only 4 x Ø2 pins x 29.0 per carrier (no Ø6 rod in r5b). Cut them in the Ø2 lane of the rod cutting gauge v2 (`models/seating/headrest/generator/rod_cutting_gauge.py`, constant `SIDEPAD_PIN2_L`, slot SP-2 29). Bond with Loctite EA 9394 AERO (room-temperature cure 5 days at 25 °C; Tg dry 78 °C; lap shear 20.7 MPa at 82 °C after the RT cure; no oven: PETG) (l62d: Tg >= 70 °C with RT cure; the 4 pins carry the tenon root across the print layers through the bond (REVIEW.md: tenon root 'pins bond-limited', 410 N corner), so the bond must hold at 60 °C (load test 300 N at 60 °C)).
-- Foam from the listed stock: 5 = one 5 mm Super2 EVA sheet, 10 = one 10 mm sheet, 20 (standard) = 2 x 10 EVA or 5 EVA + 15 HD top foam, 30 = 5 EVA + 25 HD. Cover: 3 mm SBR neoprene (listed 4000031372319), one layer down the groove's outer wall, squeezed to 2.4 by the clip ring.
+- Foam from the listed stock: 5 = one 5 mm Super2 EVA sheet, 10 = one 10 mm sheet, 20 (standard) = 2 x 10 EVA or 5 EVA + 15 HD top foam, 30 = 5 EVA + 25 HD. Cover: 3 mm SBR neoprene (listed 4000031372319), one layer down the groove's outer wall, squeezed to 2.4 by the clip ring, its edge glued to the ring with neoprene contact cement (lane 62 lead decision: one washable ring + cover unit, hand wash 30 °C; a toddler can't pinch the cover out).
 
 See [PRINT_GUIDE.md](PRINT_GUIDE.md) and [REVIEW.md](REVIEW.md) (Round 5 section) for numbers, checks and open items.
 

@@ -49,8 +49,9 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | GBG-SP-HW-M5x12C | Pad screw M5 x 12 DIN 7991 countersunk (the same screw as the tenon screw) + **1 M5 nut** in the depth piece's pocket under the groove the pad rail uses | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-EP-r5c | RT-cure structural epoxy with Tg >= 70 C for the Ø2 pins: **Loctite EA 9394 AERO** (cure 5 days at 25 C, no oven: PETG; Tg dry 78 C; 20.7 MPa lap shear at 82 C after the RT cure). The pins carry the tenon root through the bond (REVIEW.md: root "pins bond-limited"), so the bond must hold at 60 C | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
 | GBG-SP-PT-r5c | Dry PTFE spray: OPTIONAL, only if the coupon's dry press is > 12 N | a light coat | - | 1 can | BOUGHT only if needed |
-| GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | as the r5b cushion |
-| GBG-SP-CV-r5c | Neoprene 3 mm cover (no sew) | - | 1 | 2 | as the r5b cushion |
+| GBG-SP-FM-r5c | Foam 20 mm = 10 mm firm EVA ~Shore A 50 (shell side) + 10 mm soft EVA Shore A 25-35, formamide-free EN71 (child side, 45 deg 5 mm bevel), stacked, NOT glued; cut on `padding/` templates (PRINT_GUIDE, Padding) | - | 1 + 1 | 2 + 2 | EVA in the cart; soft foam BOUGHT (or a home play mat) |
+| GBG-SP-CV-r5c | Neoprene 3 mm cover, grey (fabric side out), 8 butt darts glued with wetsuit cement (ends open in the groove), edge locked in the groove by the ring (no sew); edge glued to the clip ring with neoprene contact cement (one washable ring + cover unit, hand wash 30 °C) | - | 1 | 2 (+2 spare) | BOUGHT (30 x 45 cm sheet = 4 covers) |
+| GBG-SP-CC-r5c | Wetsuit cement, polychloroprene (Aquaseal NEO or similar), cover darts only | - | ~2 ml | ~5 ml | BUY locally (unless in stock) |
 
 Screw and nut totals for the fitted kit: M3 x 20 DIN 7991 x 16 (optional), M3 nut x 16, M5 x 12 DIN 7991 x 4, M5 nut x 4.
 
