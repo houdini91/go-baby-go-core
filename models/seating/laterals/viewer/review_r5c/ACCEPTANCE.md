@@ -745,3 +745,9 @@ Deviations: springs t' -24.3 (press ~13.2 N mu .2, interpolated, accepted band 1
 
 ### Lane 55 status (2026-12-01): BLOCKED, Onshape signed out (make PS1 light: not started)
 The Onshape tab is signed out: "Create account / Sign in", a "shared via a link, view only" banner, and no XSRF cookie (cad/l55/shots/signed_out_fskit_tab.jpg). No credentials typed. 0 REST and 0 MCP calls made. PS1, FS1 (fs47h), Chair – Assembly, kit-off and the old carrier tabs d305c538 / 8af50fa6 are all unchanged. The PS1 kit feature id is not confirmed: lane 6 inserted Faju3zgg6Og3cOz_1, and a later re-add may have changed it. The plan for one suppression POST is in cad/l55/progress.txt.
+
+### Lane 57 status (2026-12-01): STOPPED on a 503 after steps 1-2 (wing frozen; kit not built)
+- Wing r5c PS (branch sidepads-r5c-main): the hung Wing X had finished in ERROR ('Finish skipped': mouth edges under R1.5, 6 D1 edges sharp); deleted per lead decision. Studio = Derived(PS1 @ V16) only, 9 parts, 986 ms.
+- Version 'r5c-x wing build fs47i (frozen source)' saved on r5c-x: one POST, HTTP 503 after 600 s, but THREE identical versions exist (09:05/09:11/09:15 UTC). Governor STOP until 09:45:44 UTC.
+- FS in git (not pushed): l56d collar nose + 320 collar top, MCP stub PASS on L/S x LO/HI (collar R3, seam R1.5, 0 left, top 319.5, xmax 161.4; control top 334.1 = red). C2 (ring, dome, TELL2) not implemented: deferred to its own lane. Wing bulge 320 trim deferred.
+- Not done: Derived from the version, Kit PS, export, checks, review assembly.
