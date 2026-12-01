@@ -1,5 +1,5 @@
 # r5c X state (lane 55, 2026-12-01; l54 body below)
-l55 BLOCKED: Onshape signed out (no XSRF, Sign in shown). 0 REST/0 MCP. PS1 light (suppress kit via ONE POST features/updates SUPPRESSION; id unconfirmed: Faju3zgg6Og3cOz_1 per l6) NOT done: cad/l55/progress.txt.
+l55 BLOCKED: Onshape signed out. 0 REST/0 MCP. PS1 light (suppress kit via ONE POST features/updates SUPPRESSION; id unconfirmed: Faju3zgg6Og3cOz_1 per l6) NOT done: cad/l55/progress.txt.
 git: sidepads-r5c-x (local). FS unchanged since l53 (fs53k4); FS-kit e 1805b88d mv d727c44b. Kit PS e 0ecd7053 mv 87b63560 (47).
 Carriers (kit-only, no chair history): e caea4e3d mv b891ddac, CAR_L + CAR_R = 8 carriers + 32 pins + 7 chair. Export cad/stl_l54.
 Review e cd952528: 47/47 fixed; right kit 70 mm out along -t', left latched.
