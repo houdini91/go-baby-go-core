@@ -4025,7 +4025,13 @@ const WL_TAB = [
 // plain V16 wing points (S frame [d', t', z]; front face inboard of the mouth and the child-side face) that wing lite never touches
 const WL_GUARD = [[-6.000, -14.275, 290.0], [-4.179, 10.000, 290.0], [-6.000, -14.266, 305.0], [-4.228, 10.000, 305.0], [-6.000, -14.256, 320.0], [-4.277, 10.000, 320.0]];
 const WL_GUARD_TOL = 0.05;
-const WL_CROSS_RS = [4.0, 3.0];  const WL_MOUTH_RS = [1.5];  const WL_POCKET_RS = [2.0, 1.5];  const WL_PIN_RS = [1.5];  const WL_RIM_RS = [2.0, 1.5];
+// l58w MCP run 4: a trailing comment once swallowed WL_MOUTH_RS.. WL_RIM_RS (same trap as LIP_PIN_R): one const per line here
+const WL_CROSS_AFTER = false;
+const WL_CROSS_RS = [4.0, 3.0, 2.0];   // lead l58w: R2 accepted (concave crossing, not a finger edge); then edge by edge, see wlRoundCross
+const WL_MOUTH_RS = [1.5];
+const WL_POCKET_RS = [2.0, 1.5];
+const WL_PIN_RS = [1.5];
+const WL_RIM_RS = [2.0, 1.5];
 const WL_BACK_R = 1.5;
 // l58w fit fix: the kit's collar rear face sits 0.0-0.07 INTO the plain front face round the mouth's bottom (d' 9.6-10.4 and 17, z 205-212:
 // it was laid against the fs47i rolled lip, which recessed the face there by 0.12-0.3). A shallow mouth flare on the socket tool gives
@@ -4222,7 +4228,63 @@ function wlTools(context is Context, id is Id) returns map
     return { "cheek" : cheek, "bulge" : bulge, "socket" : sock, "pocket" : pocket };
 }
 // one side: returns the finished wing and the radii used
+// the bulge crossing (CONCAVE by construction): the group at WL_CROSS_RS; if the group fails, edge by edge (longest first, fresh
+// query each time) at WL_CROSS_RS + 1.5. A concave edge that takes none stays unrounded and is REPORTED (feature info + gbgSkipped):
+// MCP runs 3-4 (stub wing): the 3 crossing edges (one 320 mm loop whose dihedral runs down to 0 at the fades) refused R4/R3/R2 as a
+// group, before and after the socket cut. Lead l58w: smallest change, R >= 1.5 where it takes, logged, no question to the owner.
+function wlRoundCross(context is Context, id is Id, edges is array, what is string, s is number) returns map
+{
+    const w = new box("");
+    for (var i = 0; i < size(WL_CROSS_RS); i += 1)
+    {
+        const r = WL_CROSS_RS[i];
+        if (attemptE(context, id + ("g" ~ i), function(fid) { opFillet(context, fid + "f", { "entities" : qUnion(edges), "radius" : r * millimeter, "tangentPropagation" : true }); }, w))
+            return { "r" : r, "txt" : "group R" ~ r };
+    }
+    var byLen = [];
+    for (var e in edges) { var L = 0;  try silent { L = evLength(context, { "entities" : e }) / millimeter; }  byLen = append(byLen, { "e" : e, "l" : L }); }
+    byLen = sort(byLen, function(a, b) { return b.l - a.l; });
+    var txt = "edge by edge:";  var rmin = 99;  var left = "";
+    for (var k = 0; k < size(byLen); k += 1)
+    {
+        const e = byLen[k].e;
+        if (size(evaluateQuery(context, e)) == 0) { txt = txt ~ " #" ~ k ~ " consumed";  continue; }
+        var got = 0;
+        for (var r in concatenateArrays([WL_CROSS_RS, [1.5]]))
+            if (got == 0 && attemptE(context, id + ("e" ~ k ~ "_" ~ round(r * 10)), function(fid) { opFillet(context, fid + "f", { "entities" : e, "radius" : r * millimeter, "tangentPropagation" : true }); }, w))
+                got = r;
+        txt = txt ~ " #" ~ k ~ " L" ~ r1(byLen[k].l) ~ " R" ~ got;
+        if (got > 0) rmin = min(rmin, got); else left = left ~ " L" ~ r1(byLen[k].l);
+    }
+    if (left != "") warn(context, what ~ ": concave crossing edges left unrounded (no radius >= 1.5 takes):" ~ left);
+    return { "r" : rmin == 99 ? 0 : rmin, "txt" : txt };
+}
+// crossing edges of the bulge with the blade: concave, >= 10 deg (< 10 = a seam, counted); diagnostics in gbgWlCross
+function wlCross(context is Context, w is Query, bulgeF is Query, s is number, tag is string) returns array
+{
+    var out = [];  var info = "";
+    for (var e in wlBorder(context, w, bulgeF, false))
+    {
+        var cv = EdgeConvexityType.CONVEX;  try silent { cv = evEdgeConvexity(context, { "edge" : e }); }
+        if (cv != EdgeConvexityType.CONCAVE) continue;
+        const dh = edgeDihedral(context, e);
+        var q = [0, 0, 0];  var L = 0;
+        try silent { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter;  q = toS(vector(s * o[0], o[1], o[2]));  L = evLength(context, { "entities" : e }) / millimeter; }
+        info = info ~ "(d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " L " ~ r1(L) ~ " dh " ~ r1(dh) ~ (dh < 10 ? " seam" : "") ~ ") ";
+        if (dh >= 10) out = append(out, e);
+    }
+    var pv = "";  try silent { pv = getVariable(context, "gbgWlCross"); }
+    setVariable(context, "gbgWlCross", pv ~ tag ~ ": " ~ size(out) ~ " real: " ~ info ~ "; ");
+    return out;
+}
+// the default build (WL_CROSS_AFTER: the crossing is rounded after the socket cut, see WL_CROSS_RS)
 export function wingLiteSide(context is Context, sid is Id, s is number) returns map
+{
+    return wingLiteSideO(context, sid, s, { "crossAfter" : WL_CROSS_AFTER, "soft" : false });
+}
+// opt.crossAfter: round the bulge crossing after the socket cut (else right after the bulge union); opt.soft (STUB ONLY): a failed
+// round group is recorded in gbgWlSoft and the build goes on (the feature always runs soft = false: a failed group throws)
+export function wingLiteSideO(context is Context, sid is Id, s is number, opt is map) returns map
 {
     const wing = wlFind(context, s);
     wlGuard(context, wing, s);
@@ -4235,44 +4297,51 @@ export function wingLiteSide(context is Context, sid is Id, s is number) returns
         catch (e) { throw regenError("Wing lite " ~ wlSide(s) ~ ": " ~ what ~ " cut failed: " ~ toString(e)); }
         if (size(evaluateQuery(context, W)) != 1) throw regenError("Wing lite " ~ wlSide(s) ~ ": the wing is not one solid after the " ~ what);
     };
-    // 1 cheek cut + bulge union, crossing round (real concave edges only: < 10 deg = a seam, skipped and counted)
+    const rnd = function(rid, edges, rs, what)
+    {
+        if (!opt.soft) return wlRound(context, rid, edges, rs, what);
+        var r = -1;
+        try { r = wlRound(context, rid, edges, rs, what); }
+        catch (e) { var pv = "";  try silent { pv = getVariable(context, "gbgWlSoft"); }  setVariable(context, "gbgWlSoft", pv ~ toString(e) ~ "; "); }
+        return r;
+    };
+    // 1 cheek cut + bulge union
     try { opBoolean(context, sid + "b0", { "tools" : t.cheek, "targets" : wing, "operationType" : BooleanOperationType.SUBTRACTION }); }
     catch (e) { throw regenError("Wing lite " ~ wlSide(s) ~ ": cheek cut failed: " ~ toString(e)); }
     try { opBoolean(context, sid + "b1", { "tools" : qUnion([wing, t.bulge]), "operationType" : BooleanOperationType.UNION }); }
     catch (e) { throw regenError("Wing lite " ~ wlSide(s) ~ ": bulge union failed: " ~ toString(e)); }
-    const w = one(context, W, "Wing lite " ~ wlSide(s) ~ ": wing after the bulge");
+    one(context, W, "Wing lite " ~ wlSide(s) ~ ": wing after the bulge");
     const bulgeF = qUnion([qCreatedBy(sid + "t" + "bl", EntityType.FACE), qCreatedBy(sid + "b1", EntityType.FACE)]);
-    var cross = [];  var seams = 0;
-    for (var e in wlBorder(context, w, bulgeF, false))
-    {
-        var cv = EdgeConvexityType.CONVEX;  try silent { cv = evEdgeConvexity(context, { "edge" : e }); }
-        if (cv != EdgeConvexityType.CONCAVE) continue;
-        if (edgeDihedral(context, e) < 10) { seams += 1;  continue; }
-        cross = append(cross, e);
-    }
-    const rX = size(cross) == 0 ? 0 : wlRound(context, sid + "rx", cross, WL_CROSS_RS, wlSide(s) ~ " bulge crossing");   // 0 real edges = all seams (< 10 deg): nothing to round
-    // 2 socket + mouth R1.5
+    var cross = [];  var rX = 0;  var cxt = "";
+    const cross0 = wlCross(context, one(context, W, "wing"), bulgeF, s, wlSide(s) ~ " crossing after the union");
+    if (!opt.crossAfter) { cross = cross0;  if (size(cross) > 0) { const c = wlRoundCross(context, sid + "rx", cross, wlSide(s) ~ " bulge crossing", s);  rX = c.r;  cxt = c.txt; } }
+    // 2 socket (+ the crossing round when crossAfter) + mouth R1.5
     cutW(sid + "b2", t.socket, "socket");
     const sockF = qUnion([qCreatedBy(sid + "t" + "sk", EntityType.FACE), qCreatedBy(sid + "b2", EntityType.FACE)]);
+    if (opt.crossAfter)
+    {
+        cross = wlCross(context, one(context, W, "wing"), bulgeF, s, wlSide(s) ~ " crossing after the socket");
+        if (size(cross) > 0) { const c = wlRoundCross(context, sid + "rx", cross, wlSide(s) ~ " bulge crossing (after the socket)", s);  rX = c.r;  cxt = c.txt; }
+    }
     var mouth = [];  var mseams = 0;
     for (var e in wlBorder(context, one(context, W, "wing"), sockF, false)) { if (edgeDihedral(context, e) < 10) { mseams += 1;  continue; }  mouth = append(mouth, e); }   // the flare's ~8 deg edge with the face = a seam
-    const rM = wlRound(context, sid + "rm", mouth, WL_MOUTH_RS, wlSide(s) ~ " socket mouth");
+    const rM = rnd(sid + "rm", mouth, WL_MOUTH_RS, wlSide(s) ~ " socket mouth");
     // 3 bolt pocket + its mouth (convex edges between the pocket and the socket wall)
     cutW(sid + "b3", t.pocket, "bolt pocket");
     const pockF = qUnion([qCreatedBy(sid + "t" + "bpk", EntityType.FACE), qCreatedBy(sid + "b3", EntityType.FACE)]);
     var pm = [];
     for (var e in wlBetween(context, one(context, W, "wing"), pockF, sockF)) { var cv = EdgeConvexityType.CONCAVE;  try silent { cv = evEdgeConvexity(context, { "edge" : e }); }  if (cv == EdgeConvexityType.CONVEX) pm = append(pm, e); }
-    const rP = wlRound(context, sid + "rp", pm, WL_POCKET_RS, wlSide(s) ~ " bolt pocket mouth");
+    const rP = rnd(sid + "rp", pm, WL_POCKET_RS, wlSide(s) ~ " bolt pocket mouth");
     // 4 pin holes (fs47i: same axes, land and spot-face; rims returned, rounded here)
     var rims = [];
     try { rims = pinHolesR(context, sid + "pin", one(context, W, "wing"), s, false); }
     catch (e) { throw regenError("Wing lite " ~ wlSide(s) ~ ": pin holes failed: " ~ toString(e)); }
-    const rR = wlRound(context, sid + "rr", rims, WL_RIM_RS, wlSide(s) ~ " spot-face rims");   // first: the rim edges were found right after the cut
+    const rR = rnd(sid + "rr", rims, WL_RIM_RS, wlSide(s) ~ " spot-face rims");   // first: the rim edges were found right after the cut
     const pinF = qCreatedBy(sid + "pin", EntityType.FACE);
     const pe = wlBetween(context, one(context, W, "wing"), pinF, sockF);
-    const rE = wlRound(context, sid + "re", pe, WL_PIN_RS, wlSide(s) ~ " pin hole entries");
+    const rE = rnd(sid + "re", pe, WL_PIN_RS, wlSide(s) ~ " pin hole entries");
     const wf = one(context, W, "Wing lite " ~ wlSide(s) ~ ": finished wing");
-    return { "wing" : wf, "info" : wlSide(s) ~ ": crossing " ~ size(cross) ~ " edges R" ~ rX ~ " (" ~ seams ~ " seams < 10 deg), mouth " ~ size(mouth) ~ " R" ~ rM ~ " (" ~ mseams ~ " flare seams)" ~ ", pocket mouth " ~ size(pm) ~ " R" ~ rP ~ ", pin entries " ~ size(pe) ~ " R" ~ rE ~ ", rims " ~ size(rims) ~ " R" ~ rR ~ "; " };
+    return { "wing" : wf, "info" : wlSide(s) ~ ": crossing " ~ size(cross) ~ " edges R" ~ rX ~ " [" ~ cxt ~ "]" ~ (opt.crossAfter ? " (after the socket)" : "") ~ ", mouth " ~ size(mouth) ~ " R" ~ rM ~ " (" ~ mseams ~ " flare seams), pocket mouth " ~ size(pm) ~ " R" ~ rP ~ ", pin entries " ~ size(pe) ~ " R" ~ rE ~ ", rims " ~ size(rims) ~ " R" ~ rR ~ "; " };
 }
 function wlDropSupports(context is Context, id is Id) returns number
 {

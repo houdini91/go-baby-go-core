@@ -66,17 +66,40 @@ Notes on the table:
 3. **Socket floor:** prismatic (straight push). Near the mouth it is 1.55-1.81 mm higher than the dead turn-path envelope (PLAN env.log), and it now matches the plug + 0.35 all along.
 4. **Pin heads / nuts:** they sit 0.2-0.3 mm further out (the bulge at the pins is fuller than the coarse fs47i). Not visible.
 
-## CAD lane steps (new branch Wing PS)
-1. Paste or push the FS (Wing FS tab).
-2. In the Wing PS: Derived(V16), then `GbG Side Pad Wing base (r5c)`, then `GbG Side Pad Wing lite (r5c)` (Side = Both). Time the regen.
-3. Run `postPush` and export, then re-run on the export:
-   - `tools/wl_checks.py <export left_wing> <kit export dir> <V16 wing>`, with the same gates, and both controls RED;
-   - the right side (mirror);
-   - `kitsharp` / `edge_probe` for R1.5 on the wing change zone;
-   - `pinch_push`, `lipgap3` and `armrest` (the mouth changed);
-   - `print_audit` on the wing (the flare and roof ramp).
-4. If the guard throws on the real wing, the table does not belong to it: regenerate with `tools/gen_table.py`. Never loosen `WL_GUARD_TOL`.
+## MCP runs 4-5 (lead: wing lite = critical path; V16 Derived + base + lite)
+- **Run 4:**
+  - The crossing is 3 concave edges (S frame, left side):
+    - d 10.4 t 35.6 z 234, L 65.9, 92°;
+    - d 13.5 t 26.9 z 317, **L 320.6**, 30° (the whole fade loop as ONE edge; its dihedral runs down to 0 at the fades);
+    - d 10.8 t 35.3 z 234, L 66, 36°.
+  - The group fillet refused R4, R3 and R2, both before and after the socket cut.
+  - The later stages died on `WL_MOUTH_RS not found`. My trailing comment had swallowed 4 consts (the LIP_PIN_R trap). FIXED: one const per line.
+- **Fix (lead authority, logged):** `wlRoundCross` tries the group at [4, 3, 2]. If that fails it goes edge by edge (longest first, fresh query) at [4, 3, 2, 1.5]. A concave edge that takes nothing stays unrounded and is reported in the feature info and `gbgSkipped`, never silently.
+- **Run 5 = full build, both sides, every stage, nothing skipped** (proofs/t_wl_s5.fs, mcp_run5_result.txt):
+  - Crossing: the group failed, then edge by edge **R4 on all** (the 3rd edge was consumed by its neighbour). Same result before (L) and after (R) the socket cut. **Chosen: `WL_CROSS_AFTER = false`** (round right after the union). Look unchanged from the plan (R4).
+  - Mouth: 3 edges R1.5 (+1 flare seam). Pocket mouth: 6 edges R2. Pin entries: 14 edges R1.5.
+  - Spot-face rims: 2 edges **R1.5** (the R2 group refused, FACE_RANGE_TOO_LARGE). fs47i got R2 there on the real wing. R1.5 meets the rule.
+  - Inner (child) face d' at t' 10, z 200-320: identical before and after.
+  - Outer d' at t' 5: z 300 28.88, z 315 18.04, z 320/325 15.55 (= the plain V16 wing): the bulge ends at 320.
+  - Stub FIT check: **UNDETERMINED.** Both plug +0 and the +0.6 control came back empty, so the stub's overlapInfo is blind (it uses start/abortFeature in the scratch). The fit evidence is the local emulation (0 mm³; control 808 RED).
+- **Stub notice trick for later lanes:** notices are cut at 300 characters, and ANY notice drops the console. Emit 250-character pieces as caught `throw regenError(...)` inside `try {} catch {}`: each caught throw comes back as its own notice.
+
+## CAD lane steps (the new branch's Wing PS: V16 Derived (9 parts) + gbgSidePadWingBase + gbgSidePadWingLite)
+1. **Push the FS** to the Wing FS tab: `gbg_sidepad_r5c.fs` at this commit, via browser `pushFS`. It is 377 KB, too big for MCP put. Governor record: `--bundle proofs/t_wl_s5.fs`.
+2. **In the Wing PS, after Derived(V16):**
+   - add `GbG Side Pad Wing base (r5c)` (defaults);
+   - then `GbG Side Pad Wing lite (r5c)` (Side = Both);
+   - remove `Wing X` if it is still in the list;
+   - settle (expect minutes, not 30), then `postPush`. Expected parts: 7 chair + 0 supports.
+3. **Read the Wing lite feature info.** Expect: crossing R4 per edge, mouth R1.5, pocket R2, pins R1.5, rims R1.5 (R2 possible on the real wing), `gbgSkipped` empty.
+   - If the guard throws, the Derived wing is not V16: stop, do not loosen it.
+   - If "concave crossing edges left unrounded" shows, log it and show it in the shots.
+4. **Export, then the checks on the left and right wings:**
+   - `tools/wl_checks.py`: FIT 0 (carrier/bolt/nuts/spring; pins ≤ 0.2 after the kit's pinFace), D3b 0, D5 ≥ 6 outside the zones, top 319-320; plus the two controls RED;
+   - `kitsharp` / `edge_probe` R1.5 on the wing change zone;
+   - `pinch_push`, `lipgap3`, `armrest`, `print_audit`.
+5. **Owner shots** beside the approved render, wing visible. Point out the bulge top 320, the mouth R1.5 + 8° flare and the rims R1.5.
 
 ## Open / watch
-- The emulation does not model the fillets. The rounds-group success on real geometry is shown only by the MCP stub (faithful sections, not the real B-rep).
+- The rounds are proven on the stub wing (V16 sections lofted), not on the real B-rep: the real wing splits the crossing into more edges, which is the easier case. CAD confirms it.
 - The flare is a new visible detail: show it to the owner next to the approved render, wing visible.

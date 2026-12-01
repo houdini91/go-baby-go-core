@@ -45,36 +45,49 @@ annotation { "Feature Type Name" : "GbG l58w stub" }
 export const gbgL58wStub = defineFeature(function(context is Context, id is Id, definition is map)
     precondition { annotation { "Name" : "Case" } isInteger(definition.caseN, { (unitless) : [-1, -1, 99] } as IntegerBoundSpec); }
     {
-        const zt = [290.0, 300.0, 305.0, 310.0, 315.0, 320.0, 325.0];
+        // ANY notice drops the console (failed fillet attempts make notices), so every result is collected in `out` and
+        // returned as ONE thrown message at the end. LEFT = crossing rounded right after the bulge union; RIGHT = after the socket cut.
+        const zt = [300.0, 310.0, 315.0, 320.0, 325.0];
         const zi = [200.0, 230.0, 260.0, 290.0, 320.0];
+        var out = "";
         for (var s in [1, -1])
         {
             const w0 = stubWing(context, id + ("w" ~ (s > 0 ? "L" : "R")), s);
             var before = "";  for (var z in zi) before = before ~ rayD(context, w0, s, -60, 10, z, 1) ~ " ";
-            var res = "";  var vol = -1;  var bb = "";
+            var res = "";
             try
             {
-                const r = wingLiteSide(context, id + ("t" ~ (s > 0 ? "L" : "R")), s);
-                res = r.info;
-                vol = roundToPrecision(evVolume(context, { "entities" : r.wing }) / millimeter ^ 3, 0);
-                bb = bboxStr(context, r.wing);
+                const r = wingLiteSideO(context, id + ("t" ~ (s > 0 ? "L" : "R")), s, { "crossAfter" : s < 0, "soft" : true });
+                res = r.info ~ " vol " ~ roundToPrecision(evVolume(context, { "entities" : r.wing }) / millimeter ^ 3, 0) ~ " bb " ~ bboxStr(context, r.wing);
                 var inner = "";  for (var z in zi) inner = inner ~ rayD(context, r.wing, s, -60, 10, z, 1) ~ " ";
                 var outer = "";  for (var z in zt) outer = outer ~ "z" ~ z ~ ":" ~ rayD(context, r.wing, s, 60, 5, z, -1) ~ " ";
-                println("SIDE " ~ s ~ " inner d' @t'10 before [" ~ before ~ "] after [" ~ inner ~ "]");
-                println("SIDE " ~ s ~ " outer d' @t'5 " ~ outer);
+                res = res ~ " | inner d@t10 before [" ~ before ~ "] after [" ~ inner ~ "] | outer d@t5 " ~ outer;
                 if (s > 0)
                 {
                     const plug = plugBody(context, id + "plug", PLUG_T0, 0.0, false);
                     opTransform(context, id + "plugs", { "bodies" : plug, "transform" : shearS() });
-                    println("FIT plug(+0) x wing: [" ~ overlapInfo(context, id + "ov0", plug, r.wing) ~ "]");
+                    res = res ~ " | FIT plug+0 [" ~ overlapInfo(context, id + "ov0", plug, r.wing) ~ "]";
                     const ctl = plugBody(context, id + "ctl", PLUG_T0, 0.6, false);
                     opTransform(context, id + "ctls", { "bodies" : ctl, "transform" : shearS() });
-                    println("CTL plug(+0.6) x wing: [" ~ overlapInfo(context, id + "ov1", ctl, r.wing) ~ "]");
+                    res = res ~ " | CTL plug+0.6 [" ~ overlapInfo(context, id + "ov1", ctl, r.wing) ~ "]";
                 }
             }
             catch (e) { res = "THROW " ~ toString(e); }
-            var sk = "";  try silent { sk = getVariable(context, "gbgSkipped"); }
-            var pins = "";  try silent { pins = getVariable(context, "gbgPins"); }
-            println("CASE side " ~ s ~ " -> " ~ res ~ " | vol " ~ vol ~ " | " ~ bb ~ " | skipped [" ~ sk ~ "] | pins [" ~ pins ~ "]");
+            out = out ~ " ##CASE " ~ (s > 0 ? "L(before)" : "R(after)") ~ ": " ~ res;
         }
+        var cr = "";  try silent { cr = getVariable(context, "gbgWlCross"); }
+        var sf = "";  try silent { sf = getVariable(context, "gbgWlSoft"); }
+        var pins = "";  try silent { pins = getVariable(context, "gbgPins"); }
+        var sk = "";  try silent { sk = getVariable(context, "gbgSkipped"); }
+        // notices are cut at 300 characters: every caught throw is its own notice, so emit numbered 250-character pieces
+        const ch = splitIntoCharacters(out ~ " ##CROSS " ~ cr ~ " ##SOFT " ~ sf ~ " ##SKIPPED " ~ sk ~ " ##PINS " ~ pins);
+        var k = 0;
+        for (var i = 0; i < size(ch); i += 250)
+        {
+            var piece = "";
+            for (var j = i; j < min(i + 250, size(ch)); j += 1) piece = piece ~ ch[j];
+            try { throw regenError("SO" ~ (k < 10 ? "0" : "") ~ k ~ " " ~ piece); } catch (e) { }
+            k += 1;
+        }
+        throw regenError("STUBEND " ~ k ~ " pieces");
     }, { "caseN" : -1 });
