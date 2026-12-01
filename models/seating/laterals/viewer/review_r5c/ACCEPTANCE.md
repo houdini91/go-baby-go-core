@@ -737,3 +737,6 @@ Deviations: springs t' -24.3 (press ~13.2 N mu .2, interpolated, accepted band 1
 | E fin / D mark | t_fin MCP: LO start cap edge takes no R3..R1.0 in isolation; HI (s 0.8 at -35) R1.5 | OPEN: fix in next FS-kit push |
 | wavy collar top | zmax 334.3 at t' -31 vs 332.7-332.9 (1.6 mm loft overshoot) | OPEN: next push |
 | rear-rim notches | not clearable invisibly (cutting the lens path splits the button: l54/webtrim.py) | kept; design lane reworks the opening |
+
+### Lane 55 status (2026-12-01): BLOCKED, Onshape signed out (make PS1 light: not started)
+The Onshape tab is signed out: "Create account / Sign in", a "shared via a link, view only" banner, and no XSRF cookie (cad/l55/shots/signed_out_fskit_tab.jpg). No credentials typed. 0 REST and 0 MCP calls made. PS1, FS1 (fs47h), Chair – Assembly, kit-off and the old carrier tabs d305c538 / 8af50fa6 are all unchanged. The PS1 kit feature id is not confirmed: lane 6 inserted Faju3zgg6Og3cOz_1, and a later re-add may have changed it. The plan for one suppression POST is in cad/l55/progress.txt.

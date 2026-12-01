@@ -1,0 +1,6 @@
+2026-12-01T08:11:51+02:00 l55 start: base 55f2871; governor STOP none, lock free; MCP 0 budget (no get_api_usage call); REST cap 30
+2026-12-01T08:27:37+02:00 BLOCKED: Onshape signed out. FS-kit tab (e 1805b88d086204eeb7d2ec30) shows 'Create account / Sign in' + 'shared via a link, view only'; no XSRF-TOKEN cookie (shots/signed_out_fskit_tab.jpg). No credentials typed. 0 REST, 0 MCP spent.
+- PS1 kit feature id (for step 1, next lane): NOT confirmed. Candidates from history: Faju3zgg6Og3cOz_1 (lane 6, 'GbG Side Pad X kit (r5c) 1' inserted into Part Studio 1 by REST); SPS copy uses FwBY1a6kBSCoXQn_2. Wing in PS1 per lane 6: FvqOQ2joLEdjXpX_2. A later delete+re-add may have changed the id.
+- Plan for step 1 without a PS1 /features GET (it hangs): ONE POST /api/partstudios/d/D/w/W/e/PS1/features/updates {features:[{btType:'BTMFeature-134', featureId:<kit id>, suppressed:true}], updateType:'SUPPRESSION', serializationVersion, sourceMicroversion = elMv(PS1)} in bg(); a 4xx 'not found' means the id is wrong (old state for rollback = suppressed false). Then settle(PS1, 45 expected? count chair+wings) + postPush.
+- Steps 2-3 (assemblies, retire d305c538 / 8af50fa6) not started. Loopback stopped.
+- governor: REST (governor): lane l55 used 0/60; global 0/min 0/h; STOP none
