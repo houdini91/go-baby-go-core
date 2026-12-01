@@ -10,8 +10,7 @@ One side's kit latched; the other side's whole kit (20 inst.) pulled 60-80 mm st
 
 ## Next (in order)
 1. ONE FS-kit push, MCP stub first (new MCP budget): (a) collar top 333.6 -> ~320 (COL_OUT top corners; nothing below z 305; wall over roof >= 4.5);
-   (b) wavy top 334.3 at t' -31 (blend overshoot); (c) LO start cap edge takes no round (E fin + D mark + S-LO warnings); (d) owner sliver +
-   V-notch (locate in UI first). Spec: cad/l54/progress.txt.
+   (b) wavy top t' -31; (c) LO start cap round (E fin/D mark); (d) owner sliver + V-notch. Spec: cad/l54/progress.txt.
 2. Wing BULGE_Z[1] 338 -> 320: SCRATCH lane39 PS only, once, at the end.
 3. Chair – Assembly + kit-off: any REST read hangs (PS1). Rebuild from Kit PS + SCRATCH PS, or owner decides.
 4. Then delete the old carrier tabs (check the UI first).
@@ -26,6 +25,5 @@ One side's kit latched; the other side's whole kit (20 inst.) pulled 60-80 mm st
 - Don't REST-read anything that depends on PS1 (Chair – Assembly, old carrier tabs): 300-500 s hangs.
 - Assembly occurrencetransforms refuses fixed instances: unfix in the UI, move, re-fix.
 - plug_sweep.py chdirs: pass absolute paths (else NO MESH).
-- featurescript class 4/h shared: a throttled call waits silently in gfetch.
 
 API l55: REST 0/30, MCP 0; STOP none. l54: MCP 1331 -> ~1313 (2 test_feature; cap 15 overrun by ~3). REST l54 28/60 (2 aborted status 0), STOP none.
