@@ -1,0 +1,36 @@
+{
+ "results": [
+  {
+   "ref": "../stl_l53/left_wing.stl",
+   "test": "../stl_l54/left_wing.stl",
+   "vol_ref": 336.3686466379228,
+   "vol_test": 336.3686466379228,
+   "dvol": 0.0,
+   "p999": 2.6388101075403815e-09,
+   "max": 2.075055171778766e-07,
+   "mean": 3.4372903432788757e-11,
+   "watertight": false,
+   "pass": true,
+   "side": "left_wing"
+  },
+  {
+   "ref": "../stl_l53/right_wing.stl",
+   "test": "../stl_l54/right_wing.stl",
+   "vol_ref": 337.1725315481786,
+   "vol_test": 337.1725315481786,
+   "dvol": 0.0,
+   "p999": 1.4655880019207397e-08,
+   "max": 2.419072189704556e-05,
+   "mean": 4.472461687257436e-10,
+   "watertight": false,
+   "pass": true,
+   "side": "right_wing"
+  }
+ ],
+ "tol": {
+  "dvol": 0.001,
+  "p999": 0.05,
+  "max": 0.25
+ },
+ "verdict": "PASS"
+}

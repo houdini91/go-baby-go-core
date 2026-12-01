@@ -1,0 +1,47 @@
+{
+ "files": {
+  "wing": "mesh/wing.stl",
+  "car_today": "mesh/car_today.stl",
+  "btn_today": "mesh/btn_today.stl",
+  "pad": "mesh/pad.stl",
+  "tell_today": "mesh/tell_today.stl",
+  "bolt": "mesh/bolt.stl",
+  "car_C": "mesh/car_C.stl",
+  "cap_C": "mesh/cap_C.stl",
+  "sh_C": "mesh/sh_C.stl",
+  "tell_C": "mesh/tell_C.stl",
+  "cap_C_unl": "mesh/cap_C_unl.stl",
+  "ring_C": "mesh/ring_C.stl"
+ },
+ "info": {
+  "P": {
+   "w": 11.0,
+   "l": 27.0,
+   "gap": 0.5,
+   "R": 1.5,
+   "p0": 0.2,
+   "Hd": 1.1,
+   "ring_t": 1.8,
+   "ring_off": 9.5,
+   "land": 1.2,
+   "depth": 10.0
+  },
+  "YC": 77.365,
+  "crown_x": 162.6999969482422,
+  "crown_above_ring": 1.2999969482421818,
+  "cap_vol": 2323.5092035116845,
+  "tell": {
+   "s0": 5.5,
+   "s1": 8.5,
+   "back": 0.8,
+   "thick": 1.2,
+   "half_len": 3.5,
+   "lip": 2.7
+  },
+  "tell_low_pt": [
+   76.66766439775272,
+   230.0304502600311
+  ],
+  "car_xmax": 161.39999389648438
+ }
+}

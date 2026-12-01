@@ -1,0 +1,36 @@
+diff --git a/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs b/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
+index cc3dd80..caa021d 100644
+--- a/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
++++ b/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
+@@ -2046,8 +2046,11 @@ const STROKE = 8.9;  const REL = 8.3;                            // button / bol
+ // lane 37 (D-sp-012 B, owner 'the nice round oval-like button'): the cap is the r5b 12 x 24 STADIUM (long axis z, t' -27..-15,
+ // z 232..256, semicircle ends r 6, centred t' -21 / z 244) with a thumb scoop; BTN_T = its t' extent. BTN_Z stays the bar / tip-block z
+ // range (= the bolt foot, z 230.5..257.5): the bar under the cap is cut to the stadium, the tip block lives in the bolt channel.
+-const BTN_T = [-28.063, -16.146];  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.45;   // lane 47 (D-sp-021, S/S2): the 15 x 32 oval projected along d' (t' 11.9 x z 32), gap 0.45
+-const STAD = [-22.1045, 244.0, 5.9585, 20.083];   // lane 47: oval t' centre, z centre, end radius, straight length (z 228..260)
++const BTN_T = [-27.26, -18.52];   // l55d C (trim ring): the visible cap 11 x 27 on the face, rear rim 1.2 in front of the face edge (was [-28.063, -16.146])
++const PLATE_T = [-28.063, -16.146];   // l55d: the hidden button PLATE (old oval) under the ring = the guides; force model as l47 S2 walls  const BTN_Z = [230.5, 257.5];  const BTN_CLR = 0.40;   // l55d: 0.5 on the face = 0.40 in t' (1/1.2583)   // lane 47 (D-sp-021, S/S2): the 15 x 32 oval projected along d' (t' 11.9 x z 32), gap 0.45
++const STAD = [-22.89, 244.0, 4.371, 18.258];   // l55d: cap 11 x 27 (face) centred t' -22.89; was [-22.1045, 244.0, 5.9585, 20.083]
++const STAD_TILT = 5.0;   // l55d: long axis leans 5.0 deg in the face plane, parallel to the wing's leading edge (y 84.49 @ z 226 -> 87.64 @ z 262): even land to the seam
++const RING = [5.5, 2.0, 1.2, 0.15, 0.5];   // l55d trim ring: outer offset from the aperture (face), thickness, thickness over the webs (= l47 WEB_ROOF), seat clearance, cap gap (face)   // lane 47: oval t' centre, z centre, end radius, straight length (z 228..260)
+ const DISH = [1.2, 9.0, 26.0];
+ // lane 47 (lead decision, NAMED EXCEPTION 'oval rear rim', like the D-sp-020 corners): the well rim along the oval's rear long edge
+ // (t' -15.7, z ~238-250, 20 mm) sits 1.9 mm (on the face) from the seam whose R1.5 wedge uses 3.0: it takes the largest of RIM_REAR_RS
+@@ -2058,14 +2061,14 @@ const RIM_REAR_RS = [1.5, 1.0, 0.75, 0.5];   // fs47b: chord 11 left 2 mm to the
+ // (lead), wall LUG_WALL) that runs forward of the oval under the collar skin (gap LUG_GAP); front floor WELL_FLOOR_F under t' < RIB2[0];
+ // a fixed RIB at t' RIB2[0]..RIB2[1] (top RIB2[2], z RIB2[3..4]) whose -t' face guides the button's fin (FIN_CLR); the button is
+ // notched over it (RIB_NOTCH); the web slots are roofed between the oval and the seam (WEB_ROOF: no slots in the skin, #4)
+-const BSP_T = -24.3;  const BSP_Z = [236.0, 252.0];  const BSP_INST = 14.3;  const BSP_SEAT_IN = 1.2;  const BSP_BORE = 3.1;  const BSP_PIN = [2.2, -1.0];   // l53 (lead 2026-11-30, drop-in REAL: lugs 3 mm under the collar skin, 61 mm3, no path in): springs rearward so bore (r BSP_BORE) + lug sit inside the oval (front -27.4 > BTN_T[0] + BTN_CLR -27.61), bore rear -21.2 < RIB2[0] (no rib change); press ~13.2 N mu .2 (interp. l52d -24 13.27 / -25 12.90), accepted deviation 12.3-13.3   // was BSP_T -28.0
+-const LUG_T = [-27.4, -21.2];  const LUG_ROOF = 1.0;  const LUG_WALL = 1.0;  const LUG_GAP = 0.3;   // l53: = the bore's t' extent, inside the oval: no lug forward of BTN_T[0], no lug pocket under the skin (lugsOut() false)   // was [-31.1, -27.6]  const LUG_ROOF = 1.0;  const LUG_WALL = 1.0;  const LUG_GAP = 0.3;
++const BSP_T = -29.5;   // l55d: springs forward again (lugs under the ring, chimney to the ring underside): worst press mu .2 12.51 N (forces_C sweepB)   // l53 was -24.3  const BSP_Z = [236.0, 252.0];  const BSP_INST = 14.3;  const BSP_SEAT_IN = 1.2;  const BSP_BORE = 3.1;  const BSP_PIN = [2.2, -1.0];   // l53 (lead 2026-11-30, drop-in REAL: lugs 3 mm under the collar skin, 61 mm3, no path in): springs rearward so bore (r BSP_BORE) + lug sit inside the oval (front -27.4 > BTN_T[0] + BTN_CLR -27.61), bore rear -21.2 < RIB2[0] (no rib change); press ~13.2 N mu .2 (interp. l52d -24 13.27 / -25 12.90), accepted deviation 12.3-13.3   // was BSP_T -28.0
++const LUG_T = [-32.6, -26.4];   // l55d: = BSP_T -+ 3.1, forward of the cap under the ring (lugsOut() true; pocket opened upward to the ring = 'chimney')   // l53 was [-27.4, -21.2]  const LUG_ROOF = 1.0;  const LUG_WALL = 1.0;  const LUG_GAP = 0.3;   // l53: = the bore's t' extent, inside the oval: no lug forward of BTN_T[0], no lug pocket under the skin (lugsOut() false)   // was [-31.1, -27.6]  const LUG_ROOF = 1.0;  const LUG_WALL = 1.0;  const LUG_GAP = 0.3;
+ const WELL_FLOOR_F = -2.0;  const RIB2 = [-21.0, -19.35, 7.9, 237.0, 251.0];  const FIN_CLR = 0.15;  const RIB_NOTCH = 0.3;  const WEB_ROOF = 1.2;
+ function lugsOut() returns boolean { return LUG_T[0] < BTN_T[0]; }   // l53: a lug forward of the oval (under the skin) only if LUG_T says so
+ function bspSeat(z is number) returns number { return COL_D3B[0] + COL_D3B[1] * z + COL_D3B_IN + BSP_SEAT_IN; }
+ const BAR_D = [12.9, 19.2];  const TIP = [-5.3, -2.3, 16.75];  // skirt t' BTN_T[0]..SKIRT_T1; bar d'; tip block t' and tip-bar bottom d'
+ const WEBS = [[235.8, 240.1], [247.9, 252.2]];  const WEB_T = [-15.0, -5.0];  const WEB_CLR = 0.3;   // lane 37: 2 webs 4.3 x >= 6.8 deep in 4.9 slots (concepts/B: stall 1.02-1.16x at 6.8)
+-const WEB_OPEN_T1 = -14.0;   // l53: the web-slot mouth runs through the skin to here (the carrier skin ends at t' -14.2 over the webs, stl_l51)
++const WEB_OPEN_T1 = -14.0;   // l55d: unchanged in the carrier; the ring's land (RING[2] thick) closes it above the webs after drop-in   // l53: the web-slot mouth runs through the skin to here (the carrier skin ends at t' -14.2 over the webs, stl_l51)
+ const WEB_SLOT_T0 = -17.0;                                       // lane 37: the web slots start inside the stadium well (the stadium's rear arc is at t' -15.0..-15.4 over the webs)
+ const RIB_T0 = -14.7;  const RIB_T1 = -5.45;                     // the ribs (plug) run t' RIB_T0..RIB_T1 between the web slots
+ // lane 29 (looks: 'many lines around the button'): the CAP is carried rearward as a 2 mm PLATE over the web-slot mouths to CAP_T1, just

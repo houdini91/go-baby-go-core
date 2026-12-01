@@ -1,23 +1,25 @@
-# r5c X state (lane 53, 2026-11-30)
-git: sidepads-r5c-x HEAD <see git log> (not pushed). FS in git = featurescript/gbg_sidepad_r5c.fs (fs52d_merged + E + l53 drop-in fix); FS-kit text = mk_kitps.sh (FS + ChairPS import + gbgChairImport tail).
-Onshape: FS-kit e 1805b88d (fs53k4 sha c6d73b8a) -> Kit PS e 0ecd7053 mv 87b63560 (47 parts). Wing source = SCRATCH lane39 PS e ea4d3727 mv 435cac48 (keep it!). Review = "Side pads – Review r5c (kit PS)" e cd952528 (47/47 fixed, 0 missing). FS1/PS1 untouched (fs47h; PS1 does not load). Chair – Assembly / kit-off still read PS1.
-API: MCP 1340 -> 1331; REST lane l53 used 47/60 (brief cap 40 exceeded: Derived dead ends), STOP none.
-Last export: cad/stl_l53 = Kit PS mv 87b63560; checks cad/l53/checks (tag l53).
-Kit-only regen after an FS-kit push: 180 s (DOM). Push = loopback pushFS(FSK, mk_kitps.sh output); features follow the FS mv by themselves.
+# r5c X state (lane 61, 2026-12-01 ~15:15 UTC+2; KIT + CARRIERS BUILT; review asm ready)
+git: laterals-r5c-x HEAD = l61 commit; FS unchanged since 0a7d62e (sha 25284a51). FS-kit 357b5d0c = fs61k (FS + ChairPS import of Wing PS mv 3abc695c + gbgChairImport tail; sha 49d181d0; specs 5 = expected outside FS1).
+Branch sidepads-r5c-main w 172aae62: Wing PS eebd18e0 (7 parts) | Kit PS f02d3ff7 "Side pads – Kit r5c" 49 parts, kitErr empty, WARNING = Finish report | Carriers PS 1521b1bc 47 parts (8 carriers + 32 CF pins + 7 chair), kitErr empty.
+REVIEW: "Side pads – Review r5c" https://cad.onshape.com/documents/3dffc9f60676d33d64824a88/w/172aae6225c9c035b9333e12/e/c2b7eb5bf55e7acf2ed5ffb8 (49 inst, L latched, R 70 out, all fixed).
+Export: cad/stl_l61 (+carriers/). Checks: cad/l61/checks. Shots: cad/l61/shots.
+API: MCP 1160 -> 1160. REST l61 48/60 (brief cap 55), STOP none, lock free. Loopback stopped.
 
 ## Next (in order)
-1. E residual fin (t' -37.0 z 284, 1.4 mm, reachable): design lane (E was a loft estimate).
-2. Arm rest L-LO 7.45 vs accepted 7.5: owner glance (was 7.72 before E).
-3. latch §5 slot zone 5.59 (< 5 target), kit_sharp / latch_reach residuals.
-4. Tab clean-up lane: PS1 fate, Chair – Assembly + kit-off re-point to the Kit PS.
+1. Owner review of the r5c X review assembly + l61/shots.
+2. Rib-front 4 edges R1 (t' -14.7): reachable kit-off/connecting, NOT under the ring -> needs an FS fix (R1.5) or an owner OK.
+3. C2 button print: 2 unsupported down-faces (spans 4.9 / 2.3) -> coupon or tweak.
+4. Kit-off assembly on the new branch; merge only with the owner's OK.
 
 ## Open owner decisions
-- Two 4.9 x 1 mm web-slot notches at the oval rear rim (drop-in fix) - look at shot l53/shots/03.
+- Ring 9.5 vs 5.5; snap arms removed (ring retains the button) = deviation.
+- Arm rest seated gap 7.5-7.8 on all 8 carriers (closes through 12).
 
 ## Accepted deviations
-- R0.5-1 oval rim + seam; R1.5 mouth edge; slicer support under one hidden button face; arm rest 7.5; press 12.3-13.3 N (springs t' -24.3).
+- l57 list; press 13.20 N; wing lite (bulge top ~317, mouth R1.5 + 8 deg flare, rims R1.5); l60 pocket past the socket back.
+- Bulge-crossing concave edges: GONE on the export (socket cut removes them).
 
 ## Live pitfalls
-- getProperty is refused inside a regen: gbgChairImport picks parts by creating feature (SPS kit FwBY1a6kBSCoXQn_2).
-- governor caps featurescript evals at 4/h: read kit warnings from the tooltip (DOM).
-- std Derived: REST JSON 400, UI picker hangs in this workspace.
+- featurescript REST is 4/h GLOBAL: a postPush right after l59/l60 got refused -> plan fsVar reads.
+- Whole-PS insert of the Kit PS also brings its 7 imported chair parts: delete them (asm_inst.json / sidemap.py).
+- Translation STLs are coarse: wl D3b 2.1 is a mesh artefact (latch_checks D3b vs stl_l54 = 0.0000).

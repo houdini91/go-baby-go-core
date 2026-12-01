@@ -1,0 +1,62 @@
+2026-11-30T14:09:08+02:00 l54 start: base 1d29150; FS-kit e 1805b88d (fs53k4 c6d73b8a), Kit PS e 0ecd7053 mv 87b63560; governor STOP none lock free, 47/h
+2026-11-30T14:10:26+02:00 MCP remaining 1331 at start
+2026-11-30T14:14:17+02:00 MCP test_feature t_fin.fs (20.6 KB): variants A now / B +st -36 / C start tangent 0.3 / D front trim -36.6 / E HI ctl
+2026-11-30T14:15:50+02:00 t_fin call 1: only an INFO notice came back ('err set but not used' in my stub): fixed with try silent, re-run (MCP cost of one wasted call)
+2026-11-30 MCP t_fin call 2 (A-E): isolated collar loft + collar round (R3/2.5/2/1.5) + round 2 (R1.5/1.0, >= 10 deg):
+  A LO now: round1 R0 (1 of 2 cap edges fails every radius), round2 R0, 1 edge >= 10 deg left
+  B LO + station -36 s 0.64: same (R0 / R0, 1 left)
+  C LO start tangent 0.3: same
+  D LO front trim t' -36.6 before the rounds: same
+  E HI now (control, starts -35 s 0.8): round1 R1.5 on the front cap edge, 0 left
+  => the LO start cap edge (-37, s 0.45 -> 0.8 over 2 mm) refuses R1.0 as one closed edge in isolation; none of the 3 loft-side fixes changes it.
+  Box filter caught 0 (the cap loop is one closed edge; its midpoint is outside the fin box): instrument blind to WHERE, not to whether.
+  MCP spent ~18 (cap 15): no more MCP this lane.
+2026-11-30 item 2 (rear-rim notches): NOT clearable invisibly. Independent check l54/webtrim.py (manifold, stl_l51 = the carrier WITH the skin lens):
+  cutting the button where the lens sits (t' -15.5..-14.3 over each web +-0.3) splits the button into 2 pieces (2894.7 + 767.3 mm3):
+  the webs run continuously from the cap (t' -16.3) to t' -2.3 under the lens, and the button drops straight along d' through it.
+  l54/websect.png: the lens is the oval's rear skin strip (t' -15.7..-14.2, d' 22.1..22.8) over the slot; any web under it collides.
+  A relief under the rim = the lens itself = the notch. Notches KEPT (lead: the design lane reworks button + opening anyway).
+2026-11-30 lead messages: (a) owner surface defects (shots 14-16-18 / 14-16-32) to fix; (b) review assembly: one side latched, other
+  side's kit pulled 60-80 mm out along the insertion axis (assembly transforms), standing rule in STATE.md.
+- skin face loop (l54/skinloops.py): the flat x 161.4 face has NO inner loop: the D mark is not on the flat skin face.
+- governor: featurescript class held (l53 used 4/h); my first eval timed out in CDP while throttled, second queued: page reloaded so
+  only ONE fires (no REST spent so far).
+- wavy top (owner 14-16-18) MEASURED: collar top zmax per t' section (stl_l53 L-LO): 327.1 (-34), 332.7 (-33), 334.1 (-32), 334.3 (-31),
+  333.9 (-30), 333.0 (-28), 332.6..332.9 (-26..-16). = a 1.6 mm loft overshoot just behind the blend stations (s .45 -> .8 -> .95 -> 1
+  over 4 mm, then 15 mm flat): the spline loft rings past the hold section. Cause in colStations/COL_BLEND, same family as E.
+- D mark: not an inner loop of the flat skin face (skinloops.py), not a step at SKIN_T (dmark.py: no -t' facing face at t' -14.6). UNIDENTIFIED from the mesh.
+- REVIEW ASSEMBLY (lead standing rule): right kit (20 instances: carrier R-L-LO, bolt, button, tell, 3 springs, 4 carbon pins, 2 M3 pins,
+  2 nuts, depth piece, pad, clip ring, foam, cover; picked by kit-PS part x < 0 via one featurescript eval -> transient id = partId) moved
+  70 mm along -t' (world (-0.6083, -0.7937, 0) x 70) = straight out of the socket along the insertion axis; left kit latched as built.
+  REST: featurescript 1, assembly GET 1, occurrencetransforms 2 (first 400 'fixed instance': unfixed all 47 in the UI, moved, re-fixed all 47).
+  Shots l54/shots/review_R_kit_out_70mm.png, review_L_latched.png. No geometry changed.
+- NEXT FS-KIT CHANGE SET (one batch, needs a fresh MCP budget: this lane spent ~18 of 15 on t_fin):
+  a) collar top 333.6 -> ~320 (lead, owner): COL_OUT top corners [8.3, 333.6] / [-7.05, 328.8] -> z ~320 / ~315.2 (keep the corner
+     radii); colHold follows (it copies COL_OUT). Nothing below z 305 (plug 210-300, roof 303.5, bolt, pins). Wall over the roof
+     >= 4.5 (collar). Wing BULGE_Z[1] 338 -> 320 = WING feature (FS1 -> SCRATCH lane39 PS, never PS1): at the end, once, or defer.
+  b) wavy top: kill the 1.6 mm overshoot at t' -31 (zmax 334.3 vs 332.7-332.9): blend stations ease into the hold (e.g. -34 0.97,
+     -33 1.0 + an extra hold at -31) - MCP stub: zmax per t' section must be monotone to the hold +-0.1. Re-measure after (a).
+  c) E fin: in isolation the LO start cap edge (-37, s 0.45) takes NO round R3..1.0 (t_fin A); HI (-35, s 0.8) takes R1.5. Try
+     LO start at s >= 0.6 or COL_START_T LO -36 / -35 (look change at the nose: owner glance) in the same stub as (b).
+  d) owner 14-16-32 sliver at the end of the parent-side diagonal blend near the button and 14-16-18 V-notch / D mark: not located on
+     the mesh in this lane (no inner loop on the flat x 161.4 face; no step at SKIN_T). Locate in the Kit PS UI (isolate carrier,
+     Right view, zoom) and name the creating feature/op before changing anything. The button + opening are the design lane's.
+- D mark LOCATED (UI, review assembly Right view after the kit-out move, l54/shots/review_right_view_Dmark_on_R_carrier_front_top.png):
+  it sits at the TOP-FRONT of the carrier's child-side face (seen on the pulled-out right carrier), i.e. the LO collar start cap corner
+  (t' -37, z ~284-300) = the same spot as the E fin (d' -1.5 t' -37 z 284). Hypothesis: the D = the start-cap remnant the collar
+  rounds did not consume (t_fin A: that cap edge takes no round). Fix (c) should remove both; verify by shot after the push.
+- carriers studio: copyEl Kit PS -> 'Side pads – Carriers r5c (kit, S/L x LO/HI x L/R)' e caea4e3db6467da1ae7c75c4 (47 parts in 202 s); then kit feature -> checkSet CAR_L + new feature CAR_R (car_set)
+- carriers studio built: e caea4e3db6467da1ae7c75c4 mv b891ddac: gbgChairImport + kit feature F9DylanF6YVjXOc_0 (checkSet CAR_L) + 'Carrier set right (l54)'
+  FWshUhowAMAnd0F_7 (CAR_R) from FS-kit 1805b88d mv d727c44b: 47 parts = 7 chair + 8 carriers + 32 carbon pins. No ERROR, no gbgKitErr;
+  both sets WARNING (postPush: 'specs 3 != 2' = FS-kit has 3 specs by design). gbgSkipped (right set): collar round 6 of 9 edges < R1.5,
+  round 2: 11 of 12 < R1.0, at t -37 z 236-279 (the LO start cap, = t_fin A) and d 16.4 t -24.8 z 205.7 L 29.7 (S arm?). Export
+  translation 6b0d7162 -> cad/stl_l54/carriers (47 STL); stl_l54/*.stl = links to stl_l53 (Kit PS mv 87b63560 unchanged).
+- old carrier tabs (copy the full chair history): d305c538e4409422fdf714b4 'Side pads – Carriers left r5c' (mv 8427f854),
+  8af50fa60aa433174d1d8ca5 'Side pads – Carriers right r5c' (mv cbf15594). Chair – Assembly 88a86efd (mv 82a32c67), kit-off b6514e54 (mv 66eccfaa).
+- checks (l54/checks): plug sweep REV all 8 carriers 2.08, 0/93 below 2.0 (R mirrored, l54/mir); NC ps1d 1.71 EXIT 1 (red by gate). Arm rest 8
+  carriers min 7.53 (L-L-HI, R-L-LO), L-L-LO 7.73. kit_sharp reach per carrier 771-818 mm, S-LO 1239/1301 (CTL rmin 3 2553-3146: red).
+  (first run_car pass: plug sweeps refused 'NO MESH' = relative path after plug_sweep's chdir -> could not look, re-run with absolute paths.)
+- Chair – Assembly GET (to see what it references before touching the old carrier tabs) hung 497 s (PS1 dependency; page reloaded,
+  status 0). Then the retire RENAME of the old carrier tab d305c538: metadata GET 200, POST hung 313 s -> 'Failed to fetch' (status 0).
+  STOPPED all REST on PS1-dependent elements (no retry). Old carrier tabs NOT deleted, rename state unknown (check the tab name in the UI).
+  Re-point of Chair – Assembly / kit-off NOT done: both depend on PS1, which does not load; a REST read of them blocks for minutes.

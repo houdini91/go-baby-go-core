@@ -12,3 +12,10 @@ cad/l*/signin_wait.sh
 cad/**/*.pkl
 # local export cache (absolute worktree / scratchpad paths of each STL export; machine-local)
 cad/stl_cache.json
+# merge-prep pass 4 (2026-12-01): stubs / FS-kit copies in lane sub-folders too (l57/fs, l58w/proofs, l59b/fs, l61/fs ...).
+# Kept: l58/fs/fswing58.fs (the pushed FS-wing text, cited in ACCEPTANCE lane 58). l61/fs/fs61k.fs = mk_kitps.sh output
+# for Wing PS eebd18e0 / mv 3abc695c (differs only in a comment and the feature display name).
+cad/l*/**/*.fs
+!cad/l58/fs/fswing58.fs
+# mirrored carrier meshes (generated: x -> -x of the right carriers of the export)
+cad/l*/mir/

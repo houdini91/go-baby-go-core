@@ -1,0 +1,25 @@
+2026-12-01T10:55:34+02:00 l57 FS sub-lane start (base d6ce644)
+- merge r5c-design -> 96b3d29 (no conflicts).
+- l56d patch applied minus the wing BULGE hunks (BULGE_Z 338 / BULGE_FT 33 kept = numerically identical bulgeB; 320 bulge trim DEFERRED, wing frozen).
+- MCP 1 (test_feature, t_a_s.fs = t_a.fs comment-stripped, 39.5 KB; stub = l56d stub fix 3): compiled, 0 notices, console back.
+  new L-LO: root R6 | collar R3 (10) seam R1.5 neck R2 round2 R1.5 | LEFT 0 | lowR [] skipped [] | xmax 161.4 | top z 319.5 flat t' -35..-15 (d' 8.3)
+  new S-LO: same, collar R3 (12), vol 112211; new L-HI: root R2.5, collar R3 (13), LEFT 0, lowR []; new S-HI: same, LEFT 0, lowR [].
+  CTL old L-LO: top peak 334.1 at t' -31 vs 332.5 hold (overshoot RED as required); collar round only R2 at t' -42.4; xmax -1 (bbox fail = the old notice source; silent now).
+  CAVEAT: CTL also LEFT 0 (the 'cap edge' control did not go red in this stub chain): the LEFT instrument is UNDETERMINED as a discriminator; the R1.5 evidence for the nose is collar R3 on all edges + empty lowR/skipped (vs CTL R2 lowR) + the export edge probe later.
+  VERDICT l56d: PASS (stub) for LO/HI x L/S.
+- governor record mcp: FS 941db516 (sha1) / sha256 d1649be3581fe22b with bundle t_a_s.fs, lane l57. Commit 7900798. This FS is pushable alone.
+- C2 (l55e trim ring + domed cap + TELL2): NOT IMPLEMENTED in this lane (decision, not a failure seen in Onshape). Reasons, from reading latchX (FS L2376-2730) against HANDOFF l55e:
+  1. It is a latch re-architecture, not a constants swap: STAD/tzStadium/stadZ drive the well, the button body, the snap arms, the snap recesses, the
+     old TELL and podC. C2 needs TWO outlines: the hidden plate = the l47 oval (PLATE_T, old STAD) for well/skirt/snap arms/recesses, and the new
+     tilted 11 x 27 cap stadium (STAD + STAD_TILT) only for the cap column and the ring aperture. The patch redefines STAD itself, so applying it as is
+     moves the snap arms: SNAP_T reaches t' -18.0 but the new cap ends at -18.52 (arms outside the cap). Needs a PLATE stadium constant set.
+  2. New geometry with no code yet: carrier skin recess for the ring (RING[1] 1.8 deep, offset 9.5, clipped at the face edge, 1.2 over the webs),
+     the ring part + its snap hooks (ESTIMATE in the design), the DOME top (boundary/loft surface through the pillow formula, then R1.5 roll-off),
+     lug chimneys to the ring underside (BSP_T -29.5, lugsOut() true), plate z-low cut flush with the cap, TELL2 strip bent to the aperture arc.
+  3. Plumbing: a new part through buildCarrierX return map, kit lists (L3427, 3486, 3528, 3708, 3751, 4200), naming/paint, audits, carriers PS.
+  4. Test cost: latchX deps = 72.7 KB + the collar chain stub; a latch stub bundle ~ 70 KB stripped per call; 4 calls left in this lane's cap.
+     A first-build of this size will not converge in 4 calls; a half-built C2 must not reach FS-kit.
+  Constants patch l55e NOT applied (applied alone it would open lug pockets under the skin with no ring = open slot, and move the snap arms).
+  Expected Kit PS part count with this FS: unchanged = 47 (no ring part).
+  NEXT (own lane): C2 per the plan above, stub = stub_a collar chain + latchX, cases L-LO/S-HI, println vol/solids/gbgSkipped/gbgLowR per part; owner OK on ring 9.5 still listed open in HANDOFF.
+- MCP: 1 test_feature this sub-lane (of 5 allowed).

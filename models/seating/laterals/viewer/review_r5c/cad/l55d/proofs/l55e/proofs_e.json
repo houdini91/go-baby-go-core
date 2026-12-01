@@ -1,0 +1,70 @@
+{
+ "ring_dropin_mm3": 0.0,
+ "ring_dropin_mm3_cap_at_release": 0.0,
+ "CTL_ring_dropin_xwalls_mm3": 4.703,
+ "cap_ring_gap_by_stroke": {
+  "0.0": 0.398,
+  "1.0": 0.431,
+  "2.0": 0.634,
+  "4.0": 1.203,
+  "6.0": 2.415,
+  "8.3": 3.995,
+  "8.9": 4.432
+ },
+ "CTL_gap_cap_moving_along_x": {
+  "0.0": 0.398,
+  "1.0": 0.66,
+  "2.0": 1.15
+ },
+ "dome": {
+  "crown_above_ring": 1.3,
+  "crown_x": 162.7,
+  "max_face_slope_deg": 46.4,
+  "print_zhigh_down_max_downfacing_deg": 83.7,
+  "print_overhang_area_gt45_mm2": 6.41,
+  "crown_yz": [
+   77.36,
+   244.0
+  ],
+  "cap_centre_yz": [
+   77.36,
+   244.0
+  ],
+  "profile_across_u": [
+   -1.3,
+   0.77,
+   1.08,
+   1.24,
+   1.3,
+   1.27,
+   1.16,
+   0.98,
+   0.75,
+   0.35,
+   -1.3
+  ],
+  "profile_along_v": [
+   -1.3,
+   0.6,
+   0.9,
+   1.11,
+   1.23,
+   1.27,
+   1.22,
+   1.1,
+   0.89,
+   0.59,
+   -1.3
+  ]
+ },
+ "lug_pocket_beyond_aperture_face_mm": {
+  "-29.5": 8.51,
+  "-28.0": 6.63,
+  "-27.0": 5.37,
+  "-26.4": 4.62
+ },
+ "ring_off_needed_for_BSP_-29.5": 9.51,
+ "ring_front_margin_to_face_edge_off5.5": 4.93,
+ "ring_front_margin_to_face_edge_off9.5": 0.91,
+ "kit_xmax": 162.7
+}

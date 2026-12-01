@@ -4,6 +4,27 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## ACCEPTANCE lane 61 (2026-12-01): Kit PS + Carriers PS + review assembly on sidepads-r5c-main
+Evidence: cad/l61/progress.txt, cad/l61/checks (logs *_l61), cad/stl_l61, cad/l61/shots. FS = git 0a7d62e (sha 25284a51), unchanged; no re-push.
+- **Kit PS BUILT**: "Side pads – Kit r5c" f02d3ff7: 49 parts (47 + 2 trim rings), 0 ERROR, gbgKitErr empty; WARNING = Finish report only ('button opening rim: no edges found' x2 = all rim edges under the ring; rib-front 4 edges R1 fallback x2). FS-kit specs 5 (not 2: FS-kit is not FS1, as in the STATE note).
+- **Carriers PS BUILT**: "Side pads – Carriers r5c" 1521b1bc: 8 named carriers + 32 CF pins + 7 chair, kitErr empty.
+- **Review assembly READY**: "Side pads – Review r5c" c2b7eb5b: chair + wings from the Wing PS (7), kit from the Kit PS (42); LEFT latched, RIGHT 70 mm straight out along -t'; 49 instances, all fixed, 0 mates, 0 suppressed; colours from the PSs.
+- |x| max 162.07 (button) **PASS** (<= 165). D3b: child-face vertices vs stl_l54 max 0.0000 **PASS** (wl_checks D3b 2.12 = coarse translation mesh, as stl_l53's 2.1; CTL wing +0.3 d' run beside it).
+- wl_checks: FIT carrier 0.024, bolt/nuts/spring 0, M3 pins 1.01 (coarse mesh; stl_l53 1.1); D5 outside the zones >= 5.11 (roof/parent t' -5.5 z 294.6) -- **below the l58w 6.27 emu figure: OPEN, verify on a finer export**; bulge top 316.5-317.5; pin bores / pocket open.
+- Drop-in (l61/dropin61.py): kit into the socket, button held, worst 0.024 mm3 **PASS**; CTL (button not held) 1439 mm3 RED. Ring onto the carrier: 1.9 mm3 during travel (snap hooks), 0.14 seated.
+- Latch: button follows bolt PASS; tell 0 rays latched / 20 pressed **PASS**; pair drop-in 0.000 PASS; controls CTL/CTL5/CTL8/CTLT red.
+- Pinch: closing-5 outside the mouth 0 mm2 **PASS**; seated 5-12 band 653 mm2 (min 5.79), slot zone kit-off 5.59 wide x 9.2 deep (< 10 deep: no trap) -- unchanged.
+- Arm rest (8 carriers): seated 7.54-7.76, closes through 12 -- **DEVIATION** (owner decision, list).
+- Plug sweep REV 2.08 / LIN 1.92 / HI 2.08 x fuse **PASS**; control RED by the gate. Carbon skin 1.50 PASS (CTL red).
+- **R1.5**: rib-front 4 edges (R1, t' -14.7, l60 targets): NOT hidden by the trim ring: 0-1 reachable latched, 10-22 of ~61 mesh edges reachable connecting / kit off (CTL more) -> **OPEN DEVIATION**. Collar nose / button: no fallback in gbgLowR besides the rib-front; mesh R_est near 1.4 is tessellation (UNDETERMINED on mesh). Ring: 58/82 sharp ring edges lie on the carrier (flush seam <= 0.25), 19 are under the skin (d' 13.5-15.2). Wing crossing: the 9 concave edges are GONE (0 edges, 0/75 material sites in the box; CTL box 11 concave + 15/75).
+- Print: carrier 9 unsupported (= l53, carry-over CHECK); **C2 button: 2 unsupported down-faces (83 mm2 span 4.9, 34 mm2 span 2.3) -> CHECK, NEW** (was PASS pre-C2).
+- Tool fix (§9b): skill edge_probe.py: the trim ring now travels with the kit (was left on the chair in connect / kit-off states).
+
+## Status at lane 55 (2026-12-01): PS1 light / assembly re-point / carrier-tab retire -- OPEN (not done)
+- PS1 kit suppression NOT applied: the /features GET hung (150 s); the ONE SUPPRESSION POST returned 400 "Error processing json" (btType body; nothing applied, no regen). Kit feature id Faju3zgg6Og3cOz_1 still unconfirmed. Evidence: cad/l55/progress.txt.
+- l55 run 3: run 2's PS1 /features GET returned 503 after 602 s (governor STOP to 07:17 UTC); the corrected suppression POST was refused by the governor before sending. 0 REST, nothing applied; PS1, FS1, Chair – Assembly, kit-off and d305c538 / 8af50fa6 unchanged. Evidence: cad/l55/progress.txt.
+- Chair – Assembly (88a86efd) and kit-off (b6514e54) NOT re-pointed; old carrier tabs d305c538 / 8af50fa6 NOT retired. No geometry changed; all earlier lines stand.
+
 ## Status at lane 31 (2026-11-25): R1.5 around the button cap / opening rim -- NOT CHANGED in Onshape (BLOCKED: Part Studio API throttled)
 Evidence: cad/PROGRESS.md Session 31 and cad/l31/. Onshape Part Studio 1 / FS1 / review / kit-off are still lane 30's (PS1 mv
 3dc8959bbd673230b5a2eb37, FS1 mv e400c59ceabb771eb81f6801); the lane 30 block below stands unchanged. The R1.5 line (cap + opening rim) stays
@@ -723,3 +744,39 @@ Kit-only regen after an FS-kit push: Parts (47) 180 s after the push (DOM watche
 | interference | 0 unexplained pairs | | PASS |
 | lipgap3 | min 0.12, p95 <= 0.73 | | info |
 Deviations: springs t' -24.3 (press ~13.2 N mu .2, interpolated, accepted band 12.3-13.3; measure on the coupon); web-slot mouth opened 1 mm over each web at the oval rear rim (two 4.9 x 1 mm notches, visible close up, shot 03); rounds below first radius named in the Finish warning (rim pass 2 R0.5 t -15.7 z 244 L 7.2; collar round 3 R1 L 4.3; collar R2.5 fallback t -42.4 L 56).
+
+### Lane 54 status (2026-11-30): carriers on the kit-only setup, review kit-out pose, diagnoses (no FS-kit push: MCP budget spent)
+**Carriers** = "Side pads – Carriers r5c (kit, S/L x LO/HI x L/R)" e caea4e3d (mv b891ddac): copy of the Kit PS (`gbgChairImport`, no chair history) with the kit feature set to `checkSet CAR_L` + a second `gbgSidePadX` `CAR_R`: 47 parts = 7 chair + 8 carriers + 32 carbon pins. Export cad/stl_l54/carriers; stl_l54/*.stl = stl_l53 (Kit PS unchanged, mv 87b63560). Evidence cad/l54/progress.txt, cad/l54/checks.
+**Review assembly** cd952528: right kit (20 instances) pulled 70 mm straight out along -t' (socket + plug visible), left latched; 47/47 fixed. Shots cad/l54/shots/review_*.png.
+
+| check | l54 | verdict |
+|---|---|---|
+| plug sweep REV, all 8 carriers (R mirrored) | 2.08 each, 0 of 93 sections < 2.0 (NC ps1d 1.71 EXIT 1 = red) | PASS (HI now measured) |
+| arm rest straight push, 8 carriers | min 7.53 (L-L-HI, R-L-LO); L-L-LO 7.73 | PASS (>= 7.5) |
+| kit_sharp reachable per carrier | 771-818 mm; S-LO 1239 / 1301 (CTL rmin 3: 2553-3146 = red) | FAIL (known open; S-LO worst) |
+| carrier-set Finish warning | collar round 6/9 < R1.5, round 2 11/12 < R1.0 at t' -37 z 236-279 (LO start cap) | OPEN (same cause as E fin) |
+| E fin / D mark | t_fin MCP: LO start cap edge takes no R3..R1.0 in isolation; HI (s 0.8 at -35) R1.5 | OPEN: fix in next FS-kit push |
+| wavy collar top | zmax 334.3 at t' -31 vs 332.7-332.9 (1.6 mm loft overshoot) | OPEN: next push |
+| rear-rim notches | not clearable invisibly (cutting the lens path splits the button: l54/webtrim.py) | kept; design lane reworks the opening |
+
+### Lane 55 status (2026-12-01): BLOCKED, Onshape signed out (make PS1 light: not started)
+The Onshape tab is signed out: "Create account / Sign in", a "shared via a link, view only" banner, and no XSRF cookie (cad/l55/shots/signed_out_fskit_tab.jpg). No credentials typed. 0 REST and 0 MCP calls made. PS1, FS1 (fs47h), Chair – Assembly, kit-off and the old carrier tabs d305c538 / 8af50fa6 are all unchanged. The PS1 kit feature id is not confirmed: lane 6 inserted Faju3zgg6Og3cOz_1, and a later re-add may have changed it. The plan for one suppression POST is in cad/l55/progress.txt.
+
+### Lane 57 status (2026-12-01): STOPPED on a 503 after steps 1-2 (wing frozen; kit not built)
+- Wing r5c PS (branch sidepads-r5c-main): the hung Wing X had finished in ERROR ('Finish skipped': mouth edges under R1.5, 6 D1 edges sharp); deleted per lead decision. Studio = Derived(PS1 @ V16) only, 9 parts, 986 ms.
+- Version 'r5c-x wing build fs47i (frozen source)' saved on r5c-x: one POST, HTTP 503 after 600 s, but THREE identical versions exist (09:05/09:11/09:15 UTC). Governor STOP until 09:45:44 UTC.
+- FS in git (not pushed): l56d collar nose + 320 collar top, MCP stub PASS on L/S x LO/HI (collar R3, seam R1.5, 0 left, top 319.5, xmax 161.4; control top 334.1 = red). C2 (ring, dome, TELL2) not implemented: deferred to its own lane. Wing bulge 320 trim deferred.
+- Not done: Derived from the version, Kit PS, export, checks, review assembly.
+
+### Lane 58 status (2026-12-01): BLOCKED at step 1 (frozen-source wing can't be built on sidepads-r5c-main; server errors)
+- Source pinned: r5c-x version df62daf2 (09:05:44 UTC; all 3 copies share doc mv 6d01321b), SCRATCH lane39 PS mv 435cac48 = the l53 wing source.
+- Route 1, std Derived: the picker hung over 60 s on the first try. Route 2, `gbgChairImport` (FS-wing 51fad201 = cad/l58/fs/fswing58.fs, compiled clean): after about 20 min it failed with 'instantiate: Execution error | build+merge: Execution error'; cancelled. Route 3, std Derived again: this time the picker loaded, and the 7 chair parts were picked by name. After about 9 min it failed with 'Onshape encountered a problem' twice (317b9d0e80a6b86e92e3b367, 36d0661cfa319f07e2c65096); the feature shows 'Select entities from another Part Studio', 0 parts. Treated as a 5xx: no retry, no rollback.
+- Wing PS eebd18e0 = that failing Derived only (the V16 Derived was deleted; it is in the PS history). Kit PS, carriers, export, checks and the review assembly were not started.
+- Gate instrument ready: wing_equiv neg control (plain V16 wings vs stl_l53) = FAIL as required (dvol 5.59 / 5.83 %, max 13.1 mm). The positive check had no mesh to compare: UNDETERMINED.
+- Lead decision needed (STATE.md 'Next' A/B/C). REST l58 2/50, MCP 3 calls.
+
+### Lane 59 status (2026-12-01): STOPPED at step 2 (wing lite fails on the real V16 right wing; kit/review not built)
+- Git: r5c-wing + r5c-button merged into laterals-r5c-x (FS auto-merged, disjoint hunks). MCP runs 5-6 (C2 stub on the merged FS, L-LO): latched 0 clashes, IX none, pressed 8.85 free, 8.9 = hard-stop touch only, up-stop +0.30 T / +0.20 F, ring drop-in only the 2 snap hooks, button drop-in clean, cap-ring gap opens 0.2 -> 3.0, tell 0/180 latched / 89/180 pressed, sharp cap edges 0 (fix: cap column along d'), CTL ring +0.7u RED. PASS.
+- Slot-front rim (4 edges t' -14.7, L 2.5): R1.5 refused alone and as a chain; stays R1. OPEN.
+- Wing PS (sidepads-r5c-main): frozen Derived deleted; Derived Main V16 PS1 (9 parts) + Wing base OK; Wing lite Both: right bolt pocket mouth fails (group R2/R1.5; edge by edge 5 of 6 OK, 1 edge L27.6 none). One re-push used. postPush FAIL (lite ERROR). Not done: Kit PS, carriers, export, checks, review assembly, owner shots.
+- REST 26/60, MCP 27 requests.

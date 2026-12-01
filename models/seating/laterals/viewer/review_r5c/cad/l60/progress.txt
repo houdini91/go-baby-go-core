@@ -1,0 +1,9 @@
+2026-12-01T14:03:36+02:00 l60 start: base bae4f0b; sidepads-r5c-main w 172aae62, Wing PS eebd18e0, FS-wing 51fad201, FS-kit 357b5d0c. MCP remaining 1169. Limits REST<=60 MCP<=60.
+- Diagnosis (local, from the FS): pocket rear face t' 9.3 sits ~0.2 in front of where the socket's R1.5 back-loop round starts on the guide-wedge ramp (~9.5): no room for the R1.5 mouth round = the L27.6 vertical edge. Fix: WL pocket through the socket back (d0 16, t1 13.5). Stub t_pk.fs (OLD/NEW x L/R + CTL R9).
+- MCP run 1 (t_pk.fs): OLD sliver edge t9.3 dh70.6 found; NEW removes it, R2 group both sides; CTL R9 throws (RED). fs/mcp_run1.txt
+- FS-wing 51fad201 <- fs60a (sha256 25284a51, specs 4); Wing lite FKklLicsXZKmfD1_1370 updFeat -> FS mv f9fda107 (200, 101 s); settle OK parts 7 (121 s).
+- Wing PS eebd18e0: Derived OK, base INFO, lite INFO (no ERROR, no warnings). Both pocket mouths round as a group (gbgWlEdgewise empty). BLOCKER CLEARED.
+- postPush verdict 'FAIL: specs 4 != 2' = gate built for FS1 (2 specs); FS-wing exports 4 features: not a build fault (errors [], warnings [], kitErr false).
+- gbgSkipped (both sides): 9 CONCAVE bulge-crossing edges unrounded (L42 8.5 7.7 6.3 6.3 4.5 4.2 2 2, all at t' -13.9, d' 7.5-17, z 216-270 = inside the socket mouth stadium d' 2.5-19.5 z 210-300, so the later socket cut likely removes them). Lead l58w accepted concave crossing edges; VERIFY on the export (kit_sharp / edge probe), not assumed.
+- Skill: edge_probe.py takes T_JSON=<file> (targets override); l60/rib_front_targets.json = the 4 R1 slot-front edges.
+- End: REST l60 14/60, MCP 1169 -> 1160 (1 test_feature + 2 usage), STOP none, lock released, loopback stopped, tab closed. No version, no merge.
