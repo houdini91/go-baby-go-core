@@ -30,6 +30,12 @@ Evidence, line by line: `viewer/review_r5c/ACCEPTANCE.md`. CAD log: `viewer/revi
   GBG-SP-PC-r5c.
 - **Depth piece, pad, clip ring, foam, cover:** as r5b (section below), renumbered -r5c. See ROUND5_PLAN 5c.12 for the D0 depth.
 
+## Final shots (lane 62, the build that goes to Main)
+Onshape (review assembly "Side pads – Review r5c", LEFT latched, RIGHT 70 mm out): `viewer/review_r5c/cad/l62/shots/01_onshape_iso.jpg`,
+`02_onshape_parent_side_L_latched.jpg`, `03_onshape_button_latched.png`, `04_onshape_side_R_kit_out.jpg`, `05_onshape_mouth_kit_out.png`,
+`06_onshape_front_child_side.jpg`, `06b_onshape_collar_front_child_side_L_latched.png`, `06c_onshape_mouth_front_R_kit_out.png`;
+local: `07_pad_with_cover_back_L_local.png` (pad + cover + clip ring). Checks: ACCEPTANCE.md lane 62.
+
 ## Open for the owner / the lead (details in ROUND5_PLAN "Round 5c" and ACCEPTANCE.md)
 Catch-notch strength (B3: the lead's vertical-wall fix cannot reach the bar with the 3.36 release lift), the release clearance at
 the catch's ends, the D0 depth piece's nut-pocket wall, the pinch at the collar during connect, the lip ring, the wobble target,

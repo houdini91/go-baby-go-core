@@ -1,0 +1,31 @@
+== summary (/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l62/checks, tag l62)
+armrest                EXIT=0  0 fail/err lines
+carbonskin_CTL         EXIT=0  1 fail/err lines
+carbonskin             EXIT=0  0 fail/err lines
+carwing                EXIT=0  0 fail/err lines
+channel_skin           EXIT=0  0 fail/err lines
+edge_probe_CTL         EXIT=0  0 fail/err lines
+edge_probe             EXIT=0  0 fail/err lines
+kitsharp_CTL           EXIT=0  0 fail/err lines
+kitsharp               EXIT=0  0 fail/err lines
+latch_checks_CTL5      EXIT=0  1 fail/err lines
+latch_checks_CTL8      EXIT=0  1 fail/err lines
+latch_checks_CTL       EXIT=0  3 fail/err lines
+latch_checks_CTLT      EXIT=0  2 fail/err lines
+latch_checks           EXIT=0  1 fail/err lines
+latch_reach_CTL        EXIT=0  0 fail/err lines
+latch_reach            EXIT=0  0 fail/err lines
+lipgap3                EXIT=0  0 fail/err lines
+pinch_probe            EXIT=0  0 fail/err lines
+pinch_push             EXIT=0  0 fail/err lines
+plugsweep_CTL          EXIT=1  20 fail/err lines
+plugsweep_HI           EXIT=0  0 fail/err lines
+plugsweep              EXIT=0  0 fail/err lines
+plugsweep_LIN          EXIT=0  0 fail/err lines
+print_audit            EXIT=0  0 fail/err lines
+print_audit_zup        EXIT=0  0 fail/err lines
+ring_fit                  worst cover: [(175.0, 1.74), (95.0, 1.75), (85.0, 1.79), (10.0, 1.88)]  0 fail/err lines
+ring_overlap_CTL       GBG-SP-PD-r5c pad shell.stl: ring x shell overlap 136.185 mm3 (CTLD 0.4)  0 fail/err lines
+ring_overlap           GBG-SP-PD-r5c pad shell.stl: ring x shell overlap 26.265 mm3 (CTLD 0.0)  0 fail/err lines
+plugsweep negative control: RED by the gate (json written, no crash), as required
+Controls (*_CTL*) must show the defect (FAIL lines / reachable / EXIT=1). A control that comes back clean = that check is blind.

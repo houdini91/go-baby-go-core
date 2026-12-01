@@ -4,6 +4,42 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## ACCEPTANCE lane 62 (2026-12-01): FINAL CAD build before the Main merge (r5c-button + r5c-pad merged; sidepads-r5c-main)
+Evidence: cad/l62/progress.txt, cad/l62/checks (*_l62 logs; controls beside each), cad/stl_l62 (+carriers/), cad/l62/shots. FS = git (merge of
+r5c-button 1f93171 + r5c-pad 28667ba), fs62k = FS + l61 ChairPS import tail (sha 689e1c40) -> FS-kit 357b5d0c mv f0b0ad2f. FS-wing NOT pushed (no
+wing code changed; the wing wall note is docs only). One settle per studio, no re-push needed.
+- **Kit PS BUILT** f02d3ff7 mv 54056cd0: 49 parts, 0 ERROR, gbgKitErr EMPTY, **gbgLowR EMPTY**, gbgRibEnd "rib ends built 4 of 4"; WARNING = Finish
+  report only (gbgSkipped 'button opening rim: no edges found' x2, as l61). **Carriers PS BUILT** 1521b1bc mv 580965e2: 47 parts, kitErr EMPTY. **PASS**
+- **R1.5 rib-front caps (4, T_JSON l60/rib_front_targets.json): PASS.** B-rep: the 4 rolling-ball R1.5 blends built, no R1 fallback (gbgLowR empty).
+  Mesh (ribfront_l62 + ribfront_R_l62): reachable edges kit-off pressed 10-17 of 50-55, ALL with break <= 22.4 deg (tessellation of the blend);
+  CTL = stl_l61 (the R1 build): reachable breaks up to 144.7 deg, 13 low-R_est per corner vs 5-8 now. Sliver R_est 0.01 = boolean slivers (l62d note).
+- **Drop-in: PASS.** kit into the socket, button held: worst 0.024 mm3; CTL (button not held) 1450 mm3 RED. Trim ring onto the carrier 1.9 in travel /
+  0.14 seated (= l61).
+- **Forces, AliExpress 304SS 0.3 x OD5 x 45 (l62s, sorted +-5 %): DEVIATION (accepted list: press <= 13.3).** press mu.2 11.76 / 12.38 / 13.00 N
+  (k x0.95/1.0/1.05), return 3.45-3.81, re-latch 1.504-1.666 (>= 1.5), solid margin 1.2; both controls RED (checks/forces/). The tool's 12.0 limit
+  flags 12.38 / 13.00; mu.3 16.6-18.4 (as before).
+- **Latch (latch_checks): PASS.** button follows the bolt, tell 0 rays latched / 20 pressed, pair drop-in 0.000, press sweep clean; |x| max 162.07
+  (<= 165); D3b child face vs stl_l54 0.0000; controls CTL/CTL5/CTL8/CTLT red. Tool fix: spring names are now globbed (AliExpress name).
+- **Print audit (incl. button): CHECK -> 2 items.** Button: patch 1 (83 mm2 plate front) GONE (now a bridged 8.4 lug-to-lug span); left: **cap-front
+  ledge 34.5 mm2 span 2.3 (l62d patch 2, DEVIATION proposed (a): 2 mm cantilever, check on the coupon -- needs the lead's OK)** + 2 edge lips 3.4-3.5 mm2
+  (span 0.7 / 1.7: printable as is). Bolt / tell PASS. Carrier: 9 unsupported (= l53/l61 carry-over, tree supports per PRINT_GUIDE review #3) -- OPEN.
+- **Pinch: PASS.** closing-5 outside the mouth 0 mm2; seated 5-12 band 615 mm2 (min 5.88); probe overhang 0; slot zone 5.59 x 9.2 deep (< 10: no trap).
+- **Tell: PASS** (above). **Arm rest: DEVIATION (owner decision open, unchanged)** seated 7.46-8.13 on all 8 carriers, closes through 12, not 5.
+- **|x| PASS** 162.07. **D3b PASS** 0.0000 (wl_checks 2.12 = coarse mesh, as l61). **wl_checks: PASS** FIT carrier 0.024, bolt/nuts/spring 0, M3 pins
+  1.01 (coarse, = l61); bulge top 316.5-317.5; CTL wing +0.3 d' -> carrier 28.2 mm3 RED.
+- Plug sweep REV 2.08 / LIN 1.92 / HI 2.08 x fuse PASS (CTL red by gate); carbon skin 1.50 PASS; ring seam = l61; lipgap = l61.
+- **Pad ring fit: PASS (exact) / consistent on mesh.** B-rep (r5c-pad MCP run, byte-identical bundle l62/fs/t_ring.fs): cover space 2.40 at
+  0/30/45/60/90 deg, ring/shell overlap 0. Mesh (l62/ring_fit62.py, 72 sections/pad): cover space p50 2.30, max 2.62 (CTL stl_l61: p50 2.58, max 2.95);
+  0 deg flat reads 2.40 exactly. Barb overlap p50 0.52-0.56 (CTL 0.46), tip clearance p50 0.21-0.24 (CTL 0.00): retention face + 0.2 clearance present.
+  Overlap ring x shell 25-26 mm3 = coincident 7.6 faces on the tessellation (l61 build, proved 0 in B-rep: 27.7); CTL ring -0.4: 130-136 RED.
+  Generator stl_check on stl_l62: ring_ok, outline_ok.
+- **Review assembly c2b7eb5b: PASS.** 49 instances / 49 fixed / 0 suppressed / 0 missing (all 42 kit partIds present in the Kit PS), 0 mates;
+  21 kit instances at 0 (LEFT latched) + 21 at 70.0 mm (RIGHT out).
+- **Shots** cad/l62/shots: 01-06c Onshape (iso, parent side L latched, button latched, side R kit out, mouth kit out, front/child side, collar front
+  L latched, mouth front R out); 07 local pad + cover + ring (back). Button unlatched = the R kit out (04/05/06c).
+- Docs: the cover is GLUED to the clip ring (lead decision): PRINT_GUIDE padding steps 6-8, PAD_padding page + steps.png, shopping list, BOM, README.
+- **FAIL: none.** OPEN for the lead: button cap-front ledge (deviation (a) proposed), carrier 9 unsupported (carry-over), arm rest (owner).
+
 ## ACCEPTANCE lane 61 (2026-12-01): Kit PS + Carriers PS + review assembly on sidepads-r5c-main
 Evidence: cad/l61/progress.txt, cad/l61/checks (logs *_l61), cad/stl_l61, cad/l61/shots. FS = git 0a7d62e (sha 25284a51), unchanged; no re-push.
 - **Kit PS BUILT**: "Side pads – Kit r5c" f02d3ff7: 49 parts (47 + 2 trim rings), 0 ERROR, gbgKitErr empty; WARNING = Finish report only ('button opening rim: no edges found' x2 = all rim edges under the ring; rib-front 4 edges R1 fallback x2). FS-kit specs 5 (not 2: FS-kit is not FS1, as in the STATE note).

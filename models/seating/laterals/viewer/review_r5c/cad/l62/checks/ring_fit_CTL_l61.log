@@ -1,0 +1,4 @@
+L: 72/72 sections | cover space min 1.67 p50 2.58 max 2.95 | barb overlap min 0.05 p50 0.46 max 0.58 | barb tip clearance min 0.0 p50 0.0
+   worst cover: [(80.0, 1.67), (105.0, 1.78), (75.0, 1.79), (130.0, 2.95)]
+R: 72/72 sections | cover space min 1.67 p50 2.58 max 2.95 | barb overlap min 0.05 p50 0.46 max 0.58 | barb tip clearance min 0.0 p50 0.0
+   worst cover: [(80.0, 1.67), (105.0, 1.78), (75.0, 1.79), (130.0, 2.95)]

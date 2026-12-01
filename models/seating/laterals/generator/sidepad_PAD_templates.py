@@ -423,7 +423,7 @@ def img_steps(cp20):
     ax.annotate("", xy=(-6.6, -12), xytext=(-6.6, -5.0), arrowprops=dict(arrowstyle="-|>", lw=1.2, color=COL["glue"])); ax.text(-25, -13.5, "small flat screwdriver in the\nring's notch (top/bottom centre):\ntwist, lift, run it round", fontsize=7)
     ax.set_title("7  Remove to wash", fontsize=9)
     ax = axs[7]; ax.axis("off")
-    ax.text(0, 0.95, "Ring + cover come off together.\nWash ONLY the cover: by hand, 30 C,\nmild soap; dry flat in the shade (no\ndryer / heater / sun). Wipe ring + EVA.\nRefit when fully dry (steps 5-6).\n\nNew cover: air it several days in a\nventilated room (cement smell gone)\nbefore the child uses it.\n\nHeat: keep pads off the dash and\nrear shelf (PETG softens ~70 C).", va="top", fontsize=7.5)
+    ax.text(0, 0.95, "Cover GLUED to the ring (contact\ncement, once): one unit comes off.\nHand-wash the unit at 30 C, mild soap\n(PETG ring is fine); dry flat in the\nshade (no dryer / heater / sun).\nWipe the EVA. Refit when fully dry.\n\nNew cover: air it several days in a\nventilated room (cement smell gone)\nbefore the child uses it.\n\nHeat: keep pads off the dash and\nrear shelf (PETG softens ~70 C).", va="top", fontsize=7.5)
     fig.tight_layout(); fig.savefig(os.path.join(IMG, "steps.png")); plt.close(fig)
 
 # ---------------------------------------------------------------- main -----------------------------------------------

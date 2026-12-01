@@ -127,7 +127,7 @@
   }
  ],
  "stl_check": {
-  "stl": "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l61/GBG-SP-PD-r5c pad shell.stl",
+  "stl": "viewer/review_r5c/cad/stl_l62/GBG-SP-PD-r5c pad shell.stl",
   "status": "LOOKED",
   "y_range": [
    -27.0,
@@ -137,8 +137,8 @@
   "outline_ok": true,
   "groove_inset_mesh_vs_fs": [
    [
-    3.31,
-    8.01
+    3.76,
+    7.66
    ],
    [
     3.2,
@@ -146,11 +146,11 @@
    ]
   ],
   "groove_depth_mesh_vs_fs": [
-   2.77,
+   2.74,
    2.5
   ],
   "ring_y_inset": [
-   5.6,
+   5.63,
    5.6
   ],
   "ring_ok": true,
