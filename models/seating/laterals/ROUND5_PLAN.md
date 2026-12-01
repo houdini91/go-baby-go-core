@@ -20,8 +20,53 @@ Final mock designs and diagrams will be added to this file later.
 |---|---|---|
 | 5b.1 | **4 carriers per arm length** instead of a flip pair A/B: the leaned nose cannot be z-mirrored, so AR-{L,R}-{S,L}-{LO,HI} (supersedes the A/B pair in §2/§8 and 4.10) | AGREED |
 | 5b.2 | **Button drops in from the nose's top face** (opening hidden in the notch); the split orange tell sleeve snaps in under the lip and holds the flange; serviceable (pick in the split) | AGREED |
-| 5b.3 | **No Ø6 carbon rod.** Carbon is the 4 Ø2 x 29 tenon pins only (supersedes "Ø6 carbon" in §8) | AGREED |
+| 5b.3 | **No Ø6 carbon rod.** Carbon is the 4 Ø2 tenon pins only (x 29 in r5b; **x 22 in r5c**: 13 tenon + 9 arm, slot SP-2 22) (supersedes "Ø6 carbon" in §8) | AGREED |
 | 5b.4 | **Pad screw from the child side** (M5 x 10 button head under the foam into a nut pressed into the foot), with a plastic +y snap stop on the dovetail so the screw only locks | AGREED |
+
+## Round 5c (mount X, closed "exhaust" socket): plan state after CAD lanes 9-15 (2026-11-25)
+
+Source of truth for the line-by-line evidence: `viewer/review_r5c/ACCEPTANCE.md`; CAD log: `viewer/review_r5c/cad/PROGRESS.md`;
+FeatureScript: `featurescript/gbg_sidepad_r5c.fs` (Onshape branch `sidepads-r5c-x`, Feature Studio 1, Part Studio 1 mv
+ca99a695999c5664dc73a3b2; review assembly "Side pads r5c X (review)" + "(review, kit off)"). Tags as above; a decision taken by
+the CAD lead (not yet by the owner) is tagged RECOMMENDED until the owner OKs it.
+
+| # | Item | State | Status |
+|---|---|---|---|
+| 5c.1 | **Mount X:** a closed stadium mouth in the wing's leading edge (the "exhaust"); the wing stays whole; internals start behind the mouth | Built (A1, A2) | AGREED |
+| 5c.2 | **Bulge outboard only** (parent side, faired); the child-side wing face identical to the original (D3b max 0 mm); the old W2 clamp holes filled | Built (A3 bulge from z 199 instead of 189.5: DEVIATION) | AGREED |
+| 5c.3 | **Connect:** straight push at -15 deg, push + turn to -9 deg (cam bosses in grooves), last 9 deg a pure rotation about the pitch axis; pull-out carried by the **two side teeth** on the socket walls; the steel-spring **catch** only stops the rotate-back | Built (A4, A7, A8: insertion sweep 0 over 109 poses) | AGREED |
+| 5c.4 | **Button B** (r5b 12 x 24 stadium) flush in the collar's flat parent face, **captive on the release arm** (pull-off 59 / 50 N with a 0.1 print error, >= 40); release shaft from the rear + rear key plug; one assembly order only | Built (C1, C5) | RECOMMENDED (lead) |
+| 5c.5 | **One spring type x 3** (OD 6 x 0.6 x 16): 1 catch + 2 returns | Built (C3) | AGREED |
+| 5c.6 | **Two optional static pins** M5 x 20 DIN 7991 (t' -3.2, z 222 / 266), captive nuts, flush caps when unused | Built (C4); caps exported (cad/stl/caps) | AGREED |
+| 5c.7 | **Press force:** 11.0 N at mu 0.2 (target 8-12); 17.9 N at mu 0.3 -> **dry PTFE** on the release ball, the shaft journals and the catch faces; the coupon measures the real force | C2 | RECOMMENDED (lead); mu 0.3 = DEVIATION for the owner |
+| 5c.8 | **Wobble:** two 0.15/side bearing bands (throat + back); 0.77-0.82 mm at 60 mm under a 20 N rock with the spring preload (target <= 0.5) -> the band clearance is a **coupon variable** (gauges B0.10 / B0.15 / B0.25) | F11 | OPEN (owner: coupon first) |
+| 5c.9 | **Lip ring** (collar back fitted to the rolled lip): not built (two bounded attempts failed); gap under the collar max 2.30 / p95 1.60 (target 0.25-0.5) | lane 13 | OPEN (owner) |
+| 5c.10 | **Catch notch strength (B3):** the wing's notch wall dents at 1.0 x first-gives (bar 1.3): the catch bears on ~1.6 of its 3.0 drop. The lead's fix (vertical front wall over the full 3.0) **cannot be built as specified**: with the 3.36 release lift, the release path and the insertion sweep cap the wall top, and an R1.5 lip (the lip is finger-reachable with the kit off, 16 mm inside the open mouth) leaves 0-0.9 mm of vertical bearing (0 with the as-built catch); even an internal R0.5 lip + a catch with no tip chamfer and a short flat bottom reaches only ~2.1 mean (wing ~1.25 x first-gives corner / ~1.05 x lean; l15/notch_limit_94c2.log, l15/xb15_strength.log). Full 3.0 bearing needs ~4.8 of lift (button stroke / press force) or a different stop | lane 15, ACCEPTANCE B3 | OPEN (lead / owner) |
+| 5c.11 | **Release clearance at the catch's ends:** the catch's bottom is flat but the plug floor is a stadium arc, so with the catch lifted 3.28-3.36 its two ends still run into the socket floor during the rotate-back (14-16 mm3, up to ~1.4 deep; clear only at a lift of ~5). In use the floor would have to cam the catch up further (only a 1.1 chamfer at its front). Coupon test; CAD options: shape the catch's bottom to the plug floor, or cut a release channel in the socket floor | lane 15 (l15/release_sweep.py) | OPEN |
+| 5c.12 | **Depth piece D0:** the pad-screw nut pockets end 0.05 mm from the tenon-tip step (T0; 0.05-0.4 at 8 / 15 deg) -> the D0 margin (>= 2) fails. D1 (the review setting) has 12.05. Options: nut pocket 5.0 -> 4.2 deep plus the tenon 15 -> 13 long, or drop D0 | lane 15 (l15/e2_depth.py) | OPEN |
+| 5c.13 | **Pinch (D2):** the collar back closes on the wing's front face round the mouth during the last ~5 deg of the turn (about 1250 mm2 of the collar back goes from >= 5 mm to < 5; seated 0.29). Button rim gap 0.23 (no finger entry); release shaft + arm fully internal. Mitigation: the parent connects with the child's hands clear of the wing front (instructions); a coupon check of the closing force | lane 15 (l15/d2_pinch.py) | OPEN (owner) |
+| 5c.14 | HI carriers' collar nose 1.7 fuller toward the child side (D1 rounds): still 2.2 mm outboard of the wing's child-side face, like LO; kit |x| 164.50 | lane 14 / 15 | RECOMMENDED (lead) |
+| 5c.15 | Socket roof flanks at 46 deg in the world (main flanks print at 46.0; strips at the front ramp, the rear guide-wedge taper and the ridge blend stay 35-45 deg over <= 3.5 mm) | lane 15 | RECOMMENDED (lead) |
+| 5c.16 | Stray scratch tabs 'SP review test (scratch)' / 'SP review (scratch)' (r5b session) | listed by lane 14 | OPEN (owner: delete or keep) |
+| 5c.17 | **Test coupon (F3):** socket slice + plug end with the real catch, springs, button, release; clearance ladder P0.25 / 0.35 / 0.45 and band ladder B0.10 / 0.15 / 0.25, each engraved; STLs in cad/stl/coupon (17 parts) | Built | AGREED (coupon first, §6.3) |
+| 5c.18 | Carbon: 4 x Ø2 x **22** per carrier (13 tenon + 9 arm); rod gauge lane SP-2 22 | Built (B1, F5) | AGREED |
+
+### 5c tests (carried forward from §5, with the coupon tests added)
+
+| # | Test | Pass | When | Status |
+|---|---|---|---|---|
+| 5c.T1 | Load test: 600 N, or 300 N at 60 °C, on the fitted kit (wing reprint + carrier) | No crack or creep at the tenon root, the side teeth, the catch notch, the plug | Before use | AGREED (5.3) |
+| 5c.T2 | 300 N on the pad's front-top corner; 100 N pull at the front edge | No failure; screws not loaded | Before use | RECOMMENDED (5.4) |
+| 5c.T3 | **Coupon pull-off of the button:** pull the button straight out of the collar (captive on the release arm) | >= 40 N, also on a part printed 0.1 undersize | Coupon | AGREED (lead decision, lane 11) |
+| 5c.T4 | **Coupon press force:** a kitchen scale under the button, dry and with dry PTFE on the ball, journals and catch faces; after 200 presses | 8-12 N (PTFE), no flat spot on the ball beyond the 0.2 mm wear-in | Coupon | AGREED |
+| 5c.T5 | **Coupon wobble ladder:** plug in the socket slice with each band gauge B0.10 / B0.15 / B0.25 (and the plug gauges P0.25 / 0.35 / 0.45); 20 N rock at 60 mm | <= 0.5 mm at 60 mm; pick the band clearance from the ladder | Coupon | AGREED (lead decision 2, lane 13) |
+| 5c.T6 | **Coupon band / plug ladder insertion:** blind one-hand connect through the full push + turn | Insertion <= 25 N, no binding at any gauge used | Coupon | RECOMMENDED |
+| 5c.T7 | Coupon click + release: audible click; press, the return springs turn it back, pull out; **no jam at the catch's ends** (5c.11); 200 cycles | Clear click, release every time, no wear step | Coupon | AGREED (5.5 / 5.6) |
+| 5c.T8 | Coupon catch-notch load: rotate-back load on the plug end in the socket slice until something gives | The tenon fuse (348 N corner case) or a kit part gives first; the notch wall >= 1.3 x first-gives (5c.10) | Coupon | OPEN (5c.10) |
+| 5c.T9 | Spring rate on a kitchen scale (the one spring type) | ~1.18 N/mm | Before the coupon | RECOMMENDED (5.7) |
+| 5c.T10 | Pinch: close the kit slowly onto a soft probe at the mouth; feel the force at the collar | No sharp closing edge; force low enough to back out by hand | Coupon | OPEN (5c.13) |
+| 5c.T11 | Clip ring retention; cover wrap | As 5.8 | Pad coupon | AGREED |
+| 5c.T12 | Real-child fit (PT/OT): pad top 25-50 below the armpit (H1-H6 verified in CAD, l15/d7_heights.log), thumb room in the car | As 5.11 | After the first set | AGREED |
 
 ## 1 Purpose & status
 
@@ -60,9 +105,9 @@ This is the official issue of everything agreed for the side-pad kit up to Round
 | 2.10 | **One Ø6 carbon rod in the arm** replaces Ø4 + Ø3. Bore Ø6.5 teardrop, peak up. | Owner approved. Strength: arm SF at u 13 (300 N knock) is 1.20 as built and 1.50 with Ø6. | `review_r4/strength/out_alt.txt` | AGREED |
 | 2.11 | **Keep the 4 × Ø2 carbon tenon pins.** | Strength: about 2× the tenon-root capacity (e.g. "edge 300 N" at xe−3: 10.95 solid → 24.37 pinned, in that file's units). | `review_r4/strength/out_tenon.txt` | AGREED |
 | 2.12 | **All carbon lengths and diameters go into the printed rod cutting gauge v2**, one lane per diameter (v1 is Ø8 only: 85–185 mm). | Owner. | `models/seating/headrest/generator/rod_cutting_gauge.py` | AGREED |
-| 2.13 | **High-Tg epoxy** (Tg > 80 °C) for all bonded carbon. **Carbon is the default everywhere**; PVC only for skeleton parts where bending is wanted (the back). | Strength (car heat); owner. | REVIEW.md round 3 | AGREED |
+| 2.13 | **High-Tg epoxy** (Tg > 80 °C) for all bonded carbon. **Carbon is the default everywhere**; PVC only for skeleton parts where bending is wanted (the back). | Strength (car heat); owner. | REVIEW.md round 3 | AGREED; l62d: requirement kept (the 4 pins carry the tenon root across the print layers through the bond (REVIEW.md: tenon root 'pins bond-limited', 410 N corner), so the bond must hold at 60 °C (load test 300 N at 60 °C)); product = Loctite EA 9394 AERO (room-temperature cure 5 days at 25 °C; Tg dry 78 °C; lap shear 20.7 MPa at 82 °C after the RT cure; no oven: PETG) |
 | 2.14 | **History:** the v1.1 README says Ø4 × 62 and Ø3 × 59. The FS bores are 58.0 / 59.5, so the correct cuts were **56.5 / 58.0**. This is superseded by 2.10. | Carbon review. | `gbg_sidepad_v1.fs` line 47 | AGREED |
-| 2.15 | **Ø6 audit:** all Ø6 bores already use the Ø6.5 teardrop slip fit; only the pommel v0.7b sketch and README said 6.2. Commit `bef5f12`, branch `rod6-clearance-audit`, docs only. **Owner to-dos:** re-upload the pommel v0.7.3 FS; put the chair-mount FS on a branch; re-export the fit-test and S23A STLs. | Ø6 audit. | `git show bef5f12` (worktree `/home/mikey/go-baby-go-core-rod6`) | AGREED |
+| 2.15 | **Ø6 audit:** all Ø6 bores already use the Ø6.5 teardrop slip fit; only the pommel v0.7b sketch and README said 6.2. Commit `bef5f12`, branch `rod6-clearance-audit`, docs only. **Owner to-dos:** re-upload the pommel v0.7.3 FS; put the chair-mount FS on a branch; re-export the fit-test and S23A STLs. | Ø6 audit. | `git show bef5f12` (worktree `go-baby-go-core-rod6` (next to the core repo)) | AGREED |
 | 2.16 | **Clip ring:** today it is only a press fit in the back-face groove. Add **positive retention** (e.g. a snap lip or undercut) so it can't work loose. It stays flush and sew-free. **Review the cover wrap too:** neoprene 2 mm, groove 3.2–8.8 mm in from the edge, 2.5 deep. | Owner. | `gbg_sidepad_v1.fs` line 67 (`GROOVE`, `GROOVE_D`) | AGREED |
 | 2.17 | **Production parts in Round 5:** fine-tune every part of the arm assembly, give each one a **part number** (§8), and engrave it on a hidden face where printable. Use the same numbers in the BOM, print guide, file names and review page. | Owner. | Owner decision | AGREED |
 | 2.18 | **Process:** Onshape `sidepads-v1` and git `laterals-v1` only. No merge to Main/main without the owner's OK. The Onshape API allocation is personal, so avoid the MCP. Verify in the browser. Reviewers each round: designer, mechanical, strength, ergonomics. | Owner. | Owner decision | AGREED |
@@ -306,7 +351,7 @@ All hardware comes from home stock; reuse the chair's sizes and check the cart b
 | GBG-SP-DW-r5 | Steel dowel (optional) | size from the coupon | 1 per carrier | 4 | Steel | Bought | AGREED (coupon option) |
 | GBG-SP-HW-M5x12C | Tenon screw M5×12 countersunk + M5 nut | – | 1 + 1 | 2 + 2 | Steel, stock | – | AGREED |
 | GBG-SP-HW-M5x10B | Pad screw M5×10 button head (ISO 7380) + M5 nut | – | 1 + 1 | 2 + 2 | Steel, stock | – | AGREED |
-| GBG-SP-EP-r5 | High-Tg epoxy (Tg > 80 °C) for CF6 + CF2 | – | as needed | 1 pack | Epoxy | – | AGREED (material) / RECOMMENDED (code) |
+| GBG-SP-EP-r5 | RT-cure structural epoxy, Tg >= 70 °C: Loctite EA 9394 AERO (Tg 78 °C, 5 days at 25 °C), for the CF2 pins | – | as needed | 1 pack | Epoxy | – | AGREED (material) / RECOMMENDED (code) |
 | GBG-SP-GA-r5 (tool) | Rod cutting gauge v2 | – | – | 1 | PETG + 2 × M3×30 + nuts | Flat, no supports | AGREED |
 
 Sketches of every part, an exploded assembly with these numbers as balloons, the part-list table and an example child's set (2y P50, H2: short carriers A left + B right, LOW): [viewer/site/parts5.js](viewer/site/parts5.js) + [parts5.json](viewer/site/parts5.json) (test page `viewer/site/parts5_test.html`). Keep the JSON and this table in step.
@@ -329,7 +374,7 @@ Notes: a full tilt set is 6 depth pieces per depth length (2 × T0 + T8A + T8B +
 | Latch A/B/C loads and geometry (Round 5, in progress) | [viewer/review_r5/hookdrop/](viewer/review_r5/hookdrop/): `loads_out.txt`, `geometry_ABC.json`, `hookdrop_B_sketch.png`, `work_wing_slices.png` |
 | Button design (Round 5, in progress) | [viewer/review_r5/button_design/](viewer/review_r5/button_design/): `fig1_placements.png`, `fig2_favourite_spec.png`, `fig3_ABC_forms.png`, `fig4_block_above_arm.png` |
 | Lock research standard | `~/research/onshape/gobabygo/addons/laterals/lock_research.md` |
-| Ø6 audit | branch `rod6-clearance-audit`, worktree `/home/mikey/go-baby-go-core-rod6`, commit `bef5f12` |
+| Ø6 audit | branch `rod6-clearance-audit`, worktree `go-baby-go-core-rod6` (next to the core repo), commit `bef5f12` |
 | Rod cutting gauge | `models/seating/headrest/generator/rod_cutting_gauge.py` |
 
 ### Notes where files disagree or are stale

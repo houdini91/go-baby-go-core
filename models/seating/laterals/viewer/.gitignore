@@ -9,3 +9,25 @@ options/__pycache__/
 exhaust/*.stl
 exhaust/x_*.stl
 exhaust/xi_*.stl
+
+# --- r5c repo hygiene (2026-11-26) ---
+# Python / venv caches anywhere under viewer/
+*.pyc
+venv/
+.venv*/
+# Meshes are regenerable (Onshape export or the lane script that wrote them).
+# Curated, already-tracked viewer meshes (mock5b/, r5mesh/) stay tracked; the
+# release STLs live in ../stl/ and review_r5c/cad/stl/ (both ignored).
+*.stl
+!mock5b/*.stl
+!r5mesh/*.stl
+!r5mesh/work/*.stl
+*.3mf
+# Generated renders in the r5c lane folders. Evidence shots that ACCEPTANCE.md
+# or PROGRESS.md cite are already tracked; force-add new ones with `git add -f`.
+review_r5c/cad/l*/*.png
+review_r5c/cad/**/tmp/
+
+# --- r5c release (2026-12-01) ---
+# r5b strength cases (16 MB each), regenerable: `python3 cases.py` in review_r5/final/strength_work/.
+review_r5/final/strength_work/cases_*.pkl

@@ -1,0 +1,10 @@
+carrier | seated | min (pose) | push min | closes 12 | closes 5
+AR-L-L-HI-r5c  |  14.83 |  14.83 (0,0) |  41.94 | no | no
+AR-L-L-LO-r5c  |   9.10 |   9.10 (0,0) |  20.19 | YES | no
+AR-L-S-HI-r5c  |  14.93 |  14.93 (0,0) |  41.92 | no | no
+AR-L-S-LO-r5c  |  12.69 |  12.69 (0,0) |  41.59 | no | no
+AR-R-L-HI-r5c  |  14.81 |  14.81 (0,0) |  41.92 | no | no
+AR-R-L-LO-r5c  |   9.08 |   9.08 (0,0) |  20.07 | YES | no
+AR-R-S-HI-r5c  |  14.87 |  14.87 (0,0) |  41.92 | no | no
+AR-R-S-LO-r5c  |  12.72 |  12.72 (0,0) |  41.22 | no | no
+EXIT=0

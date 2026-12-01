@@ -1,0 +1,54 @@
+parts: {'car': 'GBG-SP-AR-L-L-LO-r5c carrier.stl', 'btn': 'GBG-SP-BT-r5c button.stl', 'bolt': 'GBG-SP-BL-r5c bolt.stl', 'tell': 'GBG-SP-TS-r5c tell strip (orange).stl', 'sb': 'GBG-SP-SP-r5c spring MW OD 6 x 0.35 x 45 (bolt, reference, bought).stl', 'sc': 'GBG-SP-SP-r5c spring MW OD 6 x 0.35 x 45 (button, reference, bought).stl'} CONTROLS: []
+1 |x| max (world): car 164.50, btn 164.50, bolt 156.14, tell 164.82, sb 153.54, sc 163.78; left wing 161.59  (target kit <= 165)
+2 static overlaps (mm3, latched): carxbtn 0.000, carxbolt 0.000, carxtell 0.000, carxsb 0.183, carxsc 0.066, btnxbolt 0.000, btnxtell 0.000, btnxsb 0.000, btnxsc 0.000, boltxtell 0.000, boltxsb 0.000, boltxsc 0.000, tellxsb 0.000, tellxsc 0.000, sbxsc 0.000 ; bolt x wing 0.000; carrier x wing 4.971
+3 press sweep u: btn x car / bolt x car / btn x bolt / bolt x wing / btn x tell (mm3)
+   u 0.00: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 0.99: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 1.98: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 2.97: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 3.96: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 4.94: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 5.93: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 6.92: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 7.91: 0.000 / 0.000 / 0.000 / 0.000 / 0.000
+   u 8.90: 0.287 / 0.000 / 0.000 / 0.000 / 0.000
+   bolt at REL 8.3: top d' 19.55 vs socket wall ~19.85 -> x wing 0.000; bolt at the stop over-travel 0.0: button skirt on the floor
+3b capture / tell: bolt retracted u -> button follow-down v (jaw) / tell rays seen (of 3 x 3 x 20 x 43 per pose)
+   u 0.00: v 0.00  tell rays 27
+   u 0.50: v 0.40  tell rays 33
+   u 1.00: v 0.90  tell rays 74
+   u 1.50: v 1.40  tell rays 78
+   u 2.00: v 1.90  tell rays 88
+   u 3.00: v 2.90  tell rays 129
+   u 8.30: v 0.00  tell rays 27
+   => button follows the bolt (v >= u - 0.3 from u 0.5): FAIL; tell hidden when latched (u 0): FAIL (27 rays)
+4 assembly sweep (button + bolt as a pair from +25 to latched): u: rest x car / snap-arm zone x car / bolt x car
+   u 25.00: 0.000 / 0.000 / 0.000
+   u 20.00: 0.000 / 0.000 / 0.000
+   u 15.00: 0.000 / 0.000 / 0.000
+   u 12.00: 0.000 / 0.000 / 0.000
+   u 10.00: 0.000 / 0.000 / 0.000
+   u  8.00: 0.000 / 1.716 / 0.000
+   u  6.00: 0.000 / 0.971 / 0.000
+   u  5.00: -0.000 / 0.971 / 0.000
+   u  4.00: 0.000 / 0.971 / 0.000
+   u  3.00: 0.000 / 0.971 / 0.000
+   u  2.00: 0.000 / 1.040 / 0.000
+   u  1.50: -0.000 / 1.670 / 0.000
+   u  1.00: 0.000 / 1.941 / 0.000
+   u  0.50: 0.000 / 1.327 / 0.000
+   u  0.25: 0.000 / 0.582 / 0.000
+   u  0.00: 0.000 / 0.000 / 0.000
+   => the pair past the ribs, the channel and the plug: worst overlap outside the snap arms 0.000 mm3 (PASS)
+4b pre-assembly: the bolt slides along z into the button's foot pocket: worst btn x bolt 0.000 mm3 (PASS); held in z in the carrier by the channel (z clearance 0.15 vs pocket length 27)
+5 pressed (button + bolt at the stop): open regions > 5 deep: per region the max inscribed diameter, and in the slot zone (t' > -14)
+   region 1: t' -29.0..-4.2 z 229.5..257.7  max inscribed 15.00  (in the slot zone 5.24)
+   region 2: t' -28.8..-28.0 z 228.2..229.4  max inscribed 0.50  (in the slot zone 0.00)
+   => slots when pressed: max inscribed diameter in the slot zone 5.24 at t' -4.25 z 244.00 (target < 5): FAIL; the cap hole itself (t' < -14) is the 14 x 27 hole, > 12 = no finger trap
+6 well floor skin (child face -> first inner face, under the skirt): min 1.27 (target >= 1.2), n 1164
+   D3b: new left wing child-side vertices (d' < 2) vs the old export: max deviation 0.0571 mm over 397 vertices (target 0)
+7 kit-off: bolt pocket depth from the wall 8.39 (< 10 = no finger trap), opening t' -2.25..9.25 x z 230.25..258.00
+8 print btn z up: sloped overhang 45-80 deg 12.9 mm2; flat down-faces: 1 bridges <= 11 supported both ends (largest span 3.0); UNSUPPORTED / > 11: 6 [(np.float64(85.0), np.float64(11.0), np.float64(0.8), 0), (np.float64(61.4), np.float64(6.3), np.float64(23.4), 0), (np.float64(61.4), np.float64(6.3), np.float64(12.2), 0), (np.float64(61.4), np.float64(6.3), np.float64(1.1), 0), (np.float64(32.4), np.float64(3.6), np.float64(2.6), 1), (np.float64(13.6), np.float64(3.0), np.float64(0.8), 0)] -> CHECK
+8 print bolt z up: sloped overhang 45-80 deg 4.5 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+8 print tell d face down: sloped overhang 45-80 deg 0.0 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+EXIT=0

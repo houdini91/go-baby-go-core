@@ -1,0 +1,18 @@
+lift 3.28 along world z: seated lifted catch x wing 0.0000 mm3; unlifted catch x wing 0.0000
+WORST lifted catch x wing over the withdrawal: 15.8663 mm3 at (phi, sh) (-8.75, 0.0); carrier x wing 0.0285 at (0.0, 0.0)
+lift 3.36 along world z: seated lifted catch x wing 0.0000 mm3; unlifted catch x wing 0.0000
+WORST lifted catch x wing over the withdrawal: 13.9334 mm3 at (phi, sh) (-8.75, 0.0); carrier x wing 0.0285 at (0.0, 0.0)
+main flanks     child (-d) : area    72 mm2, median 45.97, p5 39.07, area < 45.0: 15.3
+main flanks     parent (+d): area    82 mm2, median 45.95, p5 41.80, area < 45.0: 8.1
+all flank-like  child (-d) : area   154 mm2, median 46.07, p5 38.11, area < 45.0: 45.3
+all flank-like  parent (+d): area   164 mm2, median 46.23, p5 40.03, area < 45.0: 41.8
+  < 45 in front ramp (t' < -5)        :   15.7 mm2, min 34.4
+  < 45 in rear wedge taper (t' > 3)   :   53.4 mm2, min 37.7
+  < 45 in ridge blend (z > 302)       :   12.8 mm2, min 38.7
+  < 45 in other                       :    5.3 mm2, min 42.1
+lift 0.0 along world z: seated lifted catch x wing 0.0000 mm3; unlifted catch x wing 0.0000
+WORST lifted catch x wing over the withdrawal: 209.8958 mm3 at (phi, sh) (-8.75, 0.0); carrier x wing 0.0285 at (0.0, 0.0)
+lift 5.0 along world z: seated lifted catch x wing 0.0718 mm3; unlifted catch x wing 0.0000
+WORST lifted catch x wing over the withdrawal: 0.0718 mm3 at (phi, sh) (0.0, 0.0); carrier x wing 0.0285 at (0.0, 0.0)
+lift 6.0 along world z: seated lifted catch x wing 0.0000 mm3; unlifted catch x wing 0.0000
+WORST lifted catch x wing over the withdrawal: 0.0000 mm3 at (phi, sh) None; carrier x wing 0.0285 at (0.0, 0.0)

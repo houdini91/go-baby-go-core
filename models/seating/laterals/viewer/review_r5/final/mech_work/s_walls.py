@@ -1,7 +1,7 @@
 # Mechanical review r5: walls around the FS slot/groove and the nose extents, on the ORIGINAL wing section (S frame).
 # The FS fills the band with the z-240 / z-215.2 sections (lean prisms), so the z-240 section ∪ W1 is the wing at the notch.
 import sys, json, numpy as np
-sys.path.insert(0, '/home/mikey/go-baby-go-core/models/seating/laterals/viewer/r5mesh')
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'r5mesh'))
 import manifold3d as mf
 from frame import M_W2F
 from wingfix import repaired_wing

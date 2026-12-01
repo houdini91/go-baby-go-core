@@ -1,0 +1,14 @@
+(a) kit drop-in along +t' (button + bolt NOT pressed (CTL) while out)
+   dt  70.0: rigid x wing    0.000  button+bolt x wing    0.000
+   dt  40.0: rigid x wing    0.000  button+bolt x wing    0.000
+   dt  20.0: rigid x wing    0.000  button+bolt x wing  224.391
+   dt  12.0: rigid x wing    0.000  button+bolt x wing 1450.490
+   dt   8.0: rigid x wing    0.000  button+bolt x wing 1319.677
+   dt   6.0: rigid x wing    0.001  button+bolt x wing 1061.924
+   dt   4.0: rigid x wing    0.009  button+bolt x wing  739.085
+   dt   2.0: rigid x wing    0.017  button+bolt x wing  347.880
+   dt   1.0: rigid x wing    0.017  button+bolt x wing  139.283
+   dt   0.5: rigid x wing    0.016  button+bolt x wing   45.834
+   dt   0.0: rigid x wing    0.024  button+bolt x wing    0.000
+   => worst 1450.490 mm3
+EXIT=0

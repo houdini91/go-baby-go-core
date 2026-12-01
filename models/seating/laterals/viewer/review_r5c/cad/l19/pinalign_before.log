@@ -1,0 +1,45 @@
+== L z 222   land s 6.85 (nominal wall-normal axis from the wall point), land s spread 0.001
+  wing bore      n   29 rms 0.013  r@face 2.74 k 0.00  axis angle to bore 0.00 deg (to nominal 0.33)  offset at face 0.000 mm  [d 0.00 t 0.00 z 0.00]
+  wing csk       n   32 rms 0.000  r@face 5.20 k 1.00  axis angle to bore 0.33 deg (to nominal 0.00)  offset at face 0.022 mm  [d 0.00 t 0.00 z 0.02]
+  wing flare     n   59 rms 0.043  r@face 5.60 k 1.06  axis angle to bore 1.16 deg (to nominal 1.18)  offset at face 0.092 mm  [d 0.00 t 0.09 z 0.02]
+  land normal    angle to bore 0.33 deg, to nominal 0.12
+  carrier hole   n   36 rms 0.000  r@face 2.75 k 0.00  axis angle to bore 0.33 deg (to nominal 0.00)  offset at face 0.022 mm  [d 0.00 t 0.00 z 0.02]
+  screw shank    n   32 rms 0.000  r@face 2.50 k 0.00  axis angle to bore 0.33 deg (to nominal 0.00)  offset at face 0.021 mm  [d 0.00 t 0.00 z 0.02]
+  nut bore       n   32 rms 0.000  r@face 2.50 k 0.00  axis angle to bore 0.32 deg (to nominal 0.00)  offset at face 0.020 mm  [d 0.00 t 0.00 z 0.02]
+  cap stem       n   54 rms 0.083  r@face 2.63 k 0.00  axis angle to bore 0.94 deg (to nominal 0.80)  offset at face 0.116 mm  [d 0.00 t 0.11 z 0.02]
+  screw head     n   32 rms 0.000  r@face 5.00 k 0.93  axis angle to bore 0.33 deg (to nominal 0.01)  offset at face 0.021 mm  [d 0.00 t 0.00 z 0.02]
+  cap cone       n   34 rms 0.000  r@face 5.20 k 1.00  axis angle to bore 0.33 deg (to nominal 0.00)  offset at face 0.022 mm  [d -0.00 t 0.00 z 0.02]
+== L z 266   land s 6.72 (nominal wall-normal axis from the wall point), land s spread 0.001
+  wing bore      n   29 rms 0.014  r@face 2.74 k 0.00  axis angle to bore 0.00 deg (to nominal 0.37)  offset at face 0.000 mm  [d 0.00 t 0.00 z 0.00]
+  wing csk       n   32 rms 0.000  r@face 5.20 k 1.00  axis angle to bore 0.37 deg (to nominal 0.00)  offset at face 0.025 mm  [d -0.00 t -0.00 z 0.03]
+  wing flare     n   59 rms 0.042  r@face 5.61 k 1.04  axis angle to bore 0.51 deg (to nominal 0.17)  offset at face 0.055 mm  [d 0.00 t -0.05 z 0.01]
+  land normal    angle to bore 0.39 deg, to nominal 0.18
+  carrier hole   n   36 rms 0.000  r@face 2.75 k 0.00  axis angle to bore 0.37 deg (to nominal 0.00)  offset at face 0.025 mm  [d 0.00 t -0.00 z 0.02]
+  screw shank    n   32 rms 0.000  r@face 2.50 k 0.00  axis angle to bore 0.38 deg (to nominal 0.00)  offset at face 0.025 mm  [d 0.00 t -0.00 z 0.02]
+  nut bore       n   32 rms 0.000  r@face 2.50 k 0.00  axis angle to bore 0.37 deg (to nominal 0.01)  offset at face 0.024 mm  [d 0.00 t -0.00 z 0.02]
+  cap stem       n   54 rms 0.083  r@face 2.63 k 0.00  axis angle to bore 0.89 deg (to nominal 0.80)  offset at face 0.114 mm  [d 0.00 t 0.11 z 0.02]
+  screw head     n   32 rms 0.000  r@face 5.00 k 0.93  axis angle to bore 0.38 deg (to nominal 0.00)  offset at face 0.025 mm  [d 0.00 t -0.00 z 0.02]
+  cap cone       n   34 rms 0.000  r@face 5.20 k 1.00  axis angle to bore 0.37 deg (to nominal 0.00)  offset at face 0.025 mm  [d 0.00 t -0.00 z 0.03]
+== R z 222   land s 6.85 (nominal wall-normal axis from the wall point), land s spread 0.001
+  wing bore      n   29 rms 0.013  r@face 2.74 k 0.00  axis angle to bore 0.00 deg (to nominal 0.34)  offset at face 0.000 mm  [d 0.00 t 0.00 z 0.00]
+  wing csk       n   35 rms 0.014  r@face 5.22 k 1.01  axis angle to bore 0.35 deg (to nominal 0.42)  offset at face 0.026 mm  [d 0.00 t -0.00 z 0.03]
+  wing flare     n   58 rms 0.042  r@face 5.59 k 1.06  axis angle to bore 1.44 deg (to nominal 1.33)  offset at face 0.112 mm  [d 0.00 t 0.11 z 0.03]
+  land normal    angle to bore 0.30 deg, to nominal 0.11
+  carrier hole   n   36 rms 0.000  r@face 2.75 k 0.00  axis angle to bore 0.34 deg (to nominal 0.00)  offset at face 0.022 mm  [d 0.00 t -0.00 z 0.02]
+  screw shank    n   32 rms 0.000  r@face 2.50 k 0.00  axis angle to bore 0.33 deg (to nominal 0.00)  offset at face 0.021 mm  [d 0.00 t -0.00 z 0.02]
+  nut bore       n   32 rms 0.000  r@face 2.50 k 0.00  axis angle to bore 0.33 deg (to nominal 0.00)  offset at face 0.020 mm  [d 0.00 t -0.00 z 0.02]
+  cap stem       --
+  screw head     n   32 rms 0.000  r@face 5.00 k 0.93  axis angle to bore 0.34 deg (to nominal 0.01)  offset at face 0.021 mm  [d 0.00 t -0.00 z 0.02]
+  cap cone       --
+== R z 266   land s 6.72 (nominal wall-normal axis from the wall point), land s spread 0.014
+  wing bore      n   29 rms 0.014  r@face 2.74 k 0.00  axis angle to bore 0.00 deg (to nominal 0.38)  offset at face 0.000 mm  [d 0.00 t 0.00 z 0.00]
+  wing csk       n   35 rms 0.014  r@face 5.22 k 1.01  axis angle to bore 0.25 deg (to nominal 0.40)  offset at face 0.030 mm  [d 0.00 t 0.00 z 0.03]
+  wing flare     n   58 rms 0.037  r@face 5.60 k 1.05  axis angle to bore 0.90 deg (to nominal 0.80)  offset at face 0.059 mm  [d 0.00 t 0.05 z 0.03]
+  land normal    angle to bore 0.37 deg, to nominal 0.12
+  carrier hole   n   36 rms 0.000  r@face 2.75 k 0.00  axis angle to bore 0.37 deg (to nominal 0.00)  offset at face 0.025 mm  [d 0.00 t -0.00 z 0.02]
+  screw shank    n   32 rms 0.000  r@face 2.50 k 0.00  axis angle to bore 0.38 deg (to nominal 0.00)  offset at face 0.025 mm  [d 0.00 t -0.00 z 0.03]
+  nut bore       n   32 rms 0.000  r@face 2.50 k 0.00  axis angle to bore 0.37 deg (to nominal 0.01)  offset at face 0.024 mm  [d -0.00 t -0.00 z 0.02]
+  cap stem       --
+  screw head     n   32 rms 0.000  r@face 5.00 k 0.93  axis angle to bore 0.38 deg (to nominal 0.00)  offset at face 0.025 mm  [d -0.00 t -0.00 z 0.03]
+  cap cone       --
+MAX offset 0.116 mm, MAX angle 1.44 deg

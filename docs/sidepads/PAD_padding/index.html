@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GbG side pads r5c: the padding: foam, cover, templates (review)</title><style>
+:root{--ink:#1d232b;--mute:#5b6570;--line:#dfe3e8;--acc:#2f6fb5;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e7ebef;--mute:#a3adb8;--line:#38404a;--acc:#7fb0ea;--bg:#15191e}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:34px 0 8px;border-top:1px solid var(--line);padding-top:18px}
+.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+figure img{width:100%;display:block}figcaption{padding:8px 12px;font-size:14px;color:#3d4650;background:#f6f8fa}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.q{border-left:4px solid var(--acc);padding:8px 14px;margin:10px 0}
+.rec{display:inline-block;font-size:13px;padding:1px 9px;border-radius:9px;background:#e3f4e8;color:#1f6b3a;margin-left:6px}
+.warn{border-left:4px solid #c0392b;padding:8px 14px;margin:10px 0}</style></head><body><main>
+<h1>The side-pad padding: what foam, what cover, how to cut, glue and fit it</h1>
+<p class="sub">For the r5c side-pad kit (2 pads: one per side). Your question was: "What about the other material for the padding itself? Is the fabric
+enough? How do we fill it in, cut it and shape it?" This page answers it. No sewing anywhere: printed templates, contact cement and the printed clip ring.
+Every size below comes from the pad shell's CAD (<code>featurescript/gbg_sidepad_r5c.fs</code>) through the generator
+<code>models/seating/laterals/generator/sidepad_PAD_templates.py</code>, and was cross-checked against the lane 61 pad-shell export.</p>
+<div class="warn"><b>Update 2026-12-01 (lead decisions; these win where the text below differs):</b> firm EVA (about Shore A 50) at the back and
+soft EVA (Shore A 25&ndash;35, formamide-free / EN71) at the front, <b>stacked with no glue</b>; only the soft layer is bevelled. Cover: 3 mm neoprene (black: the final shopping list; grey was the first pick),
+darts glued <b>edge to edge</b> with a polychloroprene contact cement (Pattex Classic / UHU Kontakt; Aquaseal NEO also works), the last 5 mm of each dart left open (it sits in the groove).
+<b>Lead decision (lane 62): the cover's edge is glued to the clip ring</b> with neoprene contact cement, so cover + ring are one washable unit
+and a toddler can't pinch the cover out of the groove. Hand-wash the unit at 30&nbsp;&deg;C; the PETG ring is fine at that temperature. Removal needs a small flat screwdriver in the ring's notch (twist,
+lift, run it round): a toddler can't pry the flush ring off. Ring/groove CAD change (r5c-pad FS): the cover is squeezed 3&nbsp;&rarr;&nbsp;2.4 mm
+all round (the corners were 2.85, almost no grip); barb 0.6 with a 45&deg; lead-in. Air a new cover for several days. Keep pads off the dashboard and
+rear shelf: PETG softens at about 70&nbsp;&deg;C.</div>
+
+<div class="q"><b>Recommendation, in one line:</b> a 20 mm two-layer foam (10 mm firm EVA against the shell, 10 mm <b>soft</b> foam toward the child, the
+soft layer's edge bevelled 45°), inside a 3 mm neoprene cover cut from one flat pattern, its 8 corner darts glued shut, its edge tucked into the
+shell's groove and locked by the clip ring. <span class="rec">recommended</span></div>
+
+<h2>1. The foam</h2>
+<p><b>Is 2 × 10 mm high-density EVA right?</b> It works, but it is firmer than it should be against a 2–5-year-old's ribs. 85 kg/m³ cosplay EVA feels like
+a yoga block. Commercial lateral pads (Spex, JAY, NXT) all put a firm base under a softer top layer (see
+<code>addons/laterals/padding_research.md</code>). So:</p>
+<table>
+<tr><th>Layer</th><th>Material</th><th>Why</th></tr>
+<tr><td>1: against the shell</td><td><b>10 mm high-density EVA</b>, the same sheet as the headrest (already in the cart)</td><td>Holds the shape, spreads the load to the shell, closed-cell.</td></tr>
+<tr><td>2: toward the child</td><td><b>10 mm soft closed-cell foam</b>: an EVA play / puzzle mat (lower density) is the easy pick, often already at home; or 10 mm XPE</td><td>Takes the edge off the firm layer. Closed-cell, so it doesn't soak up drool or a spill.</td></tr>
+</table>
+<p>If no soft foam is to hand, 2 × HD EVA is the fallback: it fits the same templates and is just firmer. A 12 mm mat also works: print the
+<b>22 mm</b> cover page (page 3 of the PDF) instead of page 2. Before you make both pads, press each stack with your thumb, and if you can, ask the child's
+therapist which one they prefer.</p>
+
+<p><b>Shape.</b> Both layers use one outline: the shell outline, 0.5 mm in (81.9 × 79.0 mm, flattened from the shell's curve). Only the soft layer's
+child-side edge gets a <b>45° bevel with 5 mm legs</b>. That bevel sits inside the cover's rounded rim with 0.2 mm to spare (checked in the generator), so the
+cover's R10 edge stays round and full. The firm layer keeps a square edge. The bevel is cut with a <b>printed bevel guide</b>
+(<code>foam_bevel_guide.stl</code>): lay it on the soft layer, hold the blade flat on its 45° slope and run it round. It follows the curved outline
+exactly. Heat-forming isn't needed: 10 mm EVA bends cold into the shell's gentle curve (the front end curls in by 7.2 mm). If the bevel's two
+corners feel sharp, one light pass of the heat gun along it rounds them, as on the headrest.</p>
+
+<p><b>The layers are not glued.</b> Lay the firm layer on the shell and the soft layer on it; the cover holds the stack. No solvent in the foam,
+nothing to cure, and each layer can be replaced on its own.</p>
+
+<p><b>How the foam stays put.</b> It is <b>not</b> glued to the shell. The pad screw (M5 countersunk) sits under the foam, so the foam must lift out
+for service. The cover holds it: the foam fills the shell outline to 0.5 mm, and the cover is locked all round in the groove, so it can't slide.
+The foam is fully enclosed, so a child can't pick at it. No hook-and-loop dots: the earlier research ruled them out on the laterals as a choking
+part if one peels off.</p>
+
+<figure class="wide"><img src="img/section.png" alt="section"><figcaption>The section across the pad's edge, from the real CAD numbers: shell,
+groove and undercut, clip ring with its barb, the two foam layers with the bevel, and the cover's path into the groove.</figcaption></figure>
+
+<h2>2. The cover</h2>
+<p><b>One flat pattern, 148.7 × 145.8 mm.</b> The flat face is the shell outline, 7.5 mm in. From there the wrap allowance runs <b>40.4 mm</b> (measured on
+the neoprene's mid-thickness): 13.4 mm round the foam's rounded edge, 16 mm down the side, round the shell's R1.5 back rim, 3.2 mm along the back
+face to the groove, and <b>2.0 mm down into the groove</b>. It stops 0.5 mm above the groove floor so it can't bunch under the ring. The ring then
+squeezes the 3 mm neoprene to 2.4 mm against the groove's outer wall.</p>
+<p><b>Darts, glued, no sewing.</b> Wrapping a flat sheet round a rounded pad leaves too much material at the corners: 236 mm too much at the groove
+line, nearly half. That can't be gathered, because the groove takes only one layer. So the pattern has <b>8 V darts</b>, 2 per corner, placed at equal
+turning of the outline. Each one is 0 wide at the face edge, 16 mm wide at the shell's back edge and 29.5 mm wide at the cover's edge. Once all 8 are
+closed, the edge length equals the groove line exactly (255.9 mm). Each dart is <b>glued shut edge to edge</b> with the same contact cement. This is the
+wetsuit method: cement on both cut faces, let it go tacky, pinch them together. The cover becomes a shallow cap that slips on and off. Darts left
+unglued would gape down the pad's sides.</p>
+<p><b>Which side out.</b> The neoprene in the list is fabric-laminated on one side. Put the <b>fabric side out</b>, toward the child: it is soft,
+resists wear and doesn't grab skin. The rubber side goes in, where it grips the foam. Trace the pattern on the rubber side, so the pen marks don't
+show.</p>
+<div class="grid">
+<figure><img src="img/templates.png" alt="templates"><figcaption>The foam outline (red = bevel line) and the cover pattern (blue dashed =
+face edge, red dots = dart tips).</figcaption></figure>
+<figure><img src="img/page2_cover20.png" alt="cover page"><figcaption>PDF page 2: the cover pattern at 1:1, with a 100 mm check bar.</figcaption></figure>
+</div>
+
+<p><b>Is 3 mm neoprene enough on its own?</b> Yes, as a cover over 20 mm of foam. It needs no liner, adds a little softness of its own, is
+closed-cell (spills don't soak in) and hand-washes. It has three limits:</p>
+<ul>
+<li><b>Breathability:</b> neoprene doesn't breathe, and neither does EVA. The pad touches the child's flank through clothing, so this is mostly
+OK. For a sweaty child in summer, keep a <b>spare cover set</b> to swap in, and wash often. Perforated "airprene" neoprene would breathe better, but it
+is a later upgrade, not needed now.</li>
+<li><b>Cleaning:</b> wipe in place with a damp cloth. For a full wash, take the ring + cover unit off (they are glued together), hand-wash it at 30 °C with mild soap, squeeze it in a towel,
+and dry it flat in the shade. No dryer, no heater and no sun: the glued darts and the neoprene don't like heat.</li>
+<li><b>Hot car:</b> black neoprene in a parked car in the sun gets hot to the touch (well over 60 °C is plausible: ESTIMATE, not measured). EVA
+starts to soften around 60–70 °C, contact cement around 70–90 °C and the PETG shell around 80 °C. So: <b>choose a light grey neoprene if the
+listing offers one</b>, cover the car or the seat in the sun, and touch-test the pads before you seat the child. The kit's existing heat
+deviation (D-sp-001, 60 °C) applies here too.</li>
+</ul>
+<p>Some people get a skin rash from neoprene (from rubber accelerators). If the skin goes red where the pad touches, switch the cover to 4-way stretch
+PU leatherette cut to the same pattern.</p>
+
+<h2>3. Templates (print at 100 % / actual size)</h2>
+<table>
+<tr><th>File (models/seating/laterals/padding/)</th><th>What</th><th>Use</th></tr>
+<tr><td><code>sidepad_padding_A4.pdf</code></td><td>A4 portrait, 1:1, a 100 mm check bar on every page. p1: foam (outline, bevel line, top/bottom notches, FRONT, pad-screw mark).
+p2: cover, 20 mm stack. p3: cover, 22 mm stack (12 mm soft layer)</td><td>Measure the 100 mm bar first. Cut out the paper and trace round it.</td></tr>
+<tr><td><code>foam_template_part_2mm.stl</code></td><td>81.9 × 79.0 × 2 plate, FRONT notch, centre notches, Ø4 pen hole at the pad screw</td><td>Trace the foam (both layers). PETG, flat, no supports (6.6 cm³).</td></tr>
+<tr><td><code>foam_bevel_guide.stl</code></td><td>71.9 × 69.0 × 8 ring, outer face at 45°, bottom edge = the bevel line</td><td>Bevel the soft layer. Print bottom down, no supports (20.3 cm³).</td></tr>
+<tr><td><code>cover_template_part_2mm.stl</code></td><td>148.7 × 145.8 × 2 plate with the 8 darts as notches, Ø3 holes at the dart tips</td><td>Optional (27.3 cm³): worth it if you make spare covers.</td></tr>
+<tr><td><code>padding_numbers.json</code></td><td>Every number on this page, plus the cross-check against the CAD export</td><td>Rerun the generator after any change to the shell.</td></tr>
+</table>
+<p>The pad is symmetric top to bottom, so one set of templates serves both pads. Write FRONT on each piece; that end goes to the shell's front, the
+end that curls in toward the chest.</p>
+
+<h2>4. Step by step</h2>
+<figure class="wide"><img src="img/steps.png" alt="steps"><figcaption>All sketches are drawn from the same real section.</figcaption></figure>
+<ol>
+<li><b>Cut the foam.</b> Trace the foam template on 1 piece of firm EVA and 1 piece of soft EVA per pad, with a silver pen, and mark FRONT. Cut with a fresh
+snap-off blade held upright, in 2–3 light passes.</li>
+<li><b>Bevel the soft layer.</b> Lay the bevel guide on the soft piece, its outline on the traced red line (the guide's bottom edge sits 5 mm in from
+the edge). Extend the blade about 15 mm and lay it flat on the guide's slope. Pull it round in one steady pass. Optional: a quick, light heat-gun pass.</li>
+<li><b>Stack (no glue).</b> Firm layer on the shell (FRONT to the front), soft layer on top, bevel up. Nothing is glued.</li>
+<li><b>Cut the cover.</b> Trace page 2 on the neoprene's rubber side. Cut the outline and the 8 darts with sharp scissors. Glue each dart shut with contact cement
+(Pattex Classic / UHU Kontakt, or Aquaseal NEO): 2 thin coats on both cut faces, wait until tacky, then pinch them <b>edge to edge, never overlapped</b>, from the tip out
+to the small step in the dart's edge. The last 5 mm stays open (it goes into the groove, under the ring). Let the cover cure.</li>
+<li><b>Wrap.</b> Put the cover face-down on the table, fabric side down. Put the foam in it, bevel down, centred in the blue face line. Then put the
+shell on top, child side down. Pull each side up and over the shell's back edge, and tuck the edge into the groove all round. Work opposite sides in
+turn, as when stretching a canvas.</li>
+<li><b>Clip.</b> Press the clip ring into the groove over the cover, starting at a straight side, until the barb clicks all round. Check the face: it should be
+smooth, with the dart seams sitting on the rounded corners.</li>
+<li><b>Glue the cover to the ring</b> (once per cover, outdoors). Mark the ring's edge line on the cover's back, take ring and cover out together,
+put 2 thin coats of the contact cement on the ring's face that touches the cover and on the matching band of the cover. Keep it off the barb, its
+lead-in and the 2 notches. When tacky, lay the cover onto the ring (it grabs at once). Cure 24 h, then press the unit back in until it clicks all round.</li>
+<li><b>Remove to wash.</b> Put the tip of a small flat screwdriver in the ring's notch (top or bottom centre, on the back) and twist a quarter
+turn: the ring moves out and the barb unhooks. Lift there and run the blade round. The ring + cover unit comes off in one piece: hand-wash it at
+30 &deg;C with mild soap (the PETG ring is fine; no machine, no hot water) and dry it flat in the shade. The pad screw is now reachable under the foam.</li>
+</ol>
+<div class="warn"><b>Before the child uses a new pad:</b> let the cement cure and air the cover for several days (72 h minimum), until the smell is gone. Do the gluing outdoors
+or by an open window.</div>
+
+<h2>5. Materials</h2>
+<table>
+<tr><th>Item</th><th>Per pad</th><th>Per kit (2 pads)</th><th>Cut size and waste</th><th>Status</th></tr>
+<tr><td>10 mm firm EVA, about Shore A 50 (layer 1)</td><td>1 piece</td><td>2 (+1 practice)</td><td>85 × 82 blank, 60 cm² used (about 14 % off-cut). Many per 35 × 50 sheet</td><td>In the cart (headrest sheet)</td></tr>
+<tr><td>10 mm soft EVA, Shore A 25&ndash;35, formamide-free / EN71 (layer 2)</td><td>1 piece</td><td>2 (+1 practice)</td><td>85 × 82 blank. One puzzle-mat tile is plenty</td><td><b>BUY</b> (a home mat only if labelled formamide-free)</td></tr>
+<tr><td>3 mm neoprene, fabric one side</td><td>1 cover</td><td>2, +2 for a spare set</td><td>150 × 147 blank, 155 cm² used (about 29 % off-cut: the darts). One <b>30 × 45 cm</b> sheet takes 4 covers plus test strips. <b>15 × 45 is too narrow</b> (the pattern is 146 mm)</td><td>On the list (30 × 45): keep that variant</td></tr>
+<tr><td>Contact cement, polychloroprene: Pattex Classic / UHU Kontakt (or Aquaseal NEO) (darts + cover-to-ring band)</td><td>about 4 ml</td><td>about 8 ml</td><td>one small tube does several kits</td><td><b>BUY</b> locally unless in stock</td></tr>
+<tr><td>PETG for the 3 templates</td><td>-</td><td>about 70 g (once)</td><td></td><td>stock</td></tr>
+<tr><td>Snap-off knife + blades, sharp scissors, silver pen, small flat screwdriver (ring removal)</td><td colspan="3"></td><td>stock / headrest list</td></tr>
+</table>
+
+<h2>6. What this does NOT change, and what is open</h2>
+<ul>
+<li>CAD change (r5c-pad FS, hidden on the back, look unchanged): true-offset groove/ring bands, barb 0.6 with a 45&deg; lead-in, undercut to 8.4,
+2 tool notches in the ring. See <code>padding/HANDOFF_ring_fit.md</code>.</li>
+<li><b>Open (owner):</b> the soft top layer (recommended), against 2 × HD EVA.</li>
+<li><b>Done (CAD):</b> the tool notch is in the ring (top and bottom centre), not in the shell. <b>Decided (lead, lane 62):</b> a toddler pinching the cover's edge could
+pull a loose cover out of the groove at roughly 3&ndash;16 N (ESTIMATE), so the cover's tail is <b>glued to the ring</b>: it now holds as long as the
+ring (&ge; 40 N, ESTIMATE) and the ring goes in the (30 &deg;C hand) wash with the cover.</li>
+<li><b>Untested:</b> the dart pattern is computed, not yet tried on neoprene. Cut one cover from the spare and fit it before cutting the rest. If the edge
+is short of the groove, re-run with a bigger wrap. If it bunches, trim 1 mm.</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,40 @@
+2026-12-01T09:06:32+02:00 l56 start: base 8f9db29 (laterals-r5c-x); plan option C (fresh branch from Main V16, steps 0-3). Governor STOP until 07:16:54 UTC (l55 503): waiting, 0 REST. MCP budget 0 (no get_api_usage call). REST cap 45.
+- r5c-x tab clean-up reference (UI look, 0 REST; shots/r5cx_tab_cleanup_reference.png): folders Chair / Headrest / Pommel / Side pads.
+  Chair: 'Chair – Part Studio' (PS1), 'Chair – Assembly'; Headrest: 'Headrest – Feature Studio v1.2', 'Headrest – Part Studio v1.2', 'Headrest – All parts';
+  Pommel: 'Pommel – Feature Studio v0.7.3'. Left behind (r5c-x only): SCRATCH lane39 PS/FS, Chair – Assembly (kit off), every Side pads tab.
+- wing_equiv.py (local, 0 REST): NEG control = plain Main V16 wings (chair_mesh/chair_*_wing.stl) vs stl_l53: FAIL as required
+  (L dvol 5.59 % p99.9 12.80 max 13.12 mm; R dvol 5.83 % p99.9 12.81 max 13.11 mm). Instrument sees the socket. (json dump bug fixed after this run; rerun for the record at step 3)
+- Step 0 baseline (UI, 0 REST): V16 2dca4850 view: PS1 Features (232) with errors, Parts (9) = 7 chair + support_left/right_wing; tab regen 19.19 s;
+  tabs: Part Studio 1, Assembly 1, GbG Pommel Mount (FS), GbG Headrest v1.0 (FS), Headrest v1.0 (PS), Headrest review gallery (PS). shots/main_v16_ps1_baseline.jpg
+- Main edits after V16: NONE. History: V16 2dca4850 (1:23 PM Nov 17) then two more versions with the same name, 97c1bff9 (1:29) and 1c19decb (1:33), each '0 changes';
+  Main workspace '0 changes'. shots/main_history_0changes_after_v16.png. Note: "V16" name is ambiguous in Onshape (3 versions); branch is made from 2dca4850 (= NOTES V16, = sidepads-v1 base).
+- Onshape version dialog note: "Merging feature changes is only supported for Part Studio and Assembly tabs".
+- 2026-12-01T09:39:37+02:00 Step 1 DONE (UI, 0 REST): branch 'sidepads-r5c-main' from V16 2dca4850 -> workspace 172aae6225c9c035b9333e12 (opened on PS1 1c89007a). Rollback: delete the workspace.
+- Step 0 merge-granularity probe (UI, 0 REST; throwaway doc 'TEMP merge probe (delete me)' d62566c0b027c9696340583b):
+  V1 (PS1+PS2 empty) -> branch b: #b1 in PS1, #b2 in PS2; Main: #m1 in PS1. Merge b -> Main dialog (shots/merge_probe_dialog.jpg):
+  overall strategy Keep Main / Merge changes / Replace with b, PLUS a per-tab strategy row for every changed tab
+  (both-edited tab: 'Merge changes from both' / Keep / Replace; branch-only tab: 'Replace with b' / 'Keep Main'); unchanged tabs listed apart.
+  Ran it with PS1 = merge from both, PS2 = Keep Main: result PS1 has #m1 AND #b1 (feature-level merge, both kept); PS2 has 4 features (b2 NOT carried).
+  ANSWER: per-tab selection YES (a tab can be excluded with Keep Main); same-tab = feature-level merge of both sides, not whole-element source-wins.
+  Onshape note: feature merging only for Part Studio and Assembly tabs (Feature Studios: keep/replace only, presumably).
+- Throwaway doc d62566c0 sent to Trash (Onshape auto-deletes after 30 days; GbG_chair_forth untouched).
+- Branch tab clean-up (UI only, rename + folders, no geometry): Part Studio 1 -> 'Chair – Part Studio', Assembly 1 -> 'Chair – Assembly',
+  GbG Pommel Mount -> 'Pommel – Feature Studio v0.7.3', GbG Headrest v1.0 -> 'Headrest – Feature Studio v1.2', Headrest v1.0 -> 'Headrest – Part Studio v1.2',
+  Headrest review gallery -> 'Headrest – All parts' (by elimination: the only other headrest PS). Folders Chair / Headrest / Pommel / Side pads, tabs filed.
+  Folder order in the list is Side pads, Pommel, Headrest, Chair (cosmetic; r5c-x has the reverse).
+- Step 2/3 tabs (UI, 0 REST), all in folder 'Side pads': 'Side pads – FS wing r5c' FS e 51fad201cb4e5ef06cc9bd01; 'Side pads – FS kit r5c' FS e 357b5d0cf384fb43ba0ff4ac;
+  'Side pads – Wing r5c' PS e eebd18e023b16dae39e5636d.
+- Step 3 std Derived in the UI WORKS on this healthy workspace (r5c-x picker hung): Derived 1 = whole 'Part Studio 1' at VERSION V16 2dca4850 (picked in the
+  version graph, so it is pinned by Onshape itself, no FS import tail needed). Built in < 10 s: Parts (9) = 7 chair + 2 wing supports. (regen lock taken/released by CLI)
+  => FS-wing = plain gbg_sidepad_r5c.fs (no import tail; the draft gbgChairImportV16 tail was deleted unused). Specs expected 2 for FS-wing.
+- FS-wing push (fs56w.fs = gbg_sidepad_r5c.fs sha f7acf852, gate: mcp record with l53 t_col.fs bundle, noted): HTTP 200, FS-wing mv 20199e7338e1a2d1beaaa523, featurespecs 2 (wing X + kit), 3 REST.
+- 2026-12-01T10:17:42+02:00 Wing X added in the UI to 'Side pads – Wing r5c' (all defaults: dropSupports, FULL, rCross, rLip, w2fill on; d3b/d5 off) at 08:17:30 UTC, regen lock held (CLI); 0-REST DOM watcher timing the regen.
+- 08:27:49 UI: 'Onshape encountered a problem with your last operation' (support code 5518b1364be511e8bdf90e23) ~10 min after accepting Wing X; Features (6) = the feature was inserted, still 'Preparing'. Not retried. Watching once more (no action).
+- 08:37:38 after a reload the Wing PS shows 'Recover Part Studio: it is taking a while to load' (no parts after ~20 min since accept). Dialog cancelled (= continue to wait); no rollback, no retry.
+- 08:47:19 second 'Onshape encountered a problem' (support code a0a199df5aff3f1e87f0f691); Wing PS still loading, Features (0) / Parts (0) in the client, ~30 min after the Wing X accept.
+  Treated as a server failure (like a 5xx): NO retry, no rollback/suppression workaround. Wing PS tab closed. Regen lock left to expire (~09:02 UTC). Loopback stopped.
+- STEP 3 GATE: NOT MET (BLOCKED). Wing r5c PS did not regenerate with gbgSidePadWingX on top of Derived(PS1 @ V16). wing_equiv vs stl_l53: UNDETERMINED (no export; could not look).
+  Negative control (plain V16 wings) = FAIL as required (re-run for neg_control.json). FS-kit NOT pushed (needs a built Wing PS mv); FS-kit tab is empty.
+- neg control rerun (for the record): see neg_control.txt / neg_control.json (verdict below). Positive control stl_l53 vs stl_l54 wings: PASS (identical, 0.0000 mm) = trivial identity, not an independent build.
+- Lane end: browser tabs closed, loopback stopped, throwaway doc trashed. Nothing saved as an Onshape version. Main workspace untouched.
+  verdict FAIL

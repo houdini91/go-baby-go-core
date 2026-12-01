@@ -1,0 +1,6 @@
+E 2.0: bolt stroke to the stop 2.9; room at z 244.0: carrier outline - 1.2; push-face samples 142
+option A r 0.9: 1562 layouts, collision-free 408; best total violation 0.00 mm: {'pin': array([-37.67,  -2.91]), 'L1': np.float64(14.0), 'L2': np.float64(12.6), 'r': 0.9, 'opt': 'A', 'button_travel': np.float64(3.23), 'half_sweep_deg': 6.6} worst {}
+option A r 1.0: 1562 layouts, collision-free 414; best total violation 0.00 mm: {'pin': array([-39.28,  -3.92]), 'L1': np.float64(16.0), 'L2': np.float64(16.0), 'r': 1.0, 'opt': 'A', 'button_travel': np.float64(2.9), 'half_sweep_deg': 5.2} worst {}
+option B r 0.9: 1562 layouts, collision-free 0; best total violation 23.89 mm: {'pin': array([-12.43,  18.6 ]), 'L1': np.float64(6.0), 'L2': np.float64(5.4), 'r': 0.9, 'opt': 'B', 'button_travel': np.float64(3.23), 'half_sweep_deg': 15.6} worst {rocker body x bolt: 3.75, tip1 x bolt: 0.30}
+option B r 1.0: 1562 layouts, collision-free 0; best total violation 24.52 mm: {'pin': array([-12.49,  18.76]), 'L1': np.float64(6.0), 'L2': np.float64(6.0), 'r': 1.0, 'opt': 'B', 'button_travel': np.float64(2.9), 'half_sweep_deg': 14.0} worst {rocker body x bolt: 3.79, tip1 x bolt: 0.30, tip2 x cap: 0.30}
+EXIT=0

@@ -1,0 +1,7 @@
+ring volume 1633.9 mm3 (A 1117.6, B 972.9)
+lipgap.py zone (t' -14.8..-10.5, dd < 6) now: n 10088 min 0.21 p50 0.72 p95 2.31 max 3.41
+lipgap.py zone (t' -14.8..-10.5, dd < 6) with ring: n 10088 min 0.21 p50 0.38 p95 1.21 max 2.01
+lip inside the collar's flat back (dd < 3.0) now: n 5996 min 0.21 p50 0.57 p95 1.39 max 2.31
+lip inside the collar's flat back (dd < 3.0) with ring: n 5996 min 0.21 p50 0.38 p95 0.52 max 0.77
+swept ring x wing: max 0.000 mm3 over 62 poses []
+EXIT=0

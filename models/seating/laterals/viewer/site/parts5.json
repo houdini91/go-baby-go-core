@@ -604,12 +604,12 @@
         "kit": "1 pack",
         "note": ""
       },
-      "material": "Epoxy, Tg > 80 °C",
+      "material": "Loctite EA 9394 AERO: room-temperature cure (5 days at 25 °C), Tg dry 78 °C, 20.7 MPa lap shear at 82 °C after RT cure. No oven cure (PETG).",
       "print": "–",
       "dims": [
         "bonds CF6 and the 4 × CF2 pins"
       ],
-      "function": "Keeps the carbon bonded in a hot car.",
+      "function": "Keeps the carbon bonded in a hot car: the 4 pins carry the tenon root through the bond, so it must hold at 60 °C.",
       "status": "AGREED",
       "status_note": "material AGREED; code EP RECOMMENDED",
       "sketch": "epoxy"

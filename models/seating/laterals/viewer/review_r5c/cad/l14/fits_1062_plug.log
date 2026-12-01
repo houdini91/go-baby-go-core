@@ -1,0 +1,9 @@
+plug side / socket wall, throat band (t' -11..-6.5)  nominal band 0.15 (BAND13)                       as-built {'n': 1708, 'min': 0.151, 'p10': 0.195, 'p50': 0.216, 'watertight': False}
+plug side / socket wall, back band (t' 2..6)         nominal band 0.15 (BAND13; 0.15 at the wall's closest point) as-built {'n': 323, 'min': 0.361, 'p10': 0.365, 'p50': 0.639, 'watertight': False}
+plug side / socket wall, between bands (t' -6..1)    nominal 0.35 (XCLR)                              as-built {'n': 1105, 'min': 0.0, 'p10': 0.349, 'p50': 0.35, 'watertight': False}
+plug top / socket roof                               nominal 0.35 (XCLR)                              as-built {'n': 882, 'min': 0.096, 'p10': 0.299, 'p50': 0.471, 'watertight': False}
+plug floor / socket floor                            nominal 0.35 (XCLR)                              as-built {'n': 55, 'min': 0.559, 'p10': 0.638, 'p50': 0.832, 'watertight': False}
+cam boss / plug groove                               nominal 0.25 (BOSS_CLR)                          as-built {'n': 127, 'min': 0.007, 'p10': 0.239, 'p50': 0.52, 'watertight': False}
+side teeth / plug recesses                           nominal 0.25 (TOOTH_CLR)                         as-built {'n': 399, 'min': 0.071, 'p10': 0.241, 'p50': 0.302, 'watertight': False}
+rear key plug / carrier                              nominal crush ribs -0.075 (KEY_C 0.1)            as-built {'n': 39281, 'min': 0.0, 'p10': 0.15, 'p50': 0.203, 'watertight': False}
+EXIT=0

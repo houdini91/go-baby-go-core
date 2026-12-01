@@ -1,0 +1,6 @@
+~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python ~/.claude/skills/gobabygo-design-cycle/scripts/probe.py trap <scratchpad>/l37o/stl_37d --fixed left_wing --box -8,-20,200:30,10,312 --step 0.75 --into 0,1,0 --ctl-at 11,0,250 --frame r5c_S --concept built-l37
+usage: probe.py [-h] [--moving MOVING] --fixed FIXED [--dir DIR_] [--u U]
+                --box BOX [--step STEP] [--into INTO] [--ctl-at CTL_AT]
+                [--frame FRAME] [--concept CONCEPT]
+                {close,trap} dir
+probe.py: error: argument --box: expected one argument

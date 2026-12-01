@@ -1,6 +1,6 @@
 import json,numpy as np,sys
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-R='/home/mikey/go-baby-go-core/models/seating/laterals/viewer/raw/'
+import os; R=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'raw')+'/'
 P0=np.array([131.3,80.7]);AXH=np.array([0.79577626,0.60559074]);TH=np.array([-0.6083053,0.79370313])
 SH=(244.25-227.8)*np.array([0.8/32.9,2.7/32.9])
 def tri(f):

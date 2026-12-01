@@ -1,0 +1,14 @@
+kit (left) 205 g, W 2.01 N, CG S d' -19.6 t' -19.8 z 215.7
+3 mm nudge at the catch (z 212.75) = 1.88 deg about PIV
+  mu 0.2 turn 0.00 deg: springs 4.13/4.13 N, M springs 434, gravity -9, friction -118 N.mm -> net +307
+  mu 0.2 turn 1.88 deg: springs 1.88/2.31 N, M springs 217, gravity -9, friction -98 N.mm -> net +110
+  mu 0.2: worst net return moment over the 3 mm nudge +110 N.mm (RETURNS)
+  mu 0.3 turn 0.00 deg: springs 4.13/4.13 N, M springs 434, gravity -9, friction -176 N.mm -> net +248
+  mu 0.3 turn 1.88 deg: springs 1.88/2.31 N, M springs 217, gravity -9, friction -148 N.mm -> net +61
+  mu 0.3: worst net return moment over the 3 mm nudge +61 N.mm (RETURNS)
+  spring moment at rest, 240/254 vs 246/257: 471 / 434 N.mm
+  stl: 218 samples with gap < 0.05 left out; gap quantiles [0.051 0.282 0.465]
+wobble stl: 16501 contact samples; free travel of the point 60 mm toward the pad (mm): +d' 0.556, -d' 0.514, +t' 0.734, -t' 0.889, +z 0.229, -z 0.740 | play (sum of opposite) d' 1.070 t' 1.623 z 0.969
+  fa05: 2066 samples with gap < 0.05 left out; gap quantiles [0.05  0.208 0.353]
+wobble fa05: 14902 contact samples; free travel of the point 60 mm toward the pad (mm): +d' 0.401, -d' 0.329, +t' 0.607, -t' 0.867, +z 0.360, -z 0.510 | play (sum of opposite) d' 0.730 t' 1.475 z 0.870
+EXIT=0

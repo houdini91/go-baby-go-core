@@ -1,0 +1,7 @@
+kprism volumes {-1: 8324.5, 1: 5574.1}
+throat -1: face d' 2.396, adds 35.4 mm3, seated x wing 0.0000, grown 0.15 swept x wing (0.0, None)
+throat +1: face d' 19.641, adds 47.2 mm3, seated x wing 0.0000, grown 0.15 swept x wing (0.0, None)
+back -1: face d' 3.35, adds 19.6 mm3, seated x wing 0.0023, grown 0.15 swept x wing (2.3733632281155125e-09, (-0.0, 0.0))
+back +1: face d' 18.6, adds 70.3 mm3, seated x wing 0.0021, grown 0.15 swept x wing (1.2765496706472479e-05, (-0.0, 0.0))
+carrier+bands swept x wing (as built, no growth): (0.028979680953191277, (-0.0, 0.0)) added 172.5
+EXIT=0

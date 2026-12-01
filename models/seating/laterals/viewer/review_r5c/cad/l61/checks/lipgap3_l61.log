@@ -1,0 +1,12 @@
+lip zone (all, = lipgap.py zone):         n 10626 min 0.00 p50 0.54 p95 2.56 max 4.39
+UNDER THE COLLAR (ray -t' hits the carrier <= 6): n 8808 min 0.00 p50 0.47 p95 0.98 max 1.08 | > 0.5: 46.2 %, < 0.25: 7.7 %
+not under the collar (bare front face, excluded): n 1818 min 0.22 p50 1.97 p95 3.45 max 4.39
+  sector -180..-135: n 439 min 0.24 p95 1.01 max 1.06; > 0.5 at t' -14.2..-13.5 dd 0.4..4.9 z 209..218
+  sector -135.. -90: n 414 min 0.17 p95 1.01 max 1.08; > 0.5 at t' -14.3..-13.5 dd 0.4..6.0 z 205..212
+  sector  -90.. -45: n 378 min 0.22 p95 0.72 max 1.01; > 0.5 at t' -14.0..-13.5 dd 0.4..5.7 z 205..212
+  sector  -45..   0: n 331 min 0.26 p95 0.69 max 0.93; > 0.5 at t' -13.9..-13.5 dd 0.4..5.6 z 209..218
+  sector    0..  45: n 2390 min 0.04 p95 0.73 max 0.93; > 0.5 at t' -13.9..-13.5 dd 0.5..5.9 z 219..301
+  sector   45..  90: n 424 min 0.30 p95 0.60 max 0.66; > 0.5 at t' -13.7..-13.5 dd 0.4..1.7 z 298..302
+  sector   90.. 135: n 417 min 0.12 p95 0.99 max 1.08; > 0.5 at t' -14.2..-13.5 dd 0.5..5.1 z 298..305
+  sector  135.. 180: n 422 min 0.08 p95 1.00 max 1.07; > 0.5 at t' -14.2..-13.6 dd 0.4..4.8 z 292..300
+EXIT=0

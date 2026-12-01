@@ -1,0 +1,5 @@
+# command: <l10venv>/python l20/armcut.py stl/carriers 5.5   (8cb5 export)
+GBG-SP-AR-L-L-HI-r5c carrier.stl G 5.5: removed collar zone 4252 mm3, arm (outside the collar zone) 442 mm3 arm piece bbox [ -6.2 -19.8 205.2  24.2 -14.7 306.1]
+GBG-SP-AR-L-L-LO-r5c carrier.stl G 5.5: removed collar zone 4254 mm3, arm (outside the collar zone) 798 mm3 arm piece bbox [-37.8 -19.8 171.   24.2 -14.7 306.1]
+GBG-SP-AR-L-S-HI-r5c carrier.stl G 5.5: removed collar zone 4251 mm3, arm (outside the collar zone) 438 mm3 arm piece bbox [ -6.3 -19.8 205.2  24.2 -14.7 306.1]
+GBG-SP-AR-L-S-LO-r5c carrier.stl G 5.5: removed collar zone 4235 mm3, arm (outside the collar zone) 587 mm3 arm piece bbox [-37.9 -19.8 193.   24.2 -14.7 306.1]

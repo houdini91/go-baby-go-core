@@ -1,0 +1,11 @@
+carrier from l13/carrier_bands_0.15.stl
+wing: 16551 contact samples, gap min 0.057
+catch: 1695 contact samples, gap min 0.199
+spring preload per return spring 4.13 N (k 1.18, free 16.0, installed 12.5)
+AS BUILT LOCALLY (CARRIER mesh = carrier + bands, l13/_final_bands.py)
+   free play from nominal (lane 10/12 definition): max 0.625 | +d' 0.388, -d' 0.531, +t' 0.625, -t' 0.565, +z 0.277, -z 0.379
+      peak-to-peak d' 0.919, t' 1.190, z 0.657
+   PRELOADED, 20 N rock, travel from the seated rest:   max 0.817 | +d' 0.510, -d' 0.404, +t' 0.817, -t' 0.367, +z 0.195, -z 0.453
+      peak-to-peak d' 0.914, t' 1.183, z 0.649
+   seated rest u60 = [-0.127 -0.192  0.081] (d', t', z); active contacts under each rock (n, by obstacle, median S point): {"+d'": (5, {'wing': 4, 'catch': 1}, array([  5.6,   5.4, 232.3])), "-d'": (5, {'wing': 4, 'catch': 1}, array([  3.3,   2.7, 251.1])), "+t'": (6, {'wing': 6, 'catch': 0}, array([  2.9,  -6.4, 268.3])), "-t'": (6, {'wing': 4, 'catch': 2}, array([  6. ,   5.7, 222.3])), '+z': (5, {'wing': 4, 'catch': 1}, array([ 14.3,   6. , 277.8])), '-z': (5, {'wing': 4, 'catch': 1}, array([  5.5,   0. , 216.6]))}
+EXIT=0

@@ -1,0 +1,21 @@
+== L z 222: land s 6.85, outer rim circle fit centre (-0.89 fwd, -0.04 up) r 7.36 -> offset 0.89 mm; rim r 6.95..8.25; rim s 7.75..9.20
+   bore opening r per angle (2.75 = round; > 2.75 = teardrop notch): max 3.90 at 90 deg; land edge r 5.50..13.80
+   angle:      0    30    60    90   120   150   180   210   240   270   300   330
+   bore r:  2.75  2.75  2.85  3.90  2.85  2.75  2.75  2.75  2.75  2.75  2.75  2.75
+   rim r:    nan   nan   nan  7.35  7.75  8.00  8.15  8.25   nan   nan   nan   nan
+== L z 266: land s 6.72, outer rim circle fit centre (-1.02 fwd, -0.06 up) r 7.27 -> offset 1.03 mm; rim r 6.35..8.20; rim s 7.41..8.99
+   bore opening r per angle (2.75 = round; > 2.75 = teardrop notch): max 3.90 at 90 deg; land edge r 5.50..13.05
+   angle:      0    30    60    90   120   150   180   210   240   270   300   330
+   bore r:  2.75  2.75  2.85  3.90  2.85  2.75  2.75  2.75  2.75  2.75  2.75  2.75
+   rim r:    nan   nan   nan  7.35  7.75  8.05  8.20  8.10  7.90  7.55  6.35   nan
+== R z 222: land s 6.85, outer rim circle fit centre (0.75 fwd, -0.17 up) r 7.50 -> offset 0.77 mm; rim r 6.90..8.25; rim s 7.75..9.19
+   bore opening r per angle (2.75 = round; > 2.75 = teardrop notch): max 3.90 at 90 deg; land edge r 5.50..12.90
+   angle:      0    30    60    90   120   150   180   210   240   270   300   330
+   bore r:  2.75  2.75  2.85  3.90  2.85  2.75  2.75  2.75  2.75  2.75  2.75  2.75
+   rim r:   8.20  8.00  7.85  7.30   nan   nan   nan   nan   nan   nan  8.10  8.20
+== R z 266: land s 6.72, outer rim circle fit centre (0.91 fwd, -0.05 up) r 7.35 -> offset 0.91 mm; rim r 6.35..8.20; rim s 7.41..9.00
+   bore opening r per angle (2.75 = round; > 2.75 = teardrop notch): max 3.90 at 90 deg; land edge r 5.50..13.05
+   angle:      0    30    60    90   120   150   180   210   240   270   300   330
+   bore r:  2.75  2.75  2.85  3.90  2.85  2.75  2.75  2.75  2.75  2.75  2.75  2.75
+   rim r:   8.15  8.00  7.85  7.30   nan   nan   nan   nan  6.35  7.45  7.95  8.10
+WORST outer-rim offset 1.03 mm, WORST bore notch r 3.90

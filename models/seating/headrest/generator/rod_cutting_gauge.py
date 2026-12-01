@@ -24,7 +24,7 @@ import numpy as np
 from manifold3d import Manifold as M, CrossSection as CS, FillRule
 
 # ---- rod lengths (mm): update after CAD ------------------------------------------------------
-SIDEPAD_PIN2_L = 29.0     # side-pad tenon pin Ø2 (GBG-SP-CF2), 4 per carrier, the only side-pad carbon (r5b CAD: 13 in the tenon, 16 in the arm)
+SIDEPAD_PIN2_L = 22.0     # side-pad tenon pin Ø2 (GBG-SP-CF2-r5c), 4 per carrier, the only side-pad carbon (r5c X CAD, FS PIN_L: 13 in the tenon, 9 in the arm)
 POMMEL_K23_L = 155.0      # pommel K23A/B, 2 per pommel (models/seating/pommel/README.md)
 POMMEL_K45_L = 200.0      # pommel K45A/B, 2 per pommel
 HEADREST_L = [("H0", 85), ("H25", 110), ("H50", 135), ("H75", 160), ("H100", 185)]   # 85 + H

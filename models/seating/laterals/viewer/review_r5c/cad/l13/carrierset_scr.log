@@ -1,0 +1,13 @@
+GBG-SP-AR-L-L-HI-r5c carrier.stl         |x| max  164.50  watertight True  vol    98272 mm3  x own wing 0.025 mm3
+GBG-SP-AR-L-L-LO-r5c carrier (1).stl     |x| max  164.50  watertight False  vol    99009 mm3  x own wing 0.025 mm3
+GBG-SP-AR-L-L-LO-r5c carrier.stl         |x| max  164.50  watertight False  vol    99009 mm3  x own wing 0.025 mm3
+GBG-SP-AR-L-S-HI-r5c carrier.stl         |x| max  164.50  watertight True  vol    90693 mm3  x own wing 0.025 mm3
+GBG-SP-AR-L-S-LO-r5c carrier.stl         |x| max  164.50  watertight False  vol    90962 mm3  x own wing 0.025 mm3
+GBG-SP-AR-R-L-LO-r5c carrier.stl         |x| max  164.50  watertight False  vol    99019 mm3  x own wing 0.024 mm3
+GBG-SP-AR-L-L-LO-r5c carrier.stl         |x| max  164.50  watertight False  vol    99009 mm3  x own wing 0.025 mm3
+GBG-SP-AR-R-L-HI-r5c carrier.stl         |x| max  164.50  watertight True  vol    98275 mm3  x own wing 0.024 mm3
+GBG-SP-AR-R-L-LO-r5c carrier (1).stl     |x| max  164.50  watertight False  vol    99019 mm3  x own wing 0.024 mm3
+GBG-SP-AR-R-L-LO-r5c carrier.stl         |x| max  164.50  watertight False  vol    99019 mm3  x own wing 0.024 mm3
+GBG-SP-AR-R-S-HI-r5c carrier.stl         |x| max  164.50  watertight True  vol    90701 mm3  x own wing 0.024 mm3
+GBG-SP-AR-R-S-LO-r5c carrier.stl         |x| max  164.50  watertight False  vol    90928 mm3  x own wing 0.024 mm3
+EXIT=0

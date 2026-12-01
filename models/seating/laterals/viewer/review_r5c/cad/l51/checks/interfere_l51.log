@@ -1,0 +1,14 @@
+[9s] pairs done: 30
+{'part': 'CF2-r5c carbon pin Ø2 x 22', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'CF2-r5c carbon pin Ø2 x 22 (1)', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'CF2-r5c carbon pin Ø2 x 22 (2)', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'CF2-r5c carbon pin Ø2 x 22 (3)', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'FM-20-r5c foam 20 mm', 'exposed_pct': np.float64(0.3), 'n': 600, 'where_S': [-92.1, -30.4, 211.3], 'where_world': [78.4, 1.9, 211.3]}
+only got 431/600 samples!
+{'part': 'SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, bought)', 'exposed_pct': np.float64(0.0), 'n': 431}
+only got 442/600 samples!
+{'part': 'SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 1, bought)', 'exposed_pct': np.float64(0.0), 'n': 442}
+only got 444/600 samples!
+{'part': 'SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 2, bought)', 'exposed_pct': np.float64(0.0), 'n': 444}
+[1137s] done
+EXIT=0

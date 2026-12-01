@@ -1,0 +1,9 @@
+== VALIDATION 1: control, mu 0, thumb on the spring line -> press = spring, return = spring
+   press (Sc 10 at -25, thumb -25, ledge open):  10.00  return (Sc 1):   1.00
+   press mu 0.2, thumb on the spring line (no couple) -> = spring:  10.00
+   joint, mu 0, Sc 0, Sb 5.2, thumb anywhere -> press = Sb:   5.20
+== VALIDATION 2: reproduce l25/design2.log two-part (button part only, Sb 5.20 at t' -2, no button spring)
+   lane 25: press mu.2 10.21/13.45/8.23 mu.3 12.21/18.41/9.13 ; return mu.3 JAM/JAM/JAM (pre 1.38)
+   lane 26 : press mu.2  10.21/ 13.45/  8.23 mu.3  12.21/ 18.42/  9.13 ; return mu.3    JAM/   JAM/   JAM
+   same through the JOINT model (bolt part in, mu on both):  press mu.2  11.94/ 15.74/  9.62 ; return mu.3  -0.00/ -0.00/ -0.00
+EXIT=0

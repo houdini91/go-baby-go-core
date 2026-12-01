@@ -1,5 +1,5 @@
 import json, numpy as np, os
-RAW='/home/mikey/go-baby-go-core/models/seating/laterals/viewer/raw/'
+RAW=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'raw')+'/'
 NAMES={'wing':'ps1_RiBH','armrest':'ps1_J_D','back':'ps1_RhDH','base':'ps1_J_H','carrier':'ps1_RUgD','button':'kit11_JzD','depth':'kit11_RzCD','pad':'kit11_RcDD','cushion':'kit11_RTED','blankA':'ps1_RkkD','blankB':'ps1_RvkD','x1':'kit11_RhBD','x2':'kit11_RKED'}
 CACHE=os.path.dirname(__file__)+'/cache/'
 def load(n):
@@ -28,4 +28,4 @@ def load_stl(path):
 def load_orig(n):
     c=CACHE+'orig_'+n+'.npy'
     if os.path.exists(c): return np.load(c)
-    a=load_stl('/home/mikey/research/onshape/gobabygo/chair_mesh/chair_'+n+'.stl'); np.save(c,a); return a
+    a=load_stl(os.path.join(os.environ.get('GBG_CHAIR_MESH', os.path.expanduser('~/research/onshape/gobabygo/chair_mesh')), 'chair_'+n+'.stl')); np.save(c,a); return a

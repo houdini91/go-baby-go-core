@@ -1,0 +1,28 @@
+plug side / socket wall, throat band (t' -11..-6.5)  nominal band 0.15 (BAND13)                       as-built {'n': 1708, 'min': 0.151, 'p10': 0.195, 'p50': 0.216, 'watertight': False}
+plug side / socket wall, back band (t' 2..6)         nominal band 0.15 (BAND13; 0.15 at the wall's closest point) as-built {'n': 781, 'min': 0.042, 'p10': 0.343, 'p50': 0.638, 'watertight': False}
+plug side / socket wall, between bands (t' -6..1)    nominal 0.35 (XCLR)                              as-built {'n': 1775, 'min': 0.0, 'p10': 0.349, 'p50': 0.356, 'watertight': False}
+plug top / socket roof                               nominal 0.35 (XCLR)                              as-built {'n': 882, 'min': 0.096, 'p10': 0.299, 'p50': 0.471, 'watertight': False}
+plug floor / socket floor                            nominal 0.35 (XCLR)                              as-built {'n': 238, 'min': 0.0, 'p10': 0.449, 'p50': 0.669, 'watertight': False}
+collar back / wing front + lip (mouth)               nominal 0.25 (LIPC); >= 0.25 rear plane          as-built {'n': 1993, 'min': 0.313, 'p10': 0.448, 'p50': 0.659, 'watertight': False}
+cam boss / plug groove                               nominal 0.25 (BOSS_CLR)                          as-built {'n': 127, 'min': 0.007, 'p10': 0.239, 'p50': 0.52, 'watertight': False}
+side teeth / plug recesses                           nominal 0.25 (TOOTH_CLR)                         as-built {'n': 399, 'min': 0.071, 'p10': 0.241, 'p50': 0.302, 'watertight': False}
+catch / carrier pocket                               nominal 0.2 (pocket)                             as-built {'n': 27295, 'min': 0.198, 'p10': 0.199, 'p50': 0.2, 'watertight': False}
+catch / wing notch                                   nominal 0.2 (notch)                              as-built {'n': 15529, 'min': 0.144, 'p10': 0.199, 'p50': 0.407, 'watertight': False}
+button cap / collar bore                             nominal see BT_W 12 / LIP_W 12.6                 as-built {'n': 23911, 'min': 0.213, 'p10': 0.263, 'p50': 0.625, 'watertight': False}
+tell sleeve / collar                                 nominal SL_OUT 13.4 (snap)                       as-built {'n': 60000, 'min': 0.0, 'p10': 0.056, 'p50': 0.126, 'watertight': False}
+tell sleeve / button                                 nominal SL_IN 12.4 / BT_W 12                     as-built {'n': 59357, 'min': 0.089, 'p10': 0.172, 'p50': 0.486, 'watertight': False}
+release shaft / bore                                 nominal 0.2 (SH_BORE 1.95 - r 1.75)              as-built {'n': 48107, 'min': 0.157, 'p10': 0.183, 'p50': 0.198, 'watertight': False}
+release arm / carrier (journal, cavity)              nominal JAW cavity gap 0.25                      as-built {'n': 27059, 'min': 0.075, 'p10': 0.207, 'p50': 0.458, 'watertight': False}
+release arm tip / button jaws                        nominal JAW pin gap 0.15 x / 0.2 y               as-built {'n': 6946, 'min': 0.066, 'p10': 0.242, 'p50': 0.572, 'watertight': False}
+release arm / release shaft                          nominal keyed                                    as-built {'n': 26394, 'min': 0.074, 'p10': 0.096, 'p50': 0.365, 'watertight': False}
+rear key plug / carrier                              nominal crush ribs -0.075 (KEY_C 0.1)            as-built {'n': 39281, 'min': 0.0, 'p10': 0.15, 'p50': 0.203, 'watertight': False}
+catch spring / pocket                                nominal 0.25 (SPR_R 3.25 - OD 6 / 2)             as-built {'n': 54121, 'min': 0.0, 'p10': 0.244, 'p50': 0.284, 'watertight': False}
+return spring 1 / pocket                             nominal 0.25                                     as-built {'n': 60000, 'min': 0.0, 'p10': 0.1, 'p50': 0.249, 'watertight': False}
+nut z222 / pocket                                    nominal crush ribs -0.15 (NUT_RIB)               as-built {'n': 44817, 'min': 0.0, 'p10': 0.0, 'p50': 0.0, 'watertight': False}
+nut z266 / pocket                                    nominal crush ribs -0.15 (NUT_RIB)               as-built {'n': 44861, 'min': 0.0, 'p10': 0.0, 'p50': 0.0, 'watertight': False}
+M5x20 z222 / wing + carrier                          nominal 0.25 (M5_CLEAR 5.5)                      as-built {'n': 21695, 'min': 0.244, 'p10': 0.245, 'p50': 0.245, 'watertight': False}
+carbon pin / tenon + arm bore                        nominal 0.15 (TPIN_R 1.15 - 1.0)                 as-built {'n': 59977, 'min': 0.147, 'p10': 0.147, 'p50': 0.147, 'watertight': False}
+tenon / depth piece socket                           nominal 0.3 (JGAP)                               as-built {'n': 4250, 'min': 0.1, 'p10': 0.1, 'p50': 0.2, 'watertight': True}
+dovetail rail / pad groove                           nominal 0.15 (DV_CL)                             as-built {'n': 11148, 'min': -0.049, 'p10': -0.019, 'p50': 0.1, 'watertight': True}
+clip ring / pad                                      nominal barb -0.4 (BARB)                         as-built {'n': 44535, 'min': -0.517, 'p10': -0.044, 'p50': 0.15, 'watertight': True}
+EXIT=0

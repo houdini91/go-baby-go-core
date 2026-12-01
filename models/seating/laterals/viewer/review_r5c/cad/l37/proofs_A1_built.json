@@ -1,0 +1,98 @@
+{
+ "concept": "A1 as BUILT (lane 37 export): collar z-roll + wing unchanged lip",
+ "checks": [
+  {
+   "name": "pinch connect BUILT seed 1",
+   "kind": "pinch",
+   "cmd": [
+    "{PY}",
+    "{SK}/pinch.py",
+    "{STL}",
+    "--moving",
+    "GBG-SP-AR-L-L-LO-r5c carrier",
+    "--fixed",
+    "left_wing,left_arm_rest",
+    "--frame",
+    "r5c_S",
+    "--push",
+    "0,1,0",
+    "--keep",
+    "t < -13.77",
+    "--seed",
+    "1",
+    "--concept",
+    "built-l37"
+   ]
+  },
+  {
+   "name": "pinch connect BUILT seed 2",
+   "kind": "pinch",
+   "cmd": [
+    "{PY}",
+    "{SK}/pinch.py",
+    "{STL}",
+    "--moving",
+    "GBG-SP-AR-L-L-LO-r5c carrier",
+    "--fixed",
+    "left_wing,left_arm_rest",
+    "--frame",
+    "r5c_S",
+    "--push",
+    "0,1,0",
+    "--keep",
+    "t < -13.77",
+    "--seed",
+    "2",
+    "--concept",
+    "built-l37"
+   ]
+  },
+  {
+   "name": "pinch connect BUILT seed 3",
+   "kind": "pinch",
+   "cmd": [
+    "{PY}",
+    "{SK}/pinch.py",
+    "{STL}",
+    "--moving",
+    "GBG-SP-AR-L-L-LO-r5c carrier",
+    "--fixed",
+    "left_wing,left_arm_rest",
+    "--frame",
+    "r5c_S",
+    "--push",
+    "0,1,0",
+    "--keep",
+    "t < -13.77",
+    "--seed",
+    "3",
+    "--concept",
+    "built-l37"
+   ]
+  },
+  {
+   "name": "probe kit-off trap (BUILT wing)",
+   "kind": "probe",
+   "cmd": [
+    "{PY}",
+    "{SK}/probe.py",
+    "trap",
+    "{STL}",
+    "--fixed",
+    "left_wing",
+    "--box",
+    "-8,-20,200:30,10,312",
+    "--step",
+    "0.75",
+    "--into",
+    "0,1,0",
+    "--ctl-at",
+    "11,0,250",
+    "--frame",
+    "r5c_S",
+    "--concept",
+    "built-l37"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+lane 39: collar nose thickness along d' (child side .. parent skin), L-L-LO carrier, rays at z 250 (S frame)
+fs37d (|x| 164.5 face):     t' -42: 3.8..7.0 (3.2) | -41: 4.8 | -40: 5.9 | -39: 6.7 | -38: 7.6
+l38 concept (cut to 161.4): t' -42: none | -41: 3.0..3.9 (0.8 = a knife edge, no R1.5 fits) | -40: 2.0 | -39: 2.8 | -38: 3.7
+skin plane d'(t') = 19.5 + 0.7644 (t' + 20.62) at z 244 (sframe Jacobian: x = 0.79578 d' - 0.60831 t' + 0.00299 z + 132.613)
+-> lane 39: nose sections t' -42.4 / -41.0 / -38.5 moved +4.0 / +4.0 / +3.0 rearward (-38.4 / -37.0 / -35.5), parent side = skin + 3
+   (cut), child side unchanged: front-section thickness ~1.7 (LO, nose d' 4.2) / ~3.4 (HI, 2.5) on paper; checked on the export (R1.5 probe)

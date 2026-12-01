@@ -1,0 +1,380 @@
+[
+ {
+  "fit": "plug side / socket wall, throat band (t' -11..-6.5)",
+  "nominal": "band 0.15 (BAND13)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 1708,
+   "min": 0.151,
+   "p10": 0.195,
+   "p50": 0.216,
+   "watertight": false
+  },
+  "note": "d' bearing band"
+ },
+ {
+  "fit": "plug side / socket wall, back band (t' 2..6)",
+  "nominal": "band 0.15 (BAND13; 0.15 at the wall's closest point)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 781,
+   "min": 0.042,
+   "p10": 0.343,
+   "p50": 0.638,
+   "watertight": false
+  },
+  "note": "d' bearing band"
+ },
+ {
+  "fit": "plug side / socket wall, between bands (t' -6..1)",
+  "nominal": "0.35 (XCLR)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 1775,
+   "min": 0.0,
+   "p10": 0.349,
+   "p50": 0.356,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "plug top / socket roof",
+  "nominal": "0.35 (XCLR)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 882,
+   "min": 0.096,
+   "p10": 0.299,
+   "p50": 0.471,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "plug floor / socket floor",
+  "nominal": "0.35 (XCLR)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 238,
+   "min": 0.0,
+   "p10": 0.449,
+   "p50": 0.669,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "collar back / wing front + lip (mouth)",
+  "nominal": "0.25 (LIPC); >= 0.25 rear plane",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 1993,
+   "min": 0.313,
+   "p10": 0.448,
+   "p50": 0.659,
+   "watertight": false
+  },
+  "note": "no lip ring (DEVIATION)"
+ },
+ {
+  "fit": "cam boss / plug groove",
+  "nominal": "0.25 (BOSS_CLR)",
+  "a": "left_wing.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 127,
+   "min": 0.007,
+   "p10": 0.239,
+   "p50": 0.52,
+   "watertight": false
+  },
+  "note": "seated pose"
+ },
+ {
+  "fit": "side teeth / plug recesses",
+  "nominal": "0.25 (TOOTH_CLR)",
+  "a": "left_wing.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 399,
+   "min": 0.071,
+   "p10": 0.241,
+   "p50": 0.302,
+   "watertight": false
+  },
+  "note": "seated pose"
+ },
+ {
+  "fit": "catch / carrier pocket",
+  "nominal": "0.2 (pocket)",
+  "a": "GBG-SP-CT-r5c catch.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 27295,
+   "min": 0.198,
+   "p10": 0.199,
+   "p50": 0.2,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "catch / wing notch",
+  "nominal": "0.2 (notch)",
+  "a": "GBG-SP-CT-r5c catch.stl",
+  "b": "left_wing.stl",
+  "measured": {
+   "n": 15529,
+   "min": 0.144,
+   "p10": 0.199,
+   "p50": 0.407,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "button cap / collar bore",
+  "nominal": "see BT_W 12 / LIP_W 12.6",
+  "a": "GBG-SP-BT-r5c button.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 23911,
+   "min": 0.213,
+   "p10": 0.263,
+   "p50": 0.625,
+   "watertight": false
+  },
+  "note": "flange snaps past the lip 0.1/side"
+ },
+ {
+  "fit": "tell sleeve / collar",
+  "nominal": "SL_OUT 13.4 (snap)",
+  "a": "GBG-SP-TS-r5c tell sleeve (orange).stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 60000,
+   "min": 0.0,
+   "p10": 0.056,
+   "p50": 0.126,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "tell sleeve / button",
+  "nominal": "SL_IN 12.4 / BT_W 12",
+  "a": "GBG-SP-TS-r5c tell sleeve (orange).stl",
+  "b": "GBG-SP-BT-r5c button.stl",
+  "measured": {
+   "n": 59357,
+   "min": 0.089,
+   "p10": 0.172,
+   "p50": 0.486,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "release shaft / bore",
+  "nominal": "0.2 (SH_BORE 1.95 - r 1.75)",
+  "a": "GBG-SP-RD-r5c release shaft.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 48107,
+   "min": 0.157,
+   "p10": 0.183,
+   "p50": 0.198,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "release arm / carrier (journal, cavity)",
+  "nominal": "JAW cavity gap 0.25",
+  "a": "GBG-SP-RA-r5c release arm.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 27059,
+   "min": 0.075,
+   "p10": 0.207,
+   "p50": 0.458,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "release arm tip / button jaws",
+  "nominal": "JAW pin gap 0.15 x / 0.2 y",
+  "a": "GBG-SP-RA-r5c release arm.stl",
+  "b": "GBG-SP-BT-r5c button.stl",
+  "measured": {
+   "n": 6946,
+   "min": 0.066,
+   "p10": 0.242,
+   "p50": 0.572,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "release arm / release shaft",
+  "nominal": "keyed",
+  "a": "GBG-SP-RA-r5c release arm.stl",
+  "b": "GBG-SP-RD-r5c release shaft.stl",
+  "measured": {
+   "n": 26394,
+   "min": 0.074,
+   "p10": 0.096,
+   "p50": 0.365,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "rear key plug / carrier",
+  "nominal": "crush ribs -0.075 (KEY_C 0.1)",
+  "a": "GBG-SP-RK-r5c rear key plug.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 39281,
+   "min": 0.0,
+   "p10": 0.15,
+   "p50": 0.203,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "catch spring / pocket",
+  "nominal": "0.25 (SPR_R 3.25 - OD 6 / 2)",
+  "a": "GBG-SP-SP-r5c spring OD 6 x 0.6 x 16 (catch, reference, bought).stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 54121,
+   "min": 0.0,
+   "p10": 0.244,
+   "p50": 0.284,
+   "watertight": false
+  },
+  "note": "reference spring"
+ },
+ {
+  "fit": "return spring 1 / pocket",
+  "nominal": "0.25",
+  "a": "GBG-SP-SP-r5c spring OD 6 x 0.6 x 16 (return 1, reference, bought).stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 60000,
+   "min": 0.0,
+   "p10": 0.1,
+   "p50": 0.249,
+   "watertight": false
+  },
+  "note": "on a peg"
+ },
+ {
+  "fit": "nut z222 / pocket",
+  "nominal": "crush ribs -0.15 (NUT_RIB)",
+  "a": "GBG-SP-HW-M5N nut M5 z 222 (reference, stock).stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 44817,
+   "min": 0.0,
+   "p10": 0.0,
+   "p50": 0.0,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "nut z266 / pocket",
+  "nominal": "crush ribs -0.15 (NUT_RIB)",
+  "a": "GBG-SP-HW-M5N nut M5 z 266 (reference, stock).stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 44861,
+   "min": 0.0,
+   "p10": 0.0,
+   "p50": 0.0,
+   "watertight": false
+  },
+  "note": ""
+ },
+ {
+  "fit": "M5x20 z222 / wing + carrier",
+  "nominal": "0.25 (M5_CLEAR 5.5)",
+  "a": "GBG-SP-HW-M5x20K static pin M5x20 DIN 7991 z 222 (reference, stock).stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 21695,
+   "min": 0.244,
+   "p10": 0.245,
+   "p50": 0.245,
+   "watertight": false
+  },
+  "note": "thread engages the nut"
+ },
+ {
+  "fit": "carbon pin / tenon + arm bore",
+  "nominal": "0.15 (TPIN_R 1.15 - 1.0)",
+  "a": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22.stl",
+  "b": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "measured": {
+   "n": 59977,
+   "min": 0.147,
+   "p10": 0.147,
+   "p50": 0.147,
+   "watertight": false
+  },
+  "note": "epoxied"
+ },
+ {
+  "fit": "tenon / depth piece socket",
+  "nominal": "0.3 (JGAP)",
+  "a": "GBG-SP-AR-L-L-LO-r5c carrier.stl",
+  "b": "GBG-SP-DP-D1-T0-r5c depth piece.stl",
+  "measured": {
+   "n": 4250,
+   "min": 0.1,
+   "p10": 0.1,
+   "p50": 0.2,
+   "watertight": true
+  },
+  "note": ""
+ },
+ {
+  "fit": "dovetail rail / pad groove",
+  "nominal": "0.15 (DV_CL)",
+  "a": "GBG-SP-DP-D1-T0-r5c depth piece.stl",
+  "b": "GBG-SP-PD-r5c pad shell.stl",
+  "measured": {
+   "n": 11148,
+   "min": -0.049,
+   "p10": -0.019,
+   "p50": 0.1,
+   "watertight": true
+  },
+  "note": "snap bump 0.4"
+ },
+ {
+  "fit": "clip ring / pad",
+  "nominal": "barb -0.4 (BARB)",
+  "a": "GBG-SP-RG-r5c clip ring.stl",
+  "b": "GBG-SP-PD-r5c pad shell.stl",
+  "measured": {
+   "n": 44535,
+   "min": -0.517,
+   "p10": -0.044,
+   "p50": 0.15,
+   "watertight": true
+  },
+  "note": ""
+ }
+]

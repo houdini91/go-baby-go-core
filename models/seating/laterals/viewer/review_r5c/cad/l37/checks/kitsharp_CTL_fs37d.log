@@ -1,0 +1,242 @@
+GBG-SP-AR-L-L-LO-r5c carrier.stl: 133 features, 8476.1 mm, 45 with a break >= 20 deg (no round)
+   L 5940.1 n 2986 maxbreak 180.0 R_est  1.38  xyz (  151.4    78.9   253.9)  S d'   10.2 t'  -16.3 z  253.9  reach 2645.7 mm
+   L  738.7 n 193 maxbreak 127.5 R_est  1.92  xyz (  122.2    36.6   182.4)  S d'  -34.7 t'  -27.3 z  182.4  reach 56.7 mm
+   L  332.9 n 133 maxbreak  70.3 R_est  1.51  xyz (  130.5    37.8   181.7)  S d'  -27.3 t'  -31.3 z  181.7  reach 202.0 mm
+   L  241.7 n  61 maxbreak  99.4 R_est  0.29  xyz (  135.3    92.7   244.6)  S d'    6.3 t'    5.1 z  244.6  reach 0.0 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz (  115.2    38.0   183.0)  S d'  -39.4 t'  -22.0 z  183.0  reach 0.0 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz (  137.2    91.8   244.0)  S d'    7.3 t'    3.2 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz (  151.0    71.7   244.0)  S d'    6.0 t'  -21.1 z  244.0  reach 0.0 mm
+   L   54.2 n   9 maxbreak  21.8 R_est  2.65  xyz (  146.6    66.8   265.5)  S d'   -1.7 t'  -23.8 z  265.5  reach 49.9 mm
+   L   52.1 n   9 maxbreak  32.6 R_est  2.93  xyz (  164.5    57.2   236.4)  S d'    8.4 t'  -40.3 z  236.4  reach 52.1 mm
+   L   42.6 n   7 maxbreak  10.8 R_est  1.94  xyz (  164.5    72.2   233.6)  S d'   17.6 t'  -28.2 z  233.6  reach 42.6 mm
+   L   35.4 n  10 maxbreak 100.7 R_est  1.07  xyz (  156.3    74.1   255.7)  S d'   11.1 t'  -23.2 z  255.7  reach 0.0 mm
+   L   33.0 n  19 maxbreak  22.8 R_est  1.03  xyz (  163.1    74.5   243.1)  S d'   17.4 t'  -26.1 z  243.1  reach 0.0 mm
+GBG-SP-AR-R-L-LO-r5c carrier.stl: 143 features, 8189.5 mm, 46 with a break >= 20 deg (no round)
+   L 5634.0 n 2245 maxbreak 180.0 R_est  1.01  xyz ( -151.4    80.0   254.8)  S d' -229.5 t'  167.9 z  254.8  reach 2328.7 mm
+   L  727.7 n 192 maxbreak 127.5 R_est  1.94  xyz ( -122.2    36.7   182.5)  S d' -228.6 t'  120.7 z  182.5  reach 56.7 mm
+   L  279.6 n 112 maxbreak  59.4 R_est  2.02  xyz ( -130.3    37.0   181.9)  S d' -234.8 t'  125.9 z  181.9  reach 149.7 mm
+   L  191.8 n 536 maxbreak 146.2 R_est  1.49  xyz ( -159.3    57.8   258.6)  S d' -249.5 t'  154.7 z  258.6  reach 190.5 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz ( -115.2    38.0   183.0)  S d' -222.3 t'  117.5 z  183.0  reach 0.0 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz ( -137.2    91.8   244.0)  S d' -210.5 t'  169.4 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz ( -151.0    71.7   244.0)  S d' -233.6 t'  161.7 z  244.0  reach 0.0 mm
+   L  101.5 n  30 maxbreak  97.4 R_est  0.30  xyz ( -135.8    90.8   222.7)  S d' -208.7 t'  169.3 z  222.7  reach 0.0 mm
+   L   83.2 n  51 maxbreak 174.1 R_est  0.43  xyz ( -147.3    61.7   203.1)  S d' -234.4 t'  154.4 z  203.1  reach 46.5 mm
+   L   51.4 n   7 maxbreak  23.3 R_est  3.91  xyz ( -146.5    66.9   266.8)  S d' -234.3 t'  153.7 z  266.8  reach 50.0 mm
+   L   42.6 n   7 maxbreak  10.8 R_est  1.94  xyz ( -164.5    72.2   233.6)  S d' -243.5 t'  171.1 z  233.6  reach 42.6 mm
+   L   35.4 n  10 maxbreak 100.7 R_est  1.07  xyz ( -156.3    74.1   255.7)  S d' -237.1 t'  166.1 z  255.7  reach 0.0 mm
+GBG-SP-BL-r5c bolt (1).stl: 3 features, 491.9 mm, 3 with a break >= 20 deg (no round)
+   L  453.5 n  45 maxbreak  95.0 R_est  1.61  xyz ( -149.1    99.2   244.0)  S d' -215.4 t'  182.5 z  244.0  reach 0.0 mm
+   L   20.5 n  16 maxbreak  96.6 R_est  5.40  xyz ( -142.0    95.6   244.3)  S d' -211.9 t'  175.3 z  244.3  reach 0.0 mm
+   L   17.8 n  16 maxbreak  92.2 R_est  0.25  xyz ( -149.2   101.1   244.3)  S d' -214.3 t'  184.1 z  244.3  reach 0.0 mm
+GBG-SP-BL-r5c bolt.stl: 3 features, 491.9 mm, 3 with a break >= 20 deg (no round)
+   L  453.5 n  45 maxbreak  95.0 R_est  1.61  xyz (  149.1    99.2   244.0)  S d'   21.2 t'    1.9 z  244.0  reach 0.0 mm
+   L   20.5 n  16 maxbreak  96.6 R_est  5.40  xyz (  142.0    95.6   244.3)  S d'   13.4 t'    3.4 z  244.3  reach 0.0 mm
+   L   17.8 n  16 maxbreak  92.2 R_est  0.25  xyz (  149.2   101.1   244.3)  S d'   22.5 t'    3.4 z  244.3  reach 0.0 mm
+~/.claude/skills/gobabygo-onshape-cad/scripts/checks/kit_sharp.py:69: RuntimeWarning: invalid value encountered in divide
+  j = ii[np.argmax(L[ii])]; nb = m.face_normals[fa[j, 0]] + m.face_normals[fa[j, 1]]; nb /= np.linalg.norm(nb)
+GBG-SP-BT-r5c button (1).stl: 26 features, 1646.1 mm, 18 with a break >= 20 deg (no round)
+   L 1479.2 n 495 maxbreak 139.9 R_est  1.11  xyz ( -155.4    83.6   243.8)  S d' -229.9 t'  174.0 z  243.8  reach 161.2 mm
+   L   48.2 n  18 maxbreak 136.1 R_est  0.25  xyz ( -154.4    77.0   254.9)  S d' -233.7 t'  167.3 z  254.9  reach 0.0 mm
+   L   17.8 n  16 maxbreak  93.2 R_est  0.24  xyz ( -159.5    78.3   243.7)  S d' -236.4 t'  172.2 z  243.7  reach 0.0 mm
+   L   14.8 n   4 maxbreak  17.4 R_est  1.98  xyz ( -164.3    75.5   244.1)  S d' -241.9 t'  172.9 z  244.1  reach 14.8 mm
+   L   14.5 n  10 maxbreak 132.9 R_est  0.26  xyz ( -154.0    73.2   231.8)  S d' -234.4 t'  165.7 z  231.8  reach 0.0 mm
+   L   10.4 n   1 maxbreak   8.3 R_est  1.09  xyz ( -154.3    88.6   252.1)  S d' -226.5 t'  176.7 z  252.1  reach 0.0 mm
+   L   10.1 n   1 maxbreak  93.2 R_est  1.26  xyz ( -151.1    84.6   235.8)  S d' -225.4 t'  172.6 z  235.8  reach 0.0 mm
+   L    9.7 n   1 maxbreak  86.8 R_est  1.39  xyz ( -151.0    85.1   240.1)  S d' -225.2 t'  172.7 z  240.1  reach 0.0 mm
+   L    9.7 n   1 maxbreak  93.2 R_est  1.29  xyz ( -151.0    85.8   247.9)  S d' -225.3 t'  172.7 z  247.9  reach 0.0 mm
+   L    9.3 n   4 maxbreak  13.5 R_est  1.79  xyz ( -163.7    77.3   244.1)  S d' -240.3 t'  173.9 z  244.1  reach 9.3 mm
+   L    6.7 n   1 maxbreak 180.0 R_est  0.00  xyz ( -155.4    79.9   255.2)  S d' -232.8 t'  170.2 z  255.2  reach 0.0 mm
+   L    3.7 n   2 maxbreak  10.9 R_est  2.92  xyz ( -162.6    78.2   235.2)  S d' -238.4 t'  174.6 z  235.2  reach 3.7 mm
+GBG-SP-BT-r5c button.stl: 34 features, 1666.0 mm, 18 with a break >= 20 deg (no round)
+   L 1463.4 n 486 maxbreak 139.9 R_est  1.04  xyz (  155.5    83.5   243.9)  S d'   16.8 t'  -14.4 z  243.9  reach 166.5 mm
+   L   48.2 n  18 maxbreak 136.1 R_est  0.25  xyz (  154.4    77.0   254.9)  S d'   11.4 t'  -19.7 z  254.9  reach 0.0 mm
+   L   17.8 n  16 maxbreak  93.2 R_est  0.24  xyz (  159.5    78.3   243.7)  S d'   16.8 t'  -21.0 z  243.7  reach 0.0 mm
+   L   14.8 n   4 maxbreak  17.1 R_est  1.87  xyz (  164.3    75.5   244.1)  S d'   19.0 t'  -26.1 z  244.1  reach 14.8 mm
+   L   14.5 n  10 maxbreak 132.9 R_est  0.26  xyz (  154.0    73.2   231.8)  S d'   10.1 t'  -20.8 z  231.8  reach 0.0 mm
+   L   10.4 n   1 maxbreak   8.3 R_est  1.09  xyz (  154.3    88.6   252.1)  S d'   18.5 t'  -10.2 z  252.1  reach 0.0 mm
+   L   10.1 n   1 maxbreak  93.2 R_est  1.26  xyz (  151.1    84.6   235.8)  S d'   14.4 t'  -10.4 z  235.8  reach 0.0 mm
+   L   10.0 n   1 maxbreak   8.5 R_est  1.38  xyz (  154.2    87.7   240.0)  S d'   18.5 t'  -10.0 z  240.0  reach 0.0 mm
+   L    9.7 n   1 maxbreak  86.8 R_est  1.39  xyz (  151.0    85.1   240.1)  S d'   14.4 t'  -10.2 z  240.1  reach 0.0 mm
+   L    9.7 n   1 maxbreak  93.2 R_est  1.29  xyz (  151.0    85.8   247.9)  S d'   14.4 t'  -10.2 z  247.9  reach 0.0 mm
+   L    9.3 n   4 maxbreak  13.5 R_est  1.79  xyz (  163.7    77.3   244.1)  S d'   19.5 t'  -24.3 z  244.1  reach 9.3 mm
+   L    7.8 n   1 maxbreak  10.6 R_est  2.97  xyz (  150.6    91.3   244.0)  S d'   17.7 t'   -5.3 z  244.0  reach 0.0 mm
+GBG-SP-DP-D1-T0-r5c depth piece (1).stl: 13 features, 934.2 mm, 13 with a break >= 20 deg (no round)
+   L  586.1 n 197 maxbreak 172.0 R_est  1.55  xyz ( -103.8    38.3   183.4)  S d' -213.1 t'  110.8 z  183.4  reach 191.2 mm
+   L   76.0 n  20 maxbreak  90.0 R_est  0.59  xyz ( -127.8    38.0   183.0)  S d' -232.3 t'  125.2 z  183.0  reach 0.0 mm
+   L   72.9 n  30 maxbreak  90.0 R_est  0.30  xyz (  -96.0    32.5   194.0)  S d' -211.0 t'  100.7 z  194.0  reach 9.0 mm
+   L   72.9 n  30 maxbreak  90.0 R_est  0.30  xyz (  -96.0    32.5   172.0)  S d' -209.8 t'  102.3 z  172.0  reach 9.0 mm
+   L   19.4 n  16 maxbreak  45.6 R_est  2.47  xyz ( -115.0    38.0   189.0)  S d' -222.5 t'  117.0 z  189.0  reach 0.0 mm
+   L   19.4 n  16 maxbreak  45.6 R_est  2.47  xyz ( -115.0    38.0   177.0)  S d' -221.8 t'  117.8 z  177.0  reach 0.0 mm
+   L   17.2 n  16 maxbreak  90.0 R_est  1.04  xyz (  -99.1    32.5   194.0)  S d' -213.5 t'  102.6 z  194.0  reach 17.2 mm
+   L   17.2 n  16 maxbreak  90.0 R_est  1.04  xyz (  -99.1    32.5   172.0)  S d' -212.2 t'  104.1 z  172.0  reach 17.2 mm
+   L   17.2 n  16 maxbreak  90.0 R_est  0.16  xyz ( -120.1    46.2   183.0)  S d' -221.2 t'  127.0 z  183.0  reach 0.0 mm
+   L   10.6 n  16 maxbreak  44.4 R_est  2.53  xyz ( -113.6    38.0   189.0)  S d' -221.4 t'  116.1 z  189.0  reach 0.0 mm
+   L   10.6 n  16 maxbreak  44.4 R_est  2.53  xyz ( -113.6    38.0   177.0)  S d' -220.7 t'  117.0 z  177.0  reach 0.0 mm
+   L    9.3 n   1 maxbreak  28.2 R_est  3.32  xyz ( -114.1    42.2   168.2)  S d' -218.0 t'  121.2 z  168.2  reach 9.3 mm
+GBG-SP-DP-D1-T0-r5c depth piece.stl: 13 features, 934.2 mm, 13 with a break >= 20 deg (no round)
+   L  586.1 n 196 maxbreak 172.0 R_est  1.55  xyz (  103.8    38.3   183.4)  S d'  -48.3 t'  -14.9 z  183.4  reach 191.2 mm
+   L   76.0 n  20 maxbreak  90.0 R_est  0.60  xyz (  127.8    38.0   183.0)  S d'  -29.4 t'  -29.7 z  183.0  reach 0.0 mm
+   L   72.9 n  30 maxbreak  90.0 R_est  0.30  xyz (   96.0    32.5   194.0)  S d'  -58.6 t'  -15.5 z  194.0  reach 9.0 mm
+   L   72.9 n  30 maxbreak  90.0 R_est  0.30  xyz (   96.0    32.5   172.0)  S d'  -57.4 t'  -14.0 z  172.0  reach 9.0 mm
+   L   19.4 n  16 maxbreak  45.6 R_est  2.47  xyz (  115.0    38.0   189.0)  S d'  -39.9 t'  -22.3 z  189.0  reach 0.0 mm
+   L   19.4 n  16 maxbreak  45.6 R_est  2.47  xyz (  115.0    38.0   177.0)  S d'  -39.2 t'  -21.5 z  177.0  reach 0.0 mm
+   L   17.2 n  16 maxbreak  90.0 R_est  1.04  xyz (   99.1    32.5   194.0)  S d'  -56.2 t'  -17.4 z  194.0  reach 17.2 mm
+   L   17.2 n  16 maxbreak  90.0 R_est  1.04  xyz (   99.1    32.5   172.0)  S d'  -54.9 t'  -15.9 z  172.0  reach 17.2 mm
+   L   17.2 n  16 maxbreak  90.0 R_est  0.16  xyz (  120.1    46.2   183.0)  S d'  -30.5 t'  -18.5 z  183.0  reach 0.0 mm
+   L   10.6 n  16 maxbreak  44.4 R_est  2.53  xyz (  113.6    38.0   189.0)  S d'  -41.0 t'  -21.5 z  189.0  reach 0.0 mm
+   L   10.6 n  16 maxbreak  44.4 R_est  2.53  xyz (  113.6    38.0   177.0)  S d'  -40.3 t'  -20.7 z  177.0  reach 0.0 mm
+   L    9.3 n   1 maxbreak  28.2 R_est  3.32  xyz (  114.1    42.2   168.2)  S d'  -36.9 t'  -17.0 z  168.2  reach 9.3 mm
+GBG-SP-PD-r5c pad shell (1).stl: 82 features, 2607.0 mm, 43 with a break >= 20 deg (no round)
+   L  748.7 n 130 maxbreak 109.8 R_est  1.95  xyz (  -87.1    15.0   172.6)  S d' -213.4 t'   82.9 z  172.6  reach 114.8 mm
+   L  564.5 n 112 maxbreak 113.1 R_est  0.94  xyz (  -89.8    14.5   171.0)  S d' -215.7 t'   84.2 z  171.0  reach 0.0 mm
+   L  387.7 n  38 maxbreak  71.2 R_est  1.48  xyz (  -90.2    22.8   170.1)  S d' -211.0 t'   91.1 z  170.1  reach 387.7 mm
+   L  304.9 n  56 maxbreak 118.4 R_est  1.38  xyz (  -90.0    14.7   173.8)  S d' -215.9 t'   84.3 z  173.8  reach 20.0 mm
+   L  282.2 n  24 maxbreak  22.7 R_est  1.48  xyz (  -89.3    13.8   172.0)  S d' -215.8 t'   83.3 z  172.0  reach 282.2 mm
+   L   83.2 n  10 maxbreak 121.0 R_est  4.91  xyz (  -94.3    34.2   172.0)  S d' -207.4 t'  102.6 z  172.0  reach 0.0 mm
+   L   52.9 n   4 maxbreak  10.6 R_est  2.49  xyz (  -85.1   -25.5   172.3)  S d' -236.4 t'   49.5 z  172.3  reach 52.9 mm
+   L   21.7 n   2 maxbreak  13.3 R_est  2.04  xyz (  -83.5   -26.9   168.8)  S d' -235.8 t'   47.6 z  168.8  reach 0.0 mm
+   L   17.2 n  16 maxbreak  45.6 R_est  4.59  xyz (  -90.0    32.5   172.0)  S d' -205.0 t'   98.7 z  172.0  reach 0.0 mm
+   L   17.2 n  16 maxbreak  90.0 R_est  2.83  xyz (  -94.5    32.5   172.0)  S d' -208.6 t'  101.3 z  172.0  reach 17.2 mm
+   L   16.8 n   8 maxbreak  90.0 R_est  0.64  xyz (  -94.9    44.9   172.0)  S d' -201.3 t'  111.4 z  172.0  reach 0.0 mm
+   L   15.5 n   1 maxbreak  13.9 R_est  2.33  xyz (  -90.1    -1.9   209.6)  S d' -228.1 t'   68.7 z  209.6  reach 15.5 mm
+GBG-SP-PD-r5c pad shell.stl: 84 features, 2570.0 mm, 44 with a break >= 20 deg (no round)
+   L  672.4 n  95 maxbreak 109.8 R_est  1.88  xyz (   87.1    14.0   174.0)  S d'  -75.8 t'  -23.5 z  174.0  reach 72.2 mm
+   L  564.5 n 112 maxbreak 113.1 R_est  0.94  xyz (   89.8    14.5   171.0)  S d'  -73.2 t'  -24.5 z  171.0  reach 0.0 mm
+   L  387.7 n  38 maxbreak  71.2 R_est  1.47  xyz (   90.2    22.8   170.1)  S d'  -67.8 t'  -18.1 z  170.1  reach 387.7 mm
+   L  304.9 n  56 maxbreak 118.4 R_est  1.38  xyz (   90.0    14.7   173.8)  S d'  -73.1 t'  -24.7 z  173.8  reach 20.0 mm
+   L  282.2 n  24 maxbreak  23.1 R_est  1.48  xyz (   89.3    13.8   172.0)  S d'  -74.1 t'  -24.8 z  172.0  reach 282.2 mm
+   L   83.2 n  10 maxbreak 121.0 R_est  4.91  xyz (   94.3    34.2   172.0)  S d'  -57.7 t'  -11.7 z  172.0  reach 0.0 mm
+   L   52.9 n   4 maxbreak  10.6 R_est  2.49  xyz (   85.1   -25.5   172.3)  S d' -101.3 t'  -53.6 z  172.3  reach 52.9 mm
+   L   33.2 n  34 maxbreak  45.8 R_est  4.53  xyz (   87.5    32.5   172.0)  S d'  -64.1 t'   -8.9 z  172.0  reach 0.0 mm
+   L   21.7 n   2 maxbreak  13.3 R_est  2.04  xyz (   83.5   -26.9   168.8)  S d' -103.3 t'  -53.5 z  168.8  reach 0.0 mm
+   L   17.2 n  16 maxbreak  45.6 R_est  4.59  xyz (   90.0    32.5   172.0)  S d'  -62.1 t'  -10.4 z  172.0  reach 0.0 mm
+   L   17.2 n  16 maxbreak  90.0 R_est  2.83  xyz (   94.5    32.5   172.0)  S d'  -58.6 t'  -13.1 z  172.0  reach 17.2 mm
+   L   16.8 n   8 maxbreak  90.0 R_est  0.64  xyz (   94.9    44.9   172.0)  S d'  -50.7 t'   -3.5 z  172.0  reach 0.0 mm
+GBG-SP-RG-r5c clip ring (1).stl: 5 features, 1706.6 mm, 5 with a break >= 20 deg (no round)
+   L  718.7 n 136 maxbreak 165.2 R_est  1.02  xyz (  -89.4    10.9   172.7)  S d' -217.7 t'   81.1 z  172.7  reach 23.0 mm
+   L  466.3 n 102 maxbreak 163.4 R_est  0.29  xyz (  -88.1    14.6   170.7)  S d' -214.3 t'   83.3 z  170.7  reach 0.0 mm
+   L  228.3 n  45 maxbreak 105.6 R_est  0.27  xyz (  -88.8    13.9   172.1)  S d' -215.3 t'   83.1 z  172.1  reach 0.0 mm
+   L  227.8 n  43 maxbreak 115.7 R_est  0.45  xyz (  -88.1    14.0   172.0)  S d' -214.8 t'   82.7 z  172.0  reach 0.0 mm
+   L   65.4 n  12 maxbreak  91.0 R_est  1.04  xyz (  -92.0    45.1   168.9)  S d' -198.7 t'  110.1 z  168.9  reach 0.0 mm
+GBG-SP-RG-r5c clip ring.stl: 5 features, 1697.9 mm, 5 with a break >= 20 deg (no round)
+   L  718.7 n 136 maxbreak 165.2 R_est  1.02  xyz (   89.4    10.9   172.7)  S d'  -75.8 t'  -27.2 z  172.7  reach 23.0 mm
+   L  457.6 n 101 maxbreak 163.4 R_est  0.29  xyz (   88.0    14.5   171.3)  S d'  -74.6 t'  -23.4 z  171.3  reach 0.0 mm
+   L  228.3 n  45 maxbreak 105.6 R_est  0.27  xyz (   88.8    13.9   172.1)  S d'  -74.4 t'  -24.4 z  172.1  reach 0.0 mm
+   L  227.8 n  43 maxbreak 115.7 R_est  0.45  xyz (   88.1    14.0   172.0)  S d'  -74.9 t'  -24.0 z  172.0  reach 0.0 mm
+   L   65.4 n  12 maxbreak  91.0 R_est  1.04  xyz (   92.0    45.1   168.9)  S d'  -52.7 t'   -1.3 z  168.9  reach 0.0 mm
+GBG-SP-TF-r5c tell flag (orange) (1).stl: 2 features, 282.2 mm, 2 with a break >= 20 deg (no round)
+   L  272.0 n  85 maxbreak  94.0 R_est  0.44  xyz ( -159.9    79.2   276.2)  S d' -238.0 t'  170.9 z  276.2  reach 0.0 mm
+   L   10.1 n  66 maxbreak  21.7 R_est  0.43  xyz ( -161.0    77.8   253.6)  S d' -238.4 t'  172.1 z  253.6  reach 0.0 mm
+GBG-SP-TF-r5c tell flag (orange).stl: 2 features, 283.5 mm, 2 with a break >= 20 deg (no round)
+   L  273.4 n  86 maxbreak  94.0 R_est  0.43  xyz (  159.9    79.2   276.0)  S d'   15.9 t'  -22.8 z  276.0  reach 0.0 mm
+   L   10.1 n  66 maxbreak  21.5 R_est  0.43  xyz (  161.0    77.8   253.6)  S d'   17.2 t'  -22.9 z  253.6  reach 0.0 mm
+GBG-SP-TS-r5c tell strip (orange) (1).stl: 1 features, 84.3 mm, 1 with a break >= 20 deg (no round)
+   L   84.3 n 154 maxbreak  94.0 R_est  0.42  xyz ( -157.3    75.3   230.3)  S d' -235.7 t'  169.4 z  230.3  reach 0.0 mm
+GBG-SP-TS-r5c tell strip (orange).stl: 1 features, 84.3 mm, 1 with a break >= 20 deg (no round)
+   L   84.3 n 154 maxbreak  94.0 R_est  0.42  xyz (  157.3    75.3   230.3)  S d'   14.0 t'  -21.1 z  230.3  reach 0.0 mm
+carriers/GBG-SP-AR-L-L-HI-r5c carrier.stl: 125 features, 7989.2 mm, 59 with a break >= 20 deg (no round)
+   L 5195.0 n 2129 maxbreak 180.0 R_est  1.02  xyz (  150.3    81.6   255.3)  S d'   10.9 t'  -13.5 z  255.3  reach 1730.9 mm
+   L 1033.7 n 319 maxbreak 166.1 R_est  1.93  xyz (  124.3    37.2   271.3)  S d'  -37.7 t'  -34.2 z  271.3  reach 879.4 mm
+   L  241.7 n  61 maxbreak  99.4 R_est  0.29  xyz (  135.3    92.7   244.6)  S d'    6.3 t'    5.1 z  244.6  reach 0.0 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz (  115.2    38.0   271.0)  S d'  -44.4 t'  -28.1 z  271.0  reach 132.1 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz (  137.2    91.8   244.0)  S d'    7.3 t'    3.2 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz (  151.0    71.7   244.0)  S d'    6.0 t'  -21.1 z  244.0  reach 0.0 mm
+   L   56.7 n  32 maxbreak  75.2 R_est  1.17  xyz (  158.0    61.0   267.3)  S d'    3.8 t'  -35.5 z  267.3  reach 31.0 mm
+   L   48.5 n  17 maxbreak  46.3 R_est  0.93  xyz (  141.2    63.3   231.9)  S d'   -6.1 t'  -21.0 z  231.9  reach 17.6 mm
+   L   44.6 n  25 maxbreak  24.8 R_est  1.17  xyz (  154.1    65.1   272.6)  S d'    2.9 t'  -30.2 z  272.6  reach 42.0 mm
+   L   38.5 n   4 maxbreak  20.5 R_est  0.35  xyz (  164.3    55.9   235.5)  S d'    7.5 t'  -41.2 z  235.5  reach 0.5 mm
+   L   35.4 n  10 maxbreak 100.7 R_est  1.07  xyz (  156.3    74.1   255.7)  S d'   11.1 t'  -23.2 z  255.7  reach 0.0 mm
+   L   33.8 n   9 maxbreak  82.8 R_est  0.89  xyz (  163.6    70.8   277.5)  S d'   13.6 t'  -31.8 z  277.5  reach 29.5 mm
+carriers/GBG-SP-AR-L-L-LO-r5c carrier.stl: 133 features, 8476.1 mm, 45 with a break >= 20 deg (no round)
+   L 5940.1 n 2986 maxbreak 180.0 R_est  1.38  xyz (  151.4    78.9   253.9)  S d'   10.2 t'  -16.3 z  253.9  reach 2645.7 mm
+   L  738.7 n 193 maxbreak 127.5 R_est  1.92  xyz (  122.2    36.6   182.4)  S d'  -34.7 t'  -27.3 z  182.4  reach 56.7 mm
+   L  332.9 n 133 maxbreak  70.3 R_est  1.51  xyz (  130.5    37.8   181.7)  S d'  -27.3 t'  -31.3 z  181.7  reach 202.0 mm
+   L  241.7 n  61 maxbreak  99.4 R_est  0.29  xyz (  135.3    92.7   244.6)  S d'    6.3 t'    5.1 z  244.6  reach 0.0 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz (  115.2    38.0   183.0)  S d'  -39.4 t'  -22.0 z  183.0  reach 0.0 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz (  137.2    91.8   244.0)  S d'    7.3 t'    3.2 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz (  151.0    71.7   244.0)  S d'    6.0 t'  -21.1 z  244.0  reach 0.0 mm
+   L   54.2 n   9 maxbreak  21.8 R_est  2.65  xyz (  146.6    66.8   265.5)  S d'   -1.7 t'  -23.8 z  265.5  reach 49.9 mm
+   L   52.1 n   9 maxbreak  32.6 R_est  2.93  xyz (  164.5    57.2   236.4)  S d'    8.4 t'  -40.3 z  236.4  reach 52.1 mm
+   L   42.6 n   7 maxbreak  10.8 R_est  1.94  xyz (  164.5    72.2   233.6)  S d'   17.6 t'  -28.2 z  233.6  reach 42.6 mm
+   L   35.4 n  10 maxbreak 100.7 R_est  1.07  xyz (  156.3    74.1   255.7)  S d'   11.1 t'  -23.2 z  255.7  reach 0.0 mm
+   L   33.0 n  19 maxbreak  22.8 R_est  1.03  xyz (  163.1    74.5   243.1)  S d'   17.4 t'  -26.1 z  243.1  reach 0.0 mm
+carriers/GBG-SP-AR-L-S-HI-r5c carrier.stl: 122 features, 8259.9 mm, 51 with a break >= 20 deg (no round)
+   L 5529.1 n 2455 maxbreak 154.3 R_est  0.98  xyz (  150.9    81.0   256.8)  S d'   10.9 t'  -14.5 z  256.8  reach 2015.4 mm
+   L 1065.7 n 321 maxbreak 127.5 R_est  1.95  xyz (  124.5    37.3   249.5)  S d'  -36.2 t'  -32.8 z  249.5  reach 896.3 mm
+   L  241.7 n  61 maxbreak  99.4 R_est  0.29  xyz (  135.3    92.7   244.6)  S d'    6.3 t'    5.1 z  244.6  reach 0.0 mm
+   L  190.7 n  71 maxbreak 108.3 R_est  1.46  xyz (  162.3    54.7   224.5)  S d'    5.8 t'  -40.2 z  224.5  reach 85.0 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz (  115.2    38.0   249.0)  S d'  -43.1 t'  -26.6 z  249.0  reach 132.1 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz (  137.2    91.8   244.0)  S d'    7.3 t'    3.2 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz (  151.0    71.7   244.0)  S d'    6.0 t'  -21.1 z  244.0  reach 0.0 mm
+   L   45.0 n   4 maxbreak  20.3 R_est  1.66  xyz (  146.5    67.2   270.2)  S d'   -1.7 t'  -23.8 z  270.2  reach 44.2 mm
+   L   35.4 n  10 maxbreak 100.7 R_est  1.07  xyz (  156.3    74.1   255.7)  S d'   11.1 t'  -23.2 z  255.7  reach 0.0 mm
+   L   33.0 n  19 maxbreak  22.8 R_est  1.03  xyz (  163.1    74.5   243.1)  S d'   17.4 t'  -26.1 z  243.1  reach 0.0 mm
+   L   30.2 n   3 maxbreak  13.8 R_est  2.91  xyz (  164.4    65.2   266.3)  S d'   11.5 t'  -36.0 z  266.3  reach 0.0 mm
+   L   24.5 n   2 maxbreak  15.4 R_est  1.28  xyz (  150.4    93.4   298.6)  S d'   15.7 t'   -7.2 z  298.6  reach 0.0 mm
+carriers/GBG-SP-AR-L-S-LO-r5c carrier.stl: 110 features, 8312.0 mm, 54 with a break >= 20 deg (no round)
+   L 5630.2 n 2247 maxbreak 180.0 R_est  1.00  xyz (  151.2    79.9   254.9)  S d'   10.6 t'  -15.4 z  254.9  reach 2328.0 mm
+   L  760.7 n 200 maxbreak 127.5 R_est  1.96  xyz (  122.1    37.2   204.9)  S d'  -35.7 t'  -28.4 z  204.9  reach 401.9 mm
+   L  241.7 n  61 maxbreak  99.4 R_est  0.29  xyz (  135.3    92.7   244.6)  S d'    6.3 t'    5.1 z  244.6  reach 0.0 mm
+   L  198.7 n  87 maxbreak  51.1 R_est  1.80  xyz (  130.9    36.6   203.9)  S d'  -29.0 t'  -34.0 z  203.9  reach 163.2 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz (  115.2    38.0   205.0)  S d'  -40.6 t'  -23.6 z  205.0  reach 102.0 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz (  137.2    91.8   244.0)  S d'    7.3 t'    3.2 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz (  151.0    71.7   244.0)  S d'    6.0 t'  -21.1 z  244.0  reach 0.0 mm
+   L   83.4 n  25 maxbreak  19.4 R_est  1.99  xyz (  128.9    38.0   205.0)  S d'  -29.7 t'  -31.8 z  205.0  reach 66.7 mm
+   L   52.1 n   9 maxbreak  32.6 R_est  2.93  xyz (  164.5    57.2   236.3)  S d'    8.4 t'  -40.3 z  236.3  reach 52.1 mm
+   L   51.4 n  31 maxbreak  68.2 R_est  0.75  xyz (  159.8    58.0   214.7)  S d'    6.4 t'  -35.3 z  214.7  reach 9.2 mm
+   L   48.2 n  25 maxbreak  76.4 R_est  0.55  xyz (  157.8    53.2   234.7)  S d'    0.7 t'  -39.3 z  234.7  reach 30.7 mm
+   L   47.0 n   4 maxbreak  26.1 R_est  1.99  xyz (  146.5    66.8   265.3)  S d'   -1.7 t'  -23.8 z  265.3  reach 45.9 mm
+carriersR/GBG-SP-AR-R-L-HI-r5c carrier.stl: 107 features, 7885.8 mm, 45 with a break >= 20 deg (no round)
+   L 5437.5 n 2202 maxbreak 180.0 R_est  1.02  xyz ( -150.7    80.9   254.9)  S d' -228.4 t'  168.2 z  254.9  reach 1705.3 mm
+   L 1004.4 n 302 maxbreak 166.1 R_est  1.96  xyz ( -124.1    37.3   271.2)  S d' -234.7 t'  116.3 z  271.2  reach 850.1 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz ( -115.2    38.0   271.0)  S d' -227.3 t'  111.4 z  271.0  reach 132.1 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz ( -137.2    91.8   244.0)  S d' -210.5 t'  169.4 z  244.0  reach 0.0 mm
+   L  119.7 n  68 maxbreak  76.5 R_est  1.14  xyz ( -156.6    62.2   268.7)  S d' -245.3 t'  156.0 z  268.7  reach 85.5 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz ( -151.0    71.7   244.0)  S d' -233.6 t'  161.7 z  244.0  reach 0.0 mm
+   L  101.5 n  30 maxbreak  97.4 R_est  0.30  xyz ( -135.8    90.8   222.7)  S d' -208.7 t'  169.3 z  222.7  reach 0.0 mm
+   L   39.9 n  22 maxbreak  83.1 R_est  0.84  xyz ( -158.6    54.7   262.8)  S d' -251.1 t'  151.6 z  262.8  reach 18.1 mm
+   L   36.3 n   3 maxbreak  14.9 R_est  1.99  xyz ( -144.6    70.7   276.3)  S d' -231.0 t'  154.9 z  276.3  reach 36.3 mm
+   L   35.4 n  10 maxbreak 100.7 R_est  1.07  xyz ( -156.3    74.1   255.7)  S d' -237.1 t'  166.1 z  255.7  reach 0.0 mm
+   L   24.5 n   2 maxbreak  15.4 R_est  1.28  xyz ( -150.4    93.4   298.6)  S d' -223.1 t'  175.0 z  298.6  reach 0.0 mm
+   L   22.8 n   4 maxbreak  93.9 R_est  0.31  xyz ( -133.6   101.0   284.0)  S d' -204.3 t'  171.8 z  284.0  reach 0.0 mm
+carriersR/GBG-SP-AR-R-L-LO-r5c carrier.stl: 143 features, 8189.5 mm, 46 with a break >= 20 deg (no round)
+   L 5634.0 n 2245 maxbreak 180.0 R_est  1.01  xyz ( -151.4    80.0   254.8)  S d' -229.5 t'  167.9 z  254.8  reach 2328.7 mm
+   L  727.7 n 192 maxbreak 127.5 R_est  1.94  xyz ( -122.2    36.7   182.5)  S d' -228.6 t'  120.7 z  182.5  reach 56.7 mm
+   L  279.6 n 112 maxbreak  59.4 R_est  2.02  xyz ( -130.3    37.0   181.9)  S d' -234.8 t'  125.9 z  181.9  reach 149.7 mm
+   L  191.8 n 536 maxbreak 146.2 R_est  1.49  xyz ( -159.3    57.8   258.6)  S d' -249.5 t'  154.7 z  258.6  reach 190.5 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz ( -115.2    38.0   183.0)  S d' -222.3 t'  117.5 z  183.0  reach 0.0 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz ( -137.2    91.8   244.0)  S d' -210.5 t'  169.4 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz ( -151.0    71.7   244.0)  S d' -233.6 t'  161.7 z  244.0  reach 0.0 mm
+   L  101.5 n  30 maxbreak  97.4 R_est  0.30  xyz ( -135.8    90.8   222.7)  S d' -208.7 t'  169.3 z  222.7  reach 0.0 mm
+   L   83.2 n  51 maxbreak 174.1 R_est  0.43  xyz ( -147.3    61.7   203.1)  S d' -234.4 t'  154.4 z  203.1  reach 46.5 mm
+   L   51.4 n   7 maxbreak  23.3 R_est  3.91  xyz ( -146.5    66.9   266.8)  S d' -234.3 t'  153.7 z  266.8  reach 50.0 mm
+   L   42.6 n   7 maxbreak  10.8 R_est  1.94  xyz ( -164.5    72.2   233.6)  S d' -243.5 t'  171.1 z  233.6  reach 42.6 mm
+   L   35.4 n  10 maxbreak 100.7 R_est  1.07  xyz ( -156.3    74.1   255.7)  S d' -237.1 t'  166.1 z  255.7  reach 0.0 mm
+carriersR/GBG-SP-AR-R-S-HI-r5c carrier.stl: 103 features, 7963.2 mm, 46 with a break >= 20 deg (no round)
+   L 5634.7 n 2460 maxbreak 176.4 R_est  0.99  xyz ( -151.4    80.6   255.7)  S d' -229.2 t'  168.3 z  255.7  reach 1952.8 mm
+   L 1039.8 n 307 maxbreak 127.5 R_est  1.96  xyz ( -124.3    37.3   249.5)  S d' -233.7 t'  117.9 z  249.5  reach 884.5 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz ( -115.2    38.0   249.0)  S d' -226.0 t'  113.0 z  249.0  reach 132.1 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz ( -137.2    91.8   244.0)  S d' -210.5 t'  169.4 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz ( -151.0    71.7   244.0)  S d' -233.6 t'  161.7 z  244.0  reach 0.0 mm
+   L  101.5 n  30 maxbreak  97.4 R_est  0.30  xyz ( -135.8    90.8   222.7)  S d' -208.7 t'  169.3 z  222.7  reach 0.0 mm
+   L   90.2 n  13 maxbreak  15.0 R_est  1.99  xyz ( -144.5    68.5   265.1)  S d' -231.7 t'  153.8 z  265.1  reach 90.2 mm
+   L   35.4 n  10 maxbreak 100.7 R_est  1.07  xyz ( -156.3    74.1   255.7)  S d' -237.1 t'  166.1 z  255.7  reach 0.0 mm
+   L   31.0 n   9 maxbreak  12.4 R_est  1.05  xyz ( -164.3    76.0   280.4)  S d' -243.6 t'  170.8 z  280.4  reach 6.4 mm
+   L   24.5 n   2 maxbreak  15.4 R_est  1.28  xyz ( -150.4    93.4   298.6)  S d' -223.1 t'  175.0 z  298.6  reach 0.0 mm
+   L   22.8 n   4 maxbreak  93.9 R_est  0.31  xyz ( -133.6   101.0   284.0)  S d' -204.3 t'  171.8 z  284.0  reach 0.0 mm
+   L   21.8 n  12 maxbreak  13.5 R_est  2.03  xyz ( -162.9    73.3   243.2)  S d' -242.0 t'  170.4 z  243.2  reach 0.0 mm
+carriersR/GBG-SP-AR-R-S-LO-r5c carrier.stl: 117 features, 8093.4 mm, 55 with a break >= 20 deg (no round)
+   L 5454.8 n 2188 maxbreak 180.0 R_est  1.01  xyz ( -150.9    80.9   254.9)  S d' -228.5 t'  168.3 z  254.9  reach 2077.6 mm
+   L  749.7 n 199 maxbreak 127.5 R_est  1.96  xyz ( -122.1    37.3   205.1)  S d' -229.4 t'  119.6 z  205.1  reach 390.9 mm
+   L  160.8 n 124 maxbreak 105.7 R_est  1.92  xyz ( -115.2    38.0   205.0)  S d' -223.5 t'  116.0 z  205.0  reach 102.0 mm
+   L  160.2 n  64 maxbreak  27.6 R_est  1.99  xyz ( -130.5    37.1   203.0)  S d' -236.1 t'  124.7 z  203.0  reach 137.6 mm
+   L  147.2 n  63 maxbreak 142.4 R_est  0.73  xyz ( -161.8    54.3   246.6)  S d' -252.9 t'  154.3 z  246.6  reach 137.8 mm
+   L  121.4 n  40 maxbreak  93.2 R_est  1.86  xyz ( -137.2    91.8   244.0)  S d' -210.5 t'  169.4 z  244.0  reach 0.0 mm
+   L  105.6 n  40 maxbreak  93.2 R_est  1.90  xyz ( -151.0    71.7   244.0)  S d' -233.6 t'  161.7 z  244.0  reach 0.0 mm
+   L  101.5 n  30 maxbreak  97.4 R_est  0.30  xyz ( -135.8    90.8   222.7)  S d' -208.7 t'  169.3 z  222.7  reach 0.0 mm
+   L   83.4 n  25 maxbreak  19.3 R_est  2.00  xyz ( -128.9    38.0   205.0)  S d' -234.4 t'  124.3 z  205.0  reach 66.7 mm
+   L   76.9 n  29 maxbreak  16.4 R_est  1.49  xyz ( -157.8    59.6   264.1)  S d' -247.5 t'  154.9 z  264.1  reach 76.9 mm
+   L   48.3 n  30 maxbreak  59.5 R_est  0.92  xyz ( -159.2    58.6   213.0)  S d' -246.3 t'  158.4 z  213.0  reach 6.6 mm
+   L   42.6 n   7 maxbreak  10.8 R_est  1.94  xyz ( -164.5    72.2   233.6)  S d' -243.5 t'  171.1 z  233.6  reach 42.6 mm
+TOTAL flagged features: 1510  sharp: 663
+EXIT=0

@@ -1,0 +1,11 @@
+8 pins, carriers: ['GBG-SP-AR-L-L-LO-r5c carrier.stl', 'GBG-SP-AR-R-L-LO-r5c carrier.stl']
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (1).stl                    in GBG-SP-AR-L-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x 115.4 y 35.9 z 192.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (2).stl                    in GBG-SP-AR-L-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x 115.4 y 44.8 z 174.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (3).stl                    in GBG-SP-AR-L-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x 115.4 y 35.9 z 174.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (4).stl                    in GBG-SP-AR-R-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x -115.4 y 40.2 z 192.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (5).stl                    in GBG-SP-AR-R-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x -115.4 y 31.1 z 192.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (6).stl                    in GBG-SP-AR-R-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x -115.4 y 40.2 z 174.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (7).stl                    in GBG-SP-AR-R-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x -115.4 y 31.1 z 174.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22.stl                        in GBG-SP-AR-L-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x 115.4 y 44.8 z 192.0), outside 0.0 %
+WORST skin 1.50 (PASS >= 1.2)
+EXIT=0

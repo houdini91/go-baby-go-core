@@ -1,0 +1,10 @@
+cap only   : press mu.2   9.87  mu.3  10.59 | return mu.3   2.40 | insert mu.2  22.06 mu.3  69.97
+bolt only  : press mu.2  15.23  mu.3  21.27 | return mu.3  -1.00 | insert mu.2   5.54 mu.3   8.09
+cap + bolt : press mu.2  23.94  mu.3  30.57 | return mu.3   3.26 | insert mu.2  25.48 mu.3  71.82
+two-part (bolt spring at release 5.20 N): button part press mu.2  10.21/ 13.45/  8.23 mu.3  12.21/ 18.41/  9.13; insertion = the bolt alone (coaxial spring): ~ 3.0 N + band friction
+two-part, bolt spring only (new type) at latched L (bolt bore seat on the plug floor 3.7):
+  L 22.0: pre 1.38 rel 5.20 margin 8.1 | press mu.2  10.21/ 13.45/  8.23 mu.3  12.21/ 18.41/  9.13 | button return mu.3    JAM/   JAM/   JAM
+  L 20.0: pre 2.30 rel 6.12 margin 6.1 | press mu.2  12.01/ 15.83/  9.68 mu.3  14.37/ 21.67/ 10.75 | button return mu.3    JAM/   JAM/   JAM
+  L 19.0: pre 2.76 rel 6.58 margin 5.1 | press mu.2  12.92/ 17.02/ 10.41 mu.3  15.45/ 23.30/ 11.55 | button return mu.3    JAM/   JAM/   JAM
+  L 18.0: pre 3.22 rel 7.04 margin 4.1 | press mu.2  13.82/ 18.21/ 11.14 mu.3  16.53/ 24.93/ 12.36 | button return mu.3    JAM/   JAM/   JAM
+EXIT=0

@@ -1,0 +1,36 @@
+lift 3.28 along world z: seated lifted catch x wing 0.0000 mm3; unlifted catch x wing 0.0000
+  phi  -1.00: lifted catch x wing 0.002 mm3
+  phi  -1.25: lifted catch x wing 0.154 mm3
+  phi  -1.50: lifted catch x wing 0.679 mm3
+  phi  -1.75: lifted catch x wing 1.574 mm3
+  phi  -2.00: lifted catch x wing 2.744 mm3
+  phi  -2.25: lifted catch x wing 4.119 mm3
+  phi  -2.50: lifted catch x wing 5.679 mm3
+  phi  -2.75: lifted catch x wing 7.424 mm3
+  phi  -3.00: lifted catch x wing 9.189 mm3
+  phi  -3.25: lifted catch x wing 10.775 mm3
+  phi  -3.50: lifted catch x wing 12.061 mm3
+  phi  -3.75: lifted catch x wing 13.006 mm3
+  phi  -4.00: lifted catch x wing 13.607 mm3
+  phi  -4.25: lifted catch x wing 13.928 mm3
+  phi  -4.50: lifted catch x wing 14.089 mm3
+  phi  -4.75: lifted catch x wing 14.138 mm3
+  phi  -5.00: lifted catch x wing 14.113 mm3
+  phi  -5.25: lifted catch x wing 14.062 mm3
+  phi  -5.50: lifted catch x wing 14.040 mm3
+  phi  -5.75: lifted catch x wing 14.062 mm3
+  phi  -6.00: lifted catch x wing 14.136 mm3
+  phi  -6.25: lifted catch x wing 14.264 mm3
+  phi  -6.50: lifted catch x wing 14.432 mm3
+  phi  -6.75: lifted catch x wing 14.629 mm3
+  phi  -7.00: lifted catch x wing 14.841 mm3
+  phi  -7.25: lifted catch x wing 15.053 mm3
+  phi  -7.50: lifted catch x wing 15.248 mm3
+  phi  -7.75: lifted catch x wing 15.417 mm3
+  phi  -8.00: lifted catch x wing 15.558 mm3
+  phi  -8.25: lifted catch x wing 15.685 mm3
+  phi  -8.50: lifted catch x wing 15.802 mm3
+  phi  -8.75: lifted catch x wing 15.866 mm3
+  phi  -9.00: lifted catch x wing 15.829 mm3
+WORST lifted catch x wing over the withdrawal: 15.8663 mm3 at (phi, sh) (-8.75, 0.0); carrier x wing 0.0000 at None
+EXIT=0

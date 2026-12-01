@@ -1,0 +1,26 @@
+spring: k 0.0822 N/mm (formula, G 79 GPa), solid 4.20, free 45.0; tau at solid 1223 MPa, at the stop 1181 MPa (music wire 0.35: UTS ~2700-3000, 0.45 UTS ~1200-1350 static)
+bolt spring pre 1.89 / release 2.57 / stop 2.62 N, L at the stop 13.1 -> margin to solid 8.90
+button spring pre 2.51 / release 3.19 / stop 3.24 N, L at the stop 5.6 -> margin to solid 1.40
+| target | thumb -22 (centre) / -27 / -17 | result |
+| press <= 12 @ mu 0.2 |   8.20 /  10.02 /   6.94 | PASS |
+| press <= 15 @ mu 0.3 (deviation) |   9.62 /  12.95 /   7.65 | PASS |
+| return >= 1.5 @ mu 0.3, latched |   2.69 /   2.03 /   3.59 | PASS |
+| return >= 1.5 @ mu 0.3, along the stroke (min over u, thumb) | 2.06 | PASS |
+| bolt re-latch >= 1.5 net @ mu 0.3 | 1.86 | PASS |
+| insertion <= 25 (bolt lead-in LP peak + 1 N plug friction, l20 convention) | mu .2 3.74 / mu .3 5.00 | PASS |
+sensitivity (cavities NOT re-tuned): worst press mu.2 (+-5) / worst press mu.3 / worst return mu.3 (latched + stroke) / relatch
+  k x 0.90 :  9.01 / 11.66 / 1.83 / 1.67   PASS
+  k x 0.95 :  9.52 / 12.31 / 1.93 / 1.77   PASS
+  nominal  : 10.02 / 12.95 / 2.03 / 1.86   PASS
+  k x 1.05 : 10.52 / 13.60 / 2.13 / 1.95   PASS
+  k x 1.10 : 11.02 / 14.25 / 2.23 / 2.05   PASS
+  k x 1.15 : 11.52 / 14.90 / 2.33 / 2.14   PASS
+  k x 0.85 :  8.51 / 11.01 / 1.72 / 1.58   PASS
+  free 44  :  9.72 / 12.56 / 1.96 / 1.78   PASS
+  free 46  : 10.31 / 13.34 / 2.10 / 1.94   PASS
+press @ thumb centre vs mu (0.1 / 0.15 / 0.2 / 0.25 / 0.3):   6.93 /   7.55 /   8.20 /   8.89 /   9.62
+50 N forced press:
+  free: the skirt lands on the well floor after 8.9 (bolt retract 8.9, 0.9 clear of the wall); springs 2.62 + 3.24 N; skirt foot ~150 mm2 -> 0.33 MPa bearing
+  bolt jammed (child load): the bar tips stop on the bolt foot (G 0) = the stop; bar = 3 webs 4.0 (z) x 6.3 (d') from t' -15 to -2: M at t' -14.3 = 50 x 12.3 = 615 Nmm, W 79.4 -> 7.7 MPa; full bar at t' -21 (spring bore 6.6 out of 27): M = ledge force x (t' -2 - -21) = 50 x 19 = 950 Nmm, W 135 -> 7.0 MPa; foot 3 x (4.0 x 2.5) cantilever 1.5: M 75, W 12.5 -> 6.0 MPa  (limit 9 = 18 cross-layer / 2; all in the layer plane, printed z-up)
+held by shape @ mu 0.05: bolt bearing faces normal t' / z, travel d' -> 0 N along the travel (unchanged from l25/design.log): PASS
+EXIT=0

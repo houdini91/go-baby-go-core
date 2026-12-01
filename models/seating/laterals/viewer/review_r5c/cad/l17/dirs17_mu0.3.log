@@ -1,0 +1,11 @@
+lateral +x (out) lean   teeth total    168 N  worst one-tooth share 1.00  tooth x fuse  2.83 | catch load    63 catch x fuse  5.98 | plug 800 | wing dent 464 (catch (rotate-back)) | first 464 wing dent | bosses 25->8877
+lateral +x (out) corner teeth total    239 N  worst one-tooth share 1.00  tooth x fuse  1.99 | catch load   135 catch x fuse  2.80 | plug 504 | wing dent 353 (catch (rotate-back)) | first 348 tenon fuse (kit) | bosses 11->20855
+forward -y lean   teeth total    215 N  worst one-tooth share 1.00  tooth x fuse  2.21 | catch load    79 catch x fuse  4.80 | plug 801 | wing dent 375 (catch (rotate-back)) | first 375 wing dent | bosses 19->11542
+forward -y corner teeth total    304 N  worst one-tooth share 1.00  tooth x fuse  1.57 | catch load   177 catch x fuse  2.15 | plug 688 | wing dent 299 (catch (rotate-back)) | first 299 wing dent | bosses 19->12142
+up +z    lean   teeth total      9 N  worst one-tooth share 0.92  tooth x fuse 54.40 | catch load    97 catch x fuse  3.93 | plug 1269 | wing dent 1335 (catch (rotate-back)) | first 570 arm (kit) | bosses 39->5792
+up +z    corner teeth total     16 N  worst one-tooth share 1.00  tooth x fuse 30.63 | catch load    12 catch x fuse 30.47 | plug 1003 | wing dent 709 (catch (rotate-back)) | first 348 tenon fuse (kit) | bosses 31->7159
+down -z  lean   teeth total     90 N  worst one-tooth share 0.53  tooth x fuse  9.87 | catch load     4 catch x fuse 84.60 | plug 1474 | wing dent 2404 (throat floor) | first 570 arm (kit) | bosses 54->4163
+down -z  corner teeth total    191 N  worst one-tooth share 1.00  tooth x fuse  2.50 | catch load    25 catch x fuse 15.43 | plug 1229 | wing dent 1557 (hook on ledge (pull-out)) | first 348 tenon fuse (kit) | bosses 71->3169
+back +y  lean   teeth total    164 N  worst one-tooth share 0.95  tooth x fuse  3.06 | catch load    39 catch x fuse  9.70 | plug 1117 | wing dent 1401 (hook on ledge (pull-out)) | first 570 arm (kit) | bosses 11->20655
+back +y  corner teeth total    240 N  worst one-tooth share 1.00  tooth x fuse  1.99 | catch load    27 catch x fuse 13.92 | plug 970 | wing dent 1041 (hook on ledge (pull-out)) | first 348 tenon fuse (kit) | bosses 12->18182
+EXIT=0

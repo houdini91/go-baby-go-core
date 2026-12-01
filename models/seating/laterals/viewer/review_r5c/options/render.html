@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>render</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>body{margin:0;background:#fff}</style></head><body><div id="s">rendering</div>
+<script type="module">
+// Renders the shots listed in <set>.json to PNGs and POSTs them to the local server (server.py). Design-study renders only.
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { toCreasedNormals, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+const set = new URLSearchParams(location.search).get('set');
+const cfg = await (await fetch(set + '.json', { cache: 'no-store' })).json();
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = THREE.SRGBColorSpace;
+r.shadowMap.enabled = false; document.body.appendChild(r.domElement);
+const loader = new STLLoader(); const cache = {};
+async function geo(f, crease) {
+  const k = f + '|' + crease; if (cache[k]) return cache[k];
+  const g0 = loader.parse(await (await fetch(f, { cache: 'no-store' })).arrayBuffer());
+  g0.deleteAttribute('normal'); const g1 = mergeVertices(g0, 1e-4);
+  return (cache[k] = toCreasedNormals(g1, crease * Math.PI / 180));
+}
+const SS = 2;
+for (const sh of cfg.shots) {
+  const W = sh.w || 1400, H = sh.h || 1000; r.setPixelRatio(1); r.setSize(W * SS, H * SS, false);
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(sh.bg || '#f3f4f6');
+  const cam = new THREE.PerspectiveCamera(sh.cam.fov || 20, W / H, 1, 5000); cam.up.set(0, 0, 1);
+  cam.position.set(...sh.cam.pos); cam.lookAt(new THREE.Vector3(...sh.cam.tgt)); sc.add(cam);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x9a9590, 1.25));
+  const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(-0.5, 0.9, 1.2); cam.add(key);
+  const fill = new THREE.DirectionalLight(0xfff4ea, 0.6); fill.position.set(1.2, -0.2, 0.4); cam.add(fill);
+  const rim = new THREE.DirectionalLight(0xe8f0ff, 0.7); rim.position.set(0, 1, -1); cam.add(rim);
+  for (const m of sh.meshes) {
+    const g = await geo(m.f, m.crease ?? 35);
+    const mat = new THREE.MeshStandardMaterial({ color: m.c, roughness: m.rough ?? 0.6, metalness: m.metal ?? 0, transparent: (m.o ?? 1) < 1, opacity: m.o ?? 1, side: THREE.DoubleSide, depthWrite: (m.o ?? 1) >= 1 });
+    const me = new THREE.Mesh(g, mat); if (m.ro) me.renderOrder = m.ro; sc.add(me);
+    if (m.edges) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, m.edges), new THREE.LineBasicMaterial({ color: 0x333333 })); sc.add(e); }
+  }
+  for (const p of sh.points || []) { const s = new THREE.Mesh(new THREE.SphereGeometry(p.r || 1.2, 16, 12), new THREE.MeshBasicMaterial({ color: p.c || '#e0302a' })); s.position.set(...p.p); sc.add(s); }
+  r.render(sc, cam);
+  const big = r.domElement; const c2 = document.createElement('canvas'); c2.width = W; c2.height = H;
+  c2.getContext('2d').drawImage(big, 0, 0, W, H);
+  const blob = await new Promise((ok) => c2.toBlob(ok, 'image/png'));
+  await fetch((cfg.out || 'img') + '/' + sh.name + '.png', { method: 'POST', body: blob });
+  document.getElementById('s').textContent = 'done ' + sh.name;
+}
+await fetch('tmp/done_' + set + '.txt', { method: 'POST', body: 'ok' });
+</script></body></html>

@@ -1,0 +1,20 @@
+coupon plug end 'CPN-P r5c': 11 glyph wall groups in the box, 0 not at the full depth 0.4+-0.06
+  clean-face rays: 1975, face 640, glyph floor 87, OFF 1234 (miss 155)
+   off at u -9.9 v -3.0 residual miss
+   off at u -9.6 v -3.0 residual miss
+   off at u -9.4 v -3.0 residual miss
+   off at u -9.1 v -3.0 residual miss
+   off at u -8.9 v -3.0 residual miss
+   off at u -8.6 v -3.0 residual miss
+RESULT FAIL (PARTIAL / not on one clean face)
+EXIT=1
+coupon slice 'CPN-W r5c': 9 glyph wall groups in the box, 0 not at the full depth 0.4+-0.06
+  clean-face rays: 2958, face 2202, glyph floor 329, OFF 425 (miss 228)
+   off at u -12.7 v -3.5 residual miss
+   off at u -12.4 v -3.5 residual miss
+   off at u -12.2 v -3.5 residual miss
+   off at u -11.9 v -3.5 residual miss
+   off at u -11.7 v -3.5 residual miss
+   off at u -11.4 v -3.5 residual miss
+RESULT FAIL (PARTIAL / not on one clean face)
+EXIT=1

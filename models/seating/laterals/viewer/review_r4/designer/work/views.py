@@ -1,6 +1,6 @@
 import numpy as np, sys, time
 from load import load; from render import render, Q
-OUT='/home/mikey/go-baby-go-core/models/seating/laterals/viewer/review_r4/designer/'
+import os; OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')+'/'
 C=dict(wing=(0.86,0.83,0.77),armrest=(0.80,0.80,0.80),back=(0.82,0.82,0.82),base=(0.75,0.75,0.75),carrier=(0.96,0.96,0.97),button=(1.0,0.45,0.18),depth=(0.95,0.95,0.96),cushion=(0.20,0.26,0.45),pad=(0.9,0.9,0.92),blankA=(0.3,0.65,0.85),blankB=(0.3,0.65,0.85))
 def P(names): return [(load(n),C[n]) for n in names]
 kit=['carrier','button','depth','cushion','blankA','blankB']

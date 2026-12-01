@@ -1,0 +1,10 @@
+e 7.0 z 230.5-257.5: raw skin min 0.89 at t' -2.2 z 234.8 -> with +1.5 bulge 2.39 (>= 2.5)
+e 7.0 z 229.0-259.0: raw skin min 0.18 at t' -2.2 z 259.2 -> with +1.5 bulge 1.68 (>= 2.5)
+e 7.0 z 229.0-256.0: raw skin min 0.89 at t' -2.2 z 237.9 -> with +1.5 bulge 2.39 (>= 2.5)
+e 7.5 z 230.5-257.5: raw skin min 0.39 at t' -2.2 z 234.8 -> with +1.5 bulge 1.89 (>= 2.5)
+e 7.5 z 229.0-259.0: raw skin min -0.32 at t' -2.2 z 259.2 -> with +1.5 bulge 1.18 (>= 2.5)
+e 7.5 z 229.0-256.0: raw skin min 0.39 at t' -2.2 z 237.9 -> with +1.5 bulge 1.89 (>= 2.5)
+e 8.0 z 230.5-257.5: raw skin min -0.11 at t' -2.2 z 234.8 -> with +1.5 bulge 1.39 (>= 2.5)
+e 8.0 z 229.0-259.0: raw skin min -0.82 at t' -2.2 z 259.2 -> with +1.5 bulge 0.68 (>= 2.5)
+e 8.0 z 229.0-256.0: raw skin min -0.11 at t' -2.2 z 237.9 -> with +1.5 bulge 1.39 (>= 2.5)
+EXIT=0

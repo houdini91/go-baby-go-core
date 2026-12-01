@@ -1,0 +1,10 @@
+kit-off: 4 regions only a 5.5 finger reaches; deepest along --into: 20.2 mm at frame [22.8, -11.0, 267.5]..[29.5, 9.2, 311.8] (4057 cells, extent along 0,1,0: 20.2)
+
+== probe trap [fs36b]  (14 s)
+| rule | measured | limit | verdict | note |
+|---|---|---|---|---|
+| TRAP-KITOFF | 20.2 | < 10.0 mm | FAIL | 4 regions; deepest at [22.8, -11.0, 267.5]..[29.5, 9.2, 311.8] |
+| control: 7.5 x 40 slot cut at 11,0,250 | FAIL | must be FAIL | OK, the instrument sees | deepest 20.2 mm |
+VERDICT FAIL
+RESULT {"check": "probe trap", "concept": "fs36b", "verdict": "FAIL", "rows": [{"rule": "TRAP-KITOFF", "value": 20.2, "limit": "< 10.0 mm", "verdict": "FAIL", "note": "4 regions; deepest at [22.8, -11.0, 267.5]..[29.5, 9.2, 311.8]"}], "controls": [{"name": "7.5 x 40 slot cut at 11,0,250", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "deepest 20.2 mm"}], "info": {}}
+EXIT=1

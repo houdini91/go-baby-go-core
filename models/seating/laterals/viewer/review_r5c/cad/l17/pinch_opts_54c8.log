@@ -1,0 +1,20 @@
+GBG-SP-AR-L-L-LO-r5c carrier.stl: 10726 back-facing points within 30 of the chair seated (~4118 mm2)
+ closing through 5: whole turn 1460 mm2, pure rotation only 1047 mm2
+ closing through 12 -> <12 (5-12 band entered from > 12): 2285 mm2
+  closing5 (turn): z 205..306, d' -5.8..24.1, t' -19.5..-14.1, seated gap max 5.33; in the mouth projection 132 mm2
+     z 190-210:   109 mm2, seated gap 0.39..4.95, t' -19.3..-14.2
+     z 210-230:   342 mm2, seated gap 0.36..4.99, t' -19.3..-14.1
+     z 230-250:   252 mm2, seated gap 0.41..4.67, t' -19.0..-14.1
+     z 250-270:   238 mm2, seated gap 0.47..3.22, t' -17.4..-14.1
+     z 270-290:   227 mm2, seated gap 0.46..3.06, t' -17.3..-14.1
+     z 290-310:   292 mm2, seated gap 0.31..5.33, t' -19.5..-14.1
+  closing5 (rotation): z 205..290, d' -5.8..24.1, t' -19.3..-14.1, seated gap max 4.99; in the mouth projection 84 mm2
+     z 190-210:   109 mm2, seated gap 0.39..4.95, t' -19.3..-14.2
+     z 210-230:   342 mm2, seated gap 0.36..4.99, t' -19.3..-14.1
+     z 230-250:   252 mm2, seated gap 0.41..4.67, t' -19.0..-14.1
+     z 250-270:   238 mm2, seated gap 0.47..3.22, t' -17.4..-14.1
+     z 270-290:   106 mm2, seated gap 0.46..3.06, t' -17.3..-14.1
+     z 290-310:     0 mm2, seated gap 3.01..3.01, t' -17.3..-17.3
+ rear trim at TF - 5.5: closing5 left 132 mm2 (rotation only 84), 5-12 band left 933 mm2
+ rear trim at TF - 12.0: closing5 left 132 mm2 (rotation only 84), 5-12 band left 150 mm2
+ rear trim at TF - 25.0: closing5 left 132 mm2 (rotation only 84), 5-12 band left 149 mm2

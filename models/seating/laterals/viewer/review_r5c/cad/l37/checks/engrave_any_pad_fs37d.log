@@ -1,0 +1,35 @@
+fs37d pad L 'PD r5c': 8 glyph wall groups in the box, 0 not at the full depth 0.4+-0.06
+  clean-face rays: 2088, face 1987, glyph floor 99, OFF 0 (miss 0)
+RESULT PASS (whole, one clean face)
+EXIT=0
+fs37d pad R 'PD r5c': 8 glyph wall groups in the box, 0 not at the full depth 0.4+-0.06
+  clean-face rays: 2088, face 1995, glyph floor 92, OFF 0 (miss 0)
+RESULT PASS (whole, one clean face)
+EXIT=0
+== CONTROL 1 (must FAIL): fs36b pad, old text y 10 on the curved flank
+CTL fs36b pad L: 9 glyph wall groups in the box, 5 not at the full depth 0.4+-0.06
+  partial wall depth 0.09 at [87.4, 19.4, 172.3]
+  partial wall depth 0.07 at [87.5, 20.6, 174.6]
+  partial wall depth 0.08 at [87.5, 20.0, 172.6]
+  partial wall depth 0.19 at [87.4, 16.9, 172.8]
+  partial wall depth 0.29 at [87.4, 13.3, 171.6]
+  clean-face rays: 2871, face 2269, glyph floor 42, OFF 522 (miss 0)
+   off at u -10.8 v -4.0 residual -0.19
+   off at u -10.6 v -4.0 residual -0.18
+   off at u -10.3 v -4.0 residual -0.16
+   off at u -10.1 v -4.0 residual -0.14
+   off at u -9.8 v -4.0 residual -0.12
+   off at u -5.6 v -4.0 residual 0.12
+RESULT FAIL (PARTIAL / not on one clean face)
+EXIT=1
+== CONTROL 2 (must FAIL): lane 35 carrier text (l36 stl_fs36b)
+CTL lane35 carrier: 10 glyph wall groups in the box, 0 not at the full depth 0.4+-0.06
+  clean-face rays: 2725, face 777, glyph floor 121, OFF 1797 (miss 0)
+   off at u -13.6 v -3.0 residual -5.56
+   off at u -13.3 v -3.0 residual -5.06
+   off at u -13.1 v -3.0 residual -4.56
+   off at u -12.8 v -3.0 residual -4.07
+   off at u -12.6 v -3.0 residual -3.62
+   off at u -12.3 v -3.0 residual -3.20
+RESULT FAIL (PARTIAL / not on one clean face)
+EXIT=1

@@ -1,0 +1,8 @@
+U1 (bolt along -x, e 7): spring latched 1.18 N, at release 9.79 N, at the stop 10.50 N (L 7.10 vs solid 5.35: margin 1.75)
+   mu 0.2: press 10.3 N (target <= 12), insert peak 9.6 N at the lip, then 3.5 N riding the wall (target <= 25)
+   mu 0.3: press 10.5 N (target <= 15), insert peak 11.4 N at the lip, then 4.7 N riding the wall (target <= 25)
+   hold: face // travel -> 0 N along the travel at any mu (mu 0.05 holds); 50 N press -> cap stop (spring 10.5 N, rest on the collar)
+D1T (bolt along -d', e 7): spring latched 1.18 N, at release 9.79 N, at the stop 10.50 N (L 7.10 vs solid 5.35: margin 1.75)
+   mu 0.2: press 10.3 N (target <= 12), insert peak 9.6 N at the lip, then 3.0 N riding the wall (target <= 25)
+   mu 0.3: press 10.5 N (target <= 15), insert peak 11.4 N at the lip, then 3.9 N riding the wall (target <= 25)
+   hold: face // travel -> 0 N along the travel at any mu (mu 0.05 holds); 50 N press -> cap stop (spring 10.5 N, rest on the collar)

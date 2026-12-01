@@ -1,0 +1,13 @@
+2026-11-30T10:18:57+02:00 l51 start: read BRIEF; reading l50 context + skill
+2026-11-30T10:19:14+02:00 step0: governor STOP none, lock free, l51 0/60; MCP remaining 1340 (used 1160). tab 693427756 on SCRATCH lane39 PS.
+2026-11-30T10:19:49+02:00 step1: scratch PS already loaded in UI at lane start (Features (236), Parts (47), no 'Loading'; DOM read, 0 REST) -> no wait needed. helpers loaded, LANE=l51. bg post_scr = signedIn + postPush(SPS,SFS,47) started.
+step1 result (REST 1-5, all 200, 4 s): signedIn true; postPush(SPS ea4d3727, SFS c692bf78, 47): specs 2, parts 47/47, gbgKitErr none, missing 0. ERROR = exactly the pre-existing Main set minus Sketch 33: Sweep 3, Fillet 13, Fillet 14, Fillet 15, Fillet 18 (Sketch 33 is now WARNING). WARNINGs: Sketch 33, GbG Side Pad Wing X (chair) 1, GbG Side Pad X kit (r5c) 1. Helper verdict reads FAIL only because of those 5 pre-existing errors -> OK per brief.
+gbgSkipped: 'button opening rim: 5 of 8 edges could not take R1' (d22.9 t-15.7 z244 L20.2 etc.) -> R1.5 probe must look at the button opening rim. Feature count 236 (UI header).
+step2: governor record scratch fs47i (git FS sha 84fe00ce...e370, 331011 B) --lane l51 -> gate fs1 now PASS (mcp + scratch). Bytes on SFS = fs47i per l50 sha check 30 Nov 00:0x; no push since.
+2026-11-30T10:23:00+02:00 step3: export SPS mv 435cac48 (translation 6b0d31dc, 47 parts, 1.68 MB zip, 155 s, REST 6-9) -> cad/stl_l51 via export_cache done; carriers/ = symlinks to the 2 LO carriers for armrest_sweep
+2026-11-30T10:23:09+02:00 step4: run_checks.sh stl_l51 l51 l51/checks (OLD=stl_l47, GBG_NC_STL=scratchpad/l30/stl_ps1d) + interfere.py started in bg
+2026-11-30T10:25:01+02:00 step5: browser shots (view only, no edits) -> l51/shots 01..08. Skipped: kit-off (scratch has no kit-off view; the kit-off asm reads PS1), latch section (no section view taken in browser; local section render below if done).
+2026-11-30T10:33:58+02:00 step4: pinch_probe crashed (wing ray 0 hits -> loc shape (0,), skill bug); patched skill checks/pinch_probe.py (guard len(ri)), rerun main + control on l30 ps1d (must show 13 centres)
+step4 results: see ACCEPTANCE.md lane 51 table. D3b re-run vs l37o/stl_37d = 0.642 (self 0.000); all moved verts on the mouth-lip line t' -13.9..-14.1. stl_l47 is the wing-ERROR export (carrier x wing 16221 mm3) -> bad baseline.
+step5: local renders L1 parent latch, L2 z<=244 cut (rough: triangle drop, not a true section), L3 kit-off wing only.
+step6: ACCEPTANCE lane 51 block, STATE.md. loopback stopped. Governor l51 10/60 (200:10), STOP none. MCP 1340 -> 1340.

@@ -1,0 +1,20 @@
+arm bounds [[150.96  65.14 234.38]
+ [159.39  73.27 246.91]]
+button bounds [[153.65  64.81 232.  ]
+ [164.45  77.92 256.  ]]
+tip sphere centre world [157.608  71.464 245.12 ] R 1.799 fit res max 0.085 S [[ 11.1   -25.364 245.12 ]]
+shaft axis dir [ 0.5601 -0.8283  0.0158] point [139.936  90.153 236.886] S [[  8.907   0.778 236.886]]
+tip lever (centre to axis) 8.872 perp [3.385 2.439 7.83 ]
+button -x face at x 153.655  (sphere +x pole 159.408, gap -5.753) area 12.52
+button -x face at x 153.661  (sphere +x pole 159.408, gap -5.747) area 12.52
+button -x face at x 159.044  (sphere +x pole 159.408, gap -0.364) area 8.09
+button -x face at x 159.051  (sphere +x pole 159.408, gap -0.357) area 1.76
+button -x face at x 159.494  (sphere +x pole 159.408, gap 0.086) area 0.04
+button -x face at x 159.500  (sphere +x pole 159.408, gap 0.092) area 19.28
+button -x face at x 159.505  (sphere +x pole 159.408, gap 0.097) area 19.25
+button +x face (jaw back bar) at x 155.654 (sphere -x pole 155.809, gap 0.155)
+button +x face (jaw back bar) at x 155.657 (sphere -x pole 155.809, gap 0.152)
+button +x face (jaw back bar) at x 163.982 (sphere -x pole 155.809, gap -8.173)
+button +x face (jaw back bar) at x 164.217 (sphere -x pole 155.809, gap -8.408)
+button +x face (jaw back bar) at x 164.249 (sphere -x pole 155.809, gap -8.440)
+EXIT=0

@@ -1,0 +1,10 @@
+AR-L-L-HI: |x| max 164.50; left_wing 0.029, left_arm_rest 0.000, base 0.000, mid_back 0.000, top_back 0.000; carbon pins 4, max overlap with the carrier material 0.0000 mm3
+AR-L-L-LO: |x| max 164.50; left_wing 0.029, left_arm_rest 0.000, base 0.000, mid_back 0.000, top_back 0.000; carbon pins 4, max overlap with the carrier material 0.0000 mm3
+AR-L-S-HI: |x| max 164.50; left_wing 0.029, left_arm_rest 0.000, base 0.000, mid_back 0.000, top_back 0.000; carbon pins 4, max overlap with the carrier material 0.0000 mm3
+AR-L-S-LO: |x| max 164.50; left_wing 0.029, left_arm_rest 0.000, base 0.000, mid_back 0.000, top_back 0.000; carbon pins 4, max overlap with the carrier material 0.0000 mm3
+AR-R-L-HI: |x| max 164.50; right_wing 0.028, right_arm_rest 0.000, base 0.000, mid_back 0.000, top_back 0.000; carbon pins 4, max overlap with the carrier material 0.0000 mm3
+AR-R-L-LO: |x| max 164.50; right_wing 0.028, right_arm_rest 0.000, base 0.000, mid_back 0.000, top_back 0.000; carbon pins 4, max overlap with the carrier material 0.0000 mm3
+AR-R-S-HI: |x| max 164.50; right_wing 0.028, right_arm_rest 0.000, base 0.000, mid_back 0.000, top_back 0.000; carbon pins 4, max overlap with the carrier material 0.0000 mm3
+AR-R-S-LO: |x| max 164.50; right_wing 0.028, right_arm_rest 0.000, base 0.000, mid_back 0.000, top_back 0.000; carbon pins 4, max overlap with the carrier material 0.0000 mm3
+NON-DELIBERATE OVERLAPS > 0.05 mm3: 0 (the carrier x own wing residue 0.024-0.025 is the known deliberate plug-relief residue)
+EXIT=0
