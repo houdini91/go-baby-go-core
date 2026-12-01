@@ -24,6 +24,5 @@ One side's kit latched; the other side's whole kit (20 inst.) pulled 60-80 mm st
 ## Live pitfalls
 - Don't REST-read anything that depends on PS1 (Chair – Assembly, old carrier tabs): 300-500 s hangs.
 - Assembly occurrencetransforms refuses fixed instances: unfix in the UI, move, re-fix.
-- plug_sweep.py chdirs: pass absolute paths (else NO MESH).
 
 API l55: REST 0/30, MCP 0; STOP none. l54: MCP 1331 -> ~1313 (2 test_feature; cap 15 overrun by ~3). REST l54 28/60 (2 aborted status 0), STOP none.
