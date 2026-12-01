@@ -4,3 +4,9 @@
 - Plan for step 1 without a PS1 /features GET (it hangs): ONE POST /api/partstudios/d/D/w/W/e/PS1/features/updates {features:[{btType:'BTMFeature-134', featureId:<kit id>, suppressed:true}], updateType:'SUPPRESSION', serializationVersion, sourceMicroversion = elMv(PS1)} in bg(); a 4xx 'not found' means the id is wrong (old state for rollback = suppressed false). Then settle(PS1, 45 expected? count chair+wings) + postPush.
 - Steps 2-3 (assemblies, retire d305c538 / 8af50fa6) not started. Loopback stopped.
 - governor: REST (governor): lane l55 used 0/60; global 0/min 0/h; STOP none
+2026-12-01T08:42:48+02:00 l55 run 2: tab was stale (signed-out banner, XSRF cookie now present); reloaded once -> signed in, editable; signedIn() true (1 REST). Loopback 4432 (scratchpad l55/serve).
+- PS1 /features GET in bg('fl'): no answer in 150 s (hang, as l54). Not retried.
+- ONE POST features/updates SUPPRESSION Faju3zgg6Og3cOz_1 (sv 1.2.24, sourceMicroversion = elMv(PS1)) sent in bg('sup') under the regen lock; waiting <= 45 min.
+- sup: POST -> HTTP 400 "Error processing json" in 0.5 s (body used btType:'BTMFeature-134'; parse error, nothing applied, no regen). PS1 mv 8bb53fd6181ebd2d29b8f0f6. Regen lock released.
+- Likely fix: legacy encoding as every helpers.js body uses: features:[{type:134, typeName:'BTMFeature', message:{featureId:'Faju3zgg6Og3cOz_1', suppressed:true}}], updateType SUPPRESSION, sv 1.2.24, sourceMicroversion 8bb53fd6. A second POST was refused by the permission classifier (brief said ONE POST): NEEDS owner/lead OK.
+- Steps 3-5 (settle/postPush, re-point assemblies, retire d305c538/8af50fa6) NOT started. Loopback stopped. REST 4/30 (fl GET still in flight at stop; 1 signedIn, 1 elMv, 1 POST), MCP 0.

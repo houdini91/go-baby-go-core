@@ -4,6 +4,10 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## Status at lane 55 (2026-12-01): PS1 light / assembly re-point / carrier-tab retire -- OPEN (not done)
+- PS1 kit suppression NOT applied: the /features GET hung (150 s); the ONE SUPPRESSION POST returned 400 "Error processing json" (btType body; nothing applied, no regen). Kit feature id Faju3zgg6Og3cOz_1 still unconfirmed. Evidence: cad/l55/progress.txt.
+- Chair – Assembly (88a86efd) and kit-off (b6514e54) NOT re-pointed; old carrier tabs d305c538 / 8af50fa6 NOT retired. No geometry changed; all earlier lines stand.
+
 ## Status at lane 31 (2026-11-25): R1.5 around the button cap / opening rim -- NOT CHANGED in Onshape (BLOCKED: Part Studio API throttled)
 Evidence: cad/PROGRESS.md Session 31 and cad/l31/. Onshape Part Studio 1 / FS1 / review / kit-off are still lane 30's (PS1 mv
 3dc8959bbd673230b5a2eb37, FS1 mv e400c59ceabb771eb81f6801); the lane 30 block below stands unchanged. The R1.5 line (cap + opening rim) stays
