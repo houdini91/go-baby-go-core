@@ -1,0 +1,80 @@
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 6, 'k': 0.1284, 'solid': 2.4, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 30.65, 'rl085': 2.76, 'ret085': 7.06, 'p100': 26.65}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 8, 'k': 0.0963, 'solid': 3.0, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 22.99, 'rl085': 2.07, 'ret085': 5.3, 'p100': 19.99}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 10, 'k': 0.077, 'solid': 3.6, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 18.39, 'rl085': 1.65, 'ret085': 4.24, 'p100': 15.99}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 12, 'k': 0.0642, 'solid': 4.2, 'ok': np.False_, 'LB': 16.9, 'BI': 14.3, 'why': None, 'p115': 16.09, 'rl085': 1.5, 'ret085': 3.53, 'p100': 13.99}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 14, 'k': 0.055, 'solid': 4.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.70'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 16, 'k': 0.0482, 'solid': 5.4, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.30'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 18, 'k': 0.0428, 'solid': 6.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.90'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 20, 'k': 0.0385, 'solid': 6.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 16.50'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 22, 'k': 0.035, 'solid': 7.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.10'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 24, 'k': 0.0321, 'solid': 7.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.70'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 6, 'k': 0.1284, 'solid': 2.4, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 34.98, 'rl085': 3.31, 'ret085': 8.21, 'p100': 30.42}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 8, 'k': 0.0963, 'solid': 3.0, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 26.23, 'rl085': 2.47, 'ret085': 6.16, 'p100': 22.81}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 10, 'k': 0.077, 'solid': 3.6, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 20.99, 'rl085': 1.97, 'ret085': 4.93, 'p100': 18.25}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 12, 'k': 0.0642, 'solid': 4.2, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 17.49, 'rl085': 1.64, 'ret085': 4.11, 'p100': 15.21}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 14, 'k': 0.055, 'solid': 4.8, 'ok': False, 'LB': 17.2, 'BI': None, 'why': 'button: solid + 1 + stroke = 14.70 > 14.3 (no room)'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 16, 'k': 0.0482, 'solid': 5.4, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.30'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 18, 'k': 0.0428, 'solid': 6.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.90'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 20, 'k': 0.0385, 'solid': 6.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 16.50'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 22, 'k': 0.035, 'solid': 7.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.10'}
+{'od': 5.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 24, 'k': 0.0321, 'solid': 7.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.70'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 6, 'k': 0.1122, 'solid': 2.4, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 26.77, 'rl085': 2.41, 'ret085': 6.17, 'p100': 23.28}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 8, 'k': 0.0841, 'solid': 3.0, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 20.08, 'rl085': 1.8, 'ret085': 4.63, 'p100': 17.46}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 10, 'k': 0.0673, 'solid': 3.6, 'ok': np.False_, 'LB': 18.2, 'BI': 14.3, 'why': None, 'p115': 16.45, 'rl085': 1.5, 'ret085': 3.7, 'p100': 14.3}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 12, 'k': 0.0561, 'solid': 4.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.10'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 14, 'k': 0.0481, 'solid': 4.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.70'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 16, 'k': 0.0421, 'solid': 5.4, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.30'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 18, 'k': 0.0374, 'solid': 6.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.90'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 20, 'k': 0.0336, 'solid': 6.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 16.50'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 22, 'k': 0.0306, 'solid': 7.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.10'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 45.0, 'n': 24, 'k': 0.028, 'solid': 7.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.70'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 6, 'k': 0.1122, 'solid': 2.4, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 30.55, 'rl085': 2.89, 'ret085': 7.17, 'p100': 26.57}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 8, 'k': 0.0841, 'solid': 3.0, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 22.91, 'rl085': 2.16, 'ret085': 5.38, 'p100': 19.93}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 10, 'k': 0.0673, 'solid': 3.6, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 18.33, 'rl085': 1.72, 'ret085': 4.3, 'p100': 15.94}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 12, 'k': 0.0561, 'solid': 4.2, 'ok': np.False_, 'LB': 17.9, 'BI': 14.3, 'why': None, 'p115': 15.68, 'rl085': 1.5, 'ret085': 3.59, 'p100': 13.63}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 14, 'k': 0.0481, 'solid': 4.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.70'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 16, 'k': 0.0421, 'solid': 5.4, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.30'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 18, 'k': 0.0374, 'solid': 6.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.90'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 20, 'k': 0.0336, 'solid': 6.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 16.50'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 22, 'k': 0.0306, 'solid': 7.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.10'}
+{'od': 5.0, 'mat': 'SS304', 'L0': 50.0, 'n': 24, 'k': 0.028, 'solid': 7.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.70'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 6, 'k': 0.072, 'solid': 2.4, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 17.18, 'rl085': 1.54, 'ret085': 3.96, 'p100': 14.94}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 8, 'k': 0.054, 'solid': 3.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 12.90'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 10, 'k': 0.0432, 'solid': 3.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 13.50'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 12, 'k': 0.036, 'solid': 4.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.10'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 14, 'k': 0.0309, 'solid': 4.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.70'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 16, 'k': 0.027, 'solid': 5.4, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.30'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 18, 'k': 0.024, 'solid': 6.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.90'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 20, 'k': 0.0216, 'solid': 6.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 16.50'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 22, 'k': 0.0196, 'solid': 7.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.10'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 45.0, 'n': 24, 'k': 0.018, 'solid': 7.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.70'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 6, 'k': 0.072, 'solid': 2.4, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 19.61, 'rl085': 1.84, 'ret085': 4.6, 'p100': 17.05}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 8, 'k': 0.054, 'solid': 3.0, 'ok': np.False_, 'LB': 16.6, 'BI': 14.3, 'why': None, 'p115': 15.43, 'rl085': 1.5, 'ret085': 3.45, 'p100': 13.41}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 10, 'k': 0.0432, 'solid': 3.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 13.50'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 12, 'k': 0.036, 'solid': 4.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.10'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 14, 'k': 0.0309, 'solid': 4.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.70'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 16, 'k': 0.027, 'solid': 5.4, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.30'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 18, 'k': 0.024, 'solid': 6.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.90'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 20, 'k': 0.0216, 'solid': 6.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 16.50'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 22, 'k': 0.0196, 'solid': 7.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.10'}
+{'od': 6.0, 'mat': 'carbon/music', 'L0': 50.0, 'n': 24, 'k': 0.018, 'solid': 7.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.70'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 6, 'k': 0.0629, 'solid': 2.4, 'ok': np.False_, 'LB': 16.3, 'BI': 14.3, 'why': None, 'p115': 15.94, 'rl085': 1.5, 'ret085': 3.46, 'p100': 13.86}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 8, 'k': 0.0472, 'solid': 3.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 12.90'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 10, 'k': 0.0377, 'solid': 3.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 13.50'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 12, 'k': 0.0314, 'solid': 4.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.10'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 14, 'k': 0.0269, 'solid': 4.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.70'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 16, 'k': 0.0236, 'solid': 5.4, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.30'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 18, 'k': 0.021, 'solid': 6.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.90'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 20, 'k': 0.0189, 'solid': 6.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 16.50'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 22, 'k': 0.0171, 'solid': 7.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.10'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 45.0, 'n': 24, 'k': 0.0157, 'solid': 7.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.70'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 6, 'k': 0.0629, 'solid': 2.4, 'ok': np.False_, 'LB': 19.4, 'BI': 14.3, 'why': None, 'p115': 17.13, 'rl085': 1.61, 'ret085': 4.02, 'p100': 14.89}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 8, 'k': 0.0472, 'solid': 3.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 12.90'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 10, 'k': 0.0377, 'solid': 3.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 13.50'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 12, 'k': 0.0314, 'solid': 4.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.10'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 14, 'k': 0.0269, 'solid': 4.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 14.70'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 16, 'k': 0.0236, 'solid': 5.4, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.30'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 18, 'k': 0.021, 'solid': 6.0, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 15.90'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 20, 'k': 0.0189, 'solid': 6.6, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 16.50'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 22, 'k': 0.0171, 'solid': 7.2, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.10'}
+{'od': 6.0, 'mat': 'SS304', 'L0': 50.0, 'n': 24, 'k': 0.0157, 'solid': 7.8, 'ok': False, 'LB': None, 'BI': None, 'why': 're-latch < 1.5 at KS 0.85 even at LB = solid limit 17.70'}
