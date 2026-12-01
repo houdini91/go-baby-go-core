@@ -20,6 +20,7 @@ The rod cutting gauge is shared with the headrest and printed from its files:
 | GA rod cutting gauge v2 (base + lid) | flat side on the bed, as exported | none | `headrest/generator/rod_cutting_gauge.py`; 3 walls, 15 % infill, 4 / 3 top / bottom (headrest PRINT_GUIDE §4) |
 
 **Real slices:** walls / infill / top-bottom / time / grams per part from Bambu Studio on the final STLs, as in the headrest
-PRINT_GUIDE §4. [CHECK after final CAD: slice the final STLs and add the times and grams here]
+PRINT_GUIDE §4. **Not sliced yet (a known gap, not an omission):** the owner decided the STL files come after this release, so the
+real times and grams are written into PRINT_GUIDE §4 and here at the first slice of the STLs exported from Main "V18 side pads r5c".
 
 STL files by part number: `stl/README.md`.

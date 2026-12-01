@@ -14,9 +14,9 @@
 [pack]
 title          = "GbG Side Pads r5c - Build Pack"
 version        = "r5c"
-status         = "DRAFT - text updated for the lane 61 build (branch sidepads-r5c-main: lean wing, collar nose + 320 top, C2 button with the trim ring, springs t' -28.2, press about 13.2 N); waiting for the lane 62 fixes, the \"r5c X\" version and the final shots"
-release_date   = ""          # TO FILL: the date the owner releases this pack
-onshape        = "GbG_chair_forth (3dffc9f6...), branch sidepads-r5c-main (from Main V16): Part Studio \"Side pads – Kit r5c\" f02d3ff7 (lane 61, 49 parts), \"Side pads – Carriers r5c\", assembly \"Side pads – Review r5c\" c2b7eb5b. Version \"r5c X\" not saved yet"   # replace with the saved version id + final Kit PS microversion after lane 62
+status         = "FINAL design, pre-first-print: lane 62 build (+ the short-arm parity fix), merged into the Onshape Main"
+release_date   = "2026-12-01"
+onshape        = "GbG_chair_forth (3dffc9f6...), Main version \"V18 side pads r5c (short-arm parity)\" @@V18@@ (tabs \"Side pads – Kit r5c\", \"Side pads – Carriers r5c\", assembly \"Side pads – Review r5c\"); built on branch sidepads-r5c-main, version \"r5c X\" 0ace92ecd96010cb142a4ba6"
 cover_image    = "review/cover.png"
 bom            = "viewer/review_r5c/BOM_r5c.md"
 print_guide    = "PRINT_GUIDE.md"
@@ -67,12 +67,12 @@ images = [ { file = "../headrest/review/rod_cutting_gauge.png", caption = "Rod c
 [[section]]
 id = "assembly"
 title = "Assembly"
-confirmed = false
+confirmed = true
 parts = [ { file = "PRINT_GUIDE.md", start = '^\*\*Assembly order', end = '^\*\*Release:\*\*' } ]
 images = [
   { file = "review/assembly_parts.png",   caption = "All the parts of one side, laid out and labelled by part number" },
-  { file = "review/assembly_carrier.png", caption = "The carrier with its latch parts fitted: bolt, domed button, its 2 springs, the trim ring and the orange tell strip" },
-  { file = "review/collar_seam.png",      caption = "Kit on: the collar flush on the wing, the trim ring and the domed button (draft: lane 61 local render)" },
+  { file = "review/assembly_carrier.png", caption = "The carrier and its latch parts in assembly order: tell strip, springs, bolt, domed button, trim ring (render of the final build)" },
+  { file = "review/collar_seam.png",      caption = "Kit on: the collar flush on the wing, the trim ring and the domed button (Onshape, final build)" },
   { file = "review/assembly_pad.png",     caption = "Depth piece, pad, foam, cover and clip ring" },
   { file = "review/fitted_on_chair.png",  caption = "The kit fitted on the chair" },
 ]
@@ -86,7 +86,7 @@ parts = [
   { file = "ROUND5_PLAN.md", heading = "### 3.4 Heights" },
   { file = "ROUND5_PLAN.md", heading = "### 3.5 Depth pieces" },
 ]
-images = [ { file = "review/heights.png", caption = "The six pad heights H1-H6 and the depth pieces D0-D3" } ]
+images = [ { file = "review/heights.png", caption = "The six pad heights H1-H6 (measured on the final carriers) and the depth pieces D0-D3" } ]
 
 [[section]]
 id = "parents"
@@ -96,9 +96,9 @@ parts = [
   { file = "release/src/connect_release.md" },
 ]
 images = [
-  { file = "review/connect.png", caption = "Connecting: the plug lines up with the mouth in the wing and goes straight in (right kit shown 70 mm out; draft, lane 61)" },
+  { file = "review/connect.png", caption = "Connecting: the plug lines up with the mouth in the wing and goes straight in (right kit shown 70 mm out)" },
   { file = "review/latched_check.png", caption = "How to see that it is latched: no orange in the button opening" },
-  { file = "review/release.png", caption = "Kit out: the button in its trim ring and the empty mouth (press the button, pull straight out; draft, lane 61 local render)" },
+  { file = "review/release.png", caption = "Kit out: the button in its trim ring and the empty mouth (press the button, pull straight out)" },
 ]
 
 [[section]]
@@ -106,7 +106,7 @@ id = "tests"
 title = "Test plan (coupon and load tests)"
 confirmed = true
 parts = [ { file = "release/src/tests.md" } ]
-images = [ { file = "review/spring_weigh.png", caption = "Test 0: weighing a stock spring pressed to 14.3 mm on a kitchen scale" } ]
+images = [ { file = "review/spring_weigh.png", caption = "Test 0: sorting a spring in the printed rate tester on a kitchen scale (a sketch; replace it with a photo of the first real weigh)" } ]
 
 [[section]]
 id = "deviations"

@@ -19,3 +19,6 @@ cad/l*/**/*.fs
 !cad/l58/fs/fswing58.fs
 # mirrored carrier meshes (generated: x -> -x of the right carriers of the export)
 cad/l*/mir/
+# release lane l63m (2026-12-01): l62 / l62d MCP stubs and bundles untracked (they stay in the archive-r5c-x / archive-r5c-button tags).
+# Kept: l62/fs/fs62k.fs, the pushed FS-kit text of the final build (sha 689e1c40, cited in ACCEPTANCE lane 62).
+!cad/l62/fs/fs62k.fs

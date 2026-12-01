@@ -1,9 +1,9 @@
 # Side pads r5c X: bill of materials (ACCEPTANCE F4)
 
-**Source: lane 61, FeatureScript at git 0a7d62e** (`models/seating/laterals/featurescript/gbg_sidepad_r5c.fs`, sha256 25284a51...;
-D-sp-021 / D-sp-022 / D-sp-023 C2 button). Part names = the part numbers below. Checked against the lane 61 export `cad/stl_l61/`
-(Onshape branch `sidepads-r5c-main`: Kit PS "Side pads – Kit r5c" f02d3ff7, 49 parts = 47 + 2 trim rings; Carriers PS
-"Side pads – Carriers r5c" 1521b1bc, all 8 carriers). Rewritten 2026-11-30 by the l51 docs lane; C2 rows (trim ring, button,
+**Source: lane 62, the FINAL build** (`models/seating/laterals/featurescript/gbg_sidepad_r5c.fs`, r5c-button l62d + r5c-pad merged;
+D-sp-021 / D-sp-022 / D-sp-023 C2 button). Part names = the part numbers below. Checked against the lane 62 export `cad/stl_l62/`
+(Onshape Main version "V18 side pads r5c", from branch `sidepads-r5c-main`: Kit PS "Side pads – Kit r5c" f02d3ff7 mv 54056cd0,
+49 parts = 47 + 2 trim rings; Carriers PS "Side pads – Carriers r5c" 1521b1bc, all 8 carriers). Buying: `docs/sidepads/shopping_list.md`. Rewritten 2026-11-30 by the l51 docs lane; C2 rows (trim ring, button,
 tell, springs) updated 2026-12-01 by the merge-prep lane from ACCEPTANCE lane 61 and the l55d / l59b handoffs.
 
 Quantities per CARRIER, per SIDE as fitted (one carrier + one depth piece + one pad), and for the FULL KIT (both sides, all 4
@@ -22,17 +22,17 @@ for items already there before adding). STOCK = from the home stock (screws and 
 - **Tell:** the orange strip now sits on the **lower (z-low) wall of the button opening**, under the cap: hidden when latched
   (0 rays), seen when pressed (lane 61: 20 rays).
 - **Springs:** the 2 button springs moved forward under the ring to **t' -28.2** (lane 53: -24.3); their lug pockets rise as
-  chimneys to the ring's underside. Same stock type, same 3 per carrier. Press about **13.2 N** worst at mu 0.2 (l59b).
+  chimneys to the ring's underside. Same type, same 3 per carrier. Lane 62: press 11.76-13.0 N worst at mu 0.2 with the sorted AliExpress springs (accepted deviation).
 
 ## What changed in lane 47 / fs47i (D-sp-021 / D-sp-022)
 - **Tell flag GBG-SP-TF-r5c: REMOVED** (FS `TF_ON = false`; no TF part in stl_l51). The orange tell strip in the button well is the only tell.
-- **Springs: 3 per carrier** (1 bolt + 2 button, side by side), still ONE type (Lee CI 012EG 13 M). Kit 24.
+- **Springs: 3 per carrier** (1 bolt + 2 button, side by side), still ONE type (l62d: AliExpress 304SS 0.3 x OD5 x 45, sorted +-5 %; was Lee CI 012EG 13 M). Kit 24.
 - **Button GBG-SP-BT-r5c:** one ~15 x 32 oval flush in the collar skin (no pod, rim, pocket or 37 deg facet), a 1.2 mm dish,
   2 spring lugs under the collar skin, a fin that bears on a fixed rib. **Printed in a contrasting PETG, default charcoal**
   (orange is reserved for the tell; the owner may pick another colour). It is no longer the chair colour.
 - **Carrier GBG-SP-AR-*:** the collar runs flush to the wing (seam 0.40, both edges R1.5); no pod, no facet.
 - **Wing GBG-SP-WG-*:** mouth lip one constant R1.5; pin spot-face rings concentric as seen from the parent side.
-- **Coupon spring fixture:** stop sleeves L 16.5 (bolt) and L 14.3 (button) (FS `SPR_STOPS`), was 19.4 / 14.5.
+- **Coupon spring fixture:** stop sleeves L 16.2 (bolt) and L 14.3 (button) (FS `SPR_STOPS`, l62d), was 16.5 / 14.3.
 
 ## Printed parts (PETG, Bambu P1S; orientations: PRINT_GUIDE.md)
 
@@ -48,23 +48,24 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | GBG-SP-PD-r5c | Pad shell | PETG | - | 1 | 2 |
 | GBG-SP-RG-r5c | Clip ring (barb snap) | PETG | - | 1 | 2 |
 | GBG-SP-WG-{L,R}-r5c | Wing reprint with the X socket (the chair's wing) | PETG, chair colour | - | 1 | 2 |
-| GBG-SP-CPN-r5c (tool) | Test coupon: socket slice + plug end with button / bolt / tell / trim ring / 3 springs; clearance ladders P / B + latch ladders C (bolt channel 0.10 / 0.15 / 0.20), K (bolt pocket front 0.15 / 0.20 / 0.30), W (web slot 0.2 / 0.3 / 0.4), all engraved; a second button + bolt engraved PTFE; spring-rate fixture (base + post, cap, **stop sleeves L 16.5 / L 14.3**). Its button, bolt, tell and trim ring are counted in their own rows. Not exported from the Kit PS yet | PETG (chair colour; button charcoal; tell orange) | - | - | 1 set |
+| GBG-SP-CPN-r5c (tool) | Test coupon: socket slice + plug end with button / bolt / tell / trim ring / 3 springs; clearance ladders P / B + latch ladders C (bolt channel 0.10 / 0.15 / 0.20), K (bolt pocket front 0.15 / 0.20 / 0.30), W (web slot 0.2 / 0.3 / 0.4), all engraved; a second button + bolt engraved PTFE; spring-rate fixture (base + post, cap, **stop sleeves L 16.2 / L 14.3**: the rate tester for sorting the springs). Its button, bolt, tell and trim ring are counted in their own rows. Exported with the STLs (kit option "Test coupon") | PETG (chair colour; button charcoal; tell orange) | - | - | 1 set |
 | GBG-SP-GA-r5 (tool) | Rod cutting gauge v2 (Ø2 lane SP-2 22) | PETG | - | - | 1 (shared with the headrest / pommel) |
 
 ## Bought and stock items
 
 | Part no. | Item | Per carrier | Per side fitted | Full kit | Source |
 |---|---|---|---|---|---|
-| GBG-SP-SP-r5c | **Spring, Lee Spring CI 012EG 13 M** (https://www.leespring.com/product/compression-spring-ci012eg13m-music-wire): music wire 0.30, OD 5.54, ID 4.93, free length 44.45, rate 0.061 N/mm (Lee +-10 %), solid 4.01, ends closed (squared), not ground. The ONE spring type: **1 bolt (installed 16.5) + 2 button (installed 14.3, at t' -28.2 under the trim ring)** per carrier | **3** | 3 | **24** + 10 coupon (see notes) | BOUGHT |
-| GBG-SP-CF2-r5c | Carbon rod Ø2, cut to 22 (13 in the tenon, 9 in the arm), cut in the gauge's Ø2 lane | 4 | 4 | 32 + 8 spare (about 1 m of Ø2 rod) | BOUGHT |
+| GBG-SP-SP-r5c | **Spring, 304 stainless 0.30 x OD 5.0 x L0 45, closed ends; AliExpress 1005010651556945 (Choice), variant "0.3mm/45mm(20pcs)/5mm" x 5 = 100** (lead decision 2026-12-01, l62d/l62s; replaces Lee CI 012EG 13 M). Rate NOT published: design k 0.0561 N/mm (n 12 active ESTIMATE, G 69 GPa), solid <= 4.4. **SORT to +-5 %:** keep only k 0.0533-0.0589 N/mm = **1.64-1.81 N (167-184 g) at L 14.3** in the printed rate tester (test 0, PRINT_GUIDE). The ONE spring type: **1 bolt (installed 16.2) + 2 button (installed 14.3, at t' -28.2 under the trim ring)** per carrier. Forces with the sorted band (l62d/proofs/forces_ali_*, l62/checks/forces): press mu .2 11.76 / 12.38 / 13.00 N (accepted deviation), return 3.45-3.81, re-latch 1.50-1.67 (-5 / 0 / +5 %) | **3** | 3 | **24** + 10 coupon, from 100 bought | BOUGHT (AliExpress, shopping list #1) |
+| GBG-SP-CF2-r5c | Carbon rod Ø2, cut to 22 (13 in the tenon, 9 in the arm), cut in the gauge's Ø2 lane; Super2 Store solid carbon rod, AliExpress 1005006541980356 variant "2x500mm 5pcs" x 1 (2.5 m) | 4 | 4 | 32 + 8 spare (5 rods of 500 = about 105 pins) | BOUGHT (AliExpress, shopping list #4) |
 | GBG-SP-HW-M3x20K | **Static pin M3 x 20 DIN 7991** countersunk (optional; else the flush caps) | 2 | 2 | 16 | STOCK (chair size) |
 | GBG-SP-HW-M3N | **M3 nut** for the static pins, pressed into the plug's pockets (2 crush ribs each) | 2 | 2 | 16 | STOCK (chair size) |
 | GBG-SP-HW-M5x12C | Tenon screw M5 x 12 DIN 7991 countersunk + M5 nut (joint lock; nut in the tenon's side slot) | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-HW-M5x12C | Pad screw M5 x 12 DIN 7991 countersunk (the same screw as the tenon screw) + **1 M5 nut** in the depth piece's pocket under the groove the pad rail uses | - | 1 + 1 | 2 + 2 | STOCK |
-| GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
+| GBG-SP-EP-r5c | RT-cure structural epoxy with **Tg >= 75 C** for the Ø2 pins: **Loctite EA 9394** (cure 5 days at 25 C, no oven: PETG; Tg dry 78 C; 20.7 MPa lap shear at 82 C after the RT cure). The pins carry the tenon root through the bond (REVIEW.md: root "pins bond-limited"), so the bond must hold at 60 C | as needed | - | 1 pack | BOUGHT locally (unless one is in stock) |
 | GBG-SP-PT-r5c | Dry PTFE spray: OPTIONAL, only if the coupon's dry press is > 12 N | a light coat | - | 1 can | BOUGHT only if needed |
-| GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | BOUGHT (owner substitutes from stock if they have it) |
-| GBG-SP-CV-r5c | Neoprene 3 mm cover (no sew) | - | 1 | 2 | BOUGHT (owner substitutes from stock if they have it) |
+| GBG-SP-FM-r5c | Foam 20 mm = 10 mm firm EVA ~Shore A 50 (shell side; the headrest's Super2 sheet, AliExpress 1005005603490236 "Black/10mmx35cmx50cm") + 10 mm soft EVA (child side, 45 deg 5 mm bevel; AliExpress 1005006811873229 "white-Grey/4PCS" x 1), stacked, NOT glued; cut on `padding/` templates (PRINT_GUIDE §9) | - | 1 + 1 | 2 + 2 | BOUGHT (firm EVA shared with the headrest; soft EVA shopping list #2) |
+| GBG-SP-CV-r5c | Neoprene 3 mm cover, black (fabric side out), AliExpress 4000007985111 "3 mm Black/20cm X 45 cm" x 2; 8 butt darts glued with contact cement (ends open in the groove), edge locked in the groove by the ring (no sew) and glued to the clip ring (one washable ring + cover unit, hand wash 30 °C) | - | 1 | 2 (+2 spare, +2 practice) | BOUGHT (AliExpress, shopping list #3; 3 covers per sheet) |
+| GBG-SP-CC-r5c | Contact cement, polychloroprene: **Pattex Classic or UHU Kontakt** ("דבק מגע"; Aquaseal NEO also works): cover darts + the cover-to-ring band | - | ~4 ml | ~8 ml | BOUGHT locally (unless in stock) |
 
 Screw and nut totals for the fitted kit: M3 x 20 DIN 7991 x 16 (optional), M3 nut x 16, M5 x 12 DIN 7991 x 4, M5 nut x 4.
 
@@ -73,15 +74,17 @@ Notes
   springs) and stl_l51 holds 3 per side; 8 carriers x 3 = 24 (the lane 47 BOM header said "Full kit 24 + coupon"). Coupon: 3 in
   the coupon plug end + 3 for the PTFE run + 2 for the rate test + 2 for the 1000-press set test (which wrecks its sample) = 10
   (derived from the lane 32 coupon list with the third spring added; the PTFE run can reuse the dry set if the springs are not
-  damaged). Total to buy: 34, plus extra to sort by weight (below): how many extra is the owner's call.
-- **Weigh the button springs before assembly:** squeezed to 14.3 mm each should read **1.84 N (188 g)** on a kitchen scale
-  (0.061 x (44.45 - 14.3) = 1.839 N; Lee +-10 % = 1.66..2.02 N). The button force window is marginal (S2: it passes only within
-  -1.5 / +2 % of the catalogue rate): use the 2 closest to nominal for each button. The bolt spring at 16.5 reads 1.70 N (174 g).
+  damaged). Needed: 34 sorted springs; 100 bought (shopping list) leaves room for the ones the sort rejects.
+- **Sort the springs before assembly (l62d):** squeezed to 14.3 mm each must read **167-184 g (1.64-1.81 N)** on a kitchen scale in
+  the printed rate tester (k 0.0533-0.0589 N/mm = 0.0561 +-5 %, F = k (45.0 - 14.3)). Reject the rest. The press / re-latch window is
+  mechanism-limited to about +-5 % (l62s README), so unsorted springs are NOT usable. Take the 3 springs of one carrier from one 5 g bag.
 - **Forces of the lane 47 build** (`cad/l47/forces/built_TH0.log`): press 8.7 N at the oval centre, 11.3 N worst at mu 0.2,
   14.6 N worst at mu 0.3; return 3.97, re-latch 1.68, insertion 4.4 N (all PASS). **Lane 53** moved the 2 button springs 4 mm
   rearward (t' -24.3) so the button drops in: press about 13.2 N worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N).
   **C2 (l59b, as built):** springs at t' -28.2 under the trim ring, press **13.20 N** worst at mu 0.2 axial (paper model, ESTIMATE;
   inside the accepted band), return >= 4.07 N, re-latch 1.68 N.
+  **Final (lane 62, sorted AliExpress springs, bolt installed 16.2):** press 11.76 / 12.38 / 13.00 N worst at mu 0.2, return
+  3.45-3.81 N, re-latch 1.50-1.67 N (accepted deviation, lead 2026-12-01; `cad/l62/checks/forces/`).
 - Per carrier the parts are captive: the bolt's foot slides into the button's pocket along z, the pair drops in, and the trim ring
   presses on over the cap until its 2 snap legs click: the ring holds the button in (C2: no snap arms; PRINT_GUIDE assembly order).
 - The springs are the same type everywhere (owner rule); no second spring size in the kit.

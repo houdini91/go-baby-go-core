@@ -17,9 +17,9 @@ Sources: `viewer/review_r5c/BOM_r5c.md`, `PRINT_GUIDE.md`, `viewer/review_r5c/ca
 - **Button + bolt + trim ring (C2, D-sp-023).** Button and bolt work as one pair: the bolt's foot is held in the button, so the
   button follows the bolt both ways. The button is an 11 x 27 stadium cap with a smooth **domed "pillow" top** (crown 1.3 mm above
   the ring, no dish), set in a flush **trim ring (GBG-SP-TR-r5c)** in the collar's colour. The ring snaps onto the carrier and holds
-  the button in (no snap arms); the bolt is hidden behind it. Each carrier has **3 springs of one stock type** (Lee Spring CI 012EG 13 M):
-  **2 under the button, installed at 14.3 mm** at t' -28.2 under the ring, and 1 for the bolt (installed at 16.5 mm). No other
-  spring size is in the kit. Press about 13.2 N (deviation 8). Release: press the button, pull the kit straight out.
+  the button in (no snap arms); the bolt is hidden behind it. Each carrier has **3 springs of one type** (304 stainless 0.30 x OD 5 x 45,
+  AliExpress, **sorted to ±5 %** of the design rate: test 0): **2 under the button, installed at 14.3 mm** at t' -28.2 under the ring,
+  and 1 for the bolt (installed at 16.2 mm). No other spring size is in the kit. Press 11.76-13.0 N (deviation 8). Release: press the button, pull the kit straight out.
 - **One orange tell, inside the button opening.** The tell strip (GBG-SP-TS-r5c) sits on the lower wall of the button opening and shows
   orange whenever the bolt is not fully home. No orange in the opening = latched. (The collar-top tell flag of the earlier drafts is gone.)
 - **Two optional static pins** (M3 x 20 DIN 7991, into captive M3 nuts in the plug) lock the kit in place. Their screw rings
@@ -36,4 +36,6 @@ Main V16 Part Studio 1 + `gbgSidePadWingBase` + `gbgSidePadWingLite`: the wing r
 (imports the 7 wing / chair parts and builds the kit: 49 parts) -> **"Side pads – Carriers r5c"** (all 8 carriers) and the assembly
 **"Side pads – Review r5c"** (left kit latched, right kit 70 mm out). FeatureScript tabs: FS-wing and **"Side pads – FS kit r5c"**,
 both generated from `featurescript/gbg_sidepad_r5c.fs`.
-[CHECK after final CAD: save the Onshape version "r5c X" on sidepads-r5c-main after the lane 62 fixes and write its id and the Kit PS microversion on the cover]
+**Onshape versions:** the side pads are merged into Main as version **"V18 side pads r5c (short-arm parity)"** (`@@V18@@`; the first merge was V17, `c3f304eec5c9de8b1d78a4a3`); built on branch
+`sidepads-r5c-main`, version "r5c X" (`0ace92ecd96010cb142a4ba6`; Kit PS microversion 54056cd0); rollback point: Main version "pre side-pads r5c
+merge" (`9beb123485df6d677a29fc91`). Main's chair Part Studio is unchanged by the merge (232 features, its 6 pre-existing errors).

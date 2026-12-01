@@ -1,0 +1,21 @@
+band +-5.0% OD5.0 G69k L0 45.0: n ok [11.5, 12.0, 12.5]
+    (11.5, 0.0585, 17.4, 13.26, 1.5)
+    (12.0, 0.0561, 16.2, 13.0, 1.5)
+    (12.5, 0.0538, 15.0, 12.76, 1.5)
+band +-5.0% OD5.0 G69k L0 50.0: n ok []
+band +-5.0% OD5.0 G79k L0 45.0: n ok []
+band +-5.0% OD5.0 G79k L0 50.0: n ok []
+band +-7.5% OD5.0 G69k L0 45.0: n ok []
+band +-7.5% OD5.0 G69k L0 50.0: n ok []
+band +-7.5% OD5.0 G79k L0 45.0: n ok []
+band +-7.5% OD5.0 G79k L0 50.0: n ok []
+BI_MAX 15.3 Lee False 14.9 15.3 15.52 None
+BI_MAX 15.3 OD5 SS n12 L0 50 False 17.9 15.3 15.56 None
+BI_MAX 16.3 Lee False 14.9 16.3 15.4 None
+BI_MAX 16.3 OD5 SS n12 L0 50 False 17.9 16.3 15.45 None
+BI_MAX 17.3 Lee False 14.9 17.3 15.28 None
+BI_MAX 17.3 OD5 SS n12 L0 50 False 17.9 17.3 15.34 None
+BI_MAX 18.3 Lee False 14.9 18.3 15.16 None
+BI_MAX 18.3 OD5 SS n12 L0 50 False 17.9 18.3 15.23 None
+BI_MAX 19.3 Lee False 14.9 19.3 15.04 None
+BI_MAX 19.3 OD5 SS n12 L0 50 False 17.9 19.3 15.12 None

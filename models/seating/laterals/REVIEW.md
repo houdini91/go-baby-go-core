@@ -61,8 +61,8 @@ Reviews: `viewer/review_r5/final/{designer,mech,strength}.md`. Owner decisions: 
 | Nose | seats on its back face (0.3 seam) | **3 stop pads Ø3** on the back face (built on the leaned notch face, 0.02 short), side crush ribs r 0.5 (0.3 interference) on both tongue faces, 2 top + 2 bottom |
 | Blank cap | stub with a snap finger into the groove | stub with **2 + 2 crush ribs** and a **hidden nail notch** 8 x 1.2 x 1.0 under the nose's rear edge (designer B3) |
 | Arm | 18 x 28, root R3.5 | **22 x 31** (u ≤ L/2) → 22 x 30 at the joint, grown inward (outer face kept: kit x max 163), **root R2.5** (R3.5 no longer fits on the long arm's nose face; R3 fitted the short arm only, so one value for both) |
-| Tenon | 13 x 20, nut at x_e − 6.5, pins Ø2 x 21 | **16 x 24 R3, 15 long, nut slot at x_e − 9.5, pins Ø2 x 29** (13 in the tenon, 16 in the arm). Sleeve wall 2.8 |
-| Ø6 rod | Ø6 x 35 in a teardrop bore | **gone** (bore, part, gauge slot, docs). Carbon = 4 x Ø2 x 29 pins only. Nothing stale remains: the "Ø6 x 39" in the part list was the LOW carrier's rod in an earlier r5 build (before one 35 mm length was set); the current part lists have no Ø6 part |
+| Tenon | 13 x 20, nut at x_e − 6.5, pins Ø2 x 21 | **16 x 24 R3, 15 long, nut slot at x_e − 9.5, pins Ø2 x 29** (13 in the tenon, 16 in the arm; r5c: Ø2 x 22, 13 + 9). Sleeve wall 2.8 |
+| Ø6 rod | Ø6 x 35 in a teardrop bore | **gone** (bore, part, gauge slot, docs). Carbon = 4 x Ø2 x 29 pins only (r5c: Ø2 x 22). Nothing stale remains: the "Ø6 x 39" in the part list was the LOW carrier's rod in an earlier r5 build (before one 35 mm length was set); the current part lists have no Ø6 part |
 | Depth piece | foot 27 x 40 R14.5, lip 2.85 | **foot 27 x 48 R10** (dovetail whole, outer lip ≥ 4), flare 22. Nut pockets AF 8.0 + 2 crush ribs 0.15 (designer S2) |
 | Pad mount | screw from the child side | + **0.4 snap bump** on the rail (y 44.3-45.8) into a notch in the groove floor: the plastic takes +y, the screw only locks |
 | Print | button standing | button on its inner face (d' 13 plane shared by block, bar and tooth) |
@@ -100,7 +100,7 @@ What the old envelope bought (same method family; r5 numbers from the strength r
 ## Plan changes (all four accepted by the owner, 2026-11-19): AGREED
 1. **4 carriers per arm length (no flip pair).** AR-{L,R}-{S,L}-{LO,HI}. AGREED.
 2. **Button drops in from the nose top** (opening hidden in the notch); the split orange sleeve snaps in under the lip and holds the flange; serviceable with a pick. AGREED.
-3. **Ø6 rod** (was: below the latch, 35 long): AGREED as changed — **dropped entirely in r5b**; carbon = 4 Ø2 x 29 pins.
+3. **Ø6 rod** (was: below the latch, 35 long): AGREED as changed — **dropped entirely in r5b**; carbon = 4 Ø2 x 29 pins (r5c: Ø2 x 22).
 4. **Pad screw from the child side** (M5 x 10 button head under the foam, nut in the foot), now with a plastic +y snap stop. AGREED.
 
 ## Open items

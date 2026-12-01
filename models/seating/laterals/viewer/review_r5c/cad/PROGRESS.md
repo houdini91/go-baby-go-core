@@ -2332,3 +2332,6 @@ Studio API not touched before 13:32 UTC (lane 31's 429 window).
   gate 12: FAIL (l38/flush_forces.py, press_vs_step.log: 12 N needs +0.8 mm proud). Spring grip skin 0 (stack -2.05 needed), low
   snap-arm bridge 0.8 (needs t' +0.6). Drop-in 'overlap' located = the snap hooks outside latch_checks' stale arm zone; skill fixed,
   fs37d rest 0.000 PASS, CTL 36.2 FAIL (l38/checks). MCP 1787 -> 1787.
+
+## Session 62 (2026-12-01): FINAL build before the Main merge
+Merged r5c-button (1f93171) + r5c-pad (28667ba) clean; cover-glued-to-ring docs. fs62k -> FS-kit, one settle: Kit 49 / Carriers 47, kitErr + gbgLowR empty, rib ends 4/4. Export stl_l62 + full checks: ACCEPTANCE lane 62 (no FAIL; open: button cap ledge, carrier carry-over print, arm rest). Review asm intact. Skill fix: latch_checks spring names globbed. Detail: l62/progress.txt.

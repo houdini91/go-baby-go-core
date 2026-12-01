@@ -1,8 +1,10 @@
 # Side pads r5c: print files (STL)
 
-**Empty until the design is final.** The owner decided the STLs are exported after the final CAD. Then this folder holds
-one STL per printed part, named by part number, already in print orientation (on z = 0), as in `headrest/stl/` and
-`pommel/stl/`. Export them from Onshape; do not hand-edit them.
+**The design is final; the STL files come later** (owner decision). This folder will hold one STL per printed part, named
+by part number, already in print orientation (on z = 0), as in `headrest/stl/` and `pommel/stl/`. Export them from the Onshape
+Main version "V18 side pads r5c (short-arm parity)" (tabs "Side pads – Kit r5c" with the kit option "Test coupon", and
+"Side pads – Carriers r5c"); do not hand-edit them. The padding tools are already in `../padding/` (`foam_template_part_2mm.stl`,
+`foam_bevel_guide.stl`, `cover_template_part_2mm.stl`).
 
 This table is the STL names list. `release/build.py --check` fails if a printed part number in the BOM
 (`viewer/review_r5c/BOM_r5c.md`) has no row here, and warns about expected files that are not in this folder yet

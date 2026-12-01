@@ -4,9 +4,9 @@
 # must be tenon z - 11 and its height 80. Children and the rule as ROUND5_PLAN 2.6 / 3.4 and viewer/review_r5/ranges/ranges.py
 # (seat z 20; sitting axilla above the seat 2y P5 220, 2y P50 248, 5y P50 310, 5y P95 350 -> axilla z 240/268/330/370);
 # tilt moves the pad top by top_dz (ranges.py TILT: +-8 deg -5.2/+4.4, +-15 deg -10.3/+7.6).
-# usage: <venv>/python l15/d7_heights.py
+# usage: [GBG_D7_STL=<export dir>] <venv>/python l15/d7_heights.py
 import os, glob, numpy as np, trimesh
-H = os.path.dirname(os.path.abspath(__file__)); C = os.path.join(H, '..', 'stl', 'carriers'); R = os.path.join(H, '..', 'stl')
+H = os.path.dirname(os.path.abspath(__file__)); R = os.environ.get('GBG_D7_STL', os.path.join(H, '..', 'stl')); C = os.path.join(R, 'carriers')   # GBG_D7_STL: an export dir with carriers/ (l63m: cad/stl_l62)
 def z_of(p): m = trimesh.load(p, force='mesh'); return m.bounds[:, 2] * 1000.0
 ten = {}
 for car in ('L-L-LO', 'L-L-HI', 'L-S-LO', 'L-S-HI', 'R-L-LO', 'R-L-HI', 'R-S-LO', 'R-S-HI'):

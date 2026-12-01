@@ -20,7 +20,7 @@ Final mock designs and diagrams will be added to this file later.
 |---|---|---|
 | 5b.1 | **4 carriers per arm length** instead of a flip pair A/B: the leaned nose cannot be z-mirrored, so AR-{L,R}-{S,L}-{LO,HI} (supersedes the A/B pair in §2/§8 and 4.10) | AGREED |
 | 5b.2 | **Button drops in from the nose's top face** (opening hidden in the notch); the split orange tell sleeve snaps in under the lip and holds the flange; serviceable (pick in the split) | AGREED |
-| 5b.3 | **No Ø6 carbon rod.** Carbon is the 4 Ø2 x 29 tenon pins only (supersedes "Ø6 carbon" in §8) | AGREED |
+| 5b.3 | **No Ø6 carbon rod.** Carbon is the 4 Ø2 tenon pins only (x 29 in r5b; **x 22 in r5c**: 13 tenon + 9 arm, slot SP-2 22) (supersedes "Ø6 carbon" in §8) | AGREED |
 | 5b.4 | **Pad screw from the child side** (M5 x 10 button head under the foam into a nut pressed into the foot), with a plastic +y snap stop on the dovetail so the screw only locks | AGREED |
 
 ## Round 5c (mount X, closed "exhaust" socket): plan state after CAD lanes 9-15 (2026-11-25)
@@ -105,9 +105,9 @@ This is the official issue of everything agreed for the side-pad kit up to Round
 | 2.10 | **One Ø6 carbon rod in the arm** replaces Ø4 + Ø3. Bore Ø6.5 teardrop, peak up. | Owner approved. Strength: arm SF at u 13 (300 N knock) is 1.20 as built and 1.50 with Ø6. | `review_r4/strength/out_alt.txt` | AGREED |
 | 2.11 | **Keep the 4 × Ø2 carbon tenon pins.** | Strength: about 2× the tenon-root capacity (e.g. "edge 300 N" at xe−3: 10.95 solid → 24.37 pinned, in that file's units). | `review_r4/strength/out_tenon.txt` | AGREED |
 | 2.12 | **All carbon lengths and diameters go into the printed rod cutting gauge v2**, one lane per diameter (v1 is Ø8 only: 85–185 mm). | Owner. | `models/seating/headrest/generator/rod_cutting_gauge.py` | AGREED |
-| 2.13 | **High-Tg epoxy** (Tg > 80 °C) for all bonded carbon. **Carbon is the default everywhere**; PVC only for skeleton parts where bending is wanted (the back). | Strength (car heat); owner. | REVIEW.md round 3 | AGREED |
+| 2.13 | **High-Tg epoxy** (Tg > 80 °C) for all bonded carbon. **Carbon is the default everywhere**; PVC only for skeleton parts where bending is wanted (the back). | Strength (car heat); owner. | REVIEW.md round 3 | AGREED; l62d: requirement kept (the 4 pins carry the tenon root across the print layers through the bond (REVIEW.md: tenon root 'pins bond-limited', 410 N corner), so the bond must hold at 60 °C (load test 300 N at 60 °C)); product = Loctite EA 9394 AERO (room-temperature cure 5 days at 25 °C; Tg dry 78 °C; lap shear 20.7 MPa at 82 °C after the RT cure; no oven: PETG) |
 | 2.14 | **History:** the v1.1 README says Ø4 × 62 and Ø3 × 59. The FS bores are 58.0 / 59.5, so the correct cuts were **56.5 / 58.0**. This is superseded by 2.10. | Carbon review. | `gbg_sidepad_v1.fs` line 47 | AGREED |
-| 2.15 | **Ø6 audit:** all Ø6 bores already use the Ø6.5 teardrop slip fit; only the pommel v0.7b sketch and README said 6.2. Commit `bef5f12`, branch `rod6-clearance-audit`, docs only. **Owner to-dos:** re-upload the pommel v0.7.3 FS; put the chair-mount FS on a branch; re-export the fit-test and S23A STLs. | Ø6 audit. | `git show bef5f12` (worktree `/home/mikey/go-baby-go-core-rod6`) | AGREED |
+| 2.15 | **Ø6 audit:** all Ø6 bores already use the Ø6.5 teardrop slip fit; only the pommel v0.7b sketch and README said 6.2. Commit `bef5f12`, branch `rod6-clearance-audit`, docs only. **Owner to-dos:** re-upload the pommel v0.7.3 FS; put the chair-mount FS on a branch; re-export the fit-test and S23A STLs. | Ø6 audit. | `git show bef5f12` (worktree `go-baby-go-core-rod6` (next to the core repo)) | AGREED |
 | 2.16 | **Clip ring:** today it is only a press fit in the back-face groove. Add **positive retention** (e.g. a snap lip or undercut) so it can't work loose. It stays flush and sew-free. **Review the cover wrap too:** neoprene 2 mm, groove 3.2–8.8 mm in from the edge, 2.5 deep. | Owner. | `gbg_sidepad_v1.fs` line 67 (`GROOVE`, `GROOVE_D`) | AGREED |
 | 2.17 | **Production parts in Round 5:** fine-tune every part of the arm assembly, give each one a **part number** (§8), and engrave it on a hidden face where printable. Use the same numbers in the BOM, print guide, file names and review page. | Owner. | Owner decision | AGREED |
 | 2.18 | **Process:** Onshape `sidepads-v1` and git `laterals-v1` only. No merge to Main/main without the owner's OK. The Onshape API allocation is personal, so avoid the MCP. Verify in the browser. Reviewers each round: designer, mechanical, strength, ergonomics. | Owner. | Owner decision | AGREED |
@@ -351,7 +351,7 @@ All hardware comes from home stock; reuse the chair's sizes and check the cart b
 | GBG-SP-DW-r5 | Steel dowel (optional) | size from the coupon | 1 per carrier | 4 | Steel | Bought | AGREED (coupon option) |
 | GBG-SP-HW-M5x12C | Tenon screw M5×12 countersunk + M5 nut | – | 1 + 1 | 2 + 2 | Steel, stock | – | AGREED |
 | GBG-SP-HW-M5x10B | Pad screw M5×10 button head (ISO 7380) + M5 nut | – | 1 + 1 | 2 + 2 | Steel, stock | – | AGREED |
-| GBG-SP-EP-r5 | High-Tg epoxy (Tg > 80 °C) for CF6 + CF2 | – | as needed | 1 pack | Epoxy | – | AGREED (material) / RECOMMENDED (code) |
+| GBG-SP-EP-r5 | RT-cure structural epoxy, Tg >= 70 °C: Loctite EA 9394 AERO (Tg 78 °C, 5 days at 25 °C), for the CF2 pins | – | as needed | 1 pack | Epoxy | – | AGREED (material) / RECOMMENDED (code) |
 | GBG-SP-GA-r5 (tool) | Rod cutting gauge v2 | – | – | 1 | PETG + 2 × M3×30 + nuts | Flat, no supports | AGREED |
 
 Sketches of every part, an exploded assembly with these numbers as balloons, the part-list table and an example child's set (2y P50, H2: short carriers A left + B right, LOW): [viewer/site/parts5.js](viewer/site/parts5.js) + [parts5.json](viewer/site/parts5.json) (test page `viewer/site/parts5_test.html`). Keep the JSON and this table in step.
@@ -374,7 +374,7 @@ Notes: a full tilt set is 6 depth pieces per depth length (2 × T0 + T8A + T8B +
 | Latch A/B/C loads and geometry (Round 5, in progress) | [viewer/review_r5/hookdrop/](viewer/review_r5/hookdrop/): `loads_out.txt`, `geometry_ABC.json`, `hookdrop_B_sketch.png`, `work_wing_slices.png` |
 | Button design (Round 5, in progress) | [viewer/review_r5/button_design/](viewer/review_r5/button_design/): `fig1_placements.png`, `fig2_favourite_spec.png`, `fig3_ABC_forms.png`, `fig4_block_above_arm.png` |
 | Lock research standard | `~/research/onshape/gobabygo/addons/laterals/lock_research.md` |
-| Ø6 audit | branch `rod6-clearance-audit`, worktree `/home/mikey/go-baby-go-core-rod6`, commit `bef5f12` |
+| Ø6 audit | branch `rod6-clearance-audit`, worktree `go-baby-go-core-rod6` (next to the core repo), commit `bef5f12` |
 | Rod cutting gauge | `models/seating/headrest/generator/rod_cutting_gauge.py` |
 
 ### Notes where files disagree or are stale

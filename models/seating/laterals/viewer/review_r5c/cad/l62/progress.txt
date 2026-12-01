@@ -1,0 +1,7 @@
+l62 2026-12-01T16:23:44+02:00 START base eacb231; merging r5c-button@1f93171 + r5c-pad@28667ba; FS-kit 357b5d0c sha49d181d0
+- MCP 1133 at start; merge bundles byte-identical to passed runs (no new test_feature); fs62k sha 689e1c40 424,462 B; gate recorded
+- push fs62k -> FS-kit mv f0b0ad2f (specs 5); settle Kit 49 OK / Carriers 47 OK; postPush: 0 ERROR, gbgKitErr empty (both), gbgLowR EMPTY, gbgRibEnd 'built 4 of 4', gbgSkipped = button opening rim x2 (as l61); WARNING = Finish report. No re-push needed. FS-wing not pushed (no wing code change).
+- export: Kit mv 54056cd0 (49) -> stl_l62, Carriers mv 580965e2 (8 carriers) -> stl_l62/carriers; chair STLs from stl_l61 (wing unchanged).
+- run_checks (OLD stl_l54, NC l30/stl_ps1d) + latch_checks/print_audit re-run after a skill tool fix (spring name glob); wl_checks (+CTL wing +0.3 d'; lane tool l58w spring filter widened), rib-front edge_probe + ribfront_R (+CTL stl_l61), dropin61 (+CTL), ring_seam (+CTL), ring_fit62 (+CTL stl_l61), ring_overlap (+CTL), forces x3 (controls red), generator stl_check.
+- review asm: 49/49 fixed, 0 suppressed, 0 missing, 21 kit @0 + 21 @70 mm. Onshape disconnected once mid-shots: reconnected via the banner (no sign-in).
+- shots 01-06c Onshape + 07 local. Docs: cover glued to the ring. ACCEPTANCE lane 62, STATE. REST 26/55, MCP 1133 -> 1133. No version, no merge.

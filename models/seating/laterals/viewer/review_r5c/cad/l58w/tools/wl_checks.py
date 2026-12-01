@@ -24,7 +24,7 @@ Wm=man(W)
 parts=[]
 for f in sorted(glob.glob(os.path.join(a[2],'*.stl'))):
     b=os.path.basename(f)
-    if not any(k in b for k in ['AR-L-L-LO','BL-r5c bolt','M3x20K','M3N nut','spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt']): continue
+    if not any(k in b for k in ['AR-L-L-LO','BL-r5c bolt','M3x20K','M3N nut','spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt','x 45 (AliExpress, sorted) (bolt']): continue
     m=load(f)
     if side(m,f)!='L': continue
     parts.append((b,m))

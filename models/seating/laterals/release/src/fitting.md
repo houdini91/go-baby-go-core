@@ -21,7 +21,9 @@ Do the first fitting with the child's PT/OT. Fit with the chair empty, and seat 
 7. **Assemble and connect** as in "Assembly" and "Connect and release".
 8. **PT/OT check** (test 5c.T12 / 5.11): pad top at least 25 mm below the armpit, comfortable, and thumb room for the button in the car
    (at least 30 mm to the car's side wall; ACCEPTANCE D6b, measured in the car).
-   [CHECK after final CAD: the H1-H6 heights were last verified on the lane 15 carriers (ACCEPTANCE D7); re-run on the final carriers]
+   (H1-H6 re-checked on the final carriers, lane 62 export: tenon z 183 / 205 / 249 / 271 for L-LO / S-LO / S-HI / L-HI on both
+   sides, pad centres z 172 / 194 / 216 / 238 / 260 / 282, armpit z 237-372 with no gaps; `viewer/review_r5c/cad/l63m/d7_heights_l62.log`,
+   cross-checked against the carbon pins, negative control moves with the part.)
 
 The child's armpit height above the seat for each setting (chair z minus 20, from the table below): H1 217-242, H2 239-264,
 H3 261-286, H4 283-308, H5 305-330, H6 327-352 mm.
