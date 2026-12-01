@@ -43,6 +43,12 @@ export function topZ(context is Context, body is Query, d is number, t is number
     try silent { for (var h in evRaycast(context, { "entities" : body, "ray" : line(o * millimeter, u), "closest" : false })) zt = max(zt, h.intersection[2] / millimeter); }
     return zt;
 }
+// l56d CAD run 2: re-resolve the carrier after each round stage (run 2: evBox3d(body) CANNOT_COMPUTE_BBOX = stale query; a stale
+// body also makes convexInK return 0 edges, i.e. a FALSE "LEFT 0")
+export function carrierAt(context is Context, id is Id) returns Query
+{
+    return one(context, qContainsPoint(qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID), QS(15.0, -8.0, 228.0) * millimeter), "carrier after rounds");
+}
 export function stubCarrier(context is Context, id is Id, zs is number, drop is number, mode is string) returns string
 {
     const zp = C - zs * drop;
@@ -97,20 +103,24 @@ export function stubCarrier(context is Context, id is Id, zs is number, drop is 
         if (size(crumbs) > 0) opDeleteBodies(context, SK + "dcr", { "entities" : qUnion(crumbs) });
         body = main[0];
     }
-    const box = [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, COL_Z1];
-    var ce = convexInK(context, body, box, 1, id);
+    const cbx = [-40.0, 30.0, -44.0, tCut + 1.0, 165.0, COL_Z1];   // l56d CAD run: was "box" (FS reserved word: compile "no features found", cf. l41)
+    var ce = convexInK(context, body, cbx, 1, id);
     var ceA = [];  var ceC = [];  var ceR = [];
-    for (var e in ce) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "split", e); }  if (q[1] > SEAM_T[0] - SEAM - 0.6) ceR = append(ceR, e); else if ((q[0] < -2.0 && q[0] < COL_OUT[0][0] - 0.5) || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
+    for (var e in ce) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "split " ~ toString(err), e); }  if (q[1] > SEAM_T[0] - SEAM - 0.6) ceR = append(ceR, e); else if ((q[0] < -2.0 && q[0] < COL_OUT[0][0] - 0.5) || q[2] < 195.0) ceA = append(ceA, e); else ceC = append(ceC, e); }
     const cr = size(ceC) > 0 ? roundEdgesR(context, id + "cr", ceC, "collar round", 1, [3.0, 2.5, 2.0, 1.5]) : 0;
+    body = carrierAt(context, id);
     var rq = [];
-    for (var e in convexInK(context, body, box, 1, id)) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "seam scan", e); }  if (q[1] > SEAM_T[0] - SEAM - 0.6) rq = append(rq, e); }
+    for (var e in convexInK(context, body, cbx, 1, id)) { var q = [0, 0, 0];  try { q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter); } catch (err) { guardFail(context, "seam scan " ~ toString(err), e); }  if (q[1] > SEAM_T[0] - SEAM - 0.6) rq = append(rq, e); }
     const seamR = size(rq) > 0 ? roundEdgesR(context, id + "csr", rq, "collar seam edge", 1, SEAM_EDGE_R) : 0;
+    body = carrierAt(context, id);
     const crA = size(ceA) > 0 ? roundEdgesR(context, id + "cra", ceA, "neck cut on the arm round", 1, [2.0, 1.5]) : 0;
+    body = carrierAt(context, id);
     var post = [];
-    for (var e in convexInK(context, body, box, 1, id)) { var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral r2", e); }  if (a < 0 || a >= 10) post = append(post, e); }
+    for (var e in convexInK(context, body, cbx, 1, id)) { var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { guardFail(context, "dihedral r2 " ~ toString(err), e); }  if (a < 0 || a >= 10) post = append(post, e); }
     const r2 = size(post) > 0 ? roundEdgesR(context, id + "cr2", post, "collar round 2", 1, [1.5, 1.0]) : -1;
+    body = carrierAt(context, id);
     var left = [];
-    for (var e in convexInK(context, body, box, 1, id)) { var a = -1;  try { a = edgeDihedral(context, e); } catch (err) { a = -1; }  if (a < 0 || a >= 10) left = append(left, e); }
+    for (var e in convexInK(context, body, cbx, 1, id)) { var a = -1;  try silent { a = edgeDihedral(context, e); }  if (a < 0 || a >= 10) left = append(left, e); }
     var tz = "";
     for (var d in [8.3, 0.0, 20.0])
     {
