@@ -14,6 +14,7 @@ This table is the STL names list. `release/build.py --check` fails if a printed 
 | GBG-SP-BT-r5c | `GBG-SP-BT-r5c.stl` | 1 |
 | GBG-SP-BL-r5c | `GBG-SP-BL-r5c.stl` | 1 |
 | GBG-SP-TS-r5c | `GBG-SP-TS-r5c.stl` | 1 |
+| GBG-SP-TR-r5c | `GBG-SP-TR-r5c.stl` | 1 |
 | GBG-SP-PC-r5c | `GBG-SP-PC-r5c.stl` | 1 |
 | GBG-SP-DP-Dn-Tm-r5c | `GBG-SP-DP-{D0,D1,D2,D3}-{T0,T8A,T8B,T15A,T15B}-r5c.stl` | 20 |
 | GBG-SP-PD-r5c | `GBG-SP-PD-r5c.stl` | 1 |
@@ -22,6 +23,6 @@ This table is the STL names list. `release/build.py --check` fails if a printed 
 | GBG-SP-CPN-r5c (tool) | `coupon/GBG-SP-CPN-*-r5c.stl` (one file per coupon piece, named at the export) | - |
 | GBG-SP-GA-r5 (tool) | `../../headrest/stl/tools/rod_cutting_gauge_{base,lid}.stl` (shared tool, lives with the headrest) | 2 |
 
-These rows are the Concept A part list (straight push-in plug, two-part button + bolt with the 15 x 32 oval, one tell strip (the tell flag TF is gone, D-sp-022), pin caps;
+These rows are the Concept A part list (straight push-in plug, two-part button + bolt with the C2 domed cap and its trim ring TR (no snap arms), one tell strip (the tell flag TF is gone, D-sp-022), pin caps;
 the turn mechanism's catch CT, release shaft RD, release arm RA and rear key plug RK are gone). When the final latch changes the part list, change the BOM first, then this
 table; the check tells you which rows are missing or stale.

@@ -14,9 +14,9 @@
 [pack]
 title          = "GbG Side Pads r5c - Build Pack"
 version        = "r5c"
-status         = "DRAFT - text updated for the lane 53 build (kit-only Part Studio; button springs 4 mm rearward, press about 13.2 N; tell hidden when latched; carbon / channel skin 1.50 / 1.25); waiting for lane 54 and the final CAD export (images, version, CHECK items)"
+status         = "DRAFT - text updated for the lane 61 build (branch sidepads-r5c-main: lean wing, collar nose + 320 top, C2 button with the trim ring, springs t' -28.2, press about 13.2 N); waiting for the lane 62 fixes, the \"r5c X\" version and the final shots"
 release_date   = ""          # TO FILL: the date the owner releases this pack
-onshape        = "GbG_chair_forth (3dffc9f6...), branch sidepads-r5c-x: Part Studio \"Side pads – Kit r5c\" mv 87b63560 (lane 53), FeatureScript \"Side pads – FS kit r5c\", assembly \"Side pads – Review r5c (kit PS)\". Version \"r5c X\" not saved yet"   # replace with the saved version id + final Kit PS microversion after lane 54
+onshape        = "GbG_chair_forth (3dffc9f6...), branch sidepads-r5c-main (from Main V16): Part Studio \"Side pads – Kit r5c\" f02d3ff7 (lane 61, 49 parts), \"Side pads – Carriers r5c\", assembly \"Side pads – Review r5c\" c2b7eb5b. Version \"r5c X\" not saved yet"   # replace with the saved version id + final Kit PS microversion after lane 62
 cover_image    = "review/cover.png"
 bom            = "viewer/review_r5c/BOM_r5c.md"
 print_guide    = "PRINT_GUIDE.md"
@@ -71,8 +71,8 @@ confirmed = false
 parts = [ { file = "PRINT_GUIDE.md", start = '^\*\*Assembly order', end = '^\*\*Release:\*\*' } ]
 images = [
   { file = "review/assembly_parts.png",   caption = "All the parts of one side, laid out and labelled by part number" },
-  { file = "review/assembly_carrier.png", caption = "The carrier with its latch parts fitted: bolt, oval button, its 2 springs and the orange tell strip" },
-  { file = "review/collar_seam.png",      caption = "Kit on: the collar flush on the wing with one even soft seam (parent side)" },
+  { file = "review/assembly_carrier.png", caption = "The carrier with its latch parts fitted: bolt, domed button, its 2 springs, the trim ring and the orange tell strip" },
+  { file = "review/collar_seam.png",      caption = "Kit on: the collar flush on the wing, the trim ring and the domed button (draft: lane 61 local render)" },
   { file = "review/assembly_pad.png",     caption = "Depth piece, pad, foam, cover and clip ring" },
   { file = "review/fitted_on_chair.png",  caption = "The kit fitted on the chair" },
 ]
@@ -96,9 +96,9 @@ parts = [
   { file = "release/src/connect_release.md" },
 ]
 images = [
-  { file = "review/connect.png", caption = "Connecting the kit" },
-  { file = "review/latched_check.png", caption = "How to see that it is latched: no orange in the button well" },
-  { file = "review/release.png", caption = "Releasing the kit" },
+  { file = "review/connect.png", caption = "Connecting: the plug lines up with the mouth in the wing and goes straight in (right kit shown 70 mm out; draft, lane 61)" },
+  { file = "review/latched_check.png", caption = "How to see that it is latched: no orange in the button opening" },
+  { file = "review/release.png", caption = "Kit out: the button in its trim ring and the empty mouth (press the button, pull straight out; draft, lane 61 local render)" },
 ]
 
 [[section]]

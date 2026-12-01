@@ -2,6 +2,10 @@
 
 **Source: lane 51, FeatureScript fs47i** (`featurescript/gbg_sidepad_r5c.fs`, sha256 84fe00ce...a421061e370; D-sp-021 /
 D-sp-022). Parts and counts: `viewer/review_r5c/BOM_r5c.md`. Rewritten 2026-11-30 by the l51 docs lane (print_merge review #2 / #5 / #6).
+**C2 update (2026-12-01, merge-prep lane, from ACCEPTANCE lane 61 and the l55d / l59b handoffs):** the button is the C2 domed cap
+held by a new **trim ring GBG-SP-TR-r5c** (no snap arms), the tell sits on the lower wall of the button opening, the button springs
+sit at t' -28.2. The lane 61 export is `viewer/review_r5c/cad/stl_l61/` (Kit PS on branch `sidepads-r5c-main`, all 8 carriers in
+`stl_l61/carriers/`; the coupon is not exported yet).
 
 STLs by part number. The lane 51 export is `viewer/review_r5c/cad/stl_l51/` (git-ignored except its README: regenerate from
 Onshape). It comes from the SCRATCH Part Studio, not Part Studio 1 (FS1 is still fs47h), and has only the two L-LO carriers:
@@ -21,23 +25,25 @@ force rules only within about -1.5 / +2 % of the nominal spring rate (D-sp-022, 
 |---|---|---|---|
 | WG wing reprint (L / R) | upright, as the chair's wing | slicer supports outside only: the bulge's outboard underside | inside the socket nothing needs support (teardrop roofs, bridges <= 11) |
 | AR carrier (8) | **upright as fitted** (plug standing, collar down) | tree supports outside only: the plug floor arch, the collar underside, the arm, the tenon | the plug's d' faces and bearing bands print as walls; plug bending stays in the layer plane. **OPEN (review #3):** the l51 audit finds about 920 mm2 of support on the part inside the latch cavity (flat roofs 13.7-16 wide); the CAD fix is 45 deg / teardrop roofs |
-| BT button (~15 x 32 oval, 1.2 dish, 2 spring lugs, fin, 2 snap arms) | **front (-t') face down** | none planned; brim advised | **charcoal PETG** (or another contrasting colour; not orange, not the chair colour). Lane 53 print audit: 0 unsupported faces (springs moved, no lug under the skin). Owner-accepted: a slicer support under one hidden button face if the slicer asks for it |
+| BT button (C2: 11 x 27 domed cap, plate, 2 spring lugs, fin; no snap arms, no dish) | **front (-t') face down** | **lane 61 audit: 2 unsupported down-faces (83 mm2 span 4.9, 34 mm2 span 2.3): slicer support there** (lane 62 may remove them) | **charcoal PETG** (or another contrasting colour; not orange, not the chair colour). Owner-accepted: a slicer support under a hidden button face if the slicer asks for it |
+| TR trim ring (C2) | **face down** (its flat top on the bed; rim R1.5 at the bed edge) | none | chair colour (the collar's). 2 snap legs stand up from the bed |
 | BL bolt (8 x 27, 30 deg lead-in, foot) | **z up** | none | spring bore teardrop + end-coil grip at its top |
-| TS tell strip | flat, its d' face on the bed | none | **orange PETG**. It SNAPS into its recess in the well's lower wall (a bump on each end) |
+| TS tell strip | flat, its d' face on the bed | none | **orange PETG**. It SNAPS into its pocket in the lower wall of the button opening (a bump on each end) |
 | PC pin cap (0 or 2) | flat outer face on the bed (cone up) | none | only when the static pins are not used |
 | DP depth piece | joint end down | as r5b, on the hidden side | the review setting is D1; do not print **D0** until ROUND5_PLAN 5c.12 is settled |
 | PD pad shell | child side down | tree supports on the child side only | pad screw M5 x 12 DIN 7991 in a countersink |
 | RG clip ring | on its bottom end | none | |
 | CPN coupon parts | as the kit part they copy; gauges on their back face, engraved face up | as the kit part | see the coupon tests below |
 
-There is **no tell flag** (TF) any more: the orange strip in the button well is the only tell.
+There is **no tell flag** (TF) any more: the orange strip in the button opening is the only tell.
 
 **Slicer modifiers (internal strength, no extra parts):** 6 perimeters + 100 % infill in modifier volumes at the plug (whole plug,
 throat to rear), the bolt pocket in the wing's bulge (socket wall t' -2..10, z 228-260), the arm root (first 15 mm), and the tenon
 (the defined weak point: keep it as specified so it breaks where intended).
 
 **Dry PTFE (BOM GBG-SP-PT-r5c):** optional, a light coat on the bolt's sides and the button's skirt / webs only if the coupon's dry
-press is above 12 N. Lane 53 model (button springs moved 4 mm rearward to t' -24.3 so the button drops in): press about 13.2 N
+press is above 12 N. **C2 as built (l59b, springs at t' -28.2): about 13.2 N worst at mu 0.2** (axial, paper model, ESTIMATE;
+owner-accepted band 12.3-13.3 N); return >= 4.07 N, re-latch 1.68 N. Lane 53 model (button springs moved 4 mm rearward to t' -24.3 so the button drops in): press about 13.2 N
 worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N), about 16-17 N at mu 0.3. Lane 47 model before the move
 (`cad/l47/forces/built_TH0.log`): 8.7 N at the oval centre, 11.3 N worst at mu 0.2; return 3.97 N, re-latch 1.68 N, insertion 4.4 N.
 
@@ -47,18 +53,20 @@ worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N), about 16-17 N a
 2. Press the two **M3 nuts** into the plug's nut pockets from the plug's inner face (each pocket has 2 crush ribs, 0.15 mm: press
    them in once, they stay), and the tenon's M5 nut into its side slot (crush ribs).
 3. PTFE as above (only if needed).
-4. Push the orange tell strip into its recess in the lower wall of the button well until both end bumps click.
+4. Tell strip (C2): put the orange strip into the empty button opening at its lower end, below the window, then slide it up
+   into its pocket in the opening's lower wall until both end bumps click. [CHECK after final CAD: tell strip insertion path (FS TELL2_INS) on a printed carrier]
 5. Springs (the ONE stock type, Lee CI 012EG 13 M; 3 per carrier). Weigh first (BOM notes): the 2 button springs should each read
    1.84 N (188 g) at 14.3 mm; use the 2 closest to nominal. Push one spring's end into the BOLT's spring bore until the end coil
    grips. Push one button spring into each of the BUTTON's 2 lug bores the same way. Each spring now hangs from its part.
+   [CHECK after final CAD: C2 order: springs hung from the parts first (this step) or dropped into the lug chimneys after the pair (l55e handoff)]
 6. Slide the bolt's foot into the button's foot pocket ALONG z (from either end; the bolt is symmetric in z). Bolt + button are now
    one pair: the button follows the bolt both ways.
 7. Drop the pair in from the parent side: the bolt's spring over its guide post, each button spring over its guide pin in its seat
-   bore, the fin against the fixed rib, the webs into their slots, the oval into the well; push until the two snap arms click under
-   their ledges.
-8. Check: press the button (the bolt goes in, orange shows in the well), let go (orange hidden). Kit OFF, the cap stands a little
-   proud of the skin: that is right (on the chair the bolt's top lands on the pocket floor and the cap sits flush; the snap arms
-   then only keep the pair in when the kit is off).
+   bore, the fin against the fixed rib, the webs into their slots, the cap into the opening. Then press the **trim ring** on over the
+   cap, the same way, until its two snap legs click. The ring now holds the button in (C2: the button has no snap arms).
+8. Check: press the button (the bolt goes in, orange shows on the opening's lower wall), let go (orange hidden). Kit OFF, the plate
+   rests against the ring's underside, about 0.25 mm higher than on the chair: that is right (on the chair the bolt's top lands on
+   the pocket floor; the domed cap always stands about 1.3 mm proud of the ring at its crown).
 9. Depth piece onto the tenon, M5 x 12 countersunk into the tenon's nut. Press **one M5 nut** into the pocket under the groove the
    pad will use (upper or lower position); slide the pad's rail into that groove until the snap bump clicks; M5 x 12 countersunk
    (DIN 7991, flush) from the child side into that nut.
@@ -67,12 +75,12 @@ worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N), about 16-17 N a
 **Connecting (parent instructions):**
 - **Fit the pads with the child out of the seat; keep hands clear of the collar-to-wing seam while pushing.** (The push moves the
   pad inboard about 15 mm and rearward about 19 mm; the collar closes onto the wing with a 0.4 mm seam, D-sp-021.)
-- Push the plug straight into the mouth (no turn); the bolt rides its lead-in and clicks into the pocket. The orange tell in the
-  button well shows while the bolt is held in and hides only when the bolt is fully out (latched). Look at the button well after
-  every connect.
+- Push the plug straight into the mouth (no turn); the bolt rides its lead-in and clicks into the pocket. The orange tell on the
+  lower wall of the button opening shows while the bolt is held in and hides only when the bolt is fully out (latched). Look at
+  the button after every connect.
 - Then either fit the two **M3 x 20 DIN 7991 static pins** from the parent side into the plug's M3 nuts, or press the two flush caps in.
 
-**Release:** press the oval button fully (orange shows in the well), pull the kit straight out.
+**Release:** press the button fully (orange shows in the opening), pull the kit straight out.
 - **With the static pins fitted the kit does NOT release, even though the button sinks and shows orange.** Orange then means
   "the latch is open", not "the kit is free": take both pins out first. Never pull hard against the pins.
 - Spare caps: park them in the pockets in the depth piece's tenon socket floor (cone first, press until the stem's rib grips)
@@ -80,10 +88,12 @@ worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N), about 16-17 N a
   lane 33 open item): keep them out of the child's reach. Never leave pins or caps loose near the child.
 
 **Coupon tests:**
-- C-PRESS: press force with the thumb at the oval's centre and at **both ends of the oval in t' AND in z** (dry, then PTFE); <= 12 N.
+- C-PRESS: press force with the thumb at the cap's centre and at **both ends of the cap in t' AND in z** (dry, then PTFE); <= 12 N
+  target, about 13.2 N modelled (C2; accepted band 12.3-13.3 N).
 - C-RET / C-RELATCH: the button returns and the bolt re-latches by itself from every point of the stroke.
-- C-HOOK: 500 connects at room temperature, then 24 h at 60 °C with the pair in, kit off (the hooks then carry the spring preload);
-  inspect the hooks and the up-stop (the bolt top on the pocket floor): no whitening, no set, the cap still flush when connected.
+- C-HOOK: 500 connects at room temperature, then 24 h at 60 °C with the pair in, kit off (the trim ring's 2 snap legs then carry
+  the spring preload); inspect the ring's legs and the up-stop (the bolt top on the pocket floor): no whitening, no set, the ring
+  still flush and the cap gap even when connected.
 - C-PULL: a full printed CARRIER (not the coupon plug end) in a printed wing, latched, static pins OUT (the empty pin bores are the
   worst case), pulled at a pad CORNER in the lateral direction to the 348 N fuse load: the carrier must not crack before the fuse.
   (The coupon plug end cannot prove the plug's strength.)

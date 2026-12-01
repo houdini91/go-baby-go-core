@@ -6,7 +6,8 @@ All parts are PETG on a Bambu P1S (BOM). Orientation and supports: the table abo
 |---|---|---|
 | WG wing reprint | PETG, chair colour | the bolt pocket in the parent-side bulge (socket wall t' -2..10, z 228-260) |
 | AR carrier | PETG, chair colour | the whole plug (throat to rear), the arm root (first 15 mm), the tenon (keep it as specified: it is the designed weak point) |
-| BT button, BL bolt | PETG, chair colour | none |
+| BT button | **PETG, charcoal** (contrasting; BOM) | none |
+| BL bolt, TR trim ring | PETG, chair colour | none |
 | TS tell strip | **PETG, orange** (about 1 g per strip) | none |
 | PC pin cap | PETG, chair colour | none |
 | DP depth piece, PD pad shell, RG clip ring | PETG | none |
