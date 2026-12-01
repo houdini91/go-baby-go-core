@@ -679,11 +679,12 @@ export function stubCarrier(context is Context, id is Id, zs is number, drop is 
         tz = tz ~ " d" ~ d ~ ":";
         for (var t = -40.0; t <= -14.0; t += 1.0) { const z = topZ(context, body, d, t);  tz = tz ~ (z < 0 ? " -" : " " ~ r1(z)); }
     }
-    const bb = evBox3d(context, { "topology" : body });
+    var xm = -1;  try silent { xm = evBox3d(context, { "topology" : body }).maxCorner[0] / millimeter; }   // l56d run 3: an uncaught-notice bbox failure dropped the whole console; -1 = could not look
+    var vol = -1;  try silent { vol = evVolume(context, { "entities" : body }) / millimeter ^ 3; }
     var low = "";  try silent { low = getVariable(context, "gbgLowR"); }
     var sk = "";  try silent { sk = getVariable(context, "gbgSkipped"); }
     return "root R" ~ rr ~ " (" ~ size(rootE) ~ ") | collar R" ~ cr ~ " (" ~ size(ceC) ~ ") seam R" ~ seamR ~ " (" ~ size(rq) ~ ") neck R" ~ crA ~ " (" ~ size(ceA) ~ ") round2 R" ~ r2 ~ " (" ~ size(post) ~ ") "
-         ~ "| LEFT >=10deg " ~ size(left) ~ ": " ~ sEdges(context, left, 14) ~ " | xmax " ~ r1(bb.maxCorner[0] / millimeter) ~ " vol " ~ r1(evVolume(context, { "entities" : body }) / millimeter ^ 3)
+         ~ "| LEFT >=10deg " ~ size(left) ~ ": " ~ sEdges(context, left, 14) ~ " | xmax " ~ r1(xm) ~ " vol " ~ r1(vol)
          ~ "\n   lowR [" ~ low ~ "]\n   skipped [" ~ sk ~ "]\n   topZ" ~ tz;
 }
 annotation { "Feature Type Name" : "GbG stub l56d" }
