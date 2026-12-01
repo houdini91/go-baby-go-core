@@ -67,7 +67,14 @@ const PS_Y = 32.5;  const SNAP_Y = [44.3, 45.8];  const SNAP_H = 0.4;     // pad
 const PAD_Y0 = -27.0;  const PAD_Y1 = 55.0;  const PAD_H = 80.0;  const SHELL_T = 4.5;
 const A_REF = 85.0;  const B_REF = 88.0;  const YC_REF = 34.0;  const WRAP = 0.7;  const SE_P = 4.0;
 const GROOVE = [3.2, 7.6];  const GROOVE_D = 2.5;               // cover groove in the back face (3 mm neoprene, one layer, squeezed to 2.4)
-const RING = [5.6, 7.6, 2.1];  const BARB = 0.4;  const UNDERCUT = 8.0;  // ring band, snap barb into an undercut to 8.0
+const RING = [5.6, 7.6, 2.1];  const BARB = 0.6;  const UNDERCUT = 8.4;  // ring band, snap barb into an undercut to 8.4
+// r5c-pad (2026-12-01, padding lane, ring_fit/): BARB 0.4 -> 0.6 (after ~0.2 print rounding per edge a 0.4 barb has no flat retention
+// face left and can cam out at ~2-6 N; 0.6 keeps 0.2 flat = self-locking, pull-off then set by the lip: >= 40 N for any grip >= 2 mm,
+// ESTIMATE), UNDERCUT 8.0 -> 8.4 (0.2 tip clearance; was 0), barb lead-in 45 deg x BARB_LEAD (was square: jams on the wall edge),
+// 2 tool scoops in the ring's inner top edge (RING_SCOOP; release = twist a small flat screwdriver there, walk it round), and every
+// band is a TRUE parallel offset of the outline (padOffsetYZ): the old scaled semi-axes left the cover 2.85 at the corners (5 % squeeze,
+// no grip; stl_l61 section 2.7-2.9) vs 2.4 on the flats.
+const BARB_LEAD = 0.6;  const RING_SCOOP = [2.0, 1.0, 6.0];     // barb lead-in chamfer (45 deg); scoop r, depth into the ring at the wall, length
 const COVER_T = 3.0;
 // ---------------- fits (P1S / PETG) ----------------
 const CL = 0.2;  const M5_CLEAR = 5.5;  const M5_NUT_AF = 8.0;  const NUT_RIB = 0.15;  const M5_NUT_P = 5.1;  const CSK_M5_R = 5.3;
@@ -1582,6 +1589,22 @@ function padOutlineYZ(zc is number, ins is number) returns array
     }
     return o;
 }
+// TRUE inward parallel offset d of padOutlineYZ(zc, 0) (normal of |y/hy|^n + |z/hz|^n = 1); min outline radius 16.05 > 8.4, no cusps
+function padOffsetYZ(zc is number, d is number) returns array
+{
+    var o = [];
+    const ym = (PAD_Y0 + PAD_Y1) / 2;  const hy = (PAD_Y1 - PAD_Y0) / 2;  const hz = PAD_H / 2;
+    for (var k = 0; k < 72; k += 1)
+    {
+        const a = 2 * PI * k / 72;
+        const c = cos(a * radian);  const s = sin(a * radian);
+        const py = hy * sgn(c) * abs(c) ^ (2 / SE_P);  const pz = hz * sgn(s) * abs(s) ^ (2 / SE_P);
+        const gy = sgn(py) * abs(py / hy) ^ (SE_P - 1) / hy;  const gz = sgn(pz) * abs(pz / hz) ^ (SE_P - 1) / hz;
+        const g = sqrt(gy * gy + gz * gz);
+        o = append(o, [ym + py - d * gy / g, zc + pz - d * gz / g]);
+    }
+    return o;
+}
 function yzPrism(context is Context, id is Id, pts is array, x0 is number, x1 is number)
 {
     const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(v3(x0, 0, 0), vector(1, 0, 0), vector(0, 1, 0)) });
@@ -1610,8 +1633,8 @@ function planStrip(context is Context, id is Id, xs is number, a is number, b is
 function band(context is Context, id is Id, xs is number, zc is number, i0 is number, i1 is number, a is number, b is number)
 {
     planStrip(context, id + "s", xs, a, b, zc - PAD_H / 2 - 2, zc + PAD_H / 2 + 2);
-    yzPrism(context, id + "o", padOutlineYZ(zc, i0), xs - 80, xs + 20);
-    yzPrism(context, id + "i", padOutlineYZ(zc, i1), xs - 80, xs + 20);
+    yzPrism(context, id + "o", padOffsetYZ(zc, i0), xs - 80, xs + 20);
+    yzPrism(context, id + "i", padOffsetYZ(zc, i1), xs - 80, xs + 20);
     opBoolean(context, id + "r", { "tools" : solids(context, id + "i"), "targets" : solids(context, id + "o"), "operationType" : BooleanOperationType.SUBTRACTION });
     intersectInto(context, id + "x", solids(context, id + "o"), solids(context, id + "s"));
 }
@@ -1690,7 +1713,27 @@ export function buildClipRing(context is Context, id is Id, xs is number, zc is 
     band(context, id + "b", xs, zc, RING[0], RING[1], SHELL_T - RING[2], SHELL_T);
     band(context, id + "s", xs, zc, RING[0] + 0.6, RING[1] + BARB, SHELL_T - GROOVE_D + 0.15, SHELL_T - GROOVE_D + 0.85);   // snap barb
     opBoolean(context, id + "u", { "tools" : qUnion([solids(context, id + "b" + "o"), solids(context, id + "s" + "o")]), "operationType" : BooleanOperationType.UNION });
-    return one(context, qUnion([solids(context, id + "b" + "o"), solids(context, id + "s" + "o")]), "clip ring");
+    const ring = one(context, qUnion([solids(context, id + "b" + "o"), solids(context, id + "s" + "o")]), "clip ring");
+    // barb lead-in: 45 deg chamfer on the barb's inner bottom edge loop (the first contact with the groove's inner wall edge)
+    const ym = (PAD_Y0 + PAD_Y1) / 2;
+    const seed = qClosestTo(qOwnedByBody(ring, EntityType.EDGE), v3(shellXi(ym, xs) + SHELL_T - GROOVE_D + 0.15, ym, zc + PAD_H / 2 - RING[1] - BARB));
+    const lead = qTangentConnectedEdges(seed);
+    const ls = evaluateQuery(context, lead);
+    var len = 0;
+    for (var e in ls) len += evLength(context, { "entities" : e }) / millimeter;
+    if (size(ls) == 0 || len < 200 || len > 300) throw regenError("clip ring: barb lead-in loop not found (" ~ size(ls) ~ " edges, L " ~ r1(len) ~ ")");
+    try { opChamfer(context, id + "lead", { "entities" : lead, "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : BARB_LEAD * millimeter }); }
+    catch (err) { throw regenError("clip ring: barb lead-in chamfer " ~ BARB_LEAD ~ " failed: " ~ toString(err)); }
+    // tool scoops (top and bottom centre: one is always low whatever the flip): a half-cylinder in the ring's inner top edge, axis on
+    // the ring / wall line, RING_SCOOP[1] above the back face. Release: tip of a small flat screwdriver in, twist: the ring moves out by
+    // BARB, the barb clears the undercut; walk the blade round. No grip edge for a child (flush, no undercut, 1.7 wide).
+    for (var sz in [1, -1])
+    {
+        const zr = zc + sz * (PAD_H / 2 - RING[1]);  const xr = shellXi(ym, xs) + SHELL_T + RING_SCOOP[0] - RING_SCOOP[1];
+        cylAx(context, id + ("sc" ~ (sz > 0 ? "t" : "b")), vector(xr, ym - RING_SCOOP[2] / 2, zr), vector(xr, ym + RING_SCOOP[2] / 2, zr), RING_SCOOP[0]);
+    }
+    opBoolean(context, id + "scc", { "tools" : qUnion([solids(context, id + "sct"), solids(context, id + "scb")]), "targets" : ring, "operationType" : BooleanOperationType.SUBTRACTION });
+    return one(context, ring, "clip ring (after lead-in + scoops)");
 }
 // reference foam + cover (not printed)
 export function buildCushion(context is Context, id is Id, xs is number, zc is number, foam is number) returns map

@@ -38,18 +38,20 @@ def fs_consts(path=FS):
         v = m.group(1).strip()
         return json.loads(v) if v.startswith("[") else float(v)
     names = ["PAD_Y0", "PAD_Y1", "PAD_H", "SHELL_T", "A_REF", "B_REF", "YC_REF", "WRAP", "SE_P", "GROOVE", "GROOVE_D",
-             "RING", "BARB", "UNDERCUT", "COVER_T", "PS_Y"]
+             "RING", "BARB", "UNDERCUT", "COVER_T", "PS_Y", "BARB_LEAD"]
     return {n: c(n) for n in names}
 K = fs_consts()
 
 # ---------------------------------------------------------------- padding design constants (this lane) -------------
-LAYER_T = 10.0          # each foam layer: 10 mm (bottom = HD EVA from the headrest sheet, top = soft closed-cell)
+LAYER_T = 10.0          # each foam layer: 10 mm (bottom = FIRM EVA ~Shore A 50, top = SOFT EVA A 25-35, formamide-free; stacked, NOT glued)
 FOAM_INSET = 0.5        # foam outline = shell outline inset 0.5 (= buildCushion)
 FOAM_RIM_R = 7.0        # CAD foam child-edge round (= min(10, 0.8 F + 2) - COVER_T at F 20)
 BEVEL = 5.0             # 45 deg chamfer legs on the top layer's child edge: stays inside the cover's R7.5 inner rim (checked below)
 SHELL_BACK_RIM = 1.5    # the shell's back-face rim round (FS lane 17)
 END_SHORT = 0.5         # the cover's edge stops this far above the groove floor (never bunches under the ring)
 N_DARTS = 8             # 2 per corner, at equal turning of the outline
+DART_RELIEF = 1.5       # extra dart width (total) from RELIEF_FROM before the groove lip to the end: the glued seam stops on the back face,
+RELIEF_FROM = 1.0       # the dart stays 1.5 mm open in the groove, so no seam bead / overlap ever sits under the clip ring (ring_fit/)
 GUIDE_H, GUIDE_WALL = 8.0, 10.0
 PLATE_T = 2.0
 
@@ -120,13 +122,15 @@ def cover_pattern(stack=20.0):
     tang = np.roll(ring, -1, 0) - np.roll(ring, 1, 0)
     ang = np.unwrap(np.arctan2(tang[:, 1], tang[:, 0])); ang = ang - ang[0]
     darts, axes = [], []
+    s_rel = marks["groove_lip"] - RELIEF_FROM
+    relief = DART_RELIEF * np.clip((ss - s_rel) / 0.5 + 1.0, 0.0, 1.0)              # 0 before s_rel - 0.5, full from s_rel (0.5 ramp)
     for k in range(N_DARTS):
         target = (k + 0.5) * 2 * np.pi / N_DARTS
         i = int(np.argmin(np.abs(ang - target)))
         p0 = ring[i]; tv = ring[(i + 1) % len(ring)] - ring[i - 1]; tv /= np.linalg.norm(tv)
         n = np.array([tv[1], -tv[0]])                                          # outward for a ccw ring
         L, R_ = [], []
-        for x, w in zip(ss, delta / N_DARTS):
+        for x, w in zip(ss, delta / N_DARTS + relief):
             rs = face.buffer(x, join_style=1, quad_segs=64).exterior if x > 1e-6 else face.exterior
             pos = rs.project(Point(p0 + n * x)); Lr = rs.length
             L.append(np.asarray(rs.interpolate((pos - w / 2) % Lr).coords[0]))
@@ -138,7 +142,8 @@ def cover_pattern(stack=20.0):
     pat = outer.difference(unary_union(darts))
     info = {"stack_mm": stack, "wrap_mm": round(float(s_end), 1), "marks_mm": {k: round(v, 1) for k, v in marks.items()},
             "face_edge_inset_mm": round(float(d_f), 1), "darts": N_DARTS,
-            "dart_width_at_edge_mm": round(float(delta[-1] / N_DARTS), 1),
+            "dart_width_at_edge_mm": round(float(delta[-1] / N_DARTS + DART_RELIEF), 1),
+            "dart_relief_in_groove_mm": DART_RELIEF, "seam_glued_to_wrap_mm": round(float(s_rel), 1),
             "dart_width_at_back_edge_mm": round(float(np.interp(marks["back_edge"], ss, delta) / N_DARTS), 1),
             "edge_length_after_darts_mm": round(float(Lpat[-1] - delta[-1]), 1), "groove_line_length_mm": round(float(Ltgt[-1]), 1),
             "pattern_bbox_mm": [round(float(v), 1) for v in np.ptp(np.asarray(pat.envelope.exterior.coords), axis=0)],
@@ -240,7 +245,8 @@ def page_foam(ax):
     w, h = np.ptp(np.asarray(f.envelope.exterior.coords), axis=0)
     ax.text(105, 275, "GbG side pad r5c - FOAM template (1:1)", ha="center", fontsize=11, weight="bold")
     ax.text(105, 266, "Cut 2 per pad, 4 per kit. Same template for both pads: write FRONT on each piece; that end goes to the shell's front (the end that curls in).\n"
-            "Layer 1 (against the shell): 10 mm high-density EVA.  Layer 2 (toward the child): 10 mm SOFT closed-cell foam.",
+            "Layer 1 (against the shell): 10 mm FIRM EVA (~Shore A 50).  Layer 2 (toward the child): 10 mm SOFT EVA (A 25-35, formamide-free EN71 mat).\n"
+            "Do NOT glue the layers: the cover holds the stack.",
             ha="center", va="top", fontsize=7.2)
     ax.text(105, oy + zb - 12,
             "Solid line = cut, knife upright, 2-3 light passes.  Size %.0f x %.0f mm.\n"
@@ -259,15 +265,16 @@ def page_cover(ax, cp, title_extra=""):
     _front_arrow(ax, pat.bounds[0] + ox - 3, oy)
     i = cp["info"]
     ax.text(105, 284, "GbG side pad r5c - NEOPRENE COVER pattern (1:1)%s" % title_extra, ha="center", fontsize=11, weight="bold")
-    ax.text(105, 276, "3 mm neoprene. Cut 1 per pad, 2 per kit (+2 for a spare set). Same pattern for both pads (FRONT to the shell's front).\n"
+    ax.text(105, 276, "3 mm neoprene (grey). Cut 1 per pad, 2 per kit (+2 for a spare set). Same pattern for both pads (FRONT to the shell's front).\n"
             "Trace on the INSIDE (rubber) face with a silver pen. Cut the outline and the %d V darts with sharp scissors or a fresh blade." % N_DARTS,
             ha="center", va="top", fontsize=7.2)
     ax.text(105, pat.bounds[1] + oy - 6,
             "Blue dashed = where the flat face ends (the foam's edge round starts): centre the foam inside it.\n"
-            "Grey dotted = the shell's back edge after wrapping.  Red dots = dart tips: glue each dart shut edge to edge\n"
-            "(contact cement on both cut faces, let it go tacky, pinch together). From the blue line it is %.0f mm round the edge\n"
-            "to the shell's back edge, then over the back and %.1f mm down into the groove; the clip ring holds it. Stack %.0f mm foam + 3 mm cover; size %.0f x %.0f mm."
-            % (i["marks_mm"]["back_edge"], K["GROOVE_D"] - END_SHORT, i["stack_mm"], *i["pattern_bbox_mm"]),
+            "Grey dotted = the shell's back edge after wrapping.  Red dots = dart tips: glue each dart shut EDGE TO EDGE (butt, never overlap)\n"
+            "with Aquaseal NEO / wetsuit cement (both cut faces, 2 thin coats, tacky, pinch) up to the small step; the last %.0f mm past the step\n"
+            "stays open (%.1f mm gap in the groove, under the ring). From the blue line it is %.0f mm round the edge to the shell's back edge,\n"
+            "then over the back and %.1f mm down into the groove; the clip ring holds it. Stack %.0f mm foam + 3 mm cover; size %.0f x %.0f mm."
+            % (i["wrap_mm"] - i["seam_glued_to_wrap_mm"], DART_RELIEF, i["marks_mm"]["back_edge"], K["GROOVE_D"] - END_SHORT, i["stack_mm"], *i["pattern_bbox_mm"]),
             ha="center", va="top", fontsize=6.8)
     _scale_bar(ax, 55, 22)
 
@@ -328,8 +335,9 @@ def section_shapes(stack=20.0):
     shell = Polygon([(0, 0), (W, 0), (W, -T), (SHELL_BACK_RIM, -T)] + [(SHELL_BACK_RIM - SHELL_BACK_RIM * math.sin(a), -T + SHELL_BACK_RIM - SHELL_BACK_RIM * math.cos(a)) for a in np.linspace(0, np.pi / 2, 10)])
     groove = Polygon([(g0, -T - 1), (g1, -T - 1), (g1, -T + gd - 1.0), (uc, -T + gd - 1.0), (uc, -T + gd), (g0, -T + gd)])
     shell = shell.difference(groove)
+    bb, bl = K["BARB"], K["BARB_LEAD"]                                  # barb with its 45 deg lead-in on the inner bottom edge
     ring = Polygon([(R0, -T), (R1, -T), (R1, -T + RT), (R0, -T + RT)]).union(
-        Polygon([(R0 + 0.6, -T + gd - 0.85), (R1 + K["BARB"], -T + gd - 0.85), (R1 + K["BARB"], -T + gd - 0.15), (R0 + 0.6, -T + gd - 0.15)]))
+        Polygon([(R0 + 0.6, -T + gd - 0.85), (R1 + bb, -T + gd - 0.85), (R1 + bb, -T + gd - 0.15 - bl), (R1 + bb - bl, -T + gd - 0.15), (R0 + 0.6, -T + gd - 0.15)]))
     hd = Polygon([(FOAM_INSET, 0), (W, 0), (W, LAYER_T), (FOAM_INSET, LAYER_T)])
     top = stack - LAYER_T
     soft = Polygon([(FOAM_INSET, LAYER_T), (W, LAYER_T), (W, stack), (FOAM_INSET + BEVEL, stack), (FOAM_INSET, stack - BEVEL)])
@@ -355,7 +363,7 @@ def img_section(stl_info):
     ax.set_aspect("equal"); ax.set_xlim(-sh["W"] + 0.5, 9); ax.set_ylim(-10, 25)
     ax.set_xlabel("mm, outward from the shell's edge  ->"); ax.set_ylabel("mm above the shell's child face")
     t = [("pad shell (PETG)", (-20, -2.6), "shell"), ("clip ring + barb", (-6.6, -9.0), "ring"),
-         ("layer 1: 10 mm HD EVA", (-22, 5), "hd"), ("layer 2: 10 mm soft foam", (-22, 15), "soft"), ("3 mm neoprene cover", (-14, 23.2), "cover")]
+         ("layer 1: 10 mm firm EVA", (-22, 5), "hd"), ("layer 2: 10 mm soft EVA", (-22, 15), "soft"), ("3 mm neoprene cover", (-14, 23.2), "cover")]
     for s_, xy, k in t: ax.text(*xy, s_, fontsize=8, color="w" if k in ("hd", "shell", "cover") else "k", weight="bold")
     ax.annotate("45 deg bevel, %g mm legs" % BEVEL, xy=(-(FOAM_INSET + BEVEL / 2), 20 - BEVEL / 2), xytext=(1, 13), fontsize=7.5, arrowprops=dict(arrowstyle="->", lw=0.6))
     ax.annotate("cover edge: %.1f mm into the groove,\nsqueezed 3 -> 2.4 mm by the ring" % (K["GROOVE_D"] - END_SHORT),
@@ -395,13 +403,12 @@ def img_steps(cp20):
     ax.set_title("2  Bevel the soft layer", fontsize=9)
     # 3 glue layers
     ax = axs[2]; sec(ax, ("shell", "hd", "soft"))
-    ax.plot([-26, 0], [10, 10], color=COL["glue"], lw=2); ax.plot([-26, 0], [0.4, 0.4], color="#bbb", lw=1.5, ls=":")
-    ax.text(-25, 35, "contact cement between the layers\n(red), on the curved shell over\ncling film (dotted): NOT glued\nto the shell", fontsize=7, va="top")
-    ax.set_title("3  Laminate in the curve", fontsize=9)
+    ax.text(-25, 35, "firm layer on the shell, soft layer\n(bevel up) on top. NO glue: not\nbetween the layers, not to the shell;\nthe cover holds the stack", fontsize=7, va="top")
+    ax.set_title("3  Stack (no glue)", fontsize=9)
     # 4 glue darts
     ax = axs[3]; pat = cp20["pattern"]; _plot_poly(ax, pat, 0, 0, color="k", lw=0.8)
     p0, n, L, R_ = cp20["axes"][1]; ax.fill(np.r_[p0[0], L[:, 0], R_[::-1, 0]], np.r_[p0[1], L[:, 1], R_[::-1, 1]], color=COL["glue"], alpha=0.6)
-    ax.annotate("cement both cut faces,\nwait till tacky,\npinch edge to edge", xy=L[len(L) // 2], xytext=(-20, -10), fontsize=7, arrowprops=dict(arrowstyle="->", lw=0.6))
+    ax.annotate("Aquaseal NEO on both cut faces,\ntacky, pinch EDGE TO EDGE;\nstop at the step (end stays open)", xy=L[len(L) // 2], xytext=(-20, -10), fontsize=7, arrowprops=dict(arrowstyle="->", lw=0.6))
     ax.set_aspect("equal"); ax.axis("off"); ax.set_title("4  Glue the %d darts shut" % N_DARTS, fontsize=9)
     # 5 wrap
     ax = axs[4]; sec(ax, ("shell", "hd", "soft", "cover"))
@@ -413,10 +420,10 @@ def img_steps(cp20):
     ax.set_title("6  Clip the ring", fontsize=9)
     # 7 remove
     ax = axs[6]; sec(ax, ("shell", "hd", "soft", "cover", "ring"))
-    ax.annotate("", xy=(-6.6, -12), xytext=(-6.6, -5.0), arrowprops=dict(arrowstyle="-|>", lw=1.2, color=COL["glue"])); ax.text(-25, -13.5, "plastic spudger under the\nring at a corner; lift", fontsize=7)
+    ax.annotate("", xy=(-6.6, -12), xytext=(-6.6, -5.0), arrowprops=dict(arrowstyle="-|>", lw=1.2, color=COL["glue"])); ax.text(-25, -13.5, "small flat screwdriver in the\nring's notch (top/bottom centre):\ntwist, lift, run it round", fontsize=7)
     ax.set_title("7  Remove to wash", fontsize=9)
     ax = axs[7]; ax.axis("off")
-    ax.text(0, 0.95, "Wash the cover by hand, 30 C, mild soap.\nRinse, squeeze in a towel, dry flat in the\nshade. No machine dryer, no heater, no sun.\n\nWipe the EVA with a damp cloth.\nRefit when fully dry (step 5).\n\nCheck the cement has cured\n(48-72 h, smell gone) before the\nchild uses a new pad.", va="top", fontsize=8)
+    ax.text(0, 0.95, "Ring + cover come off together.\nWash ONLY the cover: by hand, 30 C,\nmild soap; dry flat in the shade (no\ndryer / heater / sun). Wipe ring + EVA.\nRefit when fully dry (steps 5-6).\n\nNew cover: air it several days in a\nventilated room (cement smell gone)\nbefore the child uses it.\n\nHeat: keep pads off the dash and\nrear shelf (PETG softens ~70 C).", va="top", fontsize=7.5)
     fig.tight_layout(); fig.savefig(os.path.join(IMG, "steps.png")); plt.close(fig)
 
 # ---------------------------------------------------------------- main -----------------------------------------------

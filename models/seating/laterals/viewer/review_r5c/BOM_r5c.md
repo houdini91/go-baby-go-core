@@ -49,9 +49,9 @@ for items already there before adding). STOCK = from the home stock (screws and 
 | GBG-SP-HW-M5x12C | Pad screw M5 x 12 DIN 7991 countersunk (the same screw as the tenon screw) + **1 M5 nut** in the depth piece's pocket under the groove the pad rail uses | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
 | GBG-SP-PT-r5c | Dry PTFE spray: OPTIONAL, only if the coupon's dry press is > 12 N | a light coat | - | 1 can | BOUGHT only if needed |
-| GBG-SP-FM-r5c | Foam 20 mm = 10 mm high-density EVA (shell side) + 10 mm soft closed-cell foam (child side, 45 deg 5 mm bevel); cut on `padding/` templates (PRINT_GUIDE, Padding) | - | 1 + 1 | 2 + 2 | EVA in the cart; soft foam BOUGHT (or a home play mat) |
-| GBG-SP-CV-r5c | Neoprene 3 mm cover (fabric side out), 8 darts glued with contact cement, edge locked in the groove by the ring (no sew) | - | 1 | 2 (+2 spare) | BOUGHT (30 x 45 cm sheet = 4 covers) |
-| GBG-SP-CC-r5c | Contact cement, polychloroprene (foam layers + cover darts) | - | ~5 ml | ~15 ml | BOUGHT locally (unless in stock) |
+| GBG-SP-FM-r5c | Foam 20 mm = 10 mm firm EVA ~Shore A 50 (shell side) + 10 mm soft EVA Shore A 25-35, formamide-free EN71 (child side, 45 deg 5 mm bevel), stacked, NOT glued; cut on `padding/` templates (PRINT_GUIDE, Padding) | - | 1 + 1 | 2 + 2 | EVA in the cart; soft foam BOUGHT (or a home play mat) |
+| GBG-SP-CV-r5c | Neoprene 3 mm cover, grey (fabric side out), 8 butt darts glued with wetsuit cement (ends open in the groove), edge locked in the groove by the ring (no sew); comes off with the ring, washed alone | - | 1 | 2 (+2 spare) | BOUGHT (30 x 45 cm sheet = 4 covers) |
+| GBG-SP-CC-r5c | Wetsuit cement, polychloroprene (Aquaseal NEO or similar), cover darts only | - | ~2 ml | ~5 ml | BUY locally (unless in stock) |
 
 Screw and nut totals for the fitted kit: M3 x 20 DIN 7991 x 16 (optional), M3 nut x 16, M5 x 12 DIN 7991 x 4, M5 nut x 4.
 
