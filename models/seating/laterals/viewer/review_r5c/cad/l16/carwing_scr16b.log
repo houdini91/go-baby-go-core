@@ -4,22 +4,22 @@ L total 1.02 mm3
     0.07 mm3  depth 0.372  thick 0.098  d'  13.87.. 14.63  t'   9.48.. 10.01  z  279.2.. 280.2
     0.05 mm3  depth 0.183  thick 0.056  d'   3.09..  3.47  t'   1.15..  4.64  z  276.3.. 276.6
 Traceback (most recent call last):
-  File "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l12/carwing_depth.py", line 11, in <module>
+  File "~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l12/carwing_depth.py", line 11, in <module>
     c = loadS(car, mir); w = loadS(wing, mir); qc = trimesh.proximity.ProximityQuery(c); qw = trimesh.proximity.ProximityQuery(w)
         ^^^^^^^^^^^^^^^
-  File "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l12/../l9/sframe.py", line 18, in loadS
+  File "~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l12/../l9/sframe.py", line 18, in loadS
     m = load(name)
         ^^^^^^^^^^
-  File "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l12/../l9/sframe.py", line 16, in load
+  File "~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l12/../l9/sframe.py", line 16, in load
     m = trimesh.load(os.path.join(STL, name), force='mesh'); m.apply_scale(1000.0); return m
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l10venv/lib/python3.12/site-packages/trimesh/exchange/load.py", line 112, in load
+  File "<scratchpad>/l10venv/lib/python3.12/site-packages/trimesh/exchange/load.py", line 112, in load
     loaded = load_scene(
              ^^^^^^^^^^^
-  File "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l10venv/lib/python3.12/site-packages/trimesh/exchange/load.py", line 198, in load_scene
+  File "<scratchpad>/l10venv/lib/python3.12/site-packages/trimesh/exchange/load.py", line 198, in load_scene
     arg = _parse_file_args(
           ^^^^^^^^^^^^^^^^^
-  File "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l10venv/lib/python3.12/site-packages/trimesh/exchange/load.py", line 629, in _parse_file_args
+  File "<scratchpad>/l10venv/lib/python3.12/site-packages/trimesh/exchange/load.py", line 629, in _parse_file_args
     raise ValueError(f"string is not a file: `{file_obj}`")
-ValueError: string is not a file: `/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l16/stl16b/GBG-SP-AR-R-L-LO-r5c carrier.stl`
+ValueError: string is not a file: `<scratchpad>/l16/stl16b/GBG-SP-AR-R-L-LO-r5c carrier.stl`
 EXIT=1

@@ -2,7 +2,7 @@
  "results": [
   {
    "ref": "stl_l53/left_wing.stl",
-   "test": "/home/mikey/research/onshape/gobabygo/chair_mesh/chair_left_wing.stl",
+   "test": "~/research/onshape/gobabygo/chair_mesh/chair_left_wing.stl",
    "vol_ref": 336.3686466379228,
    "vol_test": 317.57540907609956,
    "dvol": 0.05587095512517496,
@@ -15,7 +15,7 @@
   },
   {
    "ref": "stl_l53/right_wing.stl",
-   "test": "/home/mikey/research/onshape/gobabygo/chair_mesh/chair_right_wing.stl",
+   "test": "~/research/onshape/gobabygo/chair_mesh/chair_right_wing.stl",
    "vol_ref": 337.1725315481786,
    "vol_test": 317.50788386284535,
    "dvol": 0.058322211465566355,

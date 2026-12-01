@@ -1,7 +1,7 @@
 # Side pads (lateral trunk supports) for GbG_chair_forth — r5c "mount X, Concept A" (final design, pre-first-print)
 
 > ⚠️ **STATUS: FINAL DESIGN, PRE-FIRST-PRINT.**
-> The CAD is final (lane 62, merged into the Onshape Main as version **"V18 side pads r5c"**), but nothing has been printed,
+> The CAD is final (lane 62, merged into the Onshape Main as version **"V17 side pads r5c"**), but nothing has been printed,
 > load-tested or fitted on a child yet. All fits, forces and strength figures are CAD, mesh-check or hand estimates. Do not use
 > with a child until the parts have been printed, have passed the coupon and load tests, and the fit has been checked by the
 > child's PT/OT.
@@ -10,11 +10,17 @@ Two printed side pads that hold a child's trunk from the side. Each pad plugs in
 latches by itself; a button on the collar releases it. Four carriers per side (short or long arm × LOW or HIGH) and two pad-screw
 positions give six pad heights; depth pieces set how far in the pad sits.
 
-![Side pads r5c on the chair (Onshape Main, V18 side pads r5c; left kit latched, right kit 70 mm out)](../../../assets/sidepads_r5c_on_chair_onshape.png)
+![Side pads r5c on the chair (Onshape Main, V17 side pads r5c; left kit latched, right kit 70 mm out)](../../../assets/sidepads_r5c_on_chair_onshape.png)
 
 | Button latched (no orange) | Kit out: the plug and the wing's mouth |
 |---|---|
 | ![Latched button in its trim ring](../../../assets/sidepads_r5c_button_latched_onshape.png) | ![Right kit 70 mm out of its socket](../../../assets/sidepads_r5c_kit_out_mouth_onshape.png) |
+
+**Long vs short arms.** All four carriers per side share the same collar, button, latch and plug; only the arm's length and drop
+differ (pin heights z 183 / 205 / 249 / 271 for long-LOW / short-LOW / short-HIGH / long-HIGH). Lane 63 checked the short arms
+against the long ones: same design, edges at parity (`viewer/review_r5c/ACCEPTANCE.md`, lane 63).
+
+![The four left carriers in Onshape: long and short arm, LOW and HIGH; top isometric, bottom front view](../../../assets/sidepads_r5c_arms_long_vs_short_onshape.jpg)
 
 **Build pack (PDF):** [release/GbG_SidePads_r5c_BuildPack.pdf](release/GbG_SidePads_r5c_BuildPack.pdf) + one-page
 [checklist](release/GbG_SidePads_r5c_Checklist.pdf). **Print and assembly:** [PRINT_GUIDE.md](PRINT_GUIDE.md). **Parts:**
@@ -55,7 +61,7 @@ positions give six pad heights; depth pieces set how far in the pad sits.
 
 ## Parts and print data (PETG, Bambu P1S; per kit = both sides, all 8 carriers)
 STL names are fixed in [`stl/README.md`](stl/README.md). The owner decided the STL files come later: they are exported from the
-Onshape Main tabs "Side pads – Kit r5c" and "Side pads – Carriers r5c" (version "V18 side pads r5c"), then sliced. The lane 62
+Onshape Main tabs "Side pads – Kit r5c" and "Side pads – Carriers r5c" (version "V17 side pads r5c"), then sliced. The lane 62
 meshes in `viewer/review_r5c/cad/stl_l62/` (git-ignored) are check meshes in chair coordinates, not print files. Slicer times and
 grams are filled in at that first slice (PRINT_GUIDE §4).
 
@@ -141,7 +147,7 @@ constant `SIDEPAD_PIN2_L`). Wear an FFP3 mask, goggles and gloves when cutting c
 
 ## CAD (Onshape)
 Chair doc **GbG_chair_forth** (`3dffc9f60676d33d64824a88`). The side pads are merged into **Main**: version
-**"V18 side pads r5c (short-arm parity)"** (`@@V18@@`; the first merge was V17, `c3f304eec5c9de8b1d78a4a3`). Rollback point before the merge: Main version "pre side-pads r5c merge" (`9beb123485df6d677a29fc91`).
+**"V17 side pads r5c"** (`c3f304eec5c9de8b1d78a4a3`). Rollback point before the merge: Main version "pre side-pads r5c merge" (`9beb123485df6d677a29fc91`).
 Built on branch `sidepads-r5c-main` (from Main V16), version **"r5c X"** (`0ace92ecd96010cb142a4ba6`). The merge only **added** side-pad tabs
 (Main's tabs were only renamed and filed in folders), so Main's chair Part Studio (232 features, its 6 pre-existing errors) and its
 assemblies are unchanged. The chain is one-way and pinned:
@@ -167,7 +173,7 @@ assemblies are unchanged. The chain is one-way and pinned:
   earlier accepted items (build pack "Deviations").
 
 ## Before this can drop "pre-first-print"
-- [ ] Export the STLs into `stl/` (incl. the coupon) from Main "V18 side pads r5c", slice them, write times and grams into PRINT_GUIDE §4.
+- [ ] Export the STLs into `stl/` (incl. the coupon) from Main "V17 side pads r5c", slice them, write times and grams into PRINT_GUIDE §4.
 - [ ] Sort the springs (test 0), then print the **coupon** and pass its tests (ladders, C-PRESS ≤ 12 N target / ≤ 13.0 N accepted,
       C-RET / C-RELATCH, C-HOOK 500 cycles + 24 h at 60 °C, C-SPR, the button's cap-front ledge).
 - [ ] Print one wing + one carrier set: C-PULL to 348 N with the pins out; load tests 5c.T1 / T2.

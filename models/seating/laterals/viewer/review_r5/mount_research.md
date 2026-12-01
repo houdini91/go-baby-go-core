@@ -53,7 +53,7 @@ What drives this:
   - wherever a bond length is quoted below, it uses 4 MPa (strength.md's assumption).
 - **Couple formula:** F = M / a, bearing σ = F / (d·l), double-shear τ = (F/2) / A.
   - A rod in a blind bore acts as a short pile. Its moment is reacted by two end bearings, F ≈ M/(L − l_b), with l_b = 6 mm (conservative).
-  - Hand calcs are in `/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/calc.py` (scratch, not committed).
+  - Hand calcs are in `<scratchpad>/calc.py` (scratch, not committed).
 
 Solid tongue 15.8 × 32, yaw about z: I = 10 518 mm⁴, Z = 1 331 mm³, so σ = 19 000 / 1 331 = **14.3 MPa → SF 2.8** (2.2 at 24 N·m).
 The bending stress runs along t. The carrier prints with its layer normal along d, so that stress is in the layer plane, which is good.

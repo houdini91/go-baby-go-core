@@ -1,4 +1,4 @@
-/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l15/d2_pinch.py:40: RuntimeWarning: All-NaN slice encountered
+~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l15/d2_pinch.py:40: RuntimeWarning: All-NaN slice encountered
   print(f"  {phi:6.2f} {sh:5.1f} | {np.nanmin(gn):6.2f} / {np.nanmedian(gn):6.2f} / {np.nanmax(gn):6.2f} | {((g >= 5) & near).sum() * a_pt:7.1f} mm2 | {(g < 5).sum() * a_pt:7.1f} mm2")
 (1) collar back sample: 3194 points (~1853 mm2) within 12 mm of the wing when seated
 pose (phi, sh) | gap min / p50 / max (of points < 25) | area with gap 5..25 (finger room) | area < 5

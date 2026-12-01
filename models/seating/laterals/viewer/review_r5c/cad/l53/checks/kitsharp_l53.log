@@ -32,7 +32,7 @@ GBG-SP-BL-r5c bolt.stl: 3 features, 355.4 mm, 3 with a break >= 20 deg (no round
    L  317.1 n  38 maxbreak  95.8 R_est  4.19  xyz (  149.6    97.2   244.0)  S d'   20.5 t'    0.0 z  244.0  reach 0.0 mm
    L   20.5 n  16 maxbreak  96.6 R_est  3.99  xyz (  142.2    95.8   244.3)  S d'   13.7 t'    3.4 z  244.3  reach 0.0 mm
    L   17.8 n  16 maxbreak  92.4 R_est  0.25  xyz (  147.1    99.5   244.3)  S d'   19.9 t'    3.4 z  244.3  reach 0.0 mm
-/home/mikey/.claude/skills/gobabygo-onshape-cad/scripts/checks/kit_sharp.py:69: RuntimeWarning: invalid value encountered in divide
+~/.claude/skills/gobabygo-onshape-cad/scripts/checks/kit_sharp.py:69: RuntimeWarning: invalid value encountered in divide
   j = ii[np.argmax(L[ii])]; nb = m.face_normals[fa[j, 0]] + m.face_normals[fa[j, 1]]; nb /= np.linalg.norm(nb)
 GBG-SP-BT-r5c button (1).stl: 21 features, 1038.7 mm, 18 with a break >= 20 deg (no round)
    L  490.1 n 174 maxbreak 180.0 R_est  0.67  xyz ( -157.3    77.6   243.7)  S d' -235.0 t'  170.3 z  243.7  reach 54.3 mm

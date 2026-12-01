@@ -4,5 +4,5 @@ throat -d': wall d' 2.147..2.246 -> band face d' 2.3963 (plug side at the band e
 throat +d': wall d' 19.791..20.184 -> band face d' 19.6407 (plug side at the band ends [19.5 19.5], band proud [0.14  0.141]); seated band x wing 0.0000 mm3; band grown 0.15 swept x wing max 0.0000 mm3 at None
 back   -d': wall d' 2.142..3.410 -> band face d' [3.1605 3.7428] (plug side at the band ends [3.345 3.785], band proud [0.184 0.042]); seated band x wing 0.0003 mm3; band grown 0.15 swept x wing max 28.1275 mm3 at (-9.0, 0.0)
 back   +d': wall d' 18.585..19.863 -> band face d' [18.8641 18.2615] (plug side at the band ends [18.372 17.833], band proud [0.492 0.429]); seated band x wing 0.0109 mm3; band grown 0.15 swept x wing max 30.2919 mm3 at (-9.0, 0.0)
-band faces (d'): {'throat -': 2.3963, 'throat +': 19.6407, 'back -': [2.6596, 0.1456, 0.0006], 'back +': [19.4346, -0.1507, 0.0029]} -> mesh /home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l13/carrier_bands_0.15.stl
+band faces (d'): {'throat -': 2.3963, 'throat +': 19.6407, 'back -': [2.6596, 0.1456, 0.0006], 'back +': [19.4346, -0.1507, 0.0029]} -> mesh ~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l13/carrier_bands_0.15.stl
 EXIT=0

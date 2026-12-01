@@ -2,7 +2,7 @@
 
 **Source: lane 62, the FINAL build** (`models/seating/laterals/featurescript/gbg_sidepad_r5c.fs`, r5c-button l62d + r5c-pad merged;
 D-sp-021 / D-sp-022 / D-sp-023 C2 button). Part names = the part numbers below. Checked against the lane 62 export `cad/stl_l62/`
-(Onshape Main version "V18 side pads r5c", from branch `sidepads-r5c-main`: Kit PS "Side pads – Kit r5c" f02d3ff7 mv 54056cd0,
+(Onshape Main version "V17 side pads r5c", from branch `sidepads-r5c-main`: Kit PS "Side pads – Kit r5c" f02d3ff7 mv 54056cd0,
 49 parts = 47 + 2 trim rings; Carriers PS "Side pads – Carriers r5c" 1521b1bc, all 8 carriers). Buying: `docs/sidepads/shopping_list.md`. Rewritten 2026-11-30 by the l51 docs lane; C2 rows (trim ring, button,
 tell, springs) updated 2026-12-01 by the merge-prep lane from ACCEPTANCE lane 61 and the l55d / l59b handoffs.
 

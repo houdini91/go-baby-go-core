@@ -2,7 +2,7 @@
 
 **The design is final; the STL files come later** (owner decision). This folder will hold one STL per printed part, named
 by part number, already in print orientation (on z = 0), as in `headrest/stl/` and `pommel/stl/`. Export them from the Onshape
-Main version "V18 side pads r5c (short-arm parity)" (tabs "Side pads – Kit r5c" with the kit option "Test coupon", and
+Main version "V17 side pads r5c" (tabs "Side pads – Kit r5c" with the kit option "Test coupon", and
 "Side pads – Carriers r5c"); do not hand-edit them. The padding tools are already in `../padding/` (`foam_template_part_2mm.stl`,
 `foam_bevel_guide.stl`, `cover_template_part_2mm.stl`).
 

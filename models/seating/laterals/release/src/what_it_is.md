@@ -36,6 +36,6 @@ Main V16 Part Studio 1 + `gbgSidePadWingBase` + `gbgSidePadWingLite`: the wing r
 (imports the 7 wing / chair parts and builds the kit: 49 parts) -> **"Side pads – Carriers r5c"** (all 8 carriers) and the assembly
 **"Side pads – Review r5c"** (left kit latched, right kit 70 mm out). FeatureScript tabs: FS-wing and **"Side pads – FS kit r5c"**,
 both generated from `featurescript/gbg_sidepad_r5c.fs`.
-**Onshape versions:** the side pads are merged into Main as version **"V18 side pads r5c (short-arm parity)"** (`@@V18@@`; the first merge was V17, `c3f304eec5c9de8b1d78a4a3`); built on branch
+**Onshape versions:** the side pads are merged into Main as version **"V17 side pads r5c"** (`c3f304eec5c9de8b1d78a4a3`); built on branch
 `sidepads-r5c-main`, version "r5c X" (`0ace92ecd96010cb142a4ba6`; Kit PS microversion 54056cd0); rollback point: Main version "pre side-pads r5c
 merge" (`9beb123485df6d677a29fc91`). Main's chair Part Studio is unchanged by the merge (232 features, its 6 pre-existing errors).

@@ -1,4 +1,4 @@
-/home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python /home/mikey/.claude/skills/gobabygo-design-cycle/scripts/pinch.py /tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l37o/stl_37d --moving GBG-SP-AR-L-L-LO-r5c carrier --fixed left_wing,left_arm_rest --frame r5c_S --push 0,1,0 --keep t < -13.77 --seed 3 --concept built-l37
+~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python ~/.claude/skills/gobabygo-design-cycle/scripts/pinch.py <scratchpad>/l37o/stl_37d --moving GBG-SP-AR-L-L-LO-r5c carrier --fixed left_wing,left_arm_rest --frame r5c_S --push 0,1,0 --keep t < -13.77 --seed 3 --concept built-l37
 GBG-SP-AR-L-L-LO-r5c carrier: 9356 leading-face points within 30 of the fixed parts (~4365 mm2), 16 poses, push 60 along [0. 1. 0.]
   closing through 5: 0 mm2
   seated: min gap 5.54; 5-12 band 1886 mm2 (information)

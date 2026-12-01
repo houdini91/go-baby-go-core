@@ -4,7 +4,7 @@
 > run: `viewer/review_r5c/cad/l62/checks/`), not by real slices. Update them after the coupon and the first set.
 
 **Source: lane 62, the final build** (`featurescript/gbg_sidepad_r5c.fs` = the merge of r5c-button l62d + r5c-pad; Onshape Main
-version "V18 side pads r5c"; D-sp-021 / D-sp-022 / D-sp-023 C2 button). Parts and counts: `viewer/review_r5c/BOM_r5c.md`; buying:
+version "V17 side pads r5c"; D-sp-021 / D-sp-022 / D-sp-023 C2 button). Parts and counts: `viewer/review_r5c/BOM_r5c.md`; buying:
 `docs/sidepads/shopping_list.md`. Overview, strength and fits: [README.md](README.md).
 
 **Fit pads with the child out of the seat.** The collar closes flush onto the wing (a 0.4 mm seam), so the last millimetres of the
@@ -14,7 +14,7 @@ seat the child.
 ## 1. Files
 Print files go in `stl/`, one per part number, named in [`stl/README.md`](stl/README.md). The owner decided the STL files come
 later: export them from the Onshape Main tabs "Side pads – Kit r5c" (one kit per side, the trim rings, the coupon option) and
-"Side pads – Carriers r5c" (all 8 carriers), version "V18 side pads r5c". The exports come out in **chair coordinates**: turn each
+"Side pads – Carriers r5c" (all 8 carriers), version "V17 side pads r5c". The exports come out in **chair coordinates**: turn each
 part to the orientation in §3 in the slicer. The lane 62 check meshes (`viewer/review_r5c/cad/stl_l62/`, git-ignored) are not
 print files.
 

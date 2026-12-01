@@ -1,4 +1,4 @@
-mesh /tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l30/stl_ps1d/GBG-SP-AR-L-L-LO-r5c carrier.stl | sweep t' -14.0 9.0 0.25 | bar 2.0
+mesh <scratchpad>/l30/stl_ps1d/GBG-SP-AR-L-L-LO-r5c carrier.stl | sweep t' -14.0 9.0 0.25 | bar 2.0
 t'  -14.00: A   1114 Iv   831855 Il  26730 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.08 FIB  1.96 | LIN  2.07 x fuse (inward -x corner) 
 t'  -13.75: A   1114 Iv   831876 Il  26731 Idz/sqrt +0.07 c (d' 10.35, z 258.4) fibre z 48.3 d'  9.2 | REV  2.08 FIB  1.96 | LIN  2.06 x fuse (inward -x corner) 
 t'  -13.50: A   1113 Iv   831343 Il  26665 Idz/sqrt +0.07 c (d' 10.36, z 258.5) fibre z 48.4 d'  9.1 | REV  2.07 FIB  1.96 | LIN  2.06 x fuse (inward -x corner) 

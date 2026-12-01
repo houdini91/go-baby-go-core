@@ -1,4 +1,4 @@
-mesh /home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l51/GBG-SP-AR-L-L-LO-r5c carrier.stl | sweep t' -14.0 9.0 0.25 | bar 1.9
+mesh ~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/stl_l51/GBG-SP-AR-L-L-LO-r5c carrier.stl | sweep t' -14.0 9.0 0.25 | bar 1.9
 t'  -14.00: A   1325 Iv   886515 Il  31194 Idz/sqrt +0.01 c (d' 10.85, z 256.2) fibre z 46.2 d'  8.6 | REV  2.30 FIB  2.26 | LIN  2.35 x fuse (inward -x corner) 
 t'  -13.75: A   1325 Iv   886587 Il  31196 Idz/sqrt +0.01 c (d' 10.85, z 256.2) fibre z 46.2 d'  8.6 | REV  2.30 FIB  2.26 | LIN  2.34 x fuse (inward -x corner) 
 t'  -13.50: A   1325 Iv   886531 Il  31195 Idz/sqrt +0.01 c (d' 10.85, z 256.2) fibre z 46.2 d'  8.6 | REV  2.29 FIB  2.26 | LIN  2.34 x fuse (inward -x corner) 

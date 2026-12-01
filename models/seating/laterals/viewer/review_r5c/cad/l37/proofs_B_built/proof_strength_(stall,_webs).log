@@ -1,4 +1,4 @@
-/home/mikey/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python /home/mikey/.claude/skills/gobabygo-design-cycle/scripts/strength.py oval_strength.json
+~/go-baby-go-core/models/seating/laterals/viewer/.venv/bin/python ~/.claude/skills/gobabygo-design-cycle/scripts/strength.py oval_strength.json
 item                                         kind       stress  allow  margin  capacity  rule value
 today 3 webs 4.0 x 6.3, lever 12.3           bend         7.75    9.0    1.16         -  STR-STALL 1.16
 oval 2 webs 4.3 x 6.8 (bar 0.5 deeper)       bend         8.83    9.0    1.02         -  STR-STALL 1.02

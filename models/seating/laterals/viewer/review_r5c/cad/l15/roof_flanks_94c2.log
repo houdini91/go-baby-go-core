@@ -1,10 +1,10 @@
 left_wing.stl child side (-d'): area   154.7 mm2  angle p5 36.59 median 45.10 p95 57.18 min 30.15; area < 45.0:   70.0 mm2, < 44.5:   47.3
 left_wing.stl parent side (+d'): area   162.8 mm2  angle p5 37.52 median 44.99 p95 55.42 min 30.59; area < 45.0:   82.5 mm2, < 44.5:   50.5
 Traceback (most recent call last):
-  File "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l15/roof_flanks.py", line 21, in <module>
+  File "~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l15/roof_flanks.py", line 21, in <module>
     print(f"{nm} {fl}: area {w.sum():7.1f} mm2  angle p5 {q(0.05):5.2f} median {q(0.5):5.2f} p95 {q(0.95):5.2f} min {a.min():5.2f}; area < 45.0: {w[a < 45.0].sum():6.1f} mm2, < 44.5: {w[a < 44.5].sum():6.1f}")
                                                           ^^^^^^^
-  File "/home/mikey/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l15/roof_flanks.py", line 20, in <lambda>
+  File "~/gbg-wt/r5c-x/models/seating/laterals/viewer/review_r5c/cad/l15/roof_flanks.py", line 20, in <lambda>
     q = lambda p: a[np.searchsorted(cw, p)]
                   ~^^^^^^^^^^^^^^^^^^^^^^^^
 IndexError: index 0 is out of bounds for axis 0 with size 0

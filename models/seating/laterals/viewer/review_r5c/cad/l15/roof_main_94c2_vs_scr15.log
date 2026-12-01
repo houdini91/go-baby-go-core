@@ -7,7 +7,7 @@ all flank-like  parent (+d): area   167 mm2, median 45.43, p5 39.14, area < 45.0
   < 45 in rear wedge taper (t' > 3)   :   46.6 mm2, min 37.5
   < 45 in ridge blend (z > 302)       :   11.5 mm2, min 34.1
   < 45 in other                       :   63.1 mm2, min 40.5
-== /tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l15/wscr
+== <scratchpad>/l15/wscr
 main flanks     child (-d) : area    72 mm2, median 45.97, p5 39.05, area < 45.0: 15.4
 main flanks     parent (+d): area    81 mm2, median 45.95, p5 41.80, area < 45.0: 8.1
 all flank-like  child (-d) : area   154 mm2, median 46.07, p5 38.11, area < 45.0: 45.3

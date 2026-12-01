@@ -45,7 +45,7 @@ Wing-only changes (fs47i wing parts, the item 4 mouth edge kept at R1.5) also ne
 Report: the regen time before and after, the part counts, the check table, and the shots.
 
 ## Lead decision, 2026-11-30: button drop-in (verified REAL)
-Independent verification: /tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/verify_dropin/. The LUG_T tabs (commit 6013925) sit 3 mm under the collar skin. Overlap is 61 mm³, and no insertion path exists.
+Independent verification: <scratchpad>/verify_dropin/. The LUG_T tabs (commit 6013925) sit 3 mm under the collar skin. Overlap is 61 mm³, and no insertion path exists.
 
 **Fix:** move the button springs and lugs 4 mm rearward, so the lugs sit entirely inside the oval footprint (t' > −28.06 + clearance). The button must then drop in with 0 rigid overlap; re-run the drop-in sweep.
 

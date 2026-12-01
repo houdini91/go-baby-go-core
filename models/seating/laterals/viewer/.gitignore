@@ -27,3 +27,7 @@ venv/
 # or PROGRESS.md cite are already tracked; force-add new ones with `git add -f`.
 review_r5c/cad/l*/*.png
 review_r5c/cad/**/tmp/
+
+# --- r5c release (2026-12-01) ---
+# r5b strength cases (16 MB each), regenerable: `python3 cases.py` in review_r5/final/strength_work/.
+review_r5/final/strength_work/cases_*.pkl

@@ -36,7 +36,7 @@ The triangle pocket already suits these orientations: in the upside-down pad it 
 
 ## 5. Order for the first prototype
 1. **Fit-test bar** (1.4 h). Check the Ø8 rod slide (Ø8.3/8.5/8.7), the nuts in their traps (2.8 / 4.4 deep), the PVC in the rings (Ø20.6/20.8/21.0: it should slide in by hand), and the wedge clicking into the pocket. Edit the constants at the top of `featurescript/gbg_headrest_v10.fs` if needed.
-2. **Rod cutting gauge v2** (base + lid, ~4.5 h est.), so the rods are cut to length, square, and held still. It also cuts the pommel Ø6 rods and the side-pad Ø6 rod and Ø2 pins.
+2. **Rod cutting gauge v2** (base + lid, ~4.5 h est.), so the rods are cut to length, square, and held still. It also cuts the pommel Ø6 rods and the side-pad Ø2 pins.
 3. **Chair `top_back` with the receiver** (from the Onshape branch `headrest-v1`).
 4. **Mast H50 + pad** (about 11.3 h together). Check the slide-in, the taper wedge, the lock screws and the rods.
 5. **Pod + blank.**

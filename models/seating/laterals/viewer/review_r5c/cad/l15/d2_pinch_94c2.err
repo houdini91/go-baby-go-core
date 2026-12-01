@@ -1,4 +1,4 @@
-	Command being timed: "/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l10venv/bin/python l15/d2_pinch.py stl"
+	Command being timed: "<scratchpad>/l10venv/bin/python l15/d2_pinch.py stl"
 	User time (seconds): 1838.32
 	System time (seconds): 4.97
 	Percent of CPU this job got: 1192%

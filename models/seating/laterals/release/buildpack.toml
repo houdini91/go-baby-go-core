@@ -14,9 +14,9 @@
 [pack]
 title          = "GbG Side Pads r5c - Build Pack"
 version        = "r5c"
-status         = "FINAL design, pre-first-print: lane 62 build (+ the short-arm parity fix), merged into the Onshape Main"
+status         = "FINAL design, pre-first-print: lane 62 build (short arms confirmed same design, lane 63), merged into the Onshape Main as V17"
 release_date   = "2026-12-01"
-onshape        = "GbG_chair_forth (3dffc9f6...), Main version \"V18 side pads r5c (short-arm parity)\" @@V18@@ (tabs \"Side pads – Kit r5c\", \"Side pads – Carriers r5c\", assembly \"Side pads – Review r5c\"); built on branch sidepads-r5c-main, version \"r5c X\" 0ace92ecd96010cb142a4ba6"
+onshape        = "GbG_chair_forth (3dffc9f60676d33d64824a88), Main version \"V17 side pads r5c\" c3f304eec5c9de8b1d78a4a3 (tabs \"Side pads – Kit r5c\", \"Side pads – Carriers r5c\", assembly \"Side pads – Review r5c\"); built on branch sidepads-r5c-main, version \"r5c X\" 0ace92ecd96010cb142a4ba6"
 cover_image    = "review/cover.png"
 bom            = "viewer/review_r5c/BOM_r5c.md"
 print_guide    = "PRINT_GUIDE.md"

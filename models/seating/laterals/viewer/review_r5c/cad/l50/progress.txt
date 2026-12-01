@@ -1,6 +1,6 @@
 2026-11-29 21:38:10 l50 start: read BRIEF.md
 21:39:52 step 0: governor STOP none, lock free, l50 0/60; MCP get_api_usage remaining 1340 (used 1160/2500). gate fs47i: mcp PASS, fs1 REFUSED (no scratch pass) as expected.
-Local: git FS sha 84fe00ce...e370 331011 B == fs47i; fs47h from 43bdcb1 sha 405ab658...b34f. loopback 4432 serve=/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l50/serve. Closed tab 693427820; window.LANE=l50, helpers loaded in 693427756.
+Local: git FS sha 84fe00ce...e370 331011 B == fs47i; fs47h from 43bdcb1 sha 405ab658...b34f. loopback 4432 serve=<scratchpad>/l50/serve. Closed tab 693427820; window.LANE=l50, helpers loaded in 693427756.
 REST 1: GET elements 200 (SFS = c692bf78c876a7921d2c1a94, SPS ea4d3727; PS1 mv 4f93edc0, FS1 mv 269aba44, SFS mv 9a3eeeac).
 REST 2: GET SFS contents -> 401 (85 ms). UI banner: 'Your Onshape session has timed out... Click here to reconnect' -> clicked -> 'Document permissions have changed. Refresh the browser' -> reloaded on the SFS tab.
 After reload: header shows 'Sign in' / 'Create account' and 'This document was shared via a link and is view only' -> SIGNED OUT.
@@ -10,7 +10,7 @@ step 0 (re-run): governor STOP none, lock free; MCP remaining 1340 (used 1160). 
 signedIn() = true (REST 3). Lead's outside-governor GET on SFS noted (not counted by governor).
 REST 4: GET SFS -> 200 (result lost, my slip); REST 5: GET SFS -> 200, UTF-8 sha256 == 84fe00ce...1061e370 -> SFS == fs47i (330995 JS chars = 331011 UTF-8 B; 16 multibyte chars). No content push needed; scratch pass still unrecorded -> re-push identical bytes via pushFS(SFS) to force one scratch regen + record via postPush.
 00:04:32 step 1: bg scr_a = pushFS(SFS, fs47i) -> settle(SPS,47) -> postPush(SPS,SFS,47) started
-prep: NC=/tmp/claude-1000/-home-mikey-mikey/361a8116-886a-46f6-82ed-6fdd40aedccb/scratchpad/l30/stl_ps1d, OLD=cad/stl_l47 (fs47h export, ps1 mv f7b92cb5)
+prep: NC=<scratchpad>/l30/stl_ps1d, OLD=cad/stl_l47 (fs47h export, ps1 mv f7b92cb5)
 00:14:40 2nd waiter (580 s cap) timed out = no result yet, not a verdict; 1st waiter bjut6pljg (2700 s) still running
 22:04:29Z step 1 result: pushFS(SFS, fs47i) OK (GET 200, POST 200 6.4 s, featurespecs 200; identical bytes). settle(SPS,47): its 300 s wait, then the FIRST GET /parts on SPS hung 900 s -> HTTP 504 (22:24:37Z, total 1207 s).
 Governor STOP set until 22:54:37Z (504 on GET parts, lane l50). Regen lock still HELD by l50 (pushFS on SFS; expires on its own ~22:49Z) - a STOP keeps the lock by design. No retries, STOP not cleared.

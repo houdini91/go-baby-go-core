@@ -67,7 +67,7 @@ Standard seat belts rarely meet the needs of children with disabilities. Our app
 Two printed pads that hold the child's trunk from the side. Each pad pushes straight into a socket in a reprinted chair wing and
 latches by itself; a domed button in a flush trim ring releases it, and an orange tell shows when it is not latched. Four carriers
 per side and two pad positions give six heights; carbon tenon pins are the designed weak point. **Final design, merged into the
-Onshape Main (version "V18 side pads r5c"); pre-first-print: nothing has been printed or load-tested yet.**
+Onshape Main (version "V17 side pads r5c"); pre-first-print: nothing has been printed or load-tested yet.**
 
 | On the chair | Latched button | Kit out: plug and socket |
 | --- | --- | --- |

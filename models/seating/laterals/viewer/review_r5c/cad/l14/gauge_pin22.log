@@ -37,4 +37,4 @@ lane Ø8: y 18.56, groove 9.90..27.21, rod top z 24.00, apex z 14.34, surface z 
   M3x30 tip at z 2.00 clamped, 1.50 lowest (lid on the lands); nut (2.4 thick) at z 3.0-5.4
 wrote rod_cutting_gauge_base.stl [220.          98.42741394  30.        ]
 wrote rod_cutting_gauge_lid.stl [16.         74.42741394  8.        ]
-wrote /home/mikey/gbg-wt/r5c-x/models/seating/headrest/generator/../review/rod_cutting_gauge.png
+wrote ~/gbg-wt/r5c-x/models/seating/headrest/generator/../review/rod_cutting_gauge.png

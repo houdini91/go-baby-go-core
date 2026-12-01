@@ -24,3 +24,10 @@ REST: 0 calls (UI only). MCP: 0 calls.
 - Next: lane 63 git commits from laterals-r5c-x merged here; second Onshape merge (Kit PS / Carriers PS / FS-kit "Replace" only),
   B4-style verify, save V18; fill @@V18@@; drop MERGE_CHECKLIST / PR_DRAFT; untrack the 2 pickles (+ l22 7.5 MB STL); PR A squash
   -> laterals-v1, PR B squash -> main (squash keeps the pickles out of main's history).
+
+== final release lane (2026-12-01) ==
+- No V18: lane 63 found nothing to fix in geometry, so Main "V17 side pads r5c" c3f304eec5c9de8b1d78a4a3 is the released version; @@V18@@ filled as V17 everywhere.
+- Merged laterals-r5c-x @ bbf1916 (lane 63); ACCEPTANCE conflict = both sections kept. README: long-vs-short arm image (assets/, 155 KB).
+- build.py --check PASSED (0 problems; 1 warning: 37 STLs not in stl/ yet).
+- Dropped MERGE_CHECKLIST.md / PR_DRAFT.md; untracked review_r5 cases_{cad,zero}.pkl (ignored, regenerable via cases.py); l22 STL was already untracked (653229e).
+- Absolute /home and scratchpad paths in scripts, docs, logs and json rewritten to ~/ and <scratchpad>.
