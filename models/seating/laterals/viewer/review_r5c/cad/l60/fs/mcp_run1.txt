@@ -1,0 +1,4 @@
+l60 MCP run 1 (test_feature, t_pk.fs sha1 after kk rename; block wing + real wlSocket + pocket, both sides):
+OLD-L/OLD-R: 6 mouth edges; the rear one [L27.6 d18.7 t9.3 z244 dh70.6] = the pocket rear face on the socket's back-loop round tangency (ramp); front [L27.6 d19.9 t-2.2 dh90.4]. Block stand-in: group R2 takes (the real V16 right side did not: the 70.6 deg sliver edge is fragile).
+NEW-L/NEW-R (WL_POCKET_D0 16, _T1 13.5): 10 edges, the 70.6 deg edge is GONE; new back-face edge [L27.6 d16 t10.4 dh90]; z chains L6.2/1.9/5.5/1.2 dh 86-95. Group R2 takes both sides. vol L 148093 / R 148097 (OLD 149422/149425).
+CTL NEW-L rs [9]: THROWS (group + edge by edge) = RED. 

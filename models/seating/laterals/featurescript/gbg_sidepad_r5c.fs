@@ -4290,6 +4290,13 @@ const WL_POCKET_RS = [2.0, 1.5];
 const WL_PIN_RS = [1.5];
 const WL_RIM_RS = [2.0, 1.5];
 const WL_BACK_R = 1.5;
+// l60 (9b): the pocket's rear face (fs47i: t' BOLT[1] + POCKET[1] = 9.3) sat 0.2 in front of where the socket's R1.5 back-loop round
+// starts on the guide-wedge ramp (t' ~9.5): no room for the R1.5 pocket-mouth round, the right side (real V16) failed on that 27.6 edge.
+// Wing lite's pocket now runs THROUGH the socket's back end (t' 10.35) to WL_POCKET_T1, and its inner face sits at d' WL_POCKET_D0 on the
+// flat back face (inside the socket void everywhere in front of it): the sliver edge is gone, the mouth = front 90 deg edge, two z chains,
+// and one 90 deg edge on the back face. Wing only (the kit never enters t' > 10.35); wall to the bulge surface >= 3.9 at t' 13.5.
+const WL_POCKET_D0 = 16.0;
+const WL_POCKET_T1 = 13.5;
 // l58w fit fix: the kit's collar rear face sits 0.0-0.07 INTO the plain front face round the mouth's bottom (d' 9.6-10.4 and 17, z 205-212:
 // it was laid against the fs47i rolled lip, which recessed the face there by 0.12-0.3). A shallow mouth flare on the socket tool gives
 // it back: a ruled cone from the section grown WL_FLARE[2] at t' WL_FLARE[0] (in front of the face) to the plain section at
@@ -4510,7 +4517,7 @@ function wlTools(context is Context, id is Id) returns map
     const bulge = wlBulge(context, id + "bl");
     const sock = wlSocket(context, id + "sk");
     opTransform(context, id + "skh", { "bodies" : sock, "transform" : shearS() });
-    const pocket = sBox(context, id + "bpk", XD[1] + XCLR - WEDGE - 0.5, BOLT[3] + POCKET[2], BOLT[0] - POCKET[0], BOLT[1] + POCKET[1], BOLT[4] - POCKET[3], BOLT[5] + POCKET[3]);
+    const pocket = sBox(context, id + "bpk", WL_POCKET_D0, BOLT[3] + POCKET[2], BOLT[0] - POCKET[0], WL_POCKET_T1, BOLT[4] - POCKET[3], BOLT[5] + POCKET[3]);
     return { "cheek" : cheek, "bulge" : bulge, "socket" : sock, "pocket" : pocket };
 }
 // one side: returns the finished wing and the radii used
