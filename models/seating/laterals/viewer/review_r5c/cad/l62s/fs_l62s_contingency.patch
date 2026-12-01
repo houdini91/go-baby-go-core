@@ -1,0 +1,43 @@
+--- a/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs	2026-12-01 15:53:16.027138465 +0200
++++ b/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs	2026-12-01 15:53:16.066531275 +0200
+@@ -2085,7 +2085,7 @@
+ // notched over it (RIB_NOTCH); the web slots are roofed between the oval and the seam (WEB_ROOF: no slots in the skin, #4)
+ // l59b run 2 (MCP: the lug tops at t' -32.6 rose 0.7 into the ring's 1.8 thickness = trim x button clash latched): BSP_T -29.5 -> -28.2, lug tops 0.3 under the ring; press mu .2 axial 13.20 N (accepted band 12.3-13.3), return 3.88, l59b/proofs/f_l59b_r3_*.log
+ // l59b (C2, l55e patch): BSP_T -24.3 -> -29.5: springs forward under the trim ring; their lug pockets rise as CHIMNEYS to the ring's underside (covered by TRIM[0] 9.5); press mu .2 axial 12.26 N (l55d proofs/f_C2_0.log)
+-const BSP_T = -28.2;  const BSP_Z = [236.0, 252.0];  const BSP_INST = 14.3;  const BSP_SEAT_IN = 1.2;  const BSP_BORE = 3.1;  const BSP_PIN = [2.2, -1.0];   // l53 (lead 2026-11-30, drop-in REAL: lugs 3 mm under the collar skin, 61 mm3, no path in): springs rearward so bore (r BSP_BORE) + lug sit inside the oval (front -27.4 > BTN_T[0] + BTN_CLR -27.61), bore rear -21.2 < RIB2[0] (no rib change); press ~13.2 N mu .2 (interp. l52d -24 13.27 / -25 12.90), accepted deviation 12.3-13.3   // was BSP_T -28.0
++const BSP_T = -28.2;  const BSP_Z = [236.0, 252.0];  const BSP_INST = 14.3;  const BSP_SEAT_IN = 1.2;  const BSP_BORE = 2.8;  const BSP_PIN = [1.9, -1.0];   // l62s (AliExpress 304SS 0.3 x OD5 x 45): bore 6.2 -> 5.6 (OD 5.0 + 0.6), pin 4.4 -> 3.8 (ID 4.4 - 0.6)   // l53 (lead 2026-11-30, drop-in REAL: lugs 3 mm under the collar skin, 61 mm3, no path in): springs rearward so bore (r BSP_BORE) + lug sit inside the oval (front -27.4 > BTN_T[0] + BTN_CLR -27.61), bore rear -21.2 < RIB2[0] (no rib change); press ~13.2 N mu .2 (interp. l52d -24 13.27 / -25 12.90), accepted deviation 12.3-13.3   // was BSP_T -28.0
+ // l59b (l55e): LUG_T [-27.4, -21.2] -> [-32.6, -26.4] = BSP_T -+ BSP_BORE: lugsOut() true (the lugs run forward of the plate, in the chimneys)
+ const LUG_T = [-31.3, -25.1];  const LUG_ROOF = 1.0;  const LUG_WALL = 1.0;  const LUG_GAP = 0.3;   // l53: = the bore's t' extent, inside the oval: no lug forward of BTN_T[0], no lug pocket under the skin (lugsOut() false)   // was [-31.1, -27.6]  const LUG_ROOF = 1.0;  const LUG_WALL = 1.0;  const LUG_GAP = 0.3;
+ const WELL_FLOOR_F = -2.0;  const RIB2 = [-21.0, -19.35, 7.9, 237.0, 251.0];  const FIN_CLR = 0.15;  const RIB_NOTCH = 0.3;  const WEB_ROOF = 1.2;
+@@ -2338,10 +2338,10 @@
+ // bore drag 0.03): press 7.84 / 10.03, return 1.77, re-latch 1.99, insertion 11.6. Bore 6.6 -> 6.1 (Lee hole 5.94, rod 4.60); the top
+ // SPR_GRIP of each part's bore grips the end coil (the spring stays in its part: assembly is not blind); a guide pin up the button
+ // spring from its boss (BGUIDE) as the bolt spring's post (buckling: L0 / D 8.5).
+-const SPR_B = [5.54, 0.30, 44.45, 0.061];  const SPR_ID = 4.93;  const SPR_BORE = 3.05;  const SPR_GRIP = [2.66, 1.2];   // grip: r (OD 5.54 -> 0.22 interference), length at the bore top
++const SPR_B = [5.0, 0.30, 45.0, 0.0561];  const SPR_ID = 4.4;  const SPR_BORE = 2.8;  const SPR_GRIP = [2.39, 1.2];   // l62s: AliExpress 304SS 0.3 x OD5 x 45, rate ESTIMATE (n 12 active, G 69 GPa) = SORTED to 0.0533-0.0589; bore 5.6, grip 4.78 (0.22 interference, as before)   // grip: r (OD 5.54 -> 0.22 interference), length at the bore top
+ // lane 47: BGUIDE removed (the button springs' guide pins are BSP_PIN)
+-const BSPR = [3.4, 244.0, 21.08];   // l52d: bore top + 0.25 with CH_SKIN (the seat chFloor(3.4) rises 0.25): installed length stays 16.5, forces unchanged   // lane 47 (S2 f): installed 19.4 -> 16.5 (bore top 23.73 -> 20.83): re-latch 1.675
+-const BPOST = [2.2, 9.7];          // bolt spring guide post r, top d' (lane 35: restored; lane 32's BSPR edit had commented it out -> undefined at 'latch: carrier cuts')
++const BSPR = [3.4, 244.0, 20.78];   // l62s: bolt installed 16.5 -> 16.2 (re-latch 1.50 at the sorted low end k 0.0533)   // l52d: bore top + 0.25 with CH_SKIN (the seat chFloor(3.4) rises 0.25): installed length stays 16.5, forces unchanged   // lane 47 (S2 f): installed 19.4 -> 16.5 (bore top 23.73 -> 20.83): re-latch 1.675
++const BPOST = [1.9, 9.7];   // l62s: 4.4 -> 3.8 (spring ID 4.4)          // bolt spring guide post r, top d' (lane 35: restored; lane 32's BSPR edit had commented it out -> undefined at 'latch: carrier cuts')
+ // lane 47: CSPR (one button spring) removed: BSP_* (two springs)
+ // 2 snap arms at the skirt's z ends (lower / upper), hanging from under the cap: t' range, root d', bottom d', thickness (z), slot
+ // behind (z), hook protrusion (z). They flex in z with the beam axis along d' = in the layer plane of the z-up print; the hook's
+@@ -3818,7 +3818,7 @@
+ function nameSprings(context is Context, sp is array, what is string)
+ {
+     const nm = ["bolt", "button 1", "button 2"];   // lane 47: 2 button springs
+-    for (var i = 0; i < size(sp); i += 1) { name(context, sp[i], "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (" ~ nm[i] ~ ", " ~ what ~ ")"); paint(context, sp[i], color(0.6, 0.62, 0.65)); }
++    for (var i = 0; i < size(sp); i += 1) { name(context, sp[i], "GBG-SP-SP-r5c spring 304SS 0.30 x OD 5.0 x 45 (AliExpress, sorted) (" ~ nm[i] ~ ", " ~ what ~ ")"); paint(context, sp[i], color(0.6, 0.62, 0.65)); }
+ }
+ // lane 13: the carrier set of one side: AR-{L|R}-{S,L}-{LO,HI}-r5c, each with its carbon pins (named with the carrier code);
+ // everything else the carrier build makes is deleted. The same plug + collar + button pod on all of them.
+@@ -3863,7 +3863,7 @@
+ // bolt CHANNEL (z and rear clearance c per side; kit CH_CLR 0.15), K = the bolt's top in the wing POCKET (front clearance c; kit
+ // POCKET[0] 0.20), W = a web in a web SLOT (c per side; kit WEB_CLR 0.3). Spring-rate fixture: base + guide post, cap, stop sleeves
+ // at the installed lengths (button 14.5 / bolt 21.4 rounded to the lane 26 test points L 22 and L 13.4).
+-const LADDER_C = [0.10, 0.15, 0.20];  const LADDER_K = [0.15, 0.20, 0.30];  const LADDER_W = [0.2, 0.3, 0.4];  const SPR_STOPS = [16.5, 14.3];   // lane 47: bolt 16.5, button 14.3   // lane 32: the stock spring's installed lengths (bolt 19.4, button 14.5): read F = k (44.45 - L) -> k 0.055-0.067 (Lee +-10 %)
++const LADDER_C = [0.10, 0.15, 0.20];  const LADDER_K = [0.15, 0.20, 0.30];  const LADDER_W = [0.2, 0.3, 0.4];  const SPR_STOPS = [16.2, 14.3];   // l62s: bolt 16.2   // lane 47: bolt 16.5, button 14.3   // lane 32: the stock spring's installed lengths (bolt 19.4, button 14.5): read F = k (44.45 - L) -> k 0.055-0.067 (Lee +-10 %)
+ function buildCouponX(context is Context, id is Id, engr is boolean) returns string
+ {
+     var out = "";

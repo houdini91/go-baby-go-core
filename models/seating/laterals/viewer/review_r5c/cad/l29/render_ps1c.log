@@ -1,0 +1,10 @@
+wrote l29/ps1c_fullchair.png view threeq kit on uv -260.0 260.0 -60.0 420.0
+wrote l29/ps1c_parent.png view parent kit on uv -45.9 123.6 108.3 327.2
+wrote l29/ps1c_front.png view front kit on uv 47.6 177.0 108.3 327.2
+wrote l29/ps1c_threeq.png view threeq kit on uv -3.2 194.1 75.2 282.4
+wrote l29/ps1c_kitoff.png view parent kitoff uv 56.7 147.4 162.2 347.4
+wrote l29/ps1c_close_standing_latched.png standing press 0.0 kit on px/mm 29.0
+wrote l29/ps1c_close_facet_latched.png facet press 0.0 kit on px/mm 28.3
+wrote l29/ps1c_close_facet_u3.png facet press 3.0 kit on px/mm 28.3
+wrote l29/ps1c_close_facet_pressed.png facet press 8.9 kit on px/mm 28.3
+wrote l29/ps1c_close_kitoff.png facet press 0.0 kitoff px/mm 28.3

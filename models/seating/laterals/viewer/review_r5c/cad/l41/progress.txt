@@ -1,0 +1,18 @@
+lane 41 start 2026-11-27 base 55dc3a7 PS1 mv 9a607e8a FS1=fs37d MCP remaining 1707 (budget 60)
+- paper: (i) KILLED: roll stopped at the R8 blend's edge (d' 17.86) leaves a 4.1-4.5 mm step on a 1.64 mm strip at the parent rear corner (ledge/fin)
+- MCP call 1 (case ii): compile fail 'no features found' = a local named 'box' (FS keyword) -> renamed
+- MCP call 2 (case ii): notices only (unused err; skin-cut BOOLEAN_SAME_INPUT: cutter in targets) -> fixed
+- MCP call 3 (case ii, real plug): built 1 solid; batched collar round R0 on all 21 (batch-only = no per-edge info). Corner edges before the round:
+  roll x loft top (d 11.8 t -20.6 z 304.4 a 60) / bottom (a 52), roll x rear plane (a 35/37), facet x rear plane (a 101/104), roll x facet (a 71-75).
+  Profile rays were vertical (not along the lean): t' off by ~2.8 -> fixed. Next: per-edge R1.5 after a failed batch.
+- MCP call 4 (case iii, real plug, per-edge): 1 solid. Corner zone BEFORE rounds: 4 edges only (facet x rear plane a 101/104; blend x loft bottom/top a 82/87);
+  NO roll x loft edges. Per-edge R1.5 failed 4 = all NOSE (t' -42.4 / -34.5; stub has no arm). Left sharp in the rear corner: 4 parent-side edges that went
+  stale (re-created by neighbours' fillets) -> need a re-pass. Crest (d'10, along the lean): -25 301.96, -24 303.95, -23 304.58, -22 304.48, -21 303.90,
+  -20.5 303.41, -20 302.75, -19.75 302.34 = the old R4.5 roll within 0.06 (flag skin unchanged).
+- MCP call 5 (case iii + 2 re-passes at R1.5): rear corner: TOP all rounded; BOTTOM parent-side 3 edges fail R1.5 (d 18.9 t -21.1 z 207.3 a 82 blend x loft bottom;
+  d 19.4 t -19.5 z 209.8 L1.1 a 99; d 19.4 t -19.4 z 213.8 L7 a 101 facet x rear plane, where the rear ring narrows to 0 on the plug face). Nose 4 = stub artefact (no arm).
+- MCP call 6 (case iii, REAL roundEdgesR ladder: batch R3..1.5, per edge R3/2.5/2/1.5 longest first, + 2 re-passes R1.5): WORSE: rear corner sharp 4
+  (d 16.5 t -24.3 z 301 a 73; d 18.8 t -21.4 z 207 a 81; d 19.3 t -19.6 z 209.7 a 99; d 19 t -20.3 z 299.4 a 99), 6 distinct failing in re-passes. Order-sensitive.
+  ALL failures in all runs at d' 18.8-19.4, t' -24.3..-19.4 = parent-side rear corner (facet d' 19.5 = plug face -> rear ring width 0; R8 blend reaches the rear plane).
+  => no candidate passes R1.5 on every edge. STOP per lead rule (no scratch build, no FS1 push).
+- final: flag lowered 2.0 in git (D-sp-017); DECISIONS D-sp-017/018; STATE overwritten. MCP 1707 -> 1655. No browser, no scratch build, no FS1 push.

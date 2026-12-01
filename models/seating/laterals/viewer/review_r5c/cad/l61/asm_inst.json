@@ -1,0 +1,338 @@
+[
+{
+"id": "M6cOSfM2coOFKTYaQ",
+"name": "base <1>",
+"el": "eebd18e023b16dae39e5636d",
+"pid": "S1erl"
+},
+{
+"id": "Mz422fEVfxjAD19PS",
+"name": "left_arm_rest <1>",
+"el": "eebd18e023b16dae39e5636d",
+"pid": "S1enl"
+},
+{
+"id": "MsL4+bAhRM5YJKlHN",
+"name": "left_wing (reprint GBG-SP-WG-L-r5c) <1>",
+"el": "eebd18e023b16dae39e5636d",
+"pid": "S1eTt"
+},
+{
+"id": "MONr1xAnPWYYrOo6x",
+"name": "mid_back <1>",
+"el": "eebd18e023b16dae39e5636d",
+"pid": "S1e73"
+},
+{
+"id": "MfqmHf+YVyf2m+3P4",
+"name": "right_arm_rest <1>",
+"el": "eebd18e023b16dae39e5636d",
+"pid": "T1eLRB"
+},
+{
+"id": "MIKZY07vUC4spAUEn",
+"name": "right_wing (reprint GBG-SP-WG-R-r5c) <1>",
+"el": "eebd18e023b16dae39e5636d",
+"pid": "T1enVB"
+},
+{
+"id": "MVS5SpiMZdzF2qu+e",
+"name": "top_back <1>",
+"el": "eebd18e023b16dae39e5636d",
+"pid": "S1e33"
+},
+{
+"id": "MMDksdaD+7i7S/dMQ",
+"name": "base <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RUjH"
+},
+{
+"id": "MpSNJzztzPpP2AEDh",
+"name": "GBG-SP-AR-L-L-LO-r5c carrier <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R1lD"
+},
+{
+"id": "MomSswBNfb+pfFl4H",
+"name": "GBG-SP-AR-R-L-LO-r5c carrier <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RC1D"
+},
+{
+"id": "MdYxKShoUPLFwgZtR",
+"name": "GBG-SP-BL-r5c bolt <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RXrD"
+},
+{
+"id": "MX76OjCUDYs9jatCb",
+"name": "GBG-SP-BL-r5c bolt <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "Rk6D"
+},
+{
+"id": "MGOCmezsJPIEw/K4V",
+"name": "GBG-SP-BT-r5c button <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "REpD"
+},
+{
+"id": "M7tvksJtyzrlZx2VN",
+"name": "GBG-SP-BT-r5c button <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RR4D"
+},
+{
+"id": "M3n1IPm8AFJwOPhyZ",
+"name": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22 <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RmuD"
+},
+{
+"id": "MeY7s5as1fwOLDuMv",
+"name": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22 <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RquD"
+},
+{
+"id": "MkB9aL5nF1h9Y9DFf",
+"name": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22 <3>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RuuD"
+},
+{
+"id": "MG80bwGHgb4EyJmik",
+"name": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22 <4>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RyuD"
+},
+{
+"id": "MIXiRyeNEXfXNa6W7",
+"name": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22 <5>",
+"el": "f02d3ff714062febc027c430",
+"pid": "Rz9D"
+},
+{
+"id": "MtgvlOqpvmJhbl/PR",
+"name": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22 <6>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R39D"
+},
+{
+"id": "M3oYDSEe2+9ROJGcQ",
+"name": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22 <7>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R79D"
+},
+{
+"id": "MDb9vuHlnwRXEdlIJ",
+"name": "GBG-SP-CF2-r5c carbon pin \u00d82 x 22 <8>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R/9D"
+},
+{
+"id": "MRG2/cwsohfEPslVc",
+"name": "GBG-SP-CV-r5c neoprene cover 3 mm (reference, not printed) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RIyD"
+},
+{
+"id": "MT+5uj260OSIIPHm+",
+"name": "GBG-SP-CV-r5c neoprene cover 3 mm (reference, not printed) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "ZWBBD"
+},
+{
+"id": "M33XUk1IJCGjBwTkg",
+"name": "GBG-SP-DP-D1-T0-r5c depth piece <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RVwD"
+},
+{
+"id": "Mob5bKjqYpa532x/n",
+"name": "GBG-SP-DP-D1-T0-r5c depth piece <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "Rj/D"
+},
+{
+"id": "MVTS6THBaIRSgg5zV",
+"name": "GBG-SP-FM-20-r5c foam 20 mm (reference, not printed) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R8xD"
+},
+{
+"id": "MgBm4vzwpHJTmOwvj",
+"name": "GBG-SP-FM-20-r5c foam 20 mm (reference, not printed) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "ZKBBD"
+},
+{
+"id": "MhhoWZcl9GHuPUiBM",
+"name": "GBG-SP-HW-M3N nut M3 z 222 (reference, stock) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RPtD"
+},
+{
+"id": "MRiYOOxwzqgkZ113y",
+"name": "GBG-SP-HW-M3N nut M3 z 222 (reference, stock) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "Rc8D"
+},
+{
+"id": "M4CnXhXMvASozo1xc",
+"name": "GBG-SP-HW-M3N nut M3 z 266 (reference, stock) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RutD"
+},
+{
+"id": "MQCIh7ZbWqHe1rPLE",
+"name": "GBG-SP-HW-M3N nut M3 z 266 (reference, stock) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R78D"
+},
+{
+"id": "MH/LH6mq82vHB6wHA",
+"name": "GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z 222 (reference, stock) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RGtD"
+},
+{
+"id": "MBAvPc1n5DU7OTXut",
+"name": "GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z 222 (reference, stock) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RT8D"
+},
+{
+"id": "MBJI3oUxdV97IXk0I",
+"name": "GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z 266 (reference, stock) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RltD"
+},
+{
+"id": "MVJX0/UdjecEMIEom",
+"name": "GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z 266 (reference, stock) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "Ry8D"
+},
+{
+"id": "MXDa9ZXRekV8TadyQ",
+"name": "GBG-SP-PD-r5c pad shell <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RdwD"
+},
+{
+"id": "MVpAhXbig1ro9YGea",
+"name": "GBG-SP-PD-r5c pad shell <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "Rr/D"
+},
+{
+"id": "M4fWSWPyXwKVuCneg",
+"name": "GBG-SP-RG-r5c clip ring <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RbxD"
+},
+{
+"id": "MAYwr1zYR89PXqQ+U",
+"name": "GBG-SP-RG-r5c clip ring <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "ZpABD"
+},
+{
+"id": "MtRvK1i07k/hrl7f/",
+"name": "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, reference, bought) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RpsD"
+},
+{
+"id": "MRwhsS8h+Ek901+/J",
+"name": "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, reference, bought) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R27D"
+},
+{
+"id": "MsoH10+jD4ny7gOV4",
+"name": "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 1, reference, bought) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RxsD"
+},
+{
+"id": "M3gHS1fcykcDzyXWY",
+"name": "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 1, reference, bought) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R+7D"
+},
+{
+"id": "MYJhs5mLdPIurQB8G",
+"name": "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 2, reference, bought) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R5sD"
+},
+{
+"id": "Mz6HOzzoEa6PBqH44",
+"name": "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 2, reference, bought) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RG8D"
+},
+{
+"id": "Mq55Nrt7xWacJQT34",
+"name": "GBG-SP-TR-r5c trim ring <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R2rD"
+},
+{
+"id": "MlEanw/1WeBcWYhAR",
+"name": "GBG-SP-TR-r5c trim ring <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RD7D"
+},
+{
+"id": "M1rbJvpr+d9emFy33",
+"name": "GBG-SP-TS-r5c tell strip (orange) <1>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RurD"
+},
+{
+"id": "Mb+vRUXQ3PfLoroGM",
+"name": "GBG-SP-TS-r5c tell strip (orange) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "R76D"
+},
+{
+"id": "M66+PAy+mcDgeKs38",
+"name": "left_arm_rest <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RUjD"
+},
+{
+"id": "MZ+HdB0MCxmQhGoJp",
+"name": "left_wing (reprint GBG-SP-WG-L-r5c) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RUjL"
+},
+{
+"id": "M4NidSZYveRgnG2SN",
+"name": "mid_back <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RUjT"
+},
+{
+"id": "MsqkMSs0fejNFUvET",
+"name": "right_arm_rest <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RUjX"
+},
+{
+"id": "MJd+/Q60O4Riu42J8",
+"name": "right_wing (reprint GBG-SP-WG-R-r5c) <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RUjb"
+},
+{
+"id": "MHX6m8kx0SJXgYlW9",
+"name": "top_back <2>",
+"el": "f02d3ff714062febc027c430",
+"pid": "RUjP"
+}
+]

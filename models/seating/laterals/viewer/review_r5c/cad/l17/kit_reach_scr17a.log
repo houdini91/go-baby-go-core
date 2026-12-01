@@ -1,0 +1,81 @@
+probe diameter 5.5; E = convex edge >= 10 deg (size = length mm), F = convex round R < 1.45 (size = area mm2)
+tag   kind | all n / size | KIT-ON reachable n / size | LOOSE reachable n / size | body
+Lcar     E |  557 /  1938.1 |    3 /    56.9 |  233 /   982.9 | GBG-SP-AR-L-L-LO-r5c carrier.stl
+Lcar     F |   39 /    39.9 |    4 /    12.2 |    8 /    32.9 | GBG-SP-AR-L-L-LO-r5c carrier.stl
+Lbtn     E |   40 /   172.0 |    0 /     0.0 |   19 /   123.0 | GBG-SP-BT-r5c button.stl
+Lbtn     F |   12 /    33.6 |    0 /     0.0 |   12 /    33.6 | GBG-SP-BT-r5c button.stl
+Lslv     E |   28 /   265.8 |    0 /     0.0 |   14 /   170.3 | GBG-SP-AR-L-L-LO-r5c carrier.stl
+Lshaft   E |   23 /    84.6 |    0 /     0.0 |   14 /    52.0 | GBG-SP-RD-r5c release shaft.stl
+Lshaft   F |    2 /    22.8 |    0 /     0.0 |    2 /    22.8 | GBG-SP-RD-r5c release shaft.stl
+Lrarm    E |   36 /    95.2 |    0 /     0.0 |   20 /    67.5 | GBG-SP-RA-r5c release arm.stl
+Lcatch   E |   23 /   169.2 |    0 /     0.0 |   19 /   146.2 | GBG-SP-CT-r5c catch.stl
+Lkey     E |   18 /    67.6 |    0 /     0.0 |   18 /    67.6 | GBG-SP-RK-r5c rear key plug.stl
+Lkey     F |    2 /     1.2 |    0 /     0.0 |    0 /     0.0 | GBG-SP-RK-r5c rear key plug.stl
+Ldepth   E |  167 /   691.1 |    4 /    85.0 |   46 /   457.8 | GBG-SP-DP-D1-T0-r5c depth piece.stl
+Ldepth   F |   31 /    18.0 |    4 /    11.2 |    4 /    11.2 | GBG-SP-DP-D1-T0-r5c depth piece.stl
+Lpad     E |   84 /  1516.6 |    2 /   302.7 |   12 /   984.4 | GBG-SP-PD-r5c pad shell.stl
+Lpad     F |   13 /     3.2 |    0 /     0.0 |    0 /     0.0 | GBG-SP-PD-r5c pad shell.stl
+Lring    E |    6 /  1421.2 |    0 /     0.0 |    2 /   491.2 | GBG-SP-RG-r5c clip ring.stl
+Lcap222  E |    5 /    67.1 |    0 /     0.0 |    0 /     0.0 | left_wing.stl
+Lcap222  F |    1 /     2.4 |    1 /     2.4 |    1 /     2.4 | left_wing.stl
+Lcap266  E |    5 /    67.1 |    0 /     0.0 |    0 /     0.0 | left_wing.stl
+Lcap266  F |    1 /     2.4 |    1 /     2.4 |    1 /     2.4 | left_wing.stl
+Rcar     E |  555 /  1935.1 |    2 /    37.1 |  232 /   982.1 | GBG-SP-AR-R-L-LO-r5c carrier.stl
+Rcar     F |   44 /    41.1 |    4 /    12.2 |    8 /    32.9 | GBG-SP-AR-R-L-LO-r5c carrier.stl
+Rbtn     E |   40 /   172.0 |    0 /     0.0 |   19 /   123.0 | GBG-SP-BT-r5c button (1).stl
+Rbtn     F |   12 /    33.6 |    0 /     0.0 |   12 /    33.6 | GBG-SP-BT-r5c button (1).stl
+Rslv     E |   28 /   265.8 |    0 /     0.0 |   13 /   158.3 | GBG-SP-AR-R-L-LO-r5c carrier.stl
+Rshaft   E |   23 /    84.6 |    0 /     0.0 |   14 /    52.0 | GBG-SP-RD-r5c release shaft (1).stl
+Rshaft   F |    2 /    22.8 |    0 /     0.0 |    2 /    22.8 | GBG-SP-RD-r5c release shaft (1).stl
+Rrarm    E |   36 /    95.2 |    0 /     0.0 |   20 /    67.5 | GBG-SP-RA-r5c release arm (1).stl
+Rcatch   E |   23 /   169.2 |    0 /     0.0 |   19 /   146.2 | GBG-SP-CT-r5c catch (1).stl
+Rkey     E |   18 /    67.6 |    0 /     0.0 |   18 /    67.6 | GBG-SP-RK-r5c rear key plug (1).stl
+Rkey     F |    2 /     1.2 |    0 /     0.0 |    0 /     0.0 | GBG-SP-RK-r5c rear key plug (1).stl
+Rdepth   E |  167 /   691.1 |    4 /    85.0 |   46 /   457.8 | GBG-SP-DP-D1-T0-r5c depth piece (1).stl
+Rdepth   F |   31 /    18.0 |    4 /    11.2 |    4 /    11.2 | GBG-SP-DP-D1-T0-r5c depth piece (1).stl
+Rpad     E |   84 /  1516.6 |    2 /   302.7 |   12 /   984.4 | GBG-SP-PD-r5c pad shell (1).stl
+Rpad     F |   13 /     3.2 |    0 /     0.0 |    0 /     0.0 | GBG-SP-PD-r5c pad shell (1).stl
+Rring    E |    6 /  1421.2 |    0 /     0.0 |    2 /   491.2 | GBG-SP-RG-r5c clip ring (1).stl
+Rcap222  E |    5 /    67.1 |    0 /     0.0 |    0 /     0.0 | right_wing.stl
+Rcap222  F |    1 /     2.4 |    1 /     2.4 |    1 /     2.4 | right_wing.stl
+Rcap266  E |    5 /    67.1 |    0 /     0.0 |    0 /     0.0 | right_wing.stl
+Rcap266  F |    1 /     2.4 |    1 /     2.4 |    1 /     2.4 | right_wing.stl
+
+KIT-ON reachable hits:
+  Lcar E at (164.5 72.2 256.3) n (0.71 0.03 -0.71) 90 size 19.8  probe clear 2.66
+  Lcar E at (164.5 70.6 231.7) n (0.71 -0.03 0.71) 90 size 19.8  probe clear 2.71
+  Lcar E at (120.1 39.6 180.3) n (0.00 -0.71 0.71) 90 size 17.3  probe clear 2.78
+  Lcar F at (162.9 52.7 229.6) n (0.54 -0.84 -0.04) R0.24 size 0.1  probe clear 2.84
+  Lcar F at (162.9 54.7 252.3) n (0.51 -0.83 0.21) R0.16 size 0.1  probe clear 2.81
+  Lcar F at (116.3 34.8 183.0) n (1.00 0.00 0.00) R0.3 size 6.0  probe clear 2.80
+  Lcar F at (124.0 34.8 183.0) n (-1.00 0.00 0.00) R0.3 size 6.0  probe clear 2.80
+  Ldepth E at (120.1 49.0 177.8) n (0.00 0.94 0.34) 52 size 33.1  probe clear 2.80
+  Ldepth E at (99.1 32.5 196.8) n (-0.71 0.00 -0.71) 90 size 17.3  probe clear 2.75
+  Ldepth E at (99.1 32.5 174.8) n (-0.71 0.00 -0.71) 90 size 17.3  probe clear 2.75
+  Ldepth E at (120.1 46.5 180.3) n (0.00 0.38 0.93) 44 size 17.3  probe clear 2.82
+  Ldepth F at (96.8 32.5 197.9) n (0.00 0.00 -1.00) R0.3 size 2.8  probe clear 2.75
+  Ldepth F at (96.8 32.5 190.1) n (0.00 0.00 1.00) R0.3 size 2.8  probe clear 2.75
+  Ldepth F at (96.8 32.5 175.9) n (0.00 0.00 -1.00) R0.3 size 2.8  probe clear 2.75
+  Ldepth F at (96.8 32.5 168.2) n (0.00 0.00 1.00) R0.3 size 2.8  probe clear 2.85
+  Lpad E at (84.4 -27.0 172.0) n (0.55 -0.84 0.00) 90 size 285.4  probe clear 3.06
+  Lpad E at (94.5 32.5 174.8) n (0.71 0.00 -0.71) 90 size 17.3  probe clear 2.75
+  Lcap222 F at (151.8 96.5 221.8) n (-0.61 0.79 0.00) R0.3 size 2.4  probe clear 2.91
+  Lcap266 F at (151.8 100.4 265.8) n (-0.61 0.79 0.00) R0.3 size 2.4  probe clear 2.96
+  Rcar E at (-164.5 70.6 231.7) n (-0.71 -0.03 0.71) 90 size 19.8  probe clear 2.71
+  Rcar E at (-120.1 39.6 180.3) n (0.00 -0.71 0.71) 90 size 17.3  probe clear 2.78
+  Rcar F at (-162.9 52.7 229.6) n (-0.54 -0.84 -0.04) R0.24 size 0.1  probe clear 2.85
+  Rcar F at (-163.0 54.8 252.3) n (-0.57 -0.80 0.17) R0.62 size 0.1  probe clear 2.79
+  Rcar F at (-116.3 34.8 183.0) n (-1.00 0.00 0.00) R0.3 size 6.0  probe clear 2.80
+  Rcar F at (-124.0 34.8 183.0) n (1.00 0.00 0.00) R0.3 size 6.0  probe clear 2.80
+  Rdepth E at (-120.1 49.0 177.8) n (0.00 0.94 0.34) 52 size 33.1  probe clear 2.80
+  Rdepth E at (-99.1 32.5 196.8) n (0.71 0.00 -0.71) 90 size 17.3  probe clear 2.75
+  Rdepth E at (-99.1 32.5 174.8) n (0.71 0.00 -0.71) 90 size 17.3  probe clear 2.75
+  Rdepth E at (-120.1 46.5 180.3) n (0.00 0.38 0.93) 44 size 17.3  probe clear 2.82
+  Rdepth F at (-96.8 32.5 197.9) n (0.00 0.00 -1.00) R0.3 size 2.8  probe clear 2.75
+  Rdepth F at (-96.8 32.5 190.1) n (0.00 0.00 1.00) R0.3 size 2.8  probe clear 2.75
+  Rdepth F at (-96.8 32.5 175.9) n (0.00 0.00 -1.00) R0.3 size 2.8  probe clear 2.75
+  Rdepth F at (-96.8 32.5 168.2) n (0.00 0.00 1.00) R0.3 size 2.8  probe clear 2.85
+  Rpad E at (-84.4 -27.0 172.0) n (-0.55 -0.84 0.00) 90 size 285.4  probe clear 3.06
+  Rpad E at (-94.5 32.5 174.8) n (-0.71 0.00 -0.71) 90 size 17.3  probe clear 2.75
+  Rcap222 F at (-151.8 96.5 221.8) n (0.61 0.79 0.00) R0.3 size 2.4  probe clear 2.92
+  Rcap266 F at (-151.8 100.4 265.8) n (0.61 0.79 0.00) R0.3 size 2.4  probe clear 2.96

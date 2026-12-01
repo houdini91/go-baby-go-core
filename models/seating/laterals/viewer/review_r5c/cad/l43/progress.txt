@@ -1,0 +1,14 @@
+lane 43 start 2026-11-27 base a423312 PS1 mv 9a607e8a FS1=fs37d; task (a'') proof
+- (a'') = case 4 in l43/stub43.fs: (a') order (collar skin-cut + rounded ALONE, then plug union) + loft sections -21.0/0.6, -19.9/1.9 kept,
+  -18.5/3.6, -14.0/9.0 (straight ~50 deg continuation; old -18.5/4.3 flat). Crest unchanged to t' -20 (d'10: -21: 303.90 = lane 41's 303.90).
+- MCP call 1 (case 4, real plug, notice-free: notices []): FAIL. Collar alone 6 edges, rim dihedrals now LARGE (child rim a 89.5, blend x loft
+  a 81.8/87.1, rear x facet 103.7, x-plane x loft 51.7/53.9) - yet batch R0 and 5 edges fail every R 3..1.5 one by one:
+  (d -2 t -20 z 255.1 child rim L119) (8.5 -35.1 214.7 x-plane x loft) (12.2 -30 275.5 x-plane x loft) (17 -21.1 206.5 blend x loft) (16.8 -21.3 303.7 blend x loft).
+  Plug-alone scallop 2 -> R3. After union: 14 edges, per-edge FAILED 12; SHARP-LEFT 10 (excl. stub nose t' -42: 6): rear-corner 2
+  (17 -21.1 206.5 a67.9 L7.2) (16.8 -21.3 303.7 a74.9 L7.8), child rim (-2 -20 255.1 L119 a89.5), x-plane x loft (9.8 -33.5 213.8 a56.3) (13 -29 277.3 a53.1).
+  => lane 42's diagnosis (vanishing dihedral) is REFUTED: with >= 50 deg everywhere the same edges fail. The collar-alone order itself breaks them
+  (case 2, union-first order, rounds all of these except the 4 rear-corner ones). Not a crest-angle problem.
+- Control (case 2) NOT re-run: a FAIL needs no blind-instrument control (lane 42 call 4 already red, same code); saved ~9 req.
+- STOP per brief: no build, no push, no export. Render l43/l43_owner_choice.png (render_l43.py): A fs37d / B (c) facet +1.6 near rear / C (iii) flush, 4 edges.
+- (c) delta: paper estimate 1.6 mm (rear x facet edge ~90 deg -> R1.5 set-back 1.5 on the rear face; crescent min width = delta), tapering to 0 by t' -24. NOT proved.
+- API: MCP 1619 -> 1610 (9 of 60, 1 test_feature). Browser 0.

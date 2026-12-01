@@ -1,0 +1,15 @@
+[0s] pairs done: 26
+{'part': 'CF2-r5c carbon pin Ø2 x 22', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'CF2-r5c carbon pin Ø2 x 22 (1)', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'CF2-r5c carbon pin Ø2 x 22 (2)', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'CF2-r5c carbon pin Ø2 x 22 (3)', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'CT-r5c catch', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'FM-20-r5c foam 20 mm', 'exposed_pct': np.float64(18.7), 'n': 600, 'where_S': [-97.3, -28.2, 171.9], 'where_world': [72.8, -3.0, 171.9]}
+{'part': 'HW-M5N nut M5 z 222', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'HW-M5N nut M5 z 266', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'RD-r5c release shaft', 'exposed_pct': np.float64(0.3), 'n': 600, 'where_S': [6.0, -28.7, 236.3], 'where_world': [155.5, 64.9, 236.3]}
+{'part': 'SP-r5c spring OD 6 x 0.6 x 16 (catch, bought)', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'SP-r5c spring OD 6 x 0.6 x 16 (return 1, bought)', 'exposed_pct': np.float64(0.0), 'n': 600}
+{'part': 'SP-r5c spring OD 6 x 0.6 x 16 (return 2, bought)', 'exposed_pct': np.float64(0.0), 'n': 600}
+[158s] done
+EXIT=0

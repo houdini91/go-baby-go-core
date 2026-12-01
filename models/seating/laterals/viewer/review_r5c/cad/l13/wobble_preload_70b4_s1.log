@@ -1,0 +1,52 @@
+wing: 16646 contact samples, gap min 0.055
+catch: 1657 contact samples, gap min 0.199
+spring preload per return spring 4.13 N (k 1.18, free 16.0, installed 12.5)
+AS EXPORTED (no bands)
+   free play from nominal (lane 10/12 definition): max 0.756 | +d' 0.624, -d' 0.710, +t' 0.756, -t' 0.677, +z 0.261, -z 0.669
+      peak-to-peak d' 1.334, t' 1.434, z 0.930
+   PRELOADED, 20 N rock, travel from the seated rest:   max 1.374 | +d' 1.252, -d' 0.082, +t' 0.012, -t' 1.374, +z 0.760, -z 0.166
+      peak-to-peak d' 1.333, t' 1.386, z 0.926
+   seated rest u60 = [-0.628  0.729 -0.499] (d', t', z); active contacts under each rock (n, by obstacle, median S point): {"+d'": (5, {'wing': 4, 'catch': 1}, array([  6.2,   7.4, 218.4])), "-d'": (6, {'wing': 4, 'catch': 2}, array([  7.8,   2.7, 218.8])), "+t'": (5, {'wing': 4, 'catch': 1}, array([  2.5,  -2. , 226.8])), "-t'": (6, {'wing': 4, 'catch': 2}, array([  4.7,   6.5, 218.5])), '+z': (6, {'wing': 5, 'catch': 1}, array([ 11.3,   4.3, 252.3])), '-z': (5, {'wing': 4, 'catch': 1}, array([ 4.100e+00, -2.000e-01,  2.188e+02]))}
+BANDS [(-11.0, -5.0), (4.0, 9.5)] at 0.15/side (4043 samples)
+   free play from nominal (lane 10/12 definition): max 0.637 | +d' 0.359, -d' 0.367, +t' 0.612, -t' 0.533, +z 0.256, -z 0.637
+      peak-to-peak d' 0.726, t' 1.145, z 0.893
+   PRELOADED, 20 N rock, travel from the seated rest:   max 0.861 | +d' 0.678, -d' 0.046, +t' 0.244, -t' 0.861, +z 0.666, -z 0.218
+      peak-to-peak d' 0.724, t' 1.105, z 0.883
+   seated rest u60 = [-0.32   0.368 -0.41 ] (d', t', z); active contacts under each rock (n, by obstacle, median S point): {"+d'": (5, {'wing': 4, 'catch': 1}, array([  5.8,   8.2, 219.3])), "-d'": (5, {'wing': 4, 'catch': 1}, array([  3.6,   3.6, 250.6])), "+t'": (6, {'wing': 6, 'catch': 0}, array([  2.7,  -5.9, 248.2])), "-t'": (6, {'wing': 4, 'catch': 2}, array([  6.6,   8.2, 218.8])), '+z': (6, {'wing': 5, 'catch': 1}, array([ 11.1,   4.3, 248.3])), '-z': (5, {'wing': 3, 'catch': 2}, array([  8.4,   1.8, 215.2]))}
+  same bands, rock 10 N
+   free play from nominal (lane 10/12 definition): max 0.637 | +d' 0.359, -d' 0.367, +t' 0.612, -t' 0.533, +z 0.256, -z 0.637
+      peak-to-peak d' 0.726, t' 1.145, z 0.893
+   PRELOADED, 10 N rock, travel from the seated rest:   max 0.781 | +d' 0.678, -d' 0.046, +t' 0.244, -t' 0.781, +z 0.643, -z 0.180
+      peak-to-peak d' 0.724, t' 1.024, z 0.823
+   seated rest u60 = [-0.32   0.368 -0.41 ] (d', t', z); active contacts under each rock (n, by obstacle, median S point): {"+d'": (5, {'wing': 4, 'catch': 1}, array([  5.8,   8.2, 219.3])), "-d'": (5, {'wing': 4, 'catch': 1}, array([  3.6,   3.6, 250.6])), "+t'": (6, {'wing': 6, 'catch': 0}, array([  2.7,  -5.9, 248.2])), "-t'": (5, {'wing': 4, 'catch': 1}, array([  5.8,   8.2, 219.3])), '+z': (6, {'wing': 5, 'catch': 1}, array([ 10.1,   2.9, 234.7])), '-z': (5, {'wing': 4, 'catch': 1}, array([ 4.100e+00, -2.000e-01,  2.188e+02]))}
+  same bands, rock 30 N
+   free play from nominal (lane 10/12 definition): max 0.637 | +d' 0.359, -d' 0.367, +t' 0.612, -t' 0.533, +z 0.256, -z 0.637
+      peak-to-peak d' 0.726, t' 1.145, z 0.893
+   PRELOADED, 30 N rock, travel from the seated rest:   max 0.901 | +d' 0.678, -d' 0.046, +t' 0.244, -t' 0.901, +z 0.666, -z 0.227
+      peak-to-peak d' 0.724, t' 1.145, z 0.893
+   seated rest u60 = [-0.32   0.368 -0.41 ] (d', t', z); active contacts under each rock (n, by obstacle, median S point): {"+d'": (5, {'wing': 4, 'catch': 1}, array([  5.8,   8.2, 219.3])), "-d'": (5, {'wing': 4, 'catch': 1}, array([  3.6,   3.6, 250.6])), "+t'": (6, {'wing': 6, 'catch': 0}, array([  2.7,  -5.9, 248.2])), "-t'": (6, {'wing': 5, 'catch': 1}, array([  6.8,   7.2, 248.8])), '+z': (6, {'wing': 5, 'catch': 1}, array([ 11.1,   4.3, 248.3])), '-z': (5, {'wing': 3, 'catch': 2}, array([  9.3,   1.8, 215.2]))}
+BANDS [(-11.0, -7.0), (5.0, 9.0)] at 0.15/side (2886 samples)
+   free play from nominal (lane 10/12 definition): max 0.637 | +d' 0.360, -d' 0.373, +t' 0.620, -t' 0.533, +z 0.256, -z 0.637
+      peak-to-peak d' 0.734, t' 1.153, z 0.893
+   PRELOADED, 20 N rock, travel from the seated rest:   max 0.862 | +d' 0.680, -d' 0.052, +t' 0.252, -t' 0.862, +z 0.666, -z 0.218
+      peak-to-peak d' 0.732, t' 1.113, z 0.883
+   seated rest u60 = [-0.32   0.368 -0.41 ] (d', t', z); active contacts under each rock (n, by obstacle, median S point): {"+d'": (5, {'wing': 4, 'catch': 1}, array([  5.8,   8.2, 219.3])), "-d'": (5, {'wing': 4, 'catch': 1}, array([  3.6,   3.6, 250.6])), "+t'": (6, {'wing': 6, 'catch': 0}, array([  2.7,  -5.9, 245.9])), "-t'": (6, {'wing': 4, 'catch': 2}, array([  5.6,   8.2, 218.8])), '+z': (6, {'wing': 5, 'catch': 1}, array([ 11.1,   4.3, 248.3])), '-z': (5, {'wing': 3, 'catch': 2}, array([  8.4,   1.8, 215.2]))}
+  same bands, rock 10 N
+   free play from nominal (lane 10/12 definition): max 0.637 | +d' 0.360, -d' 0.373, +t' 0.620, -t' 0.533, +z 0.256, -z 0.637
+      peak-to-peak d' 0.734, t' 1.153, z 0.893
+   PRELOADED, 10 N rock, travel from the seated rest:   max 0.781 | +d' 0.680, -d' 0.052, +t' 0.252, -t' 0.781, +z 0.643, -z 0.178
+      peak-to-peak d' 0.732, t' 1.033, z 0.821
+   seated rest u60 = [-0.32   0.368 -0.41 ] (d', t', z); active contacts under each rock (n, by obstacle, median S point): {"+d'": (5, {'wing': 4, 'catch': 1}, array([  5.8,   8.2, 219.3])), "-d'": (5, {'wing': 4, 'catch': 1}, array([  3.6,   3.6, 250.6])), "+t'": (6, {'wing': 6, 'catch': 0}, array([  2.7,  -5.9, 245.9])), "-t'": (5, {'wing': 4, 'catch': 1}, array([  5.8,   8.2, 219.3])), '+z': (6, {'wing': 5, 'catch': 1}, array([ 10.1,   2.9, 234.7])), '-z': (5, {'wing': 4, 'catch': 1}, array([ 4.100e+00, -2.000e-01,  2.188e+02]))}
+  same bands, rock 30 N
+   free play from nominal (lane 10/12 definition): max 0.637 | +d' 0.360, -d' 0.373, +t' 0.620, -t' 0.533, +z 0.256, -z 0.637
+      peak-to-peak d' 0.734, t' 1.153, z 0.893
+   PRELOADED, 30 N rock, travel from the seated rest:   max 0.901 | +d' 0.680, -d' 0.052, +t' 0.252, -t' 0.901, +z 0.666, -z 0.227
+      peak-to-peak d' 0.732, t' 1.153, z 0.893
+   seated rest u60 = [-0.32   0.368 -0.41 ] (d', t', z); active contacts under each rock (n, by obstacle, median S point): {"+d'": (5, {'wing': 4, 'catch': 1}, array([  5.8,   8.2, 219.3])), "-d'": (5, {'wing': 4, 'catch': 1}, array([  3.6,   3.6, 250.6])), "+t'": (6, {'wing': 6, 'catch': 0}, array([  2.7,  -5.9, 245.9])), "-t'": (6, {'wing': 5, 'catch': 1}, array([  6.8,   7.2, 248.8])), '+z': (6, {'wing': 5, 'catch': 1}, array([ 11.1,   4.3, 248.3])), '-z': (5, {'wing': 3, 'catch': 2}, array([  9.3,   1.8, 215.2]))}
+rock  0.5 N: +d' 0.507, -d' 0.000, +t' 0.148, -t' 0.503, +z 0.173, -z 0.095
+rock  1.0 N: +d' 0.562, -d' 0.000, +t' 0.148, -t' 0.503, +z 0.173, -z 0.095
+rock  2.0 N: +d' 0.562, -d' 0.046, +t' 0.148, -t' 0.503, +z 0.249, -z 0.128
+rock  3.0 N: +d' 0.562, -d' 0.046, +t' 0.244, -t' 0.781, +z 0.249, -z 0.141
+rock  5.0 N: +d' 0.678, -d' 0.046, +t' 0.244, -t' 0.781, +z 0.337, -z 0.141
+rock  8.0 N: +d' 0.678, -d' 0.046, +t' 0.244, -t' 0.781, +z 0.643, -z 0.179
+EXIT=0

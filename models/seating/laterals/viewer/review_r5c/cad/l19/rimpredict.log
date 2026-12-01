@@ -1,0 +1,12 @@
+L z 222: face model rms 0.157 (n 4184); tilt 9.1 deg; land s 6.85; face over the land at r6.9 0.16..2.37; loft slope 11..62 deg
+   steep face edge (rolled edge / other feature) nearest r 9.20 at 354 deg
+   OLD 45 deg cone rim (model): r 6.01..8.03, centre off 1.02   |   NEW loft rim: r 6.71..7.00, centre off 0.041
+L z 266: face model rms 0.049 (n 2595); tilt 8.9 deg; land s 6.72; face over the land at r6.9 0.04..2.20; loft slope 10..61 deg
+   steep face edge (rolled edge / other feature) nearest r 7.30 at 300 deg
+   OLD 45 deg cone rim (model): r 5.90..7.84, centre off 0.99   |   NEW loft rim: r 6.48..7.09, centre off 0.087
+R z 222: face model rms 0.157 (n 4180); tilt 9.1 deg; land s 6.85; face over the land at r6.9 0.17..2.37; loft slope 11..62 deg
+   steep face edge (rolled edge / other feature) nearest r 9.20 at 0 deg
+   OLD 45 deg cone rim (model): r 6.01..8.03, centre off 1.02   |   NEW loft rim: r 6.71..6.99, centre off 0.040
+R z 266: face model rms 0.050 (n 2664); tilt 8.9 deg; land s 6.72; face over the land at r6.9 0.05..2.20; loft slope 10..61 deg
+   steep face edge (rolled edge / other feature) nearest r 7.30 at 303 deg
+   OLD 45 deg cone rim (model): r 5.90..7.84, centre off 0.99   |   NEW loft rim: r 6.48..7.09, centre off 0.085

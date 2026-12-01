@@ -1,0 +1,186 @@
+{
+ "model": "xi contact model, plain push + bolt (Concept A, spec_a.py, variant D1T); ESTIMATE",
+ "mu_note": "the solver is frictionless; mu only enters the face-angle argument",
+ "res": {
+  "lateral +x (out)": {
+   "lean": {
+    "first_gives_N": 571,
+    "part": "arm (kit)",
+    "wing_dent_N": 959,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 1.68,
+    "bolt_load_N": 429,
+    "bolt_N": 2359,
+    "bolt_x_fuse": 6.78,
+    "plug_N": 1059,
+    "plug_x_fuse": 3.04,
+    "hot60_wing_dent_N": 320,
+    "hot60_bolt_x_fuse": 2.26
+   },
+   "corner": {
+    "first_gives_N": 349,
+    "part": "tenon fuse (kit)",
+    "wing_dent_N": 711,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 2.04,
+    "bolt_load_N": 580,
+    "bolt_N": 1747,
+    "bolt_x_fuse": 5.02,
+    "plug_N": 722,
+    "plug_x_fuse": 2.07,
+    "hot60_wing_dent_N": 237,
+    "hot60_bolt_x_fuse": 1.67
+   }
+  },
+  "inward -x": {
+   "lean": {
+    "first_gives_N": 571,
+    "part": "arm (kit)",
+    "wing_dent_N": 1351,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 2.37,
+    "bolt_load_N": 522,
+    "bolt_N": 1940,
+    "bolt_x_fuse": 5.58,
+    "plug_N": 1050,
+    "plug_x_fuse": 3.02,
+    "hot60_wing_dent_N": 450,
+    "hot60_bolt_x_fuse": 1.86
+   },
+   "corner": {
+    "first_gives_N": 349,
+    "part": "tenon fuse (kit)",
+    "wing_dent_N": 887,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 2.54,
+    "bolt_load_N": 808,
+    "bolt_N": 1254,
+    "bolt_x_fuse": 3.6,
+    "plug_N": 716,
+    "plug_x_fuse": 2.06,
+    "hot60_wing_dent_N": 296,
+    "hot60_bolt_x_fuse": 1.2
+   }
+  },
+  "forward -y (pull-out)": {
+   "lean": {
+    "first_gives_N": 569,
+    "part": "arm (kit)",
+    "wing_dent_N": 809,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 1.42,
+    "bolt_load_N": 574,
+    "bolt_N": 1764,
+    "bolt_x_fuse": 5.07,
+    "plug_N": 1079,
+    "plug_x_fuse": 3.1,
+    "hot60_wing_dent_N": 270,
+    "hot60_bolt_x_fuse": 1.69
+   },
+   "corner": {
+    "first_gives_N": 445,
+    "part": "tenon fuse (kit)",
+    "wing_dent_N": 638,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 1.43,
+    "bolt_load_N": 754,
+    "bolt_N": 1344,
+    "bolt_x_fuse": 3.86,
+    "plug_N": 956,
+    "plug_x_fuse": 2.75,
+    "hot60_wing_dent_N": 213,
+    "hot60_bolt_x_fuse": 1.29
+   }
+  },
+  "back +y (push)": {
+   "lean": {
+    "first_gives_N": 569,
+    "part": "arm (kit)",
+    "wing_dent_N": 1304,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 2.29,
+    "bolt_load_N": 435,
+    "bolt_N": 2326,
+    "bolt_x_fuse": 6.68,
+    "plug_N": 1107,
+    "plug_x_fuse": 3.18,
+    "hot60_wing_dent_N": 435,
+    "hot60_bolt_x_fuse": 2.23
+   },
+   "corner": {
+    "first_gives_N": 445,
+    "part": "tenon fuse (kit)",
+    "wing_dent_N": 914,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 2.05,
+    "bolt_load_N": 568,
+    "bolt_N": 1783,
+    "bolt_x_fuse": 5.12,
+    "plug_N": 994,
+    "plug_x_fuse": 2.86,
+    "hot60_wing_dent_N": 305,
+    "hot60_bolt_x_fuse": 1.71
+   }
+  },
+  "up +z": {
+   "lean": {
+    "first_gives_N": 721,
+    "part": "tenon fuse (kit)",
+    "wing_dent_N": 2581,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 3.58,
+    "bolt_load_N": 201,
+    "bolt_N": 5038,
+    "bolt_x_fuse": 14.48,
+    "plug_N": 1348,
+    "plug_x_fuse": 3.87,
+    "hot60_wing_dent_N": 860,
+    "hot60_bolt_x_fuse": 4.83
+   },
+   "corner": {
+    "first_gives_N": 381,
+    "part": "tenon fuse (kit)",
+    "wing_dent_N": 1395,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 3.66,
+    "bolt_load_N": 383,
+    "bolt_N": 2644,
+    "bolt_x_fuse": 7.6,
+    "plug_N": 1106,
+    "plug_x_fuse": 3.18,
+    "hot60_wing_dent_N": 465,
+    "hot60_bolt_x_fuse": 2.53
+   }
+  },
+  "down -z": {
+   "lean": {
+    "first_gives_N": 721,
+    "part": "tenon fuse (kit)",
+    "wing_dent_N": 2455,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 3.4,
+    "bolt_load_N": 192,
+    "bolt_N": 5267,
+    "bolt_x_fuse": 15.13,
+    "plug_N": 1437,
+    "plug_x_fuse": 4.13,
+    "hot60_wing_dent_N": 818,
+    "hot60_bolt_x_fuse": 5.04
+   },
+   "corner": {
+    "first_gives_N": 381,
+    "part": "tenon fuse (kit)",
+    "wing_dent_N": 1236,
+    "worst_wing_face": "bolt (pocket front face)",
+    "wing_x_first": 3.25,
+    "bolt_load_N": 364,
+    "bolt_N": 2780,
+    "bolt_x_fuse": 7.99,
+    "plug_N": 1190,
+    "plug_x_fuse": 3.42,
+    "hot60_wing_dent_N": 412,
+    "hot60_bolt_x_fuse": 2.66
+   }
+  }
+ }
+}

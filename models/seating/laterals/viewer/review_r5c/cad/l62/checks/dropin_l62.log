@@ -1,0 +1,23 @@
+(a) kit drop-in along +t' (button + bolt pressed 8.9 while out)
+   dt  70.0: rigid x wing    0.000  button+bolt x wing    0.000
+   dt  40.0: rigid x wing    0.000  button+bolt x wing    0.000
+   dt  20.0: rigid x wing    0.000  button+bolt x wing    0.000
+   dt  12.0: rigid x wing    0.000  button+bolt x wing    0.000
+   dt   8.0: rigid x wing    0.000  button+bolt x wing    0.000
+   dt   6.0: rigid x wing    0.001  button+bolt x wing    0.000
+   dt   4.0: rigid x wing    0.009  button+bolt x wing    0.000
+   dt   2.0: rigid x wing    0.017  button+bolt x wing    0.000
+   dt   1.0: rigid x wing    0.017  button+bolt x wing    0.000
+   dt   0.5: rigid x wing    0.016  button+bolt x wing    0.000
+   dt   0.0: rigid x wing    0.024  button+bolt x wing    0.000
+   => worst 0.024 mm3
+(b) ring onto the carrier along -d' (face normal)
+   +6.0: ring x carrier    1.879  ring x button    0.000
+   +4.0: ring x carrier    1.887  ring x button    0.000
+   +3.0: ring x carrier    1.891  ring x button    0.000
+   +2.0: ring x carrier    1.895  ring x button    0.000
+   +1.5: ring x carrier    1.897  ring x button    0.000
+   +1.0: ring x carrier    1.898  ring x button    0.000
+   +0.5: ring x carrier    1.268  ring x button    0.000
+   +0.0: ring x carrier    0.144  ring x button    0.000
+EXIT=0

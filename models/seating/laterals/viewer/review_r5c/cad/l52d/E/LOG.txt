@@ -1,0 +1,30 @@
+l52d E: child-side collar-front knife edge (2026-11-30). Local only (no Onshape / MCP). Self-fix under the lead's 'small fixes' rule.
+FOUND   stl_l51 left LO carrier, box t' -37.5..-34.5 z 277..307: 156.6 mm of edges with a break >= 20 deg (max 170 = a fold/fin),
+        d' -4.7..7.7 (mesh_confirm.log, colprobe.py). Control: same tool on the plain collar side t' -30..-27: 0 mm. evidence_B/ks3.log:
+        the 4 LOW-R clusters with normal spread 112-180 deg = 52.8 + 35.5 + 30.3 + 9.4 = 128 mm (the reported edge). zsect.png: the
+        horizontal cuts z 284-304 show the cusp at the child-front corner (fin to t' -37.2 at z 284-288, crease at z 292-304).
+CAUSE   fs52d_merged.fs:1838 COL_BLEND [[-37, 0.45], [-35, 0.8]] then the hold station -33 (1.0, :1839), lofted by colLoft :2803.
+        The section grows 0.45 -> 0.8 -> 1.0 over 4 mm of t' (z top 285 -> 316 -> 334), so the loft's iso-curves overshoot past -35
+        and fall back up to 1.7 mm in t' (loftemu.py, chord-length): a fold on the child side at d' -3.7..-6.5 z 290-320, t' -34.4..-36.1
+        (mesh: d' -2.7..-4.7 z 290-307 t' -35.2..-36). The collar rounds cannot round a fold, so it stays a knife. ESTIMATE: Parasolid's
+        loft parameterization is not known; centripetal / uniform emulations show no fold for the current values.
+FIX     patches/E_collar_child_edge.diff: one extra blend station [-34.0, 0.95]. 0.95 = what the l51 loft already has at -34 (mesh
+        section zmax 329.8 -> s 0.957), so the look holds. -37 / -35 stay (COL_START_T). |x|: the -34 station's parent side is
+        d' 25.4 < the hold's 26.5 and the skin plane trims it anyway. Nothing behind t' -33 changes (collar R1.5 elsewhere untouched).
+PROOF   loftemu_proof.log: current LO 36/96 curves folded (1.68 mm), HI 51/96 (1.36 mm, 1.36 ahead of its cap); fixed LO and HI 0/96
+        in all three parameterizations. Patch applies (patch + cmp), fs_modules verify BYTE-IDENTICAL round trip.
+OPEN    CAD lane: MCP test of colloft_bundle.fs (fs_modules compose colStations colLoft, 10.4 KB) with stub stations for LO and HI
+        (1 solid, no LOFT_INVALID), then the export: kit_sharp + ks3 on the box above must show 0 LOW-R; collar rounds without new gbgLowR.
+
+CHECK-TOOL FIXES (skill ~/.claude/skills/gobabygo-onshape-cad/scripts/checks; originals in the session scratchpad; logs in E/tools/)
+1 latch_checks.py D3b: compared every wing vertex at d' < 2, which includes the socket mouth / lip (an intended change), so l51
+  reported 0.676 mm. Now: the child face only (FS keepPt 'inner' box + vertex normal facing -d'). stl_l51 vs stl_l47: 0.0000 mm over
+  167 vertices. Control D3B_CTL=1 (old wing +0.10 d'): reads 0.1000 (red, as it must). 0 vertices -> COULD NOT LOOK.
+2 channel_skin.py: a ray starting inside solid (no channel at t' 9) was reported as 0.00 THROUGH. Now an inside-start ray (odd +d'
+  hit parity) is skipped and counted; t' 9 reads 'no channel'. Control CH_CTL=1 (2 mm hole through the floor at t' 3): t' 3 reads 0.00
+  THROUGH (red). Other rows unchanged (1.20 / 1.24 / 1.00: the 1.0 at t' -1..8 is the real item 9 finding, fixed by CH_SKIN 1.25).
+3 latch_checks.py s8 print audit: audited the button z-high face down; PRINT_GUIDE says front (-t') face down. Now: button +t' up
+  (BTN_UP overrides), bolt z up, tell d' face down, and the carrier upright (z up) added. Button: 1 unsupported patch (121 mm2, span
+  6.7, 3.1 above the bed: the floating front face = PRINT_GUIDE OPEN review #4) instead of 7 in the wrong orientation (BTN_UP=0,0,-1).
+  CTL8 shelf -> 2 unsupported (red). Carrier upright: 9 unsupported / > 11 (largest 208 mm2 at the plug floor arch) = the tree
+  supports PRINT_GUIDE already lists; reported, not a new finding.

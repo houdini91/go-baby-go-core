@@ -1,0 +1,33 @@
+[29s] pairs done: 30
+  L FM-20-r5c foam 20 mm                     x PD-r5c pad shell                            713.061 mm3  soft foam: contact / squeeze
+  R FM-20-r5c foam 20 mm (1)                 x PD-r5c pad shell (1)                        692.256 mm3  soft foam: contact / squeeze
+  L CV-r5c neoprene cover 3 mm               x PD-r5c pad shell                            145.238 mm3  deliberate: 3 mm neoprene modelled unsqueezed (it compresses)
+  R CV-r5c neoprene cover 3 mm (1)           x PD-r5c pad shell (1)                        145.232 mm3  deliberate: 3 mm neoprene modelled unsqueezed (it compresses)
+  L PD-r5c pad shell                         x RG-r5c clip ring                             27.741 mm3  deliberate: clip-ring barb snap (0.4)
+  R PD-r5c pad shell (1)                     x RG-r5c clip ring (1)                         27.741 mm3  deliberate: clip-ring barb snap (0.4)
+  L DP-D1-T0-r5c depth piece                 x PD-r5c pad shell                              9.509 mm3  deliberate: coincident contact face (tessellation film <= 0.1 thick)
+  R DP-D1-T0-r5c depth piece (1)             x PD-r5c pad shell (1)                          9.276 mm3  deliberate: coincident contact face (tessellation film <= 0.1 thick)
+  L CV-r5c neoprene cover 3 mm               x FM-20-r5c foam 20 mm                          7.693 mm3  deliberate: 3 mm neoprene modelled unsqueezed (it compresses)
+  R CV-r5c neoprene cover 3 mm (1)           x FM-20-r5c foam 20 mm (1)                      7.693 mm3  deliberate: 3 mm neoprene modelled unsqueezed (it compresses)
+  L BT-r5c button                            x SP-r5c spring Lee CI 012EG 13 M OD 5.54       1.761 mm3  deliberate: button spring end-coil grip in the button bore, depth 0.149 <= 0.2
+  R BT-r5c button (1)                        x SP-r5c spring Lee CI 012EG 13 M OD 5.54       1.761 mm3  deliberate: button spring end-coil grip in the button bore, depth 0.149 <= 0.2
+  L BT-r5c button                            x SP-r5c spring Lee CI 012EG 13 M OD 5.54       1.760 mm3  deliberate: button spring end-coil grip in the button bore, depth 0.149 <= 0.2
+  R BT-r5c button (1)                        x SP-r5c spring Lee CI 012EG 13 M OD 5.54       1.760 mm3  deliberate: button spring end-coil grip in the button bore, depth 0.149 <= 0.2
+  L BL-r5c bolt                              x SP-r5c spring Lee CI 012EG 13 M OD 5.54       1.736 mm3  deliberate: bolt spring end-coil grip in the bolt bore, depth 0.153 <= 0.2
+  R BL-r5c bolt (1)                          x SP-r5c spring Lee CI 012EG 13 M OD 5.54       1.736 mm3  deliberate: bolt spring end-coil grip in the bolt bore, depth 0.153 <= 0.2
+  L HW-M3x20K static pin M3x20 DIN 7991 z 26 x left_wing                                     1.120 mm3  deliberate: M3 static pin countersunk head on the wing spot-face (contact), depth 0.085 <= 0.2
+  L HW-M3x20K static pin M3x20 DIN 7991 z 22 x left_wing                                     1.095 mm3  deliberate: M3 static pin countersunk head on the wing spot-face (contact), depth 0.085 <= 0.2
+  L AR-L-L-LO-r5c carrier                    x left_wing                                     1.071 mm3  deliberate: carrier x wing contact band (bearing bands / seam, tessellation), depth 0.165 <= 0.2
+  R HW-M3x20K static pin M3x20 DIN 7991 z 22 x right_wing                                    1.014 mm3  deliberate: M3 static pin countersunk head on the wing spot-face (contact), depth 0.085 <= 0.2
+  R HW-M3x20K static pin M3x20 DIN 7991 z 26 x right_wing                                    1.009 mm3  deliberate: M3 static pin countersunk head on the wing spot-face (contact), depth 0.085 <= 0.2
+  R AR-R-L-LO-r5c carrier                    x right_wing                                    1.005 mm3  deliberate: carrier x wing contact band (bearing bands / seam, tessellation), depth 0.177 <= 0.2
+  L DP-D1-T0-r5c depth piece                 x RG-r5c clip ring                              0.645 mm3  deliberate: clip ring on the depth piece (contact film), depth 0.031 <= 0.2
+  R DP-D1-T0-r5c depth piece (1)             x RG-r5c clip ring (1)                          0.645 mm3  deliberate: clip ring on the depth piece (contact film), depth 0.031 <= 0.2
+  L AR-L-L-LO-r5c carrier                    x SP-r5c spring Lee CI 012EG 13 M OD 5.54       0.432 mm3  deliberate: spring end coil seated on its peg / in its pocket
+  R AR-R-L-LO-r5c carrier                    x SP-r5c spring Lee CI 012EG 13 M OD 5.54       0.432 mm3  deliberate: spring end coil seated on its peg / in its pocket
+  L AR-L-L-LO-r5c carrier                    x HW-M3N nut M3 z 266                           0.264 mm3  deliberate: M3 nut crush ribs (press fit, 2 x r 0.3 ribs 0.15 into the AF 5.5 pocket), depth 0.001 <= 0.2
+  R AR-R-L-LO-r5c carrier                    x HW-M3N nut M3 z 266 (1)                       0.264 mm3  deliberate: M3 nut crush ribs (press fit, 2 x r 0.3 ribs 0.15 into the AF 5.5 pocket), depth 0.001 <= 0.2
+  L AR-L-L-LO-r5c carrier                    x HW-M3N nut M3 z 222                           0.262 mm3  deliberate: M3 nut crush ribs (press fit, 2 x r 0.3 ribs 0.15 into the AF 5.5 pocket), depth 0.001 <= 0.2
+  R AR-R-L-LO-r5c carrier                    x HW-M3N nut M3 z 222 (1)                       0.262 mm3  deliberate: M3 nut crush ribs (press fit, 2 x r 0.3 ribs 0.15 into the AF 5.5 pocket), depth 0.001 <= 0.2
+unexplained pairs: 0 -> PASS
+{'part': 'CF2-r5c carbon pin Ø2 x 22', 'exposed_pct': np.float64(0.0), 'n': 600}

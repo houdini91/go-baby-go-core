@@ -1,0 +1,11 @@
+GP 2.82: bulge peak 16.32; plateau t' (-3.2, 10.3) z (229.25, 258.75); fades t' 10.0/12.0, z 12.0; max fade slope 27.9 deg
+   wing watertight before False, after stretch False; vertices moved 29536
+   D3b (child side d' < 0): max vertex displacement 0.0000 mm (0 = untouched)
+   skin tip (+d')                  2.71 at (-2.2, 237.2)  PASS (>= 2.5)
+   skin top (+z)                   3.87 at (28.2, -2.2)  PASS (>= 2.5)
+   skin bottom (-z)                4.58 at (28.2, -2.2)  PASS (>= 2.5)
+   skin front (-t')                6.43 at (28.2, 237.2)  PASS (>= 2.5)
+   skin rear (+t')                 9.91 at (28.2, 257.7)  PASS (>= 2.5)
+   skin closest, any direction     2.52 at (28.2, -2.2, 257.7)  PASS (>= 2.5)
+   grown region world x: before 161.48, after 161.49 (<= 165 PASS); button crown 164.45-164.50 stays the kit's outermost point -> thumb room to the car's side wall = x_wall - 164.5 (unchanged; the growth stays 3.01 inboard of the crown)
+EXIT=0

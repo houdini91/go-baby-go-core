@@ -1,0 +1,4 @@
+mesh/
+tmp/
+*.stl
+__pycache__/

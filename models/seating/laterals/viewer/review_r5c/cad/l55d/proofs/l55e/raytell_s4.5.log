@@ -1,0 +1,17 @@
+strip visible face tris 32 z 229.27 230.13
+latched rows pitch | yaw -30 0 14 30 45 (fraction of strip-face points seen)
+  [0, np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  [5, np.float64(0.007), np.float64(0.02), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  [10, np.float64(0.0), np.float64(0.0), np.float64(0.007), np.float64(0.0), np.float64(0.0)]
+  [20, np.float64(0.0), np.float64(0.02), np.float64(0.013), np.float64(0.0), np.float64(0.0)]
+  [35, np.float64(0.0), np.float64(0.013), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  [50, np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  [70, np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+unlatched rows pitch | yaw -30 0 14 30 45 (fraction of strip-face points seen)
+  [0, np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  [5, np.float64(0.007), np.float64(0.02), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  [10, np.float64(0.013), np.float64(0.027), np.float64(0.027), np.float64(0.0), np.float64(0.053)]
+  [20, np.float64(0.067), np.float64(0.12), np.float64(0.147), np.float64(0.187), np.float64(0.293)]
+  [35, np.float64(0.16), np.float64(0.273), np.float64(0.32), np.float64(0.387), np.float64(0.413)]
+  [50, np.float64(0.233), np.float64(0.407), np.float64(0.44), np.float64(0.46), np.float64(0.5)]
+  [70, np.float64(0.213), np.float64(0.407), np.float64(0.5), np.float64(0.547), np.float64(0.567)]

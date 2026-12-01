@@ -1,0 +1,11 @@
+#!/bin/bash
+# lane 12: the local check battery on one export. usage: bash l12/checks.sh <stl dir> <tag>   (writes l12/<check>_<tag>.log)
+D=$(readlink -f "$1"); T=$2; V=${GBG_VENV:-$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)/.venv}/bin/python
+cd "$(dirname "$0")/.."
+run() { local n=$1; shift; { "$@" > l12/${n}_$T.log 2>&1; echo "EXIT=$?" >> l12/${n}_$T.log; }; echo "== $n"; tail -12 l12/${n}_$T.log; }
+run carwing $V l12/carwing_depth.py "$D"
+run lipgap2 $V l12/lipgap2.py "$D"
+(cd l10 && { $V -c "import sys; sys.path.insert(0,'../l9'); import sframe; sframe.STL='$D'; exec(open('parentface.py').read().replace('from sframe import *','from sframe import *; STL=\"$D\"'))" > ../l12/parentface_$T.log 2>&1; echo "EXIT=$?" >> ../l12/parentface_$T.log; }); echo "== parentface"; tail -6 l12/parentface_$T.log
+run captive $V l11/captive_check.py "$D"
+run insert $V l11/insert_check.py "$D"
+run wallskin $V l11/wall_skin.py "$D"

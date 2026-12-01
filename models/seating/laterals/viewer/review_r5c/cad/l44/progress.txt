@@ -1,0 +1,22 @@
+lane 44 start 2026-11-27 base 9295780 PS1 mv 9a607e8a FS1=fs37d MCP remaining 1610 (budget 60); task: D-sp-019 option B (iii + rear-corner rise) proof then build
+- stub44.fs = stub43 + skinCutterRise (whole finished skin raised delta*smoothstep(t' -24 -> -19.5) along +d', ONE extrusion along the crease line, spline through the rise zone) + case 1xx = lane 41 (iii) loft, union-first, xt/pt trims carved out of the zone (t' >= -24.5, d' >= 15). Sent as a stripped copy (cases 0/1/3/4 code removed).
+- MCP call 1 (case 116, delta 1.6, notices []): FAIL. 1 solid. Sharp left in the rear zone 7: rear face x raised top along all z (d 21 t -19.4 z 213/242.6/282.2 a 100-106; strip top d' 20.8-20.9 = 1.3-1.4 over the plug face, R1.5 set-back at ~102 deg = 1.85), (16.1 -24.8 300.6 a 63.6) + (19.1 -22.1 207 a 85.9) (= lane 41's loft-top x skin corner edges), (20.1 -20.6 299.1), (20.8 -20 210.1). Step: 0 at t' <= -24, +0.18 (-23) .. +0.70 (-20). Next: 2.5.
+- MCP call 2 (case 125, delta 2.5, notices [], slimmer stub = call-1 code minus unused cases): FAIL. Sharp 12: rear face x top all along z still (21.9 -19.4 241 L58 a94; 21.8 -19.4 285 a99.5; 21.8 -19.9 211 a83) though the strip is now 2.3-2.4 (> the 1.6 set-back) -> the chain fails at its ends: the top/bottom corner edges (19.4 -21.7 302.8 a94.8) (19.7 -22 207.4 a86.6) (lane 41's 4). Also x-plane x loft (9.9 -33.4 213.7 a56) (13.1 -28.8 277.8 a53) + stub nose. Step 0 at t' <= -24, max +1.33 at -19.7.
+  Reading: per-edge fillets ending at a 3-edge vertex; next = same rise, rounding ORDER change: rear-zone edges batched first (vertex blends), then the ladder.
+- MCP call 3 (case 125, delta 2.5, rounding order changed: rear zone batched FIRST [2.0,1.5], then per z half, then the ladder; notices []): FAIL, same 12 sharp.
+  Rear zone before rounding 5 edges: (21.9 -19.5 211.8 L0.7 a68) (21.8 -19.3 286.6 L22.6 a107) (21.9 -19.4 243.8 L63.5 a102.5) (20.2 -21.2 302 L9.3 a94.5) (20.2 -21.6 207.9 L9.5 a87.3).
+  Batch of 5 -> R0; top half 2 -> R0; bottom half 3 -> R0. Even the long mid-z rear strip edge (strip 2.3 wide > 1.6 set-back) does not take R1.5 together with its corners.
+- MCP call 4 = NEGATIVE CONTROL (case 100, delta 0, identical code to call 3): RED as expected. Rear zone before 8; batch/halves R0; sharp 14 incl. the
+  lane 41 rear-corner set (16.1 -24.8 300.6 a63.6) (18.5 -22 206.7 a81) (19.4 -19.5 210.3 a99.6) (18.8 -20.8 300 a97.7) (19.3 -19.9 209 a87) (19.3 -19.4 294.7 a104) (19.4 -19.4 214.4 a101).
+  Step -0.03..-0.85 (flush) at t' -22..-19.7, 0 in front. Common to control and rise: x-plane x loft (9.9 -33.4 213.7 a56) (12.3 -29.8 275.7 a53) + stub nose (no arm) -> instrument-path edges, not the rise.
+- API after call 4: 1574 (36 used).
+- MCP call 5 (case 130, delta 3.0, code identical to calls 3/4): FAIL. Rear zone before 5 (rear strip now 2.8 wide: top d' 22.3-22.4 at the rear plane);
+  batch 5 / halves -> R0; sharp 12: rear face x top (22.3 -19.5 229.3 L32 a83) (22.3 -19.5 272.6 L55 a95) (22.2 -19.9 211.9 a84) + corner edges
+  (19.6 -21.7 302.7 a95) (19.9 -22 207.5 a87) + the common x-plane x loft / stub-nose set. Step 0 at t' <= -24, max +1.66 at -19.7.
+=> VERDICT: option B (rise) does NOT give R1.5 at 1.6 / 2.5 / 3.0. The rise widens the rear strip past the R1.5 set-back (1.4 -> 2.3 -> 2.8)
+   but the corner edges where the loft's top/bottom roll meets the raised skin in front of the rear plane (d' 19.4-20.5, t' -21.1..-22, z ~207 / ~302,
+   a 87-95, L 7-10) still fail every R and take the rear-strip chain with them. The fix is not the rise height: it is the roll x skin x rear corner.
+   STOP per brief (no build, no push, no export, no browser). Control red. Time box: ~45 min (over the 30 by ~15: extra call 5 to close 3 mm).
+- stub44.fs = the call-1 text (cutter + case 1xx). Calls 2-5 = the same skinCutterRise + loft + trims, stub feature slimmed (no cases 0/1/3/4, plug without tear)
+  and, from call 3, sharpIn/sharpList helpers + 'rear zone batched first [2.0,1.5], then per z half, then the ladder + 2 re-passes'.
+- API end: 1565 (45 used).

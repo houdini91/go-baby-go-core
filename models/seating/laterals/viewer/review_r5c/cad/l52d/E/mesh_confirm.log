@@ -1,0 +1,10 @@
+# target box t' -37.5..-34.5 z 277..307 (left LO carrier, stl_l51)
+part GBG-SP-AR-L-L-LO-r5c carrier.stl
+flagged 353 edges, 571.0 mm; sharp(>=20) 156.6 mm; reachable 182.2 mm
+d' -4.7..7.7  t' -37.3..-35.2  z 277.4..307.0  max break 170.3
+# control A (clean region): t' -30..-27 z 277..307
+part GBG-SP-AR-L-L-LO-r5c carrier.stl
+flagged 0 edges, 0.0 mm; sharp(>=20) 0.0 mm; reachable 0.0 mm
+# control B (blind check): rmin 3 on the clean region must flag MORE
+part GBG-SP-AR-L-L-LO-r5c carrier.stl
+flagged 0 edges, 0.0 mm; sharp(>=20) 0.0 mm; reachable 0.0 mm

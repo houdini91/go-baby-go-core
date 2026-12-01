@@ -60,6 +60,25 @@ Standard seat belts rarely meet the needs of children with disabilities. Our app
 * Wide, adjustable belts with printed mounts and tri-glide adjusters
 * Low-profile mounts for use with adaptive bike seats and close-fitting car frames
 * 🚧 **Pommel / medial knee support (v0.7, pre-first-print, work in progress):** see [models/seating/pommel](models/seating/pommel/)
+* 🚧 **Side pads / lateral trunk supports (r5c, final design, pre-first-print):** see [models/seating/laterals](models/seating/laterals/)
+
+##### Side pads (lateral trunk supports), r5c
+
+Two printed pads that hold the child's trunk from the side. Each pad pushes straight into a socket in a reprinted chair wing and
+latches by itself; a domed button in a flush trim ring releases it, and an orange tell shows when it is not latched. Four carriers
+per side and two pad positions give six heights; carbon tenon pins are the designed weak point. **Final design, merged into the
+Onshape Main (version "V17 side pads r5c"); pre-first-print: nothing has been printed or load-tested yet.**
+
+| On the chair | Latched button | Kit out: plug and socket |
+| --- | --- | --- |
+| ![Side pads on the chair](assets/sidepads_r5c_on_chair_onshape.png) | ![Latched button](assets/sidepads_r5c_button_latched_onshape.png) | ![Kit out of the socket](assets/sidepads_r5c_kit_out_mouth_onshape.png) |
+
+📄 [Build pack (PDF)](models/seating/laterals/release/GbG_SidePads_r5c_BuildPack.pdf) ·
+[Print guide](models/seating/laterals/PRINT_GUIDE.md) ·
+[Design README](models/seating/laterals/README.md) ·
+[Padding guide](docs/sidepads/padding_user_guide.html) ·
+[Shopping list](docs/sidepads/shopping_list.md) ·
+[Onshape document (GbG_chair_forth)](https://cad.onshape.com/documents/3dffc9f60676d33d64824a88)
 
 ![Seat with head mount](assets/head_mount.jpg)
 

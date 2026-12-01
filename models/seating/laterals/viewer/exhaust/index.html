@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side pad mount X: closed exhaust socket</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#121416);--panel:light-dark(#ffffff,#1b1e21);--ink:light-dark(#17191c,#e8eaec);--mute:light-dark(#5d646c,#9aa3ab);--line:light-dark(#dcdfe2,#2c3136);--acc:#ff6a2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1400px;margin:0 auto;padding:22px max(3vw,14px) 60px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px}h2{font-size:23px;margin:0 0 6px}
+p{max-width:92ch;margin:0 0 10px}.mu{color:var(--mute)}
+section{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.v{position:relative;height:min(68vh,640px);min-height:380px;background:light-dark(#eceeef,#0c0e10);border-radius:10px;overflow:hidden;touch-action:none}
+.v canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;align-items:center}
+button.b{font:inherit;font-size:14px;min-height:36px;padding:4px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer}
+button.b:hover{border-color:var(--mute)}button.b.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{accent-color:var(--acc);height:28px;width:260px}
+.st{font-size:14px;min-height:2.6em;margin:6px 0 0}
+.lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.l{position:absolute;transform:translate(-50%,-130%);font-size:13px;padding:2px 7px;border-radius:6px;white-space:nowrap;background:light-dark(rgba(255,255,255,.92),rgba(20,22,25,.88));border:1px solid var(--line)}.l.big{font-weight:600}.l.mu{color:var(--mute)}
+.stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.stills figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}.stills img{width:100%;display:block}.stills figcaption{font-size:13px;padding:5px 8px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+.good{color:light-dark(#0b7a44,#4fd18b)}.bad{color:light-dark(#b42318,#ff7b70)}.warn{color:light-dark(#9a5b00,#ffb454)}
+.box{background:light-dark(#eef4ff,#14203a);padding:10px 14px;border-radius:8px;max-width:92ch}.rec{background:light-dark(#e9f7ef,#12301f);padding:10px 14px;border-radius:8px}
+@media(max-width:900px){.stills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair .v{height:min(62vh,560px)}.pt{font-weight:600;margin:0 0 4px}
+details.old{border-top:1px solid var(--line);margin-top:28px;padding-top:12px}details.old>summary{cursor:pointer;font-size:20px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel)}.card svg{width:100%;height:auto;display:block}.card h3{font-size:16px;margin:4px 0}
+td.num{white-space:nowrap}.small{font-size:13px}
+@media(max-width:900px){.pair,.cards{grid-template-columns:1fr}}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body><main>
+<h1>Side pad mount X: the closed exhaust socket</h1>
+<p class="box"><b>Agreed direction.</b> The wing stays whole. A stadium exhaust mouth sits on the leading edge, inside a closed ring. The arm pushes in from the front, rotates 15° into place (cam-guided, one motion) and clicks; a push button releases it. The kit is the real Onshape arm, carrier, depth piece and pad, unchanged outside. Only the socket end and the inside are new.</p>
+<section id="xisec">
+  <h2>1 · The design: real geometry, kit on and off, the inside</h2>
+  <div class="v" id="xi-v" style="height:min(74vh,680px)"><div class="load">Loading…</div></div>
+  <div class="row" id="xi-c1"></div><div class="row" id="xi-c2"></div>
+  <div class="row" id="xi-c3"><input type="range" id="xi-u" min="0" max="2" step="0.005" value="0.999" aria-label="connect (0 to 1) and release (1 to 2)"></div>
+  <p class="st" id="xi-t"></p>
+  <p class="mu small">Parts: green, the catch; grey, the steel springs and the rod; orange, the button and the tell ring. Section caps: red, the wing; blue, the kit. Labels appear in a section or with the wing see-through. The slider runs 0 → 1 to connect and 1 → 2 to release.</p>
+  <div class="stills" id="xi-stills"><figure><img src="shots/xi_on_34.png" alt="Kit on, 3/4: r5b button on the collar, two pin caps" loading="lazy"><figcaption>Kit on, 3/4: r5b button on the collar, two pin caps</figcaption></figure><figure><img src="shots/xi_button_pins_closeup.png" alt="Button + the two static-pin caps (parent side)" loading="lazy"><figcaption>Button + the two static-pin caps (parent side)</figcaption></figure><figure><img src="shots/xi_off_34.png" alt="Kit off, 3/4: faired bulge, two flush pin caps" loading="lazy"><figcaption>Kit off, 3/4: faired bulge, two flush pin caps</figcaption></figure><figure><img src="shots/xi_tongue_edges.png" alt="The 17 × 90 tongue (wing hidden): rounded edges" loading="lazy"><figcaption>The 17 × 90 tongue (wing hidden): rounded edges</figcaption></figure><figure><img src="shots/xi_section_hook.png" alt="Section: catch, springs ×3, rod, pins + nuts" loading="lazy"><figcaption>Section: catch, springs ×3, rod, pins + nuts</figcaption></figure><figure><img src="shots/xi_exploded.png" alt="Exploded: spring ×3 (one type), pins ×2, nuts ×2, caps ×2" loading="lazy"><figcaption>Exploded: spring ×3 (one type), pins ×2, nuts ×2, caps ×2</figcaption></figure></div>
+</section>
+<section><h2>2 · How it works</h2>
+  <table><tbody>
+    <tr><td>Connect (one motion)</td><td>Hold the arm tilted 15° nose-up and push the plug into the mouth: the throat centres it. For the last 12 mm, the two cam bosses in the socket walls run in the plug's cam grooves, so the push turns the plug 15° nose-down about a pitch axis at the mouth's top. The beak behind the plug's top rises behind the internal <b>ledge</b>, the tapered rear seats on the <b>guide wedges</b>, and the two return springs load. <b>Click:</b> the steel-spring catch drops 3 mm into its notch (sharp drop-off, hard stop), and the button rises flush: the orange tell sleeve hides.</td></tr>
+    <tr><td>What carries what</td><td>Pull-out: the beak on the ledge (plastic, along the layers). Lean and yaw: the socket walls and the collar on the closed ring. Weight: the seat (gravity pulls it towards locked). The cam bosses only guide. The catch only blocks the rotate-back.</td></tr>
+    <tr><td>Release</td><td>Press the r5b button on the collar (parent side, in front of the leading edge) with the thumb, pinching against the collar's child-side face. Its stem's 45° cam pushes the Ø4 rod back, and the rod's 45° tip lifts the catch. The two preloaded steel return springs turn the arm back 15° along the grooves and nudges it out 3 mm, so it's free; then pull. It only nudges: the arm does not drop. Under a child's lean, the friction on the catch is far larger than the spring force, so it won't release.</td></tr>
+    <tr><td>Why pitch</td><td>The plug's two large faces are the socket walls, and pitch is the only rotation the walls allow. Yaw would drive the plug into them, and a round plug (which could spin) would be far weaker.</td></tr>
+  </tbody></table></section>
+<section><h2>3 · Inside: concepts considered</h2><p class="small mu">Scored 1 (poor) to 5 (best). D is the design shown on this page.</p>
+  <table><thead><tr><th>Concept</th><th>Tongue</th><th>Guide</th><th>Twist</th><th>Click</th><th>Strength</th><th>Click feel / sound</th><th>Guidance (blind, one hand)</th><th>Printability</th><th>Wear / creep, 200+ cycles</th><th>Parts</th><th>Total</th></tr></thead><tbody>
+    <tr><td>A · first X (plain blade)</td><td>flat blade 13</td><td>swept walls only</td><td>pitch hook + ledge</td><td>steel catch</td><td>4</td><td>3</td><td>3</td><td>4</td><td>4</td><td>5</td><td>23</td></tr>
+    <tr><td>B · I-section on rails</td><td>I-section (two flanges + web), slides on long wall rails</td><td>full-length rails</td><td>hook + ledge</td><td>cantilever snap + steel back-up spring</td><td>4</td><td>4</td><td>4</td><td class="bad">2 (long rails overhang; tight)</td><td>3 (printed snap creeps)</td><td>4</td><td>21</td></tr>
+    <tr><td>C · dovetail key + helical channel</td><td>dovetail-keyed blade</td><td>helical channel</td><td>helix (yaw)</td><td>catch + detent</td><td class="bad">2 (yaw is blocked by the walls; needs a round core)</td><td>4</td><td>3</td><td>2</td><td>3</td><td>3</td><td>17</td></tr>
+    <tr><td class="good"><b>D · cam-groove blade (chosen)</b></td><td>17 × 90 blade, ribbed by its two cam grooves</td><td>Ø6 boss on each wall in a cam groove</td><td>pitch: the last 12 mm of push turns it 15°; hook + ledge</td><td>sliding steel-spring catch, sharp drop, hard stop</td><td class="good">5</td><td class="good">5</td><td class="good">5</td><td>4</td><td class="good">5 (steel springs, wide plastic faces)</td><td>4</td><td class="good"><b>28</b></td></tr>
+  </tbody></table>
+  <p class="small"><b>Why D:</b> the cam grooves turn "push" into "push + rotate", so the motion finds itself blind, with one hand. The two Ø6 bosses steer it and stiffen the plug's faces like ribs. The pull-out stays on the big beak hook behind the ledge, in plastic. The steel catch only stops the rotate-back, so it clicks crisply without being a structural part. The springs are steel, so nothing printed creeps. Internal support: the closed ring plus the bulge (now up to 7.5 mm per side) give the walls measured below, printed solid around the socket. I preferred that to webs, which would cost wall thickness.</p>
+
+  </section>
+<section><h2>4 · Features, dimensions and clearances</h2>
+  <table><thead><tr><th>Feature</th><th>Where / size</th><th>Clearance or travel</th></tr></thead><tbody>
+    <tr><td>Mouth + throat</td><td>stadium on the leading edge, rolled lip R ≈ 3; throat ≈ 7 mm</td><td>sweeps the 15° tilt; collar to lip 0.25</td></tr>
+    <tr><td>Plug (tongue)</td><td>17 × 90 stadium blade (fine-tuned up from 15 × 80), d′ −1.5..15.5, z 210–300, mouth to t′ 10 (24.3 deep); rear tapered (guide wedges); every edge rounded: rear R ≈ 3, groove edges R ≈ 1, beak R3 with a ≈ 2 mm root fillet</td><td>0.3 per side in the swept pocket</td></tr>
+    <tr><td>Cam bosses + grooves</td><td>Ø6 boss 2.5 proud on each socket wall at t′ 6, z 255 (4 mm deeper than before, out of sight from the mouth); a cam groove in each plug face (the boss's path, flared entry at the rear)</td><td>0.25 running clearance in the groove</td></tr>
+    <tr><td>Beak hook + ledge</td><td>beak 13 wide behind the plug top (t′ 9.2–15.6, z 292–306), R3, ≈ 2 mm root fillet; the ledge is the wing above the plug's top, in front of the beak</td><td>0.3; pull-out face square to the motion</td></tr>
+    <tr><td>Catch + notch</td><td>steel-spring sliding catch, 11 × 6 × 7.5, drops 3.0 below the plug floor into a notch in the pocket floor</td><td>0.2 per side in its pocket; 3.0 interference; sharp 90° drop-off, hard stop at the notch floor</td></tr>
+    <tr><td>Rod</td><td>Ø4 along t′ in the plug floor (z 212.5), from the button under the collar to the catch; 45° tip under the catch's 45° ramp</td><td>Ø4.4 channel; 3 mm travel</td></tr>
+    <tr><td>Button + tell</td><td>the <b>agreed r5b button</b>: 12 × 24 stadium, square push, thumb scoop, 0.8 convex crown, with the r5b split orange tell sleeve (shows only when not latched). It sits on a pod on the collar's parent side, <b>in front of the leading edge</b> (centre t′ −27.5, z 244), where the thumb lands as the hand holds the arm; the collar's child-side face opposite is the pinch reaction. Its crown is at d′ 14, kept inboard so the kit stays inside the arm-rest line this far forward. A stem plate runs down to the rod's 45° cam</td><td>4.0 travel (r5b), 0.3 bore, 12.6 × 24.6 opening, sleeve under a 1.6 lip</td></tr>
+    <tr><td>Springs (one type)</td><td><b>one steel compression spring everywhere</b>: OD 6, wire 0.6, 8 coils (6 active), free length 16, rate ≈ 1.18 N/mm, solid 4.8. <b>1×</b> on the catch (vertical, above it); <b>2×</b> for the return (along t′, stacked at z 240 and 254 at the plug's rear), each in its own Ø6.5 pocket</td><td>catch: 14.5 installed (1.8 N) → 11.5 lifted (5.3 N); return: 12.2 seated, 4.5 N each, 9.0 N total</td></tr>
+    <tr><td>Static pins ×2 (optional)</td><td>two <b>M5 × 20 DIN 7991 countersunk</b> screws, flush, from the <b>parent side only</b>, on one vertical line at t′ −9, at z 222 and 266 (22 mm below and above the button's centre height). Each passes a 90° countersink (Ø10.4) and a Ø5.5 hole in the wing's outer wall (≥ 6 mm there) into the plug, into a real M5 nut captive in a hex pocket inside the plug (slid in from the plug's inner face, inside the socket). The tip ends inside the nut; nothing protrudes. Unused: two matching flush cone caps. Nothing on the child side</td><td>Ø5.5 clearance: they only lock (rotate-back and pull-out); the hook, ledge and walls carry the load</td></tr>
+  </tbody></table>
+  <p class="small">Measured on the model: thinnest wall WALLS mm; socket to strap slit S1 XS1 mm (≥ 6 required); kit x max XKX mm (≤ 165). Slit S1 and the hole column are untouched, and the z 186 hole is untouched: the bulge starts above z 188.25 (<code>check_features.py</code>: pass). <b>Approximate:</b> the springs are drawn at their installed length (scaled in the animation); the button and rod cams are drawn as simple 45° faces. <b>Why the pins aren't on the button's own line:</b> the button sits on the collar in front of the leading edge (t′ −27.5), where only the kit exists; the pins must pass through the wing's outer wall and the plug, and that wall is ≥ 6 mm thick only from t′ ≈ −10 back (it is the rolled lip ahead of that, ≈ 3–4 mm). So the pins sit on their own vertical line at t′ −9, symmetric above and below the button's height; button and pins read as one group on the parent side.</p>
+
+
+  <h3>Bill of materials (one side)</h3>
+  <table><thead><tr><th>Part</th><th>Qty</th><th>Source</th></tr></thead><tbody>
+    <tr><td>Wing tip with the closed socket (mouth, pocket, ledge, cam bosses, catch notch, pin countersinks)</td><td>1</td><td>printed (the wing)</td></tr>
+    <tr><td>Arm + carrier with the plug and collar (real r5cad arm; socket end new)</td><td>1</td><td>printed</td></tr>
+    <tr><td>Depth piece, pad, ring, cover, foam (r5b, unchanged)</td><td>1 set</td><td>printed / foam</td></tr>
+    <tr><td>Button (r5b) + split orange tell sleeve (r5b)</td><td>1 + 1</td><td>printed</td></tr>
+    <tr><td>Catch (sliding block)</td><td>1</td><td>printed</td></tr>
+    <tr><td>Rod Ø4 × 32</td><td>1</td><td>steel or carbon rod (rod cutting gauge)</td></tr>
+    <tr><td><b>Spring, steel, OD 6 × 0.6 wire × 16 free, 8 coils</b></td><td><b>3</b> (1 catch + 2 return)</td><td>one type, bought</td></tr>
+    <tr><td>Static pins (optional): M5 × 20 DIN 7991 + M5 nut</td><td>2 + 2</td><td>home stock (length to confirm in CAD)</td></tr>
+    <tr><td>Flush pin caps (when the pins are not used)</td><td>2</td><td>printed</td></tr>
+    <tr><td>Tenon pins Ø2 × 29 carbon (the fuse, r5b; r5c: Ø2 × 22)</td><td>4</td><td>carbon rod</td></tr>
+  </tbody></table>
+  </section>
+<section><h2>5 · Strength</h2>
+  <p class="box"><b>Insertion check (insertion_check.py): FAIL.</b> Every part sits clear of the wing when seated (overlaps ≤ 0.5 mm³, mesh noise). Along the connect path, though, the plug's beak hits the wing above the mouth (≈ 400 mm³), because the socket was carved for the seated pose only. The CAD build replaces the beak with two side teeth and a cam ending in a pure rotation (<code>review_r5c</code>), so this mock is not being fixed.</p>
+  
+  <p class="box"><b>Superseded:</b> the pull-out hook (beak + ledge) and its margins on this page are superseded by the CAD build: two side teeth on the socket walls plus a cam that ends in a pure rotation (see <code>review_r5c</code>). Don't use the hook / ledge numbers below.</p>
+  
+  <table><thead><tr><th>X (300 N; ESTIMATES)</th><th>Lean (pad centre)</th><th>Corner knock (pad corner)</th></tr></thead><tbody>
+    <tr><td><b>First gives</b></td><td class="num"><b>570 N, arm 22 × 31 (kit)</b></td><td class="num"><b>348 N, tenon fuse (kit, by design)</b></td></tr>
+    <tr><td>Wing starts to dent</td><td class="num good">774 N (at the catch notch)</td><td class="num good">584 N</td></tr>
+    <tr><td>Beak hook on the ledge: load at 300 N → gives at</td><td class="num">190 N → 1783 N</td><td class="num">292 N → 1161 N</td></tr>
+    <tr><td>Ledge shear-out (wing) gives at</td><td class="num">4576 N</td><td class="num">2979 N</td></tr>
+    <tr><td>Catch (rotate-back only): load → gives at</td><td class="num">267 N → 927 N</td><td class="num">347 N → 713 N</td></tr>
+    <tr><td>Cam bosses (guides): load → gives at</td><td class="num">28 N → &gt; 5000 N</td><td class="num">42 N → &gt; 5000 N</td></tr>
+    <tr><td><b>Tongue (plug at the throat) gives at</b></td><td class="num good">1368 N (2.4 × the arm)</td><td class="num good">930 N (2.7 × the fuse)</td></tr>
+    <tr><td>Press / insert force</td><td colspan="2">Press ≈ 11 N: the catch spring at 5.3 N (lifted) through two 45° cams (μ 0.15, × 1.83) ≈ 9.7 N, + ≈ 1.4 N of catch friction from the return torque. Insert ≈ 14–18 N: the two return springs (9 N at the seat), the catch's entry ramp (≈ 3 N) and cam friction. Targets: press 8–12 N, insert ≤ 25 N.</td></tr>
+    <tr><td>Return (2 springs)</td><td colspan="2">9.0 N at levers of 64 and 50 mm about the pitch axis = <b>0.51 N·m</b>, against the kit's weight moment of ≈ 0.007 N·m (≈ 92 g at 60 % infill, its centre ≈ 8 mm in front of the axis): about 70× margin, so it always turns back and nudges out 3 mm.</td></tr>
+    <tr><td>Static pins ×2 (only when fitted; lock-only)</td><td colspan="2">With 0.25 clearance the hook, ledge and walls take the load first. If the pins ever bear (pull-out), the limit is PETG bearing at the wing's outer wall: ≈ 3.5 mm of wall under each countersink × Ø5 × 25 MPa ≈ 440 N per pin, ≈ 880 N for the pair (the plug side ≈ 2 kN for the pair; the steel M5 shanks ≈ 6 kN each). The pair holds well above the 348 N fuse.</td></tr>
+  </tbody></table>
+  <p class="small"><b>The mount is no longer the limit.</b> In a lean the arm (22 × 31) gives first at 570 N. In a corner knock the deliberate tenon fuse gives at 348 N, while the wing holds to 584 N: the wing has 1.68× the fuse load (236 N) in hand. The tongue is never first: it gives only at 1368 / 930 N, 2.4× the arm and 2.7× the fuse.</p>
+
+  <h3>Strength features: decided</h3>
+  <ul class="small">
+    <li><b>Arm:</b> stays as r5b, 22 × 31. No carbon tube for now; it is a fallback only if the load test shows a need. If it's added later, size it so the arm still gives before the wing (about 700 N or less in a lean, against the wing's 774 N). Rules for the tube, if it is ever designed in:
+      <ul>
+        <li>Optional, and inserted after printing through an entry hole or slot in the arm.</li>
+        <li>Held by crush ribs or another positive retention, so it can't slide out.</li>
+        <li>The entry is closed or finished (a flush cap, or hidden inside the socket or collar), never a bare open hole.</li>
+        <li>The arm looks and works the same with or without the tube.</li>
+        <li>Its length goes in the rod cutting gauge.</li>
+      </ul></li>
+    <li><b>Prongs:</b> no Ø8 prongs on X. The plug rotates as it seats, and they aren't needed.</li>
+    <li><b>Tenon:</b> the tenon's 4 × Ø2 carbon pins stay. They are the fuse.</li>
+  </ul>
+  <h3>Strength: how we got here</h3>
+  <p class="small"><b>Method, the same throughout</b> (<code>sf_r5b.py</code> → <code>tall.py</code> → <code>h2h_strength.py</code> → <code>x_strength.py</code> → <code>xi_strength.py</code>):</p>
+  <ul class="small">
+    <li><b>Loads:</b> 300 N lean at the pad centre and 300 N knock at each pad corner, in all 8 arm, kit and pad settings. The lever to the mount reference is 81–97 mm for a lean and 45–145 mm for a corner.</li>
+    <li><b>Model:</b> the CAD agent's r5b contact model, a rigid kit on bearing-only Winkler springs (k 400 N/mm³) with zero fit gaps.</li>
+    <li><b>Allowables:</b> PETG 40 / 22 / 25 MPa (along the layers / shear / bearing), with Kt at the roots.</li>
+    <li><b>First gives</b> = 300 N × the lowest safety factor. These are hand estimates, not FEA.</li>
+    <li><b>Target:</b> the original was SF 3 at 300 N (900 N). It was rescoped to "a reprintable kit part gives before the wing".</li>
+  </ul>
+  <table><thead><tr><th>Design</th><th>First gives, lean / corner (N)</th><th>What gives</th><th>Wing dents at, lean / corner (N)</th></tr></thead><tbody>
+    <tr><td>A · r5b as built</td><td class="num bad">240 / 170</td><td class="bad">wing (slot wall)</td><td class="num">240 / 170</td></tr>
+    <tr><td>B · A + 2 Ø8 prongs (rough, prong-share estimate)</td><td class="num">480–780 / 330–540</td><td>tongue (kit)</td><td class="num">n/a</td></tr>
+    <tr><td>C · tall tongue 64 + R2 + Ø2 rods</td><td class="num bad">483 / 345</td><td class="bad">wing</td><td class="num">483 / 345</td></tr>
+    <tr><td>D · C + 2 Ø8 prongs (prong-share estimate)</td><td class="num">570 / 348</td><td>arm / tenon fuse (kit)</td><td class="num">735–750 / 525</td></tr>
+    <tr><td>F · tall tongue 80 + R2 + rods</td><td class="num">554 / 348</td><td>tongue / tenon fuse (kit)</td><td class="num">716 / 488</td></tr>
+    <tr><td>F + 2 Ø8 prongs (contact patches)</td><td class="num">570 / 348</td><td>arm / tenon fuse (kit)</td><td class="num">812 / 560</td></tr>
+    <tr><td>S · side twist-in (Ø33 bayonet)</td><td class="num bad">128 / 90</td><td class="bad">lugs (kit), wing next</td><td class="num">393 / 273</td></tr>
+    <tr><td>X first version</td><td class="num">570 / 348</td><td>arm / tenon fuse (kit)</td><td class="num">723 / 523</td></tr>
+    <tr><td><b>X final (this page)</b></td><td class="num"><b>570 / 348</b></td><td><b>arm / tenon fuse (kit)</b></td><td class="num good"><b>774 / 584</b></td></tr>
+  </tbody></table>
+  <p class="small mu">Checked against the outputs: <code>tall_tongue.md</code> (A–D, first-gives table corrected 2026-11-20), <code>h2h_strength.json</code> (F, S), <code>x_strength.json</code> (X first version) and <code>xi_strength.json</code> (X final, after the fine-tune: blade 17 × 90). Corrections to the brief: D's corner figure is 348 N (300 × 1.16; the earlier table rounded it to 350), and its wing dent is 735–750 / 525 N. B's figures are a range (it depends on the prong share), and the tongue gives first, not the wing. A and S were checked against the outputs and are unchanged.</p>
+</section>
+<section><h2>6 · Print orientation</h2>
+  <p class="small">Rules now; the details get verified with a slicer once it is in CAD. Support can't be removed from inside a closed socket, so every inside face of the wing must print on its own.</p>
+  <table><thead><tr><th>Part</th><th>Orientation</th><th>Why / what makes it work</th><th>Difficulty</th></tr></thead><tbody>
+    <tr><td>Wing</td><td>Upright, as today</td><td>Every internal roof is self-supporting in that orientation: the pocket ceiling has a <b>pointed 45° teardrop roof</b> (modelled in this mock; the throat keeps the stadium mouth and ramps into the teardrop over 6 mm); the ledge underside slopes ≤ 45° from vertical; no flat ceilings; bridges ≤ 11 mm (the catch notch is 11 wide). The pull-out hook's recess roof follows the hook's final form, which is still being decided (its teardrop is not modelled yet: a first try broke out of the thin upper wall). The cam grooves are in the plug, not the wing; the cam bosses are 2.5 mm stubs, and get a 45° chamfer underneath in CAD (not in the mock). The pin holes are horizontal Ø5.5 with 90° countersinks (they bridge). Print solid for 8 mm round the socket.</td><td class="warn">Hard: a closed internal pocket. The coupon goes first.</td></tr>
+    <tr><td>Arm + plug (carrier)</td><td>On its side (d′ down); <b>never standing on the tongue's tip</b></td><td>The tongue's layers then run along its bending direction (the blade, the beak and the hook bend in the layer plane). The cam grooves face up and down. The spring pockets and the rod channel lie flat and print as horizontal holes; the nut pockets slide in from the plug's inner face.</td><td>Medium (as r5b, plus the pockets)</td></tr>
+    <tr><td>Catch, button, tell sleeve, caps</td><td>Flat on their largest face (button cap-down, as r5b)</td><td>Small parts; the catch's drop-off edge stays sharp.</td><td class="good">Easy</td></tr>
+    <tr><td>Test coupon (first)</td><td>A short slice of the socket (mouth + throat + catch notch) and the plug's end, printed the same way</td><td>Tunes the 0.25 / 0.35 clearances, the cam feel and the click before the full wing.</td><td class="good">Easy, and it saves the hard print</td></tr>
+  </tbody></table>
+  </section>
+<section id="learn"><h2>7 · How click-and-pop connections work, and our tolerances</h2>
+<div class="cards">
+    <div class="card"><svg viewBox="0 0 200 110" role="img" aria-label="lens bayonet sketch"><circle cx="70" cy="55" r="40" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="70" cy="55" r="24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M70 15 l-8 -6 h16z" fill="#ff6a2a"/><path d="M110 55 l-10 -6 v12z" fill="#ff6a2a"/><circle cx="104" cy="30" r="4" fill="#2a6df4"/><path d="M120 40 a50 50 0 0 1 0 30" fill="none" stroke="#e0302a" stroke-width="3" marker-end="url(#ah)"/><defs><marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#e0302a"/></marker></defs><text x="130" y="30" font-size="11" fill="currentColor">spring pin</text><text x="130" y="78" font-size="11" fill="currentColor">turn to lock</text></svg>
+      <h3>Camera lens bayonet</h3><p class="small">A spring pin drops into a hole at the end of the turn. The button pulls the pin back, so release is "hold the button and turn back". <b>We borrow:</b> lugs carry the load, a spring catch only stops the turn back, and release takes two actions.</p></div>
+    <div class="card"><svg viewBox="0 0 200 110" role="img" aria-label="Quad Lock sketch"><rect x="40" y="25" width="60" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-45 70 55)"/><rect x="48" y="33" width="44" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="58" y="88" width="24" height="8" rx="3" fill="#ff6a2a"/><path d="M118 30 a40 40 0 0 1 10 40" fill="none" stroke="#e0302a" stroke-width="3" marker-end="url(#ah)"/><text x="130" y="40" font-size="11" fill="currentColor">push at 45°,</text><text x="130" y="54" font-size="11" fill="currentColor">twist to lock</text><text x="90" y="106" font-size="11" fill="currentColor">collar / lever</text></svg>
+      <h3>Quad Lock phone mount</h3><p class="small">Push in at an angle and twist to lock. Press the collar or lever and twist back to release. Their "dual-stage lock" is built for vibration and impacts. <b>We borrow:</b> the start-turned-then-rotate motion and a release you can't trigger by accident.</p></div>
+    <div class="card"><svg viewBox="0 0 200 110" role="img" aria-label="ISOFIX sketch"><rect x="20" y="40" width="90" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M110 48 h40 a7 7 0 0 1 0 14 h-40" fill="none" stroke="currentColor" stroke-width="3"/><rect x="40" y="30" width="22" height="10" rx="3" fill="#ff6a2a"/><rect x="74" y="44" width="16" height="10" rx="2" fill="#2ea043"/><text x="20" y="22" font-size="11" fill="currentColor">button</text><text x="70" y="92" font-size="11" fill="currentColor">green = latched</text><text x="140" y="40" font-size="11" fill="currentColor">click</text></svg>
+      <h3>ISOFIX child-seat connector</h3><p class="small">Push straight in: an audible click and a red/green indicator. Press the button to release. <b>We borrow:</b> the push-and-click, and a visible tell (our orange ring that hides when locked).</p></div>
+  </div>
+  <table><thead><tr><th>X, mapped to these</th><th></th></tr></thead><tbody>
+    <tr><td>Lead-in and guides</td><td>rolled mouth, throat, swept guide faces, cam bosses and grooves, wedges</td></tr>
+    <tr><td>What carries the load</td><td>the blade in the closed ring; the beak on the ledge</td></tr>
+    <tr><td>Springs</td><td>steel only, and one type: OD 6 × 0.6 × 16, three of them (1 catch, 2 return); printed spring arms creep</td></tr>
+    <tr><td>Button</td><td>retracts the catch through a 45° cam, the Ø4 rod and a second 45° cam</td></tr>
+    <tr><td>Eject</td><td>a small nudge (3 mm, 15° back); it unlatches without dropping the arm</td></tr>
+    <tr><td>Who can reach the button</td><td>it is on the collar's parent side, out of the child's reach behind the wing and the pad</td></tr>
+  </tbody></table>
+  <table><thead><tr><th>Tolerance (PETG, FDM; starting points, confirm with a coupon)</th><th>Typical</th><th>X (planned)</th></tr></thead><tbody>
+    <tr><td>Sliding fit, per side</td><td>0.2–0.3 mm</td><td>plug in pocket 0.3; collar to lip 0.25; button 0.3 (r5b); catch 0.2; spring pockets Ø6.5 for OD 6; static pins Ø5.5 for M5</td></tr>
+    <tr><td>Running gap (guides)</td><td>0.2–0.4 mm</td><td>boss in groove 0.25; rod in channel 0.2</td></tr>
+    <tr><td>Click interference, with a ramp</td><td>≈ 0.5–1 mm</td><td>catch drop 3.0 (spring-driven, not a flexing snap), entry ramp, sharp 90° drop-off</td></tr>
+    <tr><td>Fillets at loaded roots</td><td>generous</td><td>beak root R2, lip R ≈ 3, guide edges R ≥ 1.5</td></tr>
+    <tr><td>Print orientation</td><td>loads not across layers</td><td>see Printability</td></tr>
+    <tr><td>Coupon</td><td>±0.05–0.1 mm steps</td><td>the latch coupon: press 8–12 N, insert ≤ 25 N, pull-out ≥ 600 N, 200 cycles, wobble ≤ 0.5 mm at 60 mm</td></tr>
+  </tbody></table>
+  <p class="small mu">Sources: <a href="https://qidi3d.com/blogs/print-lab/3d-printed-snap-fit-joints-clearance-guide">QIDI snap-fit clearance guide</a> · <a href="https://makersmakingchange.github.io/OpenAT_Design_Guide/Design_Elements_For_3D_Printed_Parts/Snap_Fits.html">OpenAT design guide: snap fits</a> · <a href="https://www.youtube.com/watch?v=XKrDUnZCmQQ">Slant 3D: tolerances (video)</a> · <a href="https://makiuto.github.io/p/ultimate-guide-to-connecting-3d-printed-parts-pins-fins-slots-snaps.html">Connecting 3D-printed parts</a> · <a href="https://www.thule.com/en-gb/articles/guides/how-to-use-quad-lock-with-your-bike">Quad Lock how-to (Thule)</a> · <a href="https://Www.Wikipedia.org/wiki/Lens_mount">Lens mount (Wikipedia)</a> · <a href="https://www.carwow.co.uk/guides/glossary/what-is-isofix-child-seat-connection">ISOFIX (carwow)</a> · <a href="https://www.core77.com/posts/68745/">Core77</a></p>
+</section>
+<section><h2>8 · Open items</h2>
+  <ul>
+    <li><b>CAD:</b> model it in Onshape (not started; nothing is being built yet), including the teardrop roofs and the 45° chamfers under the cam bosses, then check it all with a slicer.</li>
+    <li><b>Coupon first:</b> test the catch drop, the cam groove clearance and the boss-in-groove feel: press 8–12 N, insert ≤ 25 N, pull-out ≥ 600 N, 200 cycles, wobble ≤ 0.5 mm at 60 mm.</li>
+    <li><b>Spring:</b> buy one type (OD 6 × 0.6 × 16 free, 8 coils, steel) ×3; check its rate (≈ 1.18 N/mm) on a kitchen scale.</li>
+    <li><b>Pin screws:</b> M5 × 20 DIN 7991 is the length that ends inside the nut. The stock M5 × 25 would poke ≈ 5 mm past the plug unless the bulge grows locally; confirm the length in CAD.</li>
+    <li><b>Thin wall:</b> the thinnest wall is 4.6 mm at the top of the pocket, by the beak recess (6.1–7.1 mm elsewhere). Thicken it locally if the coupon shows creep.</li>
+    <li><b>Load test:</b> run it, then decide on the arm carbon tube. If the tube is added, it follows the tube rules above (optional, fitted after printing, held by crush ribs, entry closed, the arm looks and works the same, length in the rod cutting gauge), and the arm must still give before the wing.</li>
+    <li><b>Estimates:</b> all strength numbers are hand estimates on the contact model; they still need a test.</li>
+  </ul></section>
+</main>
+<script type="module">
+import { loadGeo } from './exh.js';
+import { mountXI } from './xi.js';
+(async () => {
+  const geo = await loadGeo(); const XI = await (await fetch('xi.json', { cache: 'no-cache' })).json();
+  mountXI(geo, { XI }); document.querySelectorAll('#xisec .load').forEach((l) => l.remove());
+  const w = Object.values(XI.thinnest_wall).filter((v) => v != null);
+  document.querySelectorAll('p.small').forEach((p) => { p.innerHTML = p.innerHTML.replace('WALLS', Math.min(...w).toFixed(1) + ' (at the top, by the beak recess; 6.1–7.1 elsewhere)').replace('XS1', XI.socket_to_S1).replace('XKX', XI.kit_x_max); });
+})().catch((e) => { console.error(e); document.querySelectorAll('.load').forEach((l) => l.textContent = 'Failed: ' + e.message); });
+</script>
+</body>
+</html>

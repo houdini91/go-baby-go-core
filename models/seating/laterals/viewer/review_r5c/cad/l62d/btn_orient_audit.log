@@ -1,0 +1,10 @@
+== 0.796,-0.608,0
+8 print btn up (S) 0.796,-0.608,0: sloped overhang 45-80 deg 600.3 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+== 0.6,-0.8,0
+8 print btn up (S) 0.6,-0.8,0: sloped overhang 45-80 deg 563.3 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+== 0.94,-0.34,0
+8 print btn up (S) 0.94,-0.34,0: sloped overhang 45-80 deg 569.1 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+== -0.34,0.94,0
+8 print btn up (S) -0.34,0.94,0: sloped overhang 45-80 deg 682.6 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 4 [(2.0, 0.7, 2.1, 0, (14.7, -27.1, 252.0)), (1.4, 0.4, 2.0, 0, (14.6, -27.2, 239.1)), (0.7, 0.2, 15.5, 0, (19.6, -11.0, 250.1)), (0.7, 0.2, 15.5, 0, (19.6, -11.0, 238.0))] -> CHECK
+== 0.34,0.94,0
+8 print btn up (S) 0.34,0.94,0: sloped overhang 45-80 deg 361.9 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS

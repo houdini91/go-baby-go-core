@@ -1,0 +1,93 @@
+sharp (break >= 45.0 deg) mesh edges in the latch box: carrier 247, button 154; CTL=True
+kit on, latched           : reachable 22 edges, 76.8 mm
+     btn S d'  19.7 t'  -22.5 z  243.9 L 25.1 break   8.6
+     car S d'  19.4 t'  -18.1 z  229.2 L  6.8 break  21.9
+     car S d'  19.5 t'  -18.1 z  228.7 L  6.7 break  10.2
+     car S d'  19.4 t'  -18.1 z  258.9 L  6.7 break   9.8
+     btn S d'  19.5 t'  -19.0 z  230.8 L  4.9 break  40.5
+     btn S d'  18.7 t'  -26.1 z  256.8 L  3.2 break  19.1
+     car S d'  18.7 t'  -26.3 z  229.2 L  3.2 break  19.7
+     btn S d'  18.7 t'  -26.2 z  231.1 L  3.2 break  20.8
+     btn S d'  19.5 t'  -23.7 z  256.8 L  2.0 break  17.4
+     btn S d'  19.5 t'  -23.8 z  231.1 L  2.0 break  20.8
+     btn S d'  17.4 t'  -28.3 z  256.9 L  1.8 break  10.1
+     btn S d'  17.4 t'  -28.3 z  256.8 L  1.8 break  17.9
+kit on, pressed           : reachable 67 edges, 281.5 mm
+     car S d'  16.8 t'  -29.2 z  244.0 L 30.6 break 126.9
+     btn S d'  19.7 t'  -22.5 z  243.9 L 25.1 break   8.6
+     car S d'  17.0 t'  -20.9 z  230.2 L 11.3 break  86.8
+     car S d'  17.9 t'  -18.3 z  230.2 L  7.2 break   8.8
+     car S d'  18.1 t'  -18.2 z  230.2 L  7.1 break  17.8
+     car S d'  18.4 t'  -18.2 z  230.2 L  7.0 break  13.8
+     car S d'  18.4 t'  -18.2 z  230.2 L  7.0 break   3.6
+     car S d'  18.6 t'  -18.2 z  230.1 L  7.0 break  19.2
+     car S d'  18.1 t'  -18.2 z  257.8 L  6.9 break   4.9
+     car S d'  18.8 t'  -18.2 z  229.9 L  6.9 break  16.6
+     car S d'  18.2 t'  -18.1 z  257.8 L  6.9 break  13.9
+     car S d'  19.0 t'  -18.1 z  229.8 L  6.9 break  17.4
+connect 2 out, pressed    : reachable 83 edges, 297.1 mm
+     car S d'  16.8 t'  -29.2 z  244.0 L 30.6 break 126.9
+     btn S d'  19.7 t'  -22.5 z  243.9 L 25.1 break   8.6
+     car S d'  17.0 t'  -20.9 z  230.2 L 11.3 break  86.8
+     car S d'  17.9 t'  -18.3 z  230.2 L  7.2 break   8.8
+     car S d'  18.1 t'  -18.2 z  230.2 L  7.1 break  17.8
+     car S d'  18.4 t'  -18.2 z  230.2 L  7.0 break  13.8
+     car S d'  18.4 t'  -18.2 z  230.2 L  7.0 break   3.6
+     car S d'  18.6 t'  -18.2 z  230.1 L  7.0 break  19.2
+     car S d'  18.1 t'  -18.2 z  257.8 L  6.9 break   4.9
+     car S d'  18.8 t'  -18.2 z  229.9 L  6.9 break  16.6
+     car S d'  18.2 t'  -18.1 z  257.8 L  6.9 break  13.9
+     car S d'  19.0 t'  -18.1 z  229.8 L  6.9 break  17.4
+connect 6 out, pressed    : reachable 114 edges, 360.5 mm
+     car S d'  16.8 t'  -29.2 z  244.0 L 30.6 break 126.9
+     btn S d'  19.7 t'  -22.5 z  243.9 L 25.1 break   8.6
+     car S d'  17.0 t'  -20.9 z  230.2 L 11.3 break  86.8
+     car S d'  19.0 t'  -10.1 z  241.4 L  8.5 break  18.5
+     car S d'  17.9 t'  -18.3 z  230.2 L  7.2 break   8.8
+     car S d'  18.1 t'  -18.2 z  230.2 L  7.1 break  17.8
+     car S d'  18.4 t'  -18.2 z  230.2 L  7.0 break  13.8
+     car S d'  18.4 t'  -18.2 z  230.2 L  7.0 break   3.6
+     car S d'  18.6 t'  -18.2 z  230.1 L  7.0 break  19.2
+     car S d'  18.1 t'  -18.2 z  257.8 L  6.9 break   4.9
+     car S d'  18.8 t'  -18.2 z  229.9 L  6.9 break  16.6
+     car S d'  18.2 t'  -18.1 z  257.8 L  6.9 break  13.9
+connect 12 out, pressed   : reachable 152 edges, 507.9 mm
+     car S d'  16.8 t'  -29.2 z  244.0 L 30.6 break 126.9
+     btn S d'  19.7 t'  -22.5 z  243.9 L 25.1 break   8.6
+     car S d'  17.0 t'  -20.9 z  230.2 L 11.3 break  86.8
+     car S d'  18.8 t'  -10.1 z  246.4 L  8.8 break  10.7
+     car S d'  19.0 t'  -10.1 z  252.6 L  8.5 break  18.5
+     car S d'  19.0 t'  -10.1 z  241.4 L  8.5 break  18.5
+     car S d'  19.0 t'  -10.0 z  246.5 L  8.5 break  24.2
+     car S d'  19.0 t'  -10.0 z  235.3 L  8.5 break  24.4
+     car S d'  19.3 t'  -10.1 z  252.2 L  7.6 break  14.5
+     car S d'  19.3 t'  -10.1 z  241.0 L  7.6 break  14.6
+     car S d'  17.9 t'  -18.3 z  230.2 L  7.2 break   8.8
+     car S d'  18.1 t'  -18.2 z  230.2 L  7.1 break  17.8
+kit off, latched          : reachable 57 edges, 189.0 mm
+     btn S d'  19.4 t'  -15.9 z  244.0 L 26.6 break  10.6
+     btn S d'  19.7 t'  -22.5 z  243.9 L 25.1 break   8.6
+     car S d'  19.4 t'  -18.1 z  229.2 L  6.8 break  21.9
+     car S d'  19.5 t'  -18.1 z  228.7 L  6.7 break  10.2
+     car S d'  19.4 t'  -18.1 z  258.9 L  6.7 break   9.8
+     car S d'  19.4 t'  -13.6 z  249.5 L  5.1 break  11.2
+     car S d'  19.4 t'  -13.6 z  238.3 L  5.1 break  11.5
+     car S d'  19.5 t'   -6.7 z  238.3 L  5.0 break   6.3
+     car S d'  19.5 t'   -6.7 z  249.5 L  5.0 break   6.6
+     btn S d'  19.5 t'  -19.0 z  230.8 L  4.9 break  40.5
+     car S d'  19.5 t'  -13.4 z  238.3 L  4.9 break   8.5
+     car S d'  19.5 t'  -13.4 z  249.5 L  4.9 break   8.3
+kit off, pressed          : reachable 165 edges, 551.1 mm
+     car S d'  16.8 t'  -29.2 z  244.0 L 30.6 break 126.9
+     btn S d'  19.7 t'  -22.5 z  243.9 L 25.1 break   8.6
+     car S d'  17.0 t'  -20.9 z  230.2 L 11.3 break  86.8
+     car S d'  18.8 t'  -10.1 z  246.4 L  8.8 break  10.7
+     car S d'  19.0 t'  -10.1 z  252.6 L  8.5 break  18.5
+     car S d'  19.0 t'  -10.1 z  241.4 L  8.5 break  18.5
+     car S d'  19.0 t'  -10.0 z  246.5 L  8.5 break  24.2
+     car S d'  19.0 t'  -10.0 z  235.3 L  8.5 break  24.4
+     car S d'  19.3 t'  -10.1 z  252.2 L  7.6 break  14.5
+     car S d'  19.3 t'  -10.1 z  241.0 L  7.6 break  14.6
+     car S d'  17.9 t'  -18.3 z  230.2 L  7.2 break   8.8
+     car S d'  18.1 t'  -18.2 z  230.2 L  7.1 break  17.8
+EXIT=0

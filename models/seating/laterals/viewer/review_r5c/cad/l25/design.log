@@ -1,0 +1,10 @@
+spring                                         pre    rel   stop margin | press mu.2 (thumb -22/-27/-17)  mu.3 | return mu.3 | insert mu.2 mu.3
+NEW OD 6 x 0.5 x 25 (8 active, k ~0.46)       3.91   7.73   8.00  2.60 |   8.41/  8.71/  9.87   10.59 |   2.40      |  22.06  69.97
+NEW, k -30 %                                  2.74   5.41   5.60  2.60 |   5.89/  6.10/  6.91    7.42 |   1.68      |  15.44  48.98
+NEW, k +30 %                                  5.08  10.05  10.41  2.60 |  10.94/ 11.32/ 12.83   13.77 |   3.12      |  28.68  90.96
+OLD 0.6 x 16 (k 1.18), L 15.25 (1 mm margin)  0.89  10.68  11.39  1.00 |  11.62/ 12.04/ 13.64   14.64 |   0.54      |  30.48  96.68
+CONTROL: mu 0, thumb on the spring line -> press = spring, return = spring:  10.00   1.00
+50 N, bolt jammed: bar t' -21..-2, section 6.3 (d') x 27 (z): M 1000 Nmm, W 179 mm3, sigma 5.6 MPa (in the layer plane when printed on a z face; 2 x the 18 MPa cross-layer allowable = 9)
+50 N on the stop: skirt bottom ring 159 mm2 -> 0.31 MPa bearing; spring at the stop L 7.6 (solid 5.0)
+held by shape: bolt bearing faces normal t' (pull) and z; travel along d' -> 0 N along the travel at any mu (0.05 holds); a +d' load on the plug moves it to the wall, the slider top is recessed 0.3 below the plug face (19.2 vs 19.5) so the wall never presses it
+EXIT=0

@@ -1,0 +1,33 @@
+l63 Onshape release lane (fork of the final release lane), 2026-12-01. UI only so far, 0 REST.
+B1 version "r5c X" on sidepads-r5c-main (w 172aae62): 0ace92ecd96010cb142a4ba6
+B2 Main (w 3d276fb6f4dce01d51b1413f) version "pre side-pads r5c merge": 9beb123485df6d677a29fc91 (Main PS1 before: Features (232), Parts (9))
+B3 merge (UI, right-click r5c X > Merge into current workspace, on Main): overall "Replace with r5c X", 10 tabs changed, 0 changes in Main since base V16 2dca4850.
+   Main-origin tabs "Edited" in r5c X = renames only (tooltips): Part Studio 1 -> "Chair – Part Studio", Assembly 1 -> "Chair – Assembly",
+   Headrest v1.0 -> "Headrest – Part Studio v1.2", Headrest review gallery -> "Headrest – All parts". Compare r5c X vs base on the chair PS
+   ("only show differences"): no feature differences. New tabs: Wing r5c, FS kit r5c, FS wing r5c, Kit r5c, Carriers r5c; Review r5c (Edited).
+   No changes: GbG Pommel Mount, GbG Headrest v1.0 (FS). All set to Replace with r5c X (no Keep Main needed). shots/merge_dialog_r5cX_into_main.png
+B4 fresh load of Main (w 3d276fb6): Chair PS 232 features, Parts (9); red features (full-list scroll, DOM colour scan) = exactly
+   Sweep 3, Sketch 33, Fillet 13, Fillet 14, Fillet 15, Fillet 18 (the 6 pre-existing; nothing new).
+   Wing r5c (e eebd18e0): Features 7, Parts 7, no red. Kit r5c (e f02d3ff7): Parts 49; kit feature shows the Finish-report warning
+   ("Finish skipped: button opening rim: no edges found ..."), same as on the branch. Carriers r5c (e 1521b1bc): Parts 47, both carrier
+   features show the same Finish-report/INFO warning. Review r5c (e c2b7eb5b): Instances 49, none red/missing (shots/main_review_asm_49.jpg).
+   Chair – Assembly (e 88a86efd): Instances 18, none red/missing. Headrest – Part Studio v1.2: 6 features, 10 parts, no red.
+B5 Main version "V17 side pads r5c": c3f304eec5c9de8b1d78a4a3
+B6 workspace sidepads-r5c-x renamed "ARCHIVE r5c-x" (Properties dialog, description: archive only, never merge). Not merged.
+REST: 0 calls (UI only). MCP: 0 calls.
+
+== git / docs (release lane, 2026-12-01) ==
+- folder renamed l63 -> l63m (the lead's lane 63 = the short-arm parity fix on sidepads-r5c-main).
+- tags pushed: archive-r5c-{x,docs,design,button,wing,pad}, pre-merge-main (= origin/main 48ff73e).
+- fc82a35: merge laterals-r5c-x @ 45f4d0d + final docs; build.py --check PASSED (V18 id placeholder @@V18@@).
+- HOLD (lead): squash into laterals-v1 and merge to main wait for V18 "V18 side pads r5c (short-arm parity)".
+- Next: lane 63 git commits from laterals-r5c-x merged here; second Onshape merge (Kit PS / Carriers PS / FS-kit "Replace" only),
+  B4-style verify, save V18; fill @@V18@@; drop MERGE_CHECKLIST / PR_DRAFT; untrack the 2 pickles (+ l22 7.5 MB STL); PR A squash
+  -> laterals-v1, PR B squash -> main (squash keeps the pickles out of main's history).
+
+== final release lane (2026-12-01) ==
+- No V18: lane 63 found nothing to fix in geometry, so Main "V17 side pads r5c" c3f304eec5c9de8b1d78a4a3 is the released version; @@V18@@ filled as V17 everywhere.
+- Merged laterals-r5c-x @ bbf1916 (lane 63); ACCEPTANCE conflict = both sections kept. README: long-vs-short arm image (assets/, 155 KB).
+- build.py --check PASSED (0 problems; 1 warning: 37 STLs not in stl/ yet).
+- Dropped MERGE_CHECKLIST.md / PR_DRAFT.md; untracked review_r5 cases_{cad,zero}.pkl (ignored, regenerable via cases.py); l22 STL was already untracked (653229e).
+- Absolute /home and scratchpad paths in scripts, docs, logs and json rewritten to ~/ and <scratchpad>.

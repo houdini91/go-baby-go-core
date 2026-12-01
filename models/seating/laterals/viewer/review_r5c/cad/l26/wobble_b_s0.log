@@ -1,0 +1,4 @@
+lane 26: slot samples dropped 1052
+wing contact samples 16399, gap min 0.073; left out as deleted turn features: teeth 452, bosses 363, notch 29
+bolt samples 304; free play at 60 mm (no preload: a 20 N rock reaches the same contact-limited travel): max one-sided 0.880 | +d' 0.444, -d' 0.484, +t' 0.614, -t' 0.880, +z 0.298, -z 0.372 | peak-to-peak d' 0.928, t' 1.494, z 0.670
+EXIT=0

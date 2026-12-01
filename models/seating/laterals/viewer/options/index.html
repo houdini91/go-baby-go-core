@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side pad: how to hold the arm on the wing</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#121416);--panel:light-dark(#ffffff,#1b1e21);--ink:light-dark(#17191c,#e8eaec);--mute:light-dark(#5d646c,#9aa3ab);--line:light-dark(#dcdfe2,#2c3136);--acc:#ff6a2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1400px;margin:0 auto;padding:22px max(3vw,14px) 60px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px}h2{font-size:24px;margin:0 0 6px}h3{font-size:16px;margin:12px 0 4px}
+p{max-width:92ch;margin:0 0 10px}.mu{color:var(--mute)}
+section{border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.v{position:relative;height:min(62vh,580px);min-height:360px;background:light-dark(#eceeef,#0c0e10);border-radius:10px;overflow:hidden;touch-action:none}
+.v canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+button.b{font:inherit;font-size:14px;min-height:36px;padding:4px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer}
+button.b:hover{border-color:var(--mute)}button.b.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.st{font-size:14px;min-height:3em;margin:6px 0 0}
+.d{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:6px;margin-bottom:10px}.d svg{width:100%;height:auto;display:block;max-height:360px}
+.sw{fill:none;stroke:light-dark(#8b867c,#a29d93);stroke-width:.45}.sk{fill:none;stroke:#2f5fa0;stroke-width:.6}.ss1{fill:none;stroke:#7b3fe4;stroke-width:.6}
+.arm{stroke:var(--mute);stroke-width:.7;stroke-dasharray:2 1.5}.fb{stroke:#2a6df4;stroke-width:1.3;fill:none}.fr{stroke:#e0302a;stroke-width:1.4;fill:none}.fg{stroke:#0b7a44;stroke-width:1.4;fill:none}
+.dim{stroke:#e0302a;stroke-width:.5}.cov{margin:8px 0;font-size:13px}.ct{font:13px "IBM Plex Sans",sans-serif;fill:var(--ink)}.ct.mu{fill:var(--mute)}.cc.r{fill:light-dark(#fde2df,#4a1b17)}.cc.w{fill:light-dark(#fff1d6,#4a3510)}.cov svg{width:100%;height:auto;display:block}.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fam figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.fam img{width:100%;display:block}.fam figcaption{font-size:13px;padding:6px 8px}.bars{width:100%;height:auto}.bars .band{fill:light-dark(#cfeedd,#1d4a31);opacity:.85}.bars .sep{stroke:var(--line)}.bars .tick{stroke:#e0302a;stroke-width:3}.ct.r{fill:#b42318}.swatch.tk{background:none;border-left:3px solid #e0302a;border-radius:0;width:6px}.bars .l300{stroke:#e0302a;stroke-width:2;stroke-dasharray:6 3}.bw{fill:#e0302a}.bk{fill:#8b939c}.rng{opacity:.45}.ct.b{font-weight:600}.swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px}.swatch.bw{background:#e0302a}.swatch.bk{background:#8b939c}.cc.g{fill:light-dark(#dff5e9,#123526)}.callout{background:light-dark(#fff3e0,#3a2a10);border:2px solid #d08a00;padding:10px 14px;border-radius:8px;max-width:92ch;font-size:15px}.srod{fill:#1d1f22;stroke:#000;stroke-width:.3}.sp{fill:#a9b6c2;stroke:#5e6a77;stroke-width:.4}.sst{fill:light-dark(#dff5e9,#123526);stroke:#0b7a44;stroke-width:.6}
+.tl{font:3.4px "IBM Plex Sans",sans-serif;fill:var(--ink)}.tl.mu{fill:var(--mute)}.tl.s1{fill:#7b3fe4}.tl.r{fill:#b42318}.tl.g{fill:#0b7a44}.tl.end{text-anchor:end}
+.lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.l{position:absolute;transform:translate(-50%,-130%);font-size:12px;padding:2px 6px;border-radius:6px;white-space:nowrap;background:light-dark(rgba(255,255,255,.9),rgba(20,22,25,.85));border:1px solid var(--line)}
+.l.red{border-color:#e0302a;color:light-dark(#b42318,#ff7b70);font-weight:600}.l.grn{border-color:#0b7a44}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600}
+.good{color:light-dark(#0b7a44,#4fd18b)}.bad{color:light-dark(#b42318,#ff7b70)}.warn{color:light-dark(#9a5b00,#ffb454)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.pc ul{margin:4px 0 0;padding-left:18px}
+.box{background:light-dark(#eef4ff,#14203a);padding:10px 14px;border-radius:8px;max-width:92ch}.rec{background:light-dark(#e9f7ef,#12301f);padding:10px 14px;border-radius:8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;margin-right:6px;vertical-align:3px;background:light-dark(#fff1e6,#3a2416);color:light-dark(#b4500f,#ffa463)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.pc{grid-template-columns:1fr}}
+.l.big{font-size:14px;font-weight:600;border-width:2px}.l.w{border-color:#8b867c}.l.amb{border-color:#d08a00;color:light-dark(#9a5b00,#ffb454)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:8px 0}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.d svg{max-height:440px}.tl{font-size:4.4px}.tl.b{font-weight:600}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:12px}summary{cursor:pointer;font-weight:600}
+td.win{background:light-dark(#e9f7ef,#12301f)}td.lose{background:light-dark(#fde2df,#3a1714)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body><main>
+<h1>Side pad: how to hold the arm on the wing</h1>
+<p>A focused review of the mounts still in the running, each on the real chair (left side, the Onshape round-5 build):</p>
+<ul><li><b>A · Current tongue</b> (as built): the baseline.</li><li><b>B · Tongue + two carbon prongs</b>.</li><li><b>C · Tall tongue</b>: today's tongue, but 64 mm tall instead of 32 (with an R2 root and two Ø2 corner rods).</li><li><b>D · Tall tongue + two carbon prongs</b>: C plus two Ø8 carbon rods beside the tongue.</li><li><b>New study: hide the mount</b> (side pocket, H5): see the study section below.</li></ul>
+<p>For each one you get a labelled exploded view, a top-down cut showing how it resists a child leaning on the pad, a step-through of connecting and releasing it with the push button, and a check of the child's seating with the kit on and off. A side-by-side table against A is at the end.</p>
+<div class="legend"><span><i style="background:#d8d4cc"></i>chair (wing)</span><span><i style="background:#e9edf2"></i>kit (carrier, nose, tongue)</span><span><i style="background:#ff6a2a"></i>push button / orange "not latched" ring</span><span><i style="background:#1d1f22"></i>carbon rod</span><span><i style="background:#5d82b5"></i>kit, cut face</span><span><i style="background:#8b867c"></i>wing, cut face</span><span><i style="background:#e8b89a"></i>child (rough proxy)</span><span><i style="background:#e0302a"></i>forces</span></div>
+<p class="box"><b>Strength numbers</b> are safety factors at a 300 N lean on the pad (1 = at the limit; target 3), from the CAD agent's hand estimates (viewer/review_r5/cad/mount_options.md, tall_tongue.md, mount_research.md). They are estimates, not tests.</p>
+<section id="loads"><h2>When does each one first give?</h2><p>The load on the pad at which the first part gives (a dent in the wing or a crack), for a lean at the pad centre and a knock on a pad corner. Hand estimates from the CAD agent's files; a range where the file gives a range; B's loads are its safety factors × 300 N.</p><div id="bars"></div></section>
+
+<section id="optA">
+  <h2><span class="tag">A</span> Current tongue (as built, the baseline)</h2>
+  <div class="grid">
+    <div>
+      <div class="v" id="A-v"><div class="load">Loading…</div></div>
+      <div class="row" id="A-c1"></div><div class="row" id="A-c2"></div><div class="row" id="A-c3"></div><p class="st" id="A-st"></p>
+    </div>
+    <div>
+      <div class="d" id="A-d"></div>
+      <p><b>What it is:</b> the carrier's nose replaces a 40 mm piece of the wing's front edge, and a solid tongue 15.8 wide × 32 tall × 24.5 deep slides back into a slot in the wing. The push button on the nose's outer (parent) side is also the catch: its tooth clicks into a groove in the wing.</p>
+      <p><b>Looks:</b> kit on, only the 40 mm nose shows, with hairline seams. Kit off, a 40 mm notch with the slot behind it; the blank cap closes it.</p>
+      <p><b>Strength:</b> <span class="bad">0.95 at a 300 N lean (0.65 corner)</span>: the wing's slot mouth would dent first, from about 170–240 N. The tongue resists the twist with two pushes only about 8 mm apart.</p>
+      
+    </div>
+  </div>
+</section>
+<section id="optB">
+  <h2><span class="tag">B</span> Tongue + two carbon prongs</h2>
+  <div class="grid">
+    <div>
+      <div class="v" id="B-v"><div class="load">Loading…</div></div>
+      <div class="row" id="B-c1"></div><div class="row" id="B-c2"></div><div class="row" id="B-c3"></div><p class="st" id="B-st"></p>
+    </div>
+    <div>
+      <div class="d" id="B-d"></div>
+      <p><b>What it is:</b> today's solid tongue plus <b>two Ø8 carbon rods</b> fixed in a 69 mm nose, 24 mm above and 24 mm below the tongue. Like a three-pin plug, they slide into two holes in the blade as the carrier goes on. Four Ø2 rods run through the tongue's corners into the arm. Use <i>Exploded</i> to see each part and where it goes. Measured: both holes are 18 mm deep, ≥ 3.2 mm from strap slit S1, and 3.4 mm from the filled old bolt hole.</p>
+      <p><b>Looks:</b> kit on, everything is hidden behind a 69 mm nose. Kit off, the front edge shows a 69 mm notch with the slot and two round holes, with rounded, flared mouths. It needs a cap with the same three prongs.</p>
+      <p><b>Strength:</b> ≈ 1.6–2.6 at a 300 N lean (1.1–1.8 corner), depending on the rod grade and how tight the holes are. The prongs bear on thick blade, about 14 mm apart along each hole. <b>Risks:</b> tight holes (crush ribs), stock rod quality (3-point bend test first), and a hot car (~60 °C: PETG at about a third of its strength, like every printed option).</p>
+      
+    </div>
+  </div>
+</section>
+<section id="optC">
+  <h2><span class="tag">C</span> Tall tongue (15.8 × 64)</h2>
+  <div class="grid">
+    <div>
+      <div class="v" id="C-v"><div class="load">Loading…</div></div>
+      <div class="row" id="C-c1"></div><div class="row" id="C-c2"></div><div class="row" id="C-c3"></div><p class="st" id="C-st"></p>
+    </div>
+    <div>
+      <div class="d" id="C-d"></div>
+      <p><b>What it is:</b> today's tongue at the same width but <b>64 mm tall</b> instead of 32 (z 214–278), in a 74 mm notch (z 207–281), inside the height of the chair's old mount. The cheek swell is carried up to about z 293. The push button and latch are the same parts, moved up so the button sits at z 252. The arm still attaches at z 227, so all six pad heights (172–282) and arms stay as they are.</p>
+      <p><b>Clearances</b> (CAD agent, tall_tongue.md): strap slit S1 6.25 mm behind the tongue (S1 ends at z 272); S2 ≥ 11; teardrop channel ≥ 9; hole column &gt; 50 mm away; the hole at z 186 is 18.8 mm below the notch.</p>
+      <p><b>Looks:</b> kit on, a 74 mm nose that looks like today's, only taller. Kit off, a 74 mm notch with a tall slot whose mouth is rounded and slightly flared ("exhaust tip"); the blank cap closes it with one hairline outline.</p>
+      <p><b>Strength:</b> 1.57 at a 300 N lean (1.09 corner); ≈ 1.9 / 1.3 with an R2 root and two Ø2 corner rods: about 2× today. <b>But the wing is still the first thing to give:</b> its slot walls start to dent at ≈ 483 N in a lean and ≈ 345 N in a corner knock, before any kit part (in a corner knock it ties with the tenon fuse, ≈ 350 N). The rods strengthen the tongue's root, not the wing's slot walls.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="optD">
+  <h2><span class="tag">D</span> Tall tongue + two carbon prongs</h2>
+  <div class="grid">
+    <div>
+      <div class="v" id="D-v"><div class="load">Loading…</div></div>
+      <div class="row" id="D-c1"></div><div class="row" id="D-c2"></div><div class="row" id="D-c3"></div><p class="st" id="D-st"></p>
+    </div>
+    <div>
+      <div class="d" id="D-d"></div>
+      <p><b>What it is:</b> C (tall tongue, R2 root, two Ø2 corner rods) plus <b>two Ø8 carbon prongs</b> beside it: one at z 204 (18 mm deep) and one at z 288.7 (30 mm deep). They slide into rounded holes in the blade as the carrier goes on. To leave at least 4 mm of nose round each prong, the nose grows to <b>101 mm</b> (z 196–297). The holes clear strap slit S1 and the teardrop channel by about 3 mm (CAD agent's estimate).</p>
+      <p><b>Looks:</b> kit on, everything is hidden behind a 101 mm nose. Kit off, a 101 mm notch with the tall slot and two round holes, all with rounded, flared mouths: a deliberate three-opening pattern. It needs a cap with the same prongs.</p>
+      <p><b>Strength:</b> the mount itself reaches ≈ 2.5+ in a lean and ≈ 2.2–3 in a corner knock. The whole kit still gives at <b>≈ 570 N lean / 350 N corner</b>, because the arm and the tenon fuse are then the limit. The difference from C: what breaks first is always a <b>cheap reprintable kit part</b> (the arm in a lean, the tenon fuse in a corner knock). <b>The wing only starts to dent from ≈ 735–750 N in a lean and ≈ 525 N in a corner knock.</b> The prongs buy wing protection, not a stronger kit.</p>
+      <p><b>Risks:</b> tight-fit holes (crush ribs), stock rod quality (3-point bend test first), the rods set in at a print pause, and a tall 101 mm nose.</p>
+    </div>
+  </div>
+</section>
+
+<section id="hidden">
+  <h2><span class="tag">Study</span> Keep the push-button tongue, make it as strong as possible, and hide the mount</h2>
+  <p>The owner's direction: keep today's concept (push-button tongue, same quick release); carbon prongs optional per arm; the no-prong version as strong as possible; and <b>no hole in the wing seen from the front</b>. Elsewhere the opening may show, but it must look like a deliberate, rounded "exhaust tip", never a cut-through.</p>
+
+  <h3>1 · How strong can the no-prong tongue get?</h3>
+  <p>The CAD agent's contact model (strength_r5b/tall.py, unchanged method; only the tongue height changes; R2 outer root). At 64 mm it reproduces the CAD agent's numbers. "First gives" is 300 N × the lowest safety factor of: the wing's slot wall (dent onset), the tongue, the arm (1.90 / 1.24) and the tenon fuse (2.87 / 1.16).</p>
+  <table><thead><tr><th>Front-edge tongue, no prongs</th><th>Tongue SF lean / corner</th><th>Wing dent onset</th><th>First gives (lean / corner)</th></tr></thead><tbody>
+    <tr><td>64 mm tall (C)</td><td>1.73 / 1.20</td><td class="lose">484 / 346 N</td><td class="lose">484 / 346 N: the WING dents</td></tr>
+    <tr><td>80 mm tall</td><td>1.76 / 1.26</td><td>601 / 432 N</td><td class="win">529 N: tongue / 348 N: tenon fuse (kit parts)</td></tr>
+    <tr><td>90 mm tall</td><td>1.76 / 1.27</td><td>673 / 484 N</td><td class="win">528 N: tongue / 348 N: tenon fuse (kit parts)</td></tr>
+  </tbody></table>
+  <p class="m">From about 80 mm tall, a reprintable kit part gives before the wing, even without prongs. The tongue's own number stops rising, because the model's twist term keeps tall.py's 32 mm height (conservative). But this is still a front-edge tongue: <b>it shows a notch from the front</b>, which the owner now rules out. That is why the layouts below matter.</p>
+
+  <h3>2 · Where can the entry go?</h3>
+  <table><thead><tr><th>Layout</th><th>Verdict</th><th>Why (measured on the real chair)</th></tr></thead><tbody>
+    <tr><td>H1 · Underside (tongue goes up into the tip)</td><td class="lose">not possible</td><td>The wing tip sits on the arm rest: the gap is 0 to 0.4 mm along the whole tip (t' −12…20). There is no room for a hand or the carrier below it.</td></tr>
+    <tr><td>H2 · Front entry under a cowl</td><td class="lose">not possible</td><td>An opening that faces forward is always visible from the front. A cowl that hid it would have to open downwards, which runs into H1's arm rest.</td></tr>
+    <tr><td>H3 · Rear entry (from behind the wing)</td><td class="lose">not possible below z 260</td><td>A mouth at the back of the cheek sits at about y 124; the wing's rear edge, against the car wall, is at y 144. That leaves about 20 mm, against about 60 mm needed for the carrier's stroke (25), its body (15) and fingers (20). No hand or thumb room.</td></tr>
+    <tr><td>H4 · Top drop-in (into a bigger outer cheek)</td><td class="warn">possible, but weak</td><td>The twist on the mount becomes torsion of a vertical post: a 14 × 30 post gives about 1 at a 300 N lean (hand estimate). It also needs a cheek about 23 mm proud.</td></tr>
+    <tr><td><b>H5 · Side pocket on the parent's side, hook-and-drop</b></td><td class="good"><b>possible and strong</b></td><td>Front, back, child side and top stay whole. The opening is a rounded pocket on the outer face, recessed in the cheek. The plug goes in sideways, then drops 8 mm onto a hook. Plastic carries the lean (the hook) and the twist (the plug bends the strong way, walls 25 mm apart); the button only stops it lifting off.</td></tr>
+  </tbody></table>
+
+  <h3>3 · H5: side pocket with hook-and-drop</h3>
+  <div class="grid">
+    <div>
+      <div class="v" id="H5-v"><div class="load">Loading…</div></div>
+      <div class="row" id="H5-c1"></div><div class="row" id="H5-c2"></div><div class="row" id="H5-c3"></div><p class="st" id="H5-st"></p>
+    </div>
+    <div>
+      <div class="d" id="H5-d"></div>
+      <p><b>What it is:</b> a rounded pocket in the wing's outer (parent-side) face, 30 long × 42 tall × about 19 deep (down to d' 6, leaving a 10 mm inner wall), with a flared "exhaust tip" rim. The carrier's plug goes in sideways toward the child and drops 8 mm, so a hook at its foot sits under a lip in the pocket floor. A flange 6 mm proud covers the drop gap and feathers into the face. The push button on the flange's outer face only stops the plug lifting off; the plastic carries the load. Measured: 6.2 mm from strap slit S1, 21.8 mm above the z 186 hole, a 6.3 mm front wall and a 10.4 mm inner wall.</p>
+      <p><b>Load paths:</b> an outward lean pulls the plug outward along its insertion axis, and the hook carries that, not the latch. The twist (yaw) bends the 30 mm long plug the strong way, with the pocket's front and back walls about 25 mm apart (today: about 8 mm). Downward loads and gravity seat it on the hook. Only an upward load (lifting the pad) reaches the button's block.</p>
+      <p><b>Connect / release (parent):</b> from the parent's side, put the plug into the pocket, push it in, let it drop: it clicks. To release, press the button, lift 8 mm, pull outward. The button is on the parent's side, facing outward. <b>It needs hand room beside the car's side wall</b> (about 25 mm stroke plus fingers outboard of the flange). That depends on the car and is not checked. <b>The mock carrier also reaches x 178, 13 mm past the arm-rest line (x 165)</b>, because the arm leaves from the outer side: the arm path has to be tucked in CAD.</p>
+      <p><b>Arm and seating:</b> the arm leaves the flange's front and runs round the front edge to the pad, like today's arm. So the large 5-year-old's ~25 mm overlap with the arm is unchanged, and needs the same fit check. The child side of the wing is untouched with the kit on and off.</p>
+      <p><b>Strength (HAND ESTIMATES, not the contact model):</b> plug in yaw ≈ 7 lean / 5 corner; plug in twist ≈ 10; pocket wall bearing ≈ 8 / 5.4; the 6 mm front wall in shear ≈ 3.7 at a 300 N lean. So the mount is no longer the limit. The kit gives at the arm (≈ 570 N lean) and the tenon fuse (≈ 350 N corner), and the wing would not dent below about 1000 N. <b>Prongs are not needed</b> by this estimate. If wanted on an arm, two Ø8 rods along the insertion axis would sit inside the pocket, with keyhole bores for the drop: hidden, like everything else. <b>The CAD agent should run the contact model on H5 before it is trusted.</b></p>
+      <p><b>Mock limits:</b> the hook ledge, latch groove and spring are not modelled. The arm is a sweep of the 22 × 31 section along a simple curve. The connect animation moves along one diagonal instead of in then down. Two thin lines visible deep inside the pocket in the close-up are a mesh artefact of the mock, not geometry.</p>
+    </div>
+  </div>
+
+  <h3>4 · Compared with B, C and D</h3>
+  <table><thead><tr><th></th><th>B · tongue + prongs</th><th>C · tall tongue</th><th>D · tall + prongs</th><th>H5 · side pocket, hook-and-drop</th></tr></thead><tbody>
+    <tr><td>Hole from the front</td><td class="lose">69 mm notch + 2 holes</td><td class="lose">74 mm notch</td><td class="lose">101 mm notch + 2 holes</td><td class="win">none</td></tr>
+    <tr><td>First gives, lean / corner</td><td>≈ 480–780 / 330–540 N</td><td class="lose">wing dents 483 / 345 N</td><td class="win">arm 570 / fuse 350 N</td><td class="win">arm ≈ 570 / fuse ≈ 350 N (hand estimate)</td></tr>
+    <tr><td>Prongs</td><td>always</td><td>none</td><td>always</td><td>not needed (optional, hidden)</td></tr>
+    <tr><td>Use</td><td>press, slide back, click</td><td>same</td><td>same</td><td class="warn">push in from the side, drop, click; press, lift, pull out. Needs room beside the car wall</td></tr>
+    <tr><td>Looks, kit off</td><td>front notch</td><td>front notch</td><td>front notch</td><td>a rounded pocket on the parent's side only</td></tr>
+    <tr><td>Looks, kit on</td><td>nose in the front edge</td><td>same</td><td>same</td><td>a flange on the parent's side; the arm wraps the front edge</td></tr>
+  </tbody></table>
+  <p class="rec"><b>Recommendation:</b> <b>H5, the side pocket with hook-and-drop</b>. It is the only layout that keeps the front, child side and top whole, and by the hand estimate it is also the strongest without prongs: the kit's arm or fuse gives first, never the wing. Before CAD: (1) the CAD agent runs the contact model on H5; (2) check the hand room beside the car's side wall; (3) a fit check of the arm against a large 5-year-old. If H5 fails (2), the fallback is an 80 mm front-edge tongue (no prongs; kit gives before the wing), which shows a front notch.</p>
+</section>
+
+<section id="compare">
+  <h2>Side by side, against A (today's tongue)</h2>
+  <table><thead><tr><th></th><th>A · Current tongue</th><th>B · + two carbon prongs</th><th>C · Tall tongue (R2 + Ø2 rods)</th><th>D · Tall + prongs</th></tr></thead><tbody>
+    <tr><td><b>Strength</b>, 300 N lean / corner (mount)</td><td class="lose">0.95 / 0.65</td><td>≈ 1.6–2.6 / 1.1–1.8</td><td>≈ 1.9 / 1.3 (1.57 / 1.09 plain)</td><td class="win">mount ≥ 2.5 / 2.2–3; the kit is then limited by the arm and fuse (≈ 1.9 / 1.16)</td></tr>
+    <tr><td><b>First gives</b>, lean / corner</td><td class="lose">the WING dents, ≈ 240 / 170 N</td><td>≈ 480–780 / 330–540 N (tongue)</td><td class="lose">the WING dents, ≈ 483 / 345 N</td><td class="win">≈ 570 / 350 N: the arm / tenon fuse (reprintable); the wing only at ≈ 735–750 / 525 N</td></tr>
+    <tr><td><b>Look, kit on</b></td><td class="win">40 mm nose, hairline seams</td><td>69 mm nose; prongs hidden</td><td>74 mm nose, same look, taller</td><td>101 mm nose, same look; prongs hidden</td></tr>
+    <tr><td><b>Look, kit off</b></td><td class="win">40 mm notch + slot (cap)</td><td class="lose">69 mm notch + slot + 2 round holes</td><td>74 mm notch + tall slot, rounded mouth (cap)</td><td class="lose">101 mm notch + tall slot + 2 round holes (cap)</td></tr>
+    <tr><td><b>Seating</b> (child, kit on / off)</td><td colspan="4" id="seat-row">nothing on the child's side changes in any of them; numbers below</td></tr>
+    <tr><td><b>Ease of use</b></td><td>press, slide back, click; press, pull</td><td>same; the prongs guide it in, a little stiffer</td><td>same as A</td><td>as B</td></tr>
+    <tr><td><b>Part count</b></td><td class="win">carrier, button, sleeve, spring</td><td class="lose">+ 2 Ø8 + 4 Ø2 carbon rods, set in at a print pause</td><td>+ 2 Ø2 rods</td><td class="lose">+ 2 Ø8 + 2 Ø2 rods, at a print pause</td></tr>
+    <tr><td><b>Print risk</b></td><td>slot ceiling bridge; wedge and rib fit</td><td class="lose">+ straight tight holes; rod bond; stock rod quality</td><td>taller slot bridge (45° roof or support)</td><td class="lose">C's + straight tight holes, rod bond</td></tr>
+    <tr><td><b>Pad heights</b></td><td colspan="4">172–282 (six) for all: the arm still attaches at z 227</td></tr>
+  </tbody></table>
+  <p class="callout"><b>⚠ Seating check needed, in all options.</b> With the kit on, the large 5-year-old's upper arm overlaps the pad's <b>arm</b> by about 25 mm (the small 2-year-old clears it by about 8 mm). It comes from the arm's path, not from the mount, so it is the same for A, B, C and D. The child proxies are rough (cylinders from the measurement table), so this needs a fit check with a real child and probably an arm reroute. With the kit off, the bare wing is 12–35 mm from both proxies in every option.</p>
+  <p class="rec" id="rec"><b>Where it stands:</b> <b>C, the tall tongue, is the cleanest</b>: today's look and parts and about 2× today's strength, but the wing is still the first thing to dent (≈ 483 / 345 N). <b>D, the tall tongue with two carbon prongs, is the only option where a hard knock always breaks a cheap reprintable kit part (the arm or the tenon fuse) before the chair</b>; the wing holds to ≈ 735–750 / 525 N. Its cost is a 101 mm nose, two round holes when the kit is off, and carbon rods set in at a print pause. No option gets the whole kit to 3 at a 300 N lean: once the mount is strong, the arm and the fuse are the limit. A lets the wing dent from ≈ 170 N in a corner knock.</p>
+</section>
+
+<section id="also">
+  <details><summary>Also considered (not in the running)</summary>
+  <ul>
+    <li><b>Tongue + support stay</b> to the arm rest: ≈ 3–8 at a 300 N lean with a short post, but an extra part in 2–3 lengths, a visible post under the pad and an arm-rest change.</li>
+    <li><b>Thick saddle</b> (12–14 mm jaws over both faces): ≈ 3.5–4.7 / 2.4–3.3, but a bulky clamp on the blade. Thin 3 mm jaws: ≈ 0.2 (they bend).</li>
+    <li><b>More, better-placed slots</b> (shorter arms): ≈ 0.95 → 1.10 only: the twist comes from the pad sitting 80 mm in front of the wing, and that doesn't change.</li>
+    <li><b>Child-side socket</b> (flush plug in the inner face): fine for seating (flush when on; a rounded recess when off), but the plug can only be about 10 mm thick, so it fails at ≈ 0.83 / 0.57.</li>
+  </ul></details>
+</section>
+</main>
+<script type="module">
+import { mountReview } from './options.js';
+mountReview().then((o) => { const r = {}; for (const k in o) r[k] = o[k].clearances(); window.__clear = r;
+  const row = document.getElementById('seat-row'); if (row && r.A) { const f = (k) => Object.entries(r[k]).map(([n, d]) => `${n}: ${d > 0 ? d + ' mm' : 'touches'}`).join('; ');
+    row.outerHTML = ['A', 'B', 'C', 'D'].map((k) => `<td>${r[k] ? f(k) : ''}</td>`).join(''); } })
+  .catch((e) => { console.error(e); document.querySelectorAll('.load').forEach((l) => l.textContent = 'Failed to load: ' + e.message); });
+</script>
+</body>
+</html>

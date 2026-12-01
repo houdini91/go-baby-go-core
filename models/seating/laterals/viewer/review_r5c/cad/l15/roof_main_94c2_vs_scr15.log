@@ -1,0 +1,18 @@
+== stl
+main flanks     child (-d) : area    75 mm2, median 44.94, p5 38.97, area < 45.0: 39.3
+main flanks     parent (+d): area    74 mm2, median 44.98, p5 40.80, area < 45.0: 40.8
+all flank-like  child (-d) : area   150 mm2, median 45.41, p5 39.74, area < 45.0: 61.9
+all flank-like  parent (+d): area   167 mm2, median 45.43, p5 39.14, area < 45.0: 79.0
+  < 45 in front ramp (t' < -5)        :   19.7 mm2, min 34.4
+  < 45 in rear wedge taper (t' > 3)   :   46.6 mm2, min 37.5
+  < 45 in ridge blend (z > 302)       :   11.5 mm2, min 34.1
+  < 45 in other                       :   63.1 mm2, min 40.5
+== <scratchpad>/l15/wscr
+main flanks     child (-d) : area    72 mm2, median 45.97, p5 39.05, area < 45.0: 15.4
+main flanks     parent (+d): area    81 mm2, median 45.95, p5 41.80, area < 45.0: 8.1
+all flank-like  child (-d) : area   154 mm2, median 46.07, p5 38.11, area < 45.0: 45.3
+all flank-like  parent (+d): area   162 mm2, median 46.23, p5 40.03, area < 45.0: 40.5
+  < 45 in front ramp (t' < -5)        :   15.0 mm2, min 34.4
+  < 45 in rear wedge taper (t' > 3)   :   52.8 mm2, min 37.7
+  < 45 in ridge blend (z > 302)       :   12.8 mm2, min 38.7
+  < 45 in other                       :    5.3 mm2, min 42.1

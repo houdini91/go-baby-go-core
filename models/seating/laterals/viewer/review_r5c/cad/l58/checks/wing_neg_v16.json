@@ -1,0 +1,36 @@
+{
+ "results": [
+  {
+   "ref": "stl_l53/left_wing.stl",
+   "test": "~/research/onshape/gobabygo/chair_mesh/chair_left_wing.stl",
+   "vol_ref": 336.3686466379228,
+   "vol_test": 317.57540907609956,
+   "dvol": 0.05587095512517496,
+   "p999": 12.801244349651446,
+   "max": 13.118801855192212,
+   "mean": 0.9394833668071046,
+   "watertight": false,
+   "pass": false,
+   "side": "left_wing"
+  },
+  {
+   "ref": "stl_l53/right_wing.stl",
+   "test": "~/research/onshape/gobabygo/chair_mesh/chair_right_wing.stl",
+   "vol_ref": 337.1725315481786,
+   "vol_test": 317.50788386284535,
+   "dvol": 0.058322211465566355,
+   "p999": 12.814193009770793,
+   "max": 13.114884124267688,
+   "mean": 0.9585536060888278,
+   "watertight": false,
+   "pass": false,
+   "side": "right_wing"
+  }
+ ],
+ "tol": {
+  "dvol": 0.001,
+  "p999": 0.05,
+  "max": 0.25
+ },
+ "verdict": "FAIL"
+}

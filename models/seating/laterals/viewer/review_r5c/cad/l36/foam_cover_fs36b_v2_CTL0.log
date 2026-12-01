@@ -1,0 +1,5 @@
+side x-: foam V 113060 mm3 A 16280 mm2 (watertight cover True); volume outside 0.00 mm3 (0 of 500 pts: in cover material 0, escaping 0); visible surface 0.00 mm2 (0 of 500 pts); seam rays set apart (pass < 0.05 from a coincident contact): vol 1 surf 0 pts
+side x+: foam V 113060 mm3 A 16280 mm2 (watertight cover True); volume outside 0.00 mm3 (0 of 500 pts: in cover material 0, escaping 0); visible surface 32.56 mm2 (1 of 500 pts); seam rays set apart (pass < 0.05 from a coincident contact): vol 1 surf 0 pts
+   visible at e.g. (83.7 31.4 133.2)
+RESULT FAIL (gate: 0 foam points outside the cover, 0 foam surface points visible)
+EXIT=1

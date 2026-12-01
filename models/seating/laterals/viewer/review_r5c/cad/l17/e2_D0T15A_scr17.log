@@ -1,0 +1,14 @@
+GBG-SP-DP-D0-T15A-r5c depth piece.stl: carrier min x (tenon tip) 115.15; tip-face triangles 89 area 354.6 mm2
+  rays with wall < 2.0: 24 of 576 at y 30.5..37.0, z 171.0..177.1 (tip face y 30.1..46.0 z 171.0..195.0); walls [0.0, 0.03, 0.07, 0.13, 0.23, 0.49, 0.57, 0.61, 0.65, 0.73]
+  tip -> step face gap: min 0.08 median 0.08; WALL in front of the tip (to the next cut): min 0.00 p5 2.35 median 10.32 (rays 576)
+  depth piece x carrier: overlap 0.000 mm3
+  depth piece x pad shell: overlap 5.287 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (1).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (6).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (4).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (5).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (7).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22.stl: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (2).st: overlap 0.000 mm3
+  depth piece x GBG-SP-CF2-r5c carbon pin Ø2 x 22 (3).st: overlap 0.000 mm3
+EXIT=0

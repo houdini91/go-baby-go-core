@@ -1,0 +1,19 @@
+# command: <l10venv>/python l20/pinch_push.py stl/carriers 'GBG-SP-AR-L-<c>-r5c carrier.stl' 5.5  (stl/carriers = the 8cb5 export, lane 17)
+GBG-SP-AR-L-L-LO-r5c carrier.stl: 8967 back-facing pts within 30 (~4180 mm2); straight push: closing through 5 1329 mm2 (in the mouth projection 125)
+  outside the mouth: z 206..306 d' -5.8..24.0 t' -19.3..-14.1 seated gap 0.30..4.99
+  neck G 5.5: closing5 left outside the mouth 0 mm2
+  neck G 5.5: seated 5-12 band outside the mouth 731 mm2; min seated gap outside the mouth 5.45
+GBG-SP-AR-L-S-LO-r5c carrier.stl: 7766 back-facing pts within 30 (~3388 mm2); straight push: closing through 5 1404 mm2 (in the mouth projection 121)
+  outside the mouth: z 205..306 d' -5.9..24.1 t' -19.3..-14.1 seated gap 0.30..5.00
+  neck G 5.5: closing5 left outside the mouth 0 mm2
+  neck G 5.5: seated 5-12 band outside the mouth 313 mm2; min seated gap outside the mouth 5.48
+GBG-SP-AR-L-L-HI-r5c carrier.stl: 7579 back-facing pts within 30 (~3402 mm2); straight push: closing through 5 1326 mm2 (in the mouth projection 120)
+  outside the mouth: z 205..306 d' -5.9..24.0 t' -19.3..-14.1 seated gap 0.31..4.99
+  neck G 5.5: closing5 left outside the mouth 0 mm2
+  neck G 5.5: seated 5-12 band outside the mouth 302 mm2; min seated gap outside the mouth 5.46
+GBG-SP-AR-L-S-HI-r5c carrier.stl: 7181 back-facing pts within 30 (~3097 mm2); straight push: closing through 5 1344 mm2 (in the mouth projection 123)
+  outside the mouth: z 205..306 d' -5.9..24.0 t' -19.3..-14.1 seated gap 0.29..4.96
+  neck G 5.5: closing5 left outside the mouth 0 mm2
+  neck G 5.5: seated 5-12 band outside the mouth 237 mm2; min seated gap outside the mouth 5.49
+
+[exited with code 0]

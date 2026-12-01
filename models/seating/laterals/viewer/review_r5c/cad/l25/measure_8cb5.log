@@ -1,0 +1,35 @@
+patch d' 19.5: z 231: x=164.5 at t' -25.77, x=165 at t' -26.60 | z 244: x=164.5 at t' -25.71, x=165 at t' -26.53 | z 257: x=164.5 at t' -25.65, x=165 at t' -26.47  (neck t' -19.77, mouth -14.27)
+patch d' 19.0: z 231: x=164.5 at t' -26.43, x=165 at t' -27.25 | z 244: x=164.5 at t' -26.36, x=165 at t' -27.19 | z 257: x=164.5 at t' -26.30, x=165 at t' -27.12  (neck t' -19.77, mouth -14.27)
+patch d' 18.5: z 231: x=164.5 at t' -27.08, x=165 at t' -27.90 | z 244: x=164.5 at t' -27.02, x=165 at t' -27.84 | z 257: x=164.5 at t' -26.96, x=165 at t' -27.78  (neck t' -19.77, mouth -14.27)
+z 231 t'  -26.0: carrier surfaces along -d' from d' 40: 19.33, -10.51
+z 231 t'  -22.0: carrier surfaces along -d' from d' 40: 22.39, -7.44
+z 231 t'  -18.0: carrier surfaces along -d' from d' 40: 24.15, -5.40
+z 231 t'  -15.5: carrier surfaces along -d' from d' 40: 23.58, -4.15
+z 237 t'  -26.0: carrier surfaces along -d' from d' 40: 3.96, -7.21
+z 237 t'  -22.0: carrier surfaces along -d' from d' 40: 22.36, 17.93, 11.09, 8.55, 4.82, 2.81, 2.40, -5.70
+z 237 t'  -18.0: carrier surfaces along -d' from d' 40: 24.15, 8.55, 4.83, -4.21
+z 237 t'  -15.5: carrier surfaces along -d' from d' 40: 23.58, 8.55, 4.84, -2.81
+z 244 t'  -26.0: carrier surfaces along -d' from d' 40: 4.10, 1.23
+z 244 t'  -22.0: carrier surfaces along -d' from d' 40: 22.34, 18.25, 11.09, -2.38
+z 244 t'  -18.0: carrier surfaces along -d' from d' 40: 24.15, -2.40
+z 244 t'  -15.5: carrier surfaces along -d' from d' 40: 23.58, -1.41
+z 251 t'  -26.0: carrier surfaces along -d' from d' 40: 8.03, 1.20
+z 251 t'  -22.0: carrier surfaces along -d' from d' 40: 22.31, 18.04, 11.09, -2.34
+z 251 t'  -18.0: carrier surfaces along -d' from d' 40: 24.15, -2.40
+z 251 t'  -15.5: carrier surfaces along -d' from d' 40: 23.58, -1.41
+z 257 t'  -26.0: carrier surfaces along -d' from d' 40: 19.23, 1.20
+z 257 t'  -22.0: carrier surfaces along -d' from d' 40: 22.29, -2.34
+z 257 t'  -18.0: carrier surfaces along -d' from d' 40: 24.15, -2.38
+z 257 t'  -15.5: carrier surfaces along -d' from d' 40: 23.58, -1.42
+lowest / highest carrier surface along d' (t' x z grid; lowest = child-side outer face, highest = parent side):
+  t'  -30.0: lowest -11.64..  2.93  highest   5.78..  9.92  (z 233..255)
+  t'  -29.0: lowest -11.25..  2.99  highest   5.11..  8.66  (z 233..255)
+  t'  -28.0: lowest -10.83..  2.87  highest   4.21..  7.44  (z 233..255)
+  t'  -27.0: lowest -10.24..  2.47  highest   4.10..  7.27  (z 233..255)
+  t'  -26.0: lowest  -9.65..  1.22  highest   4.10..  8.03  (z 233..255)
+  t'  -25.0: lowest  -9.08.. -0.25  highest   4.11.. 20.02  (z 233..255)
+  t'  -24.0: lowest  -8.51.. -1.48  highest   4.11.. 20.85  (z 233..255)
+  t'  -23.0: lowest  -7.80.. -2.04  highest  21.53.. 21.61  (z 233..255)
+  t'  -22.0: lowest  -7.17.. -2.33  highest  22.30.. 22.38  (z 233..255)
+  t'  -21.0: lowest  -6.66.. -2.44  highest  23.06.. 23.14  (z 233..255)
+EXIT=0

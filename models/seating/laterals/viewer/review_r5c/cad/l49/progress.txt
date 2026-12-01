@@ -1,0 +1,10 @@
+lane 49 start base 6930d6f; FS1 expected fs47h (43bdcb1); target fs47i (19b5920); no /api from page scripts, no MCP calls; browser REST 429 until ~21:30
+FS1 UI editor = Ace (one .ace_editor). Read text: 330758 B, 4218 lines, unix NL, no CR. sha256 405ab658...4dbc6db34f == git show 43bdcb1 (fs47h) -> MATCH
+Applied 2 hunks with session.replace (rows 2690-2694 -> 16 lines; 2848-2854 -> 1 line), old text checked per hunk first. sha256 84fe00ce...0a421061e370 == git show 19b5920 (fs47i) -> MATCH (331011 B)
+Commit button clicked: '*' gone, no editor annotations, no error toast. Page reload: editor text sha == fs47i -> server holds fs47i.
+PS1 opened for regen.
+PS1 with fs47i: 'Loading studio data' for ~30 min (Features 0, Parts 0), then the page error 'Onshape encountered a problem with your last operation' (support code e57384a6cc53eaa205b4236a). Not a build verdict: the studio never loaded.
+REVERT (skill §7): FS1 editor -> fs47h by the reverse 2 hunks, sha checked == 405ab658...4dbc6db34f before commit; after reload server text == fs47h. PS1 reopened to check that it loads again.
+PS1 on fs47h after revert: page error after 641 s (support code bab3b21946d2619ccf46fe91), Features 0 Parts 0 -> the load failure is NOT fs47i-specific. Control: SCRATCH lane39 PS opened.
+Control: SCRATCH lane39 PS (FS = SFS, unchanged this lane) loaded in 10 s: Features 236, Parts 47. It needed no regen (cached), PS1 needs a full regen (FS1 changed twice). Consistent with the lead's reading: account-wide 429 also blocks the UI's regen of PS1. Not proven.
+Lane end (lead): no more Onshape edits; loopback 4449 stopped; page watcher cleared; resume after 21:30.

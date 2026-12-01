@@ -1,0 +1,81 @@
+== carwing
+L total 1.14 mm3
+    0.58 mm3  depth 0.472  thick 0.166  d'  13.83.. 14.63  t'   9.17.. 10.01  z  277.2.. 280.2
+    0.34 mm3  depth 0.428  thick 0.146  d'   7.43..  8.18  t'   9.23..  9.99  z  277.1.. 279.5
+    0.16 mm3  depth 0.277  thick 0.085  d'   3.07..  3.61  t'   0.96..  5.93  z  274.3.. 274.8
+R total 0.27 mm3
+    0.26 mm3  depth 0.458  thick 0.081  d'  13.83.. 14.63  t'   9.17.. 10.01  z  277.2.. 280.2
+    0.02 mm3  depth 0.422  thick 0.024  d'   7.43..  8.17  t'   9.23..  9.99  z  278.6.. 279.5
+EXIT=0
+== lipgap2
+  sector   90.. 135: min 0.21 max 1.25; > 0.5 at t' -14.0..-11.5 dd 0.4..2.9 z 298..303
+  sector  135.. 180: min 0.24 max 1.25; > 0.5 at t' -14.3..-11.9 dd 0.4..3.0 z 292..299
+lipgap.py zone dd < 6.0: n 10045 gap min 0.15 p50 0.73 p95 2.41 max 3.48; > 0.5: 73.8 %, < 0.25: 5.4 %
+  sector -180..-135: min 0.32 max 1.79; > 0.5 at t' -14.3..-10.6 dd 0.4..6.0 z 209..218
+  sector -135.. -90: min 0.40 max 2.41; > 0.5 at t' -14.3..-10.5 dd 1.5..6.0 z 204..211
+  sector  -90.. -45: min 0.42 max 2.82; > 0.5 at t' -14.0..-10.5 dd 1.4..6.0 z 204..211
+  sector  -45..   0: min 0.30 max 3.34; > 0.5 at t' -13.9..-10.5 dd 0.4..6.0 z 208..218
+  sector    0..  45: min 0.15 max 3.48; > 0.5 at t' -13.9..-12.1 dd 0.4..6.0 z 219..301
+  sector   45..  90: min 0.22 max 2.14; > 0.5 at t' -13.9..-11.4 dd 0.4..6.0 z 298..306
+  sector   90.. 135: min 0.21 max 1.93; > 0.5 at t' -14.2..-11.5 dd 0.4..6.0 z 298..306
+  sector  135.. 180: min 0.24 max 2.48; > 0.5 at t' -14.3..-11.9 dd 0.4..6.0 z 292..302
+EXIT=0
+== lipgap3
+lip zone (all, = lipgap.py zone):         n 10005 min 0.15 p50 0.74 p95 2.40 max 3.48
+UNDER THE COLLAR (ray -t' hits the carrier <= 6): n 8840 min 0.15 p50 0.66 p95 1.60 max 2.31 | > 0.5: 70.4 %, < 0.25: 5.7 %
+not under the collar (bare front face, excluded): n 1165 min 1.39 p50 2.30 p95 3.24 max 3.48
+  sector -180..-135: n 383 min 0.37 p95 1.48 max 1.78; > 0.5 at t' -14.3..-10.5 dd 0.4..6.0 z 209..218
+  sector -135.. -90: n 335 min 0.40 p95 2.13 max 2.31; > 0.5 at t' -14.3..-10.5 dd 1.4..5.9 z 205..211
+  sector  -90.. -45: n 325 min 0.42 p95 2.19 max 2.30; > 0.5 at t' -14.0..-10.5 dd 1.4..5.9 z 205..211
+  sector  -45..   0: n 323 min 0.28 p95 1.56 max 1.93; > 0.5 at t' -13.9..-10.5 dd 0.4..5.9 z 209..218
+  sector    0..  45: n 3160 min 0.15 p95 1.50 max 1.93; > 0.5 at t' -13.9..-12.0 dd 0.4..6.0 z 219..301
+  sector   45..  90: n 392 min 0.26 p95 1.43 max 2.12; > 0.5 at t' -13.9..-11.6 dd 0.4..6.0 z 298..306
+  sector   90.. 135: n 409 min 0.21 p95 1.44 max 1.99; > 0.5 at t' -14.2..-11.6 dd 0.4..6.0 z 298..306
+  sector  135.. 180: n 407 min 0.24 p95 1.38 max 1.76; > 0.5 at t' -14.3..-11.9 dd 0.4..6.0 z 292..301
+EXIT=0
+== carbonskin
+8 pins, carriers: ['GBG-SP-AR-L-L-LO-r5c carrier.stl', 'GBG-SP-AR-R-L-LO-r5c carrier.stl', 'GBG-SP-AR-R-S-LO-r5c carrier.stl']
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (1).stl                    in GBG-SP-AR-L-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x 115.4 y 35.9 z 192.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (2).stl                    in GBG-SP-AR-L-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x 115.4 y 44.8 z 174.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (3).stl                    in GBG-SP-AR-L-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x 115.4 y 35.9 z 174.0), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (4).stl                    in GBG-SP-AR-R-S-LO-r5c carrier.s: length 22.0, skin min 1.40 (at x -115.4 y 42.5 z 216.3), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (5).stl                    in GBG-SP-AR-R-S-LO-r5c carrier.s: length 22.0, skin min 1.40 (at x -115.4 y 33.5 z 216.3), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (6).stl                    in GBG-SP-AR-R-S-LO-r5c carrier.s: length 22.0, skin min 1.40 (at x -115.4 y 42.5 z 193.7), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22 (7).stl                    in GBG-SP-AR-R-S-LO-r5c carrier.s: length 22.0, skin min 1.40 (at x -115.4 y 33.5 z 193.7), outside 0.0 %
+GBG-SP-CF2-r5c carbon pin Ø2 x 22.stl                        in GBG-SP-AR-L-L-LO-r5c carrier.s: length 22.0, skin min 1.50 (at x 115.4 y 44.8 z 192.0), outside 0.0 %
+WORST skin 1.40 (PASS >= 1.2)
+EXIT=0
+== parentface
+GBG-SP-AR-L-L-LO-r5c carrier.stl flat +x tris 75 area 1478 connected regions 1 x max 164.50
+EXIT=0
+== captive
+static: button^car 0.000 arm^car 0.000 shaft^car 0.000 sleeve^car 0.001 button^arm 0.000 arm^shaft 0.000 button^sleeve 0.000
+insertion (arm + button along +x): 0.5:0.00/0.00 1.0:0.00/0.00 1.5:0.00/0.00 2.0:0.00/0.00 2.5:0.00/0.00 3.0:0.00/0.00 3.5:0.00/0.00 4.0:0.00/0.00 4.5:0.00/0.00 5.0:0.00/0.00 5.5:0.00/0.00 6.0:0.00/0.00 6.5:0.00/0.00 7.0:0.00/0.00 7.5:0.00/0.00 8.0:0.00/0.00
+turn sign +1: arm x max 159.39 -> 161.90
+turn sign -1: arm x max 159.39 -> 157.99
+press  25%: arm^car 0.000 button^car 0.000 arm^button 0.000
+press  50%: arm^car 0.000 button^car 0.000 arm^button 0.000
+press  75%: arm^car 0.000 button^car 0.000 arm^button 0.000
+press 100%: arm^car 0.000 button^car 0.010 arm^button 0.000
+past rest 1.5 deg: arm^car 0.000 (lug on the stop wall expected ~0)
+past rest 3.0 deg: arm^car 0.073 (> 0 = the stop wall stops it)
+EXIT=0
+== insert
+beta -20: worst overlap 0.274 mm3 at s 0.5
+beta +30: worst overlap 22.316 mm3 at s 0.5
+beta -30: worst overlap 0.004 mm3 at s 0.5
+beta +40: worst overlap 26.800 mm3 at s 0.5
+beta -40: worst overlap 0.000 mm3 at s 0.0
+beta +50: worst overlap 26.264 mm3 at s 0.5
+beta -50: worst overlap 0.000 mm3 at s 0.0
+beta -10: worst overlap 0.979 mm3 at s 0.5
+beta +10: worst overlap 7.711 mm3 at s 0.5
+beta -20: worst overlap 0.274 mm3 at s 0.5
+beta +20: worst overlap 16.540 mm3 at s 0.5
+EXIT=0
+== wallskin
+carrier tris in box 509 outer skin in box 90 inner near 776
+min wall skin -> carrier cavity 1.31 at [152.46  64.86 248.  ]
+min skin -> button at full press 1.57 at [152.84  64.47 248.15]
+EXIT=0
+EXIT=0

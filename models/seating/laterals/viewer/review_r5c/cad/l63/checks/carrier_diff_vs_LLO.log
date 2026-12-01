@@ -1,0 +1,14 @@
+L-S-LO vs L-L-LO: same(<=0.05) above z 319.3? differing pts z 168.1..319.3; max dev at z>=262: 0.234  z>=230: 2.426  vol 98.3 vs 107.9 cm3
+   diff pts per 10 mm z from 160: [758, 9587, 8816, 18227, 16650, 12249, 6210, 4818, 328, 90, 835, 1095, 1250, 1592, 1151, 250]
+L-S-HI vs L-L-LO: same(<=0.05) above z 319.2? differing pts z 168.1..319.2; max dev at z>=262: 29.491  z>=230: 41.100  vol 97.9 vs 107.9 cm3
+   diff pts per 10 mm z from 160: [721, 9425, 8911, 9687, 8428, 6155, 6356, 10347, 11188, 11306, 3161, 0, 0, 2, 711, 310]
+L-L-HI vs L-L-LO: same(<=0.05) above z 319.7? differing pts z 168.1..319.7; max dev at z>=262: 42.309  z>=230: 42.309  vol 104.2 vs 107.9 cm3
+   diff pts per 10 mm z from 160: [755, 9525, 8652, 9538, 8356, 6088, 5671, 5509, 5551, 8279, 11702, 10271, 5184, 2, 1552, 2276]
+R-S-LO vs R-L-LO: same(<=0.05) above z 319.4? differing pts z 168.1..319.4; max dev at z>=262: 0.212  z>=230: 2.429  vol 98.4 vs 108.0 cm3
+   diff pts per 10 mm z from 160: [718, 9596, 8796, 18244, 16472, 12179, 6172, 4874, 333, 0, 0, 0, 0, 0, 0, 207]
+R-S-HI vs R-L-LO: same(<=0.05) above z 319.4? differing pts z 168.1..319.4; max dev at z>=262: 29.574  z>=230: 41.170  vol 97.9 vs 108.0 cm3
+   diff pts per 10 mm z from 160: [709, 9560, 8820, 9593, 8598, 6173, 6422, 10219, 11481, 11000, 3196, 0, 0, 0, 50, 130]
+R-L-HI vs R-L-LO: same(<=0.05) above z 319.8? differing pts z 168.1..319.8; max dev at z>=262: 42.301  z>=230: 42.301  vol 104.3 vs 108.0 cm3
+   diff pts per 10 mm z from 160: [682, 9576, 8535, 9661, 8592, 6207, 5703, 5520, 5711, 8672, 11724, 10089, 5181, 0, 69, 993]
+
+[exited with code 0]

@@ -1,0 +1,11 @@
+A. what holds the button in (as built):
+   flange 12.8 vs lip opening 12.6: 0.10/side; flange vs sleeve inner 12.4: 0.20/side, sleeve can open 0.10/side into its recess -> net 0.10/side
+   flange ledge 0.40 wide x 0.6 thick: bending it 0.1 = 56 % strain (PETG yields ~4 %) -> it shears/shaves, it is NOT a snap
+   split sleeve (wall 0.50, R 10.4): opening it 0.20/side needs 0.006 N at the split -> no stiffness to lean on
+   retention on a rounded 45 deg contact: F = 1.86 x P -> 0.01 N via the sleeve; via the lip (rigid): shaving the 0.10 ledge over 64 mm
+   ledge ploughing at the lip ~ sigma_y x overlap x perimeter = 318 N nominal, 0 N with -0.1 print tolerance per side
+   => pull-off as built: 0 .. 318 N; the same ledge must be shaved going IN, and a 0.1/side print error removes it -> NOT reliably >= 40 N: REJECT (lead rule: deepen the snap or the drop-in channel from under the collar)
+B. drop-in from under the collar (chosen): flange bigger than the lip, button + sleeve placed from inside, chimney closed by
+   flange 13.4 (overlap 0.40/side, 0.30 after -0.1): flange rim shear 1145 N; lip (0.6 flange on a 2.5 lip)
+   flange 13.8 (overlap 0.60/side, 0.50 after -0.1): flange rim shear 1145 N; lip (0.6 flange on a 2.5 lip)
+EXIT=0

@@ -1,0 +1,11 @@
+static: button^car 0.000 arm^car 0.000 shaft^car 0.000 sleeve^car 0.003 button^arm 0.000 arm^shaft 0.000 button^sleeve 0.000
+insertion (arm + button along +x): 0.5:0.00/0.00 1.0:0.00/0.00 1.5:0.00/0.00 2.0:0.00/0.00 2.5:0.00/0.00 3.0:0.00/0.00 3.5:0.00/0.00 4.0:0.00/0.00 4.5:0.00/0.00 5.0:0.00/0.00 5.5:0.00/0.00 6.0:0.00/0.00 6.5:0.00/0.00 7.0:0.00/0.00 7.5:0.00/0.00 8.0:0.00/0.00
+turn sign +1: arm x max 159.39 -> 161.90
+turn sign -1: arm x max 159.39 -> 157.99
+press  25%: arm^car 0.000 button^car 0.000 arm^button 0.000
+press  50%: arm^car 0.000 button^car 0.000 arm^button 0.000
+press  75%: arm^car 0.000 button^car 0.000 arm^button 0.000
+press 100%: arm^car 0.000 button^car 0.006 arm^button 0.000
+past rest 1.5 deg: arm^car 0.000 (lug on the stop wall expected ~0)
+past rest 3.0 deg: arm^car 0.073 (> 0 = the stop wall stops it)
+EXIT=0

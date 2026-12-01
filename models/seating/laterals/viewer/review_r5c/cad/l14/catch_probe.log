@@ -1,0 +1,17 @@
+d'   6.0: first contact gap 0.17 at z 208.1; bearing height within +0.1: 0.7, within +0.3: 1.5
+d'   8.5: first contact gap 0.41 at z 208.1; bearing height within +0.1: 0.4, within +0.3: 0.9
+d'  11.0: first contact gap 0.70 at z 208.1; bearing height within +0.1: 0.3, within +0.3: 1.1
+     z  206.5 wall t'   3.05 catch face t'    nan gap   nan
+     z  207.0 wall t'   2.08 catch face t'   3.10 gap  1.02
+     z  207.5 wall t'   1.67 catch face t'   2.60 gap  0.93
+     z  208.0 wall t'   1.36 catch face t'   2.10 gap  0.74
+     z  208.5 wall t'   0.82 catch face t'   2.00 gap  1.18
+     z  209.0 wall t'    nan catch face t'   2.00 gap   nan
+     z  209.5 wall t'    nan catch face t'   2.00 gap   nan
+     z  210.0 wall t'    nan catch face t'   2.00 gap   nan
+     z  210.5 wall t'    nan catch face t'   2.00 gap   nan
+     z  211.0 wall t'    nan catch face t'   2.00 gap   nan
+d'  13.5: first contact gap 0.38 at z 208.1; bearing height within +0.1: 0.3, within +0.3: 1.0
+d'  16.0: first contact gap 0.19 at z 208.1; bearing height within +0.1: 0.7, within +0.3: 1.5
+catch: d' 5.5..16.5 (11.0 wide), drop 3.0 below the plug floor z 210 (FS CATCH)
+EXIT=0

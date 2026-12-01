@@ -1,0 +1,4 @@
+lip samples 10076 gap to carrier: min 0.21 p50 0.71 p95 2.33 max 3.40
+  sector -180..-135 deg: max gap 2.25  (>0.5: 84 % of samples)
+  sector -135.. -90 deg: max gap 2.30  (>0.5: 68 % of samples)
+  sector  -90.. -45 deg: max gap 3.40  (>0.5: 76 % of samples)

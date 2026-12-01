@@ -1,0 +1,13 @@
+view | sunk | orange seen mm2 | button seen mm2
+head-on            | 0.00 |    0.00 |  257.8
+head-on            | 3.36 |    0.00 |  257.8
+above-outboard-45  | 0.00 |    1.51 |  186.6
+above-outboard-45  | 3.36 |   18.65 |  155.6
+rear-outboard-45   | 0.00 |    0.63 |  186.0
+rear-outboard-45   | 3.36 |   37.10 |  129.3
+front-outboard-45  | 0.00 |    0.67 |  186.2
+front-outboard-45  | 3.36 |   37.10 |  129.6
+wrote l17/tell_latched_headon_8cb5.png
+wrote l17/tell_latched_45_8cb5.png
+wrote l17/tell_unlatched_headon_8cb5.png
+wrote l17/tell_unlatched_45_8cb5.png
