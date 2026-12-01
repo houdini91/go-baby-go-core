@@ -15,3 +15,12 @@ B4 fresh load of Main (w 3d276fb6): Chair PS 232 features, Parts (9); red featur
 B5 Main version "V17 side pads r5c": c3f304eec5c9de8b1d78a4a3
 B6 workspace sidepads-r5c-x renamed "ARCHIVE r5c-x" (Properties dialog, description: archive only, never merge). Not merged.
 REST: 0 calls (UI only). MCP: 0 calls.
+
+== git / docs (release lane, 2026-12-01) ==
+- folder renamed l63 -> l63m (the lead's lane 63 = the short-arm parity fix on sidepads-r5c-main).
+- tags pushed: archive-r5c-{x,docs,design,button,wing,pad}, pre-merge-main (= origin/main 48ff73e).
+- fc82a35: merge laterals-r5c-x @ 45f4d0d + final docs; build.py --check PASSED (V18 id placeholder @@V18@@).
+- HOLD (lead): squash into laterals-v1 and merge to main wait for V18 "V18 side pads r5c (short-arm parity)".
+- Next: lane 63 git commits from laterals-r5c-x merged here; second Onshape merge (Kit PS / Carriers PS / FS-kit "Replace" only),
+  B4-style verify, save V18; fill @@V18@@; drop MERGE_CHECKLIST / PR_DRAFT; untrack the 2 pickles (+ l22 7.5 MB STL); PR A squash
+  -> laterals-v1, PR B squash -> main (squash keeps the pickles out of main's history).
