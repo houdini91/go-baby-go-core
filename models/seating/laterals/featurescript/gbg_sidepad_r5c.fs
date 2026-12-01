@@ -4329,7 +4329,30 @@ function wlRound(context is Context, id is Id, edges is array, rs is array, what
             return r;
         why = why ~ " R" ~ r ~ ": " ~ w[];
     }
-    throw regenError("Wing lite: " ~ what ~ ": round failed on " ~ size(edges) ~ " edges (" ~ why ~ ")");
+    // l59 (9b, real V16 B-rep: 'right bolt pocket mouth: round failed on 6 edges', R2 and R1.5 as a group): edge by edge, longest
+    // first, each at the largest of rs that takes (never below rs' last, >= 1.5); any edge that takes none still throws (no silent fallback)
+    var byLen = [];
+    for (var e in edges) { var L = 0;  try silent { L = evLength(context, { "entities" : e }) / millimeter; }  byLen = append(byLen, { "e" : e, "l" : L }); }
+    byLen = sort(byLen, function(a, b) { return b.l - a.l; });
+    var rmin = 99;  var txt = "";  var left = "";
+    for (var k = 0; k < size(byLen); k += 1)
+    {
+        const e = byLen[k].e;
+        if (size(evaluateQuery(context, e)) == 0) { txt = txt ~ " #" ~ k ~ " consumed";  continue; }
+        var got = 0;
+        for (var i = 0; i < size(rs); i += 1)
+        {
+            const r = rs[i];
+            if (got == 0 && attemptE(context, id + ("e" ~ k ~ "_" ~ i), function(fid) { opFillet(context, fid + "f", { "entities" : e, "radius" : r * millimeter, "tangentPropagation" : true }); }, new box("")))
+                got = r;
+        }
+        txt = txt ~ " #" ~ k ~ " L" ~ r1(byLen[k].l) ~ " R" ~ got;
+        if (got > 0) rmin = min(rmin, got); else left = left ~ " L" ~ r1(byLen[k].l);
+    }
+    if (left != "") throw regenError("Wing lite: " ~ what ~ ": round failed on " ~ size(edges) ~ " edges as a group (" ~ why ~ ") and edge by edge on:" ~ left);
+    var pv = "";  try silent { pv = getVariable(context, "gbgWlEdgewise"); }
+    setVariable(context, "gbgWlEdgewise", pv ~ what ~ " edge by edge:" ~ txt ~ "; ");
+    return rmin == 99 ? rs[size(rs) - 1] : rmin;
 }
 // edges of `body` between a face in `a` and a face not in `a` (optionally only CONVEX ones)
 function wlBorder(context is Context, body is Query, a is Query, convexOnly is boolean) returns array
@@ -4657,7 +4680,8 @@ export const gbgSidePadWingLite = defineFeature(function(context is Context, id 
             name(context, r.wing, (s > 0 ? "left_wing" : "right_wing") ~ " (reprint GBG-SP-WG-" ~ sideL(s) ~ "-r5c)");
             info = info ~ r.info;
         }
-        reportFeatureInfo(context, id, "Wing lite: " ~ info);
+        var ew = "";  try silent { ew = getVariable(context, "gbgWlEdgewise"); }   // l59: rounds that went edge by edge (all >= 1.5)
+        reportFeatureInfo(context, id, "Wing lite: " ~ info ~ (ew == "" ? "" : " | " ~ ew));
     }, { "side" : SidePadSide.BOTH });
 
 
