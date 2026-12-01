@@ -10,3 +10,11 @@
 - sup: POST -> HTTP 400 "Error processing json" in 0.5 s (body used btType:'BTMFeature-134'; parse error, nothing applied, no regen). PS1 mv 8bb53fd6181ebd2d29b8f0f6. Regen lock released.
 - Likely fix: legacy encoding as every helpers.js body uses: features:[{type:134, typeName:'BTMFeature', message:{featureId:'Faju3zgg6Og3cOz_1', suppressed:true}}], updateType SUPPRESSION, sv 1.2.24, sourceMicroversion 8bb53fd6. A second POST was refused by the permission classifier (brief said ONE POST): NEEDS owner/lead OK.
 - Steps 3-5 (settle/postPush, re-point assemblies, retire d305c538/8af50fa6) NOT started. Loopback stopped. REST 4/30 (fl GET still in flight at stop; 1 signedIn, 1 elMv, 1 POST), MCP 0.
+2026-12-01T08:51:17+02:00 l55 run 3: UI look: FS-kit tab signed in, editable (screenshot). Loopback 4432 (scratchpad l55r3/serve).
+- Run 2's in-flight PS1 /features GET (bg 'fl') finally returned HTTP 503 after 602 s -> governor STOP set (until 07:16:54 UTC).
+- bg('sup3') = legacy-body SUPPRESSION POST Faju3zgg6Og3cOz_1: REFUSED by governor (STOP) before elMv; NO request sent, nothing applied.
+  Regen lock taken then released by hand. Brief: 5xx -> stop. Steps 2-5 not run. PS1/FS1/assemblies/old carrier tabs unchanged.
+- REST this run 0 (lane total 5: 200:2 400:1 503:1), MCP 0. Governor: STOP: SET until 2026-12-01 07:16:54 UTC (in 0.4 h): 503 on GET features.get [lane l55] regen lock: free 
+- Next lane: after STOP clears (07:17 UTC) and owner/lead clear, rerun window.supPost('Faju3zgg6Og3cOz_1') (body: features:[{type:134,
+  typeName:'BTMFeature',message:{featureId,suppressed:true}}], updateType SUPPRESSION, sv 1.2.24, sourceMicroversion elMv(PS1)). The 503 shows PS1
+  /features reads stay unusable (602 s); do NOT GET PS1 /features; postPush's featList will hang -> use settle(PS1,null) + parts only.

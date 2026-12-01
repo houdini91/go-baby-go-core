@@ -1,5 +1,5 @@
 # r5c X state (lane 55, 2026-12-01; l54 body below)
-l55 run 2: signed in OK. PS1 /features GET hung (150 s). ONE SUPPRESSION POST -> 400 'Error processing json' (btType body; nothing applied). Retry with legacy {type:134,typeName:'BTMFeature',message:{featureId,suppressed}} needs OK (classifier refused a 2nd POST). Kit id still unconfirmed. Steps 3-5 not started: cad/l55/progress.txt.
+l55 run 3: run 2's hung PS1 /features GET returned 503 after 602 s -> governor STOP (to 07:17 UTC). The legacy-body suppression POST was refused by the governor before sending: 0 REST, nothing applied. Kit id still unconfirmed. Steps 3-5 not started: cad/l55/progress.txt.
 git: sidepads-r5c-x (local). FS unchanged since l53 (fs53k4); FS-kit e 1805b88d mv d727c44b. Kit PS e 0ecd7053 mv 87b63560 (47).
 Carriers (kit-only): e caea4e3d mv b891ddac, CAR_L + CAR_R = 8 carriers + 32 pins + 7 chair. Export cad/stl_l54.
 Review e cd952528: 47/47 fixed; right kit 70 mm out along -t', left latched.
@@ -25,4 +25,4 @@ One side's kit latched; the other side's whole kit (20 inst.) pulled 60-80 mm st
 - Don't REST-read anything that depends on PS1 (Chair – Assembly, old carrier tabs): 300-500 s hangs.
 - Assembly occurrencetransforms refuses fixed instances: unfix in the UI, move, re-fix.
 
-API l55: REST 4/30 (200:2 400:1, 1 GET hung), MCP 0; STOP none, lock free. l54: MCP ~1313, REST 28/60.
+API l55: REST 5 (200:2 400:1 503:1; run 3 sent 0), MCP 0; STOP SET to 07:17 UTC (l55 503), lock free. l54: MCP ~1313, REST 28/60.

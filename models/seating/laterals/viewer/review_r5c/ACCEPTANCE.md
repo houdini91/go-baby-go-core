@@ -6,6 +6,7 @@ Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design 
 
 ## Status at lane 55 (2026-12-01): PS1 light / assembly re-point / carrier-tab retire -- OPEN (not done)
 - PS1 kit suppression NOT applied: the /features GET hung (150 s); the ONE SUPPRESSION POST returned 400 "Error processing json" (btType body; nothing applied, no regen). Kit feature id Faju3zgg6Og3cOz_1 still unconfirmed. Evidence: cad/l55/progress.txt.
+- l55 run 3: run 2's PS1 /features GET returned 503 after 602 s (governor STOP to 07:17 UTC); the corrected suppression POST was refused by the governor before sending. 0 REST, nothing applied; PS1, FS1, Chair – Assembly, kit-off and d305c538 / 8af50fa6 unchanged. Evidence: cad/l55/progress.txt.
 - Chair – Assembly (88a86efd) and kit-off (b6514e54) NOT re-pointed; old carrier tabs d305c538 / 8af50fa6 NOT retired. No geometry changed; all earlier lines stand.
 
 ## Status at lane 31 (2026-11-25): R1.5 around the button cap / opening rim -- NOT CHANGED in Onshape (BLOCKED: Part Studio API throttled)
