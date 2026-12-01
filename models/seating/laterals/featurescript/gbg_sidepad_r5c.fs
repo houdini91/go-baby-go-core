@@ -4182,10 +4182,14 @@ function wlSocket(context is Context, id is Id) returns Query
     const r0 = T_FRONT + ROOF_T0;  const r1 = r0 + ROOF_RAMP;  const tA = XT_END - WEDGE_L;  const tB = XT_END + c;
     const s0 = wlSection(context, id + "s0", SOCK_T0, a, hz, 0);
     opExtrude(context, id + "e0", { "entities" : s0, "direction" : dirT(), "endBound" : BoundingType.BLIND, "endDepth" : (r0 - SOCK_T0) * millimeter });
+    // l58w MCP run 2: two sections with tangentToPlane at both ends -> LOFT_START_CONDITIONS_FAILED. Now 4 sections, roof fraction
+    // f = smoothstep (0, 0.26, 0.74, 1) at r0, +1, +2, r1: the spline loft eases in and out without end conditions
     const s1 = wlSection(context, id + "s1", r0, a, hz, 0);
+    const s1a = wlSection(context, id + "s1a", r0 + ROOF_RAMP / 3, a, hz, 7 / 27);
+    const s1b = wlSection(context, id + "s1b", r0 + 2 * ROOF_RAMP / 3, a, hz, 20 / 27);
     const s2 = wlSection(context, id + "s2", r1, a, hz, 1);
-    opLoft(context, id + "l1", { "profileSubqueries" : [s1, s2], "bodyType" : ToolBodyType.SOLID,
-            "derivativeInfo" : [{ "profileIndex" : 0, "magnitude" : 1, "tangentToPlane" : true }, { "profileIndex" : 1, "magnitude" : 1, "tangentToPlane" : true }] });
+    try { opLoft(context, id + "l1", { "profileSubqueries" : [s1, s1a, s1b, s2], "bodyType" : ToolBodyType.SOLID }); }
+    catch (e) { throw regenError("Wing lite: socket roof ramp loft failed: " ~ toString(e)); }
     opExtrude(context, id + "e2", { "entities" : s2, "direction" : dirT(), "endBound" : BoundingType.BLIND, "endDepth" : (tA - r1) * millimeter });
     const f0 = wlSection(context, id + "f0", WL_FLARE[0], a + WL_FLARE[2], hz + WL_FLARE[2], 0);
     const f1 = wlSection(context, id + "f1", WL_FLARE[1], a, hz, 0);
@@ -4196,7 +4200,7 @@ function wlSocket(context is Context, id is Id) returns Query
             "derivativeInfo" : [{ "profileIndex" : 0, "vector" : dirT(), "magnitude" : 1, "tangentToPlane" : false }] });
     var sks = [];
     for (var i = 0; i <= 4; i += 1) sks = append(sks, qCreatedBy(id + ("s" ~ i), EntityType.BODY));
-    sks = concatenateArrays([sks, [qCreatedBy(id + "f0", EntityType.BODY), qCreatedBy(id + "f1", EntityType.BODY)]]);
+    sks = concatenateArrays([sks, [qCreatedBy(id + "f0", EntityType.BODY), qCreatedBy(id + "f1", EntityType.BODY), qCreatedBy(id + "s1a", EntityType.BODY), qCreatedBy(id + "s1b", EntityType.BODY)]]);
     opDeleteBodies(context, id + "dsk", { "entities" : qUnion(sks) });
     const parts = qUnion([solids(context, id + "e0"), solids(context, id + "l1"), solids(context, id + "e2"), solids(context, id + "l3"), solids(context, id + "fl")]);
     try { opBoolean(context, id + "u", { "tools" : parts, "operationType" : BooleanOperationType.UNION }); }

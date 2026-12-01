@@ -27,7 +27,14 @@ gbgSidePadWingX is unchanged and stays as the reference.
 ## Proofs
 **MCP stub runs** (`proofs/t_wl_s2.fs` = compose + the `stub_wl.fs` stub). The stub wing is a loft of V16 plain-blade sections with W1 filled and the slit closed, and the exact guard points.
 - **Run 1:** compiled with 0 compile notices. Both sides threw at `wlGuard`: the stub's front face at guard point 0 was 0.425 off. That is a stub-fidelity problem (40-point sections), not an FS fault, and it shows the guard works.
-- **Run 2:** see `proofs/mcp_run2.txt` and the lane report.
+- **Run 2:** the guard passed. It failed with `@opLoft LOFT_START_CONDITIONS_FAILED` in the socket roof-ramp loft (two sections, `tangentToPlane` at both ends).
+  FIX: the ramp is now 4 sections (f 0, 7/27, 20/27, 1) with no end conditions.
+- **Run 3** (`proofs/t_wl_s3.fs`):
+  - Built OK: guard, bulge loft, cheek cut + bulge union, and the socket tool.
+  - Both sides THROW `bulge crossing: round failed on 3 edges` (R4: FILLET_OVERLAPS_EDGE_LOOP; R3: FILLET_FACE_RANGE_TOO_LARGE / EDGE_OVERLAPPED_BY_FILLET). The visible error worked as designed.
+  - Stages after the crossing (socket cut, mouth, pocket, pins, the other rounds) are **NOT yet exercised**.
+  - Whether the crossing failure is stub-only is UNDETERMINED: the stub's lofted faces are not the V16 B-rep, and fs47i took R4 on 10 crossing edges per side on the real wing.
+  - **Next (one MCP call):** print the 3 crossing edges (S position, length, dihedral) before the round, and run the rest with `rX` failing soft in the STUB ONLY, to exercise the later stages. Do not add a silent fallback in the FS. If the real wing also fails, the options are a smaller listed radius (R2) or rounding the crossing after the socket cut: both are owner-visible, so list them.
 
 **Local emulation** (`tools/emulate.py`, manifold3d, APPROXIMATE):
 - polylines instead of splines, and ruled lofts;
