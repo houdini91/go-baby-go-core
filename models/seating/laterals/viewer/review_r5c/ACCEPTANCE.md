@@ -751,3 +751,10 @@ The Onshape tab is signed out: "Create account / Sign in", a "shared via a link,
 - Version 'r5c-x wing build fs47i (frozen source)' saved on r5c-x: one POST, HTTP 503 after 600 s, but THREE identical versions exist (09:05/09:11/09:15 UTC). Governor STOP until 09:45:44 UTC.
 - FS in git (not pushed): l56d collar nose + 320 collar top, MCP stub PASS on L/S x LO/HI (collar R3, seam R1.5, 0 left, top 319.5, xmax 161.4; control top 334.1 = red). C2 (ring, dome, TELL2) not implemented: deferred to its own lane. Wing bulge 320 trim deferred.
 - Not done: Derived from the version, Kit PS, export, checks, review assembly.
+
+### Lane 58 status (2026-12-01): BLOCKED at step 1 (frozen-source wing can't be built on sidepads-r5c-main; server errors)
+- Source pinned: r5c-x version df62daf2 (09:05:44 UTC; all 3 copies share doc mv 6d01321b), SCRATCH lane39 PS mv 435cac48 = the l53 wing source.
+- Route 1, std Derived: the picker hung over 60 s on the first try. Route 2, `gbgChairImport` (FS-wing 51fad201 = cad/l58/fs/fswing58.fs, compiled clean): after about 20 min it failed with 'instantiate: Execution error | build+merge: Execution error'; cancelled. Route 3, std Derived again: this time the picker loaded, and the 7 chair parts were picked by name. After about 9 min it failed with 'Onshape encountered a problem' twice (317b9d0e80a6b86e92e3b367, 36d0661cfa319f07e2c65096); the feature shows 'Select entities from another Part Studio', 0 parts. Treated as a 5xx: no retry, no rollback.
+- Wing PS eebd18e0 = that failing Derived only (the V16 Derived was deleted; it is in the PS history). Kit PS, carriers, export, checks and the review assembly were not started.
+- Gate instrument ready: wing_equiv neg control (plain V16 wings vs stl_l53) = FAIL as required (dvol 5.59 / 5.83 %, max 13.1 mm). The positive check had no mesh to compare: UNDETERMINED.
+- Lead decision needed (STATE.md 'Next' A/B/C). REST l58 2/50, MCP 3 calls.
