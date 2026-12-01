@@ -723,3 +723,17 @@ Kit-only regen after an FS-kit push: Parts (47) 180 s after the push (DOM watche
 | interference | 0 unexplained pairs | | PASS |
 | lipgap3 | min 0.12, p95 <= 0.73 | | info |
 Deviations: springs t' -24.3 (press ~13.2 N mu .2, interpolated, accepted band 12.3-13.3; measure on the coupon); web-slot mouth opened 1 mm over each web at the oval rear rim (two 4.9 x 1 mm notches, visible close up, shot 03); rounds below first radius named in the Finish warning (rim pass 2 R0.5 t -15.7 z 244 L 7.2; collar round 3 R1 L 4.3; collar R2.5 fallback t -42.4 L 56).
+
+### Lane 54 status (2026-11-30): carriers on the kit-only setup, review kit-out pose, diagnoses (no FS-kit push: MCP budget spent)
+**Carriers** = "Side pads – Carriers r5c (kit, S/L x LO/HI x L/R)" e caea4e3d (mv b891ddac): copy of the Kit PS (`gbgChairImport`, no chair history) with the kit feature set to `checkSet CAR_L` + a second `gbgSidePadX` `CAR_R`: 47 parts = 7 chair + 8 carriers + 32 carbon pins. Export cad/stl_l54/carriers; stl_l54/*.stl = stl_l53 (Kit PS unchanged, mv 87b63560). Evidence cad/l54/progress.txt, cad/l54/checks.
+**Review assembly** cd952528: right kit (20 instances) pulled 70 mm straight out along -t' (socket + plug visible), left latched; 47/47 fixed. Shots cad/l54/shots/review_*.png.
+
+| check | l54 | verdict |
+|---|---|---|
+| plug sweep REV, all 8 carriers (R mirrored) | 2.08 each, 0 of 93 sections < 2.0 (NC ps1d 1.71 EXIT 1 = red) | PASS (HI now measured) |
+| arm rest straight push, 8 carriers | min 7.53 (L-L-HI, R-L-LO); L-L-LO 7.73 | PASS (>= 7.5) |
+| kit_sharp reachable per carrier | 771-818 mm; S-LO 1239 / 1301 (CTL rmin 3: 2553-3146 = red) | FAIL (known open; S-LO worst) |
+| carrier-set Finish warning | collar round 6/9 < R1.5, round 2 11/12 < R1.0 at t' -37 z 236-279 (LO start cap) | OPEN (same cause as E fin) |
+| E fin / D mark | t_fin MCP: LO start cap edge takes no R3..R1.0 in isolation; HI (s 0.8 at -35) R1.5 | OPEN: fix in next FS-kit push |
+| wavy collar top | zmax 334.3 at t' -31 vs 332.7-332.9 (1.6 mm loft overshoot) | OPEN: next push |
+| rear-rim notches | not clearable invisibly (cutting the lens path splits the button: l54/webtrim.py) | kept; design lane reworks the opening |
