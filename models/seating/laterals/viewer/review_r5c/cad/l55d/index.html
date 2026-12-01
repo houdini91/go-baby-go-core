@@ -1,11 +1,28 @@
-<!doctype html><html><head><meta charset="utf-8"><title>r5c button clean-up (l55d)</title><style>body{font:15px/1.45 system-ui,sans-serif;margin:24px;max-width:1500px;color:#222}h1{font-size:22px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.c img{width:100%;border:1px solid #ddd;border-radius:6px}.c h3{font-size:15px;margin:8px 0 4px}.c p{margin:0;font-size:13.5px}.n{color:#666;font-size:13px}</style></head><body>
-<h1>Side-pad button: today vs 3 concepts (parent side, close view)</h1><p class="n">Concept geometry is APPROXIMATE: manifold3d mock-ups on the real lane-53 STLs, rendered in three.js. Forces are a paper model (ESTIMATE). Top row: straight view. Bottom row: 22 deg oblique. Proofs and the handoff are in this folder.</p><div class="g">
-<div class="c"><img src="img/today.png"><h3>Today (lane 53)</h3><p>The opening is a D shape, cut flat at the wing edge.<br>Web tabs and rim notches show at the seam. The cap sits off-centre.<br>Press 13.16 N worst (mu .2): an accepted deviation.</p></div>
-<div class="c"><img src="img/A.png"><h3>A: centred stadium + snap-in bridge clip</h3><p>12.8 x 31 cap. A tiny clip closes the land over the webs (2 short hairlines).<br>The springs must stay inside the cap, so the press rises to 15.0 N.<br><b>REJECTED</b> on force.</p></div>
-<div class="c"><img src="img/B.png"><h3>B: small cap on a hidden plate, whole-face snap-on panel</h3><p>11 x 27 cap, centred, 0.5 gap, R1.5 rim. Springs move forward under the panel: press 12.5 N.<br>Drop-in proven 0.000 on real l51 meshes (control 61.4).<br>Cost: one ~43 x 133 mm panel, ~300 mm of seam, and the collar face is no longer integral.</p></div>
-<div class="c"><img src="img/C.png"><h3>C: trim ring (PICK)</h3><p>Same cap, mechanics and press as B (12.5 N mu .2, return 4.1 N).<br>A small flush ring is the only new part. Its one deliberate concentric line is open toward the wing.<br>The ring prints flat. It makes the button captive and hides the lugs and webs.</p></div>
+<!doctype html><html><head><meta charset="utf-8"><title>r5c button: trim ring + domed cap (C2)</title><style>body{font:15px/1.45 system-ui,sans-serif;margin:24px;max-width:1500px;color:#222}h1{font-size:22px}h2{font-size:18px;margin-top:28px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.c img{width:100%;border:1px solid #ddd;border-radius:6px}.c h3{font-size:15px;margin:8px 0 4px}.c p{margin:0;font-size:13.5px}.n{color:#666;font-size:13px}table{border-collapse:collapse;font-size:13.5px}td,th{border:1px solid #ddd;padding:4px 8px;text-align:left}</style></head><body>
+<h1>Side-pad button: today vs C2 (trim ring + domed "pillow" cap)</h1>
+<p>You said: <i>"I think it's nicer if it's a bulge, not one with an odd oval in the non-centre of it."</i> So the cap no longer has a dish. It is one smooth bulge. The highest point is 1.3 mm above the ring, right in the middle of the cap, and it rolls softly into the rounded rim. The trim ring stays.</p>
+<p class="n">The geometry is APPROXIMATE: manifold3d mock-ups on the real lane-53 parts, rendered in three.js. Forces come from a paper model (ESTIMATE). Top row: straight view. Bottom row: 22° oblique view. These are the same views as before.</p>
+<div class="g">
+<div class="c"><img src="img/today.png"><h3>Today (lane 53)</h3><p>D-shaped opening with the dish. Tabs and notches show at the seam. Press 13.16 N.</p></div>
+<div class="c"><img src="img/C2.png"><h3>C2, recommended: ring 9.5 wide</h3><p>Centred 11 × 27 cap, domed +1.3, with a 0.5 gap. The ring is wider than in the last round (9.5 vs 5.5) so it covers the spring pockets. <b>Press 12.3 N</b> with a straight push.</p></div>
+<div class="c"><img src="img/C2r55.png"><h3>C2 with the ring you saw (5.5)</h3><p>Same cap. The spring pockets would then have to move back under the ring, and the press goes up to <b>13.7 N</b>. That is over the 12.5 target.</p></div>
+<div class="c"><img src="img/C2unl.png"><h3>C2 unlatched (cap down)</h3><p>When the button is down, an orange strip shows at the bottom of the opening (close-up below).</p></div>
 <div class="c"><img src="img/today_ob.png"></div>
-<div class="c"><img src="img/A_ob.png"></div>
-<div class="c"><img src="img/B_ob.png"></div>
-<div class="c"><img src="img/C_ob.png"></div>
-</div><p><b>Pick: C.</b> It gives the clean centred stadium the owner asked for, with one deliberate line and the lowest risk. B looks the same but makes the whole collar face a loose panel. A fails on press. Open: tell placement, ring snap hooks, and the spring lug room at t' -32.6 (CAD checks). Handoff: HANDOFF.md, patch: patches/l55d_C_constants.diff.</p></body></html>
+<div class="c"><img src="img/C2_ob.png"></div>
+<div class="c"><img src="img/C2r55_ob.png"></div>
+<div class="c"><img src="img/C2unl_ob.png"></div>
+</div>
+<h2>The orange "not latched" tell, seen from above (standing parent)</h2>
+<div class="g"><div class="c"><img src="img/C2_up.png"><h3>Latched</h3><p>No orange. The strip sits below the ring, behind the cap.</p></div><div class="c"><img src="img/C2unl_up.png"><h3>Unlatched</h3><p>The orange arc shows under the cap's lower end.</p></div></div>
+<h2>Checks (local, on mock-ups)</h2>
+<table><tr><th>check</th><th>result</th></tr>
+<tr><td>Dome height</td><td>+1.30 mm above the ring at the centre. The rim is +0.2 and rounds off with R1.5.</td></tr>
+<tr><td>Press (μ 0.2, straight push)</td><td>12.26 N worst thumb, which meets the 12.5 target (today 13.16). Angled push: 11.3–11.6 N.</td></tr>
+<tr><td>Return</td><td>≥ 4.07 N, so it springs back firmly.</td></tr>
+<tr><td>Width |x|</td><td>162.7 at the crown, under the 165 limit.</td></tr>
+<tr><td>Ring fitted after the button</td><td>0.000 mm³ overlap all the way in. The cap and the hole both run along the button's stroke.</td></tr>
+<tr><td>Finger pinch at the ring gap</td><td>The gap is 0.4–0.5 when latched and only opens while you press (4.0 at the bottom). It never closes on a finger.</td></tr>
+<tr><td>Orange tell</td><td>Latched: hidden. A ray check saw at most 1 of 150 points at grazing angles. Unlatched: 7–39 % of the strip is visible from 20–70° above.</td></tr>
+<tr><td>Printing</td><td>The button prints on its end as today: the dome is a gentle side face. The ring prints face-down.</td></tr></table>
+<p><b>One question for you:</b> is the wider ring (9.5, recommended, 12.3 N) OK, or do you prefer the narrower ring you saw before (5.5, 13.7 N press)? Handoff: HANDOFF.md. Patch: patches/l55e_C2_constants.diff.</p>
+</body></html>
