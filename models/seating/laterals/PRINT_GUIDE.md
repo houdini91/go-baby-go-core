@@ -12,8 +12,12 @@ each part to the orientation below in the slicer. Overhang audit: `cad/l29/print
 push close a gap a finger could be in. That is an adult fitting step only (D-sp-021): push the pad home with the seat empty, then
 seat the child.
 
-**Before printing anything, weigh 2 stock springs** at 14.3 mm (build pack test plan, test 0): the 2-spring oval button holds its
-force rules only within about -1.5 / +2 % of the nominal spring rate (D-sp-022, S2).
+**Before printing anything, sort the springs** (l62d, lead 2026-12-01: AliExpress 304SS 0.3 x OD 5 x 45, listing 1005009278595597,
+variant 45mm / 0.3mm-10Pcs / 5.0mm; buy 100). Their rate is not published, so every spring is rate-tested: print the spring fixture
+(coupon, stop sleeves L 16.2 / 14.3), squeeze each spring to the 14.3 sleeve on a kitchen scale and keep only **167-184 g
+(1.64-1.81 N = k 0.0533-0.0589 N/mm, +-5 % of 0.0561)**. Sort the keepers into bags by 5 g. If the batch centre is off (most springs
+outside the band on the same side), stop and re-tune `BSPR[2]` from the measured k before printing (l62s README). The force rules
+hold only inside this band: press 11.8-13.0 N (mu .2), re-latch 1.50-1.67 N, return >= 3.4 N (l62d/proofs/forces_ali_*).
 
 **Print the coupon first** (ROUND5_PLAN 5c.17 and the coupon tests below): it sets the clearances, the press force and the click.
 
@@ -41,14 +45,14 @@ press is above 12 N (lane 47 model, `cad/l47/forces/built_TH0.log`, 2-spring ova
 worst at mu 0.2, 14.6 N worst at mu 0.3; return 3.97 N, re-latch 1.68 N, insertion 4.4 N).
 
 **Assembly order (one way only; the parts are captive once the pair is in):**
-1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with high-Tg epoxy; let it cure.
+1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with Loctite EA 9394 AERO (room-temperature cure 5 days at 25 °C; Tg dry 78 °C; lap shear 20.7 MPa at 82 °C after the RT cure; no oven: PETG); butter the pin, cure 5 days at room temperature before loading. Not a 24 h hobby epoxy: the 4 pins carry the tenon root across the print layers through the bond (REVIEW.md: tenon root 'pins bond-limited', 410 N corner), so the bond must hold at 60 °C (load test 300 N at 60 °C).
    Cut 4 more as spares (the pins are the designed weak point).
 2. Press the two **M3 nuts** into the plug's nut pockets from the plug's inner face (each pocket has 2 crush ribs, 0.15 mm: press
    them in once, they stay), and the tenon's M5 nut into its side slot (crush ribs).
 3. PTFE as above (only if needed).
 4. Push the orange tell strip into its recess in the lower wall of the button well until both end bumps click.
-5. Springs (the ONE stock type, Lee CI 012EG 13 M; 3 per carrier). Weigh first (BOM notes): the 2 button springs should each read
-   1.84 N (188 g) at 14.3 mm; use the 2 closest to nominal. Push one spring's end into the BOLT's spring bore until the end coil
+5. Springs (the ONE type, AliExpress 304SS 0.3 x OD 5 x 45, SORTED; 3 per carrier). Take all 3 from the same 5 g bag (167-184 g
+   at 14.3 mm); the 2 button springs from the same bag. Push one spring's end into the BOLT's spring bore until the end coil
    grips. Push one button spring into each of the BUTTON's 2 lug bores the same way. Each spring now hangs from its part.
 6. Slide the bolt's foot into the button's foot pocket ALONG z (from either end; the bolt is symmetric in z). Bolt + button are now
    one pair: the button follows the bolt both ways.
@@ -86,8 +90,8 @@ worst at mu 0.2, 14.6 N worst at mu 0.3; return 3.97 N, re-latch 1.68 N, inserti
 - C-PULL: a full printed CARRIER (not the coupon plug end) in a printed wing, latched, static pins OUT (the empty pin bores are the
   worst case), pulled at a pad CORNER in the lateral direction to the 348 N fuse load: the carrier must not crack before the fuse.
   (The coupon plug end cannot prove the plug's strength.)
-- C-SPR: the spring fixture, **stop sleeves L 16.5 (bolt) / L 14.3 (button)**: F = k (44.45 - L); accept k 0.055-0.067 N/mm
-  (Lee +-10 %). At L 14.3 the button spring reads 1.84 N, at L 16.5 the bolt spring 1.70 N (nominal).
+- C-SPR: the spring fixture (the rate tester), **stop sleeves L 16.2 (bolt) / L 14.3 (button)**: F = k (45.0 - L); accept only
+  k 0.0533-0.0589 N/mm (+-5 %). At L 14.3 a spring reads 1.64-1.81 N (167-184 g; nominal 1.72 N), at L 16.2 1.53-1.70 N.
 - The clearance ladders (P / B / C / K / W gauges): the tightest one that slides freely sets the value.
 
 ---
@@ -114,7 +118,7 @@ Use the STLs named by part number (`GBG-SP-<code>-<variant>-r5.stl`), exported f
 - the wing's slot walls and the shoulder in front of the groove (outer wall t' 2-21, z 214-247),
 - the tenon (the defined weak point, see REVIEW.md: keep it as specified so it breaks where intended).
 
-**Assembly order:** bond the 4 Ø2 x 29 pins into the tenon bores with high-Tg epoxy (they stop 2 mm short of the tenon tip). Press the M5 nut into the tenon's side slot (crush ribs). Drop the spring (OD 6, 8 coils, L0 16) into its slot and counterbore. Press the button-catch in and slide it down from the nose's top face into its channels until the flange clicks past the barb. Release it: the cap pops out into the lip. Snap the orange sleeve in under the lip (the split goes to the back). Press the two M5 nuts into the foot's pockets (crush ribs). Slide the pad's rail into a groove from the back until the snap bump clicks into its notch, then fit the M5 x 10 from the child side. Put the depth piece on the tenon and fit the M5 x 12. Fit the foam and the cover; press the clip ring in until the barb clicks.
+**Assembly order:** bond the 4 Ø2 x 29 pins into the tenon bores with Loctite EA 9394 AERO, RT cure 5 days (they stop 2 mm short of the tenon tip). Press the M5 nut into the tenon's side slot (crush ribs). Drop the spring (OD 6, 8 coils, L0 16) into its slot and counterbore. Press the button-catch in and slide it down from the nose's top face into its channels until the flange clicks past the barb. Release it: the cap pops out into the lip. Snap the orange sleeve in under the lip (the split goes to the back). Press the two M5 nuts into the foot's pockets (crush ribs). Slide the pad's rail into a groove from the back until the snap bump clicks into its notch, then fit the M5 x 10 from the child side. Put the depth piece on the tenon and fit the M5 x 12. Fit the foam and the cover; press the clip ring in until the barb clicks.
 
 **Taking the button out (service):** pry the sleeve out at its split with a pick, press the button, push the flange past the barb with the pick and lift the button out of the top.
 

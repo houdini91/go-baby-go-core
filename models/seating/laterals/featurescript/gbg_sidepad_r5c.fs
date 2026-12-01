@@ -2072,6 +2072,7 @@ const RHOOK = [19.0, 1.0, 2.5, 0.5, 8.8, 0.65, 0.15];   // l59b ring snap legs (
 const C2_FREE = 0.25;                           // l59b: latched, the plate top sits this far under the ring (the bolt stays the up-stop; kit-off the ring stops the plate). 0.45 (= HOOK_FREE) cost 12.86 N press (guide overlap shorter); 0.25 -> 12.57 N mu .2 axial (l59b/proofs/f_l59b_*.log)
 const PLATE_T1 = -16.85;                        // l59b: the plate's rear flat (t'); the well's rear wall (PLATE_T1 + BTN_CLR) ends 0.5 (face) under the ring's rear edge (was the oval's rear arc at BTN_T[1])
 const LOWZ = [-26.9, 232.5];                    // l59b: carrier low zone t' >= LOWZ[0], z < LOWZ[1]: the well there is the aperture column only (the TELL2 wall); the plate is cut flush with the cap
+const LUG_TOP_C2 = 13.5;                         // l62d: the lugs are built to this d' and cut to the plate top (print: the plate front bridges lug to lug)
 const LUG_T1 = -27.36;                          // l59b: the lugs' rear t' (was BTN_T[0] + 1.0 = -27.06): >= BTN_CLR clear of the low-zone wall LOWZ[0]
 // lane 47 (lead decision, NAMED EXCEPTION 'oval rear rim', like the D-sp-020 corners): the well rim along the oval's rear long edge
 // (t' -15.7, z ~238-250, 20 mm) sits 1.9 mm (on the face) from the seam whose R1.5 wedge uses 3.0: it takes the largest of RIM_REAR_RS
@@ -2084,7 +2085,7 @@ const RIM_REAR_RS = [1.5, 1.0, 0.75, 0.5];   // fs47b: chord 11 left 2 mm to the
 // notched over it (RIB_NOTCH); the web slots are roofed between the oval and the seam (WEB_ROOF: no slots in the skin, #4)
 // l59b run 2 (MCP: the lug tops at t' -32.6 rose 0.7 into the ring's 1.8 thickness = trim x button clash latched): BSP_T -29.5 -> -28.2, lug tops 0.3 under the ring; press mu .2 axial 13.20 N (accepted band 12.3-13.3), return 3.88, l59b/proofs/f_l59b_r3_*.log
 // l59b (C2, l55e patch): BSP_T -24.3 -> -29.5: springs forward under the trim ring; their lug pockets rise as CHIMNEYS to the ring's underside (covered by TRIM[0] 9.5); press mu .2 axial 12.26 N (l55d proofs/f_C2_0.log)
-const BSP_T = -28.2;  const BSP_Z = [236.0, 252.0];  const BSP_INST = 14.3;  const BSP_SEAT_IN = 1.2;  const BSP_BORE = 3.1;  const BSP_PIN = [2.2, -1.0];   // l53 (lead 2026-11-30, drop-in REAL: lugs 3 mm under the collar skin, 61 mm3, no path in): springs rearward so bore (r BSP_BORE) + lug sit inside the oval (front -27.4 > BTN_T[0] + BTN_CLR -27.61), bore rear -21.2 < RIB2[0] (no rib change); press ~13.2 N mu .2 (interp. l52d -24 13.27 / -25 12.90), accepted deviation 12.3-13.3   // was BSP_T -28.0
+const BSP_T = -28.2;  const BSP_Z = [236.0, 252.0];  const BSP_INST = 14.3;  const BSP_SEAT_IN = 1.2;  const BSP_BORE = 2.8;  const BSP_PIN = [1.9, -1.0];   // l62s (AliExpress 304SS 0.3 x OD5 x 45): bore 6.2 -> 5.6 (OD 5.0 + 0.6), pin 4.4 -> 3.8 (ID 4.4 - 0.6)   // l53 (lead 2026-11-30, drop-in REAL: lugs 3 mm under the collar skin, 61 mm3, no path in): springs rearward so bore (r BSP_BORE) + lug sit inside the oval (front -27.4 > BTN_T[0] + BTN_CLR -27.61), bore rear -21.2 < RIB2[0] (no rib change); press ~13.2 N mu .2 (interp. l52d -24 13.27 / -25 12.90), accepted deviation 12.3-13.3   // was BSP_T -28.0
 // l59b (l55e): LUG_T [-27.4, -21.2] -> [-32.6, -26.4] = BSP_T -+ BSP_BORE: lugsOut() true (the lugs run forward of the plate, in the chimneys)
 const LUG_T = [-31.3, -25.1];  const LUG_ROOF = 1.0;  const LUG_WALL = 1.0;  const LUG_GAP = 0.3;   // l53: = the bore's t' extent, inside the oval: no lug forward of BTN_T[0], no lug pocket under the skin (lugsOut() false)   // was [-31.1, -27.6]  const LUG_ROOF = 1.0;  const LUG_WALL = 1.0;  const LUG_GAP = 0.3;
 const WELL_FLOOR_F = -2.0;  const RIB2 = [-21.0, -19.35, 7.9, 237.0, 251.0];  const FIN_CLR = 0.15;  const RIB_NOTCH = 0.3;  const WEB_ROOF = 1.2;
@@ -2337,10 +2338,10 @@ const LEAD = 30.0;                                               // bolt top: 30
 // bore drag 0.03): press 7.84 / 10.03, return 1.77, re-latch 1.99, insertion 11.6. Bore 6.6 -> 6.1 (Lee hole 5.94, rod 4.60); the top
 // SPR_GRIP of each part's bore grips the end coil (the spring stays in its part: assembly is not blind); a guide pin up the button
 // spring from its boss (BGUIDE) as the bolt spring's post (buckling: L0 / D 8.5).
-const SPR_B = [5.54, 0.30, 44.45, 0.061];  const SPR_ID = 4.93;  const SPR_BORE = 3.05;  const SPR_GRIP = [2.66, 1.2];   // grip: r (OD 5.54 -> 0.22 interference), length at the bore top
+const SPR_B = [5.0, 0.30, 45.0, 0.0561];  const SPR_ID = 4.4;  const SPR_BORE = 2.8;  const SPR_GRIP = [2.39, 1.2];   // l62s: AliExpress 304SS 0.3 x OD5 x 45, rate ESTIMATE (n 12 active, G 69 GPa) = SORTED to 0.0533-0.0589; bore 5.6, grip 4.78 (0.22 interference, as before)   // grip: r (OD 5.54 -> 0.22 interference), length at the bore top
 // lane 47: BGUIDE removed (the button springs' guide pins are BSP_PIN)
-const BSPR = [3.4, 244.0, 21.08];   // l52d: bore top + 0.25 with CH_SKIN (the seat chFloor(3.4) rises 0.25): installed length stays 16.5, forces unchanged   // lane 47 (S2 f): installed 19.4 -> 16.5 (bore top 23.73 -> 20.83): re-latch 1.675
-const BPOST = [2.2, 9.7];          // bolt spring guide post r, top d' (lane 35: restored; lane 32's BSPR edit had commented it out -> undefined at 'latch: carrier cuts')
+const BSPR = [3.4, 244.0, 20.78];   // l62s: bolt installed 16.5 -> 16.2 (re-latch 1.50 at the sorted low end k 0.0533)   // l52d: bore top + 0.25 with CH_SKIN (the seat chFloor(3.4) rises 0.25): installed length stays 16.5, forces unchanged   // lane 47 (S2 f): installed 19.4 -> 16.5 (bore top 23.73 -> 20.83): re-latch 1.675
+const BPOST = [1.9, 9.7];   // l62s: 4.4 -> 3.8 (spring ID 4.4)          // bolt spring guide post r, top d' (lane 35: restored; lane 32's BSPR edit had commented it out -> undefined at 'latch: carrier cuts')
 // lane 47: CSPR (one button spring) removed: BSP_* (two springs)
 // 2 snap arms at the skirt's z ends (lower / upper), hanging from under the cap: t' range, root d', bottom d', thickness (z), slot
 // behind (z), hook protrusion (z). They flex in z with the beam axis along d' = in the layer plane of the z-up print; the hook's
@@ -2542,6 +2543,83 @@ function webRoof() returns number
     const q1 = QS(1, BTN_T[1] + BTN_CLR, 244.0);
     return (SKIN_X - q0[0]) / (q1[0] - q0[0]) - WEB_ROOF;
 }
+// l62d (9b): the 4 RIB ENDS at the web-slot mouths = where the slot walls (z WEBS -+ WEB_CLR) cut the collar's rear lip, whose top is
+// the R SEAM_EDGE_R seam round (stl_l61: rear face S t' -14.20, round axis d' 21.36 t' -15.70, lip front -15.88). An R1.5 fillet on a
+// slot-wall x round edge is DEGENERATE (the ball centre must lie ON the round's axis): l59 pre-pass 0/4, pass 2 fell back to R1. So the
+// rolling-ball blend is BUILT: sphere S1 (the round's radius) centred on the round's axis R off the slot wall; cylinder C1 below it along
+// the rear-face x slot-wall edge (axis dirD); cylinder C2 in front of it along the top x slot-wall edge. Each sector's material outside
+// its blend body is cut with the well (wc). Every sector plane passes through the sphere centre, so the pieces meet on great circles.
+// The round / top are read off the body; a missing or unexpected face THROWS (no silent fallback).
+const RIB_END = true;
+const RE_FIT = [21.36, -15.70];   // S (d', t') of the seam round's axis near the slots (stl_l61 fit): only the face-search point
+// cuboid { (p - o).n in [0, L], |other components| <= L } (a bounded half-space through o)
+function hsBox(context is Context, id is Id, o is Vector, n is Vector, L is number) returns Query
+{
+    const x = normalize(cross(n, abs(n[2]) < 0.9 ? vector(0, 0, 1) : vector(1, 0, 0)));
+    fCuboid(context, id, { "corner1" : vector(-L, -L, 0) * millimeter, "corner2" : vector(L, L, L) * millimeter });
+    opTransform(context, id + "x", { "bodies" : qCreatedBy(id, EntityType.BODY), "transform" : toWorld(coordSystem(o * millimeter, x, n)) });
+    return qCreatedBy(id, EntityType.BODY);
+}
+// a + b + c (+ d) intersected, minus the blend body k: returns the sector tool (consumes the inputs)
+function reSector(context is Context, id is Id, boxes is array, k is Query) returns Query
+{
+    opBoolean(context, id + "i", { "tools" : qUnion(boxes), "operationType" : BooleanOperationType.INTERSECTION });
+    const q = qBodyType(qUnion(concatenateArrays([boxes, [qCreatedBy(id + "i", EntityType.BODY)]])), BodyType.SOLID);   // l62d MCP run 1: the survivor of an INTERSECTION is not found by its inputs' qCreatedBy alone
+    setVariable(context, "gbgReStage", "sector " ~ size(evaluateQuery(context, q)) ~ " solids");
+    if (size(evaluateQuery(context, q)) != 1) throw regenError("rib end: sector " ~ toString(id) ~ " is " ~ size(evaluateQuery(context, q)) ~ " solids");
+    opBoolean(context, id + "k", { "tools" : k, "targets" : q, "operationType" : BooleanOperationType.SUBTRACTION });
+    return q;
+}
+// the tools of ONE rib end: slot wall at world z = zw, material on the side s (+1 above, -1 below); body = the carrier before the latch cut
+function ribEndTools(context is Context, id is Id, body is Query, zw is number, s is number) returns Query
+{
+    const ez = vector(0, 0, 1);  const D = dirD();
+    const pr = QS(RE_FIT[0] + 1.06, RE_FIT[1] + 1.06, zw + s * 3.0);   // on the round, 45 deg between its rear and top tangents
+    var cyl = undefined;  var rf = undefined;
+    for (var f in evaluateQuery(context, qWithinRadius(qOwnedByBody(body, EntityType.FACE), pr * millimeter, 0.6 * millimeter)))
+    {
+        var sd = undefined;  try silent { sd = evSurfaceDefinition(context, { "face" : f }); }
+        if (sd is Cylinder && abs(sd.radius / millimeter - SEAM_EDGE_R[0]) < 0.02) { cyl = sd;  rf = f; }
+    }
+    setVariable(context, "gbgReStage", "round " ~ (cyl != undefined));
+    if (cyl == undefined) throw regenError("rib end z " ~ zw ~ ": no seam round (Cylinder R" ~ SEAM_EDGE_R[0] ~ ") within 0.6 of S " ~ r1(RE_FIT[0] + 1.06) ~ " " ~ r1(RE_FIT[1] + 1.06));
+    const R = cyl.radius / millimeter;  const org = cyl.coordSystem.origin / millimeter;  var a = cyl.coordSystem.zAxis;
+    const O = org + a * ((zw + s * R - org[2]) / a[2]);
+    var nr = normalize(cross(D, leanV() + ez));  if (dot(nr, dirT()) < 0) nr = -nr;   // rear face (S t' = tP), outward
+    const tP = SEAM_T[1] - SEAM;
+    const er = dot(O - QS(20.0, tP, zw), nr) + R;
+    setVariable(context, "gbgReStage", "rear off " ~ roundToPrecision(er, 4));
+    if (abs(er) > 0.02) throw regenError("rib end z " ~ zw ~ ": the seam round is not tangent to the rear face S t' " ~ tP ~ " (off " ~ roundToPrecision(er, 3) ~ ")");
+    var nt = undefined;  var nOther = 0;
+    for (var f in evaluateQuery(context, qAdjacent(rf, AdjacencyType.EDGE, EntityType.FACE)))
+    {
+        var sd = undefined;  try silent { sd = evSurfaceDefinition(context, { "face" : f }); }
+        if (!(sd is Plane)) { nOther += 1;  continue; }
+        const tp = evFaceTangentPlane(context, { "face" : f, "parameter" : vector(0.5, 0.5) });
+        if (abs(dot(tp.normal, a)) > 0.05 || dot(tp.normal, nr) > 0.9) continue;
+        if (abs(dot(O - tp.origin / millimeter, tp.normal) + R) < 0.02) nt = tp.normal;
+    }
+    setVariable(context, "gbgReStage", "top " ~ (nt != undefined) ~ " nonplanar " ~ nOther);
+    if (nt == undefined) throw regenError("rib end z " ~ zw ~ ": no planar top tangent to the seam round (" ~ nOther ~ " non-planar neighbours)");
+    var et = normalize(cross(nt, ez));  if (dot(et, dirT()) > 0) et = -et;   // along the top x slot-wall edge, forward (-t')
+    const sl = -s * ez;                                                       // toward the slot (the band side)
+    if (dot(a, sl) < 0) a = -a;
+    var m1 = normalize(cross(D, nr));  if (dot(m1, sl) < 0) m1 = -m1;
+    var m2 = normalize(cross(et, nt));  if (dot(m2, sl) < 0) m2 = -m2;
+    // T1: below O, behind O, in the band, above the plug face (S d' XD[1]); minus C1
+    tipBox(context, id + "pa", XD[1], 40.0, -40.0, 20.0, zw - 20.0, zw + 20.0);
+    opTransform(context, id + "pas", { "bodies" : qCreatedBy(id + "pa" + "b", EntityType.BODY), "transform" : shearS() });
+    cylAx(context, id + "c1", O - D * 6.0, O + D * 0.5, R);
+    const t1 = reSector(context, id + "t1", [hsBox(context, id + "h1a", O, -D, 2.5), hsBox(context, id + "h1b", O, nr, 2.5), hsBox(context, id + "h1c", O, m1, 2.5), qCreatedBy(id + "pa" + "b", EntityType.BODY)], qCreatedBy(id + "c1", EntityType.BODY));
+    // TS: above O, behind O (Pi2), in the band (plane _|_ the round's axis); minus S1
+    opSphere(context, id + "s1", { "center" : O * millimeter, "radius" : R * millimeter });   // world centre (fSphereS would shear it)
+    const ts = reSector(context, id + "ts", [hsBox(context, id + "h2a", O, D, 2.5), hsBox(context, id + "h2b", O, -et, 2.5), hsBox(context, id + "h2c", O, a, 2.5)], qCreatedBy(id + "s1", EntityType.BODY));
+    // T2: in front of O (to past the lip front), above O (top side), in the band; minus C2
+    cylAx(context, id + "c2", O - et * 0.5, O + et * 1.5, R);
+    const t2 = reSector(context, id + "t2", [hsBox(context, id + "h3a", O, et, 1.0), hsBox(context, id + "h3b", O, nt, 2.5), hsBox(context, id + "h3c", O, m2, 2.5)], qCreatedBy(id + "c2", EntityType.BODY));
+    setVariable(context, "gbgReStage", "done");
+    return qUnion([t1, ts, t2]);
+}
 function chFloor(t is number) returns number { return max(CH_FLOOR, XD[0] + XCLR + 0.11 * (t + 1.0) + CH_SKIN); }
 function chT(d is number) returns number { return (d - CH_SKIN - XD[0] - XCLR) / 0.11 - 1.0; }    // t' where chFloor reaches d
 // lane 27: the latch of lane 26 (two-part direct press, l26/final.py), cut into the carrier `body` (sheared, after its rounds) and
@@ -2604,6 +2682,24 @@ function latchX(context is Context, id is Id, body is Query) returns map
             c2Prism(context, C2W + ("st" ~ k), 60.0, 60.0, 99.0, -30.0, TRIM[1]);   // everything above the ring seat
             opBoolean(context, C2W + ("stx" ~ k), { "tools" : solids(context, C2W + ("st" ~ k)), "targets" : solids(context, W + ("lp" ~ k)), "operationType" : BooleanOperationType.SUBTRACTION });
             if (size(evaluateQuery(context, solids(context, W + ("lp" ~ k)))) != 1) throw regenError("C2: chimney " ~ k ~ " is not one solid under the ring seat");
+        }
+        // l62d: the 4 rib ends (built rolling-ball R1.5 blend, cut with the well; the pre-pass / rim passes then find no edge there)
+        if (RIB_END)
+        {
+            const ce = [[WEBS[0][0] - WEB_CLR, -1], [WEBS[0][1] + WEB_CLR, 1], [WEBS[1][0] - WEB_CLR, -1], [WEBS[1][1] + WEB_CLR, 1]];
+            var nb = 0;
+            for (var k = 0; k < size(ce); k += 1)
+            {
+                // a failed end is REPORTED (feature warning via gbgSkipped + gbgRibEnd) and its tools removed; the pre-pass / rim passes then
+                // round it as before (R1 = the l61 state, listed in gbgLowR): visible, never silent
+                try { ribEndTools(context, C2W + ("re" ~ k), body, ce[k][0], ce[k][1]);  nb += 1; }
+                catch (e)
+                {
+                    warn(context, "rib end z " ~ ce[k][0] ~ " NOT built: " ~ toString(e));
+                    try silent { opDeleteBodies(context, C2W + ("red" ~ k), { "entities" : qCreatedBy(C2W + ("re" ~ k), EntityType.BODY) }); }
+                }
+            }
+            setVariable(context, "gbgRibEnd", "rib ends built " ~ nb ~ " of " ~ size(ce));
         }
         // low zone: t' >= LOWZ[0], z < LOWZ[1] the well is the aperture column only
         tipBox(context, C2W + "lz", -30.0, 40.0, LOWZ[0], PLATE_T1 + 1.0, 180.0, LOWZ[1]);
@@ -2812,10 +2908,19 @@ function latchX(context is Context, id is Id, body is Query) returns map
         {
             const z = BSP_Z[k];  const top = bspSeat(z) + BSP_INST + LUG_ROOF;  const hw = BSP_BORE + LUG_WALL;
             if (lugsOut()) tipBox(context, LG + ("l" ~ k), WELL_FLOOR_F + STROKE, top, LUG_T[0], LUG_T1, z - hw, z + hw);   // l59b: rear LUG_T1 (clear of the low-zone wall)   // l53: inside the oval the skirt itself carries the spring tops
+            // l62d (print, 9b): the button prints on its -t' side with the lug fronts (t' LUG_T[0]) on the bed, 3.2 below the plate front:
+            // the plate front hung unsupported (print_audit_l61: 83 mm2, span 4.9). The lugs now run up to the plate top: built to
+            // LUG_TOP_C2 and trimmed by the ring-zone prism below (= the plate top plane, C2_FREE under the ring, as the plate), so the
+            // plate front bridges lug to lug (z gap <= 8.4, both ends on a lug) and the lug tops continue the plate top (52.6 deg in print).
+            // Inside the chimneys (which rise to the ring underside), under the ring: nothing visible changes.
+            if (lugsOut() && LUG_TOP_C2 > top) tipBox(context, LG + ("p" ~ k), top - 0.5, LUG_TOP_C2, LUG_T[0], LUG_T1, z - hw, z + hw);
         }
         if (lugsOut())
         {
             opTransform(context, LG + "sh", { "bodies" : solids(context, LG), "transform" : shearS() });
+            // l62d: the raised lugs are cut to the plate top (the ring zone above TRIM[1] + C2_FREE), exactly as the plate was
+            const rzL = c2Prism(context, LG + "rz", CAP2[2] + TRIM[4] + TRIM[0] + TRIM[3], CAP2[3], c2EdgeU() - 0.05 + TRIM[3], -10.0, TRIM[1] + C2_FREE);
+            opBoolean(context, LG + "rzx", { "tools" : rzL, "targets" : qUnion([qCreatedBy(LG + "p0" + "b", EntityType.BODY), qCreatedBy(LG + "p1" + "b", EntityType.BODY)]), "operationType" : BooleanOperationType.SUBTRACTION });
             opBoolean(context, LG + "u", { "tools" : qUnion([button, solids(context, LG)]), "operationType" : BooleanOperationType.UNION });
         }
         tipBox(context, LG + "n", WELL_FLOOR_F, RIB2[2] + STROKE + 0.1, RIB2[0] - FIN_CLR - 0.01, RIB2[1] + RIB_NOTCH, RIB2[3] - RIB_NOTCH, RIB2[4] + RIB_NOTCH);
@@ -3732,7 +3837,7 @@ function nameSideX(context is Context, r is map, foam is number)
 function nameSprings(context is Context, sp is array, what is string)
 {
     const nm = ["bolt", "button 1", "button 2"];   // lane 47: 2 button springs
-    for (var i = 0; i < size(sp); i += 1) { name(context, sp[i], "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (" ~ nm[i] ~ ", " ~ what ~ ")"); paint(context, sp[i], color(0.6, 0.62, 0.65)); }
+    for (var i = 0; i < size(sp); i += 1) { name(context, sp[i], "GBG-SP-SP-r5c spring 304SS 0.30 x OD 5.0 x 45 (AliExpress, sorted) (" ~ nm[i] ~ ", " ~ what ~ ")"); paint(context, sp[i], color(0.6, 0.62, 0.65)); }
 }
 // lane 13: the carrier set of one side: AR-{L|R}-{S,L}-{LO,HI}-r5c, each with its carbon pins (named with the carrier code);
 // everything else the carrier build makes is deleted. The same plug + collar + button pod on all of them.
@@ -3777,7 +3882,7 @@ const LADDER_P = [0.25, 0.35, 0.45];  const LADDER_B = [0.10, 0.15, 0.25];  cons
 // bolt CHANNEL (z and rear clearance c per side; kit CH_CLR 0.15), K = the bolt's top in the wing POCKET (front clearance c; kit
 // POCKET[0] 0.20), W = a web in a web SLOT (c per side; kit WEB_CLR 0.3). Spring-rate fixture: base + guide post, cap, stop sleeves
 // at the installed lengths (button 14.5 / bolt 21.4 rounded to the lane 26 test points L 22 and L 13.4).
-const LADDER_C = [0.10, 0.15, 0.20];  const LADDER_K = [0.15, 0.20, 0.30];  const LADDER_W = [0.2, 0.3, 0.4];  const SPR_STOPS = [16.5, 14.3];   // lane 47: bolt 16.5, button 14.3   // lane 32: the stock spring's installed lengths (bolt 19.4, button 14.5): read F = k (44.45 - L) -> k 0.055-0.067 (Lee +-10 %)
+const LADDER_C = [0.10, 0.15, 0.20];  const LADDER_K = [0.15, 0.20, 0.30];  const LADDER_W = [0.2, 0.3, 0.4];  const SPR_STOPS = [16.2, 14.3];   // l62s: bolt 16.2   // lane 47: bolt 16.5, button 14.3   // lane 32: the stock spring's installed lengths (bolt 19.4, button 14.5): read F = k (44.45 - L) -> k 0.055-0.067 (Lee +-10 %)
 function buildCouponX(context is Context, id is Id, engr is boolean) returns string
 {
     var out = "";

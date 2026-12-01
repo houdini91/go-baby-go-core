@@ -1,25 +1,21 @@
-# r5c X state (lane 61, 2026-12-01 ~15:15 UTC+2; KIT + CARRIERS BUILT; review asm ready)
-git: laterals-r5c-x HEAD = l61 commit; FS unchanged since 0a7d62e (sha 25284a51). FS-kit 357b5d0c = fs61k (FS + ChairPS import of Wing PS mv 3abc695c + gbgChairImport tail; sha 49d181d0; specs 5 = expected outside FS1).
-Branch sidepads-r5c-main w 172aae62: Wing PS eebd18e0 (7 parts) | Kit PS f02d3ff7 "Side pads – Kit r5c" 49 parts, kitErr empty, WARNING = Finish report | Carriers PS 1521b1bc 47 parts (8 carriers + 32 CF pins + 7 chair), kitErr empty.
-REVIEW: "Side pads – Review r5c" https://cad.onshape.com/documents/3dffc9f60676d33d64824a88/w/172aae6225c9c035b9333e12/e/c2b7eb5bf55e7acf2ed5ffb8 (49 inst, L latched, R 70 out, all fixed).
-Export: cad/stl_l61 (+carriers/). Checks: cad/l61/checks. Shots: cad/l61/shots.
-API: MCP 1160 -> 1160. REST l61 48/60 (brief cap 55), STOP none, lock free. Loopback stopped.
+# r5c X state (lane 62d, 2026-12-01; git only, NOTHING pushed)
+git: r5c-button = laterals-r5c-x eacb231 + l62d commit (FS: rib-end construction, lugs to plate top, l62s spring patch; BOM epoxy + spring).
+Onshape unchanged since l61 (Kit PS f02d3ff7 49 parts; review asm c2b7eb5b). Handoff: cad/l62d/HANDOFF.md.
+API: MCP 1160 -> 1142 (2 test_feature). REST l62d 0.
 
 ## Next (in order)
-1. Owner review of the r5c X review assembly + l61/shots.
-2. Rib-front 4 edges R1 (t' -14.7): reachable kit-off/connecting, NOT under the ring -> needs an FS fix (R1.5) or an owner OK.
-3. C2 button print: 2 unsupported down-faces (spans 4.9 / 2.3) -> coupon or tweak.
-4. Kit-off assembly on the new branch; merge only with the owner's OK.
+1. Scratch build of the l62d FS -> gbgRibEnd "built 4 of 4", rib-front R1 gone from gbgLowR; then FS-kit push (wing unchanged).
+2. Export + run_checks + T_JSON rib-front edge_probe (+CTL) + drop-in + latch_checks (print) + ring_seam.
+3. Sort springs (167-184 g @ 14.3) on the coupon fixture.
 
 ## Open owner decisions
-- Ring 9.5 vs 5.5; snap arms removed (ring retains the button) = deviation.
-- Arm rest seated gap 7.5-7.8 on all 8 carriers (closes through 12).
+- Button print patch 2: 2 mm cap-front ledge (h 4.1) in the -t' print: accept (coupon droop check) or redesign. Rec: accept.
+- Ring 9.5 vs 5.5; snap arms removed = deviation. Arm rest 7.5-7.8 (closes through 12).
 
 ## Accepted deviations
-- l57 list; press 13.20 N; wing lite (bulge top ~317, mouth R1.5 + 8 deg flare, rims R1.5); l60 pocket past the socket back.
-- Bulge-crossing concave edges: GONE on the export (socket cut removes them).
+- l57 list; wing lite; l60 pocket. Spring: AliExpress 304SS sorted +-5 % (lead 2026-12-01); press 11.8-13.0 N.
 
 ## Live pitfalls
-- featurescript REST is 4/h GLOBAL: a postPush right after l59/l60 got refused -> plan fsVar reads.
-- Whole-PS insert of the Kit PS also brings its 7 imported chair parts: delete them (asm_inst.json / sidemap.py).
-- Translation STLs are coarse: wl D3b 2.1 is a mesh artefact (latch_checks D3b vs stl_l54 = 0.0000).
+- opBoolean INTERSECTION survivor: query qCreatedBy(op id) too (l62d MCP run 1).
+- Caught throws (try/catch) in a stub = notices = console dropped: use try silent.
+- Wing D5 on the translation mesh is a chord artefact (5.11); exact >= 6.58 (l62d/fs/mcp_run1.txt).
