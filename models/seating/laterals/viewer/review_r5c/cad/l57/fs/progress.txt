@@ -1,0 +1,9 @@
+2026-12-01T10:55:34+02:00 l57 FS sub-lane start (base d6ce644)
+- merge r5c-design -> 96b3d29 (no conflicts).
+- l56d patch applied minus the wing BULGE hunks (BULGE_Z 338 / BULGE_FT 33 kept = numerically identical bulgeB; 320 bulge trim DEFERRED, wing frozen).
+- MCP 1 (test_feature, t_a_s.fs = t_a.fs comment-stripped, 39.5 KB; stub = l56d stub fix 3): compiled, 0 notices, console back.
+  new L-LO: root R6 | collar R3 (10) seam R1.5 neck R2 round2 R1.5 | LEFT 0 | lowR [] skipped [] | xmax 161.4 | top z 319.5 flat t' -35..-15 (d' 8.3)
+  new S-LO: same, collar R3 (12), vol 112211; new L-HI: root R2.5, collar R3 (13), LEFT 0, lowR []; new S-HI: same, LEFT 0, lowR [].
+  CTL old L-LO: top peak 334.1 at t' -31 vs 332.5 hold (overshoot RED as required); collar round only R2 at t' -42.4; xmax -1 (bbox fail = the old notice source; silent now).
+  CAVEAT: CTL also LEFT 0 (the 'cap edge' control did not go red in this stub chain): the LEFT instrument is UNDETERMINED as a discriminator; the R1.5 evidence for the nose is collar R3 on all edges + empty lowR/skipped (vs CTL R2 lowR) + the export edge probe later.
+  VERDICT l56d: PASS (stub) for LO/HI x L/S.
