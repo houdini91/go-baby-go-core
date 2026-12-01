@@ -4,6 +4,20 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## ACCEPTANCE lane 63 (2026-12-01): short vs long arm parity (owner: "support arms for the short one too, same design?") -- no Onshape change
+Evidence: cad/l63/progress.txt, cad/l63/checks, cad/l63/tools, cad/l63/shots. Measured on stl_l62 (Kit mv 54056cd0, Carriers mv 580965e2); 0 MCP, 0 REST.
+- **Answer: YES.** All 8 carriers (S/L x LO/HI x L/R) come from the same kit code; the short arms are built, same loft/fairing, same collar.
+- **Collar / nose / top / button / ring / tell / plug / latch: IDENTICAL.** S-LO vs L-LO surface diff z >= 262 max 0.23 mm (tessellation); collar top z >= 300
+  identical on HI too. Plug sweep 2.08 all 8 (l54; l62 L-LO + L-HI 2.08). |x| bbox identical (x 115.1-161.4). Kit checks (latch, tell, pinch, drop-in) carry over.
+- **Arm path / fairing: differs only by design** (arm length and drop: pin z 183 / 205 / 249 / 271 for L-LO / S-LO / S-HI / L-HI). Arm rest 7.46-8.13 all 8 (S-LO 7.83/7.51).
+- **Edges: PARITY (PASS vs L-LO standard).** The S-LO 1239/1301 figure was lane 54's mesh (a 470 mm knife edge on the arm, since fixed: >=120 deg reachable now 0.0).
+  The rest of the l62 S-LO/HI excess was a kit_sharp scene bug (pad group left at L-LO height). Fixed scene: reachable >=60-deg 27-30 mm on all 8 (same
+  3 edges); section-radius check (controls R 0.00 / 2.00) R<1.45 reachable L-LO 21.2, S-LO 30.3, S-HI 29.1, L-HI 34.1 mm (common short bits; R1.5 OPEN as before).
+- **Tool fix (§9b): skill kit_sharp.py** carriers/ variants probed in their own fitted scene; `--legacy-scene` control RED (S-LO 508 vs 283 mm).
+- **Print (carrier upright):** on-part support 509 mm2 all 8; to-bed support S-LO 1692 vs L-LO 1460 mm2 (arm underside, tree supports as guide) -- carry-over class.
+- **No FS-kit push** (nothing to fix in geometry): Kit PS 49 / Carriers 47 / review asm c2b7eb5b untouched. **Shots:** cad/l63/shots/l63_arms_side_by_side.jpg
+  (iso + front, LONG/SHORT x LO/HI, Onshape, chair transparent), singles iso_*.jpg / front_*.jpg.
+
 ## ACCEPTANCE lane 62 (2026-12-01): FINAL CAD build before the Main merge (r5c-button + r5c-pad merged; sidepads-r5c-main)
 Evidence: cad/l62/progress.txt, cad/l62/checks (*_l62 logs; controls beside each), cad/stl_l62 (+carriers/), cad/l62/shots. FS = git (merge of
 r5c-button 1f93171 + r5c-pad 28667ba), fs62k = FS + l61 ChairPS import tail (sha 689e1c40) -> FS-kit 357b5d0c mv f0b0ad2f. FS-wing NOT pushed (no
