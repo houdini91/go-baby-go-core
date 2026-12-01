@@ -1,0 +1,18 @@
+MCP run 1 (l62d, bundle t_rw.fs = stand-in + wall, 33 KB): console dropped (caught throws -> notices). Notices: ribEndTools reached
+sector t1 on all 4 ends (seam round found, rear tangency OK, top found) but reSector saw "0 solids": the INTERSECTION survivor is not
+found by its inputs' qCreatedBy -> FIX: query + qCreatedBy(id + "i"). Stand-in wc: BOOLEAN_NON_MANIFOLD (garbage tools) / INVALID.
+MCP run 2 (bundle t_rw2.fs, stub notice-free):
+RIBEND THROW || ends:  ok ok ok ok (wc pending)
+CONTROL(no ends) THROW || ends:  (wc pending)
+WALL side faces 1, points 967 | PARENT min 2.59 at S 17.3 -11.2 297.8 | ROOF min 2.59 at S 17.3 -11.2 297.8
+   per t' min: -11.2:2.59 -10.2:3.59 -9.2:4.59 -8.2:5.59 -7.2:6.58 -6.2:6.68 -5.2:6.79 -4.2:6.87 -3.2:6.94 -2.2:7.01 -1.2:7.09 -0.2:7.16 0.8:7.23 1.8:7.28 2.8:7.31 3.8:7.34
+   export-vertex probes: (26.54,-4.78,288.79):1.048 (28.59,2.85,288.97):0.005 (26.19,-11.19,288.97):0.001
+Reading:
+- All 4 rib-end tool sets BUILT (face search, tangency checks, 3 sectors each = 12 intersections + 12 subtractions OK).
+- The stand-in's final wc threw in BOTH cases, the control too: STUB BUG (standIn's `body` = qCreatedBy(id) also holds the tools T = id + "t":
+  the targets contained the tools). So the carrier result + edge scan were NOT observed: UNDETERMINED (no MCP budget left; 2/2 used).
+- Wall: the exact bulge loft (Onshape) 3D min distance from the socket. t' -11.2..-8.2: the nearest outer face is the FRONT face
+  (min rises exactly 1.0 per 1.0 of t' = distance to t' -13.8; this is the mouth zone, not the D5 wall). From t' -7.2 on: >= 6.58
+  (at the l61 5.11 site t' -5.5: 6.68-6.79). Min distance <= the D5 ray length, so D5 >= 6.58 there: the 5.11 is a mesh artefact.
+- Probe control: 2 export vertices that matched the local reconstruction lie on the exact bulge face (0.005 / 0.001 mm); the one that
+  did not (26.54, -4.78, 288.79) is 1.048 off the bulge face = on another face (not the bulge), so the local reconstruction stands.

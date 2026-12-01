@@ -1,0 +1,20 @@
+reconstruction vs export outer vertices (d'>21, t' -12..8, z 230..318): n 233 median 0.572 p95 9.602 max 10.865 mm
+FINE  parent wall (d' >16)   min   5.98 at d' 16.0 t' -11.2 z 211.2 (rays 23599, no hit 0)
+FINE  roof (z >290)          min   6.28 at d' 19.8 t' -11.2 z 291.6 (rays 22025, no hit 22444)
+CONTROL (same rays, t' -7..-4, z 292..297, d'>17): export mesh min 4.60 vs fine 7.28
+slice t' -11.2..-10.2: parent  6.02  roof  6.36
+slice t' -10.2.. -9.2: parent  6.18  roof  6.59
+slice t'  -9.2.. -8.2: parent  6.31  roof  6.84
+slice t'  -8.2.. -7.2: parent  6.43  roof  7.07
+slice t'  -7.2.. -6.2: parent  6.54  roof  7.26
+slice t'  -6.2.. -5.2: parent  6.65  roof  7.47
+slice t'  -5.2.. -4.2: parent  6.75  roof  7.68
+slice t'  -4.2.. -3.2: parent  6.84  roof  7.88
+slice t'  -3.2.. -2.2: parent  6.91  roof  8.04
+slice t'  -2.2.. -1.2: parent  6.99  roof  8.17
+slice t'  -1.2.. -0.2: parent  7.07  roof  8.28
+slice t'  -0.2..  0.8: parent  7.15  roof  8.40
+slice t'   0.8..  1.8: parent  7.22  roof  8.52
+slice t'   1.8..  2.8: parent  7.27  roof  8.63
+slice t'   2.8..  3.8: parent  7.31  roof  8.71
+slice t'   3.8..  4.8: parent   nan  roof   nan

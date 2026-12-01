@@ -1,0 +1,6 @@
+CTL=True; probe 5.5 mm; candidate convex mesh edges: car 4181, btn 628
+rib-front R1 z235.5 (L2.5)           @ S  22.5  -14.7  235.5: 100 mesh edges (max break 180.0) | kit on, latched: 0/100 | kit on, pressed: 0/100 | connect 6 out, pressed: 0/100 | kit off, latched: 0/100 | kit off, pressed: 0/100
+rib-front R1 z240.4 (L2.5)           @ S  22.5  -14.7  240.4: 154 mesh edges (max break 180.0) | kit on, latched: 0/154 | kit on, pressed: 0/154 | connect 6 out, pressed: 47/154 | kit off, latched: 46/154 | kit off, pressed: 47/154
+rib-front R1 z247.6 (L2.5)           @ S  22.5  -14.7  247.6: 117 mesh edges (max break 180.0) | kit on, latched: 0/117 | kit on, pressed: 0/117 | connect 6 out, pressed: 37/117 | kit off, latched: 37/117 | kit off, pressed: 37/117
+rib-front R1 z252.5 (L2.5)           @ S  22.5  -14.7  252.5: 136 mesh edges (max break 180.0) | kit on, latched: 1/136 | kit on, pressed: 1/136 | connect 6 out, pressed: 55/136 | kit off, latched: 55/136 | kit off, pressed: 55/136
+EXIT=0

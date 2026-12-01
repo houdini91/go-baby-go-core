@@ -13,13 +13,13 @@ for items already there before adding). STOCK = from the home stock (screws and 
 
 ## What changed in lane 47 / fs47i (D-sp-021 / D-sp-022)
 - **Tell flag GBG-SP-TF-r5c: REMOVED** (FS `TF_ON = false`; no TF part in stl_l51). The orange tell strip in the button well is the only tell.
-- **Springs: 3 per carrier** (1 bolt + 2 button, side by side), still ONE type (Lee CI 012EG 13 M). Kit 24.
+- **Springs: 3 per carrier** (1 bolt + 2 button, side by side), still ONE type (l62d: AliExpress 304SS 0.3 x OD5 x 45, sorted +-5 %; was Lee CI 012EG 13 M). Kit 24.
 - **Button GBG-SP-BT-r5c:** one ~15 x 32 oval flush in the collar skin (no pod, rim, pocket or 37 deg facet), a 1.2 mm dish,
   2 spring lugs under the collar skin, a fin that bears on a fixed rib. **Printed in a contrasting PETG, default charcoal**
   (orange is reserved for the tell; the owner may pick another colour). It is no longer the chair colour.
 - **Carrier GBG-SP-AR-*:** the collar runs flush to the wing (seam 0.40, both edges R1.5); no pod, no facet.
 - **Wing GBG-SP-WG-*:** mouth lip one constant R1.5; pin spot-face rings concentric as seen from the parent side.
-- **Coupon spring fixture:** stop sleeves L 16.5 (bolt) and L 14.3 (button) (FS `SPR_STOPS`), was 19.4 / 14.5.
+- **Coupon spring fixture:** stop sleeves L 16.2 (bolt) and L 14.3 (button) (FS `SPR_STOPS`, l62d), was 16.5 / 14.3.
 
 ## Printed parts (PETG, Bambu P1S; orientations: PRINT_GUIDE.md)
 
@@ -41,13 +41,13 @@ for items already there before adding). STOCK = from the home stock (screws and 
 
 | Part no. | Item | Per carrier | Per side fitted | Full kit | Source |
 |---|---|---|---|---|---|
-| GBG-SP-SP-r5c | **Spring, Lee Spring CI 012EG 13 M** (https://www.leespring.com/product/compression-spring-ci012eg13m-music-wire): music wire 0.30, OD 5.54, ID 4.93, free length 44.45, rate 0.061 N/mm (Lee +-10 %), solid 4.01, ends closed (squared), not ground. The ONE spring type: **1 bolt (installed 16.5) + 2 button (installed 14.3)** per carrier | **3** | 3 | **24** + 10 coupon (see notes) | BOUGHT |
+| GBG-SP-SP-r5c | **Spring, 304 stainless 0.30 x OD 5.0 x L0 45, closed ends; AliExpress 1005009278595597, variant "45mm / 0.3mm-10Pcs / 5.0mm"** (lead decision 2026-12-01, l62d; replaces Lee CI 012EG 13 M). Rate NOT published: design k 0.0561 N/mm (n 12 active ESTIMATE, G 69 GPa), solid <= 4.4. **Buy 100 (10 packs) and SORT to +-5 %:** keep only k 0.0533-0.0589 N/mm = **1.64-1.81 N (167-184 g) at L 14.3** in the printed rate tester (weigh step, PRINT_GUIDE). The ONE spring type: **1 bolt (installed 16.2) + 2 button (installed 14.3)** per carrier. Forces with the sorted band (l62d/proofs/forces_ali_*): press mu .2 11.76 / 12.38 / 13.00 N, return 3.45-3.81, re-latch 1.50-1.67 (-5 / 0 / +5 %) | **3** | 3 | **24** + 10 coupon, from 100 bought | TO BUY |
 | GBG-SP-CF2-r5c | Carbon rod Ø2, cut to 22 (13 in the tenon, 9 in the arm), cut in the gauge's Ø2 lane | 4 | 4 | 32 + 8 spare (about 1 m of Ø2 rod) | BOUGHT |
 | GBG-SP-HW-M3x20K | **Static pin M3 x 20 DIN 7991** countersunk (optional; else the flush caps) | 2 | 2 | 16 | STOCK (chair size) |
 | GBG-SP-HW-M3N | **M3 nut** for the static pins, pressed into the plug's pockets (2 crush ribs each) | 2 | 2 | 16 | STOCK (chair size) |
 | GBG-SP-HW-M5x12C | Tenon screw M5 x 12 DIN 7991 countersunk + M5 nut (joint lock; nut in the tenon's side slot) | - | 1 + 1 | 2 + 2 | STOCK |
 | GBG-SP-HW-M5x12C | Pad screw M5 x 12 DIN 7991 countersunk (the same screw as the tenon screw) + **1 M5 nut** in the depth piece's pocket under the groove the pad rail uses | - | 1 + 1 | 2 + 2 | STOCK |
-| GBG-SP-EP-r5c | High-Tg epoxy (Tg > 80 C) for the Ø2 pins | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
+| GBG-SP-EP-r5c | RT-cure structural epoxy with Tg >= 70 C for the Ø2 pins: **Loctite EA 9394 AERO** (cure 5 days at 25 C, no oven: PETG; Tg dry 78 C; 20.7 MPa lap shear at 82 C after the RT cure). The pins carry the tenon root through the bond (REVIEW.md: root "pins bond-limited"), so the bond must hold at 60 C | as needed | - | 1 pack | BOUGHT (unless one is in stock) |
 | GBG-SP-PT-r5c | Dry PTFE spray: OPTIONAL, only if the coupon's dry press is > 12 N | a light coat | - | 1 can | BOUGHT only if needed |
 | GBG-SP-FM-r5c | Foam (reference cushion) 20 mm standard (5 / 10 / 30 options) | - | 1 | 2 | as the r5b cushion |
 | GBG-SP-CV-r5c | Neoprene 3 mm cover (no sew) | - | 1 | 2 | as the r5b cushion |
@@ -60,9 +60,9 @@ Notes
   the coupon plug end + 3 for the PTFE run + 2 for the rate test + 2 for the 1000-press set test (which wrecks its sample) = 10
   (derived from the lane 32 coupon list with the third spring added; the PTFE run can reuse the dry set if the springs are not
   damaged). Total to buy: 34, plus extra to sort by weight (below): how many extra is the owner's call.
-- **Weigh the button springs before assembly:** squeezed to 14.3 mm each should read **1.84 N (188 g)** on a kitchen scale
-  (0.061 x (44.45 - 14.3) = 1.839 N; Lee +-10 % = 1.66..2.02 N). The button force window is marginal (S2: it passes only within
-  -1.5 / +2 % of the catalogue rate): use the 2 closest to nominal for each button. The bolt spring at 16.5 reads 1.70 N (174 g).
+- **Sort the springs before assembly (l62d):** squeezed to 14.3 mm each must read **167-184 g (1.64-1.81 N)** on a kitchen scale in
+  the printed rate tester (k 0.0533-0.0589 N/mm = 0.0561 +-5 %, F = k (45.0 - 14.3)). Reject the rest. The press / re-latch window is
+  mechanism-limited to about +-5 % (l62s README), so unsorted springs are NOT usable. Take the 3 springs of one carrier from one 5 g bag.
 - **Forces of the lane 47 build** (`cad/l47/forces/built_TH0.log`): press 8.7 N at the oval centre, 11.3 N worst at mu 0.2,
   14.6 N worst at mu 0.3; return 3.97, re-latch 1.68, insertion 4.4 N (all PASS).
 - Per carrier the parts are captive: the bolt's foot slides into the button's pocket along z, the pair drops in and the button's
