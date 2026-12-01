@@ -1,0 +1,25 @@
+== 1 FIT (mm3 of overlap)
+  GBG-SP-AR-L-L-LO-r5c carrier.stl                                                 1.071 d' 2.7..15.9 t' -2.2..8.2 z 210.1..295.2
+  GBG-SP-BL-r5c bolt.stl                                                           0.0 
+  GBG-SP-HW-M3N nut M3 z 222 (reference, stock).stl                                0.0 
+  GBG-SP-HW-M3N nut M3 z 266 (reference, stock).stl                                0.0 
+  GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z 222 (reference, stock).stl          1.095 d' 19.4..29.1 t' 2.1..8.0 z 218.5..224.4
+  GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z 266 (reference, stock).stl          1.12 d' 19.4..29.0 t' 2.1..8.0 z 262.5..268.4
+  GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, reference, bought).stl 0.0 
+== 2 D3b child side: n 2485 max 2.1175 p99 1.9576
+== 3 D5 wall from the socket (mm), gate >= 6 outside the [zones] reported apart
+  child wall (d' <5)                 min   7.73  (n  210) at d' 2.4 t' 0.5 z 216.1
+  child wall (d' <5) [mouth 3 mm]    min   9.38  (n   22) at d' 2.2 t' -11.9 z 224.1
+  child wall (d' <5) [W2 zone]       min   8.02  (n    1) at d' 2.6 t' 0.3 z 221.6
+  parent wall (d' >16)               min   4.23  (n  240) at d' 19.7 t' 0.5 z 292.8
+  parent wall (d' >16) [pocket]      min   8.12  (n  146) at d' 20.4 t' 4.6 z 258.5
+  parent wall (d' >16) [pins]        min   7.32  (n  261) at d' 20.4 t' 4.8 z 264.0
+  parent wall (d' >16) [mouth 3 mm]  min   4.35  (n   17) at d' 16.6 t' -11.8 z 209.9
+  floor (z <220)                     min   4.55  (n  150) at d' 15.7 t' -11.3 z 209.3
+  floor (z <220) [pins]              min   9.21  (n   50) at d' 19.9 t' 1.1 z 218.2
+  floor (z <220) [mouth 3 mm]        min   4.35  (n   16) at d' 16.6 t' -11.8 z 209.9
+  roof (z >290)                      min   4.23  (n  737) at d' 19.7 t' 0.5 z 292.8
+  roof (z >290) [mouth 3 mm]         min   6.38  (n   19) at d' 19.8 t' -11.8 z 290.6
+== 4 bulge top (highest z proud > 0.1 of V16) by t': {'-8.0': 335.0, '0.0': 333.0, '5.0': 332.5, '10.0': 333.5}
+== 5 pin bores: material points on the axis (0 = open): {'222.0': 0, '266.0': 0} | pocket box material points (0 = open): 0 of 504
+JSON {"tag": "ref/l53_left_wing.stl", "fit": {"GBG-SP-AR-L-L-LO-r5c carrier.stl": [1.071, "d' 2.7..15.9 t' -2.2..8.2 z 210.1..295.2"], "GBG-SP-BL-r5c bolt.stl": [0.0, ""], "GBG-SP-HW-M3N nut M3 z 222 (reference, stock).stl": [0.0, ""], "GBG-SP-HW-M3N nut M3 z 266 (reference, stock).stl": [0.0, ""], "GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z 222 (reference, stock).stl": [1.095, "d' 19.4..29.1 t' 2.1..8.0 z 218.5..224.4"], "GBG-SP-HW-M3x20K static pin M3x20 DIN 7991 z 266 (reference, stock).stl": [1.12, "d' 19.4..29.0 t' 2.1..8.0 z 262.5..268.4"], "GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, reference, bought).stl": [0.0, ""]}, "d3b": {"n": 2485, "max": 2.1175, "p99": 1.9576}, "d5": {"child wall (d' <5)": [7.73, 210, "d' 2.4 t' 0.5 z 216.1"], "child wall (d' <5) [mouth 3 mm]": [9.38, 22, "d' 2.2 t' -11.9 z 224.1"], "child wall (d' <5) [W2 zone]": [8.02, 1, "d' 2.6 t' 0.3 z 221.6"], "parent wall (d' >16)": [4.23, 240, "d' 19.7 t' 0.5 z 292.8"], "parent wall (d' >16) [pocket]": [8.12, 146, "d' 20.4 t' 4.6 z 258.5"], "parent wall (d' >16) [pins]": [7.32, 261, "d' 20.4 t' 4.8 z 264.0"], "parent wall (d' >16) [mouth 3 mm]": [4.35, 17, "d' 16.6 t' -11.8 z 209.9"], "floor (z <220)": [4.55, 150, "d' 15.7 t' -11.3 z 209.3"], "floor (z <220) [pins]": [9.21, 50, "d' 19.9 t' 1.1 z 218.2"], "floor (z <220) [mouth 3 mm]": [4.35, 16, "d' 16.6 t' -11.8 z 209.9"], "roof (z >290)": [4.23, 737, "d' 19.7 t' 0.5 z 292.8"], "roof (z >290) [mouth 3 mm]": [6.38, 19, "d' 19.8 t' -11.8 z 290.6"]}, "top": {"-8.0": 335.0, "0.0": 333.0, "5.0": 332.5, "10.0": 333.5}, "pins_material_pts": {"222.0": 0, "266.0": 0}, "pocket_material_pts": 0, "vol": 336369.0}
