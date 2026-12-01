@@ -1,12 +1,12 @@
 # r5c state (lane 59b C2 rework, 2026-12-01; worktree r5c-button, branch r5c-button)
 git: FS featurescript/gbg_sidepad_r5c.fs = C2 (trim ring + dome cap + TELL2, no snap arms, no dish) on top of l57 941db516. NOT pushed. Lane notes cad/l59b/progress.txt.
-Onshape: untouched by this lane (l57 state still holds: wing PS Derived V16 only, FS kit empty; see l59b/STATE_l57_before.md).
+Onshape: untouched (l57 state holds: l59b/STATE_l57_before.md).
 API: MCP 1279 -> 1214 (65 used, OVER the 60 cap: 2 of 5 runs lost to stub bugs). REST 0.
 
 ## Built vs only in git
 - MCP run 2 (L-LO + S-HI): C2 BUILDS, 1 solid per part (car/btn/trim/tell/bolt), xmax 162.7 (crown), collar LEFT 0. PASS: button drop-in, pressed 8.3 clean, tell latched 0/180 rays / pressed 89/180, cap-ring gap opens over the stroke (CTL red).
 - Fixed after run 2, UNTESTED: lug tops rose into the ring (trim x btn latched) -> BSP_T -28.2, LUG_T [-31.3,-25.1] (lug 0.3 under the ring; press 13.20 N mu .2 axial, in the 12.3-13.3 band; return 3.88). Tell dimples concentric with the bumps (tell x car latched). Run 5 bundle l59b/fs/t_c2_m.fs ready.
-- Open from run 2: pressed 8.9 btn x car (hard-stop contact or real?); ring drop-in hits the carrier u1-7 (snap-hook travel expected; run 5 splits targets); opening-rim pass 2 R1 at web-slot fronts t' -14.7 (4 edges).
+- Open: pressed 8.9 btn x car (hard-stop contact?); ring drop-in hits carrier u1-7 (snap hooks?); rim R1 at web-slot fronts t' -14.7 (4).
 
 ## Next (in order)
 1. Run 5 (new lane budget): t_c2_m.fs as is. Gates: LATCHED all F; IX lists none; PRESSED 8.85 F; UPSTOP +0.30 T / +0.20 F; ring drop-in only 'C' at the hooks, CTL +0.7u T; sharp button edges 0.
