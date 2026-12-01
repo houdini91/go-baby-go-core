@@ -1,0 +1,28 @@
+S2 A' bridge clip: cap t' -28.69..-18.52 (5 deg, land 1.2), springs -25.5 (lug inside the cap): thumb 37.3 deg off -d'
+spring k 0.0610; bolt LB 16.5 -> 1.70/2.21/2.25 N; button springs t' -25.5 L 14.3 -> 1.84/2.35 N; t' -25.5 L 14.3 -> 1.84/2.35 N
+guide overlap d' at u 0: [(np.float64(6.9), np.float64(12.32)), (np.float64(12.6), np.float64(20.1)), (np.float64(6.9), np.float64(8.0))]  at release: [(np.float64(-1.4), np.float64(4.02)), (np.float64(4.3), np.float64(11.8)), (np.float64(-1.4), np.float64(8.0))]
+guide floors R_f (button skirt bottom at the stop): t' -28.69 F d' -2.0, t' -18.52 R d' 3.7, t' -21.00 Ri d' -2.0
+thumbs t' [-23.6  -27.58 -19.63] dir (t',d') [ 0.606 -0.795] dish 1.0
+press mu .2 (centre/-/+):  10.79/ 15.01/ 10.79   worst over the stroke 15.01
+press mu .3             :  12.25/ 19.98/ 12.25   worst over the stroke 19.98
+return mu .3 latched    :   4.00/  3.03/  4.90   along the stroke (min) 3.08
+re-latch mu .3          : 1.675
+insertion mu .2 / .3    : 3.36 / 4.44
+lane 25 layout (known FAIL) return mu .3    JAM/   JAM/   JAM
+
+== forces [S2 A' bridge clip: cap t' -28.69..-18.52 (5 deg, land 1.2), springs -25.5 (lug inside the cap): thumb 37.3 deg off -d']  (1 s)
+| rule | measured | limit | verdict | note |
+|---|---|---|---|---|
+| PRESS-MU02 | 15.009 | <= 12.0 N | FAIL | worst thumb, at release and along the stroke |
+| PRESS-MU03 | 19.981 | <= 15.0 N | FAIL | worst thumb, along the stroke |
+| PRESS-MIN | 10.792 | >= 8.0 N | PASS | thumb at the oval centre, mu .2; lowest of the 3 thumbs 10.79 |
+| RETURN | 3.029 | >= 1.5 N | PASS | latched and along the stroke |
+| RELATCH | 1.675 | >= 1.5 N | PASS |  |
+| INSERT | 4.442 | <= 25.0 N | PASS | mu .3, LP peak + 1 N plug friction |
+| SPRING-SOLID | 1.39 | >= 1.0 mm | PASS | button 1.39/1.39 bolt 3.59 (Lee solid 4.01) |
+| SPRING-ONE | 1 | <= 1 types | PASS | Lee CI 012EG 13 M (k 0.0610 N/mm, solid 3.64; leespring.com catalogue: rate 0.061, solid 4.01, free 44.45) |
+| VALID-MU0 | 0.0 | <= 0.01 N | PASS | 68 solves re-run at mu 0 vs virtual work |
+| control: lane 25 layout return (known JAM) judged by RETURN | FAIL | must be FAIL | OK, the instrument sees | reproduces l25/design2.log |
+| control: guides tilted 10 deg (they do work): the mu-0 validation must fail | FAIL | must be FAIL | OK, the instrument sees | max error 1.027 N |
+VERDICT FAIL
+RESULT {"check": "forces", "concept": "S2 A' bridge clip: cap t' -28.69..-18.52 (5 deg, land 1.2), springs -25.5 (lug inside the cap): thumb 37.3 deg off -d'", "verdict": "FAIL", "rows": [{"rule": "PRESS-MU02", "value": 15.009, "limit": "<= 12.0 N", "verdict": "FAIL", "note": "worst thumb, at release and along the stroke"}, {"rule": "PRESS-MU03", "value": 19.981, "limit": "<= 15.0 N", "verdict": "FAIL", "note": "worst thumb, along the stroke"}, {"rule": "PRESS-MIN", "value": 10.792, "limit": ">= 8.0 N", "verdict": "PASS", "note": "thumb at the oval centre, mu .2; lowest of the 3 thumbs 10.79"}, {"rule": "RETURN", "value": 3.029, "limit": ">= 1.5 N", "verdict": "PASS", "note": "latched and along the stroke"}, {"rule": "RELATCH", "value": 1.675, "limit": ">= 1.5 N", "verdict": "PASS", "note": ""}, {"rule": "INSERT", "value": 4.442, "limit": "<= 25.0 N", "verdict": "PASS", "note": "mu .3, LP peak + 1 N plug friction"}, {"rule": "SPRING-SOLID", "value": 1.39, "limit": ">= 1.0 mm", "verdict": "PASS", "note": "button 1.39/1.39 bolt 3.59 (Lee solid 4.01)"}, {"rule": "SPRING-ONE", "value": 1, "limit": "<= 1 types", "verdict": "PASS", "note": "Lee CI 012EG 13 M (k 0.0610 N/mm, solid 3.64; leespring.com catalogue: rate 0.061, solid 4.01, free 44.45)"}, {"rule": "VALID-MU0", "value": 0.0, "limit": "<= 0.01 N", "verdict": "PASS", "note": "68 solves re-run at mu 0 vs virtual work"}], "controls": [{"name": "lane 25 layout return (known JAM) judged by RETURN", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "reproduces l25/design2.log"}, {"name": "guides tilted 10 deg (they do work): the mu-0 validation must fail", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "max error 1.027 N"}], "info": {}}
