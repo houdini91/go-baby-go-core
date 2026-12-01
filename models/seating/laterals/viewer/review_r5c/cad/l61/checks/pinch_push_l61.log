@@ -1,0 +1,5 @@
+GBG-SP-AR-L-L-LO-r5c carrier.stl: 9582 back-facing pts within 30 (~5046 mm2); straight push: closing through 5 1888 mm2 (in the mouth projection 114)
+  outside the mouth: z 205..320 d' -7.1..22.9 t' -16.0..-14.2 seated gap 0.12..1.79
+  neck G 5.5: closing5 left outside the mouth 0 mm2
+  neck G 5.5: seated 5-12 band outside the mouth 653 mm2; min seated gap outside the mouth 5.79
+EXIT=0

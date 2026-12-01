@@ -4,6 +4,22 @@ This is the single list that the CAD build, the reviewers and the owner's review
 
 Sources: ROUND5_PLAN.md (AGREED items, §5 checks, §8 part list), the X design doc (viewer/exhaust/, artifact NCdDtrZswQGtgnN1QXhxiR), and owner decisions in chat on 2026-11-20…22.
 
+## ACCEPTANCE lane 61 (2026-12-01): Kit PS + Carriers PS + review assembly on sidepads-r5c-main
+Evidence: cad/l61/progress.txt, cad/l61/checks (logs *_l61), cad/stl_l61, cad/l61/shots. FS = git 0a7d62e (sha 25284a51), unchanged; no re-push.
+- **Kit PS BUILT**: "Side pads – Kit r5c" f02d3ff7: 49 parts (47 + 2 trim rings), 0 ERROR, gbgKitErr empty; WARNING = Finish report only ('button opening rim: no edges found' x2 = all rim edges under the ring; rib-front 4 edges R1 fallback x2). FS-kit specs 5 (not 2: FS-kit is not FS1, as in the STATE note).
+- **Carriers PS BUILT**: "Side pads – Carriers r5c" 1521b1bc: 8 named carriers + 32 CF pins + 7 chair, kitErr empty.
+- **Review assembly READY**: "Side pads – Review r5c" c2b7eb5b: chair + wings from the Wing PS (7), kit from the Kit PS (42); LEFT latched, RIGHT 70 mm straight out along -t'; 49 instances, all fixed, 0 mates, 0 suppressed; colours from the PSs.
+- |x| max 162.07 (button) **PASS** (<= 165). D3b: child-face vertices vs stl_l54 max 0.0000 **PASS** (wl_checks D3b 2.12 = coarse translation mesh, as stl_l53's 2.1; CTL wing +0.3 d' run beside it).
+- wl_checks: FIT carrier 0.024, bolt/nuts/spring 0, M3 pins 1.01 (coarse mesh; stl_l53 1.1); D5 outside the zones >= 5.11 (roof/parent t' -5.5 z 294.6) -- **below the l58w 6.27 emu figure: OPEN, verify on a finer export**; bulge top 316.5-317.5; pin bores / pocket open.
+- Drop-in (l61/dropin61.py): kit into the socket, button held, worst 0.024 mm3 **PASS**; CTL (button not held) 1439 mm3 RED. Ring onto the carrier: 1.9 mm3 during travel (snap hooks), 0.14 seated.
+- Latch: button follows bolt PASS; tell 0 rays latched / 20 pressed **PASS**; pair drop-in 0.000 PASS; controls CTL/CTL5/CTL8/CTLT red.
+- Pinch: closing-5 outside the mouth 0 mm2 **PASS**; seated 5-12 band 653 mm2 (min 5.79), slot zone kit-off 5.59 wide x 9.2 deep (< 10 deep: no trap) -- unchanged.
+- Arm rest (8 carriers): seated 7.54-7.76, closes through 12 -- **DEVIATION** (owner decision, list).
+- Plug sweep REV 2.08 / LIN 1.92 / HI 2.08 x fuse **PASS**; control RED by the gate. Carbon skin 1.50 PASS (CTL red).
+- **R1.5**: rib-front 4 edges (R1, t' -14.7, l60 targets): NOT hidden by the trim ring: 0-1 reachable latched, 10-22 of ~61 mesh edges reachable connecting / kit off (CTL more) -> **OPEN DEVIATION**. Collar nose / button: no fallback in gbgLowR besides the rib-front; mesh R_est near 1.4 is tessellation (UNDETERMINED on mesh). Ring: 58/82 sharp ring edges lie on the carrier (flush seam <= 0.25), 19 are under the skin (d' 13.5-15.2). Wing crossing: the 9 concave edges are GONE (0 edges, 0/75 material sites in the box; CTL box 11 concave + 15/75).
+- Print: carrier 9 unsupported (= l53, carry-over CHECK); **C2 button: 2 unsupported down-faces (83 mm2 span 4.9, 34 mm2 span 2.3) -> CHECK, NEW** (was PASS pre-C2).
+- Tool fix (§9b): skill edge_probe.py: the trim ring now travels with the kit (was left on the chair in connect / kit-off states).
+
 ## Status at lane 55 (2026-12-01): PS1 light / assembly re-point / carrier-tab retire -- OPEN (not done)
 - PS1 kit suppression NOT applied: the /features GET hung (150 s); the ONE SUPPRESSION POST returned 400 "Error processing json" (btType body; nothing applied, no regen). Kit feature id Faju3zgg6Og3cOz_1 still unconfirmed. Evidence: cad/l55/progress.txt.
 - l55 run 3: run 2's PS1 /features GET returned 503 after 602 s (governor STOP to 07:17 UTC); the corrected suppression POST was refused by the governor before sending. 0 REST, nothing applied; PS1, FS1, Chair – Assembly, kit-off and d305c538 / 8af50fa6 unchanged. Evidence: cad/l55/progress.txt.
