@@ -1,29 +1,25 @@
-# r5c X state (lane 57, 2026-12-01 09:25 UTC; plan C, wing frozen)
-git: laterals-r5c-x (local) HEAD = l57 commit. FS = featurescript/gbg_sidepad_r5c.fs sha1 941db516 (l56d collar nose + 320 collar top; MCP stub PASS; NOT pushed). r5c-design merged (96b3d29).
-Onshape branch `sidepads-r5c-main` w 172aae6225c9c035b9333e12:
-- Wing r5c PS e eebd18e023b16dae39e5636d: Wing X DELETED (had finished in ERROR). Now Derived 1 (PS1 @ V16) only, 9 parts, regen 986 ms.
-- FS wing e 51fad201 (plain FS mv 20199e73); FS kit e 357b5d0c EMPTY.
-- r5c-x: 3 versions 'r5c-x wing build fs47i (frozen source)' (09:05/09:11/09:15 UTC, one POST, 503 after 600 s, server retries). Use the 09:05 one.
-API: MCP 1288 -> 1279. REST lane l57 1/60 (503:1); STOP until 09:45:44 UTC (503 on POST versions).
+# r5c state (lane 59b C2 rework, 2026-12-01; worktree r5c-button, branch r5c-button)
+git: FS featurescript/gbg_sidepad_r5c.fs = C2 (trim ring + dome cap + TELL2, no snap arms, no dish) on top of l57 941db516. NOT pushed. Lane notes cad/l59b/progress.txt.
+Onshape: untouched by this lane (l57 state still holds: wing PS Derived V16 only, FS kit empty; see l59b/STATE_l57_before.md).
+API: MCP 1279 -> 1214 (65 used, OVER the 60 cap: 2 of 5 runs lost to stub bugs). REST 0.
 
 ## Built vs only in git
-1. Wing PS recovered: BUILT (Derived only). 2. Frozen-source version: SAVED (x3).
-3. Derived from the version / Kit FS+PS / export / checks / review asm: NOT STARTED (STOP).
-4. C2 trim ring + dome + TELL2: NOT IMPLEMENTED (latch rework, cad/l57/fs/progress.txt). Wing bulge 320 trim: DEFERRED (wing frozen).
+- MCP run 2 (stub = l57 collar chain + latchX, L-LO + S-HI): C2 BUILDS, 1 solid per part (car/btn/trim/tell/bolt), xmax 162.7 (crown), collar LEFT 0. PASS: button drop-in, pressed 8.3 clean, tell latched 0/180 rays / pressed 89/180, cap-ring gap opens over the stroke (CTL red).
+- Fixed after run 2, UNTESTED: lug tops rose into the ring (trim x btn latched) -> BSP_T -28.2, LUG_T [-31.3,-25.1] (lug 0.3 under the ring; press 13.20 N mu .2 axial, in the 12.3-13.3 band; return 3.88; l59b/proofs). Tell dimples concentric with the bumps (tell x car latched). Run 5 bundle l59b/fs/t_c2_m.fs ready.
+- Open from run 2: pressed 8.9 btn x car (hard-stop contact or real?); ring drop-in hits the carrier u1-7 (snap-hook travel expected; run 5 splits targets); opening-rim pass 2 R1 at web-slot fronts t' -14.7 (4 edges).
 
-## Next (in order, after STOP clears)
-1. Wing PS: replace Derived 1 with a Derived of the 09:05 version's SCRATCH lane39 PS (7 parts; else gbgChairImport on it). Gate: wing_equiv vs stl_l53 PASS, V16 neg ctl FAIL.
-2. FS-kit = mk_kitps.sh <out> eebd18e0 <Wing PS mv> (FS 941db516); Kit PS, settle 300 s, postPush 47 parts, no gbgKitErr.
-3. One export, run_checks vs stl_l54 + drop-in/pinch/tell + R1.5 collar nose; review asm (L latched, R 70 mm out).
-4. C2 in its own lane (owner OK on ring 9.5 still open).
+## Next (in order)
+1. Run 5 (new lane budget): t_c2_m.fs as is. Gates: LATCHED all F; IX lists none; PRESSED 8.85 F; UPSTOP +0.30 T / +0.20 F; ring drop-in only 'C' at the hooks, CTL +0.7u T; sharp button edges 0.
+2. Commit, governor record mcp, then the l57 Next list (Wing PS from the frozen version, Kit PS 49 parts = 47 + 2 trim rings, export, checks).
+3. Strength of the ring legs / plate stop: ESTIMATE only (hook strain 1.07 %).
 
 ## Open owner decisions
-- Ring 9.5 vs 5.5 (l55e HANDOFF).
+- Ring 9.5 vs 5.5 (lead OK'd 9.5 for this build; owner still to confirm). Snap arms removed (ring retains the button): list as a deviation.
 
 ## Accepted deviations
-- R0.5-1 oval rim + seam; R1.5 mouth edge; press 12.3-13.3 N; arm rest L-LO 7.45; slot zone 5.59.
+- R0.5-1 oval rim + seam; R1.5 mouth edge; press 12.3-13.3 N (C2 now 13.20); arm rest L-LO 7.45; slot zone 5.59.
 
 ## Live pitfalls
-- Run any POST that might be slow inside bg(), never a direct javascript_tool eval (45 s CDP cap).
-- r5c-x version POST: >600 s + server retries: never re-send.
-- Don't REST-read PS1-dependent tabs on r5c-x.
+- const RING already exists (clip ring): the trim ring constant is TRIM. Check new names against all top-level consts.
+- Stub edits: no blind str.replace (it hit stubCarrier too); dynamic ids must be unique (round(u*100)).
+- A subagent hand-copies the 90 KB bundle into test_feature: ask it to confirm the call text == file.
