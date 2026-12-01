@@ -1,0 +1,4 @@
+2026-12-01T13:24:49+02:00 l59 start: base 9a50a32 + merges r5c-wing 36d1f3b, r5c-button e3ca9ff -> 1bde3f4; FS sha1 6e881924. Branch sidepads-r5c-main w 172aae62; Wing PS eebd18e0 (Derived 1 frozen: ERROR), FS-wing 51fad201, FS-kit 357b5d0c. Limits REST<=60 MCP<=60.
+- MCP remaining at start 1196. Merged FS (wing+button) + l59 rib-front pre-pass (R1.5 first on the t' RIB_T0 short edges). Bundle l59/fs/t_c2_m.fs 94254 B (compose of the merged FS + l59b stub + gbgRibFront print).
+- MCP run 5 (1 test_feature): see fs/mcp_run5.txt. Gates PASS except: CTL ring +0.7u blind; 5 sharp cap-side edges; rib-front R1.5 0/4. Fixes for run 6: cap column along d' (c2Cap), pre-pass chain variant + face diag, CTL +-0.7u.
+- MCP run 6: all C2 gates PASS (sharp 0, CTL +0.7u RED). Rib-front R1.5 not achievable by order/chain: R1 x4 stays (OPEN, diag in fs/mcp_run5.txt). MCP calls this lane: 2 test_feature + 1 usage.

@@ -2292,10 +2292,12 @@ function c2DomeBlock(context is Context, id is Id) returns Query
     for (var i = 0; i < size(vs); i += 1) opDeleteBodies(context, id + ("d" ~ i), { "entities" : qCreatedBy(id + ("s" ~ i), EntityType.BODY) });
     return one(context, solids(context, id + "lf"), "C2 dome loft");
 }
-// the visible CAP: (face-normal column with the dome top and the R DOME[2] face-aligned roll-off) n (the column along d', s -3 .. sb)
+// the visible CAP: the column along d' (s -4 .. sb, = the press direction) n the dome top, R DOME[2] roll-off on the dome rim.
+// l59 (9b, MCP run 5): the old face-normal column n the d' column left 5 convex 65-67 deg edges on the cap side at s 0.2-0.4
+// (u 3.6-5.5) where the two side faces crossed (shear 37 deg); one column along d' leaves none. Outline shift at the rim <= 0.15 (face).
 function c2Cap(context is Context, id is Id, sb is number) returns Query
 {
-    c2XPrism(context, id + "fc", CAP2[2], CAP2[3], 99.0, SKIN_X + 3.0, 3.0 + sb * dirD()[0] + 1.5);
+    c2Prism(context, id + "fc", CAP2[2], CAP2[3], 99.0, -4.0, sb);
     const fc = one(context, solids(context, id + "fc"), "C2 cap column");
     intersectInto(context, id + "dm", fc, c2DomeBlock(context, id + "db"));
     var rim = [];
@@ -2306,7 +2308,6 @@ function c2Cap(context is Context, id is Id, sb is number) returns Query
     }
     if (size(rim) == 0) throw regenError("C2 cap: no dome rim edges found");
     mustFillet(context, id + "rf", qUnion(rim), DOME[2], "C2 cap dome roll-off R" ~ DOME[2] ~ " (" ~ size(rim) ~ " edges)");
-    intersectInto(context, id + "dc", fc, c2Prism(context, id + "dp", CAP2[2], CAP2[3], 99.0, -3.0, sb));
     return fc;
 }
 // lane 29: the jog outline in (t', z) for a face at zf (button: BTN_Z[1]; carrier rib: z1 = the same outline BTN_CLR further out): flat
@@ -2683,6 +2684,39 @@ function latchX(context is Context, id is Id, body is Query) returns map
     cylAx(context, SE + "p", Q(chFloor(BSPR[0]) - 0.3, BSPR[0], BSPR[1]), Q(BPOST[1], BSPR[0], BSPR[1]), BPOST[0]);   // lane 28: from the sloped floor (it stuck 0.5 out of the plug's inner face into the wing)
     opTransform(context, SE + "sh", { "bodies" : qUnion([solids(context, SE + "b"), solids(context, SE + "g"), solids(context, SE + "p")]), "transform" : shearS() });
     opBoolean(context, SE + "u", { "tools" : qUnion([body, solids(context, SE + "b"), solids(context, SE + "g"), solids(context, SE + "p")]), "operationType" : BooleanOperationType.UNION });
+    // l59 (9b): the 4 short (L 2.5) convex edges at the web-slot fronts (t' RIB_T0, d' ~22.5, z at the slot walls) took only R1 in
+    // pass 2 (l59b MCP run 2: their ends met the pass-1 rim fillets). Rounded FIRST here, R1.5 edge by edge (expert order: short
+    // edges before the rim that rolls over them). An edge that refuses R1.5 is left for pass 1 / 2 and still shows in gbgLowR.
+    {
+        var rf = [];
+        for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
+        {
+            var q = [0, 0, 0];  var cv = false;  var l = 99;
+            try { cv = evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONVEX;  q = toS(evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter);  l = evLength(context, { "entities" : e }) / millimeter; } catch (err) { guardFail(context, "rib-front pre-pass scan" ~ " " ~ toString(err), e); }
+            if (!cv || abs(q[1] - RIB_T0) > 0.35 || l > 4.0 || q[0] < skinD(q[1], q[2]) - 3.5 || q[2] < z0 - 1.5 || q[2] > z1 + 1.5) continue;
+            if (c2InRing(QS(q[0], q[1], q[2]), 0.4)) continue;
+            rf = append(rf, e);
+        }
+        var nOk = 0;  var nCh = 0;  var k = 0;  var diag = "";
+        for (var e in rf)
+        {
+            k += 1;
+            if (size(evaluateQuery(context, e)) == 0) continue;
+            if (attempt(context, id + ("rf" ~ k), function(sid) { opFillet(context, sid + "f", { "entities" : e, "radius" : 1.5 * millimeter, "tangentPropagation" : true }); })) { nOk += 1;  continue; }
+            // MCP run 5: R1.5 alone failed on all 4: try the edge WITH its convex neighbours (one fillet: no vertex blend between two rounds)
+            var ch = [e];
+            for (var n in evaluateQuery(context, qAdjacent(e, AdjacencyType.VERTEX, EntityType.EDGE)))
+            { var c = false;  try silent { c = evEdgeConvexity(context, { "edge" : n }) == EdgeConvexityType.CONVEX; }  if (c) ch = append(ch, n); }
+            if (attempt(context, id + ("rc" ~ k), function(sid) { opFillet(context, sid + "f", { "entities" : qUnion(ch), "radius" : 1.5 * millimeter, "tangentPropagation" : true }); })) { nCh += 1;  continue; }
+            if (k == 1)   // one failing edge described: its faces' S boxes (diagnosis for the next lane)
+                for (var f in evaluateQuery(context, qAdjacent(e, AdjacencyType.EDGE, EntityType.FACE)))
+                {
+                    var bx = "?";  try silent { const bb = evBox3d(context, { "topology" : f });  const a = toS(bb.minCorner / millimeter);  const b = toS(bb.maxCorner / millimeter);  bx = "d " ~ r1(a[0]) ~ ".." ~ r1(b[0]) ~ " t " ~ r1(a[1]) ~ ".." ~ r1(b[1]) ~ " z " ~ r1(a[2]) ~ ".." ~ r1(b[2]) ~ " A " ~ r1(evArea(context, { "entities" : f }) / millimeter ^ 2); }
+                    diag = diag ~ " [face " ~ bx ~ "]";
+                }
+        }
+        setVariable(context, "gbgRibFront", "rib-front pre-pass R1.5 on " ~ nOk ~ " alone + " ~ nCh ~ " as a chain, of " ~ size(rf) ~ diag);
+    }
     // facet opening rim (cap outline + the web-slot tops in front of the mouth): R1.5 (finger-reachable)
     stage(context, "latch: opening rim");
     var rim = [];
