@@ -4347,7 +4347,13 @@ function wlRound(context is Context, id is Id, edges is array, rs is array, what
                 got = r;
         }
         txt = txt ~ " #" ~ k ~ " L" ~ r1(byLen[k].l) ~ " R" ~ got;
-        if (got > 0) rmin = min(rmin, got); else left = left ~ " L" ~ r1(byLen[k].l);
+        if (got > 0) rmin = min(rmin, got);
+        else
+        {
+            var at = "";   // l59: where (S frame, |x| so both sides read alike) + dihedral, for the next fix
+            try silent { const o = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5, "arcLengthParameterization" : false }).origin / millimeter;  const q = toS(vector(abs(o[0]), o[1], o[2]));  at = " at d " ~ r1(q[0]) ~ " t " ~ r1(q[1]) ~ " z " ~ r1(q[2]) ~ " dh " ~ r1(edgeDihedral(context, e)); }
+            left = left ~ " L" ~ r1(byLen[k].l) ~ at;
+        }
     }
     if (left != "") throw regenError("Wing lite: " ~ what ~ ": round failed on " ~ size(edges) ~ " edges as a group (" ~ why ~ ") and edge by edge on:" ~ left);
     var pv = "";  try silent { pv = getVariable(context, "gbgWlEdgewise"); }

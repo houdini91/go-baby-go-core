@@ -758,3 +758,9 @@ The Onshape tab is signed out: "Create account / Sign in", a "shared via a link,
 - Wing PS eebd18e0 = that failing Derived only (the V16 Derived was deleted; it is in the PS history). Kit PS, carriers, export, checks and the review assembly were not started.
 - Gate instrument ready: wing_equiv neg control (plain V16 wings vs stl_l53) = FAIL as required (dvol 5.59 / 5.83 %, max 13.1 mm). The positive check had no mesh to compare: UNDETERMINED.
 - Lead decision needed (STATE.md 'Next' A/B/C). REST l58 2/50, MCP 3 calls.
+
+### Lane 59 status (2026-12-01): STOPPED at step 2 (wing lite fails on the real V16 right wing; kit/review not built)
+- Git: r5c-wing + r5c-button merged into laterals-r5c-x (FS auto-merged, disjoint hunks). MCP runs 5-6 (C2 stub on the merged FS, L-LO): latched 0 clashes, IX none, pressed 8.85 free, 8.9 = hard-stop touch only, up-stop +0.30 T / +0.20 F, ring drop-in only the 2 snap hooks, button drop-in clean, cap-ring gap opens 0.2 -> 3.0, tell 0/180 latched / 89/180 pressed, sharp cap edges 0 (fix: cap column along d'), CTL ring +0.7u RED. PASS.
+- Slot-front rim (4 edges t' -14.7, L 2.5): R1.5 refused alone and as a chain; stays R1. OPEN.
+- Wing PS (sidepads-r5c-main): frozen Derived deleted; Derived Main V16 PS1 (9 parts) + Wing base OK; Wing lite Both: right bolt pocket mouth fails (group R2/R1.5; edge by edge 5 of 6 OK, 1 edge L27.6 none). One re-push used. postPush FAIL (lite ERROR). Not done: Kit PS, carriers, export, checks, review assembly, owner shots.
+- REST 26/60, MCP 27 requests.

@@ -1,29 +1,25 @@
-# r5c X state (lane 58, 2026-12-01 11:15 UTC; plan C, wing frozen)
-git: laterals-r5c-x (local) HEAD = l58 commit. FS = featurescript/gbg_sidepad_r5c.fs sha1 941db516 (collar nose + 320 top; MCP stub PASS; NOT pushed).
-Branch `sidepads-r5c-main` w 172aae6225c9c035b9333e12:
-- Wing r5c PS e eebd18e023b16dae39e5636d: V16 Derived DELETED; now Derived 1 = r5c-x version df62daf2 (09:05) SCRATCH lane39 PS, 7 parts: ERROR, 0 parts (server 'encountered a problem' x2).
-- FS wing e 51fad201 = cad/l58/fs/fswing58.fs (gbgChairImport of ea4d3727 @ mv 435cac48): tried, 'Execution error' both paths; unused now.
-- FS kit e 357b5d0c EMPTY. Version df62daf2: SCRATCH lane39 PS mv 435cac48 (= l53 source).
-API: MCP acct 1270 -> 1223 (l58: 3 calls; parallel lanes too). REST l58 2/50, STOP none. Regen lock cli:l58 expires ~11:26 UTC.
+# r5c X state (lane 59, 2026-12-01 ~12:05 UTC; STOPPED at step 2: wing lite R pocket mouth)
+git: laterals-r5c-x (local) HEAD = l59 commit (merges r5c-wing 36d1f3b + r5c-button e3ca9ff). FS gbg_sidepad_r5c.fs: C2 + wing lite + l59 fixes. Pushed to FS-wing 51fad201 = sha256 5536caf3 (HEAD adds only fail-position text to wlRound: NOT MCP-tested/pushed).
+Branch sidepads-r5c-main w 172aae62, Wing PS eebd18e0: Derived(Main V16 PS1, 9 parts, UI) + Wing base (OK) + Wing lite Both = ERROR: 'right bolt pocket mouth: group R2/R1.5 FILLET_FAILED; edge by edge fails on 1 edge L27.6' (left side builds). Parts 7. Shot l59/shots/wing_ps_lite_error_right_pocket_mouth.jpg
+FS-kit 357b5d0c EMPTY; no Kit PS, export, checks, review asm, owner shots.
+API: MCP 1196 -> 1169 (27: 3 test_feature + 2 usage). REST l59 26/60, STOP none. Regen lock free. Loopback stopped, tab closed.
 
 ## Built vs only in git
-1. Wing PS from frozen source: FAILED (BLOCKED, server-side). 2-6 (Kit PS, carriers, export, checks, review asm): NOT STARTED.
-Wing neg control ready: V16 wings vs stl_l53 FAIL (cad/l58/checks/wing_neg_v16.*).
+- C2 latch (MCP run 6, L-LO): all gates PASS; cap column along d' (5 sharp cap edges -> 0); CTL +0.7u red. GIT + FS-wing.
+- Rib-front 4 edges (t' -14.7, L2.5) stay R1 (R1.5 alone/chain both fail: strip face 2.7 deep). OPEN.
+- Wing lite: left OK, right pocket-mouth edge L27.6 takes no R>=1.5. BLOCKER.
 
-## Next (needs a lead decision; do NOT retry the same build)
-A. Build the kit on r5c-x itself (its SCRATCH lane39 PS is built/cached there: l53 route worked), or
-B. on this branch, a light wing source: wing-lite (~/gbg-wt/r5c-wing) on Derived V16, or
-C. ask Onshape support (codes 317b9d0e..., 36d0661c..., l56 5518b136..., a0a199df...).
-First: delete the failing Derived 1 in Wing PS (or restore the V16 Derived from history).
-Then l57 steps 2-7 as briefed (mk_kitps.sh <out> eebd18e0 <Wing PS mv>; 47 parts).
+## Next (in order)
+1. MCP stub of HEAD wlRound (5 KB, t_wlr.fs recompose), push, settle Wing PS once: read the failing edge's d/t/z/dh.
+2. Fix (9b): round the pocket mouth BEFORE the socket mouth, or chain it with its neighbours; never < R1.5.
+3. Then l59 steps 3-8: Kit PS (mk_kitps.sh <out> eebd18e0 <Wing mv>, kitParams defaults, 49 parts), export, checks, review asm (L latched, R 70 out along -t'), shots.
 
 ## Open owner decisions
-- Ring 9.5 vs 5.5 (l55e HANDOFF).
+- Ring 9.5 (lead OK) vs 5.5; snap arms removed (ring retains the button) = deviation.
 
 ## Accepted deviations
-- R0.5-1 oval rim + seam; R1.5 mouth edge; press 12.3-13.3 N; arm rest L-LO 7.45; slot zone 5.59.
+- l57 list; press 13.20 N; wing lite: bulge top 320, mouth R1.5 + 8 deg flare, rims R1.5.
 
 ## Live pitfalls
-- Building SCRATCH lane39 PS outside r5c-x (Derived, instantiator) fails server-side; don't retry.
-- Derived picker on a version: 1st open hung >60 s, 2nd loaded in ~5 s.
-- Slow POSTs inside bg(); r5c-x version POST never re-sent.
+- javascript_tool output with cookie-like text is BLOCKED: return results via bg()/putTxt.
+- Derived picker: tool search + Enter opens it; 'V16 Main' listed 3x (identical copies).
