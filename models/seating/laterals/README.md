@@ -1,56 +1,159 @@
-# Side pads (lateral trunk supports): Round 5c, mount X (built in Onshape, awaiting the independent reviews and the owner)
+# Side pads (lateral trunk supports) for GbG_chair_forth — r5c "mount X, Concept A"
 
-FeatureScript: `featurescript/gbg_sidepad_r5c.fs` (r5b kept as `gbg_sidepad_r5.fs`, v1.1 as `gbg_sidepad_v1.fs`). It is the
-Feature Studio **"Feature Studio 1"** on Onshape branch **`sidepads-r5c-x`** (Main and `sidepads-v1` untouched). Nothing is merged.
-Git branch `laterals-r5c-x`.
+> ⚠️ **STATUS: PRE-FIRST-PRINT. Work in progress.**
+> Nothing here has been printed, load-tested or fitted on a child yet. All fits, forces and strength figures are CAD, mesh-check or
+> hand estimates. Do not use with a child until the parts have been printed, have passed the coupon and load tests, and the fit has
+> been checked by the child's PT/OT.
 
-Onshape views (branch `sidepads-r5c-x`, tabs renamed by the 11-26 tab lane; see `viewer/review_r5c/cad/tabs_l37t/tabs_after.md`):
-- **Chair – Part Studio** (was Part Studio 1): chair + both wing reprints + the review kit, 47 parts.
-- **Chair – Assembly** (56 instances, one kit seated, one out) and **Chair – Assembly (kit off)** (16 instances).
-- **Side pads – Feature Studio r5c** (was Feature Studio 1), **Side pads – Carriers left r5c / right r5c**.
-- **Status (lane 51):** the current design fs47i is built and checked on the SCRATCH Part Studio only; Feature Studio r5c still
-  holds fs47h until the FS push + full regen (cad/STATE.md "Next"). Final status in ACCEPTANCE.md.
-- The kit feature's option **Check every setting... = Test coupon (F3)** builds the coupon (not yet exported from fs47i).
+Two printed side pads that hold a child's trunk from the side. Each pad plugs into the chair's wing with a **straight push** and
+latches by itself; a button on the collar releases it. Four carriers per side (short or long arm × LOW or HIGH) and two pad-screw
+positions give six pad heights; depth pieces set how far in the pad sits.
 
-Evidence, line by line: `viewer/review_r5c/ACCEPTANCE.md`. CAD log: `viewer/review_r5c/cad/PROGRESS.md`. BOM:
-`viewer/review_r5c/BOM_r5c.md`. Plan state: [ROUND5_PLAN.md](ROUND5_PLAN.md) "Round 5c". Print + assembly: [PRINT_GUIDE.md](PRINT_GUIDE.md).
+![Side pads r5c on the chair (Onshape, branch sidepads-r5c-main, lane 61)](../../../assets/sidepads_r5c_on_chair_onshape.png)
 
-## What it is (Round 5c, mount X, Concept A latch)
-- **Wing reprint (GBG-SP-WG-{L,R}-r5c):** the wing stays whole. A closed stadium socket sits in the leading edge (17 x 90 plug
-  + 0.35), with a teardrop roof so it prints upright. The extra thickness is a faired bulge on the parent side only; the
-  child-side face is the original wing's. The old r5b tongue slot, latch groove, cheek swell and W2 clamp holes are gone or filled.
-- **Carrier x 8 (GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c):** a prismatic 17 x 90 plug, a collar that follows the wing's leading-face
-  outline and closes flush onto it (an even soft-V seam, about 0.4 mm seated; D-sp-021 / 022), the latch, two captive M3 nuts for
-  the static pins, and the r5b 22 x 31 arm + 16 x 24 tenon (carbon pins).
-- **Connect: a straight push** along the socket axis, with no turn and no cams. The bolt clicks home by itself. **Release:**
-  press the button and pull the pad straight out.
-- **Latch (Concept A, two parts, captive):** an **8 x 27 bolt** slides out of the plug into a pocket in the wing's **parent-side
-  bulge**. The **button** is one ~15 x 32 oval flush in the collar skin (1.2 mm dish, no pod, no facet), printed in a contrasting
-  PETG (default charcoal). The bolt's foot is captured in the button's tip block, so a bolt that is not fully home holds the
-  button down.
-- **Springs: 3 per carrier (1 bolt + 2 button), ONE stock type:** Lee Spring **CI 012EG 13 M** (0.30 wire x OD 5.54 x 44.45
-  free, 0.061 N/mm). The 2-spring button is marginal on spring rate: **weigh 2 stock springs before printing** (PRINT_GUIDE).
-  Dry PTFE on the sliding faces; the coupon measures the real forces (final values in ACCEPTANCE.md).
-- **Tell:** an **orange strip in the button well** shows whenever the bolt is not fully home and is hidden when latched. The
-  earlier collar-top tell flag (D-sp-003 / 017) was dropped in D-sp-022.
-- **Static pins (optional):** 2 x **M3 x 20 DIN 7991** + M3 nuts (D-sp-015, was M5), from the parent side, heads flush;
-  otherwise the flush caps GBG-SP-PC-r5c. **Stowage:** pockets in the depth piece's tenon-socket floor hold the unused caps under
-  the tenon; spare pins have no pocket yet.
-- **Depth piece, pad, clip ring, foam, cover:** as r5b (section below), renumbered -r5c. See ROUND5_PLAN 5c.12 for the D0 depth.
-- **Use:** **fit the pads with the child out of the seat**, and keep hands clear of the collar-to-wing seam while pushing (the
-  push moves the pad inboard).
-- **Coupon** (kit option "Test coupon"): latch ladders, a PTFE pair and a spring fixture. Print it and pass its tests before
-  printing a carrier set.
+| Button latched (no orange) | Kit out: the plug and the wing's mouth |
+|---|---|
+| ![Latched button in its trim ring](../../../assets/sidepads_r5c_button_latched_onshape.png) | ![Right kit 70 mm out of its socket](../../../assets/sidepads_r5c_kit_out_mouth_onshape.png) |
 
-Print, assembly and coupon tests: [PRINT_GUIDE.md](PRINT_GUIDE.md). Evidence and final numbers:
-[ACCEPTANCE.md](viewer/review_r5c/ACCEPTANCE.md). Build pack for printing: [release/GbG_SidePads_r5c_BuildPack.pdf](release/GbG_SidePads_r5c_BuildPack.pdf)
-(+ [checklist](release/GbG_SidePads_r5c_Checklist.pdf)).
+**Build pack (PDF, draft):** [release/GbG_SidePads_r5c_BuildPack.pdf](release/GbG_SidePads_r5c_BuildPack.pdf) + one-page
+[checklist](release/GbG_SidePads_r5c_Checklist.pdf). **Print and assembly:** [PRINT_GUIDE.md](PRINT_GUIDE.md). **Parts:**
+[BOM_r5c.md](viewer/review_r5c/BOM_r5c.md). **Evidence, line by line:** [ACCEPTANCE.md](viewer/review_r5c/ACCEPTANCE.md).
 
-## Open for the owner / the lead (details in ACCEPTANCE.md and cad/STATE.md)
-Owner deviations: the L-LO arm rest gap (accepted 9.1; fs47i measures 7.7), the A3 bulge start, the 60 C strength case, the
-12.8 N press at the oval's front end (D-sp-016). Rulings needed (lane 51): D3b on the mouth-lip line, carbon / channel skin 1.0,
-the named R1.5 exceptions. Open: the fs47i FS push + regen in the Chair – Part Studio, the HI carriers and coupon export, spare-pin
-stowage, and the first coupon print.
+## How it works
+- **Wing reprint (GBG-SP-WG-{L,R}-r5c, the "lean wing").** The chair's wing is reprinted whole. A closed stadium socket (the
+  "mouth", for a 17 × 90 plug + 0.35) opens in its leading edge, with an 8° flare and an R1.5 lip; it prints upright (teardrop roof).
+  The extra wall is a faired bulge on the **parent side only** (top about z 317-320); the child-side face is the original wing's.
+  The bolt pocket sits in that bulge and runs through the socket's back end.
+- **Carrier (GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c, 8 per kit).** One part: a prismatic plug, a collar that follows the wing's
+  leading-face outline and closes **flush** onto it (one even soft seam, about 0.4 mm; flat rounded nose, flat top at z 320),
+  the latch, two captive M3 nuts for the static pins, and the 22 × 31 arm with a hidden 16 × 24 tenon.
+- **Connect: push straight in.** No turn, no cams. The bolt rides its 30° lead-in and clicks into the pocket.
+  **Release:** press the button, pull the kit straight out.
+- **Latch (Concept A, two parts that work as one).** An **8 × 27 bolt** slides out of the plug into the pocket in the wing's
+  bulge. Its foot is held in the **button**, so the button follows the bolt both ways: a bolt that is not fully home holds the
+  button down. The button (C2, D-sp-023) is an 11 × 27 stadium cap with a smooth **domed "pillow" top** (crown 1.3 mm above the
+  ring), printed in a contrasting PETG (default charcoal). A flush **trim ring (GBG-SP-TR-r5c)** in the collar's colour snaps onto
+  the carrier around it and holds it in (no snap arms).
+- **Springs: 3 per carrier, ONE stock type** (Lee Spring **CI 012EG 13 M**, 0.30 × OD 5.54 × 44.45, 0.061 N/mm): 1 for the bolt
+  (installed 16.5) and 2 under the button (installed 14.3, at t' -28.2 under the ring). Press about **13.2 N** at mu 0.2
+  (owner-accepted band 12.3-13.3 N); **weigh 2 stock springs before printing** (PRINT_GUIDE).
+- **Tell.** One **orange strip** on the lower wall of the button opening: it shows whenever the bolt is not fully home and is hidden
+  when latched. No orange = latched.
+- **Static pins (optional).** 2 × **M3 × 20 DIN 7991** from the parent side into the plug's captive M3 nuts lock the kit; otherwise
+  two flush caps (GBG-SP-PC-r5c). With the pins in, the button still sinks and shows orange but the kit does **not** come out.
+- **Designed weak point.** Four carbon pins **Ø2 × 22** (13 in the tenon, 9 in the arm) join the tenon to the arm and shear first
+  in a hard side knock (348 N corner fuse); the plug, the wing and the carrier are sized to outlast them.
+- **Depth piece, pad, clip ring, foam, cover.** As r5b: depth pieces D0-D3 with tilt feet 0 / 8 / 15° (A/B), a pad shell on a
+  dovetail rail, a barbed clip ring and a no-sew 3 mm neoprene cover over 20 mm foam.
+- **Fitting is an adult step.** Fit the pads with the **child out of the seat**: the collar closes flush onto the wing at the end of
+  the push (D-sp-021).
+
+## Parts and print data (PETG, Bambu P1S; per kit = both sides, all 8 carriers)
+STL names are fixed in [`stl/README.md`](stl/README.md). **`stl/` is empty until the final CAD**: the files are exported from the
+Onshape Kit and Carriers Part Studios after the "r5c X" version (the lane 61 meshes in `viewer/review_r5c/cad/stl_l61/` are check
+meshes in chair coordinates, not print files). Slicer times and grams are not measured yet.
+
+| Part | Part no. / file (`stl/`) | Per kit | Print orientation | Supports | Filament |
+|---|---|---|---|---|---|
+| Wing reprint L / R | `GBG-SP-WG-{L,R}-r5c.stl` | 2 | upright, as the chair's wing | outside only (bulge underside) | chair colour |
+| Carrier | `GBG-SP-AR-{L,R}-{S,L}-{LO,HI}-r5c.stl` | 8 | upright as fitted (plug standing, collar down) | tree, outside + 9 hidden faces in the latch cavity | chair colour |
+| Button (C2) | `GBG-SP-BT-r5c.stl` | 8 + 2 coupon | front (-t') face down, brim | 2 small hidden down-faces (lane 61) | **charcoal** |
+| Trim ring (C2) | `GBG-SP-TR-r5c.stl` | 8 + 1 coupon | face down | none | chair colour |
+| Bolt | `GBG-SP-BL-r5c.stl` | 8 + 2 coupon | z up | none | chair colour |
+| Tell strip | `GBG-SP-TS-r5c.stl` | 8 + 1 coupon | flat | none | **orange** |
+| Pin cap | `GBG-SP-PC-r5c.stl` | 0-16 | flat outer face down | none | chair colour |
+| Depth piece D0-D3 × tilt | `GBG-SP-DP-{D0..D3}-{T0,T8A,T8B,T15A,T15B}-r5c.stl` | 2 per depth / tilt used | joint end down | hidden side | chair colour |
+| Pad shell | `GBG-SP-PD-r5c.stl` | 2 | child side down | tree, child side only | chair colour |
+| Clip ring | `GBG-SP-RG-r5c.stl` | 2 | on its bottom end | none | chair colour |
+| Test coupon (**print first**) | `coupon/GBG-SP-CPN-*-r5c.stl` | 1 set | as the part it copies | as that part | as that part |
+| Rod cutting gauge v2 (shared tool) | `../../headrest/stl/tools/rod_cutting_gauge_{base,lid}.stl` | 1 | flat | none | any PETG |
+
+Why these orientations, the strength modifiers and the order: [`PRINT_GUIDE.md`](PRINT_GUIDE.md).
+
+## Strength (mesh sweeps on the lane 61 export + hand models; ESTIMATES, untested)
+| Item | Value | Bar | Source |
+|---|---|---|---|
+| Designed weak point | carbon tenon pins, 348 N lateral corner load at the pad | gives first | ACCEPTANCE B1 / B2 |
+| Plug section, revolve sweep (all carriers) | 2.08 × the fuse load | ≥ 2.0 | `cad/l61/checks/plugsweep_l61.log` (negative control red) |
+| Plug section, linear / HI carriers | 1.92 / 2.08 × | ≥ 2.0 (linear: deviation, inherent at the latch zone) | `plugsweep_LIN_l61.log`, `plugsweep_HI_l61.log` |
+| Carbon pin skin | 1.50 mm | ≥ 1.5 | `carbonskin_l61.log` |
+| Hot car (60 °C) | PETG margins fall about 3×, the carbon fuse does not: the plastic gives first | – | deviation 3 |
+
+The load tests (5c.T1: 600 N, or 300 N at 60 °C; C-PULL: a full carrier to 348 N with the pins out) decide; see the test plan.
+
+## Fits and tolerances (constants in `featurescript/gbg_sidepad_r5c.fs`; set from the coupon's ladders)
+| Fit | Value | Check with |
+|---|---|---|
+| Plug in the socket | 17 × 90 plug + 0.35 | coupon ladder P / bands B |
+| Bolt in its channel | 0.10 / 0.15 / 0.20 | coupon ladder C |
+| Bolt pocket front (wobble) | 0.15 / 0.20 / 0.30 | coupon ladder K |
+| Button webs in their slots | 0.2 / 0.3 / 0.4 | coupon ladder W |
+| Trim ring on the carrier | seat clearance 0.15, 0.5 gap to the cap on the face, 2 snap legs (strain about 1.1 %, ESTIMATE) | coupon C-HOOK |
+| M3 nuts in the plug, M5 nuts | pockets with 2 crush ribs (0.15): press once | first print |
+| Springs | stop sleeves L 16.5 (bolt) / L 14.3 (button): k 0.055-0.067 N/mm | coupon spring fixture |
+
+The tightest gauge that still slides freely sets each value; feed it back into the FS before printing a carrier set.
+
+## Hardware (home stock + bought; full list and quantities in the BOM)
+| Per carrier | Item | Where |
+|---|---|---|
+| 3 | **Spring Lee CI 012EG 13 M** (BOUGHT; 24 + 10 for the coupon) | 1 bolt + 2 button |
+| 4 | **Carbon rod Ø2 cut to 22** (BOUGHT, about 1 m incl. 8 spares) | tenon ↔ arm, bonded with high-Tg epoxy (Tg > 80 °C) |
+| 2 + 2 nuts | **M3 × 20 DIN 7991** + M3 nut (STOCK; optional static pins) | parent side, into the plug's captive nuts |
+| per side 1 + 1 | **M5 × 12 DIN 7991** + M5 nut (STOCK) | tenon ↔ depth piece |
+| per side 1 + 1 | **M5 × 12 DIN 7991** + M5 nut (STOCK) | pad ↔ depth piece, from the child side |
+| – | Dry PTFE spray (only if the coupon's dry press is > 12 N), 20 mm foam, 3 mm neoprene (BOUGHT unless in stock) | – |
+
+Cut the Ø2 pins in the **SP-2 22** lane of the shared rod cutting gauge v2 (`../headrest/generator/rod_cutting_gauge.py`,
+constant `SIDEPAD_PIN2_L`). Wear an FFP3 mask, goggles and gloves when cutting carbon.
+
+## Files
+| Path | What |
+|---|---|
+| `featurescript/gbg_sidepad_r5c.fs` | The FeatureScript (source of truth): `gbgSidePadWingBase` / `gbgSidePadWingLite` (the wing reprint) and `gbgSidePadX` (the kit, its check modes and the test coupon). r5b kept as `gbg_sidepad_r5.fs`, v1.1 as `gbg_sidepad_v1.fs`. |
+| `featurescript/mk_kitps.sh` + `gbg_sidepad_r5c_kitps.fs.tail` | Make the Onshape FS-kit text: the FS + a `ChairPS` import of the Wing Part Studio + the `gbgChairImport` feature. |
+| `PRINT_GUIDE.md` | Print, assembly, coupon tests. |
+| `viewer/review_r5c/BOM_r5c.md` | Bill of materials (per carrier / side / kit; BOUGHT / STOCK flags). |
+| `viewer/review_r5c/ACCEPTANCE.md` | Every requirement with its evidence (lane by lane). |
+| `viewer/review_r5c/cad/` | CAD lane records: `STATE.md` (current state), `LANES.md` (lane index + the standing check battery `l30/run_all.sh`, `l15/checks.sh`), lane folders with logs, check scripts and shots. |
+| `release/` | Build pack + checklist PDFs and their sources (`release/build.py`, `--check` lists what is still open). |
+| `review/` | Key images for the build pack. |
+| `stl/` | Print files by part number (empty until the final CAD; names in `stl/README.md`). |
+| `ROUND5_PLAN.md`, `REVIEW.md` | The round 5 plan and the review history (owner decisions D-sp-001..023 are cited in ACCEPTANCE / STATE). |
+
+## CAD (Onshape)
+Chair doc **GbG_chair_forth** (`3dffc9f60676d33d64824a88`), branch **`sidepads-r5c-main`** (made from Main V16, workspace
+`172aae6225c9c035b9333e12`). It only **adds** side-pad tabs (Main's tabs are only renamed and filed in folders), so merging it
+into Main leaves Main's chair Part Studio, its features and its assemblies untouched. The chain is one-way and pinned:
+- **Wing r5c** Part Studio: a Derived of Main V16 Part Studio 1 (the 7 chair parts near the wings) + `gbgSidePadWingBase` +
+  `gbgSidePadWingLite` = the wing reprints.
+- **Side pads – FS kit r5c** (Feature Studio): the FS-kit text from `mk_kitps.sh`, importing the Wing PS at a pinned microversion.
+- **Side pads – Kit r5c** (Part Studio): one side set of the kit on the chair (49 parts: L + R kits, 2 trim rings, pins, springs).
+- **Side pads – Carriers r5c** (Part Studio): all 8 carriers + their carbon pins.
+- **Side pads – Review r5c** (assembly): chair + wings + kit, left kit latched, right kit 70 mm out.
+- The old branch `sidepads-r5c-x` is a frozen archive (its Part Studio 1 no longer loads) and is never merged.
+- Version **"r5c X"**: not saved yet (after the lane 62 fixes; see `MERGE_CHECKLIST.md` in the merge-prep branch).
+
+## r5c review (what was checked, on the lane 61 export; ACCEPTANCE "lane 61")
+- Kit PS 0 errors, `gbgKitErr` empty; the only warning is the Finish report (named low-radius fallbacks).
+- Drop-in: the button + bolt pair drops into the socket (worst 0.024 mm³, control red); latch pair drop-in 0.000.
+- The tell: 0 rays latched, 20 pressed. The button follows the bolt both ways.
+- Pinch: closing gaps outside the mouth 0 mm²; the trim ring gap never closes (min 0.40).
+- |x| max 162.07 (≤ 165, the chair's arm rests). D3b: the child-side face equals the original wing (0.0000).
+- Plug sweep 2.08 × the fuse (control red); carbon skin 1.50.
+- Carrier and bolt in the lean wing: overlap 0.024 mm³ (carrier), 0 (bolt, nuts, springs).
+
+## Before this can drop "pre-first-print"
+- [ ] Lane 62: the 4 rib-front edges at R1 (t' -14.7, reachable kit-off) to R1.5 or an owner OK; the C2 button's 2 unsupported
+      down-faces (coupon or tweak).
+- [ ] Owner rulings: the 9.5 trim ring (vs 5.5) and no snap arms; the arm rest gap 7.5-7.8 on all 8 carriers.
+- [ ] Save the Onshape version "r5c X", export the STLs into `stl/` (incl. the coupon), slice them, fill the build pack
+      (`python3 release/build.py --check` must pass).
+- [ ] Weigh 2 stock springs (test 0), then print the **coupon** and pass its tests (ladders, C-PRESS ≤ 12 N target, C-RET /
+      C-RELATCH, C-HOOK 500 cycles + 24 h at 60 °C, C-SPR).
+- [ ] Print one wing + one carrier set: C-PULL to 348 N with the pins out; load tests 5c.T1 / T2.
+- [ ] PT/OT fitting on a real child: height (H1-H6), depth piece, foam.
+
 ---
 
 # Archive: Round 5b

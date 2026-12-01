@@ -1,25 +1,35 @@
-# Side pads Round 5c (mount X): print guide (Bambu P1S, PETG)
+# Side pads r5c (mount X, Concept A): print guide (Bambu P1S, PETG)
 
-**Source: lane 51, FeatureScript fs47i** (`featurescript/gbg_sidepad_r5c.fs`, sha256 84fe00ce...a421061e370; D-sp-021 /
-D-sp-022). Parts and counts: `viewer/review_r5c/BOM_r5c.md`. Rewritten 2026-11-30 by the l51 docs lane (print_merge review #2 / #5 / #6).
-**C2 update (2026-12-01, merge-prep lane, from ACCEPTANCE lane 61 and the l55d / l59b handoffs):** the button is the C2 domed cap
-held by a new **trim ring GBG-SP-TR-r5c** (no snap arms), the tell sits on the lower wall of the button opening, the button springs
-sit at t' -28.2. The lane 61 export is `viewer/review_r5c/cad/stl_l61/` (Kit PS on branch `sidepads-r5c-main`, all 8 carriers in
-`stl_l61/carriers/`; the coupon is not exported yet).
+> PRE-FIRST-PRINT. The settings below are first choices, checked by mesh audits only (`cad/l29/print_audit.py`; lane 61 run:
+> `viewer/review_r5c/cad/l61/checks/print_audit_l61.log`), not by real slices. Update them after the coupon and the first set.
 
-STLs by part number. The lane 51 export is `viewer/review_r5c/cad/stl_l51/` (git-ignored except its README: regenerate from
-Onshape). It comes from the SCRATCH Part Studio, not Part Studio 1 (FS1 is still fs47h), and has only the two L-LO carriers:
-**no HI carriers and no coupon are exported from fs47i yet** (review_print_merge #1). The STLs are in **chair coordinates**: turn
-each part to the orientation below in the slicer. Overhang audit: `cad/l29/print_audit.py` (l51 run: `cad/l51/review_print_merge/audit_pm.log`).
+**Source: lane 61, FeatureScript at git 0a7d62e** (`featurescript/gbg_sidepad_r5c.fs`, sha256 25284a51...; D-sp-021 / D-sp-022 /
+D-sp-023 C2 button). Parts and counts: `viewer/review_r5c/BOM_r5c.md`. Written by the l51 docs lane (2026-11-30), brought to the C2
+build and the headrest guide's layout by the merge-prep lane (2026-12-01). Overview, strength and fits: [README.md](README.md).
 
 **Fit pads with the child out of the seat.** The collar closes flush onto the wing (a 0.4 mm seam), so the last millimetres of the
 push close a gap a finger could be in. That is an adult fitting step only (D-sp-021): push the pad home with the seat empty, then
 seat the child.
 
-**Before printing anything, weigh 2 stock springs** at 14.3 mm (build pack test plan, test 0): the 2-spring oval button holds its
+## 1. Files
+Print files go in `stl/`, one per part number, named in [`stl/README.md`](stl/README.md). **`stl/` is empty until the final CAD**:
+export from the Onshape Part Studios "Side pads – Kit r5c" (one kit per side, the trim rings, the coupon option) and
+"Side pads – Carriers r5c" (all 8 carriers) on branch `sidepads-r5c-main` after the "r5c X" version. The exports come out in
+**chair coordinates**: turn each part to the orientation in §3 in the slicer. The lane 61 check meshes
+(`viewer/review_r5c/cad/stl_l61/`, git-ignored except their README) are not print files; the coupon is not exported yet.
+
+## 2. Material
+**PETG for every printed part**, in three colours: the chair colour (wings, carriers, trim rings, bolts, caps, depth pieces, pads,
+clip rings), a **contrasting colour for the buttons** (default charcoal; not orange, not the chair colour) and **orange for the tell
+strips** only. PLA is OK only for a throwaway fit check: it creeps and cracks under load and in a hot car.
+
+**Before printing anything, weigh 2 stock springs** at 14.3 mm (build pack test plan, test 0): the 2-spring button holds its
 force rules only within about -1.5 / +2 % of the nominal spring rate (D-sp-022, S2).
 
 **Print the coupon first** (ROUND5_PLAN 5c.17 and the coupon tests below): it sets the clearances, the press force and the click.
+
+## 3. Orientation
+Each part prints in the orientation that keeps its load paths in the layer plane and its supports on hidden faces.
 
 | Part | Orientation | Supports | Notes |
 |---|---|---|---|
@@ -37,9 +47,21 @@ force rules only within about -1.5 / +2 % of the nominal spring rate (D-sp-022, 
 
 There is **no tell flag** (TF) any more: the orange strip in the button opening is the only tell.
 
+## 4. Slicer settings (Bambu Studio, P1S, 0.4 nozzle, 0.20 mm layers, textured PEI)
 **Slicer modifiers (internal strength, no extra parts):** 6 perimeters + 100 % infill in modifier volumes at the plug (whole plug,
 throat to rear), the bolt pocket in the wing's bulge (socket wall t' -2..10, z 228-260), the arm root (first 15 mm), and the tenon
 (the defined weak point: keep it as specified so it breaks where intended).
+
+| Part | Walls / infill | Supports | Real slice |
+|---|---|---|---|
+| WG wing reprint | the chair's own settings + the bolt-pocket modifier | as §3 | not sliced yet |
+| AR carrier | the plug, arm-root and tenon modifiers; elsewhere not set yet | as §3 | not sliced yet |
+| BT, TR, BL, TS, PC (small latch parts) | not set yet | as §3 | not sliced yet |
+| DP, PD, RG | not set yet | as §3 | not sliced yet |
+| CPN coupon | as the part it copies | as that part | not sliced yet |
+
+Walls and infill outside the modifiers are not specified yet: set them at the first slice of the final STLs and write the real
+times and grams here, as in the headrest guide (the build pack's print section checks for them).
 
 **Dry PTFE (BOM GBG-SP-PT-r5c):** optional, a light coat on the bolt's sides and the button's skirt / webs only if the coupon's dry
 press is above 12 N. **C2 as built (l59b, springs at t' -28.2): about 13.2 N worst at mu 0.2** (axial, paper model, ESTIMATE;
@@ -47,6 +69,16 @@ owner-accepted band 12.3-13.3 N); return >= 4.07 N, re-latch 1.68 N. Lane 53 mod
 worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N), about 16-17 N at mu 0.3. Lane 47 model before the move
 (`cad/l47/forces/built_TH0.log`): 8.7 N at the oval centre, 11.3 N worst at mu 0.2; return 3.97 N, re-latch 1.68 N, insertion 4.4 N.
 
+## 5. Order for the first prototype
+1. **Weigh 2 stock springs** (test 0 in the build pack).
+2. **Coupon** (socket slice + plug end, ladders, spring fixture): pass the coupon tests in §7. Feed the ladder results back into
+   the FS constants before printing a carrier set.
+3. **Rod cutting gauge v2** (shared with the headrest, `../headrest/stl/tools/`) if you don't have one: it cuts the Ø2 pins.
+4. **One wing reprint + one carrier set** (carrier, button, trim ring, bolt, tell strip), the depth piece, pad and clip ring for
+   that side: assemble (§6), then C-PULL and the load tests.
+5. The other side and the other carriers only after that.
+
+## 6. Assembly
 **Assembly order (one way only; the parts are captive once the pair is in):**
 1. Cut 4 carbon Ø2 pins to 22 in the gauge's Ø2 lane (SP-2 22) and bond them into the tenon bores with high-Tg epoxy; let it cure.
    Cut 4 more as spares (the pins are the designed weak point).
@@ -87,7 +119,7 @@ worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N), about 16-17 N a
   BEFORE fitting the depth piece onto the tenon; the tenon then covers them. Spare M3 x 20 pins + nuts: no pocket yet (ACCEPTANCE,
   lane 33 open item): keep them out of the child's reach. Never leave pins or caps loose near the child.
 
-**Coupon tests:**
+## 7. Coupon tests
 - C-PRESS: press force with the thumb at the cap's centre and at **both ends of the cap in t' AND in z** (dry, then PTFE); <= 12 N
   target, about 13.2 N modelled (C2; accepted band 12.3-13.3 N).
 - C-RET / C-RELATCH: the button returns and the bolt re-latches by itself from every point of the stroke.
@@ -100,6 +132,14 @@ worst at mu 0.2 (interpolated; owner-accepted band 12.3-13.3 N), about 16-17 N a
 - C-SPR: the spring fixture, **stop sleeves L 16.5 (bolt) / L 14.3 (button)**: F = k (44.45 - L); accept k 0.055-0.067 N/mm
   (Lee +-10 %). At L 14.3 the button spring reads 1.84 N, at L 16.5 the bolt spring 1.70 N (nominal).
 - The clearance ladders (P / B / C / K / W gauges): the tightest one that slides freely sets the value.
+
+## 8. Checks after printing
+- The plug slides into the mouth without force and the bolt clicks home; the tug test does not move it.
+- No orange when latched; orange on the opening's lower wall when the button is pressed.
+- The trim ring sits flush and even around the cap; the cap does not rub the ring over the full stroke.
+- No sharp edges with the kit on or off: run a finger over the collar, the seam, the trim ring, the mouth and the pad; sand burrs,
+  strings and support scars.
+- Weigh each part and write the weight next to the slice figure.
 
 ---
 
