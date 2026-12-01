@@ -1,25 +1,26 @@
-# r5c X state (lane 59, 2026-12-01 ~12:05 UTC; STOPPED at step 2: wing lite R pocket mouth)
-git: laterals-r5c-x (local) HEAD = l59 commit (merges r5c-wing 36d1f3b + r5c-button e3ca9ff). FS gbg_sidepad_r5c.fs: C2 + wing lite + l59 fixes. Pushed to FS-wing 51fad201 = sha256 5536caf3 (HEAD adds only fail-position text to wlRound: NOT MCP-tested/pushed).
-Branch sidepads-r5c-main w 172aae62, Wing PS eebd18e0: Derived(Main V16 PS1, 9 parts, UI) + Wing base (OK) + Wing lite Both = ERROR: 'right bolt pocket mouth: group R2/R1.5 FILLET_FAILED; edge by edge fails on 1 edge L27.6' (left side builds). Parts 7. Shot l59/shots/wing_ps_lite_error_right_pocket_mouth.jpg
-FS-kit 357b5d0c EMPTY; no Kit PS, export, checks, review asm, owner shots.
-API: MCP 1196 -> 1169 (27: 3 test_feature + 2 usage). REST l59 26/60, STOP none. Regen lock free. Loopback stopped, tab closed.
+# r5c X state (lane 60, 2026-12-01 ~13:00 UTC; wing PS BUILDS; next = Kit PS)
+git: laterals-r5c-x HEAD = l60 commit. FS gbg_sidepad_r5c.fs = l59 + wing-lite pocket through the socket back (WL_POCKET_D0 16, _T1 13.5). FS-wing 51fad201 = sha256 25284a51 (= HEAD FS).
+Branch sidepads-r5c-main w 172aae62. Wing PS eebd18e0: Derived(Main V16 PS1) OK + Wing base INFO + Wing lite Both (FKklLicsXZKmfD1_1370) INFO, 7 parts, no errors. FS-kit 357b5d0c EMPTY.
+API: MCP 1169 -> 1160. REST l60 14/60, STOP none, regen lock free. Loopback stopped, tab closed.
 
 ## Built vs only in git
-- C2 latch (MCP run 6, L-LO): all gates PASS; cap column along d' (5 sharp cap edges -> 0); CTL +0.7u red. GIT + FS-wing.
-- Rib-front 4 edges (t' -14.7, L2.5) stay R1 (R1.5 alone/chain both fail: strip face 2.7 deep). OPEN.
-- Wing lite: left OK, right pocket-mouth edge L27.6 takes no R>=1.5. BLOCKER.
+- Wing lite both sides on the real V16 wing: socket, mouth R1.5, pocket mouth (group) , pins, rims. BUILT.
+- C2 latch (l59 MCP gates PASS): git + FS-wing text; kit not built yet.
+- Rib-front 4 edges R1 (t' -14.7, L2.5): OPEN; probe targets ready (l60/rib_front_targets.json, T_JSON=... edge_probe.py).
 
 ## Next (in order)
-1. MCP stub of HEAD wlRound (5 KB, t_wlr.fs recompose), push, settle Wing PS once: read the failing edge's d/t/z/dh.
-2. Fix (9b): round the pocket mouth BEFORE the socket mouth, or chain it with its neighbours; never < R1.5.
-3. Then l59 steps 3-8: Kit PS (mk_kitps.sh <out> eebd18e0 <Wing mv>, kitParams defaults, 49 parts), export, checks, review asm (L latched, R 70 out along -t'), shots.
+1. Kit PS: mk_kitps.sh <out> eebd18e0 <Wing PS mv> (no --record needed beyond MCP gate), push FS-kit, Kit PS kitParams defaults, settle 300 s, postPush 49 parts.
+2. Export (one translation) + run_checks.sh; add edge_probe T_JSON rib-front; check the 9 concave crossing edges (gbgSkipped) are gone after the socket cut.
+3. Review asm (L latched, R 70 out along -t'), kit-off, owner shots vs approved render.
 
 ## Open owner decisions
 - Ring 9.5 (lead OK) vs 5.5; snap arms removed (ring retains the button) = deviation.
 
 ## Accepted deviations
-- l57 list; press 13.20 N; wing lite: bulge top 320, mouth R1.5 + 8 deg flare, rims R1.5.
+- l57 list; press 13.20 N; wing lite: bulge top 320, mouth R1.5 + 8 deg flare, rims R1.5; l60 pocket runs 3.2 past the socket back (wing only, hidden).
+- Bulge crossing concave edges may stay unrounded (lead l58w): 9 per side reported in gbgSkipped.
 
 ## Live pitfalls
+- postPush on FS-wing says 'specs 4 != 2': the gate assumes FS1; read errors/warnings/kitErr instead.
 - javascript_tool output with cookie-like text is BLOCKED: return results via bg()/putTxt.
-- Derived picker: tool search + Enter opens it; 'V16 Main' listed 3x (identical copies).
+- Feature list read inside an updFeat bg() shows the PRE-regen states: read states after settle.
