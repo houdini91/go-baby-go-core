@@ -1,0 +1,5 @@
+l55d C-update (domed pillow cap), lane re-run 2026-12-01 (local only, 0 MCP calls so far)
+- found the dead lane's work in scratchpad l55e (build_e.py dome heightfield, proofs_e.json, gapctl, raytell, C2 diff); copied to cad/l55d/dome/ (durable)
+- reuse: dome Hd 1.1 + rim proud 0.2 = crown +1.3 over the ring; ring drop-in 0.000 (ctl 4.70 red); cap-ring gap 0.40..4.43 over stroke (ctl closes red)
+- NEW finding from l55e: lug pockets at BSP_T -29.5 reach 8.51 mm beyond the aperture on the face -> RING[0] 5.5 (l55d) does NOT cover them; needs 9.5 (front margin 0.91 to the face edge)
+- open from l55e: tell raytell = 0 seen unlatched too (tell invisible) -> must redo

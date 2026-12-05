@@ -1,0 +1,28 @@
+S2 C sp -29.5 w 11 dish 1.0: thumb 0.0 deg off -d'
+spring k 0.0610; bolt LB 16.5 -> 1.70/2.21/2.25 N; button springs t' -29.5 L 14.3 -> 1.84/2.35 N; t' -29.5 L 14.3 -> 1.84/2.35 N
+guide overlap d' at u 0: [(np.float64(6.9), np.float64(12.8)), (np.float64(12.6), np.float64(21.92)), (np.float64(6.9), np.float64(8.0))]  at release: [(np.float64(-1.4), np.float64(4.5)), (np.float64(4.3), np.float64(13.62)), (np.float64(-1.4), np.float64(8.0))]
+guide floors R_f (button skirt bottom at the stop): t' -28.06 F d' -2.0, t' -16.15 R d' 3.7, t' -21.00 Ri d' -2.0
+thumbs t' [-22.89 -26.86 -18.92] dir (t',d') [ 0. -1.] dish 1.0
+press mu .2 (centre/-/+):   8.68/ 11.46/  7.45   worst over the stroke 11.46
+press mu .3             :   9.96/ 15.23/  7.60   worst over the stroke 15.23
+return mu .3 latched    :   4.84/  4.07/  4.54   along the stroke (min) 4.14
+re-latch mu .3          : 1.675
+insertion mu .2 / .3    : 3.36 / 4.44
+lane 25 layout (known FAIL) return mu .3    JAM/   JAM/   JAM
+
+== forces [S2 C sp -29.5 w 11 dish 1.0: thumb 0.0 deg off -d']  (1 s)
+| rule | measured | limit | verdict | note |
+|---|---|---|---|---|
+| PRESS-MU02 | 11.455 | <= 12.0 N | PASS | worst thumb, at release and along the stroke |
+| PRESS-MU03 | 15.226 | <= 15.0 N | FAIL | worst thumb, along the stroke |
+| PRESS-MIN | 8.681 | >= 8.0 N | PASS | thumb at the oval centre, mu .2; lowest of the 3 thumbs 7.45 |
+| RETURN | 4.069 | >= 1.5 N | PASS | latched and along the stroke |
+| RELATCH | 1.675 | >= 1.5 N | PASS |  |
+| INSERT | 4.442 | <= 25.0 N | PASS | mu .3, LP peak + 1 N plug friction |
+| SPRING-SOLID | 1.39 | >= 1.0 mm | PASS | button 1.39/1.39 bolt 3.59 (Lee solid 4.01) |
+| SPRING-ONE | 1 | <= 1 types | PASS | Lee CI 012EG 13 M (k 0.0610 N/mm, solid 3.64; leespring.com catalogue: rate 0.061, solid 4.01, free 44.45) |
+| VALID-MU0 | 0.0 | <= 0.01 N | PASS | 68 solves re-run at mu 0 vs virtual work |
+| control: lane 25 layout return (known JAM) judged by RETURN | FAIL | must be FAIL | OK, the instrument sees | reproduces l25/design2.log |
+| control: guides tilted 10 deg (they do work): the mu-0 validation must fail | FAIL | must be FAIL | OK, the instrument sees | max error 0.540 N |
+VERDICT FAIL
+RESULT {"check": "forces", "concept": "S2 C sp -29.5 w 11 dish 1.0: thumb 0.0 deg off -d'", "verdict": "FAIL", "rows": [{"rule": "PRESS-MU02", "value": 11.455, "limit": "<= 12.0 N", "verdict": "PASS", "note": "worst thumb, at release and along the stroke"}, {"rule": "PRESS-MU03", "value": 15.226, "limit": "<= 15.0 N", "verdict": "FAIL", "note": "worst thumb, along the stroke"}, {"rule": "PRESS-MIN", "value": 8.681, "limit": ">= 8.0 N", "verdict": "PASS", "note": "thumb at the oval centre, mu .2; lowest of the 3 thumbs 7.45"}, {"rule": "RETURN", "value": 4.069, "limit": ">= 1.5 N", "verdict": "PASS", "note": "latched and along the stroke"}, {"rule": "RELATCH", "value": 1.675, "limit": ">= 1.5 N", "verdict": "PASS", "note": ""}, {"rule": "INSERT", "value": 4.442, "limit": "<= 25.0 N", "verdict": "PASS", "note": "mu .3, LP peak + 1 N plug friction"}, {"rule": "SPRING-SOLID", "value": 1.39, "limit": ">= 1.0 mm", "verdict": "PASS", "note": "button 1.39/1.39 bolt 3.59 (Lee solid 4.01)"}, {"rule": "SPRING-ONE", "value": 1, "limit": "<= 1 types", "verdict": "PASS", "note": "Lee CI 012EG 13 M (k 0.0610 N/mm, solid 3.64; leespring.com catalogue: rate 0.061, solid 4.01, free 44.45)"}, {"rule": "VALID-MU0", "value": 0.0, "limit": "<= 0.01 N", "verdict": "PASS", "note": "68 solves re-run at mu 0 vs virtual work"}], "controls": [{"name": "lane 25 layout return (known JAM) judged by RETURN", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "reproduces l25/design2.log"}, {"name": "guides tilted 10 deg (they do work): the mu-0 validation must fail", "verdict": "FAIL", "expect": "FAIL", "ok": true, "note": "max error 0.540 N"}], "info": {}}
