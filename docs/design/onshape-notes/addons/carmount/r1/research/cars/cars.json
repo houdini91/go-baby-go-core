@@ -1,0 +1,4774 @@
+[
+ {
+  "id": "pw_jeep_wrangler_12v",
+  "name": "Power Wheels Jeep Wrangler 12V (2-seat)",
+  "maker": "Fisher-Price / Mattel (Power Wheels)",
+  "model_numbers": [
+   "BCK85",
+   "CBJ37",
+   "BGN14",
+   "CBY68",
+   "GPR96",
+   "GWT18",
+   "FDG13 (Jeep-family manuals; same 3L sheet family)"
+  ],
+  "kind": "jeep",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "documented: Children's Wisconsin / Marquette GoBabyGo Jeep manual (childrenswi.org) and many Instructables GoBabyGo Jeep builds",
+  "rated_age": "3+ (BCK85 manual: 'Age: 3 years and up')",
+  "max_weight_lb": {
+   "v": 130,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://service.mattel.com/instruction_sheets/BCK85-3L.pdf",
+   "note": "manual and BCK85 parts sheet both say 130 lb"
+  },
+  "overall": {
+   "L": {
+    "v": 47,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.yamestore.com/collections/mattel/products/fisher-price-power-wheels-jeep-wrangler",
+    "note": "retailer '47 x 30.5 x 33 in' (seen via search snippet; page not fetchable). CONFLICT: Best Buy lists L 53.8 in, W 25.2 in for 'Realistic Jeep Wrangler 2-seat'"
+   },
+   "W": {
+    "v": 30.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.yamestore.com/collections/mattel/products/fisher-price-power-wheels-jeep-wrangler",
+    "note": "see L note; Best Buy says 25.2"
+   },
+   "H": {
+    "v": 33,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.yamestore.com/collections/mattel/products/fisher-price-power-wheels-jeep-wrangler",
+    "note": "includes roll bar / windshield"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 15,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.magiccars.com/products/orange-seat-3900-6892-toy-story-or-stars-stripes-jeep-wrangler-power-wheels-23505",
+    "note": "LOW CONFIDENCE: third-party replacement seat 3900-6892 listing '15 in wide x 14 in deep x 6 in high', said to fit most PW Jeep Wranglers; seen only in a search snippet (page returned 429). 15 in looks narrow for a 2-kid bench - verify"
+   },
+   "depth": {
+    "v": 14,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.magiccars.com/products/orange-seat-3900-6892-toy-story-or-stars-stripes-jeep-wrangler-power-wheels-23505",
+    "note": "same caveat"
+   },
+   "backrest_height": {
+    "v": 6,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.magiccars.com/products/orange-seat-3900-6892-toy-story-or-stars-stripes-jeep-wrangler-power-wheels-23505",
+    "note": "listing says '6 in high' - unclear whether that is backrest or part height; same caveat"
+   }
+  },
+  "seat_type": "removable_screwed",
+  "seat_type_src": "https://service.mattel.com/instruction_sheets/BCK85-3L.pdf (step 25: 'Fit the seat into the vehicle' ... 'Insert three screws into the seat and tighten'); separate part BCK85-2409 'Seat for Jeep (tan)' in https://cdn.shopify.com/s/files/1/0773/7150/7009/files/BCK85_Jeep_Wrangler_v5.pdf",
+  "under_seat": {
+   "battery_location": "NOT under the seat: front compartment under the hood ('Lower the hood latches. Lift the hood to access the battery compartment'; battery retainer lifts/pulls forward). Same hood-battery step found in CBJ37, BGN14, CBY68 manuals.",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "battery_type": "Power Wheels 12V SLA (part 00801-1869)",
+   "wiring": "Under the seat is a plastic body 'wall' and a panel above the shifter held by 4 screws; GoBabyGo manual removes those screws to reach the wiring, drills 9/64 in holes 'on the wall under the seat' to mount a relay with a 6-32 screw, and routes battery/switch wires down a channel to the back of the car."
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "ledge_form": "Seat drops into a moulded recess of the body and is held by 3 screws (BCK85 manual). Exact ledge geometry not published. Instructables GoBabyGo Jeep build reports '4 holes in each of the corners surrounding the seat' used to socket PVC roll-cage tubes, fastened with 1.5 in wood screws through the shell.",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "floor": "Under-seat area is body shell with a vertical wall and wiring cover (no battery)"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published by Mattel"
+   },
+   "material_src": null
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "Body tub continues behind the seat (rear deck/cargo area with tail lights); roll bar (part 3900-2703) rises behind the seat on roll-bar supports FNK92-9029. GoBabyGo build drills a toggle switch into 'the back of the jeep'.",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published"
+   }
+  },
+  "photos": [
+   "https://childrenswi.org/-/media/chwlibrary/files/medical-care/go-baby-go--jeep-instruction-manual.pdf (Fig. 1 under-seat screws, Fig. 22-23 wall under seat)",
+   "https://service.mattel.com/instruction_sheets/BCK85-3L.pdf"
+  ],
+  "sources": [
+   "https://service.mattel.com/instruction_sheets/BCK85-3L.pdf",
+   "https://cdn.shopify.com/s/files/1/0773/7150/7009/files/BCK85_Jeep_Wrangler_v5.pdf",
+   "https://childrenswi.org/-/media/chwlibrary/files/medical-care/go-baby-go--jeep-instruction-manual.pdf",
+   "https://www.instructables.com/GoBabyGo-JEEP-Modification-With-Joystick-and-Roll-",
+   "https://www.bestbuy.com/product/power-wheels-realistic-jeep-wrangler-2-seat-kids-ride-on-car-red/JX5LKKWY25"
+  ],
+  "notes": "Most-documented GoBabyGo base. Seat is a separate screwed-in moulding: removing it exposes the body recess and wiring wall, not the battery. Mount options: the 3 seat-screw points, the 4 corner holes around the seat, and the roll bar. 2-seat bench, so a centred single child seat has spare width each side. Overall-dimension listings conflict (47 vs 53.8 in L)."
+ },
+ {
+  "id": "pw_dune_racer_12v",
+  "name": "Power Wheels Dune Racer 12V (2-seat)",
+  "maker": "Fisher-Price / Mattel (Power Wheels)",
+  "model_numbers": [
+   "FFY09",
+   "BCV59",
+   "CDD16",
+   "FLR09",
+   "CBK89"
+  ],
+  "kind": "buggy",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "common: reviewed.com covers it as a wheelchair alternative; frequently used GoBabyGo base (2-seat buggy)",
+  "rated_age": "3-7 (FFY09 manual)",
+  "max_weight_lb": {
+   "v": 130,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://service.mattel.com/instruction_sheets/FFY09-3L.pdf",
+   "note": ""
+  },
+  "overall": {
+   "L": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "retailer '29.4 x 18.2 x 50.6 in' matches the box (18.25 x 29.375 x 50.625 in), so not used"
+   },
+   "W": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "see L"
+   },
+   "H": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "reviewed.com gives '15 in long, 29.5 in wide, 41.25 in high', which is internally inconsistent; not used"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat_type": "removable_screwed",
+  "seat_type_src": "https://service.mattel.com/instruction_sheets/FFY09-3L.pdf: separate seat part; headrests fit to the seat back; M4.5 x 1.3 cm screw and M4.5-32 acorn nut at the seat back; rear fenders fit under tabs on the sides of the seat; 'Fit the seat onto the vehicle frame'; 'Insert six M4,5 x 1,9 cm screws into the seat and tighten' (FLR09)",
+  "under_seat": {
+   "battery_location": "Rear: battery compartment behind/under the rear of the seat, reached by a battery door opened with a button on the back end of the vehicle ('Press the battery door button on the back end of the vehicle. Lower the battery door.') - FFY09, BCV59, CDD16, FLR09.",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "battery_type": "Power Wheels 12V SLA",
+   "wiring": "UNKNOWN"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "ledge_form": "Seat is a large one-piece two-bucket moulding with integral seat back that sits ON the vehicle frame (chassis tub) and is screwed down (6 x M4.5 screws); what remains is the frame/tub top surface - geometry not published.",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "floor": "chassis tub; battery bay at rear"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published by Mattel"
+   },
+   "material_src": null
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "Seat back is part of the seat moulding (two bucket backs with clip-on headrests); no separate body wall above it. Remove the seat and the back goes with it.",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "photos": [
+   "https://images.reviewed.com/fit-in/972x0/filters:strip_icc():strip_exif():no_upscale():format(webp):quality(58)/1702319790332/20231207_PowerwheelsDuneHero.png"
+  ],
+  "sources": [
+   "https://service.mattel.com/instruction_sheets/FFY09-3L.pdf",
+   "https://service.mattel.com/instruction_sheets/FLR09-3L.pdf",
+   "https://service.mattel.com/instruction_sheets/BCV59-3L.pdf",
+   "https://service.mattel.com/instruction_sheets/CDD16-3L.pdf",
+   "https://reviewed.com/accessibility/content/power-wheels-dune-racer-review-wheelchair-alternative",
+   "https://cdn.shopify.com/s/files/1/0773/7150/7009/files/FLR09_Dune_Racerv2.pdf"
+  ],
+  "notes": "Seat+backrest are one removable screwed moulding on an open buggy frame: replacing the whole seat with a printed seat on an adapter plate is plausible; the seat-back is NOT a body wall. Battery is at the rear behind a door, so a mount must keep that door clear."
+ },
+ {
+  "id": "pw_lightning_mcqueen_12v",
+  "name": "Power Wheels Disney Pixar Cars 3 Lightning McQueen 12V",
+  "maker": "Fisher-Price / Mattel (Power Wheels)",
+  "model_numbers": [
+   "DRL28"
+  ],
+  "kind": "sports",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "common (GoBabyGo guides name Lightning McQueen; most builds use the 6V Lil' version, see separate record)",
+  "rated_age": "3-7 (DRL28 manual)",
+  "max_weight_lb": {
+   "v": 65,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://www.samsclub.com/ip/disney-pixar-12v-lightning-mcqueen-kids-ride-on/13908355161",
+   "note": "Sam's Club and DRL28 parts listing both 65 lb"
+  },
+  "overall": {
+   "L": {
+    "v": 45,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.samsclub.com/ip/disney-pixar-12v-lightning-mcqueen-kids-ride-on/13908355161",
+    "note": "'Assembled Dimensions: L 45 x W 24 x H 17 in; weight 34 lb' (search snippet)"
+   },
+   "W": {
+    "v": 24,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.samsclub.com/ip/disney-pixar-12v-lightning-mcqueen-kids-ride-on/13908355161",
+    "note": ""
+   },
+   "H": {
+    "v": 17,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.samsclub.com/ip/disney-pixar-12v-lightning-mcqueen-kids-ride-on/13908355161",
+    "note": ""
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat_type": "moulded_in_body",
+  "seat_type_src": "https://service.mattel.com/instruction_sheets/DRL28-3L.pdf - INFERRED: no separate seat part or seat-install step appears in the manual (Jeep/Dune Racer/KFX manuals all have one).",
+  "under_seat": {
+   "battery_location": "Front, under the hood ('Use the tool to lift the hood and access the battery compartment'; battery retainer)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "battery_type": "Power Wheels 12V SLA",
+   "wiring": "UNKNOWN"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "ledge_form": "N/A - seat moulded into body; nothing to remove",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "floor": "N/A"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published by Mattel"
+   },
+   "material_src": null
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "Moulded seat back is part of the body shell, with the spoiler behind it (low sports-car profile; overall H only 17 in)",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "photos": [
+   "https://service.mattel.com/instruction_sheets/DRL28-3L.pdf"
+  ],
+  "sources": [
+   "https://service.mattel.com/instruction_sheets/DRL28-3L.pdf",
+   "https://www.samsclub.com/ip/disney-pixar-12v-lightning-mcqueen-kids-ride-on/13908355161"
+  ],
+  "notes": "Low, single-seat body with a moulded seat: a printed seat must sit on top of / bolt through the moulded seat. Overall H 17 in caps how much seat-back can be added before it dominates the car."
+ },
+ {
+  "id": "pw_lil_lightning_mcqueen_6v",
+  "name": "Power Wheels Lil' Lightning McQueen 6V (toddler; noted, outside the 12V envelope)",
+  "maker": "Fisher-Price / Mattel (Power Wheels)",
+  "model_numbers": [
+   "DRL33"
+  ],
+  "kind": "sports",
+  "voltage_V": 6,
+  "seats": 1,
+  "gobabygo_use": "documented/common GoBabyGo base for the youngest children (NAU GoBabyGo capstone cites it; 'Lil' McQueen' is a standard GBG car)",
+  "rated_age": "12-36 months (DRL33 manual)",
+  "max_weight_lb": {
+   "v": 40,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://kidcars.tv/power-wheels-lil-lightning-mcqueen-ultimate-guide-to-kids-favorite-ride-on-toy/",
+   "note": "fan site; not in manual text extracted"
+  },
+  "overall": {
+   "L": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "W": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "H": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat_type": "removable_screwed",
+  "seat_type_src": "https://service.mattel.com/instruction_sheets/DRL33-3L.pdf: 'Loosen the screws in the seat back with a Phillips screwdriver' ... 'Grasp the seat back and lift firmly to remove the seat.'",
+  "under_seat": {
+   "battery_location": "Under the seat: battery retainer held by one M4.5 x 1.9 cm screw into the vehicle",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "battery_type": "Power Wheels 6V SLA",
+   "wiring": "UNKNOWN"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "ledge_form": "Removing the seat exposes the battery compartment and retainer; ledge geometry not published",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "floor": "battery compartment"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published by Mattel"
+   },
+   "material_src": null
+  },
+  "rear_wall": {
+   "present": null,
+   "form": "Seat back belongs to the removable seat; body wall behind it unknown",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "photos": [
+   "https://service.mattel.com/instruction_sheets/DRL33-3L.pdf"
+  ],
+  "sources": [
+   "https://service.mattel.com/instruction_sheets/DRL33-3L.pdf",
+   "https://www.ceias.nau.edu/capstone/projects/ME/2017/GoBabyGoA/FinalReport.pdf"
+  ],
+  "notes": "Noted only: 6V toddler car, excluded from the 12V envelope per brief."
+ },
+ {
+  "id": "pw_ford_f150_12v",
+  "name": "Power Wheels Ford F-150 12V (incl. F-150 Extreme Sport)",
+  "maker": "Fisher-Price / Mattel (Power Wheels)",
+  "model_numbers": [
+   "UNKNOWN (manual not located)"
+  ],
+  "kind": "truck",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "not seen in GoBabyGo guides searched",
+  "rated_age": "3-7 (kidcars.tv)",
+  "max_weight_lb": {
+   "v": 130,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://kidcars.tv/power-wheels-ford-f-150/",
+   "note": "blog source, not Mattel"
+  },
+  "overall": {
+   "L": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "only the Extreme Sport box size found (29.875 x 35.875 x 51.5 in) - packaging"
+   },
+   "W": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "H": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": null,
+  "under_seat": {
+   "battery_location": "UNKNOWN",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "battery_type": "12V",
+   "wiring": "UNKNOWN"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "ledge_form": "UNKNOWN",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "floor": "UNKNOWN"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published by Mattel"
+   },
+   "material_src": null
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "Truck cab back wall with pickup bed behind (body form); height unknown",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://kidcars.tv/power-wheels-ford-f-150/",
+   "https://kidcars.tv/power-wheels-ford-f-150-extreme-sport-ultimate-kids-driving-adventure/",
+   "https://toysrus.ca/en/Fisher-Price-Power-Wheels-Ford-F-150/33894720.html"
+  ],
+  "notes": "Thin data. Many 'F-150' ride-ons on sale are Huffy or Hikiddo, not Power Wheels - do not mix specs (Huffy F-150 Platinum is 6V, 125 lb)."
+ },
+ {
+  "id": "pw_kawasaki_kfx_12v",
+  "name": "Power Wheels Kawasaki KFX 12V ATV",
+  "maker": "Fisher-Price / Mattel (Power Wheels)",
+  "model_numbers": [
+   "BCK86 (TMNT KFX)",
+   "X6641",
+   "X6651 (Barbie KFX)",
+   "CDD20",
+   "CBJ30",
+   "CDD22 (Batman KFX)"
+  ],
+  "kind": "atv",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen; ATV saddle seat with handlebar is a poor fit for postural support",
+  "rated_age": "3+ (BCK86 manual)",
+  "max_weight_lb": {
+   "v": 65,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://service.mattel.com/instruction_sheets/BCK86-3L.pdf",
+   "note": ""
+  },
+  "overall": {
+   "L": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "Newegg 40.8 x 25.1 x 19.6 in matches the box (40.2 x 24.8 x 19.6 in) - not used; YAMA store lists 42 x 29.5 x 24.2 in, unverified"
+   },
+   "W": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "H": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat_type": "removable_clipped",
+  "seat_type_src": "https://service.mattel.com/instruction_sheets/BCK86-3L.pdf: 'Fit the tab at the front of the seat into the slot near the drive buttons. Snap the tab at the back of the seat into the slot near the rear'; to remove: 'Press the tab under the back edge of the seat and lift'",
+  "under_seat": {
+   "battery_location": "Directly under the seat; battery stands upright under a lift-up battery retainer; high-speed hook-up also under the seat",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "battery_type": "Power Wheels 12V SLA",
+   "wiring": "motor harness connector plugs into battery under seat"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "ledge_form": "Clip-in saddle: front tab into slot by the drive buttons, rear snap tab into a slot at the rear; removing it exposes the battery compartment",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "floor": "battery compartment"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published by Mattel"
+   },
+   "material_src": null
+  },
+  "rear_wall": {
+   "present": false,
+   "form": "ATV saddle; no confirmed seat back or rear wall in the manual",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "photos": [
+   "https://service.mattel.com/instruction_sheets/BCK86-3L.pdf"
+  ],
+  "sources": [
+   "https://service.mattel.com/instruction_sheets/BCK86-3L.pdf",
+   "https://cdn.shopify.com/s/files/1/0773/7150/7009/files/BCK86_TMNT_KFX.pdf",
+   "https://www.newegg.com/p/03O-00XU-00013"
+  ],
+  "notes": "Recorded per brief; no seat back, so outside the seat-back/tilt use case unless a full printed seat with its own back replaces the saddle (the clip-in saddle and its two slots are the only mount points identified)."
+ },
+ {
+  "id": "pw_barbie_jeep_wrangler_12v",
+  "name": "Power Wheels Barbie Jeep Wrangler 12V (2-seat)",
+  "maker": "Fisher-Price / Mattel (Power Wheels)",
+  "model_numbers": [
+   "HGD19",
+   "HPP70"
+  ],
+  "kind": "jeep",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "common (Barbie/pink Jeeps appear in GoBabyGo builds, e.g. NAU capstone mentions retrofitting 'the Barbie jeep'; Instructables 'Olivia's Pink Jeep Build')",
+  "rated_age": "3-7",
+  "max_weight_lb": {
+   "v": 130,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://kohls.com/product/prd-3086284/power-wheels-barbie-jeep-wrangler.jsp",
+   "note": ""
+  },
+  "overall": {
+   "L": {
+    "v": 46.45,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://kohls.com/product/prd-3086284/power-wheels-barbie-jeep-wrangler.jsp",
+    "note": "Kohl's lists '31.1 H x 46.45 W x 29.52 D' - axes evidently swapped; read as L 46.45, W 29.52, H 31.1"
+   },
+   "W": {
+    "v": 29.52,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://kohls.com/product/prd-3086284/power-wheels-barbie-jeep-wrangler.jsp",
+    "note": "see L"
+   },
+   "H": {
+    "v": 31.1,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://kohls.com/product/prd-3086284/power-wheels-barbie-jeep-wrangler.jsp",
+    "note": "see L"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "seat_type": "removable_screwed",
+  "seat_type_src": "ASSUMED same Jeep Wrangler body family as BCK85 (separate seat, 3 screws); not verified in an HGD19/HPP70 manual",
+  "under_seat": {
+   "battery_location": "ASSUMED under hood as BCK85 family; not verified for HGD19/HPP70",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "battery_type": "12V",
+   "wiring": "UNKNOWN"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in sources searched"
+    }
+   },
+   "ledge_form": "UNKNOWN",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   },
+   "floor": "UNKNOWN"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published by Mattel"
+   },
+   "material_src": null
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "Jeep rear tub + roll bar (assumed same as BCK85)",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in sources searched"
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://kohls.com/product/prd-3086284/power-wheels-barbie-jeep-wrangler.jsp",
+   "https://shop.mattel.com/products/power-wheels-barbie-jeep-wrangler-hpp70",
+   "https://www.ceias.nau.edu/capstone/projects/ME/2017/GoBabyGoC/GBG%20Final%20Report.pdf"
+  ],
+  "notes": "Overall size cross-checks the BCK85 YAMA figure (~46-47 L x ~30 W x ~31-33 H in), supporting that over Best Buy's 53.8 x 25.2. A separate smaller 'Barbie 12V Jeep' (37.4 L x 21.3 W x 10.8 H, 66 lb) on Target is a different product - don't mix."
+ },
+ {
+  "id": "pp_jd_gator_xuv_12v",
+  "name": "John Deere Gator XUV (12V)",
+  "maker": "Peg Perego (made in Fort Wayne, IN)",
+  "model_numbers": [
+   "IGOD0063",
+   "IGOD0067",
+   "IGOD0083"
+  ],
+  "kind": "utv",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "not seen in a GoBabyGo build guide (search found none); common family ride-on",
+  "rated_age": "3+ (manual); retailers 3-8",
+  "max_weight_lb": {
+   "v": 130,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://cdn.shopify.com/s/files/1/1786/4593/files/Kids_Car_Sales_User_Manual_IGOD0063.pdf",
+   "note": "'Weight Capacity 130 lbs' (both riders)"
+  },
+  "overall": {
+   "L": {
+    "v": 54,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.farmandfleet.com/products/714476-peg-perego-12v-john-deere-gator-xuv.html",
+    "note": "retailer: 54 x 34.5 x 30 in (also desertcart, Tractor Supply)"
+   },
+   "W": {
+    "v": 34.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.farmandfleet.com/products/714476-peg-perego-12v-john-deere-gator-xuv.html",
+    "note": ""
+   },
+   "H": {
+    "v": 30,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.farmandfleet.com/products/714476-peg-perego-12v-john-deere-gator-xuv.html",
+    "note": ""
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat_type": "removable_screwed",
+  "seat_type_src": "https://cdn.shopify.com/s/files/1/1786/4593/files/Kids_Car_Sales_User_Manual_IGOD0063.pdf step 36: 'Place the double seat in line with the appropriate holes, depending on the height of the child, and secure it from underneath with the four knobs. The Gator can be set up in 4 positions.' Armrests screw to seat sides (step 34-35, 3 screws each).",
+  "under_seat": {
+   "battery_location": "FRONT, behind the front bumper which is the battery cover (step 8: 'Attach front bumper - battery cover'; step 9 'Secure with screw ... to keep children away from battery'). Not under the seat.",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "battery_type": "Peg Perego 12V SLA (Ah not stated in this manual)",
+   "wiring": "battery plug A/B connector inside front compartment; cables run back under floor to rear gearmotors (manual figures)"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "ledge_form": "bench sits on the moulded chassis deck, located by holes; no separate rim documented",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "floor": "chassis deck with a row of seat-position holes (4 fore-aft positions) that the bench's knob studs pass through; knobs tightened from underneath"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published"
+   },
+   "material_src": "no source states resin; Peg Perego/Kid Trax bodies are moulded plastic, grade not published"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "tipping dump bed directly behind the bench (bed carries 22 lb max); bench has its own moulded backrest",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "photos": [
+   "https://cdn.shopify.com/s/files/1/1786/4593/files/Kids_Car_Sales_User_Manual_IGOD0063.pdf"
+  ],
+  "sources": [
+   "https://cdn.shopify.com/s/files/1/1786/4593/files/Kids_Car_Sales_User_Manual_IGOD0063.pdf",
+   "https://www.manualsdir.com/manuals/740479/peg-perego-jd-gator-xuv.html?page=10",
+   "https://www.farmandfleet.com/products/714476-peg-perego-12v-john-deere-gator-xuv.html",
+   "https://www.tractorsupply.com/tsc/product/peg-perego-john-deere-gator-xuv",
+   "https://www.samsclub.com/reviews/product/18608951237"
+  ],
+  "notes": "Best mount candidate: one-piece bench bolted by 4 knobs from underneath into a hole row -> a printed seat base could reuse the same 4 knob studs/holes. Battery is NOT under the seat, so the seat area is free. Reviews: legroom 'pretty tight from the seat to the dash' (3-year-old), seat only slides back slightly (Tractor Supply Q&A). Hole pitch and seat dims not published; measure on a real car."
+ },
+ {
+  "id": "pp_polaris_rzr900_12v",
+  "name": "Polaris Ranger RZR 900 (12V)",
+  "maker": "Peg Perego",
+  "model_numbers": [
+   "IGOD0084",
+   "IGOD0074 (Camo)"
+  ],
+  "kind": "utv",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "not seen in a GoBabyGo build guide",
+  "rated_age": "3-8 (retailers)",
+  "max_weight_lb": {
+   "v": 130,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://www.target.com/p/peg-perego-polaris-rzr-900-pink/-/A-16334428",
+   "note": "'seats two children with a max weight 130 lbs'"
+  },
+  "overall": {
+   "L": {
+    "v": 50,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.target.com/p/peg-perego-polaris-rzr-900-pink/-/A-16334428",
+    "note": "Target 34 H x 36 W x 50 D; Walmart lists 49.5 x 35.5 x 34"
+   },
+   "W": {
+    "v": 36,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.target.com/p/peg-perego-polaris-rzr-900-pink/-/A-16334428",
+    "note": ""
+   },
+   "H": {
+    "v": 34,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.target.com/p/peg-perego-polaris-rzr-900-pink/-/A-16334428",
+    "note": "includes roll bar"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat_type": "removable_screwed",
+  "seat_type_src": "https://static-eu.insales.ru/files/1/5659/3520027/original/POLARIS-RANGER-RZR-900.pdf step 13: 'Position the seat as required (the seat can be fitted in 2 positions) and fix it with the 2 screws provided. Fit the other seat in the same way.' Two separate bucket seats; seatbelt buckles go in central slots between them (step 14); fig 43 shows 2 screws down through seat base.",
+  "under_seat": {
+   "battery_location": "FRONT compartment under the hood/front cover, coin-turn red catch (steps 38-39, 47-48; figs 39, 47, 48 show battery lifted out at the Polaris-badged front). Not under the seats.",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "battery_type": "12V 12Ah SLA (manual)",
+   "wiring": "battery holder held by 2 screws in compartment; plug A (system) / B (battery)"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "ledge_form": "each bucket seat screws flat onto chassis pad; central slots for belt buckles between seats",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "floor": "chassis floor with 2 screw positions per seat (2 fore-aft positions)"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published"
+   },
+   "material_src": "no source states resin; Peg Perego/Kid Trax bodies are moulded plastic, grade not published"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "rear cargo box ('rear box' with drink holders) behind seats + roll bar with side panels",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "photos": [
+   "https://static-eu.insales.ru/files/1/5659/3520027/original/POLARIS-RANGER-RZR-900.pdf (pages 4-5 figs 38-48, 43)"
+  ],
+  "sources": [
+   "https://static-eu.insales.ru/files/1/5659/3520027/original/POLARIS-RANGER-RZR-900.pdf",
+   "https://www.target.com/p/peg-perego-polaris-rzr-900-pink/-/A-16334428",
+   "https://www.walmart.com/ip/21012099",
+   "https://manualslib.mx/manual/604506/Peg-Perego-Polaris-Rzr-900.html"
+  ],
+  "notes": "Two separate buckets, each 2 screws -> one bucket can be replaced by a printed seat on the same 2 screw holes. NOTE: RZR 900 XP (IGOD0554) is 24V 8Ah - EXCLUDED (manual https://cdn.shopify.com/s/files/1/0063/9431/4841/files/RZR-900-XP-FI002101G223.pdf)."
+ },
+ {
+  "id": "pp_gaucho_rockin_12v",
+  "name": "Gaucho Rock'in (12V)",
+  "maker": "Peg Perego",
+  "model_numbers": [
+   "IGOD0075US",
+   "IGOD0047 (OD0047)",
+   "IGOD0024",
+   "FIUS1501G29 manual"
+  ],
+  "kind": "buggy",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "not seen",
+  "rated_age": "3-8",
+  "max_weight_lb": {
+   "v": 77,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://manuals.plus/asin/B0017J00EO",
+   "note": "manuals.plus listing (via search snippet; page 403 to fetch): 77 lb max rider weight, item weight 64 lb"
+  },
+  "overall": {
+   "L": {
+    "v": 51.6,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://manuals.plus/asin/B0017J00EO",
+    "note": "51.6 x 35.4 x 39.4 in (L x W x H), search snippet only"
+   },
+   "W": {
+    "v": 35.4,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://manuals.plus/asin/B0017J00EO",
+    "note": ""
+   },
+   "H": {
+    "v": 39.4,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://manuals.plus/asin/B0017J00EO",
+    "note": "includes roll cage"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat_type": "removable_screwed",
+  "seat_type_src": "manual says the two seats are adjustable as the child grows (manuals.plus snippet); fastening not read (all manual hosts returned 403). Peg Perego pattern elsewhere = screws/knobs. Treat fastening as UNVERIFIED.",
+  "under_seat": {
+   "battery_location": "UNKNOWN (manual not readable)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "battery_type": "12V 12Ah SLA, two 240W motors (manual snippet)",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published"
+   },
+   "material_src": "no source states resin; Peg Perego/Kid Trax bodies are moulded plastic, grade not published"
+  },
+  "rear_wall": {
+   "present": null,
+   "form": "open buggy with roll cage; rear wall unknown",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://manuals.plus/asin/B0017J00EO",
+   "https://manualmachine.com/pegperego/fius1501g29/20534879-use-and-care-manual",
+   "https://manuals.online/peg-perego/motorized-toy-car/gaucho-rockin-igod0075/installation-instructions/1w3s7"
+  ],
+  "notes": "Chosen as the 12V Gaucho. Gaucho Superpower and Gaucho XP are 24V (excluded). Gaucho Grande voltage ambiguous across markets - not used. Weak record: only overall dims."
+ },
+ {
+  "id": "pp_polaris_outlaw_12v_atv",
+  "name": "Polaris Outlaw 330W (12V ATV)",
+  "maker": "Peg Perego",
+  "model_numbers": [
+   "IGOR0099 family (unverified)"
+  ],
+  "kind": "atv",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3-7 (US listing)",
+  "max_weight_lb": {
+   "v": 85,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://www.basspro.com/shop/en/peg-perego-polaris-outlaw-atv-for-kids",
+   "note": "US listing 85 lb; EU listing 40 kg (88 lb)"
+  },
+  "overall": {
+   "L": {
+    "v": 43.25,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.basspro.com/shop/en/peg-perego-polaris-outlaw-atv-for-kids",
+    "note": "US: 43.25 L x 27.75 W x 29.5 H in; EU: 110 x 72.5 x 72 cm (search snippets)"
+   },
+   "W": {
+    "v": 27.75,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.basspro.com/shop/en/peg-perego-polaris-outlaw-atv-for-kids",
+    "note": ""
+   },
+   "H": {
+    "v": 29.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.basspro.com/shop/en/peg-perego-polaris-outlaw-atv-for-kids",
+    "note": "handlebar height"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat_type": "moulded_in_body",
+  "seat_type_src": "saddle-type ATV seat; no listing describes a seat back or removable seat (UNVERIFIED)",
+  "under_seat": {
+   "battery_location": "unknown",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "battery_type": "12V SLA",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published"
+   },
+   "material_src": "no source states resin; Peg Perego/Kid Trax bodies are moulded plastic, grade not published"
+  },
+  "rear_wall": {
+   "present": false,
+   "form": "straddle saddle with rear rack; no backrest found in any listing",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://www.basspro.com/shop/en/peg-perego-polaris-outlaw-atv-for-kids",
+   "https://www.samueljohnston.com/products/peg-perego-polaris-outlaw-330w-camo-electric-quad-from-3-years-12v"
+  ],
+  "notes": "ATV check result: no 12V ATV with a real seat back found in Peg Perego / Kid Trax ranges (Kid Trax quads KT1123/KT1146/KT1161 are 6V toddler quads - excluded). Straddle ATVs are a poor mount target; listed only as the ATV data point."
+ },
+ {
+  "id": "kidtrax_ram3500_dually_12v",
+  "name": "RAM 3500 Dually (12V)",
+  "maker": "Kid Trax (Pacific Cycle)",
+  "model_numbers": [
+   "KT1100WM",
+   "KT1100i",
+   "KT1100WMB (Mossy Oak/Longhorn)"
+  ],
+  "kind": "truck",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "not seen in a guide; Kid Trax is a commonly cited GoBabyGo brand",
+  "rated_age": "3+",
+  "max_weight_lb": {
+   "v": 130,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://frontdeskreview.com/product/kids-ride-on-cars/kid-trax-ram-3500-dually/",
+   "note": "aggregator citing owner's manual; low confidence"
+  },
+  "overall": {
+   "L": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "W": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "H": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "manual TOC has 'Attach the Seats' p.12 with 'Seats(2)' as separate parts -> two separate seat parts attached at assembly; fastener type not readable (manual hosts 403/Anubis). Likely removable_screwed but UNVERIFIED.",
+  "under_seat": {
+   "battery_location": "unknown (manual section 'Attach the Battery to the Motor' p.11 not readable)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "battery_type": "Kid Trax 12V 12Ah SLA (KT12AHBATT); aftermarket 12Ah & 15Ah fit",
+   "wiring": "'direct-connect battery' (Canadian Tire)"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not published"
+   },
+   "material_src": "no source states resin; Peg Perego/Kid Trax bodies are moulded plastic, grade not published"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "pickup cab rear wall + truck bed behind (opening doors per Canadian Tire); height unknown",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://manualmachine.com/ram/3500duallykt1100i/22301155-owners-manual",
+   "https://manuals.online/ram/toy/3500-dually-kt1100wm/user-manual/23w71",
+   "https://canadiantire.ca/en/pdp/kidtrax-12v-dodge-3500-ram-dually-ride-on-ages-3-0742432p.html",
+   "https://www.homedepot.com/p/MIGHTY-MAX-BATTERY-12V-12AH-Replacement-Battery-Compatible-with-Kid-Trax-12V-RAM-3500-Dually-KT1100i-MAX4090182/330838418"
+  ],
+  "notes": "All manual hosts blocked automated fetch; dims must be measured on a real car or read from the manual in a browser. Related Kid Trax 12V: RAM 3500 Fire Truck KT1189TR (manual https://www.manualslib.com/manual/2672186/Ram-Kt1189tr.html, not read)."
+ },
+ {
+  "id": "qaba_ram3500_12v",
+  "name": "Licensed Dodge RAM 3500 (12V, parental remote)",
+  "maker": "Qaba (Aosom)",
+  "model_numbers": [
+   "21BO05VNC4001",
+   "21BIR7UV4C801",
+   "21BIR90AC7001"
+  ],
+  "kind": "truck",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen; generic Amazon-class truck",
+  "rated_age": "toddler (listing title 'for Toddlers'; exact range not read)",
+  "max_weight_lb": {
+   "v": null,
+   "unit": "in",
+   "status": "UNKNOWN",
+   "src": null,
+   "note": "not in snippet"
+  },
+  "overall": {
+   "L": {
+    "v": 38.2,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html",
+    "note": "38.2 L x 23 W x 19.7 H in (search snippet; page 403)"
+   },
+   "W": {
+    "v": 23,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html",
+    "note": ""
+   },
+   "H": {
+    "v": 19.7,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html",
+    "note": ""
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "seatback_height": {
+    "v": 9.4,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html",
+    "note": "'Backrest Height: 9.4\" H'"
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 13.4,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html",
+    "note": "'Seat Size: 13.4\" W x 7.5\" D'"
+   },
+   "depth": {
+    "v": 7.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html",
+    "note": ""
+   },
+   "backrest_height": {
+    "v": 9.4,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html",
+    "note": ""
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "not stated",
+  "under_seat": {
+   "battery_location": "unknown",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "battery_type": "12V (Ah not read)",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": "not found in any source checked"
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": ""
+   },
+   "material_src": "Aosom/Costway-class cars usually list 'PP' body but not confirmed for this one"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "cab rear wall / short bed behind seat (pickup body)",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": "not found in any source checked"
+   }
+  },
+  "photos": [
+   "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html"
+  ],
+  "sources": [
+   "https://www.aosom.com/item/qaba-12v-kids-ride-on-car-licensed-dodge-ram-3500-ride-on-toys-with-dual-motors-remote-control-for-toddlers-red~21BO05VNC4001.html",
+   "https://www.staples.ca/products/3152551-en-qaba-12v-licensed-dodge-ram-3500-electric-kids-ride-on-car-red"
+  ],
+  "notes": "Included as the measured-seat truck data point because no Kid Trax seat dims were obtainable. Comparable: Costway Ram 3500 38 x 24 x 19 in (bestbuy.com/product/.../JJGPSQ55G2). Overlaps fork C (Aosom) - dedupe if C also has it."
+ },
+ {
+  "id": "costway_mercedes_amg_cla45_12v",
+  "name": "12V Kids Ride on Car Mercedes-Benz AMG CLA 45",
+  "maker": "Costway",
+  "model_numbers": [],
+  "kind": "sports",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3+",
+  "max_weight_lb": {
+   "v": 66,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://www.costway.com/12v-kids-ride-on-car-mercedes-benz-amg-cla-45-with-remote.html",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 43.3,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-mercedes-benz-amg-cla-45-with-remote.html",
+    "note": null
+   },
+   "W": {
+    "v": 24,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-mercedes-benz-amg-cla-45-with-remote.html",
+    "note": null
+   },
+   "H": {
+    "v": 17.7,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-mercedes-benz-amg-cla-45-with-remote.html",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 13,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-mercedes-benz-amg-cla-45-with-remote.html",
+    "note": "listed 'Seat size 13 x 8 x 9.5 (L x W x H)'; 13 read as side-to-side width"
+   },
+   "depth": {
+    "v": 8,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-mercedes-benz-amg-cla-45-with-remote.html",
+    "note": "8 = cushion depth"
+   },
+   "backrest_height": {
+    "v": 9.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-mercedes-benz-amg-cla-45-with-remote.html",
+    "note": "9.5 = H of seat size, read as backrest height above cushion"
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": "12V 4.5Ah SLA",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "PP + metal",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": "costway.com spec 'Metal, PP'"
+  },
+  "rear_wall": {
+   "present": null,
+   "form": "seat shell with own backrest; body rear deck behind",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [
+   "https://assets.costway.com/media/catalog/product//1/2/12V_Kids_Ride_on_Car_1767685548837499_216100.jpg"
+  ],
+  "sources": [
+   "https://www.costway.com/12v-kids-ride-on-car-mercedes-benz-amg-cla-45-with-remote.html",
+   "https://www.costway.com/blog/toy/mercedes-benz-sls-kids-rc-ride-on-car-with-mp3-users-manual.html"
+  ],
+  "notes": "Battery 12V 4.5Ah. Related Costway Mercedes SLS manual (6V model, pattern only): battery sits in a holder UNDER the seat, held by 2 x 4x12 mm tapping screws; seat placed on body and fixed with ONE 4x12 tapping screw."
+ },
+ {
+  "id": "costway_mercedes_amg_gt3_12v",
+  "name": "Ride on Car Licensed Mercedes-AMG GT3",
+  "maker": "Costway",
+  "model_numbers": [],
+  "kind": "sports",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3+",
+  "max_weight_lb": {
+   "v": null,
+   "unit": "lb",
+   "status": "UNKNOWN",
+   "src": null,
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 45,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.lowes.com/pd/Costway-Ride-on-Car-Licensed-Mercedes-AMG-GT3-Kids-Car-with-Remote-Control-3-Speeds-Red/7885262",
+    "note": "Lowe's/BestBuy.ca: 45 x 26 x 17 in; another listing gives 42.5 x 25.5 x 18"
+   },
+   "W": {
+    "v": 26,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.lowes.com/pd/Costway-Ride-on-Car-Licensed-Mercedes-AMG-GT3-Kids-Car-with-Remote-Control-3-Speeds-Red/7885262",
+    "note": null
+   },
+   "H": {
+    "v": 17,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.lowes.com/pd/Costway-Ride-on-Car-Licensed-Mercedes-AMG-GT3-Kids-Car-with-Remote-Control-3-Speeds-Red/7885262",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 13,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.lowes.com/pd/Costway-Ride-on-Car-Licensed-Mercedes-AMG-GT3-Kids-Car-with-Remote-Control-3-Speeds-Red/7885262",
+    "note": "'Size of Seat 13 x 8 (W x D)' (search snippet)"
+   },
+   "depth": {
+    "v": 8,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.lowes.com/pd/Costway-Ride-on-Car-Licensed-Mercedes-AMG-GT3-Kids-Car-with-Remote-Control-3-Speeds-Red/7885262",
+    "note": null
+   },
+   "backrest_height": {
+    "v": 9,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.lowes.com/pd/Costway-Ride-on-Car-Licensed-Mercedes-AMG-GT3-Kids-Car-with-Remote-Control-3-Speeds-Red/7885262",
+    "note": "Lowe's says 9 in; another Costway GT3 listing says 10 in -> 9-10"
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": null,
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "PP + metal (typical Costway)",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": "not verified for this model"
+  },
+  "rear_wall": {
+   "present": null,
+   "form": "unknown",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://www.lowes.com/pd/Costway-Ride-on-Car-Licensed-Mercedes-AMG-GT3-Kids-Car-with-Remote-Control-3-Speeds-Red/7885262",
+   "https://www.bestbuy.ca/en-ca/product/costway-ride-on-car-licensed-mercedes-amg-gt3-kids-car-with-remote-control-3-speeds-black-red-white/19446405"
+  ],
+  "notes": "Numbers from retailer search snippets (Lowe's, BestBuy.ca); costway.com page not fetched. Walmart lists a similar 'Mercedes' with 14.5 W x 7.5 D seat - different model."
+ },
+ {
+  "id": "moderno_mercedes_maybach_g650_12v",
+  "name": "12V Mercedes Maybach G650 (Landaulet) 1-seater",
+  "maker": "Moderno Kids / generic (also sold as Freddo, Kingtoys, JOYLDIAS G650S)",
+  "model_numbers": [],
+  "kind": "suv",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "1-6 (listing)",
+  "max_weight_lb": {
+   "v": null,
+   "unit": "lb",
+   "status": "UNKNOWN",
+   "src": null,
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 44,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/232905593",
+    "note": "approx overall '44 long, 20 high, 26 wide' (search snippet)"
+   },
+   "W": {
+    "v": 26,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/232905593",
+    "note": null
+   },
+   "H": {
+    "v": 20,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/232905593",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": 16,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/232905593",
+    "note": "'Dashboard to the back of the seat (Legroom) - 16\"' seller listing"
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 14.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/232905593",
+    "note": "'Seat Width - 14.5\"' (seller listing via search snippet; JOYLDIAS G650S lists 14.5 x 7.4)"
+   },
+   "depth": {
+    "v": 7.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/232905593",
+    "note": "'Seat Depth - 7.5\"'"
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": null,
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": ""
+  },
+  "rear_wall": {
+   "present": null,
+   "form": "SUV body; Landaulet has open rear",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://www.walmart.com/ip/232905593",
+   "https://www.walmart.com/ip/690901392",
+   "https://www.walmart.com/ip/2188892414",
+   "https://www.tractorsupply.com/tsc/product/freddo-12-v-mercedes-maybach-g650-landaulet-1-seater-blue"
+  ],
+  "notes": "Only listing found giving legroom: 'Dashboard to the back of the seat (Legroom) - 16\"'. Walmart pages bot-blocked; values from search snippets; exact walmart item id uncertain (232905593 or 690901392)."
+ },
+ {
+  "id": "costway_lamborghini_veneno_4wd_12v",
+  "name": "12V Licensed Lamborghini 4WD Kids Ride-on Sports Car (Veneno style)",
+  "maker": "Costway",
+  "model_numbers": [
+   "TQ10175"
+  ],
+  "kind": "sports",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3-8",
+  "max_weight_lb": {
+   "v": 66,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://www.costway.com/12v-licensed-lamborghini-4wd-kids-ride-on-sports-car-with-2-4g-remote.html",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 44,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-licensed-lamborghini-4wd-kids-ride-on-sports-car-with-2-4g-remote.html",
+    "note": "'24 x 44 x 18 (W x D x H)'"
+   },
+   "W": {
+    "v": 24,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-licensed-lamborghini-4wd-kids-ride-on-sports-car-with-2-4g-remote.html",
+    "note": null
+   },
+   "H": {
+    "v": 18,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-licensed-lamborghini-4wd-kids-ride-on-sports-car-with-2-4g-remote.html",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 16,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-licensed-lamborghini-4wd-kids-ride-on-sports-car-with-2-4g-remote.html",
+    "note": "'Size of seat 16 x 8 x 8.5 (W x D x H)'"
+   },
+   "depth": {
+    "v": 8,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-licensed-lamborghini-4wd-kids-ride-on-sports-car-with-2-4g-remote.html",
+    "note": null
+   },
+   "backrest_height": {
+    "v": 8.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-licensed-lamborghini-4wd-kids-ride-on-sports-car-with-2-4g-remote.html",
+    "note": "H of seat size, read as backrest"
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": "12V 7Ah SLA",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "PP + metal",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": "costway.com 'PP, Metal'"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "low rear deck with spoiler behind the seat; seat shell has twin moulded headrests (size photo)",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [
+   "https://assets.costway.com/media/catalog/product//t/TQ10175US-BS/12V_Licensed_Lamborghini_White_size-3.jpg"
+  ],
+  "sources": [
+   "https://www.costway.com/12v-licensed-lamborghini-4wd-kids-ride-on-sports-car-with-2-4g-remote.html"
+  ],
+  "notes": "SKU TQ10175. Battery 12V 7Ah. Seat shell looks 2-place (two headrests) but rated 'one child sitting only'. Butterfly doors. Very low (18 in overall H)."
+ },
+ {
+  "id": "costway_audi_sq8_12v",
+  "name": "12V Kids Ride on Car Licensed Audi SQ8",
+  "maker": "Costway",
+  "model_numbers": [
+   "TQ10286"
+  ],
+  "kind": "suv",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3+",
+  "max_weight_lb": {
+   "v": 66,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://www.costway.com/12v-kids-ride-on-car-licensed-audi-sq8-with-remote-control-and-3-speeds.html",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 38.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-licensed-audi-sq8-with-remote-control-and-3-speeds.html",
+    "note": null
+   },
+   "W": {
+    "v": 19,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-licensed-audi-sq8-with-remote-control-and-3-speeds.html",
+    "note": "listed 38.5 x 19 x 17; 19 in wide is narrow - check"
+   },
+   "H": {
+    "v": 17,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.costway.com/12v-kids-ride-on-car-licensed-audi-sq8-with-remote-control-and-3-speeds.html",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 12.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://assets.costway.com/media/catalog/product//t/TQ10286US-DK/12V_Kids_Ride_on_Car_AudiSQ8_RemoteControl_3Speeds_bk_size-4.jpg",
+    "note": "size diagram arrow across cushion"
+   },
+   "depth": {
+    "v": 7.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://assets.costway.com/media/catalog/product//t/TQ10286US-DK/12V_Kids_Ride_on_Car_AudiSQ8_RemoteControl_3Speeds_bk_size-4.jpg",
+    "note": "size diagram arrow front-back of cushion"
+   },
+   "backrest_height": {
+    "v": 9.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://assets.costway.com/media/catalog/product//t/TQ10286US-DK/12V_Kids_Ride_on_Car_AudiSQ8_RemoteControl_3Speeds_bk_size-4.jpg",
+    "note": "size diagram arrow cushion to top of backrest"
+   }
+  },
+  "seat_type": "unknown (photo shows a separate black seat shell with twin headrests and moulded cushion set into the body tub)",
+  "seat_type_src": "https://assets.costway.com/media/catalog/product//t/TQ10286US-DK/12V_Kids_Ride_on_Car_AudiSQ8_RemoteControl_3Speeds_bk_size-4.jpg",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": "12V 4.5Ah SLA",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "PP + metal",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": "costway.com 'PP, Metal'"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "body rear deck/tailgate behind seat shell, roughly at shoulder of seat shell per photo",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [
+   "https://assets.costway.com/media/catalog/product//t/TQ10286US-DK/12V_Kids_Ride_on_Car_AudiSQ8_RemoteControl_3Speeds_bk_size-4.jpg"
+  ],
+  "sources": [
+   "https://www.costway.com/12v-kids-ride-on-car-licensed-audi-sq8-with-remote-control-and-3-speeds.html",
+   "https://www.aosom.com/item/aosom-12v-licensed-audi-rs-e-tron-gt-kids-ride-on-car-with-remote-control-suspension-horn-music-lights-gray~1OUHUU7L44801.html"
+  ],
+  "notes": "SKU TQ10286. Smallest body in set (19 in W). Net weight 24 lb, 2 motors, 12V 4.5Ah. Another Audi (Aosom RS e-tron GT, 370-220V80GY) lists seat 13.5 W x 7.75 D (search snippet; aosom.com 403)."
+ },
+ {
+  "id": "generic_porsche_718_spyder_12v",
+  "name": "12V Porsche 718 Spyder licensed ride-on (multiple Walmart sellers)",
+  "maker": "generic (Walmart marketplace sellers)",
+  "model_numbers": [],
+  "kind": "sports",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3-6",
+  "max_weight_lb": {
+   "v": 66,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://www.walmart.com/ip/10299512007",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 42.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/10299512007",
+    "note": "approx 42.5 x 25.2 x 17.3 (search snippet)"
+   },
+   "W": {
+    "v": 25.2,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/10299512007",
+    "note": null
+   },
+   "H": {
+    "v": 17.3,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/10299512007",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 14.17,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/10299512007",
+    "note": "'seat size about 14.17 x 7.87 x 12.2' across several listings; one listing says 15.5 W x 7.9 D"
+   },
+   "depth": {
+    "v": 7.87,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/10299512007",
+    "note": null
+   },
+   "backrest_height": {
+    "v": 12.2,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.walmart.com/ip/10299512007",
+    "note": "H of seat size; may be seat-top height not backrest - ambiguous"
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": null,
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": ""
+  },
+  "rear_wall": {
+   "present": null,
+   "form": "roadster, rear deck behind seat",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://www.walmart.com/ip/10292618596",
+   "https://www.walmart.com/ip/10299512007",
+   "https://www.walmart.com/ip/8056458014"
+  ],
+  "notes": "Walmart bot-blocked; figures from search snippets, exact listing uncertain. No Costway/Aosom Porsche found; licensed Porsche ride-ons in US mostly UBesGoo/Winado (Taycan, Cayenne, no seat dims) and Injusa Cayenne S (2-seat, 134 x 81.5 x 58 cm)."
+ },
+ {
+  "id": "aosom_bmw_i4_12v",
+  "name": "Aosom 12V Licensed BMW i4 ride-on",
+  "maker": "Aosom",
+  "model_numbers": [],
+  "kind": "sports",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3-8",
+  "max_weight_lb": {
+   "v": 66,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://www.target.com/p/aosom-electric-car-for-kids-12v-licensed-bmw-ride-on-car-with-2-4g-remote-control-suspension-system-horn-honking-music-lights/-/A-93048444",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 45.3,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.target.com/p/aosom-electric-car-for-kids-12v-licensed-bmw-ride-on-car-with-2-4g-remote-control-suspension-system-horn-honking-music-lights/-/A-93048444",
+    "note": "Target: '17.7 (H) x 45.3 (W) x 26.4 (D)' - axes mislabeled, 45.3 is length"
+   },
+   "W": {
+    "v": 26.4,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.target.com/p/aosom-electric-car-for-kids-12v-licensed-bmw-ride-on-car-with-2-4g-remote-control-suspension-system-horn-honking-music-lights/-/A-93048444",
+    "note": null
+   },
+   "H": {
+    "v": 17.7,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://www.target.com/p/aosom-electric-car-for-kids-12v-licensed-bmw-ride-on-car-with-2-4g-remote-control-suspension-system-horn-honking-music-lights/-/A-93048444",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": null,
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": ""
+  },
+  "rear_wall": {
+   "present": null,
+   "form": "sedan body",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [],
+  "sources": [
+   "https://www.target.com/p/aosom-electric-car-for-kids-12v-licensed-bmw-ride-on-car-with-2-4g-remote-control-suspension-system-horn-honking-music-lights/-/A-93048444",
+   "https://www.aosom.com/item/aosom-licensed-bmw-12v-kid-electric-ride-on-car-with-easy-transport-green~1JJH3G5VK3O01.html"
+  ],
+  "notes": "No BMW seat dimensions found anywhere (aosom.com 403, BBB 403). BMW M4 listing (iYofe) gives 43.31 x 29.13 x 19.29 in."
+ },
+ {
+  "id": "bcp_chevrolet_silverado_12v",
+  "name": "12V Licensed Chevrolet Silverado Ride-On Truck",
+  "maker": "Best Choice Products",
+  "model_numbers": [
+   "SKY7412"
+  ],
+  "kind": "truck",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3-6",
+  "max_weight_lb": {
+   "v": 66,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://bestchoiceproducts.com/products/12v-licensed-chevrolet-silverado-ride-on-truck-w-parent-remote-control",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 42.9,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-licensed-chevrolet-silverado-ride-on-truck-w-parent-remote-control",
+    "note": null
+   },
+   "W": {
+    "v": 28.4,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-licensed-chevrolet-silverado-ride-on-truck-w-parent-remote-control",
+    "note": null
+   },
+   "H": {
+    "v": 25.2,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-licensed-chevrolet-silverado-ride-on-truck-w-parent-remote-control",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat_type": "unknown (photos: separate black seat shell with harness in cab)",
+  "seat_type_src": "https://bestchoiceproducts.com/cdn/shop/files/SKY7412LRG-5.jpg",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": "12V 4.5Ah SLA",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "Polypropylene + steel",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": "bestchoiceproducts.com spec"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "pickup cab back wall directly behind seat, bed behind it (photos SKY7412LRG-1/4)",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [
+   "https://bestchoiceproducts.com/cdn/shop/files/SKY7412LRG-1.jpg",
+   "https://bestchoiceproducts.com/cdn/shop/files/SKY7412LRG-4.jpg",
+   "https://bestchoiceproducts.com/cdn/shop/files/SKY7412LRG-7.jpg"
+  ],
+  "sources": [
+   "https://bestchoiceproducts.com/products/12v-licensed-chevrolet-silverado-ride-on-truck-w-parent-remote-control"
+  ],
+  "notes": "SKU SKY7412. 12V 4.5Ah. Seat harness (not lap belt). Child 35-48 in tall shown. Licensed truck proxy for 'Chevy'; Hikiddo Ford F-150 Raptor 12V listings found but no seat data (Walmart blocked). Sakiyr Silverado (Walmart) lists seat 15.35 L x 7.87 W x 11.8 H (search snippet, unverified)."
+ },
+ {
+  "id": "bcp_jumbo_jeep_truck_12v",
+  "name": "Jumbo 12V Kids Electric Ride On Car (generic jeep/off-road truck with roll bars)",
+  "maker": "Best Choice Products",
+  "model_numbers": [
+   "SKY5164",
+   "SKY5165",
+   "SKY2858"
+  ],
+  "kind": "jeep",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3-8",
+  "max_weight_lb": {
+   "v": 65,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://bestchoiceproducts.com/products/12v-kids-ride-on-truck-car-w-3-speeds-lights-aux",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 46,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-kids-ride-on-truck-car-w-3-speeds-lights-aux",
+    "note": null
+   },
+   "W": {
+    "v": 29.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-kids-ride-on-truck-car-w-3-speeds-lights-aux",
+    "note": null
+   },
+   "H": {
+    "v": 31,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-kids-ride-on-truck-car-w-3-speeds-lights-aux",
+    "note": "includes roll bar / light bar"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 20.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-kids-ride-on-truck-car-w-3-speeds-lights-aux",
+    "note": "'Seat 20.5 (L) x 7.5 (W) x 11.75 (H)' - 20.5 is bench side-to-side width"
+   },
+   "depth": {
+    "v": 7.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-kids-ride-on-truck-car-w-3-speeds-lights-aux",
+    "note": null
+   },
+   "backrest_height": {
+    "v": 11.75,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-kids-ride-on-truck-car-w-3-speeds-lights-aux",
+    "note": "H of seat dims, read as backrest"
+   }
+  },
+  "seat_type": "unknown (bench seat shell, black, with seat belt; same 20.5 bench as BCP 2-seat Land Rover)",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": "12V 7Ah SLA",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "PP plastic + metal",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": "bestchoiceproducts.com spec"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "rear body/cargo deck plus roll bar hoops behind seat",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [
+   "https://bestchoiceproducts.com/cdn/shop/products/SKY5164LRG-1.jpg",
+   "https://bestchoiceproducts.com/cdn/shop/products/SKY5164LRG-5.jpg"
+  ],
+  "sources": [
+   "https://bestchoiceproducts.com/products/12v-kids-ride-on-truck-car-w-3-speeds-lights-aux"
+  ],
+  "notes": "SKU SKY5164 (variants SKY5165, SKY2858). 12V 7Ah. The classic generic Amazon 'jeep' body; bench is 2-place width but rated 1 child, 65 lb."
+ },
+ {
+  "id": "bcp_land_rover_discovery_2seat_12v",
+  "name": "12V 2-Seater Licensed Land Rover (Discovery) Ride-On",
+  "maker": "Best Choice Products",
+  "model_numbers": [
+   "SKY7405"
+  ],
+  "kind": "suv",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "not seen",
+  "rated_age": "3-8",
+  "max_weight_lb": {
+   "v": 128,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://bestchoiceproducts.com/products/12v-2-seater-licensed-land-rover-ride-on-w-parent-remote-control",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 51.25,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-2-seater-licensed-land-rover-ride-on-w-parent-remote-control",
+    "note": null
+   },
+   "W": {
+    "v": 34,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-2-seater-licensed-land-rover-ride-on-w-parent-remote-control",
+    "note": null
+   },
+   "H": {
+    "v": 26,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-2-seater-licensed-land-rover-ride-on-w-parent-remote-control",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 20.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-2-seater-licensed-land-rover-ride-on-w-parent-remote-control",
+    "note": "'Seat 20.5 (L) x 7.5 (W) x 11.75 (H)' - 20.5 = 2-place bench width"
+   },
+   "depth": {
+    "v": 7.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-2-seater-licensed-land-rover-ride-on-w-parent-remote-control",
+    "note": null
+   },
+   "backrest_height": {
+    "v": 11.75,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://bestchoiceproducts.com/products/12v-2-seater-licensed-land-rover-ride-on-w-parent-remote-control",
+    "note": null
+   }
+  },
+  "seat_type": "unknown",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": "12V 7Ah SLA",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "PP plastic + metal",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": "bestchoiceproducts.com spec"
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "SUV rear body with tailgate behind bench; hood storage at front (photo SKY7405LRG-5)",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [
+   "https://bestchoiceproducts.com/cdn/shop/files/SKY7405LRG-1.jpg",
+   "https://bestchoiceproducts.com/cdn/shop/files/SKY7405LRG-5.jpg",
+   "https://bestchoiceproducts.com/cdn/shop/files/SKY7405LRG-6.jpg"
+  ],
+  "sources": [
+   "https://bestchoiceproducts.com/products/12v-2-seater-licensed-land-rover-ride-on-w-parent-remote-control"
+  ],
+  "notes": "SKU SKY7405. 12V 7Ah, 128 lb. Widest generic in this set (34 in body)."
+ },
+ {
+  "id": "costway_offroad_ty327424_12v",
+  "name": "Costway Ride On Car TY327424 (generic off-road jeep/UTV with rear roll bar)",
+  "maker": "Costway",
+  "model_numbers": [
+   "TY327424"
+  ],
+  "kind": "utv",
+  "voltage_V": 12,
+  "seats": 2,
+  "gobabygo_use": "not seen",
+  "rated_age": "37-96 months",
+  "max_weight_lb": {
+   "v": 77,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://images.homedepot-static.com/catalog/pdfImages/fe/fe7bb95c-0b7e-4e72-a35e-975e03ae1c82.pdf",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 45.3,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://images.homedepot-static.com/catalog/pdfImages/fe/fe7bb95c-0b7e-4e72-a35e-975e03ae1c82.pdf",
+    "note": "manual 'Size of car 115*76*75CM'"
+   },
+   "W": {
+    "v": 29.9,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://images.homedepot-static.com/catalog/pdfImages/fe/fe7bb95c-0b7e-4e72-a35e-975e03ae1c82.pdf",
+    "note": "76 cm"
+   },
+   "H": {
+    "v": 29.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://images.homedepot-static.com/catalog/pdfImages/fe/fe7bb95c-0b7e-4e72-a35e-975e03ae1c82.pdf",
+    "note": "75 cm incl. roll bar"
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "depth": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "backrest_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat_type": "removable_screwed",
+  "seat_type_src": "manual p.9: 'Insert the tabs at the back of the seat into the slots in the vehicle body. Insert two M4*12 Machine screws, and tighten with a screwdriver.' Backrest (#8) and seat (#14) are separate parts.",
+  "under_seat": {
+   "battery_location": "under seat (manual: connect battery to body harness before fitting seat)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": "12V 7Ah SLA or 2x6V 7Ah",
+   "wiring": "battery lead + gearbox/motor lead plug into body harness under seat"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "body slots at rear for seat tabs; 2 threaded/self-tap points at front for M4x12",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "battery bay"
+  },
+  "body": {
+   "material": "unknown",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": ""
+  },
+  "rear_wall": {
+   "present": true,
+   "form": "separate rear armrest/backrest piece plugs into holes in body; rear roll bar (4 feet into body + 2 M4x12 screws) behind",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [
+   "https://images.homedepot-static.com/catalog/pdfImages/fe/fe7bb95c-0b7e-4e72-a35e-975e03ae1c82.pdf"
+  ],
+  "sources": [
+   "https://images.homedepot-static.com/catalog/pdfImages/fe/fe7bb95c-0b7e-4e72-a35e-975e03ae1c82.pdf"
+  ],
+  "notes": "Manual is the best attachment evidence for generic cars: battery and gearbox wiring are connected in the bay BEFORE the seat goes in (so battery is under the seat); seat = rear tabs into body slots + 2 x M4x12 machine screws at front. Battery '12V 7AH*1 or 6V7AH*2'. Seat count 2 is from the manual drawing (two seat backs), not stated."
+ },
+ {
+  "id": "costway_electric_go_kart_12v",
+  "name": "12V Kids Electric Go Kart 7AH with Remote Control",
+  "maker": "Costway",
+  "model_numbers": [
+   "TQ10301"
+  ],
+  "kind": "kart",
+  "voltage_V": 12,
+  "seats": 1,
+  "gobabygo_use": "not seen",
+  "rated_age": "3+",
+  "max_weight_lb": {
+   "v": 66,
+   "unit": "lb",
+   "status": "MEASURED",
+   "src": "https://dailysteals.com/products/12v-kids-electric-go-kart-7ah-battery-powered-ride-on-race-toy-with-remote-control.html",
+   "note": null
+  },
+  "overall": {
+   "L": {
+    "v": 33,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://dailysteals.com/products/12v-kids-electric-go-kart-7ah-battery-powered-ride-on-race-toy-with-remote-control.html",
+    "note": null
+   },
+   "W": {
+    "v": 27.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://dailysteals.com/products/12v-kids-electric-go-kart-7ah-battery-powered-ride-on-race-toy-with-remote-control.html",
+    "note": null
+   },
+   "H": {
+    "v": 18,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://dailysteals.com/products/12v-kids-electric-go-kart-7ah-battery-powered-ride-on-race-toy-with-remote-control.html",
+    "note": null
+   }
+  },
+  "cockpit": {
+   "width_between_walls": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_to_dash": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seat_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "seatback_height": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "seat": {
+   "width": {
+    "v": 13.5,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://dailysteals.com/products/12v-kids-electric-go-kart-7ah-battery-powered-ride-on-race-toy-with-remote-control.html",
+    "note": "'Size of Seat 13.5 x 8 x 9 (L x W x H)' - 13.5 read as width"
+   },
+   "depth": {
+    "v": 8,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://dailysteals.com/products/12v-kids-electric-go-kart-7ah-battery-powered-ride-on-race-toy-with-remote-control.html",
+    "note": null
+   },
+   "backrest_height": {
+    "v": 9,
+    "unit": "in",
+    "status": "MEASURED",
+    "src": "https://dailysteals.com/products/12v-kids-electric-go-kart-7ah-battery-powered-ride-on-race-toy-with-remote-control.html",
+    "note": null
+   }
+  },
+  "seat_type": "unknown (bucket seat with belt on open frame, per photos)",
+  "seat_type_src": "",
+  "under_seat": {
+   "battery_location": "unknown (not stated on product page)",
+   "battery_bay": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "H": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "battery_type": "12V 7Ah SLA",
+   "wiring": "unknown"
+  },
+  "seat_removed": {
+   "opening": {
+    "L": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    },
+    "W": {
+     "v": null,
+     "unit": "in",
+     "status": "UNKNOWN",
+     "src": null,
+     "note": null
+    }
+   },
+   "ledge_form": "unknown",
+   "ledge_height_above_floor": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "ledge_width": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "floor": "unknown"
+  },
+  "body": {
+   "material": "PP + metal",
+   "wall_thickness_mm": {
+    "v": null,
+    "unit": "mm",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   },
+   "material_src": "listing 'PP, Metal'"
+  },
+  "rear_wall": {
+   "present": false,
+   "form": "open kart - only the seat's own backrest; no body wall behind",
+   "height_above_seat_base": {
+    "v": null,
+    "unit": "in",
+    "status": "UNKNOWN",
+    "src": null,
+    "note": null
+   }
+  },
+  "photos": [
+   "https://cdn11.bigcommerce.com/s-g1m2zz2uro/images/stencil/1280x1280/products/30189/334548/tq10301uspabjm24111303_6749578cf8b02ba50be745cc__57354.1740634584.jpg?c=1"
+  ],
+  "sources": [
+   "https://dailysteals.com/products/12v-kids-electric-go-kart-7ah-battery-powered-ride-on-race-toy-with-remote-control.html",
+   "https://www.costway.com/go-kart-for-kids-4-wheels-pedal-with-adjustable-seat-and-multi-terrain-wheels.html"
+  ],
+  "notes": "SKU TQ10301. No side walls: cockpit width not defined; mount would bolt to the frame/deck. Costway PEDAL kart (not electric) for comparison: seat 13.5 x 8, seat height 12, backrest 12."
+ }
+]

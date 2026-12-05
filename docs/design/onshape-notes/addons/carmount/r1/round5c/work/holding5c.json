@@ -1,0 +1,96 @@
+{
+ "loads": {
+  "wobble": 84.65321353823022,
+  "brake": 73.38294018219872,
+  "hard": 879.2417933240791
+ },
+ "rows": [
+  {
+   "item": "3 screws, wobble pull 85 N alone (page 8, unchanged)",
+   "margin": 3.13,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "3 screws, DOWN 85 N in shear alone (was the lip)",
+   "margin": 3.99,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "3 screws, wobble pull 85 N + down 85 N together (interaction)",
+   "margin": 2.46,
+   "verdict": "PASS",
+   "note": "governing"
+  },
+  {
+   "item": "3 screws, braking pull 73 N + down 73 N together",
+   "margin": 2.84,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "front lock: M5 bearing on the rail floor, chair-vs-key 85 N along the rail",
+   "margin": 4.92,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "front lock: nut bearing in the key pocket, 85 N along the rail",
+   "margin": 3.15,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "front lock: nut pull-through the key (chair lifting off the key, 85 N) ",
+   "margin": 6.15,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "chair lifting off with the bottom M6 out (hand-held step): lock alone, 85 N",
+   "margin": 3.15,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "hard stop 879 N on 3 screws (INFO: fuse; the bottom holds alone >= 2.2x)",
+   "margin": 0.3,
+   "verdict": "INFO (fuse)"
+  }
+ ],
+ "controls": [
+  {
+   "item": "CONTROL 2 screws, pull + down together",
+   "margin": 1.64,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "CONTROL 3 screws in 1.5 mm skin, pull + down together",
+   "margin": 1.48,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "CONTROL undersized lock: M3 shank on a 6 mm floor, 85 N",
+   "margin": 1.77,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "REPRO r1/back (a) 3 screws wobble (was 3.13x)",
+   "margin": 3.13,
+   "verdict": "PASS",
+   "note": "",
+   "expect": "PASS",
+   "ok": true
+  }
+ ]
+}

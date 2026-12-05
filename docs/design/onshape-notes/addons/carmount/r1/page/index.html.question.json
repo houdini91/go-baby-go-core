@@ -1,0 +1,23 @@
+{
+ "questions": [
+  {
+   "header": "Car mount",
+   "question": "Go with the rim-rest design (seat-out first) as the base for CAD?",
+   "options": [
+    {
+     "label": "Yes, rim-rest, seat-out first (Recommended)",
+     "description": "All 3 reviewers' pick. Seat out, 30\u00b0 keeps the hip 14\u201357 mm further back than today; strength, tip, keying and print checks pass. Seat 31\u201347 mm higher at 30\u00b0."
+    },
+    {
+     "label": "Rim-rest, but seat-in first",
+     "description": "Same parts. Simpler in cars where the seat must stay, but at 30\u00b0 the hip moves 6\u201383 mm forward, and the seat fixing still needs its pull test."
+    },
+    {
+     "label": "Low wedge instead",
+     "description": "Seat 14\u201350 mm lower at 30\u00b0, but 9\u201335 mm less rear room, a changing gap behind the back, and the stay needs a slot."
+    }
+   ],
+   "multiSelect": false
+  }
+ ]
+}

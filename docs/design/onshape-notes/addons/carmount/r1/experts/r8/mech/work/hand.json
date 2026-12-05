@@ -1,0 +1,105 @@
+{
+ "A_direct": [
+  {
+   "o": 0,
+   "U": 1062,
+   "m_counterbore": 2.22,
+   "m_punch": 2.82
+  },
+  {
+   "o": 5,
+   "U": 1105,
+   "m_counterbore": 2.13,
+   "m_punch": 2.72
+  },
+  {
+   "o": 10,
+   "U": 1150,
+   "m_counterbore": 2.05,
+   "m_punch": 2.61
+  },
+  {
+   "o": 13,
+   "U": 1180,
+   "m_counterbore": 2.0,
+   "m_punch": 2.54
+  },
+  {
+   "o": 15,
+   "U": 1200,
+   "m_counterbore": 1.97,
+   "m_punch": 2.5
+  },
+  {
+   "o": 20,
+   "U": 1253,
+   "m_counterbore": 1.88,
+   "m_punch": 2.39
+  },
+  {
+   "o": 25,
+   "U": 1311,
+   "m_counterbore": 1.8,
+   "m_punch": 2.29
+  }
+ ],
+ "B_strip": [
+  {
+   "option": "flat strip 30x14 (no chin)",
+   "Z": 980,
+   "o_max_2x": 5,
+   "o_max_safe": -5
+  },
+  {
+   "option": "strip 30 + chin to 34 deep",
+   "Z": 5780,
+   "o_max_2x": 32,
+   "o_max_safe": 22
+  },
+  {
+   "option": "strip 30 + chin to 44",
+   "Z": 9680,
+   "o_max_2x": 54,
+   "o_max_safe": 44
+  },
+  {
+   "option": "strip 30 + chin to 54",
+   "Z": 14580,
+   "o_max_2x": 82,
+   "o_max_safe": 72
+  },
+  {
+   "option": "strip 40 + chin to 54",
+   "Z": 19440,
+   "o_max_2x": 109,
+   "o_max_safe": 99
+  },
+  {
+   "option": "Al 20x20x2 tube spine (240 MPa)",
+   "Z": 787,
+   "o_max_2x": 79,
+   "o_max_safe": 69
+  }
+ ],
+ "tip_defl_mm": 0.16,
+ "D_back": [
+  {
+   "foot_h": 60,
+   "screws": 4,
+   "D_max": 47,
+   "D_max_conservative": 28
+  },
+  {
+   "foot_h": 90,
+   "screws": 4,
+   "D_max": 74,
+   "D_max_conservative": 44
+  },
+  {
+   "foot_h": 120,
+   "screws": 6,
+   "D_max": 166,
+   "D_max_conservative": 118
+  }
+ ]
+}

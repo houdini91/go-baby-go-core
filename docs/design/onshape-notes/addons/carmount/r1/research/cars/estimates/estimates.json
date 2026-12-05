@@ -1,0 +1,1045 @@
+{
+ "pw_dune_racer_12v": {
+  "width": {
+   "v": 19.5,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "front view, inner side walls at seat-back height, scaled by overall W 29.72; +4% for seat sitting behind the wheel plane",
+   "src": "https://target.scene7.com/is/image/Target/GUEST_f1102e67-f5cb-4359-8c66-c58c5bb4aad8"
+  },
+  "sidewall_above_seat": {
+   "v": 2.6,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "side view, side-panel top minus estimated seat line (seat hidden by body)",
+   "src": "https://target.scene7.com/is/image/Target/GUEST_66cd55bd-dee5-415b-8753-13753f7033c6"
+  },
+  "length_rear_wall_to_dash": {
+   "v": 26.8,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "side view, seat-back front face to firewall/steering column base",
+   "src": "https://target.scene7.com/is/image/Target/GUEST_66cd55bd-dee5-415b-8753-13753f7033c6"
+  },
+  "seat_above_floor": {
+   "v": 4.2,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "side view, estimated seat line minus footwell floor top",
+   "src": "https://target.scene7.com/is/image/Target/GUEST_66cd55bd-dee5-415b-8753-13753f7033c6"
+  },
+  "rear_wall_above_seat": {
+   "v": 9.4,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "side view, seat-back headrest-loop top above seat line; solid rear body top is only 4.83 in",
+   "src": "https://target.scene7.com/is/image/Target/GUEST_66cd55bd-dee5-415b-8753-13753f7033c6"
+  },
+  "note": "Scale cross-check: rear tyre comes out 14.1 in dia; if the real tyre is ~12-13 in, all Dune numbers are ~10% high. Overall D 51.18 in is the 2024+ Target listing (tcin 1015752153); older FLR09/BCK89 listings differ.",
+  "name": "Power Wheels Dune Racer 12V (2-seat)",
+  "seats": 2,
+  "overall_in": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 17.5,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 14,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "rear",
+   "src_text": "Rear: battery compartment behind/under the rear of the seat, reached by a battery door opened with a button on the back end of the vehicle ('Press the battery door button on the back end of the vehicl"
+  }
+ },
+ "pw_jeep_wrangler_12v": {
+  "width": {
+   "v": 22.2,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "manual BACK VIEW drawing: tub outer width 24.2 in minus ~1 in wall each side; scale by W 30.5 (Best Buy 25.2 conflict -> could be 4 in smaller)",
+   "src": "https://service.mattel.com/instruction_sheets/BCK85-3L.pdf (p.10, step 7 BACK VIEW drawing)"
+  },
+  "sidewall_above_seat": {
+   "v": 4.2,
+   "pm": 2.0,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "tub top 14.7 in above ground (manual back view) minus ASSUMED seat 10.5 in above ground",
+   "src": "https://service.mattel.com/instruction_sheets/BCK85-3L.pdf (p.10, step 7 BACK VIEW drawing)"
+  },
+  "length_rear_wall_to_dash": {
+   "v": 22,
+   "pm": 3,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "jeep-class analogy (no orthographic side photo found)",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 5,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "jeep-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 6,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_LISTING",
+   "basis": "replacement-seat listing backrest 6 in (low confidence) - seat back is the rear wall; roll bar not counted",
+   "src": null
+  },
+  "note": "Manual drawing tyre comes out 10.1 in dia -> the 30.5 in W likely includes something beyond the tyres or the drawing is not true scale; width +/- reflects this.",
+  "name": "Power Wheels Jeep Wrangler 12V (2-seat)",
+  "seats": 2,
+  "overall_in": {
+   "L": 47,
+   "W": 30.5,
+   "H": 33
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 20.2,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 12.1,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "front/hood",
+   "src_text": "NOT under the seat: front compartment under the hood ('Lower the hood latches. Lift the hood to access the battery compartment'; battery retainer lifts/pulls forward). Same hood-battery step found in "
+  }
+ },
+ "costway_mercedes_amg_cla45_12v": {
+  "width": {
+   "v": 15.8,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy: 0.66 x overall W 24 (seat 13 in wide fits)",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 7.0,
+   "pm": 2.0,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "side view: cockpit rim 16.3 in above ground minus seat line (seat-back top minus listing backrest 9.5 in)",
+   "src": "https://assets.costway.com/media/catalog/product/1/2/12V_Kids_Ride_on_Car_1767685543849766_730992.jpg"
+  },
+  "length_rear_wall_to_dash": {
+   "v": 20.3,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "side view: windscreen base to seat-back",
+   "src": "https://assets.costway.com/media/catalog/product/1/2/12V_Kids_Ride_on_Car_1767685543849766_730992.jpg"
+  },
+  "seat_above_floor": {
+   "v": 5.3,
+   "pm": 2.0,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "seat line minus sill height minus ~0.75 in floor skin",
+   "src": "https://assets.costway.com/media/catalog/product/1/2/12V_Kids_Ride_on_Car_1767685543849766_730992.jpg"
+  },
+  "rear_wall_above_seat": {
+   "v": 9.5,
+   "pm": 1.0,
+   "unit": "in",
+   "status": "ESTIMATE_LISTING",
+   "basis": "listing backrest height 9.5 in (seat back = rear wall)",
+   "src": null
+  },
+  "name": "12V Kids Ride on Car Mercedes-Benz AMG CLA 45",
+  "seats": 1,
+  "overall_in": {
+   "L": 43.3,
+   "W": 24,
+   "H": 17.7
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 13.8,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 11.2,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "unknown",
+   "src_text": "unknown (not stated on product page)"
+  }
+ },
+ "pw_lightning_mcqueen_12v": {
+  "width": {
+   "v": 15.8,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class ratio 0.66 x overall W 24.0 (calibrated on Dune/Jeep/CLA estimates)",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 7,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 20,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 9.5,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "name": "Power Wheels Disney Pixar Cars 3 Lightning McQueen 12V",
+  "seats": 1,
+  "overall_in": {
+   "L": 45,
+   "W": 24,
+   "H": 17
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 13.8,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 11.0,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "front/hood",
+   "src_text": "Front, under the hood ('Use the tool to lift the hood and access the battery compartment'; battery retainer)"
+  }
+ },
+ "pw_barbie_jeep_wrangler_12v": {
+  "width": {
+   "v": 22.2,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "manual BACK VIEW drawing: tub outer width 24.2 in minus ~1 in wall each side; scale by W 30.5 (Best Buy 25.2 conflict -> could be 4 in smaller)",
+   "src": "https://service.mattel.com/instruction_sheets/BCK85-3L.pdf (p.10, step 7 BACK VIEW drawing)"
+  },
+  "sidewall_above_seat": {
+   "v": 4.2,
+   "pm": 2.0,
+   "unit": "in",
+   "status": "ESTIMATE_PHOTO",
+   "basis": "tub top 14.7 in above ground (manual back view) minus ASSUMED seat 10.5 in above ground",
+   "src": "https://service.mattel.com/instruction_sheets/BCK85-3L.pdf (p.10, step 7 BACK VIEW drawing)"
+  },
+  "length_rear_wall_to_dash": {
+   "v": 22,
+   "pm": 3,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "jeep-class analogy (no orthographic side photo found)",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 5,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "jeep-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 6,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_LISTING",
+   "basis": "replacement-seat listing backrest 6 in (low confidence) - seat back is the rear wall; roll bar not counted",
+   "src": null
+  },
+  "note": "Same BCK85-family body assumed; copied from pw_jeep_wrangler_12v.",
+  "name": "Power Wheels Barbie Jeep Wrangler 12V (2-seat)",
+  "seats": 2,
+  "overall_in": {
+   "L": 46.45,
+   "W": 29.52,
+   "H": 31.1
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 20.2,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 12.1,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "front/hood",
+   "src_text": "ASSUMED under hood as BCK85 family; not verified for HGD19/HPP70"
+  }
+ },
+ "pp_jd_gator_xuv_12v": {
+  "width": {
+   "v": 22.1,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class ratio 0.64 x overall W 34.5 (calibrated on Dune/Jeep/CLA estimates)",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 3.5,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 26,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 4.5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 9,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "name": "John Deere Gator XUV (12V)",
+  "seats": 2,
+  "overall_in": {
+   "L": 54,
+   "W": 34.5,
+   "H": 30
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 20.1,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 14,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "front/hood",
+   "src_text": "FRONT, behind the front bumper which is the battery cover (step 8: 'Attach front bumper - battery cover'; step 9 'Secure with screw ... to keep children away from battery'). Not under the seat."
+  }
+ },
+ "pp_polaris_rzr900_12v": {
+  "width": {
+   "v": 23.0,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class ratio 0.64 x overall W 36.0 (calibrated on Dune/Jeep/CLA estimates)",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 3.5,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 26,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 4.5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 9,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "name": "Polaris Ranger RZR 900 (12V)",
+  "seats": 2,
+  "overall_in": {
+   "L": 50,
+   "W": 36,
+   "H": 34
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 21.0,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 14,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "front/hood",
+   "src_text": "FRONT compartment under the hood/front cover, coin-turn red catch (steps 38-39, 47-48; figs 39, 47, 48 show battery lifted out at the Polaris-badged front). Not under the seats."
+  }
+ },
+ "bcp_jumbo_jeep_truck_12v": {
+  "width": {
+   "v": 22.5,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "jeep-class ratio 0.70 x overall W 29.5 (calibrated on Dune/Jeep/CLA estimates); raised to seat W + 2",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 5,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "jeep-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 22,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "jeep-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "jeep-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 11.8,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_LISTING",
+   "basis": "listing backrest height",
+   "src": null
+  },
+  "name": "Jumbo 12V Kids Electric Ride On Car (generic jeep/off-road truck with roll bars)",
+  "seats": 1,
+  "overall_in": {
+   "L": 46,
+   "W": 29.5,
+   "H": 31
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 20.5,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 12.1,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "unknown",
+   "src_text": "unknown (not stated on product page)"
+  }
+ },
+ "bcp_land_rover_discovery_2seat_12v": {
+  "width": {
+   "v": 22.5,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "suv-class ratio 0.66 x overall W 34.0 (calibrated on Dune/Jeep/CLA estimates); raised to seat W + 2",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 7,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "suv-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 20,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "suv-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "suv-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 11.8,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_LISTING",
+   "basis": "listing backrest height",
+   "src": null
+  },
+  "name": "12V 2-Seater Licensed Land Rover (Discovery) Ride-On",
+  "seats": 2,
+  "overall_in": {
+   "L": 51.25,
+   "W": 34,
+   "H": 26
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 20.5,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 11.0,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "unknown",
+   "src_text": "unknown (not stated on product page)"
+  }
+ },
+ "bcp_chevrolet_silverado_12v": {
+  "width": {
+   "v": 19.9,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "truck-class ratio 0.70 x overall W 28.4 (calibrated on Dune/Jeep/CLA estimates)",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 6,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "truck-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 21,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "truck-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "truck-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 9,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "truck-class analogy",
+   "src": null
+  },
+  "name": "12V Licensed Chevrolet Silverado Ride-On Truck",
+  "seats": 1,
+  "overall_in": {
+   "L": 42.9,
+   "W": 28.4,
+   "H": 25.2
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 17.9,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 11.6,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "unknown",
+   "src_text": "unknown (not stated on product page)"
+  }
+ },
+ "costway_lamborghini_veneno_4wd_12v": {
+  "width": {
+   "v": 18,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class ratio 0.66 x overall W 24.0 (calibrated on Dune/Jeep/CLA estimates); raised to seat W + 2",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 7,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 20,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 8.5,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_LISTING",
+   "basis": "listing backrest height",
+   "src": null
+  },
+  "name": "12V Licensed Lamborghini 4WD Kids Ride-on Sports Car (Veneno style)",
+  "seats": 1,
+  "overall_in": {
+   "L": 44,
+   "W": 24,
+   "H": 18
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 16,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 11.0,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "unknown",
+   "src_text": "unknown (not stated on product page)"
+  }
+ },
+ "generic_porsche_718_spyder_12v": {
+  "width": {
+   "v": 16.6,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class ratio 0.66 x overall W 25.2 (calibrated on Dune/Jeep/CLA estimates)",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 7,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 20,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "sports-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 12.2,
+   "pm": 1.5,
+   "unit": "in",
+   "status": "ESTIMATE_LISTING",
+   "basis": "listing backrest height",
+   "src": null
+  },
+  "name": "12V Porsche 718 Spyder licensed ride-on (multiple Walmart sellers)",
+  "seats": 1,
+  "overall_in": {
+   "L": 42.5,
+   "W": 25.2,
+   "H": 17.3
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 14.6,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 11.0,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "unknown",
+   "src_text": "unknown (not stated on product page)"
+  }
+ },
+ "costway_offroad_ty327424_12v": {
+  "width": {
+   "v": 19.1,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class ratio 0.64 x overall W 29.9 (calibrated on Dune/Jeep/CLA estimates)",
+   "src": null
+  },
+  "sidewall_above_seat": {
+   "v": 3.5,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "length_rear_wall_to_dash": {
+   "v": 26,
+   "pm": 3.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "seat_above_floor": {
+   "v": 4.5,
+   "pm": 2,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "rear_wall_above_seat": {
+   "v": 9,
+   "pm": 2.5,
+   "unit": "in",
+   "status": "ESTIMATE_ANALOGY",
+   "basis": "utv-class analogy",
+   "src": null
+  },
+  "name": "Costway Ride On Car TY327424 (generic off-road jeep/UTV with rear roll bar)",
+  "seats": 2,
+  "overall_in": {
+   "L": 45.3,
+   "W": 29.9,
+   "H": 29.5
+  },
+  "seat_removed": {
+   "opening_W": {
+    "v": 17.1,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "no seat-removed photo with scale found; ASSUMED opening = cockpit width - 2 in",
+    "src": null
+   },
+   "opening_L": {
+    "v": 14,
+    "pm": 3,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED ~ seat depth",
+    "src": null
+   },
+   "ledge_width": {
+    "v": 0.8,
+    "pm": 0.5,
+    "unit": "in",
+    "status": "ESTIMATE_ANALOGY",
+    "basis": "ASSUMED moulded ledge/rim",
+    "src": null
+   },
+   "note": "No photo found that shows the seat-removed recess with a known scale; all seat-removed values are placeholders."
+  },
+  "battery": {
+   "location": "under seat",
+   "src_text": "under seat (manual: connect battery to body harness before fitting seat)"
+  }
+ }
+}

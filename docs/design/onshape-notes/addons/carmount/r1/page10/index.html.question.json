@@ -1,0 +1,6 @@
+{"questions": [{"header": "Back key", "multiSelect": false,
+  "question": "Is this back (page 8's T-slot + the key with its lip cut + a front lock screw in a short slot) the one we turn into CAD?",
+  "options": [
+    {"label": "Yes, start CAD with this back (Recommended)", "description": "Only the base changes: page 8's rail plus a short slot (slider washer, flush M5 head under the cushion) for the front lock. Key with no lip, 2 wedge sizes per angle, 3 self-tapping screws, tape-tack positioning with no measuring. Holding 2.46x, front lock 3.15x, chair wall 2.36x, 0 clashes; lift-off 78-136 mm in the Jeep."},
+    {"label": "Yes, but a round hole instead of the slot", "description": "Simpler cut in the chair, but the key then sits at one fixed height, so the chair height is no longer free: 0 of 8 seat-in cars and 5 of 13 seat-out cars work at no tilt."},
+    {"label": "Not yet: change something first", "description": "Tell me what to change (for example carry the rail into the mid_back so tall seat backs at a tilt don't need the thick wedge) and I'll revise the page before any CAD."}]}]}

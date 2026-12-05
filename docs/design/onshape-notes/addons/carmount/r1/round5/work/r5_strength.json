@@ -1,0 +1,160 @@
+{
+ "rows": [
+  {
+   "item": "BACK rail lips, chair side, wobble 85 N pulling the chair off the key",
+   "stress": 1.18,
+   "allow": 13.33,
+   "margin": 11.29,
+   "verdict": "PASS",
+   "note": "2 lips 3 thick, 60 mm of key, arm 2.5 mm, in-layer"
+  },
+  {
+   "item": "BACK rail lips, chair side, braking 73 N pulling the chair off the key",
+   "stress": 1.01,
+   "allow": 13.33,
+   "margin": 13.15,
+   "verdict": "PASS",
+   "note": "2 lips 3 thick, 60 mm of key, arm 2.5 mm, in-layer"
+  },
+  {
+   "item": "BACK rail side walls, sideways 70 N",
+   "stress": 0.17,
+   "allow": 8.33,
+   "margin": 49.98,
+   "verdict": "PASS",
+   "note": "bearing on 60 x 7 mm of wall"
+  },
+  {
+   "item": "BACK key flange (wedge side, printed on its side: across layers), wobble 85 N",
+   "stress": 0.92,
+   "allow": 6.67,
+   "margin": 7.26,
+   "verdict": "PASS",
+   "note": "flange 3.4 thick, overhang 4.7, across layers"
+  },
+  {
+   "item": "BACK hard stop 879 N on the rail lips (INFO: the back is a fuse; the bottom holds alone >= 2.2)",
+   "stress": 12.21,
+   "allow": 13.33,
+   "margin": 1.09,
+   "verdict": "INFO (fuse)",
+   "note": "expected below 2: same role as page 7 (back screws 0.30)"
+  },
+  {
+   "item": "BACK base back wall with the rail, child push 300 N at z 250 (ESTIMATE load), section z 100",
+   "stress": 5.55,
+   "allow": 13.33,
+   "margin": 2.4,
+   "verdict": "PASS",
+   "note": "W from r5_chair_checks C4 (8,108 mm3 after vs 9,348 before; before: margin 2.77)"
+  },
+  {
+   "item": "BOTTOM 4 keyed sockets alone, forward 1.4 kN",
+   "stress": 4.14,
+   "allow": 8.33,
+   "margin": 2.01,
+   "verdict": "PASS",
+   "note": "4 x 25.6 x 3.3 mm faces (keys fit 0.2, tighter than the bolts 0.3)"
+  },
+  {
+   "item": "BOTTOM keys + M6 shanks sharing, forward 1.4 kN",
+   "stress": 2.19,
+   "allow": 8.33,
+   "margin": 3.8,
+   "verdict": "PASS",
+   "note": "shank grip 12.5 under the counterbore (was 16)"
+  },
+  {
+   "item": "FINDING: M6 shanks alone with the 3.5 mm socket (12.5 grip), forward 1.4 kN",
+   "stress": 4.67,
+   "allow": 8.33,
+   "margin": 1.78,
+   "verdict": "FAIL",
+   "note": "page 7: 16 grip 2.29 -> the socket must carry the forward load (it does, row above)"
+  },
+  {
+   "item": "BOTTOM key root shear on the spool / strip / clip, 350 N per key",
+   "stress": 1.42,
+   "allow": 6.0,
+   "margin": 4.21,
+   "verdict": "PASS",
+   "note": "key 25.6 x 9.6 base"
+  },
+  {
+   "item": "BOTTOM rear M6 head pull-through, 1,062 N, \u00d820 washer, 12.5 mm left under the counterbore",
+   "stress": 1.35,
+   "allow": 6.0,
+   "margin": 4.44,
+   "verdict": "PASS",
+   "note": "page 7: 16 mm"
+  },
+  {
+   "item": "SEAT OUT rear clip arm, 1,062 N uplift at 30.5 mm from the bridge edge, 40 x 38",
+   "stress": 3.36,
+   "allow": 13.33,
+   "margin": 3.96,
+   "verdict": "PASS",
+   "note": "printed on its side, in-layer"
+  },
+  {
+   "item": "SEAT OUT front clip arm, 1,189 N down (hard stop) at 31.6 mm from the beam edge, 40 x 38",
+   "stress": 3.9,
+   "allow": 13.33,
+   "margin": 3.42,
+   "verdict": "PASS",
+   "note": "front beam pressed down"
+  }
+ ],
+ "controls": [
+  {
+   "item": "CONTROL lip 1 mm thick, wobble 85 N",
+   "stress": 10.62,
+   "allow": 13.33,
+   "margin": 1.25,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "CONTROL key only 15 mm long, wobble 85 N, across layers",
+   "stress": 3.68,
+   "allow": 6.67,
+   "margin": 1.81,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "CONTROL socket only 1.5 deep (key 1.3), forward 1.4 kN",
+   "stress": 10.52,
+   "allow": 8.33,
+   "margin": 0.79,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "CONTROL rear clip arm only 20 tall",
+   "stress": 12.15,
+   "allow": 13.33,
+   "margin": 1.1,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "REPRO page 7 M6 shanks, 16 grip",
+   "stress": 3.65,
+   "allow": 8.33,
+   "margin": 2.28,
+   "verdict": "PASS",
+   "note": "round 4 strength_r4: 2.285",
+   "expect": "PASS",
+   "ok": true
+  }
+ ]
+}

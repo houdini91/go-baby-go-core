@@ -1,0 +1,14 @@
+{
+  "_comment": "Gate 3: one file per concept in concepts/<key>/. run_proofs.py fills {PY} {PYS} {SK} {STL}; relative paths resolve here. Every kind fit/forces/strength/pinch/assembly/print must be present (probe too when the concept leaves a kit-off opening). Example = the r5c smoke set; replace stems, frames and specs for your concept.",
+  "concept": "<key>: <name>",
+  "checks": [
+    {"name": "fit", "kind": "fit", "cmd": ["{PYS}", "{SK}/fit2d.py", "fit_<key>.py", "{STL}"]},
+    {"name": "forces", "kind": "forces", "cmd": ["{PY}", "{SK}/forces.py", "forces_<key>.py"]},
+    {"name": "strength", "kind": "strength", "cmd": ["{PY}", "{SK}/strength.py", "strength_<key>.json"]},
+    {"name": "pinch connect", "kind": "pinch", "cmd": ["{PY}", "{SK}/pinch.py", "{STL}", "--moving", "GBG-SP-AR-L-L-LO-r5c carrier", "--fixed", "left_wing,left_arm_rest", "--frame", "r5c_S", "--push", "0,1,0", "--keep", "t < -13.77"]},
+    {"name": "probe button return", "kind": "probe", "cmd": ["{PY}", "{SK}/probe.py", "close", "{STL}", "--moving", "GBG-SP-BT-r5c button@L", "--fixed", "left_wing,GBG-SP-AR-L-L-LO-r5c carrier", "--dir", "1,0,0", "--u", "8.9", "--box", "8,-32,226:22,-6,262", "--step", "0.5,0.5,1", "--frame", "r5c_S"]},
+    {"name": "probe kit-off", "kind": "probe", "cmd": ["{PY}", "{SK}/probe.py", "trap", "{STL}", "--fixed", "left_wing", "--box", "0,-20,212:24,36,300", "--step", "0.5", "--into", "0,1,0", "--ctl-at", "11,0,250", "--frame", "r5c_S"]},
+    {"name": "assembly pair", "kind": "assembly", "cmd": ["{PY}", "{SK}/assembly.py", "{STL}", "--moving", "GBG-SP-BT-r5c button@L,GBG-SP-BL-r5c bolt@L", "--fixed", "GBG-SP-AR-L-L-LO-r5c carrier", "--dir", "1,0,0", "--frame", "r5c_S", "--flex=-20,-25,227.5:40,-20.8,231.5;-20,-25,256.5:40,-20.8,260.5"]},
+    {"name": "print bolt", "kind": "print", "cmd": ["{PY}", "{SK}/printcheck.py", "{STL}", "--part", "GBG-SP-BL-r5c bolt@L", "--up=0,0,1", "--frame", "r5c_S"]}
+  ]
+}

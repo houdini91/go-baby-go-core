@@ -1,0 +1,104 @@
+{
+ "M_0": {
+  "hits": {
+   "saddle-chair": 0.0,
+   "saddle-car": 0.0,
+   "saddle-tubes": 0.0,
+   "saddle-bridge": 0.0,
+   "saddle-shoes": 0.0,
+   "bridge-car": 0.0,
+   "bridge-shoes": 0.0,
+   "chair-car": 0.0,
+   "chair-tubes": 0.0,
+   "M6 bolts-car": 0.0
+  },
+  "lift": 0.0,
+  "controls": {
+   "nc1": 9063,
+   "nc2": 2767,
+   "nc3": 11451,
+   "ok": true
+  }
+ },
+ "M_10": {
+  "hits": {
+   "saddle-chair": 0.0,
+   "saddle-car": 0.0,
+   "saddle-tubes": 0.0,
+   "saddle-bridge": 0.0,
+   "saddle-shoes": 0.0,
+   "bridge-car": 0.0,
+   "bridge-shoes": 0.0,
+   "chair-car": 0.0,
+   "chair-tubes": 0.0,
+   "M6 bolts-car": 0.0
+  },
+  "lift": 0.0
+ },
+ "M_20": {
+  "hits": {
+   "saddle-chair": 0.0,
+   "saddle-car": 0.0,
+   "saddle-tubes": 0.0,
+   "saddle-bridge": 0.0,
+   "saddle-shoes": 0.0,
+   "bridge-car": 0.0,
+   "bridge-shoes": 0.0,
+   "chair-car": 0.0,
+   "chair-tubes": 0.0,
+   "M6 bolts-car": 0.0
+  },
+  "lift": 0.0
+ },
+ "M_30": {
+  "hits": {
+   "saddle-chair": 0.0,
+   "saddle-car": 0.0,
+   "saddle-tubes": 0.0,
+   "saddle-bridge": 0.0,
+   "saddle-shoes": 0.0,
+   "bridge-car": 0.0,
+   "bridge-shoes": 0.0,
+   "chair-car": 0.0,
+   "chair-tubes": 0.0,
+   "M6 bolts-car": 0.0
+  },
+  "lift": 0.0,
+  "controls": {
+   "nc1": 9063,
+   "nc2": 2767,
+   "nc3": 8211,
+   "ok": true
+  }
+ },
+ "S_0": {
+  "hits": {
+   "saddle-chair": 0.0,
+   "saddle-car": 0.0,
+   "saddle-tubes": 0.0,
+   "saddle-bridge": 0.0,
+   "saddle-shoes": 0.0,
+   "bridge-car": 0.0,
+   "bridge-shoes": 0.0,
+   "chair-car": 0.0,
+   "chair-tubes": 0.0,
+   "M6 bolts-car": 0.0
+  },
+  "lift": 0.0
+ },
+ "S_30": {
+  "hits": {
+   "saddle-chair": 0.0,
+   "saddle-car": 0.0,
+   "saddle-tubes": 0.0,
+   "saddle-bridge": 0.0,
+   "saddle-shoes": 0.0,
+   "bridge-car": 0.0,
+   "bridge-shoes": 0.0,
+   "chair-car": 0.0,
+   "chair-tubes": 0.0,
+   "M6 bolts-car": 0.0
+  },
+  "lift": 32.6
+ }
+}

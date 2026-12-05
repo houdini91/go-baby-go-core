@@ -1,0 +1,37 @@
+{
+  "note": "The binding rule table for concept proofs. Each check script judges its measurement against one of these ids. Sources: memory files gobabygo-*.md and the r5c PROBLEM.md / lane logs. Edit a limit only with an owner decision logged in DECISIONS.md.",
+  "rules": [
+    {"id": "FIT", "text": "Packaging: at least one collision-free layout exists for every pose of the stroke, inside the real room (section of the real STL)", "op": ">=", "limit": 1, "unit": "layouts", "check": "fit2d.py", "source": "lane 22 rocker_fit (0 fits = concept dead before CAD)"},
+    {"id": "PRESS-MU02", "text": "Release press force, worst thumb position (centre and +-5 mm), mu 0.2", "op": "<=", "limit": 12.0, "unit": "N", "check": "forces.py", "source": "owner: press 8-12 N; lane 26 final.py"},
+    {"id": "PRESS-MU03", "text": "Release press force, worst thumb position, mu 0.3 (accepted deviation band)", "op": "<=", "limit": 15.0, "unit": "N", "check": "forces.py", "source": "lane 26 final.py"},
+    {"id": "PRESS-MIN", "text": "Release press force at the thumb centre, mu 0.2 (not a hair trigger)", "op": ">=", "limit": 8.0, "unit": "N", "check": "forces.py", "source": "owner: press 8-12 N"},
+    {"id": "RETURN", "text": "Return: net force pushing the button back out, mu 0.3, latched and along the stroke (no sticking)", "op": ">=", "limit": 1.5, "unit": "N", "check": "forces.py", "source": "lane 26 final.py"},
+    {"id": "RELATCH", "text": "Re-latch: net force left at the bolt tip to snap home, mu 0.3", "op": ">=", "limit": 1.5, "unit": "N", "check": "forces.py", "source": "lane 26 final.py"},
+    {"id": "INSERT", "text": "Insertion (one-hand blind connect) force", "op": "<=", "limit": 25.0, "unit": "N", "check": "forces.py", "source": "lane 20/26 convention"},
+    {"id": "SPRING-SOLID", "text": "Spring margin to solid length at the hard stop", "op": ">=", "limit": 1.0, "unit": "mm", "check": "forces.py", "source": "lane 26 sweep4.py"},
+    {"id": "SPRING-ONE", "text": "Number of distinct spring types in the kit (ONE type; two side by side for more force)", "op": "<=", "limit": 1, "unit": "types", "check": "forces.py", "source": "memory gobabygo-hardware-from-stock"},
+    {"id": "VALID-MU0", "text": "Force model validation: at mu 0 the LP result equals the virtual-work prediction", "op": "<=", "limit": 0.01, "unit": "N", "check": "forces.py", "source": "lane 26 twopart.py VALIDATION 1, generalised"},
+    {"id": "STR-LATCH", "text": "Latch parts carry >= 2x the 348 N fuse (capacity / fuse)", "op": ">=", "limit": 2.0, "unit": "x fuse", "check": "strength.py", "source": "r5c PROBLEM.md hard rules"},
+    {"id": "STR-WING", "text": "The wing carries >= 1.3x the load at which the first reprintable kit part gives", "op": ">=", "limit": 1.3, "unit": "x first-gives", "check": "strength.py", "source": "r5c PROBLEM.md hard rules"},
+    {"id": "STR-STALL", "text": "A 50 N forced thumb press on a jammed latch: peak stress / allowable (18 MPa cross-layer / 2 = 9 MPa) must leave margin >= 1", "op": ">=", "limit": 1.0, "unit": "x", "check": "strength.py", "source": "lane 26 final.py (50 N forced press)"},
+    {"id": "PINCH-5", "text": "No finger-accessible gap closes through 5 mm along the connect / release motion (area of surface that does)", "op": "<=", "limit": 0.0, "unit": "mm2", "check": "pinch.py", "source": "owner rule; the strict 5/12 band rule was explained and NOT adopted (pinch_rule page)"},
+    {"id": "PROBE-CLOSE", "text": "No 5.5 mm finger-probe centre fits in the space a returning part closes into", "op": "<=", "limit": 0, "unit": "centres", "check": "probe.py", "source": "lane 33 pinch_probe.py (reviews2)"},
+    {"id": "TRAP-KITOFF", "text": "Kit off: no opening 5.5-12 mm wide and >= 10 mm deep (depth of the deepest 5.5-fits / 12-does-not region)", "op": "<", "limit": 10.0, "unit": "mm", "check": "probe.py", "source": "owner rule; lane 22 kit-off rule"},
+    {"id": "ASM-PATH", "text": "Every part can get in: worst overlap along its insertion path, outside declared flex zones (snap arms)", "op": "<=", "limit": 0.01, "unit": "mm3", "check": "assembly.py", "source": "lane 28-30 latch_checks section 4"},
+    {"id": "PRINT-UNSUP", "text": "Print: unsupported flat down-faces or bridges > 11 mm in the stated orientation", "op": "<=", "limit": 0, "unit": "patches", "check": "printcheck.py", "source": "lane 28 bridge-aware print audit; owner: no internal supports"},
+    {"id": "PRINT-OVH", "text": "Print: down-facing area steeper than 45 deg (45-80 deg) above the bed", "op": "<=", "limit": 50.0, "unit": "mm2", "check": "printcheck.py", "source": "owner: overhangs <= 45 deg (small chamfers / teardrop tips tolerated)"},
+    {"id": "XMAX", "text": "Kit |x| max (world)", "op": "<=", "limit": 165.0, "unit": "mm", "check": "fit2d.py / CAD skill latch_checks", "source": "owner"},
+    {"id": "TIMEBOX", "text": "A search stops at 20 min, or at once when its control finds zero", "op": "<=", "limit": 20.0, "unit": "min", "check": "fit2d.py", "source": "perf retro (lane 23 rocker3d: 92 min, 0 fits)"}
+  ],
+  "paper_rules": [
+    "Edges a finger can reach R >= 1.5; edges a child's leg can touch R 8-10+. Nothing pointy, no sections tapering into a snapping point.",
+    "Nothing on the child-side wing face (D3b = 0); wing bulge outboard only, <= ~15 mm. Don't move existing wing features.",
+    "Nothing behind the chair back below z 260; rear mounts are M5 rows z 373 (x +-37.5) and z 296 (x +-30).",
+    "Plastic carries the load; joints locate by shape; screws only retain. No friction-only joints in the load path. No steel; PVC sees push/pull only; no drilling PVC.",
+    "Real nuts, no printed threads, DIN 7991 countersunk from home stock (M3, M5x25, M5x30, else M5). Screw tips end inside the nut.",
+    "ONE spring type, a real buyable item. Small parts captive; can't be assembled wrong. One-hand blind connect, a click, a visible tell.",
+    "FDM PETG on a P1S: one flat bed face, overhangs <= 45 deg, teardrop horizontal holes (peak up), bridges <= 11, no internal supports, a fit coupon.",
+    "Reads as ONE flowing piece: flush joints, no ledges, few lines, no visible nuts, clean when the add-on is off. 'Chair production bar.'",
+    "Size to THIS chair (seat 250 x 175) and children 2-5; check against the child's body (knees, groin keep-low zone), not just the CAD fit."
+  ]
+}

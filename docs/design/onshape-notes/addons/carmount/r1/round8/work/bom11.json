@@ -1,0 +1,531 @@
+{
+ "configs": [
+  {
+   "name": "0\u00b0, no overhang (Jeep, flush)",
+   "car": "M",
+   "theta": 0,
+   "fwd": 0.0,
+   "o": -119.7,
+   "stack": 0,
+   "layers": [],
+   "key": "thin",
+   "spools": [
+    {
+     "boss": 10.4,
+     "grip": 29.8,
+     "L": 30
+    },
+    {
+     "boss": 12.0,
+     "grip": 31.4,
+     "L": 35
+    },
+    {
+     "boss": 12.2,
+     "grip": 31.6,
+     "L": 35
+    },
+    {
+     "boss": 10.2,
+     "grip": 29.6,
+     "L": 30
+    }
+   ],
+   "rows": [
+    [
+     "M6 \u00d7 25 ISO 7380 button head",
+     4,
+     "chair \u2192 runner (from the seat side, flush in the counterbore)"
+    ],
+    [
+     "M6 \u00d7 30/35 ISO 7380 button head",
+     4,
+     "runner \u2192 spool (spot-faced / well, flush)"
+    ],
+    [
+     "M6 nut (DIN 934)",
+     8,
+     "4 captive in the runner side slots + 1 in each spool plate"
+    ],
+    [
+     "\u00d820 \u00d7 1.6 washer, M6 (ISO 7093)",
+     12,
+     "under every M6 head and under the runner nuts"
+    ],
+    [
+     "M5 \u00d7 20 DIN 7991 countersunk",
+     1,
+     "front lock, in the captive slider"
+    ],
+    [
+     "M5 \u00d7 16 ISO 7380 button head",
+     1,
+     "stack screw (key \u2192 foot nut), length by stack depth"
+    ],
+    [
+     "M5 nut (DIN 934)",
+     2,
+     "captive: key front (front lock) + foot (stack screw)"
+    ],
+    [
+     "4.5 \u00d7 25 wood / self-tapping screw, T20",
+     1,
+     "tack screw through the stack into the seat back"
+    ],
+    [
+     "4.5 \u00d7 25 countersunk self-tapper, T20",
+     4,
+     "foot \u2192 seat back"
+    ]
+   ],
+   "extras": [
+    [
+     "VHB tape 25 \u00d7 25 mm squares",
+     6,
+     "positioning tack: 4 under the runner bellies, 2 on the foot back"
+    ],
+    [
+     "optional: 3 mm rubber sheet, 60 Shore A",
+     "2 strips 30 \u00d7 210 + 2 pads 30 \u00d7 90",
+     "under the runners (holes for the spool bosses) and the foot lobes"
+    ]
+   ],
+   "tack": {
+    "L": 25,
+    "need": 24.0,
+    "spacer": 0.0
+   }
+  },
+  {
+   "name": "0\u00b0, 60 mm overhang (small seat)",
+   "car": "S",
+   "theta": 0,
+   "fwd": 33.0,
+   "o": 65.7,
+   "stack": 33,
+   "layers": [
+    11,
+    22
+   ],
+   "key": "thin",
+   "spools": [
+    {
+     "boss": 30.2,
+     "grip": 49.6,
+     "L": 50
+    },
+    {
+     "boss": 31.8,
+     "grip": 51.2,
+     "L": 55
+    },
+    {
+     "boss": 32.1,
+     "grip": 51.5,
+     "L": 55
+    },
+    {
+     "boss": 30.9,
+     "grip": 50.3,
+     "L": 50
+    }
+   ],
+   "rows": [
+    [
+     "M6 \u00d7 25 ISO 7380 button head",
+     4,
+     "chair \u2192 runner (from the seat side, flush in the counterbore)"
+    ],
+    [
+     "M6 \u00d7 50/55 ISO 7380 button head",
+     4,
+     "runner \u2192 spool (spot-faced / well, flush)"
+    ],
+    [
+     "M6 nut (DIN 934)",
+     8,
+     "4 captive in the runner side slots + 1 in each spool plate"
+    ],
+    [
+     "\u00d820 \u00d7 1.6 washer, M6 (ISO 7093)",
+     12,
+     "under every M6 head and under the runner nuts"
+    ],
+    [
+     "M5 \u00d7 20 DIN 7991 countersunk",
+     1,
+     "front lock, in the captive slider"
+    ],
+    [
+     "M5 \u00d7 50 ISO 7380 button head",
+     1,
+     "stack screw (key \u2192 foot nut), length by stack depth"
+    ],
+    [
+     "M5 nut (DIN 934)",
+     2,
+     "captive: key front (front lock) + foot (stack screw)"
+    ],
+    [
+     "4.5 \u00d7 60 wood / self-tapping screw, T20",
+     1,
+     "tack screw through the stack into the seat back (+ 3.0 mm printed spacer)"
+    ],
+    [
+     "4.5 \u00d7 25 countersunk self-tapper, T20",
+     4,
+     "foot \u2192 seat back"
+    ]
+   ],
+   "extras": [
+    [
+     "VHB tape 25 \u00d7 25 mm squares",
+     6,
+     "positioning tack: 4 under the runner bellies, 2 on the foot back"
+    ],
+    [
+     "optional: 3 mm rubber sheet, 60 Shore A",
+     "2 strips 30 \u00d7 210 + 2 pads 30 \u00d7 90",
+     "under the runners (holes for the spool bosses) and the foot lobes"
+    ]
+   ],
+   "tack": {
+    "L": 60,
+    "need": 57.0,
+    "spacer": 3.0
+   }
+  },
+  {
+   "name": "30\u00b0, no overhang (Jeep, flush)",
+   "car": "M",
+   "theta": 30,
+   "fwd": 0.0,
+   "o": -91.3,
+   "stack": 0,
+   "layers": [],
+   "key": "thin",
+   "spools": [
+    {
+     "boss": 14.4,
+     "grip": 33.8,
+     "L": 35
+    },
+    {
+     "boss": 13.3,
+     "grip": 32.7,
+     "L": 35
+    },
+    {
+     "boss": 12.3,
+     "grip": 31.7,
+     "L": 35
+    },
+    {
+     "boss": 14.4,
+     "grip": 33.8,
+     "L": 35
+    }
+   ],
+   "rows": [
+    [
+     "M6 \u00d7 25 ISO 7380 button head",
+     4,
+     "chair \u2192 runner (from the seat side, flush in the counterbore)"
+    ],
+    [
+     "M6 \u00d7 35 ISO 7380 button head",
+     4,
+     "runner \u2192 spool (spot-faced / well, flush)"
+    ],
+    [
+     "M6 nut (DIN 934)",
+     8,
+     "4 captive in the runner side slots + 1 in each spool plate"
+    ],
+    [
+     "\u00d820 \u00d7 1.6 washer, M6 (ISO 7093)",
+     12,
+     "under every M6 head and under the runner nuts"
+    ],
+    [
+     "M5 \u00d7 20 DIN 7991 countersunk",
+     1,
+     "front lock, in the captive slider"
+    ],
+    [
+     "M5 \u00d7 16 ISO 7380 button head",
+     1,
+     "stack screw (key \u2192 foot nut), length by stack depth"
+    ],
+    [
+     "M5 nut (DIN 934)",
+     2,
+     "captive: key front (front lock) + foot (stack screw)"
+    ],
+    [
+     "4.5 \u00d7 25 wood / self-tapping screw, T20",
+     1,
+     "tack screw through the stack into the seat back"
+    ],
+    [
+     "4.5 \u00d7 25 countersunk self-tapper, T20",
+     4,
+     "foot \u2192 seat back"
+    ]
+   ],
+   "extras": [
+    [
+     "VHB tape 25 \u00d7 25 mm squares",
+     6,
+     "positioning tack: 4 under the runner bellies, 2 on the foot back"
+    ],
+    [
+     "optional: 3 mm rubber sheet, 60 Shore A",
+     "2 strips 30 \u00d7 210 + 2 pads 30 \u00d7 90",
+     "under the runners (holes for the spool bosses) and the foot lobes"
+    ]
+   ],
+   "tack": {
+    "L": 25,
+    "need": 24.0,
+    "spacer": 0.0
+   }
+  },
+  {
+   "name": "30\u00b0, ~60 mm overhang (small seat, flush)",
+   "car": "S",
+   "theta": 30,
+   "fwd": 0.0,
+   "o": 61.1,
+   "stack": 0,
+   "layers": [],
+   "key": "thin",
+   "spools": [
+    {
+     "boss": 33.8,
+     "grip": 53.2,
+     "L": 55
+    },
+    {
+     "boss": 34.8,
+     "grip": 54.2,
+     "L": 55
+    }
+   ],
+   "rows": [
+    [
+     "M6 \u00d7 25 ISO 7380 button head",
+     4,
+     "chair \u2192 runner (from the seat side, flush in the counterbore)"
+    ],
+    [
+     "M6 \u00d7 55 ISO 7380 button head",
+     2,
+     "runner \u2192 spool (spot-faced / well, flush)"
+    ],
+    [
+     "M6 nut (DIN 934)",
+     6,
+     "4 captive in the runner side slots + 1 in each spool plate"
+    ],
+    [
+     "\u00d820 \u00d7 1.6 washer, M6 (ISO 7093)",
+     10,
+     "under every M6 head and under the runner nuts"
+    ],
+    [
+     "M5 \u00d7 20 DIN 7991 countersunk",
+     1,
+     "front lock, in the captive slider"
+    ],
+    [
+     "M5 \u00d7 16 ISO 7380 button head",
+     1,
+     "stack screw (key \u2192 foot nut), length by stack depth"
+    ],
+    [
+     "M5 nut (DIN 934)",
+     2,
+     "captive: key front (front lock) + foot (stack screw)"
+    ],
+    [
+     "4.5 \u00d7 25 wood / self-tapping screw, T20",
+     1,
+     "tack screw through the stack into the seat back"
+    ],
+    [
+     "4.5 \u00d7 25 countersunk self-tapper, T20",
+     4,
+     "foot \u2192 seat back"
+    ]
+   ],
+   "extras": [
+    [
+     "VHB tape 25 \u00d7 25 mm squares",
+     6,
+     "positioning tack: 4 under the runner bellies, 2 on the foot back"
+    ],
+    [
+     "optional: 3 mm rubber sheet, 60 Shore A",
+     "2 strips 30 \u00d7 210 + 2 pads 30 \u00d7 90",
+     "under the runners (holes for the spool bosses) and the foot lobes"
+    ]
+   ],
+   "tack": {
+    "L": 25,
+    "need": 24.0,
+    "spacer": 0.0
+   }
+  },
+  {
+   "name": "0\u00b0, deepest stack (Jeep, 66 mm forward)",
+   "car": "M",
+   "theta": 0,
+   "fwd": 66.0,
+   "o": -53.7,
+   "stack": 66,
+   "layers": [
+    22,
+    44
+   ],
+   "key": "thin",
+   "spools": [
+    {
+     "boss": 12.0,
+     "grip": 31.4,
+     "L": 35
+    },
+    {
+     "boss": 11.0,
+     "grip": 30.4,
+     "L": 30
+    },
+    {
+     "boss": 9.8,
+     "grip": 29.2,
+     "L": 30
+    },
+    {
+     "boss": 11.9,
+     "grip": 31.3,
+     "L": 35
+    }
+   ],
+   "rows": [
+    [
+     "M6 \u00d7 25 ISO 7380 button head",
+     4,
+     "chair \u2192 runner (from the seat side, flush in the counterbore)"
+    ],
+    [
+     "M6 \u00d7 30/35 ISO 7380 button head",
+     4,
+     "runner \u2192 spool (spot-faced / well, flush)"
+    ],
+    [
+     "M6 nut (DIN 934)",
+     8,
+     "4 captive in the runner side slots + 1 in each spool plate"
+    ],
+    [
+     "\u00d820 \u00d7 1.6 washer, M6 (ISO 7093)",
+     12,
+     "under every M6 head and under the runner nuts"
+    ],
+    [
+     "M5 \u00d7 20 DIN 7991 countersunk",
+     1,
+     "front lock, in the captive slider"
+    ],
+    [
+     "M5 \u00d7 80 ISO 7380 button head",
+     1,
+     "stack screw (key \u2192 foot nut), length by stack depth"
+    ],
+    [
+     "M5 nut (DIN 934)",
+     2,
+     "captive: key front (front lock) + foot (stack screw)"
+    ],
+    [
+     "4.5 \u00d7 90 wood / self-tapping screw, T20",
+     1,
+     "tack screw through the stack into the seat back"
+    ],
+    [
+     "4.5 \u00d7 25 countersunk self-tapper, T20",
+     6,
+     "foot \u2192 seat back (all 6 points: deep stack)"
+    ]
+   ],
+   "extras": [
+    [
+     "VHB tape 25 \u00d7 25 mm squares",
+     6,
+     "positioning tack: 4 under the runner bellies, 2 on the foot back"
+    ],
+    [
+     "optional: 3 mm rubber sheet, 60 Shore A",
+     "2 strips 30 \u00d7 210 + 2 pads 30 \u00d7 90",
+     "under the runners (holes for the spool bosses) and the foot lobes"
+    ]
+   ],
+   "tack": {
+    "L": 90,
+    "need": 90.0,
+    "spacer": 0.0
+   }
+  }
+ ],
+ "per_depth": [
+  {
+   "D": 0,
+   "stack_M5": 16,
+   "tack": 25,
+   "tack_spacer": 0.0,
+   "foot_screws": 4
+  },
+  {
+   "D": 11,
+   "stack_M5": 25,
+   "tack": 35,
+   "tack_spacer": 0.0,
+   "foot_screws": 4
+  },
+  {
+   "D": 22,
+   "stack_M5": 35,
+   "tack": 45,
+   "tack_spacer": 0.0,
+   "foot_screws": 4
+  },
+  {
+   "D": 33,
+   "stack_M5": 50,
+   "tack": 60,
+   "tack_spacer": 3.0,
+   "foot_screws": 4
+  },
+  {
+   "D": 44,
+   "stack_M5": 60,
+   "tack": 70,
+   "tack_spacer": 2.0,
+   "foot_screws": 4
+  },
+  {
+   "D": 55,
+   "stack_M5": 70,
+   "tack": 80,
+   "tack_spacer": 0.0,
+   "foot_screws": 6
+  },
+  {
+   "D": 66,
+   "stack_M5": 80,
+   "tack": 90,
+   "tack_spacer": 0.0,
+   "foot_screws": 6
+  }
+ ]
+}

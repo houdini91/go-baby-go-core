@@ -1,0 +1,1470 @@
+{
+ "controls": {
+  "C1_r4_pvc_850_hot": 0.254,
+  "C1_r4_pvc_stop_hot": 0.046,
+  "C2_10x": 0.042,
+  "C3_moment_formula_err": 0.0,
+  "C4_positive_steel30_span130": 146.91,
+  "seat_in_controls_red": true
+ },
+ "seat_out": {
+  "rows": [
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "PVC alone",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.248,
+     "LC2": 0.148,
+     "LC3": 0.043
+    },
+    "narrowest": {
+     "LC1": 0.404,
+     "LC2": 0.242,
+     "LC3": 0.069
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "PVC alone",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.266,
+     "LC2": 0.159,
+     "LC3": 0.046
+    },
+    "narrowest": {
+     "LC1": 0.452,
+     "LC2": 0.27,
+     "LC3": 0.078
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "PVC alone",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.217,
+     "LC2": 0.15,
+     "LC3": 0.043
+    },
+    "narrowest": {
+     "LC1": 0.353,
+     "LC2": 0.244,
+     "LC3": 0.079
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "PVC alone",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.232,
+     "LC2": 0.16,
+     "LC3": 0.047
+    },
+    "narrowest": {
+     "LC1": 0.395,
+     "LC2": 0.273,
+     "LC3": 0.089
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ carbon rod 6",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.398,
+     "LC2": 0.238,
+     "LC3": 0.068
+    },
+    "narrowest": {
+     "LC1": 0.647,
+     "LC2": 0.387,
+     "LC3": 0.111
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ carbon rod 6",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.425,
+     "LC2": 0.254,
+     "LC3": 0.073
+    },
+    "narrowest": {
+     "LC1": 0.724,
+     "LC2": 0.432,
+     "LC3": 0.124
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ carbon rod 6",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.347,
+     "LC2": 0.24,
+     "LC3": 0.069
+    },
+    "narrowest": {
+     "LC1": 0.565,
+     "LC2": 0.39,
+     "LC3": 0.127
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ carbon rod 6",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.371,
+     "LC2": 0.256,
+     "LC3": 0.075
+    },
+    "narrowest": {
+     "LC1": 0.631,
+     "LC2": 0.436,
+     "LC3": 0.142
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ carbon rod 8",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.548,
+     "LC2": 0.328,
+     "LC3": 0.094
+    },
+    "narrowest": {
+     "LC1": 0.893,
+     "LC2": 0.533,
+     "LC3": 0.153
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ carbon rod 8",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.587,
+     "LC2": 0.35,
+     "LC3": 0.101
+    },
+    "narrowest": {
+     "LC1": 0.998,
+     "LC2": 0.596,
+     "LC3": 0.171
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ carbon rod 8",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.478,
+     "LC2": 0.331,
+     "LC3": 0.095
+    },
+    "narrowest": {
+     "LC1": 0.779,
+     "LC2": 0.538,
+     "LC3": 0.175
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ carbon rod 8",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.512,
+     "LC2": 0.354,
+     "LC3": 0.104
+    },
+    "narrowest": {
+     "LC1": 0.871,
+     "LC2": 0.602,
+     "LC3": 0.196
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ wood dowel 16.0 fitted",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.472,
+     "LC2": 0.282,
+     "LC3": 0.081
+    },
+    "narrowest": {
+     "LC1": 0.768,
+     "LC2": 0.459,
+     "LC3": 0.132
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ wood dowel 16.0 fitted",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.505,
+     "LC2": 0.302,
+     "LC3": 0.087
+    },
+    "narrowest": {
+     "LC1": 0.859,
+     "LC2": 0.513,
+     "LC3": 0.147
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ wood dowel 16.0 fitted",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.412,
+     "LC2": 0.285,
+     "LC3": 0.082
+    },
+    "narrowest": {
+     "LC1": 0.67,
+     "LC2": 0.463,
+     "LC3": 0.15
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ wood dowel 16.0 fitted",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.44,
+     "LC2": 0.304,
+     "LC3": 0.089
+    },
+    "narrowest": {
+     "LC1": 0.75,
+     "LC2": 0.518,
+     "LC3": 0.168
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ 2 carbon 8 bonded (fills bore)",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 1.891,
+     "LC2": 1.129,
+     "LC3": 0.324
+    },
+    "narrowest": {
+     "LC1": 3.077,
+     "LC2": 1.838,
+     "LC3": 0.527
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ 2 carbon 8 bonded (fills bore)",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 2.022,
+     "LC2": 1.208,
+     "LC3": 0.347
+    },
+    "narrowest": {
+     "LC1": 3.441,
+     "LC2": 2.055,
+     "LC3": 0.59
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ 2 carbon 8 bonded (fills bore)",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 1.649,
+     "LC2": 1.139,
+     "LC3": 0.328
+    },
+    "narrowest": {
+     "LC1": 2.685,
+     "LC2": 1.855,
+     "LC3": 0.603
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x2.0 (metric pressure)",
+    "insert": "+ 2 carbon 8 bonded (fills bore)",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 1.764,
+     "LC2": 1.219,
+     "LC3": 0.357
+    },
+    "narrowest": {
+     "LC1": 3.002,
+     "LC2": 2.074,
+     "LC3": 0.674
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "PVC alone",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.201,
+     "LC2": 0.12,
+     "LC3": 0.034
+    },
+    "narrowest": {
+     "LC1": 0.327,
+     "LC2": 0.196,
+     "LC3": 0.056
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "PVC alone",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.215,
+     "LC2": 0.129,
+     "LC3": 0.037
+    },
+    "narrowest": {
+     "LC1": 0.366,
+     "LC2": 0.219,
+     "LC3": 0.063
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "PVC alone",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.175,
+     "LC2": 0.121,
+     "LC3": 0.035
+    },
+    "narrowest": {
+     "LC1": 0.286,
+     "LC2": 0.197,
+     "LC3": 0.064
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "PVC alone",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.188,
+     "LC2": 0.13,
+     "LC3": 0.038
+    },
+    "narrowest": {
+     "LC1": 0.319,
+     "LC2": 0.221,
+     "LC3": 0.072
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ carbon rod 6",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.35,
+     "LC2": 0.209,
+     "LC3": 0.06
+    },
+    "narrowest": {
+     "LC1": 0.57,
+     "LC2": 0.341,
+     "LC3": 0.098
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ carbon rod 6",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.375,
+     "LC2": 0.224,
+     "LC3": 0.064
+    },
+    "narrowest": {
+     "LC1": 0.638,
+     "LC2": 0.381,
+     "LC3": 0.109
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ carbon rod 6",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.306,
+     "LC2": 0.211,
+     "LC3": 0.061
+    },
+    "narrowest": {
+     "LC1": 0.497,
+     "LC2": 0.344,
+     "LC3": 0.112
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ carbon rod 6",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.327,
+     "LC2": 0.226,
+     "LC3": 0.066
+    },
+    "narrowest": {
+     "LC1": 0.556,
+     "LC2": 0.384,
+     "LC3": 0.125
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ carbon rod 8",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.512,
+     "LC2": 0.306,
+     "LC3": 0.088
+    },
+    "narrowest": {
+     "LC1": 0.834,
+     "LC2": 0.498,
+     "LC3": 0.143
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ carbon rod 8",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.548,
+     "LC2": 0.327,
+     "LC3": 0.094
+    },
+    "narrowest": {
+     "LC1": 0.933,
+     "LC2": 0.557,
+     "LC3": 0.16
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ carbon rod 8",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.447,
+     "LC2": 0.309,
+     "LC3": 0.089
+    },
+    "narrowest": {
+     "LC1": 0.728,
+     "LC2": 0.503,
+     "LC3": 0.163
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ carbon rod 8",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.478,
+     "LC2": 0.33,
+     "LC3": 0.097
+    },
+    "narrowest": {
+     "LC1": 0.814,
+     "LC2": 0.562,
+     "LC3": 0.183
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ wood dowel 17.0 fitted",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.517,
+     "LC2": 0.309,
+     "LC3": 0.089
+    },
+    "narrowest": {
+     "LC1": 0.841,
+     "LC2": 0.503,
+     "LC3": 0.144
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ wood dowel 17.0 fitted",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.553,
+     "LC2": 0.33,
+     "LC3": 0.095
+    },
+    "narrowest": {
+     "LC1": 0.941,
+     "LC2": 0.562,
+     "LC3": 0.161
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ wood dowel 17.0 fitted",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.451,
+     "LC2": 0.312,
+     "LC3": 0.09
+    },
+    "narrowest": {
+     "LC1": 0.734,
+     "LC2": 0.507,
+     "LC3": 0.165
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ wood dowel 17.0 fitted",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.482,
+     "LC2": 0.333,
+     "LC3": 0.098
+    },
+    "narrowest": {
+     "LC1": 0.821,
+     "LC2": 0.567,
+     "LC3": 0.184
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ 2 carbon 8 bonded (fills bore)",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 1.873,
+     "LC2": 1.118,
+     "LC3": 0.321
+    },
+    "narrowest": {
+     "LC1": 3.048,
+     "LC2": 1.821,
+     "LC3": 0.522
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ 2 carbon 8 bonded (fills bore)",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 2.003,
+     "LC2": 1.196,
+     "LC3": 0.343
+    },
+    "narrowest": {
+     "LC1": 3.408,
+     "LC2": 2.036,
+     "LC3": 0.584
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ 2 carbon 8 bonded (fills bore)",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 1.633,
+     "LC2": 1.129,
+     "LC3": 0.325
+    },
+    "narrowest": {
+     "LC1": 2.659,
+     "LC2": 1.837,
+     "LC3": 0.597
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "20x1.5 (conduit)",
+    "insert": "+ 2 carbon 8 bonded (fills bore)",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 1.747,
+     "LC2": 1.207,
+     "LC3": 0.353
+    },
+    "narrowest": {
+     "LC1": 2.973,
+     "LC2": 2.054,
+     "LC3": 0.667
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "PVC alone",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.356,
+     "LC2": 0.213,
+     "LC3": 0.061
+    },
+    "narrowest": {
+     "LC1": 0.58,
+     "LC2": 0.346,
+     "LC3": 0.099
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "PVC alone",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.381,
+     "LC2": 0.227,
+     "LC3": 0.065
+    },
+    "narrowest": {
+     "LC1": 0.648,
+     "LC2": 0.387,
+     "LC3": 0.111
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "PVC alone",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.311,
+     "LC2": 0.215,
+     "LC3": 0.062
+    },
+    "narrowest": {
+     "LC1": 0.506,
+     "LC2": 0.349,
+     "LC3": 0.113
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "PVC alone",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.332,
+     "LC2": 0.229,
+     "LC3": 0.067
+    },
+    "narrowest": {
+     "LC1": 0.565,
+     "LC2": 0.391,
+     "LC3": 0.127
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ carbon rod 6",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.496,
+     "LC2": 0.296,
+     "LC3": 0.085
+    },
+    "narrowest": {
+     "LC1": 0.807,
+     "LC2": 0.482,
+     "LC3": 0.138
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ carbon rod 6",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.531,
+     "LC2": 0.317,
+     "LC3": 0.091
+    },
+    "narrowest": {
+     "LC1": 0.903,
+     "LC2": 0.539,
+     "LC3": 0.155
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ carbon rod 6",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.433,
+     "LC2": 0.299,
+     "LC3": 0.086
+    },
+    "narrowest": {
+     "LC1": 0.704,
+     "LC2": 0.487,
+     "LC3": 0.158
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ carbon rod 6",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.463,
+     "LC2": 0.32,
+     "LC3": 0.094
+    },
+    "narrowest": {
+     "LC1": 0.788,
+     "LC2": 0.544,
+     "LC3": 0.177
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ carbon rod 8",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.648,
+     "LC2": 0.387,
+     "LC3": 0.111
+    },
+    "narrowest": {
+     "LC1": 1.055,
+     "LC2": 0.63,
+     "LC3": 0.181
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ carbon rod 8",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.693,
+     "LC2": 0.414,
+     "LC3": 0.119
+    },
+    "narrowest": {
+     "LC1": 1.18,
+     "LC2": 0.705,
+     "LC3": 0.202
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ carbon rod 8",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.565,
+     "LC2": 0.391,
+     "LC3": 0.113
+    },
+    "narrowest": {
+     "LC1": 0.92,
+     "LC2": 0.636,
+     "LC3": 0.207
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ carbon rod 8",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.605,
+     "LC2": 0.418,
+     "LC3": 0.122
+    },
+    "narrowest": {
+     "LC1": 1.029,
+     "LC2": 0.711,
+     "LC3": 0.231
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ wood dowel 15.8 fitted",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.518,
+     "LC2": 0.31,
+     "LC3": 0.089
+    },
+    "narrowest": {
+     "LC1": 0.844,
+     "LC2": 0.504,
+     "LC3": 0.145
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ wood dowel 15.8 fitted",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.554,
+     "LC2": 0.331,
+     "LC3": 0.095
+    },
+    "narrowest": {
+     "LC1": 0.943,
+     "LC2": 0.563,
+     "LC3": 0.162
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ wood dowel 15.8 fitted",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 0.452,
+     "LC2": 0.312,
+     "LC3": 0.09
+    },
+    "narrowest": {
+     "LC1": 0.736,
+     "LC2": 0.508,
+     "LC3": 0.165
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "21.3x2.77 (1/2in sch40)",
+    "insert": "+ wood dowel 15.8 fitted",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 0.483,
+     "LC2": 0.334,
+     "LC3": 0.098
+    },
+    "narrowest": {
+     "LC1": 0.823,
+     "LC2": 0.569,
+     "LC3": 0.185
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 20x20x2 sq",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 3.672,
+     "LC2": 2.193,
+     "LC3": 0.629
+    },
+    "narrowest": {
+     "LC1": 5.977,
+     "LC2": 3.57,
+     "LC3": 1.024
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 20x20x2 sq",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 3.927,
+     "LC2": 2.345,
+     "LC3": 0.673
+    },
+    "narrowest": {
+     "LC1": 6.683,
+     "LC2": 3.992,
+     "LC3": 1.145
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 20x20x2 sq",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 3.203,
+     "LC2": 2.213,
+     "LC3": 0.638
+    },
+    "narrowest": {
+     "LC1": 5.214,
+     "LC2": 3.602,
+     "LC3": 1.17
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 20x20x2 sq",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 3.425,
+     "LC2": 2.367,
+     "LC3": 0.693
+    },
+    "narrowest": {
+     "LC1": 5.83,
+     "LC2": 4.028,
+     "LC3": 1.309
+    },
+    "cars_pass": 0,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 30x30x2 sq",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 9.148,
+     "LC2": 5.464,
+     "LC3": 1.568
+    },
+    "narrowest": {
+     "LC1": 14.89,
+     "LC2": 8.894,
+     "LC3": 2.552
+    },
+    "cars_pass": 4,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 30x30x2 sq",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 9.783,
+     "LC2": 5.844,
+     "LC3": 1.677
+    },
+    "narrowest": {
+     "LC1": 16.651,
+     "LC2": 9.946,
+     "LC3": 2.854
+    },
+    "cars_pass": 7,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 30x30x2 sq",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 7.98,
+     "LC2": 5.513,
+     "LC3": 1.588
+    },
+    "narrowest": {
+     "LC1": 12.989,
+     "LC2": 8.975,
+     "LC3": 2.916
+    },
+    "cars_pass": 6,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 30x30x2 sq",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 8.534,
+     "LC2": 5.896,
+     "LC3": 1.727
+    },
+    "narrowest": {
+     "LC1": 14.525,
+     "LC2": 10.036,
+     "LC3": 3.261
+    },
+    "cars_pass": 7,
+    "PASS": false
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 30x30x3 sq",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 12.392,
+     "LC2": 7.402,
+     "LC3": 2.124
+    },
+    "narrowest": {
+     "LC1": 20.171,
+     "LC2": 12.048,
+     "LC3": 3.457
+    },
+    "cars_pass": 13,
+    "PASS": true
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 30x30x3 sq",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 13.253,
+     "LC2": 7.916,
+     "LC3": 2.271
+    },
+    "narrowest": {
+     "LC1": 22.556,
+     "LC2": 13.473,
+     "LC3": 3.866
+    },
+    "cars_pass": 13,
+    "PASS": true
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 30x30x3 sq",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 10.81,
+     "LC2": 7.469,
+     "LC3": 2.152
+    },
+    "narrowest": {
+     "LC1": 17.596,
+     "LC2": 12.157,
+     "LC3": 3.95
+    },
+    "cars_pass": 13,
+    "PASS": true
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 30x30x3 sq",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 11.561,
+     "LC2": 7.988,
+     "LC3": 2.339
+    },
+    "narrowest": {
+     "LC1": 19.676,
+     "LC2": 13.595,
+     "LC3": 4.417
+    },
+    "cars_pass": 13,
+    "PASS": true
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 40x40x2 sq",
+    "n": 2,
+    "span": "wall",
+    "worst": {
+     "LC1": 17.11,
+     "LC2": 10.22,
+     "LC3": 2.932
+    },
+    "narrowest": {
+     "LC1": 27.85,
+     "LC2": 16.635,
+     "LC3": 4.773
+    },
+    "cars_pass": 13,
+    "PASS": true
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 40x40x2 sq",
+    "n": 2,
+    "span": "ledge",
+    "worst": {
+     "LC1": 18.298,
+     "LC2": 10.93,
+     "LC3": 3.136
+    },
+    "narrowest": {
+     "LC1": 31.143,
+     "LC2": 18.602,
+     "LC3": 5.337
+    },
+    "cars_pass": 13,
+    "PASS": true
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 40x40x2 sq",
+    "n": 3,
+    "span": "wall",
+    "worst": {
+     "LC1": 14.925,
+     "LC2": 10.312,
+     "LC3": 2.971
+    },
+    "narrowest": {
+     "LC1": 24.295,
+     "LC2": 16.786,
+     "LC3": 5.454
+    },
+    "cars_pass": 13,
+    "PASS": true
+   },
+   {
+    "pipe": "(fix)",
+    "insert": "steel 40x40x2 sq",
+    "n": 3,
+    "span": "ledge",
+    "worst": {
+     "LC1": 15.962,
+     "LC2": 11.029,
+     "LC3": 3.23
+    },
+    "narrowest": {
+     "LC1": 27.167,
+     "LC2": 18.77,
+     "LC3": 6.099
+    },
+    "cars_pass": 13,
+    "PASS": true
+   }
+  ],
+  "M_req_2x_Nmm": 530245
+ },
+ "brackets": {
+  "rows": {
+   "self-tapping / wood screws, one skin (back face unreachable)": {
+    "per_screw_shear": 125.0,
+    "per_screw_tension": 220.0,
+    "screws_needed_shear": 18,
+    "screws_needed_pry": 6
+   },
+   "M5 + nut + printed backing plate, back face reachable": {
+    "per_screw_shear": 125.0,
+    "per_screw_tension": 1000.0,
+    "screws_needed_shear": 18,
+    "screws_needed_pry": 2
+   },
+   "M5 through BOTH skins of a blow-moulded wall + crush sleeve": {
+    "per_screw_shear": 250.0,
+    "per_screw_tension": 1000.0,
+    "screws_needed_shear": 9,
+    "screws_needed_pry": 2
+   }
+  },
+  "R_end": 1118,
+  "ledge_uplift_margin": 2.12,
+  "ledge_fwd_margin": 0.71,
+  "control_one_M5_bearing": 0.11
+ },
+ "seat_in": {
+  "rows": [
+   {
+    "item": "fwd: bare M6 shanks bearing in the 2.5 skin (round 3: 0.43)",
+    "stress": 23.33,
+    "allow": 10.0,
+    "margin": 0.43,
+    "PASS": false,
+    "control": true,
+    "note": "reproduces round 3"
+   },
+   {
+    "item": "fwd: printed top-hat boss d40 in a 40 mm hole-saw hole, 4 sharing",
+    "stress": 3.5,
+    "allow": 10.0,
+    "margin": 2.86,
+    "PASS": true,
+    "control": false,
+    "note": "skin sandwiched by spacer + plate, cannot buckle"
+   },
+   {
+    "item": "fwd: same, d30 boss",
+    "stress": 4.67,
+    "allow": 10.0,
+    "margin": 2.14,
+    "PASS": true,
+    "control": false,
+    "note": "thinner boss"
+   },
+   {
+    "item": "fwd: same, only 2 of 4 bosses sharing (loose fit), d40",
+    "stress": 7.0,
+    "allow": 10.0,
+    "margin": 1.43,
+    "PASS": false,
+    "control": false,
+    "note": "sensitivity: drill-fit slop"
+   },
+   {
+    "item": "fwd: boss shear in PETG, d40 boss root 2.5 tall (in-layer)",
+    "stress": 0.29,
+    "allow": 6.0,
+    "margin": 20.97,
+    "PASS": true,
+    "control": false,
+    "note": "boss is solid round the M6"
+   },
+   {
+    "item": "fwd: friction only, rubber pads mu 0.6 x front load 2,379 N",
+    "stress": 9.81,
+    "allow": 10.0,
+    "margin": 1.02,
+    "PASS": false,
+    "control": false,
+    "note": "not a designed path (stress scaled)"
+   },
+   {
+    "item": "uplift: M6 + 20 washer under the skin, punching",
+    "stress": 6.76,
+    "allow": 5.0,
+    "margin": 0.74,
+    "PASS": false,
+    "control": true,
+    "note": "washer only"
+   },
+   {
+    "item": "uplift: printed backing plate 50x50 per bolt, punching",
+    "stress": 2.12,
+    "allow": 5.0,
+    "margin": 2.35,
+    "PASS": true,
+    "control": false,
+    "note": "plate under the skin"
+   },
+   {
+    "item": "uplift: printed backing plate 60x60 per bolt, punching",
+    "stress": 1.77,
+    "allow": 5.0,
+    "margin": 2.82,
+    "PASS": true,
+    "control": false,
+    "note": ""
+   },
+   {
+    "item": "uplift: plate 60x60x14 bending (P.L/8 over 60, width 60)",
+    "stress": 4.06,
+    "allow": 13.33,
+    "margin": 3.28,
+    "PASS": true,
+    "control": false,
+    "note": "PETG hot, printed flat"
+   },
+   {
+    "item": "uplift: plate 60x60x8 bending (too thin)",
+    "stress": 12.45,
+    "allow": 13.33,
+    "margin": 1.07,
+    "PASS": false,
+    "control": true,
+    "note": ""
+   },
+   {
+    "item": "uplift: M6 nut pocket in plate, 10 mm under the nut (shear-out d10 x 10)",
+    "stress": 3.38,
+    "allow": 6.0,
+    "margin": 1.77,
+    "PASS": false,
+    "control": true,
+    "note": "captive nut: too shallow"
+   },
+   {
+    "item": "uplift: M6 nut + 20 washer under the 14 mm plate (seat out = nut reachable)",
+    "stress": 3.78,
+    "allow": 8.33,
+    "margin": 2.2,
+    "PASS": true,
+    "control": false,
+    "note": "bearing under washer"
+   },
+   {
+    "item": "down: corner pad 30x30, 1/4 of 850 N + rocking (round 4)",
+    "stress": 0.47,
+    "allow": 10.0,
+    "margin": 21.28,
+    "PASS": true,
+    "control": false,
+    "note": "unchanged"
+   }
+  ],
+  "seat_tip_uplift_N": 1104,
+  "self_tap_needed": 11,
+  "m5_bar_needed": 1
+ }
+}

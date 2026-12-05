@@ -1,0 +1,103 @@
+{
+ "per_part_M": {
+  "corner_pad": [
+   1.6,
+   3.1,
+   1.7,
+   2.1
+  ],
+  "bolt_spacer": [
+   1.9,
+   2.3,
+   2.7,
+   1.0
+  ],
+  "end_cap": 6.4,
+  "jaw": 16.6,
+  "end_shoe": 10.3,
+  "saddle_rear": 19.4,
+  "saddle_front": 37.3,
+  "strip": {
+   "10": 64.6,
+   "20": 78.5,
+   "30": 92.9
+  },
+  "small_car_pads": [
+   1.6,
+   2.6,
+   19.2,
+   19.4
+  ],
+  "small_car_spacers": [
+   15.3,
+   15.4,
+   16.4,
+   15.3
+  ]
+ },
+ "kits": {
+  "seat_in": {
+   "pads": 8.5,
+   "spacers": 7.9,
+   "caps": 12.8,
+   "jaws": 66.4
+  },
+  "seat_out": {
+   "shoes": 41.2,
+   "saddles": 113.39999999999999
+  },
+  "strips_pair": {
+   "10": 129.2,
+   "20": 157.0,
+   "30": 185.8
+  },
+  "strips_pair_out": {
+   "20": 152.2,
+   "30": 180.8
+  }
+ },
+ "configs": {
+  "no tilt, seat in": {
+   "r4": 96,
+   "r3": 641
+  },
+  "no tilt, seat out": {
+   "r4": 155,
+   "r3": 1594
+  },
+  "tilt 10\u00b0, seat in": {
+   "r4": 225,
+   "r3": 1674
+  },
+  "tilt 20\u00b0, seat in": {
+   "r4": 253,
+   "r3": 2225
+  },
+  "tilt 30\u00b0, seat in": {
+   "r4": 281,
+   "r3": 2704
+  },
+  "tilt 20\u00b0, seat out": {
+   "r4": 307,
+   "r3": 4531
+  },
+  "tilt 30\u00b0, seat out": {
+   "r4": 335,
+   "r3": null
+  }
+ },
+ "r3_parts": {
+  "plate_M": 451.7,
+  "fin_M": 58.2,
+  "pad_M_in": 117.6,
+  "pad_M_out": 87.6,
+  "pad_M_outH40": 180.1,
+  "wedge_M_0": 450.6,
+  "wedge_M_10": 1018.7,
+  "wedge_M_20": 1569.5,
+  "wedge_M_30": 2048.5,
+  "base_M": 1441.2,
+  "riser_M": 1313.0,
+  "wedgeR_M_20": 1538.5
+ }
+}

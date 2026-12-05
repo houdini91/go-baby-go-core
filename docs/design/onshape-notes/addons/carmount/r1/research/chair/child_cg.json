@@ -1,0 +1,482 @@
+{
+ "2y P5": {
+  "weight_kg": 10.5,
+  "stature_mm": 804,
+  "sitting_height_mm": 462,
+  "whole_body_cg_yz": [
+   -6,
+   170
+  ],
+  "cg_height_above_seat": 150.0,
+  "cg_fwd_of_backrest_at_that_z": 111,
+  "on_seat_load_excl_shanks": {
+   "kg": 9.5,
+   "cg_yz": [
+    19,
+    186
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    35,
+    416
+   ],
+   "trunk": [
+    46,
+    136
+   ],
+   "arms": [
+    -32,
+    192
+   ],
+   "thighs": [
+    -56,
+    48
+   ],
+   "shanks_feet": [
+    -260,
+    11
+   ]
+  }
+ },
+ "2y P50": {
+  "weight_kg": 12.4,
+  "stature_mm": 861,
+  "sitting_height_mm": 495,
+  "whole_body_cg_yz": [
+   -14,
+   181
+  ],
+  "cg_height_above_seat": 161.0,
+  "cg_fwd_of_backrest_at_that_z": 120,
+  "on_seat_load_excl_shanks": {
+   "kg": 11.3,
+   "cg_yz": [
+    13,
+    198
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    32,
+    444
+   ],
+   "trunk": [
+    43,
+    145
+   ],
+   "arms": [
+    -41,
+    204
+   ],
+   "thighs": [
+    -68,
+    50
+   ],
+   "shanks_feet": [
+    -288,
+    10
+   ]
+  }
+ },
+ "2y P95": {
+  "weight_kg": 15.0,
+  "stature_mm": 919,
+  "sitting_height_mm": 528,
+  "whole_body_cg_yz": [
+   -22,
+   192
+  ],
+  "cg_height_above_seat": 172.0,
+  "cg_fwd_of_backrest_at_that_z": 129,
+  "on_seat_load_excl_shanks": {
+   "kg": 13.6,
+   "cg_yz": [
+    8,
+    210
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    29,
+    472
+   ],
+   "trunk": [
+    40,
+    153
+   ],
+   "arms": [
+    -50,
+    217
+   ],
+   "thighs": [
+    -82,
+    52
+   ],
+   "shanks_feet": [
+    -321,
+    9
+   ]
+  }
+ },
+ "3y P5": {
+  "weight_kg": 11.9,
+  "stature_mm": 885,
+  "sitting_height_mm": 500,
+  "whole_body_cg_yz": [
+   -18,
+   177
+  ],
+  "cg_height_above_seat": 157.0,
+  "cg_fwd_of_backrest_at_that_z": 123,
+  "on_seat_load_excl_shanks": {
+   "kg": 10.7,
+   "cg_yz": [
+    11,
+    194
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    32,
+    448
+   ],
+   "trunk": [
+    43,
+    146
+   ],
+   "arms": [
+    -42,
+    206
+   ],
+   "thighs": [
+    -71,
+    50
+   ],
+   "shanks_feet": [
+    -295,
+    10
+   ]
+  }
+ },
+ "3y P50": {
+  "weight_kg": 14.2,
+  "stature_mm": 947,
+  "sitting_height_mm": 535,
+  "whole_body_cg_yz": [
+   -26,
+   188
+  ],
+  "cg_height_above_seat": 168.0,
+  "cg_fwd_of_backrest_at_that_z": 132,
+  "on_seat_load_excl_shanks": {
+   "kg": 12.8,
+   "cg_yz": [
+    6,
+    206
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    29,
+    478
+   ],
+   "trunk": [
+    39,
+    155
+   ],
+   "arms": [
+    -51,
+    219
+   ],
+   "thighs": [
+    -83,
+    52
+   ],
+   "shanks_feet": [
+    -324,
+    9
+   ]
+  }
+ },
+ "3y P95": {
+  "weight_kg": 17.4,
+  "stature_mm": 1014,
+  "sitting_height_mm": 573,
+  "whole_body_cg_yz": [
+   -35,
+   199
+  ],
+  "cg_height_above_seat": 179.0,
+  "cg_fwd_of_backrest_at_that_z": 142,
+  "on_seat_load_excl_shanks": {
+   "kg": 15.8,
+   "cg_yz": [
+    -1,
+    219
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    26,
+    510
+   ],
+   "trunk": [
+    36,
+    164
+   ],
+   "arms": [
+    -61,
+    233
+   ],
+   "thighs": [
+    -100,
+    54
+   ],
+   "shanks_feet": [
+    -362,
+    9
+   ]
+  }
+ },
+ "4y P5": {
+  "weight_kg": 13.4,
+  "stature_mm": 948,
+  "sitting_height_mm": 529,
+  "whole_body_cg_yz": [
+   -28,
+   179
+  ],
+  "cg_height_above_seat": 159.0,
+  "cg_fwd_of_backrest_at_that_z": 134,
+  "on_seat_load_excl_shanks": {
+   "kg": 12.0,
+   "cg_yz": [
+    5,
+    198
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    29,
+    473
+   ],
+   "trunk": [
+    40,
+    153
+   ],
+   "arms": [
+    -50,
+    217
+   ],
+   "thighs": [
+    -83,
+    52
+   ],
+   "shanks_feet": [
+    -322,
+    9
+   ]
+  }
+ },
+ "4y P50": {
+  "weight_kg": 16.1,
+  "stature_mm": 1018,
+  "sitting_height_mm": 568,
+  "whole_body_cg_yz": [
+   -37,
+   191
+  ],
+  "cg_height_above_seat": 171.0,
+  "cg_fwd_of_backrest_at_that_z": 144,
+  "on_seat_load_excl_shanks": {
+   "kg": 14.5,
+   "cg_yz": [
+    -2,
+    211
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    26,
+    506
+   ],
+   "trunk": [
+    36,
+    163
+   ],
+   "arms": [
+    -60,
+    231
+   ],
+   "thighs": [
+    -98,
+    54
+   ],
+   "shanks_feet": [
+    -358,
+    9
+   ]
+  }
+ },
+ "4y P95": {
+  "weight_kg": 20.3,
+  "stature_mm": 1090,
+  "sitting_height_mm": 608,
+  "whole_body_cg_yz": [
+   -49,
+   203
+  ],
+  "cg_height_above_seat": 183.0,
+  "cg_fwd_of_backrest_at_that_z": 157,
+  "on_seat_load_excl_shanks": {
+   "kg": 18.3,
+   "cg_yz": [
+    -9,
+    225
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    23,
+    541
+   ],
+   "trunk": [
+    32,
+    173
+   ],
+   "arms": [
+    -71,
+    246
+   ],
+   "thighs": [
+    -118,
+    56
+   ],
+   "shanks_feet": [
+    -403,
+    8
+   ]
+  }
+ },
+ "5y P5": {
+  "weight_kg": 15.0,
+  "stature_mm": 1009,
+  "sitting_height_mm": 557,
+  "whole_body_cg_yz": [
+   -37,
+   182
+  ],
+  "cg_height_above_seat": 162.0,
+  "cg_fwd_of_backrest_at_that_z": 143,
+  "on_seat_load_excl_shanks": {
+   "kg": 13.4,
+   "cg_yz": [
+    -1,
+    203
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    27,
+    497
+   ],
+   "trunk": [
+    37,
+    160
+   ],
+   "arms": [
+    -57,
+    227
+   ],
+   "thighs": [
+    -93,
+    53
+   ],
+   "shanks_feet": [
+    -346,
+    9
+   ]
+  }
+ },
+ "5y P50": {
+  "weight_kg": 18.3,
+  "stature_mm": 1086,
+  "sitting_height_mm": 599,
+  "whole_body_cg_yz": [
+   -48,
+   195
+  ],
+  "cg_height_above_seat": 175.0,
+  "cg_fwd_of_backrest_at_that_z": 155,
+  "on_seat_load_excl_shanks": {
+   "kg": 16.3,
+   "cg_yz": [
+    -9,
+    217
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    24,
+    533
+   ],
+   "trunk": [
+    33,
+    171
+   ],
+   "arms": [
+    -69,
+    243
+   ],
+   "thighs": [
+    -111,
+    56
+   ],
+   "shanks_feet": [
+    -387,
+    8
+   ]
+  }
+ },
+ "5y P95": {
+  "weight_kg": 23.6,
+  "stature_mm": 1164,
+  "sitting_height_mm": 643,
+  "whole_body_cg_yz": [
+   -60,
+   207
+  ],
+  "cg_height_above_seat": 187.0,
+  "cg_fwd_of_backrest_at_that_z": 168,
+  "on_seat_load_excl_shanks": {
+   "kg": 21.1,
+   "cg_yz": [
+    -16,
+    231
+   ]
+  },
+  "segments_yz": {
+   "head": [
+    20,
+    570
+   ],
+   "trunk": [
+    29,
+    182
+   ],
+   "arms": [
+    -80,
+    259
+   ],
+   "thighs": [
+    -128,
+    59
+   ],
+   "shanks_feet": [
+    -428,
+    7
+   ]
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "punch_recheck": [
+  {
+   "theta": 0,
+   "pos": 0,
+   "r11_punch": 2.72,
+   "r11_L": 153.3,
+   "fixed": {
+    "L": 153.3,
+    "U": 1101,
+    "punch": 2.72,
+    "plate": 3.17
+   }
+  },
+  {
+   "theta": 0,
+   "pos": 25,
+   "r11_punch": 2.24,
+   "r11_L": 128.3,
+   "fixed": {
+    "L": 153.3,
+    "U": 1122,
+    "punch": 2.67,
+    "plate": 3.11
+   }
+  },
+  {
+   "theta": 15,
+   "pos": 0,
+   "r11_punch": 2.17,
+   "r11_L": 135.1,
+   "fixed": {
+    "L": 135.1,
+    "U": 1384,
+    "punch": 2.17,
+    "plate": 2.52
+   }
+  },
+  {
+   "theta": 15,
+   "pos": 25,
+   "r11_punch": 1.72,
+   "r11_L": 109.2,
+   "fixed": {
+    "L": 135.1,
+    "U": 1440,
+    "punch": 2.08,
+    "plate": 2.42
+   }
+  },
+  {
+   "theta": 30,
+   "pos": 0,
+   "r11_punch": 2.23,
+   "r11_L": 139.5,
+   "fixed": {
+    "L": 139.5,
+    "U": 1347,
+    "punch": 2.23,
+    "plate": 2.59
+   }
+  },
+  {
+   "theta": 30,
+   "pos": 25,
+   "r11_punch": 1.73,
+   "r11_L": 110.6,
+   "fixed": {
+    "L": 139.5,
+    "U": 1429,
+    "punch": 2.1,
+    "plate": 2.44
+   }
+  }
+ ],
+ "punch_control_r11_reproduced": 1.72,
+ "lock": {
+  "r11 chair shank 8.6": 1.23,
+  "r11 runner head 12": 1.71,
+  "r11 runner open 6": 0.86,
+  "snug cb 20.4: chair shank 8.6 + 1 washer 20x1.6": 1.99,
+  "snug cb, 2 washers (cb 6.6 deep, shank 7.0)": 2.52,
+  "runner: nut flats bear (slot 10.2 in y): head 12 + nut 10x5.2": 2.95,
+  "runner: open 6 + nut flats": 2.09,
+  "runner: open 6 + nut flats + washer 20x1.6 snug": 2.86,
+  "runner tilt (15/30): nut dropped 8 deeper, head 20": 2.86,
+  "3 bolts/side (6 total) chair 8.6 + snug washer": 2.98,
+  "control: 3 mm grip, no washer": 0.43
+ },
+ "uplift_moment": {
+  "demand_Nmm": 133450,
+  "r11_TR_plus_front_bolts": 3.4,
+  "TR_plus_bolts_at_m8_and_62": 5.02,
+  "TR_alone": 1.06,
+  "note": "rigid, bolts preloaded; stiffness share not modelled"
+ },
+ "rear_bolt_in_head_B": {
+  "62": true,
+  "37": false
+ },
+ "back_gap": {
+  "step 25, layer 22": 3,
+  "step 22, layer 22": 0,
+  "layers 11/25/44 + step 25": 0,
+  "r11 measured at +25": "3.0-3.4"
+ }
+}

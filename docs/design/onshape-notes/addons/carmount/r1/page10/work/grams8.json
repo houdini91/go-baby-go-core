@@ -1,0 +1,362 @@
+{
+ "grams_by_car": {
+  "S": {
+   "corner pad": {
+    "pad_S_0_n_0": 7.6,
+    "pad_S_0_n_1": 8.8,
+    "pad_S_0_n_2": 19.4,
+    "pad_S_0_n_3": 19.4
+   },
+   "spool": {
+    "spool_S_0_n_0": 69.2,
+    "spool_S_0_n_1": 70.3,
+    "spool_S_0_n_2": 70.1,
+    "spool_S_0_n_3": 69.0,
+    "spoolT_S_10_n_0": 68.6,
+    "spoolT_S_10_n_2": 68.9,
+    "spoolT_S_30_n_0": 68.9,
+    "spoolT_S_30_n_2": 67.8
+   },
+   "spool key": {
+    "skey_S_0_n_0": 0.9,
+    "skey_S_0_n_1": 0.9,
+    "skey_S_0_n_2": 0.9,
+    "skey_S_0_n_3": 0.9
+   },
+   "tilt strip 10\u00b0": {
+    "strip_S_10_n_-1": 66.7,
+    "strip_S_10_n_1": 66.7
+   },
+   "tilt strip 30\u00b0": {
+    "strip_S_30_n_-1": 93.8,
+    "strip_S_30_n_1": 93.8
+   }
+  },
+  "M": {
+   "corner pad": {
+    "pad_M_0_n_0": 1.6,
+    "pad_M_0_n_1": 3.1,
+    "pad_M_0_n_2": 2.0,
+    "pad_M_0_n_3": 2.1,
+    "pad_M_0_k_0": 1.5,
+    "pad_M_0_k_1": 3.1,
+    "pad_M_0_k_2": 2.0,
+    "pad_M_0_k_3": 2.1
+   },
+   "spool": {
+    "spool_M_0_n_0": 36.9,
+    "spool_M_0_n_1": 37.5,
+    "spool_M_0_n_2": 37.5,
+    "spool_M_0_n_3": 36.3,
+    "spoolT_M_10_n_0": 35.5,
+    "spoolT_M_10_n_1": 35.0,
+    "spoolT_M_10_n_2": 36.2,
+    "spoolT_M_10_n_3": 36.5,
+    "spoolT_M_30_n_0": 36.3,
+    "spoolT_M_30_n_1": 36.1,
+    "spoolT_M_30_n_2": 35.2,
+    "spoolT_M_30_n_3": 35.8,
+    "spool_M_0_k_0": 37.3,
+    "spool_M_0_k_1": 37.5,
+    "spool_M_0_k_2": 37.4,
+    "spool_M_0_k_3": 36.3,
+    "spoolT_M_10_k_0": 35.7,
+    "spoolT_M_10_k_1": 35.0,
+    "spoolT_M_10_k_2": 36.2,
+    "spoolT_M_10_k_3": 36.4,
+    "spoolT_M_30_k_0": 36.3,
+    "spoolT_M_30_k_1": 36.1,
+    "spoolT_M_30_k_2": 35.2,
+    "spoolT_M_30_k_3": 35.7
+   },
+   "spool key": {
+    "skey_M_0_n_0": 0.9,
+    "skey_M_0_n_1": 0.9,
+    "skey_M_0_n_2": 0.9,
+    "skey_M_0_n_3": 0.9,
+    "skey_M_0_k_0": 0.9,
+    "skey_M_0_k_1": 0.9,
+    "skey_M_0_k_2": 0.9,
+    "skey_M_0_k_3": 0.9
+   },
+   "tilt strip 10\u00b0": {
+    "strip_M_10_n_-1": 66.7,
+    "strip_M_10_n_1": 66.7,
+    "strip_M_10_k_-1": 66.7,
+    "strip_M_10_k_1": 66.7
+   },
+   "tilt strip 30\u00b0": {
+    "strip_M_30_n_-1": 94.2,
+    "strip_M_30_n_1": 94.2,
+    "strip_M_30_k_-1": 94.2,
+    "strip_M_30_k_1": 94.2
+   },
+   "link": {
+    "link_M_0_n_o_-1": 104.4,
+    "link_M_0_n_o_1": 104.4,
+    "link_M_10_n_o_-1": 103.2,
+    "link_M_10_n_o_1": 103.2,
+    "link_M_30_n_o_-1": 103.2,
+    "link_M_30_n_o_1": 103.2,
+    "link_M_0_k_o_-1": 104.4,
+    "link_M_0_k_o_1": 104.4,
+    "link_M_30_k_o_-1": 103.2,
+    "link_M_30_k_o_1": 103.2
+   },
+   "pad (front)": {
+    "padF_M_0_n_o_-1": 22.6,
+    "padF_M_0_n_o_1": 22.6,
+    "padF_M_10_n_o_-1": 22.6,
+    "padF_M_10_n_o_1": 22.6,
+    "padF_M_30_n_o_-1": 22.6,
+    "padF_M_30_n_o_1": 22.6,
+    "padF_M_0_k_o_-1": 22.6,
+    "padF_M_0_k_o_1": 22.6,
+    "padF_M_30_k_o_-1": 22.6,
+    "padF_M_30_k_o_1": 22.6
+   },
+   "pad (rear)": {
+    "padR_M_0_n_o_-1": 5.7,
+    "padR_M_0_n_o_1": 5.7,
+    "padR_M_10_n_o_-1": 5.7,
+    "padR_M_10_n_o_1": 5.7,
+    "padR_M_30_n_o_-1": 5.7,
+    "padR_M_30_n_o_1": 5.7,
+    "padR_M_0_k_o_-1": 5.7,
+    "padR_M_0_k_o_1": 5.7,
+    "padR_M_30_k_o_-1": 5.7,
+    "padR_M_30_k_o_1": 5.7
+   },
+   "end shoe": {
+    "shoe_M_0_n_o_-1_front": 36.1,
+    "shoe_M_0_n_o_-1_rear": 31.9,
+    "shoe_M_0_n_o_1_front": 36.1,
+    "shoe_M_0_n_o_1_rear": 31.9,
+    "shoe_M_10_n_o_-1_front": 36.1,
+    "shoe_M_10_n_o_-1_rear": 31.9,
+    "shoe_M_10_n_o_1_front": 36.1,
+    "shoe_M_10_n_o_1_rear": 31.9,
+    "shoe_M_30_n_o_-1_front": 36.1,
+    "shoe_M_30_n_o_-1_rear": 31.9,
+    "shoe_M_30_n_o_1_front": 36.1,
+    "shoe_M_30_n_o_1_rear": 31.9,
+    "shoe_M_0_k_o_-1_front": 36.1,
+    "shoe_M_0_k_o_-1_rear": 31.9,
+    "shoe_M_0_k_o_1_front": 36.1,
+    "shoe_M_0_k_o_1_rear": 31.9,
+    "shoe_M_30_k_o_-1_front": 36.1,
+    "shoe_M_30_k_o_-1_rear": 31.9,
+    "shoe_M_30_k_o_1_front": 36.1,
+    "shoe_M_30_k_o_1_rear": 31.9
+   },
+   "backing bar": {
+    "bar_M_0_n_o_-1_front": 10.6,
+    "bar_M_0_n_o_-1_rear": 8.7,
+    "bar_M_0_n_o_1_front": 10.6,
+    "bar_M_0_n_o_1_rear": 8.7,
+    "bar_M_10_n_o_-1_front": 10.6,
+    "bar_M_10_n_o_-1_rear": 8.7,
+    "bar_M_10_n_o_1_front": 10.6,
+    "bar_M_10_n_o_1_rear": 8.7,
+    "bar_M_30_n_o_-1_front": 10.6,
+    "bar_M_30_n_o_-1_rear": 8.7,
+    "bar_M_30_n_o_1_front": 10.6,
+    "bar_M_30_n_o_1_rear": 8.7,
+    "bar_M_0_k_o_-1_front": 10.6,
+    "bar_M_0_k_o_-1_rear": 8.7,
+    "bar_M_0_k_o_1_front": 10.6,
+    "bar_M_0_k_o_1_rear": 8.7,
+    "bar_M_30_k_o_-1_front": 10.6,
+    "bar_M_30_k_o_-1_rear": 8.7,
+    "bar_M_30_k_o_1_front": 10.6,
+    "bar_M_30_k_o_1_rear": 8.7
+   },
+   "tilt strip 10\u00b0 (seat out)": {
+    "stripB_M_10_n_o_-1": 62.0,
+    "stripB_M_10_n_o_1": 62.0
+   },
+   "tilt strip 30\u00b0 (seat out)": {
+    "stripB_M_30_n_o_-1": 91.0,
+    "stripB_M_30_n_o_1": 91.1,
+    "stripB_M_30_k_o_-1": 91.0,
+    "stripB_M_30_k_o_1": 91.1
+   },
+   "back wedge 0\u00b0": {
+    "bwedge_M_0_k": 18.7,
+    "bwedge_M_0_k_o": 15.7
+   },
+   "back wedge 10\u00b0": {
+    "bwedge_M_10_k": 22.6
+   },
+   "back wedge 30\u00b0": {
+    "bwedge_M_30_k": 31.3,
+    "bwedge_M_30_k_o": 26.7
+   }
+  }
+ },
+ "facts": {
+  "S": {
+   "title": "Small: Mercedes CLA45 (Costway)",
+   "cid": "costway_mercedes_amg_cla45_12v",
+   "sh": 134.6,
+   "z0": 190.5,
+   "D": 203,
+   "W": 401,
+   "ol": 284,
+   "rim": 376,
+   "wall_in": 0.0,
+   "wall_out": 0.0,
+   "a": {
+    "extra": 0.0,
+    "pads": [
+     19.3,
+     22.9,
+     55.1,
+     55.3
+    ],
+    "m6_len": 105
+   },
+   "c10": {
+    "extra": 0.0,
+    "fits": false,
+    "overhang": 44.4,
+    "front_margin": -44.4
+   },
+   "c30": {
+    "extra": 0.0,
+    "fits": false,
+    "overhang": 100.8,
+    "front_margin": -100.8
+   }
+  },
+  "M": {
+   "title": "Medium: Power Wheels Jeep Wrangler",
+   "cid": "pw_jeep_wrangler_12v",
+   "sh": 127.0,
+   "z0": 130.2,
+   "D": 356,
+   "W": 564,
+   "ol": 307,
+   "rim": 279,
+   "wall_in": 0.0,
+   "wall_out": 0.0,
+   "a": {
+    "extra": 0.0,
+    "pads": [
+     2.0,
+     5.5,
+     2.6,
+     2.7
+    ],
+    "m6_len": 50
+   },
+   "c10": {
+    "extra": 0.0,
+    "fits": true,
+    "overhang": -117.7,
+    "front_margin": 117.7
+   },
+   "c30": {
+    "extra": 0.0,
+    "fits": true,
+    "overhang": -77.0,
+    "front_margin": 77.0
+   },
+   "b": {
+    "extra": 0.0,
+    "tube_len": 550,
+    "zc": 199.0,
+    "yf": 198.0,
+    "yr": 20.0,
+    "alu_kg": 0.85
+   },
+   "b10": {
+    "extra": 0.0,
+    "tube_len": 550,
+    "zc": 199.0,
+    "yf": 198.0,
+    "yr": 20.0,
+    "alu_kg": 0.85,
+    "fits": true
+   },
+   "b30": {
+    "extra": 0.0,
+    "tube_len": 550,
+    "zc": 199.0,
+    "yf": 198.0,
+    "yr": 20.0,
+    "alu_kg": 0.85,
+    "fits": true
+   },
+   "kA0": {
+    "extra": 3.0,
+    "pads": [
+     2.0,
+     5.5,
+     2.6,
+     2.7
+    ],
+    "m6_len": 50,
+    "rim_s": 149,
+    "key": [
+     78,
+     138
+    ],
+    "tongue": true
+   },
+   "kA10": {
+    "extra": 3.0,
+    "fits": true,
+    "overhang": -114.7,
+    "front_margin": 114.7,
+    "rim_s": 151,
+    "key": [
+     78,
+     138
+    ],
+    "tongue": true
+   },
+   "kA30": {
+    "extra": 3.0,
+    "fits": true,
+    "overhang": -74.0,
+    "front_margin": 74.0,
+    "rim_s": 181,
+    "key": [
+     78,
+     138
+    ],
+    "tongue": true
+   },
+   "kB0": {
+    "extra": 0.0,
+    "tube_len": 550,
+    "zc": 199.0,
+    "yf": 198.0,
+    "yr": 20.0,
+    "alu_kg": 0.85,
+    "rim_s": 80,
+    "key": [
+     23,
+     83
+    ],
+    "tongue": false
+   },
+   "kB30": {
+    "extra": 0.0,
+    "tube_len": 550,
+    "zc": 199.0,
+    "yf": 198.0,
+    "yr": 20.0,
+    "alu_kg": 0.85,
+    "fits": true,
+    "rim_s": 98,
+    "key": [
+     41,
+     101
+    ],
+    "tongue": false
+   }
+  }
+ }
+}

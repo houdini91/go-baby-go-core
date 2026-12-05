@@ -1,0 +1,268 @@
+{
+ "flush": {
+  "rows": [
+   {
+    "name": "chair M6: ISO 7380 (3.3) + O20 washer (1.6) in the chair counterbore, 1 mm deeper (5.0)",
+    "proud_mm": -0.1,
+    "ok": true
+   },
+   {
+    "name": "runner spool station: ISO 7380 M6 + O20 washer in a 5.2 spot-face (0 deg) / well (tilt)",
+    "proud_mm": -0.3,
+    "ok": true
+   },
+   {
+    "name": "front lock: M5 DIN 7991 in the captive slider countersink (5c)",
+    "proud_mm": 0.0,
+    "ok": true
+   },
+   {
+    "name": "stack + tack screws: heads inside the key (12.5 counterbores, under the rail)",
+    "proud_mm": -6.0,
+    "ok": true
+   },
+   {
+    "name": "foot: 4.5 countersunk self-tappers in a 0.5 spot-face",
+    "proud_mm": -0.5,
+    "ok": true
+   },
+   {
+    "name": "CONTROL page 10: chair M6 + O20 washer in the 4.0 counterbore",
+    "proud_mm": 0.9,
+    "ok": false
+   }
+  ],
+  "verdict": "PASS"
+ },
+ "gaps": {
+  "rows": [
+   {
+    "where": "chin to seat front (chin, o ~58, o 66)",
+    "mm": 0.5,
+    "ok": true
+   },
+   {
+    "where": "chin to seat front (chin at 30 deg flush, o 61)",
+    "mm": 3.1,
+    "ok": true
+   },
+   {
+    "where": "runner underside to the seat top (boss proud, by design)",
+    "mm": 2.5,
+    "ok": true
+   },
+   {
+    "where": "foot lobes to the chair back (thin key, flush): key thickness at its top",
+    "mm": 12.0,
+    "ok": true
+   },
+   {
+    "where": "foot back to the seat back after fitting (chair slid back by the residual)",
+    "mm": 0.0,
+    "ok": true
+   },
+   {
+    "where": "key tongue in the rail (clearance per side)",
+    "mm": 0.3,
+    "ok": true
+   },
+   {
+    "where": "chin zip / tail zip / foot zip slots (width)",
+    "mm": 4.5,
+    "ok": true
+   },
+   {
+    "where": "lock slot (width)",
+    "mm": 5.0,
+    "ok": true
+   }
+  ],
+  "control": {
+   "where": "CONTROL: page-10 thin key (4 mm) lobe gap",
+   "mm": 9.0,
+   "red": true
+  },
+  "verdict": "PASS"
+ },
+ "clash": {
+  "cases": [
+   {
+    "car": "M",
+    "theta": 0,
+    "fwd": 0.0,
+    "tag": "on the seat (o<0)",
+    "o": -119.7,
+    "stack": 0,
+    "hits": [
+     [
+      "key",
+      "chair_base_hl8",
+      3.7
+     ]
+    ]
+   },
+   {
+    "car": "M",
+    "theta": 30,
+    "fwd": 0.0,
+    "tag": "on the seat (o<0)",
+    "o": -91.3,
+    "stack": null,
+    "hits": []
+   },
+   {
+    "car": "S",
+    "theta": 0,
+    "fwd": 33.0,
+    "tag": "o 66",
+    "o": 65.7,
+    "stack": 33,
+    "hits": [
+     [
+      "runnerR",
+      "seat",
+      24.6
+     ],
+     [
+      "key",
+      "chair_base_hl8",
+      3.7
+     ]
+    ]
+   },
+   {
+    "car": "S",
+    "theta": 30,
+    "fwd": 5.0,
+    "tag": "o 65",
+    "o": 65.2,
+    "stack": 0,
+    "hits": [
+     [
+      "key",
+      "chair_base_hl8",
+      3.8
+     ]
+    ]
+   },
+   {
+    "car": "M",
+    "theta": 0,
+    "fwd": 66.0,
+    "tag": "deepest stack",
+    "o": -53.7,
+    "stack": 66,
+    "hits": [
+     [
+      "key",
+      "chair_base_hl8",
+      3.7
+     ]
+    ]
+   }
+  ],
+  "control": {
+   "name": "runner raised 2 mm into the chair base",
+   "mm3": 6927.3,
+   "red": true
+  },
+  "verdict": "FAIL"
+ },
+ "trap": {
+  "lock slot (chair off the car)": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 32.0,
+   "result": {
+    "check": "probe trap",
+    "concept": "lock slot 5.0",
+    "verdict": "FAIL",
+    "rows": [
+     {
+      "rule": "TRAP-KITOFF",
+      "value": 12.0,
+      "limit": "< 10.0 mm",
+      "verdict": "FAIL",
+      "note": "1 regions; deepest at [-10.0, 100.5, 55.0]..[12.0, 112.5, 122.5]"
+     }
+    ],
+    "controls": [
+     {
+      "name": "7.5 x 40 slot cut at 38,86,95",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "deepest 13.5 mm"
+     }
+    ],
+    "info": {}
+   },
+   "tail": [
+    "| rule | measured | limit | verdict | note |",
+    "|---|---|---|---|---|",
+    "| TRAP-KITOFF | 12.0 | < 10.0 mm | FAIL | 1 regions; deepest at [-10.0, 100.5, 55.0]..[12.0, 112.5, 122.5] |",
+    "| control: 7.5 x 40 slot cut at 38,86,95 | FAIL | must be FAIL | OK, the instrument sees | deepest 13.5 mm |",
+    "VERDICT FAIL",
+    "RESULT {\"check\": \"probe trap\", \"concept\": \"lock slot 5.0\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 12.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [-10.0, 100.5, 55.0]..[12.0, 112.5, 122.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 38,86,95\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 13.5 mm\"}], \"info\": {}}"
+   ]
+  },
+  "rail (chair off the car)": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 44.6,
+   "result": {
+    "check": "probe trap",
+    "concept": "dovetail rail",
+    "verdict": "FAIL",
+    "rows": [
+     {
+      "rule": "TRAP-KITOFF",
+      "value": 13.2,
+      "limit": "< 10.0 mm",
+      "verdict": "FAIL",
+      "note": "4 regions; deepest at [-12.0, 105.4, 4.0]..[-10.2, 118.6, 139.6]"
+     }
+    ],
+    "controls": [
+     {
+      "name": "7.5 x 40 slot cut at 40,128,70",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "deepest 15.6 mm"
+     }
+    ],
+    "info": {}
+   },
+   "tail": [
+    "| rule | measured | limit | verdict | note |",
+    "|---|---|---|---|---|",
+    "| TRAP-KITOFF | 13.2 | < 10.0 mm | FAIL | 4 regions; deepest at [-12.0, 105.4, 4.0]..[-10.2, 118.6, 139.6] |",
+    "| control: 7.5 x 40 slot cut at 40,128,70 | FAIL | must be FAIL | OK, the instrument sees | deepest 15.6 mm |",
+    "VERDICT FAIL",
+    "RESULT {\"check\": \"probe trap\", \"concept\": \"dovetail rail\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 13.2, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"4 regions; deepest at [-12.0, 105.4, 4.0]..[-10.2, 118.6, 139.6]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 40,128,70\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 15.6 mm\"}], \"info\": {}}"
+   ]
+  },
+  "key front (kit left in the car)": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 52.2,
+   "result": null,
+   "tail": []
+  },
+  "runner nut slot + nut (chair off)": {
+   "rc": 2,
+   "verdict": "UNDETERMINED",
+   "s": 0.8,
+   "result": null,
+   "tail": []
+  },
+  "runner nut slot, nut missing (info)": {
+   "rc": 2,
+   "verdict": "UNDETERMINED",
+   "s": 0.6,
+   "result": null,
+   "tail": []
+  }
+ }
+}

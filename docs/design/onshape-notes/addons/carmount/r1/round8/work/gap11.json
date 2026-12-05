@@ -1,0 +1,125 @@
+[
+ {
+  "case": "flush, 0\u00b0",
+  "theta": 0,
+  "fwd": 0.0,
+  "cut": false,
+  "gap_top": 26.0,
+  "stack": 0,
+  "key_add": 0.0,
+  "seq": [],
+  "residual": 0.0,
+  "covered": true,
+  "o": -119.7,
+  "screws": 4
+ },
+ {
+  "case": "30 mm forward, 0\u00b0",
+  "theta": 0,
+  "fwd": 30.0,
+  "cut": false,
+  "gap_top": 56.0,
+  "stack": 22,
+  "key_add": 5.5,
+  "seq": [
+   22
+  ],
+  "residual": 2.5,
+  "covered": true,
+  "o": -92.2,
+  "screws": 4
+ },
+ {
+  "case": "60 mm forward, 0\u00b0",
+  "theta": 0,
+  "fwd": 60.0,
+  "cut": false,
+  "gap_top": 86.0,
+  "stack": 55,
+  "key_add": 0.0,
+  "seq": [
+   11,
+   44
+  ],
+  "residual": 5.0,
+  "covered": true,
+  "o": -64.7,
+  "screws": 6
+ },
+ {
+  "case": "flush, 10\u00b0",
+  "theta": 10,
+  "fwd": 0.0,
+  "cut": false,
+  "gap_top": 25.7,
+  "stack": null,
+  "key_add": null,
+  "seq": [],
+  "residual": null,
+  "covered": false,
+  "o": -103.3,
+  "screws": 4
+ },
+ {
+  "case": "flush, 30\u00b0",
+  "theta": 30,
+  "fwd": 0.0,
+  "cut": false,
+  "gap_top": 21.9,
+  "stack": null,
+  "key_add": null,
+  "seq": [],
+  "residual": null,
+  "covered": false,
+  "o": -91.3,
+  "screws": 4
+ },
+ {
+  "case": "30 mm forward, 10\u00b0",
+  "theta": 10,
+  "fwd": 30.0,
+  "cut": false,
+  "gap_top": 55.7,
+  "stack": 22,
+  "key_add": 5.5,
+  "seq": [
+   22
+  ],
+  "residual": 2.2,
+  "covered": true,
+  "o": -75.5,
+  "screws": 4
+ },
+ {
+  "case": "30 mm forward, 30\u00b0",
+  "theta": 30,
+  "fwd": 30.0,
+  "cut": false,
+  "gap_top": 51.9,
+  "stack": 22,
+  "key_add": 0.0,
+  "seq": [
+   22
+  ],
+  "residual": 3.9,
+  "covered": true,
+  "o": -65.2,
+  "screws": 4
+ },
+ {
+  "case": "cut-down seat base, 0\u00b0",
+  "theta": 0,
+  "fwd": 11.0,
+  "cut": true,
+  "gap_top": 37.0,
+  "stack": 11,
+  "key_add": 0.0,
+  "seq": [
+   11
+  ],
+  "residual": 0.0,
+  "covered": true,
+  "o": -108.7,
+  "screws": 4
+ }
+]

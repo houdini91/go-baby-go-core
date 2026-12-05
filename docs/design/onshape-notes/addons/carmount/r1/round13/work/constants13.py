@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""writes round8/HANDOFF/constants.json for the round-13 design (values from d13.L + proofs13.json). Every value carries its source."""
+import json
+from d13 import *
+from place12 import depth
+PJ = json.load(open(os.path.join(HERE, '..', 'proofs13.json')))
+OUT = os.path.join(R1, 'round8', 'HANDOFF', 'constants.json')
+
+
+def c(v, why, src='round13/work/d13.py L', kind='concept'):
+    return dict(value=v, why=why, source=src, kind=kind)
+
+
+def boss_heights():
+    out = {}
+    for key in ('S', 'M', 'L'):
+        for th in (0, 15, 30):
+            f0, M, info = fwd0_for(key, th)
+            C = B.ctx(key); fs = C['f']; rows = []
+            for i, (X, Y, Z) in enumerate(info['spools']):
+                if Y > info['D_seat'] - 32 or Y < 8: rows.append(None); continue
+                dy = 34 - Y if Y < 34 else 0.0
+                xs = np.linspace(X - 30, X + 30, 9)[:, None]; ys = np.linspace(Y + dy - 30, Y + dy + 30, 9)[None, :]
+                zin = float((fs(xs, ys) - K['skin']).min()); pz1 = zin - 0.3
+                rows.append(round(Z - pz1, 1))
+            out[f'{key}{th}'] = rows
+    return out
+
+
+S = PJ.get('strength', {}); BK = PJ.get('back', {})
+C_ = {
+    'TILTS': c([0, 15, 30], 'owner D-cm-045 #13'),
+    'POSITIONS': c([0, 25], 'owner; drop at +50; push back until it stops (D-cm-050 #12)'),
+    'POS_DROP': c(50, 'drop position'),
+    'RUN_X': c(XR, 'round 13: runner, rail, lock bolts and spools at x +-41.5 (was 45): the 24.8 channel keeps 4.47 mm to the chair side M5 bores (y 36.7 / -75.8, inner end x 58.05 measured) and 4.86 to the pommel rod bores (x 22)'),
+    'RAIL_PROFILE': c(dict(root=12, top=24, h=6, flank_deg=45, straight_top=0, clearance=0.4, leadin=4, tail_taper=3, taper_scale=[0.62, 0.6]),
+                      'lead pick 1 (D-cm-053): 45 deg all the way to a 24 top. Lips 2.20x (teeth only), rear tooth 3.21x, rail coupon prints clean'),
+    'RAIL_HEADS_Y': c(L['heads'], 'head B 31..84 (round 12)'),
+    'TEETH_CHAIR_Y': c(L['teeth'], 'unchanged; held >= 1 at 0/+25, >= 2 clear at +50 (proofs12 layout PASS)'),
+    'CLICK': c(dict(dimples_y=list(L['dimples']), dimple_r=1.5, dimple_depth=L['dimple_d'], dimple_on='45 deg flank at z 3, along the flank normal', bump_h=L['click_bump'], bump_r=1.5, interference=round(L['click_bump'] - L['rail_c'], 2)),
+               'round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Click force: printed 50 mm coupon'),
+    'TOOTH_LEADIN': c(L['tooth_leadin'], '1.5 x 45 deg at each tooth end'),
+    'CHANNEL': c(dict(half_w=SLOT_HW, h=L['channel_h'], y=list(L['channel_y'])), 'chair channel 24.8 x 6.4, from y -51 (front closed: the rail never reaches ahead of chair y -47)'),
+    'CHAIR_HOLES_TODAY_Y': c([-33.4, 54.5], 'MESH-measured on stl_l62 base: centres y -33.34..-33.39 and 54.49..54.54, Ø6.24-6.26 (proofs run 2026-12-05)', 'chair0_base section z 3 / 10', 'measured'),
+    'CHAIR_FILL': c(dict(holes_x45=dict(y=[-33.43, 54.45], d=23.0, z=[0.3, 21.0]), x_axis_bore=dict(y=-17.77, box_y=8.0, z=[6.9, 15.9], x='full width')),
+                    "round 13: today's 4 holes at x +-45 filled (new lock holes at x +-41.5); the x-axis bore FILLED (lead decision (a'), provisional: purpose unknown, not the pommel - pommel rods run along y at x +-12/+-22 and end y -33)"),
+    'LOCK': c(dict(chair_y=list(L['lock_chair']), runner_y=list(L['lock_runner']), cb_d=L['cb_d'], cb_depth=L['cb_depth'], washers=2, washer=f"M6 DIN 9021 6.4 x {L['washer_d']} x 1.6 (one washer type everywhere)",
+                   bolt='M6 x 30 ISO 7380 (4 mm key)', bolt_l=30, tip_z=round(UNDER_HEAD - 30, 1), nut_top_z=L['zt_n'], nut_z=[round(L['zt_n'] - 1.6, 1), round(L['zb_n'], 1)],
+                   nut_slot_y=L['nut_slot_y'], washer_slot_y=L['washer_slot_y'], pocket='inner face', bore=6.6, bore_below_nut=3),
+              'D-cm-050 #1/#8. Bolt 30: tip ends 0.6 below the nut inside the 3 mm bore (full thread, nothing sticks out); x25 would engage 0.8 mm only. Nut top -6 at ALL tilts (the mech "8 deeper" was an alternative, not needed: 2.09x at the open rail). Ø18 washers: runner ligament -8.4 pocket to spool well 4.6 (Ø20 gave 3.6)'),
+    'PARK': c(dict(lift=L['park_lift'], detent_z=[L['detent'][0], L['detent'][1]], detent_d=L['detent'][2], hold_N_target=5, release_N_target='< 30 (thumb)', parked_tip_z=round(UNDER_HEAD - 30 + L['park_lift'], 1)),
+              'D-cm-050 #2. Forces are TARGETS (safety expert), unproven: coupon (5 N hold, thumb release, 200 cycles)'),
+    'FLARE': c(dict(d=L['flare_d'], depth=L['flare_h']), 'D-cm-050 #14'),
+    'ACCESS_Y': c(list(L['access']), 'round 13: one Ø13 per side at y 16 (front tack + pilot); the -58.4 Ø13 is removed (rear tack goes down the rear spool bore with the chair off)'),
+    'ACCESS_D': c(13, 'D-cm-046 #4'),
+    'TACK': c(dict(screw='4.5 x 45 pan head (tacks AND foot screws: one type)', d=4.5, L=45, head_d=9, head_h=3, front='spool bore y 16, head on the spot-face / well floor, chair ON (through its Ø13)',
+                   rear='spool bore y 96, head on the well floor, chair OFF (lifted at DROP; the front tacks hold the runner)', embed_min=8,
+                   engagement=[(r['car'], r['theta'], r['tack'][:5], r['engagement_below_seat_top']) for r in PJ.get('tacks', {}).get('rows', [])]),
+              'lead pick 5 (D-cm-053). Every allowed car/tilt bites >= 8 (fit table); S 30 fails but is not allowed'),
+    'SPOOL_STATION': c(dict(y=list(K['spool_y']), spot_d=21, spot_depth=5.2, grip=9.8, well_cap=12, socket='pill socket 26 x 10 x 3.5 (+0.2) in the runner bottom, aligned to the bottom face (car-horizontal)',
+                            axis='chair-vertical in the runner; the spool bore + hidden nut pocket follow it (spool13_sdf)'),
+                       'round 13: pill socket restored (forward hard-stop share into the spool key). Nut offset in the plate 0 / 5.4 / 13-14.5 mm at 0 / 15 / 30 (spool13 mesh)'),
+    'SPOOL_BOSS_H': c(boss_heights(), 'boss height above the plate per car+tilt, stations [L front, L rear, R front, R rear] (None = station over air / at the curl). From the ESTIMATE seat shells', 'build11.spool_mesh method', 'ESTIMATE'),
+    'WINDOWS': c(dict(tack_well='none (round 13)', band_z=-20, flange=10, spool_keep=15, nose_keep_from_cut=12, tail_y=81, post_y=[-39.4, -27.4], chin_keep='ye-25 .. ye+15 (small-car runners)', r=6, min_h=12, min_area=150),
+                 'D-cm-050 #7 + round-12 fixes: nose keep measured from the real slanted nose cut; 12 mm post under -33.4 (Jeep band); chin keep (windowed chin 1.61x). min_h 12 (trap band ends at 12)'),
+    'LABELS': c(dict(depth=0.6, engraved=True, runner='angle + side (+x = child LEFT) + FRONT arrow on the outer face', marks=dict(zip(['0', '25', 'DROP'], [110, 85, 60])), mark_line=[1.2, -12, -4, 2.2]),
+                'D-cm-050 #12/#13: ENGRAVED 0.6 (no print problem on the side-printed runner); position lines 2.2 deep (the tail is round)'),
+    'BACK': c(dict(tslot=[20, 30, 3, 7], key_c=0.4, key_front_gap=L['key_front_gap'], key_t_top=12, tongue={str(k): v for k, v in L['tongue'].items()}, taper=L['taper'], tongue_w=list(L['tongue_w']),
+                   groove_c=0.4, groove_w=list(L['groove_w']), layers=[11, 25, 44], layer25_t={str(t): round(25 * math.cos(math.radians(t)), 2) for t in (0, 15, 30)},
+                   tongue_note='tongue runs w -45..3 (to the print base); key base trimmed flat, square to its print axis', tslot_roof_deg=55,
+                   stack_screw=dict(w=L['stack_screw_w'], head_pocket=[11.2, 3.8], screw='M6 ISO 7380', foot_nut_u=[2.5, 7.7], blind_to=13, lengths=BK.get('stack_screw')),
+                   m5_back_lock=BK.get('back_lock_removal', {}).get('decision')),
+              'D-cm-050 #9-#13. The 25 layer is 25 cos(tilt) thick (cadprep #1): the key moves 25 cos(tilt) toward the stack'),
+    'FIT_TABLE': c(PJ.get('fit_table', {}).get('allowed_tilts'), 'lead pick 6: a tilt is allowed in a car only if both positions clear the body and the seat (ESTIMATE shells). S 15/30 and L 15/30: the reclined back enters the rear wall at position 0', 'proofs13 carbody', 'ESTIMATE'),
+    'PRINT': c(dict(car_ready_base='underside on the bed (as today: its holes along y have +z teardrops)', runner='inner face on the bed', key='bottom end on the bed (flat base, square to the T axis)', layers_foot='rear face on the bed', spool='plate down'), 'round 13 printcheck'),
+    'PINCH_RULE': c("ignore designed-contact faces only where the gap is < 5.5 or enclosed; channel interior under the rail and the bolt-filled lock holes are enclosed (proofs13 KEEP_RULE)", 'lead pick 7'),
+    'EDGES': c('CAD-only: kit_sharp.py on the Onshape export (validated lane 30); on SDF concept meshes its --rmin 3 control is not red (round 12)', 'lead pick 11'),
+    'CUSHION_T': c(25, 'lead pick 12: assumed (no value in the chair files). Parked bolt head stands 19.9 above the pan: 5.1 of foam left over it = a visible lump (the tell)', 'assumed', 'ESTIMATE'),
+    'CARS': c(dict(keys=['S', 'M', 'L'], o={k: [fwd0_for(k, t)[2]['o'] for t in (0, 15, 30)] for k in ('S', 'M', 'L')}, seat_d=[203.2, 355.6, 355.6], boss_proud=2.5),
+              'ESTIMATE shells (place12)', 'place12', 'ESTIMATE'),
+    'X_AXIS_BORE': c(dict(y=-17.77, z=[7.33, 14.8], d=6.16, status='FILLED in the car-ready base (provisional, owner to confirm)', fallback_c=PJ.get('fallback_c')),
+                     "lead decision (a'). If the owner says it is in use, (c) one bolt per side does NOT work (0.93 roof + 1.05-1.48x); the bore must be re-routed", 'BR + mesh', 'measured'),
+    'CHECKS': c(dict(ligament=4, trap=[5.5, 12, 10], bridge=11, back_gap=2, hold=[1, 2], tack_embed=8, margin=2, hot_petg=dict(bend=13.33, shear=6, bear=8.33)), 'rules'),
+}
+doc = dict(concept='Runner + Spine, round 13 (D-cm-050 + D-cm-053): runner at x +-41.5 with a 12/24/6 45 deg rail (click), drop-and-slide, push back to the stack stop, 0/+25, 2 M6 per side with snug washer pockets and captive (parked) bolts, windows, T key + tilt-coded tongue, layers 11/25/44',
+           decision='D-cm-050 (owner), D-cm-053 (round-13 lead decisions + results)', proofs='carmount/r1/round13/NOTE.md + proofs13.json',
+           export_proved_on='concept meshes round13/work (kit8 SDF runners + manifold) + chair stl_l62 + ESTIMATE car shells',
+           frame='chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-41.5 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis',
+           units='mm, N, deg', gate5=os.environ.get('GATE5', 'OPEN'), constants=C_)
+json.dump(doc, open(OUT, 'w'), indent=1, default=float)
+print('wrote', OUT, len(C_))

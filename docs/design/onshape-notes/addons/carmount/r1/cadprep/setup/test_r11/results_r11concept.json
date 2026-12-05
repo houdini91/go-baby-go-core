@@ -1,0 +1,435 @@
+{
+ "tag": "r11concept",
+ "wall_s": "1672",
+ "counts": {
+  "PASS": 5,
+  "FAIL": 47,
+  "UNDETERMINED": 0
+ },
+ "rows": [
+  {
+   "check": "ahead",
+   "verdict": "PASS",
+   "measure": "T0 pos +0: chair front - runner front (car forward): 3.6 (>= 0 (nothing ahead)); T0 pos +25: chair front - runner front (car forward): 28.6 (>= 0 (nothing ahead)); T15 pos +0: chair front - runner front (car forward): 2.0 (>= 0 (nothing ahead)) (+3 more)",
+   "control": "T0: chair 25 mm BEHIND position 0: RED; T15: chair 25 mm BEHIND position 0: RED (+1)",
+   "seconds": 13,
+   "log": "logs/ahead.log"
+  },
+  {
+   "check": "backgap",
+   "verdict": "FAIL",
+   "measure": "car S T0: gap at +25 (step room 25.0): 3.0 (0..2.0); car S T15: gap at +25 (step room 25.0): 3.0 (0..2.0); car S T30: gap at +25 (step room 25.0): 3.0 (0..2.0) (+6 more)",
+   "control": "round-11 layer set [11.0, 22.0, 44.0]: RED",
+   "seconds": 13,
+   "log": "logs/backgap.log"
+  },
+  {
+   "check": "baseref",
+   "verdict": "PASS",
+   "measure": "export base vs chair_mesh capture, outside the mod zones: 0.845 (< 1.0 mm (tessellation: l62 vs chair_mesh differ by 0.85))",
+   "control": "export base moved 2 mm in x: RED",
+   "seconds": 15,
+   "log": "logs/baseref.log"
+  },
+  {
+   "check": "clash",
+   "verdict": "FAIL",
+   "measure": "T0: key vs base (rides with the chair): 453.6 (<= 1.0 mm3); T15: key vs base (rides with the chair): 479.5 (<= 1.0 mm3); T30: key vs base (rides with the chair): 551.2 (<= 1.0 mm3)",
+   "control": "T0: runner L raised 2 mm into the chair: RED",
+   "seconds": 63,
+   "log": "logs/clash.log"
+  },
+  {
+   "check": "drop",
+   "verdict": "PASS",
+   "measure": "T0: drop at +50 from 80 mm, slide back to 0: 0 (<= 1.0 mm3 at every step); T15: drop at +50 from 80 mm, slide back to 0: 0 (<= 1.0 mm3 at every step); T30: drop at +50 from 80 mm, slide back to 0: 0 (<= 1.0 mm3 at every step)",
+   "control": "T0: drop at +25 instead (teeth onto the rail heads): RED",
+   "seconds": 96,
+   "log": "logs/drop.log"
+  },
+  {
+   "check": "edges_T0",
+   "verdict": "FAIL",
+   "measure": "reachable below R1.45: 15267.1 mm (8866 flagged features, 54621.6 mm)",
+   "control": "--rmin 3 flags 85084.0 mm vs 54621.6: RED",
+   "seconds": 374,
+   "log": "logs/edges_T0.log"
+  },
+  {
+   "check": "edges_T15",
+   "verdict": "FAIL",
+   "measure": "reachable below R1.45: 16028.0 mm (7360 flagged features, 46495.7 mm)",
+   "control": "--rmin 3 flags 71374.3 mm vs 46495.7: RED",
+   "seconds": 276,
+   "log": "logs/edges_T15.log"
+  },
+  {
+   "check": "edges_T30",
+   "verdict": "FAIL",
+   "measure": "reachable below R1.45: 16066.1 mm (7298 flagged features, 49374.8 mm)",
+   "control": "--rmin 3 flags 75905.6 mm vs 49374.8: RED",
+   "seconds": 244,
+   "log": "logs/edges_T30.log"
+  },
+  {
+   "check": "ligaments",
+   "verdict": "FAIL",
+   "measure": "base, horizontal (runner band x 25..65, z 6.7..19.8): 3.06 (>= 4.0); base, vertical columns (internal skins between two voids): 0.93 (>= 4.0); runner T15, horizontal sections (hole to hole): 0.48 (>= 4.0) (+1 more)",
+   "control": "\u00d86.6 hole drilled 2 mm from the rear access hole (x 45.0, y 55.8): RED",
+   "seconds": 46,
+   "log": "logs/ligaments.log"
+  },
+  {
+   "check": "pinch_dock_T0",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 2768.2 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 667,
+   "log": "logs/pinch_dock_T0.log"
+  },
+  {
+   "check": "pinch_drop_T0_L",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 2606.5 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 972,
+   "log": "logs/pinch_drop_T0_L.log"
+  },
+  {
+   "check": "pinch_drop_T0_R",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 2632.4 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 971,
+   "log": "logs/pinch_drop_T0_R.log"
+  },
+  {
+   "check": "pinch_drop_T15_L",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 2598.0 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 802,
+   "log": "logs/pinch_drop_T15_L.log"
+  },
+  {
+   "check": "pinch_drop_T15_R",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 2649.6 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 616,
+   "log": "logs/pinch_drop_T15_R.log"
+  },
+  {
+   "check": "pinch_drop_T30_L",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 2592.5 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 581,
+   "log": "logs/pinch_drop_T30_L.log"
+  },
+  {
+   "check": "pinch_drop_T30_R",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 2619.4 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 519,
+   "log": "logs/pinch_drop_T30_R.log"
+  },
+  {
+   "check": "pinch_slide_T0_L",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 261.0 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 540,
+   "log": "logs/pinch_slide_T0_L.log"
+  },
+  {
+   "check": "pinch_slide_T0_R",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 255.8 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 519,
+   "log": "logs/pinch_slide_T0_R.log"
+  },
+  {
+   "check": "pinch_slide_T15_L",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 244.3 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 433,
+   "log": "logs/pinch_slide_T15_L.log"
+  },
+  {
+   "check": "pinch_slide_T15_R",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 258.2 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 427,
+   "log": "logs/pinch_slide_T15_R.log"
+  },
+  {
+   "check": "pinch_slide_T30_L",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 265.8 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 273,
+   "log": "logs/pinch_slide_T30_L.log"
+  },
+  {
+   "check": "pinch_slide_T30_R",
+   "verdict": "FAIL",
+   "measure": "PINCH-5: 252.2 (<= 0.0 mm2)",
+   "control": "overtravel 0.25 mm past the seat (closest point < 4 mm): RED",
+   "seconds": 307,
+   "log": "logs/pinch_slide_T30_R.log"
+  },
+  {
+   "check": "print_chair_base",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 3 (<= 0 patches); PRINT-OVH: 212.6 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 3,
+   "log": "logs/print_chair_base.log"
+  },
+  {
+   "check": "print_chair_base_ORIG_REF",
+   "verdict": "REF (FAIL)",
+   "measure": "PRINT-OVH: 240.1 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED [reference row, not counted]",
+   "seconds": 4,
+   "log": "logs/print_chair_base_ORIG_REF.log"
+  },
+  {
+   "check": "print_foot",
+   "verdict": "FAIL",
+   "measure": "PRINT-OVH: 81.5 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 34,
+   "log": "logs/print_foot.log"
+  },
+  {
+   "check": "print_key_T0",
+   "verdict": "FAIL",
+   "measure": "PRINT-OVH: 370.9 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 14,
+   "log": "logs/print_key_T0.log"
+  },
+  {
+   "check": "print_key_T15",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 3 (<= 0 patches); PRINT-OVH: 2490.5 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 17,
+   "log": "logs/print_key_T15.log"
+  },
+  {
+   "check": "print_key_T30",
+   "verdict": "FAIL",
+   "measure": "PRINT-OVH: 2527.9 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 17,
+   "log": "logs/print_key_T30.log"
+  },
+  {
+   "check": "print_layer_11",
+   "verdict": "FAIL",
+   "measure": "PRINT-OVH: 91.0 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 11,
+   "log": "logs/print_layer_11.log"
+  },
+  {
+   "check": "print_layer_22",
+   "verdict": "FAIL",
+   "measure": "PRINT-OVH: 121.3 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 13,
+   "log": "logs/print_layer_22.log"
+  },
+  {
+   "check": "print_layer_44",
+   "verdict": "FAIL",
+   "measure": "PRINT-OVH: 86.1 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 17,
+   "log": "logs/print_layer_44.log"
+  },
+  {
+   "check": "print_runner_T0_L",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 3 (<= 0 patches); PRINT-OVH: 2688.6 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 24,
+   "log": "logs/print_runner_T0_L.log"
+  },
+  {
+   "check": "print_runner_T0_R",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 3 (<= 0 patches); PRINT-OVH: 2688.6 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 25,
+   "log": "logs/print_runner_T0_R.log"
+  },
+  {
+   "check": "print_runner_T15_L",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 2 (<= 0 patches); PRINT-OVH: 3813.5 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 28,
+   "log": "logs/print_runner_T15_L.log"
+  },
+  {
+   "check": "print_runner_T15_R",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 2 (<= 0 patches); PRINT-OVH: 3813.5 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 33,
+   "log": "logs/print_runner_T15_R.log"
+  },
+  {
+   "check": "print_runner_T30_L",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 2 (<= 0 patches); PRINT-OVH: 4067.2 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 46,
+   "log": "logs/print_runner_T30_L.log"
+  },
+  {
+   "check": "print_runner_T30_R",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 2 (<= 0 patches); PRINT-OVH: 4067.2 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 45,
+   "log": "logs/print_runner_T30_R.log"
+  },
+  {
+   "check": "print_spool_0",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 2 (<= 0 patches); PRINT-OVH: 809.5 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 7,
+   "log": "logs/print_spool_0.log"
+  },
+  {
+   "check": "print_spool_1",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 2 (<= 0 patches); PRINT-OVH: 836.0 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 6,
+   "log": "logs/print_spool_1.log"
+  },
+  {
+   "check": "print_spool_2",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 2 (<= 0 patches); PRINT-OVH: 840.2 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 5,
+   "log": "logs/print_spool_2.log"
+  },
+  {
+   "check": "print_spool_3",
+   "verdict": "FAIL",
+   "measure": "PRINT-UNSUP: 2 (<= 0 patches); PRINT-OVH: 807.6 (<= 50.0 mm2)",
+   "control": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8): RED",
+   "seconds": 5,
+   "log": "logs/print_spool_3.log"
+  },
+  {
+   "check": "teeth",
+   "verdict": "FAIL",
+   "measure": "T0: rail heads clear of spool spot faces (+1.5): spots [(-64.62, -59.38), (4.12, 29.62), (83.88, 110.88), (113.12, 114.12)] (no overlap); T15: rail heads clear of spool spot faces (+1.5): spots [(-64.62, -59.38), (4.12, 29.62), (83.88, 110.88), (113.12, 114.38)] (no overlap); T30: rail heads clear of spool spot faces (+1.5): spots [(-64.62, -59.38), (4.12, 29.62), (83.88, 110.12), (113.12, 114.12)] (no overlap)",
+   "control": "T0: chair base shifted +12.5 mm (teeth between positions): RED; T0: one continuous rail (-46.88, 83.88): RED (+4)",
+   "seconds": 32,
+   "log": "logs/teeth.log"
+  },
+  {
+   "check": "trap_base_y16",
+   "verdict": "PASS",
+   "measure": "TRAP-KITOFF: 1.0 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 23.0,16.0,26: RED",
+   "seconds": 72,
+   "log": "logs/trap_base_y16.log"
+  },
+  {
+   "check": "trap_base_y44",
+   "verdict": "PASS",
+   "measure": "TRAP-KITOFF: 1.0 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 23.0,44.0,26: RED",
+   "seconds": 59,
+   "log": "logs/trap_base_y44.log"
+  },
+  {
+   "check": "trap_runT0_y-33",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 45.0 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-33.4,3: RED",
+   "seconds": 57,
+   "log": "logs/trap_runT0_y-33.log"
+  },
+  {
+   "check": "trap_runT0_y-58",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 37.5 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-58.4,3: RED",
+   "seconds": 64,
+   "log": "logs/trap_runT0_y-58.log"
+  },
+  {
+   "check": "trap_runT0_y-8",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 45.0 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-8.4,3: RED",
+   "seconds": 43,
+   "log": "logs/trap_runT0_y-8.log"
+  },
+  {
+   "check": "trap_runT15_y-33",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 32.0 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-33.4,3: RED",
+   "seconds": 60,
+   "log": "logs/trap_runT15_y-33.log"
+  },
+  {
+   "check": "trap_runT15_y-58",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 24.5 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-58.4,3: RED",
+   "seconds": 63,
+   "log": "logs/trap_runT15_y-58.log"
+  },
+  {
+   "check": "trap_runT15_y-8",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 35.5 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-8.4,3: RED",
+   "seconds": 65,
+   "log": "logs/trap_runT15_y-8.log"
+  },
+  {
+   "check": "trap_runT30_y-33",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 32.0 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-33.4,3: RED",
+   "seconds": 66,
+   "log": "logs/trap_runT30_y-33.log"
+  },
+  {
+   "check": "trap_runT30_y-58",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 24.5 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-58.4,3: RED",
+   "seconds": 68,
+   "log": "logs/trap_runT30_y-58.log"
+  },
+  {
+   "check": "trap_runT30_y-8",
+   "verdict": "FAIL",
+   "measure": "TRAP-KITOFF: 45.0 (< 10.0 mm)",
+   "control": "7.5 x 40 slot cut at 35.0,-8.4,3: RED",
+   "seconds": 58,
+   "log": "logs/trap_runT30_y-8.log"
+  }
+ ]
+}

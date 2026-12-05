@@ -1,0 +1,147 @@
+# Car mount r1: FeatureScript architecture (CAD prep, 2026-12-05)
+
+Draft FeatureScript for the car-mount kit. It is written as modules from day one (no monolith), feeds a **kit-only Part Studio**, and has an MCP stub for every module.
+
+Nothing here has run in Onshape yet. The code passed the local static check (`cmfs.py check`), and its negative controls are red. Shapes follow `round11/work/d11.py` plus the accepted D-cm-046..050 changes, aligned with round 12's in-progress `round12/work/d12.py` (read-only).
+
+## 1. Module DAG
+
+The arrows show imports (A ← B means B imports A). Each module imports only what sits to its left or above it:
+
+```
+cm_constants ← cm_geom ← cm_runner ─────────────┐
+                       ← cm_spool ──────────────┤
+                       ← cm_back ← cm_labels ───┤
+                       ← cm_chairmods ──────────┤
+              (cm_chairmods, cm_back) ← cm_checks┤
+                                                 └─► cm_features  (the only module with defineFeature)
+```
+
+Imports are written as `//@cm-import <module>` lines. `cmfs.py studio ids.json <dir>` turns them into `export import(path : "<eid>", version : "<mv>");` for the real Feature Studios. `cmfs.py check` proves the graph has no cycles.
+
+| module | bytes (≤ 40 KB for put_featurescript) | holds |
+|---|---|---|
+| `cm_constants.fs` | 26.1 KB (generated; most of it is "why" comments) | 142 constants + `RAIL_PROF` + 7 derived. **Do not edit**: re-run `gen_constants.py` |
+| `cm_geom.fs` | 24.5 KB | Structural numbers (EPS, OVR, BIG …). Frames: `zBot`, `carFwd/Up/Back`, `noseD`, `rearY/rearPt/slotAxis`, `tiltIx/carIx`. Smooth outlines: `cornerData` / `skRoundPoly` (lines + tangent arcs + bulge arcs; radii that don't fit throw), `clipHalf`, `polyPrism`, `polyLoft`, `xzPrism/xzLoft`. Tools: `tdPrism` (teardrop with cap), `halfSpace`, `boxW/cylW/coneW/sphereW` (opSphere). Guarded booleans: `cutAway` (the target must stay ONE solid), `unite`, `overlapVol` (no evCollision). `roundTry` (lowered radius = visible warning, total failure = error). `engraveText`. Reports: `partLine`, `warn/warnings`, `stage` |
+| `cm_runner.fs` | 15.1 KB | `runnerProfile`, `railHead`, `runnerBody`, `lockTools`, `spoolTools`, `tackTools`, `windowPolys`, `zipTools`, **`buildRunner(ctx, id, tilt, car, side)`** |
+| `cm_spool.fs` | 3.8 KB | **`buildSpool(ctx, id, bossH)`**, `spoolPlace(tilt, side, y, bossH)` |
+| `cm_back.fs` | 13.7 KB | `stackFrame(tilt)`, `stackSeq(depth)`, lanes, taper tongue/groove, **`buildKey` / `buildLayer` / `buildFoot`** |
+| `cm_chairmods.fs` | 9.4 KB | `findBase`, `probeHoles`, `lipPts` (tooth = slot minus the rail grown by the clearance), `teethTools`, `tSlotTool`, **`chairMods(ctx, id, base)`** |
+| `cm_labels.fs` | 4.9 KB | `runnerLabels` (0/25/DROP lines + text, angle + L/R, FRONT arrow), `spoolLabel`, `layerLabel`, `footLabel`, `keyLabel` |
+| `cm_checks.fs` | 10.8 KB | `staticChecks()` (about 40 rows, constants only), `checkText`, `clashText` (overlap volumes) |
+| `cm_features.fs` | 15.4 KB | Enums, `buildKit`, `buildBack`, `printLayout`, `railCoupon`, `reportAll`, and the two features |
+
+The whole set is about 124 KB, and every module is well under 40 KB. A push changes only the module that was edited, plus its dependents if Onshape needs the version cascade (see CHECKLIST step 4).
+
+## 2. Features (what the Part Studio references)
+
+**`GbG CM chair base (car-ready)`** (`gbgCmChairBase`).
+- Parameter: report static checks.
+- Finds the derived base, the one solid containing `CHAIR_FIND_PT`, and throws if it does not find exactly one.
+- Probes today's holes: it reports the measured centres against `CHAIR_HOLE_TODAY_Y`, and throws if a hole is missing.
+- Fills today's −33.4 hole and its counterbore, then cuts:
+  - per side, the channel minus the teeth, with lead-in lofts and click bumps;
+  - the detent Ø5.8 below z 7.4, the Ø6.6 bore and the snug Ø20.4 × 6.6 counterbore at `LOCK_CHAIR_Y`;
+  - the Ø13 access holes at `ACCESS_Y`;
+  - the back T-slot: lead-in at the bottom, 45° roof, no M5 slot.
+- Names the part `GBG-CH-BASE-CR`.
+
+**`GbG CM kit`** (`gbgCmKit`). Parameters:
+
+| parameter | values |
+|---|---|
+| View | REVIEW / PRINT / COUPONS |
+| Tilt | 0° / 15° / 30° |
+| Car profile | S small car (chin) / M Jeep / L Dune |
+| Side | L (+x) / R (−x) / both; the first side listed is the fitted one |
+| Chair position | 0 / +25 / DROP (+50) |
+| Explode the other side | yes / no |
+| Show | spools / back / car-seat block / labels |
+| Report | static checks / clash vs the chair base |
+
+How it reports:
+- Errors are caught at the top, then reported as a warning `Kit failed at <stage>: …` and stored in the variable `cmErr`.
+- Lowered radii and skipped windows go into `cmWarn`, which becomes the feature warning.
+- The report text (part lines and failed static checks) goes into `cmReport`.
+
+## 3. Parts, numbers, print orientation
+
+Part numbers are **proposed**. They need the owner's OK, as GBG-SP-* did. They live in `PN` in the constants.
+
+| part | name pattern | per | print orientation |
+|---|---|---|---|
+| Runner | `GBG-CM-RUN<00/15/30>[C]-<L/R>` (C = chin, small car) | tilt × side (× chin) | **On its side, inboard face on the bed.** Vertical holes are teardrops, peak +x. Rail flanks are 45°. Nut pockets open on the bed face. Windows go through x |
+| Spool | `GBG-CM-SPL-<car>` | car (boss height) | Plate down; the nut pocket opens on the bed |
+| Back key | `GBG-CM-KEY<tilt>` | tilt | **Standing on its flat (car-horizontal) bottom.** The T and slot axis then lean 5 + tilt ≤ 35°, so the T lips print as walls (TODO: flat-bottom cut, see §6) |
+| Layer 11/25/44 | `GBG-CM-LAY<t>-<tilt>` | size × tilt (the groove is tilt-coded) | On its rear face (sockets are recesses on the bed; the front tongue flares 22° from vertical) |
+| Foot | `GBG-CM-FOOT-<tilt>` | tilt | On its rear (seat-back) face, with a 1 mm bed chamfer |
+| Car-ready base | `GBG-CH-BASE-CR` | 1 | Pan down, as today (the channel roof is OPEN, see checks) |
+| Coupons | `GBG-CM-CPN-RAIL` / `-TOOTH` | 1 | Runner slice on its side; chair slice pan down |
+
+**Sides.** Side +1 is +x, which is the child's LEFT. Chair parts confirm this (`left_arm_rest` sits at +x), and so does the side-pad enum ("Left (+x)").
+- d12.py labels +x as "R". That is flagged for the design lead.
+
+## 4. Kit-only Part Studio (no 236-feature chair regen per push)
+
+A new branch made from chair Main V17 holds these tabs:
+1. **9 Feature Studios** `CM 1 constants` … `CM 9 features`. Each is pushed with `put_featurescript` (≤ 40 KB, DAG order).
+2. **Part Studio `CM kit`** with these features:
+   1. **Derived** (std importDerived, `AT_ORIGIN`) of the chair Part Studio at a **version** (Main V17), with **base part only**. A cached version means no chair regen.
+   2. `GbG CM chair base (car-ready)`. It finds the derived base by `CHAIR_FIND_PT`.
+   3. `GbG CM kit`, View = REVIEW (tilt 15, car M, both sides, position 0, explode on).
+   4. Optional extra `GbG CM kit` instances, suppressed by default: PRINT, COUPONS, 0° and 30°, car S. They're cheap and live only in the kit studio.
+3. **Review assembly `CM review`**, every instance fixed:
+   - the `CM kit` Part Studio (all parts);
+   - the other chair parts (arm rests, mid / top back, wings), inserted from the chair Part Studio at Main V17 (read-only, no regen).
+
+Rule from SKILL §7: never leave the review assembly broken. If a push breaks it, revert within 2 min.
+
+**Review layout** (owner rule, built by `buildKit`, so the assembly only inserts):
+- The **fitted side** (the first in Side) is at the chosen position. Runners, spools and the stack move with the car along +y by the position. The chair and the key stay put.
+- The **other side** is out of its channel at the drop position (y + `POS_DROP` = 50) and `EXPLODE_DZ` = 70 below. That puts it 70 mm out along the insertion path, so both the channel teeth and the rail gaps can be seen.
+- The **back**: key in the T-slot, layers + foot docked (stack depth `CAR_STACK` + 25 at +25).
+- The **car-seat block** (grey, translucent, reference only): its top is the runner underside minus `SEAT_GAP`, its depth is `CAR_SEAT_D`, and its back face is the foot's rear face.
+
+## 5. Constants pipeline
+
+- `gen_constants.py` reads `round8/HANDOFF/constants.json`, finds every FS constant by alias paths, and writes `cm_constants.fs` and `MISSING_CONSTANTS.md`.
+- Round-11 values that a closed decision superseded are replaced and reported (STALE: `ACCESS_Y` 16/44 → −58.4/16).
+- A missing REQUIRED key fails with exit 2 and nothing is written (tested).
+- `--strict` exits 1 while any constant is still PROVISIONAL (125 today).
+- After round 12 rewrites the JSON: re-run, `cmfs.py check`, `cmfs.py bundles`, then the `t_checks` stub. If round 12 uses new key names, add them to the alias list of that constant (one line each).
+
+## 6. Riskiest FS parts (expect the iterations here)
+
+1. **Runner outer round `roundTry(R6 → 4 → 1.5)` on the whole outboard loop**, after the nose clip at 15/30°.
+   - The 30° nose cut leaves a long slanted face, and the chin has short edges.
+   - If R6 fails, the fallback is visible but the look changes.
+   - Not built yet: the chin needs R_NOSE 10 (child legs).
+2. **`skRoundPoly` radius fit** on the clipped profiles (small-car chin at 0°: the chin is only ~28 long). A radius that does not fit throws with the vertex. Fix that by changing the radii in the constants, never by skipping.
+3. **The window clip + R6 + mouth rounds** (`windowPolys`, then `roundTry(R_MIN)` on the inner loops). Mouth edges are picked by point-in-polygon. Also, the tilt tack recess **must** sit under W1: the runner warns if not.
+4. **The key.**
+   - It mixes the stack frame and the sheared slot frame (trim half-space, T extruded along `slotAxis`).
+   - Its print orientation needs a flat bottom that isn't cut yet (TODO).
+   - The fillets on the trimmed front face are wrapped in try with a warning.
+5. **Foot soften**: concave edge selection (edges parallel to X and CONCAVE) and an R10 fillet across lobes, waist and spine.
+6. **Rail lead-in / tail lofts** (`xzLoft` of 8-point polygons), and the union with the outer-rounded runner top.
+7. **Chair T-slot tool**: an oblique extrude along `slotAxis`, a vertical lead-in loft at the open bottom, and a roof half-space.
+   - `opExtrude` with a direction that is not the sketch normal is assumed to work: it's used for the T on both sides.
+   - Fallback if it doesn't: sweep, or a sheared box.
+8. API assumptions to confirm on the first MCP call:
+   - `fCone`;
+   - `skText` with "°";
+   - `qAdjacent(face, EDGE, EDGE)` for face loops;
+   - `opChamfer` EQUAL_OFFSETS on a whole face loop;
+   - `inverse(Transform)`.
+
+## 7. Design findings from the prep (for the design lead; static checks reproduce them)
+
+- **Back gap at +25 when tilted.** The chair slides 25 along its OWN y, so the key moves only 25·cos(tilt) toward the seat back: 0 / −0.85 / −3.35 mm at 0 / 15 / 30° against the 25 layer. The chair stops short and the +25 bolt holes don't line up. The key also rises 6.5 / 12.5 mm against the stack. Round 11 moved the key horizontally, so it missed this.
+- **Click.** The bump (0.4) equals the slide clearance (0.4), so there's no interference and no click unless the chair is pushed to one side.
+- **Runner wall** between the −8.4 washer pocket (20.6 wide) and the front spool well (Ø21 at y 16): 3.6 mm along y, below the 4 mm rule. They are only 0.8 apart in z at 0°.
+- **Spool axis.** The runner spool bores run along chair z, but the spools sit car-vertical (kit8). At 15/30° the bolt axis is off by the tilt.
+- **Chair channel roof**: 18.8 bridge if the base prints pan-down (rule ≤ 11). This is ID idea 9, still open.
+- **Domino lanes.** The socket is closed at the bottom and the tongue reaches w −28. Confirm which part slides down onto which; stub_back prints the stack, not the assembly motion.
+- **d12 key body** front is `yrp − 1.5`, inside the chair rear plane over v ±20, which would clash outside the slot mouth. Here `KEY_FRONT_GAP` = 0.
+- **d12 side label**: +x is "R" there; the chair convention makes +x LEFT.
+- **Lock bolt length**: the BOM's M6×30 ends 0.6 below the nut; M6×25 ends inside it (rule). Parked lift 15.8 for ×25.

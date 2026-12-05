@@ -1,0 +1,255 @@
+{
+ "concept": "carmount round 3 SIMPLE: printed wedge bolted through (mode A) or onto a printed bridge base (mode B), chair on its own 4 x M6, 2 printed back straps. Paper sections, ESTIMATE. PETG judged at 60 C (allowable/3); PE/PP halved hot.",
+ "fuse_N": 348,
+ "allowables": {
+  "in_layer": 40,
+  "cross_layer": 18,
+  "bearing": 25,
+  "shear": 18,
+  "stall": 9,
+  "in_layer_hot": 13.33,
+  "cross_layer_hot": 6.0,
+  "bearing_hot": 8.33,
+  "shear_hot": 6.0,
+  "pe_bear_hot": 10,
+  "pe_shear_hot": 5,
+  "bolt88": 640,
+  "tie48_hot_N": 133,
+  "tie76_hot_N": 320,
+  "latch_N": 980
+ },
+ "_how": "load_N = fuse_N so value = allowable/stress = design margin at the real load; >= 2 PASS (as reviews 1-2). Loads: 1.4 kN forward, 850 N down; hold-down 1,300 N per bolt (review-2 mech worst); chair rear M6 1,084 N per bolt; back strap 500 N total keeper (review 2) and 510 N per strap sole-tie bound (r3_back.log). Zip ties: rated 222 N (4.8 mm) / 534 N (7.6 mm), x0.6 at 60 C (ESTIMATE nylon 6/6); value = N capacity / N per tie.",
+ "items": [
+  {
+   "name": "NO-TILT A: one-piece under-plate front face on the inside of the seat's front skirt, 1.4 kN, 160 x 15, PP 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1400",
+   "A": 2400,
+   "load_N": 348,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "NO-TILT A: chair rear M6 + 24 washer on the under-plate, 1,084 N, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1084",
+   "A": 420,
+   "load_N": 348,
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "riser H40: 2 tenons 30 x 12 in shear, 1.4 kN, 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "sigma": "1400/(2*30*12)",
+   "load_N": 348,
+   "allow": "shear_hot"
+  },
+  {
+   "name": "back FIN 80 x 14, misuse 250 N sideways at 60 mm, 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "M": "250*60",
+   "W": "80*14**2/6",
+   "load_N": 348,
+   "allow": "in_layer_hot"
+  },
+  {
+   "name": "back slot pad on the shell, 2 x M5 in-plane, misuse 250 N, PE 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "250",
+   "A": "2*5*2.5*2",
+   "load_N": 348,
+   "allow": "pe_bear_hot",
+   "_note": "backing plate both sides doubles the bearing length (2 skins of washer contact) ESTIMATE"
+  },
+  {
+   "name": "back zip tie 4.8 mm as anti-wobble preload, 100 N each, 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "sigma": "100",
+   "load_N": 348,
+   "allow": "tie48_hot_N"
+  },
+  {
+   "name": "A: wedge hold-down, PP seat 2.5 punching under 70x70 under-bar, 1,300 N, 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "sigma": "1300/(280*2.5)",
+   "load_N": 348,
+   "allow": "pe_shear_hot"
+  },
+  {
+   "name": "A: under-bar 70 wide x 16 thick, two cantilevers 23 mm, 1,300 N, 60 C (printed flat)",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "M": "650*23",
+   "W": "70*16**2/6",
+   "load_N": 348,
+   "allow": "in_layer_hot"
+  },
+  {
+   "name": "A: forward 1.4 kN by the wedge FRONT LIP on the seat front edge, 160 x 15 contact, PP 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1400",
+   "A": 2400,
+   "load_N": 348,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "A: front lip 12 thick x 160, 1.4 kN at 7.5 mm, cross-layer 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "M": "1400*7.5",
+   "W": "160*12**2/6",
+   "load_N": 348,
+   "allow": "cross_layer_hot"
+  },
+  {
+   "name": "B: bridge base, 2 keel ribs 10 x 70, 850 N centre, span 420, 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "M": "425*420/4",
+   "W": "10*70**2/6",
+   "load_N": 348,
+   "allow": "in_layer_hot"
+  },
+  {
+   "name": "B: base front face on the opening front wall, 2 x 40 x 20, 1.4 kN, PE 60 C (= review 2)",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1400",
+   "A": 1600,
+   "load_N": 348,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "B: wedge-to-base 2 rear M6, nut + 24 washer in the base, 1,300 N, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1300",
+   "A": 420,
+   "load_N": 348,
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "chair-to-wedge: 1.4 kN forward on the wedge top front lip 6 x 200 into the chair edge, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1400",
+   "A": 1200,
+   "load_N": 348,
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "chair-to-wedge: 4 x M6 shanks bearing in the chair pan (16 grip), all 4 sharing, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1400",
+   "A": 384,
+   "load_N": 348,
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "chair rear M6 head + 20 washer in the chair counterbore, 1,084 N (= review 2)",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1084",
+   "A": 283,
+   "load_N": 348,
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "FINDING: forward 1.4 kN by 4 x M6 bolts bearing in 2.5 mm PP seat holes alone, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1400",
+   "A": "4*6*2.5",
+   "load_N": 348,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "FINDING: chair-to-wedge bolts only, 2 of 4 sharing (0.3 hole play), 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "1400",
+   "A": 192,
+   "load_N": 348,
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "FINDING: back by 2 zip ties 4.8 mm as the primary path, 250 N each, 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "sigma": "250",
+   "load_N": 348,
+   "allow": "tie48_hot_N"
+  },
+  {
+   "name": "FINDING: back by 2 zip ties 7.6 mm as the primary path, 250 N each, 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "sigma": "250",
+   "load_N": 348,
+   "allow": "tie76_hot_N"
+  },
+  {
+   "name": "FINDING: zip tie 7.6 wide tearing the 2.5 mm PP hole edge, 250 N, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "250",
+   "A": 19,
+   "load_N": 348,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "FINDING: wood screw pull-out of one 2.5 mm PE skin (pi x 4 x 2.5), 250 N, 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "sigma": "250/(3.1416*4*2.5)",
+   "load_N": 348,
+   "allow": "pe_shear_hot"
+  },
+  {
+   "name": "FINDING: back by M5 bolts bearing in-plane in one 2.5 mm body skin, 2 bolts, 500 N, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "F": "500",
+   "A": "2*5*2.5",
+   "load_N": 348,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "FINDING: hook+clamp, 2 draw latches ~100 kg rated (ESTIMATE 980 N) for 2 x 1,084 N rear tension",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "sigma": "1084",
+   "load_N": 348,
+   "allow": "latch_N",
+   "_note": "allow latch_N=980"
+  },
+  {
+   "name": "CONTROL: review-1 printed 20 x 20 rail, 850 N centre span 420, 60 C (known bad)",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "control": true,
+   "M": "425*420/4",
+   "W": 1333,
+   "load_N": 348,
+   "allow": "in_layer_hot"
+  },
+  {
+   "name": "CONTROL: under-bar 8 thick (too thin), 1,300 N, 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "control": true,
+   "M": "650*23",
+   "W": "70*8**2/6",
+   "load_N": 348,
+   "allow": "in_layer_hot"
+  }
+ ]
+}

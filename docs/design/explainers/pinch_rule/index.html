@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinch rule: 5 mm or 5/12 mm?</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2329;--mut:#5b6670;--wing:#cfc6b4;--kit:#b9c4ea;--red:#d33;--ok:#1f8a4c;--warn:#c77700;--finger:#f2c9a8}
+@media (prefers-color-scheme:dark){:root{--bg:#16191d;--card:#1f242a;--ink:#e8ecef;--mut:#9aa6b0;--wing:#6b6455;--kit:#5a6694;--finger:#a8806a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}
+.card{background:var(--card);border-radius:12px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px #0002}
+.mut{color:var(--mut)}.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:250px}
+svg text{fill:var(--ink);font:13px system-ui}
+.rec{border-left:5px solid var(--ok)}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid #8883;text-align:left;vertical-align:top}
+.tag{display:inline-block;padding:1px 8px;border-radius:9px;font-size:13px;font-weight:600}
+.g{background:#1f8a4c22;color:var(--ok)}.r{background:#d3333322;color:var(--red)}.w{background:#c7770022;color:var(--warn)}
+</style></head><body><main>
+<h1>The pinch rule: "5 mm" or "5/12 mm"?</h1>
+<p class="mut">Side-pad mount X, round 5c. This is a simple sketch, not to scale. The numbers come from the CAD checks: the collar-to-wing gap goes from about 12 mm down to 5.5 mm in the last part of the push.</p>
+
+<div class="card"><h2>1. What is happening</h2>
+<p>When you push the pad on, the collar (blue) slides toward the wing (beige). The gap between them shrinks. When it clicks in, a gap of 5.5 mm is left.</p>
+<svg viewBox="0 0 820 200" width="100%" role="img" aria-label="collar approaching the wing in three steps">
+ <g><rect x="40" y="30" width="40" height="140" fill="var(--wing)"/><rect x="120" y="50" width="70" height="100" rx="10" fill="var(--kit)"/>
+  <line x1="80" y1="185" x2="120" y2="185" stroke="var(--ink)"/><text x="80" y="22">start: about 25 mm</text><text x="60" y="198" class="mut">wing</text><text x="125" y="105">collar</text></g>
+ <g transform="translate(280,0)"><rect x="40" y="30" width="40" height="140" fill="var(--wing)"/><rect x="92" y="50" width="70" height="100" rx="10" fill="var(--kit)"/>
+  <text x="70" y="22">pushing: 12 mm</text><line x1="80" y1="185" x2="92" y2="185" stroke="var(--warn)" stroke-width="3"/></g>
+ <g transform="translate(560,0)"><rect x="40" y="30" width="40" height="140" fill="var(--wing)"/><rect x="85.5" y="50" width="70" height="100" rx="10" fill="var(--kit)"/>
+  <text x="60" y="22">clicked in: 5.5 mm</text><line x1="80" y1="185" x2="85.5" y2="185" stroke="var(--ok)" stroke-width="3"/></g>
+ <path d="M205 100 h50" stroke="var(--ink)" stroke-width="2" marker-end="url(#a)"/><path d="M485 100 h50" stroke="var(--ink)" stroke-width="2" marker-end="url(#a)"/>
+ <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+</svg></div>
+
+<div class="card"><h2>2. Why the numbers 5 and 12</h2>
+<p>A small child's fingertip is roughly 5–12 mm thick. That gives three cases for any gap that closes:</p>
+<svg viewBox="0 0 820 190" width="100%" role="img" aria-label="three gap sizes compared with a fingertip">
+ <g><rect x="40" y="20" width="30" height="120" fill="var(--wing)"/><rect x="74" y="20" width="30" height="120" fill="var(--kit)"/>
+  <ellipse cx="72" cy="12" rx="12" ry="9" fill="var(--finger)"/><text x="20" y="165">under 5 mm</text><text x="20" y="183" class="mut">finger can't get in</text></g>
+ <g transform="translate(280,0)"><rect x="40" y="20" width="30" height="120" fill="var(--wing)"/><rect x="79" y="20" width="30" height="120" fill="var(--kit)"/>
+  <ellipse cx="74.5" cy="55" rx="8" ry="30" fill="var(--finger)" stroke="var(--red)" stroke-width="2"/><text x="10" y="165">5–12 mm</text><text x="10" y="183" fill="var(--red)">fingertip fits and can be squeezed</text></g>
+ <g transform="translate(560,0)"><rect x="40" y="20" width="30" height="120" fill="var(--wing)"/><rect x="100" y="20" width="30" height="120" fill="var(--kit)"/>
+  <ellipse cx="85" cy="55" rx="8" ry="30" fill="var(--finger)"/><text x="20" y="165">over 12 mm</text><text x="20" y="183" class="mut">finger fits but isn't trapped</text></g>
+</svg>
+<p>Children's product standards (toys, high chairs and similar) test with probes of about these sizes. They count a gap as a finger trap if it can close on a finger while it sits in the 5–12 mm band.</p></div>
+
+<div class="card"><h2>3. The two rules</h2>
+<table><tr><th></th><th>Your rule: "no gap closes below 5 mm"</th><th>Stricter rule: "below 5 mm, or always above 12 mm"</th></tr>
+<tr><td>What it says</td><td>A gap must never close all the way down to finger-crushing size.</td><td>A moving gap must never pass through the 5–12 mm band at all.</td></tr>
+<tr><td>Our design (12 → 5.5 mm)</td><td><span class="tag g">passes</span> It stops at 5.5 mm.</td><td><span class="tag r">fails</span> It passes through 12 → 5.5 mm.</td></tr>
+<tr><td>What a finger would feel</td><td colspan="2">If a fingertip were in the gap while you pushed, it would be pressed (not crushed) until the collar stops at 5.5 mm. The force is your push, about 15 N.</td></tr>
+<tr><td>To pass the stricter rule</td><td>—</td><td>Make the collar stop 12 mm or more from the wing. The collar would visibly float further off the wing, look bulkier, and take another CAD round.</td></tr></table></div>
+
+<div class="card rec"><h2>4. Why I recommend keeping the 5 mm rule</h2>
+<ul>
+<li><b>The gap only moves while you connect the pad.</b> Once clicked in, nothing moves. A child sitting in the seat can't make it close.</li>
+<li><b>You decided the pads go on before the child sits.</b> So normally there is no small hand near the gap while it closes. The build guide will say so: "fit the pads first; keep children's hands clear".</li>
+<li><b>Even in the worst case it can't crush.</b> It stops at 5.5 mm, and the force is only your hand push. It doesn't snap shut with a spring.</li>
+<li><b>The stricter fix costs looks and time.</b> A 12 mm floating collar is the bulkier look you didn't like, and it means another rebuild round.</li>
+</ul>
+<p><b>When I'd choose the stricter rule instead:</b> if the pads will often be taken off and put back on with the child seated, for example by different carers. Then a small hand could be on the wing edge while someone pushes.</p></div>
+</main></body></html>

@@ -1,0 +1,6 @@
+{"questions": [{"header": "Basic design", "multiSelect": false,
+  "question": "Agree on this basic design so we can start CAD?",
+  "options": [
+    {"label": "Yes, start CAD with this design (Recommended)", "description": "No T-slot. 2 + 2 vertical slots in the chair back (base and mid_back), a printed pad per angle that hangs on the car seat-back top, and 2 screws driven from the child side through slot + pad into the seat back (4 where they fit). Any chair height, no marking, locks from the front. Bottom unchanged from page 8. Open points 1-5 take their defaults."},
+    {"label": "Yes, but change only the base", "description": "Base slots only (one chair part changes). The back fixing then reaches 2/8 cars seat in and 10/13 seat out, unless the pads get up to about 110 mm longer."},
+    {"label": "Not yet: change something first", "description": "Tell me what to change and I'll revise the page before any CAD."}]}]}

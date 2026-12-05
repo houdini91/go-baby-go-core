@@ -1,0 +1,19 @@
+{
+ "_doc": "fs_modules.py split --group: module of each top-level item = symbols[name] if listed, else the first sections regex matching its section title. Order of 'modules' = intended Feature Studio import order (left imports nothing).",
+ "modules": ["constants", "geom", "wing", "kit", "latch", "checks"],
+ "sections": [
+  ["^header$", "constants"], ["^chair / wing-tip frame", "constants"], ["^mount X", "constants"], ["^arm \\(v1.1 path\\)", "constants"],
+  ["^joint$", "constants"], ["^depth piece \\+ pad mount", "constants"], ["^pad$", "constants"], ["^fits", "constants"],
+  ["^PART NUMBERS", "constants"],
+  ["^small helpers", "geom"], ["^smooth geometry", "geom"], ["^ARM PATH", "geom"],
+  ["^WING", "wing"],
+  ["^PAD \\(shell", "kit"], ["^DEPTH PIECE", "kit"], ["^KIT X", "kit"], ["^LAYOUTS", "kit"], ["^ONE SIDE OF THE KIT", "kit"],
+  ["^CHECK$", "checks"], ["^FEATURES", "kit"]
+ ],
+ "symbols": {
+  "gbgSidePadWingX": "wing", "wingPoint": "wing", "findWing": "wing",
+  "latchX": "latch", "chFloor": "latch", "chT": "latch",
+  "armPoses": "checks", "armRestCheck": "checks", "checkAllX": "checks", "kitSharp": "checks", "kitAudit": "checks",
+  "reportParts": "checks", "KIT_AUDIT": "checks", "KIT_AUDIT_RPT": "checks", "KIT_CONTROL": "checks", "f2": "checks"
+ }
+}

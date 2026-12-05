@@ -1,0 +1,934 @@
+{
+ "meta": {
+  "date": "2026-12-01",
+  "gate": "carmount r1 gate 1 (chair facts)",
+  "frame": "mm, chair frame: Z up, -Y front, X=0 mirror; left_* parts at +X",
+  "source_stl": "<worktree:r5c-x>/models/seating/laterals/viewer/review_r5c/cad/stl_l62",
+  "stl_units": "ASCII STL in metres, scaled x1000",
+  "chair_version": "l62 review export (chair Main V16 parts + sidepads r5c branch); base/arm-rest geometry identical to Nov-17 Main tessellation (hole sections match)",
+  "b_rep_source": "<laptop-notes>/chair_mesh/chair_bodydetails.json (Main, 2026-11-17)"
+ },
+ "envelope": {
+  "x": [
+   -165.0,
+   165.0
+  ],
+  "y": [
+   -90.0,
+   159.9
+  ],
+  "z": [
+   -0.0,
+   391.1
+  ],
+  "W_D_H": [
+   330.0,
+   249.9,
+   391.1
+  ],
+  "note": "y max 159.9 is the headrest-receiver lens on top_back (z 330-391); plain back rear is y 110+0.0875z (=144 at z 390)"
+ },
+ "footprint": {
+  "z": 0.0,
+  "bounds_xy": [
+   -164.8,
+   -90.0,
+   164.8,
+   110.0
+  ],
+  "outline_area_mm2": 60621,
+  "flat_contact_area_mm2": 59012,
+  "base_only_xy": [
+   -92.1,
+   -90.0,
+   92.1,
+   110.0
+  ],
+  "seam_base_armrest_gap_mm": 0.14,
+  "outline_xy": [
+   [
+    -164.8,
+    -87.3
+   ],
+   [
+    -151.9,
+    59.7
+   ],
+   [
+    -137.3,
+    84.3
+   ],
+   [
+    -114.8,
+    101.7
+   ],
+   [
+    -90.6,
+    109.3
+   ],
+   [
+    -80.0,
+    110.0
+   ],
+   [
+    80.0,
+    110.0
+   ],
+   [
+    90.7,
+    109.3
+   ],
+   [
+    114.7,
+    101.7
+   ],
+   [
+    137.2,
+    84.3
+   ],
+   [
+    151.9,
+    59.7
+   ],
+   [
+    164.8,
+    -87.3
+   ],
+   [
+    162.1,
+    -89.9
+   ],
+   [
+    -161.0,
+    -90.0
+   ],
+   [
+    -163.3,
+    -89.3
+   ],
+   [
+    -164.8,
+    -87.3
+   ]
+  ],
+  "note": "one flat plane z=0 shared by base (x+-92.1) and both arm rests (x 60.1-165 / mirrored); base/arm-rest seam at x +-80 (0.14 gap at z 0.2). Footprint is a trapezoid: x +-164.8 at the front (y -90), +-152 at y 60, chamfered rear corners to x +-80 at y 110."
+ },
+ "seat": {
+  "seat_top_z": 20.0,
+  "pan_thickness_at_bolts": "16 mm plastic under the \u00d820 counterbore floor (z 0-16)",
+  "seat_top_recesses": [
+   "pommel saddle recess 1.5 mm, front centre (z 18.5 at y -88..-70)",
+   "bolt counterbores \u00d820/\u00d830 to z 16"
+  ],
+  "back_front_plane": "y = 90 + 0.0875 z (5.0 deg recline from vertical), valid z ~60-390 at x 0; seat/back junction fillet (y 72 at z 25, 89 at z 40)",
+  "seat_to_back_angle_deg": 95.0,
+  "back_rear_plane": "y = 110 + 0.0875 z, z 0 to ~330 at x 0 (base, mid_back, top_back); x +-37.5 to z 390",
+  "rear_protrusions": "headrest receiver lens x +-29, z 330-391 to y 157-160; nothing else behind the rear plane"
+ },
+ "holes_bottom": {
+  "bike_pattern_M6": {
+   "positions_xy": [
+    [
+     -45,
+     -33.4
+    ],
+    [
+     45,
+     -33.4
+    ],
+    [
+     -45,
+     54.5
+    ],
+    [
+     45,
+     54.5
+    ]
+   ],
+   "spacing_x": 90.0,
+   "spacing_y": 87.9,
+   "pattern_centre_xy": [
+    0,
+    10.55
+   ],
+   "hole": "\u00d86.3 through z 0-16 (x -45: 1 mm 45\u00b0 chamfer z 15-16 into the cbore floor)",
+   "counterbore": "\u00d820 from the SEAT TOP (z 20) down to floor z 16 (4 mm deep), 1 mm 45\u00b0 floor-corner fillet/chamfer z 16-17, 1 mm top chamfer",
+   "underside": "plain \u00d86.3 exit in the flat z 0 face; NO countersink or pocket below",
+   "fastener_reading": "M6 bolt dropped in from the seat side, head (+washer up to \u00d820) in the counterbore, nut/thread below in the mount; plastic grip 16 mm"
+  },
+  "centre_M6": {
+   "xy": [
+    0,
+    34.5
+   ],
+   "hole": "\u00d86.3 through z 0-15, 1 mm chamfer",
+   "counterbore": "\u00d830 from the seat top to floor z 16 (4 mm), \u00d832 top chamfer"
+  },
+  "pommel_M3": {
+   "xy": [
+    [
+     0,
+     -45
+    ],
+    [
+     0,
+     -60
+    ],
+    [
+     0,
+     -75
+    ]
+   ],
+   "hole": "\u00d83.5 z 2.4-18",
+   "underside": "hex nut pocket ~5.5 AF x 2.4 deep",
+   "status": "USED by the pommel (M3x25 csk from above; screw tips end flush with z 0). Must stay flat/clear below: pommel README 'nothing sticks out under the seat, where the tilt mechanism is'."
+  },
+  "armrest_M5_nut_slots": {
+   "xy": [
+    [
+     72,
+     -75.8
+    ],
+    [
+     -72,
+     -75.8
+    ],
+    [
+     72,
+     36.7
+    ],
+    [
+     -72,
+     36.7
+    ]
+   ],
+   "size": "4.5 x 8.2 open on z 0, ~7.5 deep, 60\u00b0 roof",
+   "status": "USED: nut drop slots for the base<->arm-rest M5 bolts (horizontal, z 10). Cover = nut can't fall out, but blocks re-access."
+  },
+  "rod_channels": {
+   "xy_at_z0": [
+    [
+     59.3,
+     100
+    ],
+    [
+     -59.3,
+     100
+    ],
+    [
+     108.5,
+     92.5
+    ],
+    [
+     -108.5,
+     92.5
+    ]
+   ],
+   "size": "\u00d86.3 teardrop, slanted with the 5\u00b0 recline",
+   "extent": "base ones z 0-149 (into mid_back), arm-rest ones up the pillar to z ~389",
+   "status": "open below, unused in CAD, purpose unknown (skeleton rods?)"
+  },
+  "strap_slots": {
+   "armrest_front": "3 x 30 along Y at x +-94.9 and +-109.1, y -67.5..-37.5, through the 20 mm arm-rest floor",
+   "armrest_rear": "3 x 30 at 45\u00b0 centred (+-99.4, 59.4) and (+-109.4, 69.5), 4.4 wide chamfer at z 0",
+   "status": "webbing runs down one slot and up its pair: needs >= ~3 mm clearance (or a groove) UNDER the floor in x +-88..+-116"
+  }
+ },
+ "holes_side": {
+  "armrest_M5": {
+   "axis": "X",
+   "y": [
+    -75.8,
+    36.7
+   ],
+   "z": [
+    10.1,
+    10.7
+   ],
+   "spec": "\u00d85.3 x 84-146, \u00d89 counterbore on the outer wall (147-163 at y -75.8; 147-154 at y 36.7)",
+   "status": "USED (arm rest to base, nut in base slot x +-72). A longer M5 could share them to clamp a bracket on the outer wall."
+  },
+  "cross_channel": {
+   "axis": "X",
+   "y": -17.8,
+   "z": 10.4,
+   "d": 6.15,
+   "extent": "x -158..158, open on BOTH outer walls (ray passes clean through)",
+   "status": "unused in CAD; a full-width \u00d86 rod or M6 threaded rod fits"
+  },
+  "front_channels": "\u00d88 along X at y -86, z 16, base x +-90.3 (closed by the arm rests); arm rest \u00d810 along X (88-113, -85, 15), \u00d810/\u00d88 vertical at (+-160/161, -85/-86) z 0-87: enclosed or edge, not usable",
+  "pommel_rod_holes": "\u00d86.5 along Y at x +-12, z 7, from the pan front face y -90 to y -33 (USED by K pommels)"
+ },
+ "holes_rear": {
+  "M5_z373": {
+   "x": [
+    -37.5,
+    37.5
+   ],
+   "part": "top_back",
+   "note": "x 0 lost inside the headrest socket (owner decision 1A). On the l62 top_back a ray from behind at x +-37.5, z 373 passes clean through: open front to back"
+  },
+  "M5_z296": {
+   "x": [
+    -30,
+    30
+   ],
+   "part": "top_back",
+   "y": "115.6 -> 136",
+   "spec": "\u00d85.3 teardrop, \u00d810 x 4.4 counterbore on the FRONT (child side)"
+  },
+  "M5_z231": {
+   "x": [
+    -30,
+    30
+   ],
+   "part": "mid_back",
+   "y": "110 -> 130.5",
+   "spec": "same",
+   "note": "inside the flush-to-car-wall zone (z < 260): nothing may protrude behind"
+  },
+  "axis": "(0, 0.996, -0.087): perpendicular to the reclined back"
+ },
+ "mass": {
+  "density_g_cm3": 1.27,
+  "shell_mm": 1.2,
+  "solid": {
+   "mass_g": 5411,
+   "cg": [
+    -0.0,
+    60.7,
+    125.2
+   ]
+  },
+  "infill20": {
+   "mass_g": 1979,
+   "cg": [
+    0.0,
+    63.6,
+    132.8
+   ]
+  },
+  "infill40": {
+   "mass_g": 2838,
+   "cg": [
+    -0.1,
+    62.2,
+    129.2
+   ]
+  },
+  "volume_total_cm3": 4259.9,
+  "infill_assumption": "shell 1.2 mm (3 x 0.4 perimeters / ~5 top+bottom layers) at 100 %, rest at 20 % (primary) or 40 %; solid = upper bound",
+  "excludes": "screws/nuts, headrest, side-pad kit, pommel, foam/covers, belts",
+  "parts": {
+   "base": {
+    "volume_cm3": 1091.9,
+    "mass_g_infill20": 463,
+    "mass_g_solid": 1387,
+    "cg_infill20": [
+     0.0,
+     47.3,
+     41.1
+    ]
+   },
+   "left_arm_rest": {
+    "volume_cm3": 909.3,
+    "mass_g_infill20": 414,
+    "mass_g_solid": 1155,
+    "cg_infill20": [
+     127.9,
+     27.4,
+     65.7
+    ]
+   },
+   "right_arm_rest": {
+    "volume_cm3": 910.0,
+    "mass_g_infill20": 414,
+    "mass_g_solid": 1156,
+    "cg_infill20": [
+     -127.9,
+     27.5,
+     65.8
+    ]
+   },
+   "mid_back": {
+    "volume_cm3": 342.0,
+    "mass_g_infill20": 170,
+    "mass_g_solid": 434,
+    "cg_infill20": [
+     0.0,
+     117.8,
+     212.5
+    ]
+   },
+   "top_back": {
+    "volume_cm3": 338.6,
+    "mass_g_infill20": 176,
+    "mass_g_solid": 430,
+    "cg_infill20": [
+     0.0,
+     130.2,
+     330.8
+    ]
+   },
+   "left_wing": {
+    "volume_cm3": 333.7,
+    "mass_g_infill20": 171,
+    "mass_g_solid": 424,
+    "cg_infill20": [
+     114.6,
+     111.7,
+     277.7
+    ]
+   },
+   "right_wing": {
+    "volume_cm3": 334.4,
+    "mass_g_infill20": 171,
+    "mass_g_solid": 425,
+    "cg_infill20": [
+     -114.6,
+     111.7,
+     277.9
+    ]
+   }
+  },
+  "mesh_check": "all 7 meshes: 0 open edges, consistent winding -> signed volume valid (top_back watertight; others flagged non-watertight by trimesh only for duplicate verts)"
+ },
+ "child_cg": {
+  "method": "segment model, ESTIMATE +-20 mm in z, +-30 mm in y; see child_cg.py",
+  "cases": {
+   "2y P5": {
+    "weight_kg": 10.5,
+    "stature_mm": 804,
+    "sitting_height_mm": 462,
+    "whole_body_cg_yz": [
+     -6,
+     170
+    ],
+    "cg_height_above_seat": 150.0,
+    "cg_fwd_of_backrest_at_that_z": 111,
+    "on_seat_load_excl_shanks": {
+     "kg": 9.5,
+     "cg_yz": [
+      19,
+      186
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      35,
+      416
+     ],
+     "trunk": [
+      46,
+      136
+     ],
+     "arms": [
+      -32,
+      192
+     ],
+     "thighs": [
+      -56,
+      48
+     ],
+     "shanks_feet": [
+      -260,
+      11
+     ]
+    }
+   },
+   "2y P50": {
+    "weight_kg": 12.4,
+    "stature_mm": 861,
+    "sitting_height_mm": 495,
+    "whole_body_cg_yz": [
+     -14,
+     181
+    ],
+    "cg_height_above_seat": 161.0,
+    "cg_fwd_of_backrest_at_that_z": 120,
+    "on_seat_load_excl_shanks": {
+     "kg": 11.3,
+     "cg_yz": [
+      13,
+      198
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      32,
+      444
+     ],
+     "trunk": [
+      43,
+      145
+     ],
+     "arms": [
+      -41,
+      204
+     ],
+     "thighs": [
+      -68,
+      50
+     ],
+     "shanks_feet": [
+      -288,
+      10
+     ]
+    }
+   },
+   "2y P95": {
+    "weight_kg": 15.0,
+    "stature_mm": 919,
+    "sitting_height_mm": 528,
+    "whole_body_cg_yz": [
+     -22,
+     192
+    ],
+    "cg_height_above_seat": 172.0,
+    "cg_fwd_of_backrest_at_that_z": 129,
+    "on_seat_load_excl_shanks": {
+     "kg": 13.6,
+     "cg_yz": [
+      8,
+      210
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      29,
+      472
+     ],
+     "trunk": [
+      40,
+      153
+     ],
+     "arms": [
+      -50,
+      217
+     ],
+     "thighs": [
+      -82,
+      52
+     ],
+     "shanks_feet": [
+      -321,
+      9
+     ]
+    }
+   },
+   "3y P5": {
+    "weight_kg": 11.9,
+    "stature_mm": 885,
+    "sitting_height_mm": 500,
+    "whole_body_cg_yz": [
+     -18,
+     177
+    ],
+    "cg_height_above_seat": 157.0,
+    "cg_fwd_of_backrest_at_that_z": 123,
+    "on_seat_load_excl_shanks": {
+     "kg": 10.7,
+     "cg_yz": [
+      11,
+      194
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      32,
+      448
+     ],
+     "trunk": [
+      43,
+      146
+     ],
+     "arms": [
+      -42,
+      206
+     ],
+     "thighs": [
+      -71,
+      50
+     ],
+     "shanks_feet": [
+      -295,
+      10
+     ]
+    }
+   },
+   "3y P50": {
+    "weight_kg": 14.2,
+    "stature_mm": 947,
+    "sitting_height_mm": 535,
+    "whole_body_cg_yz": [
+     -26,
+     188
+    ],
+    "cg_height_above_seat": 168.0,
+    "cg_fwd_of_backrest_at_that_z": 132,
+    "on_seat_load_excl_shanks": {
+     "kg": 12.8,
+     "cg_yz": [
+      6,
+      206
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      29,
+      478
+     ],
+     "trunk": [
+      39,
+      155
+     ],
+     "arms": [
+      -51,
+      219
+     ],
+     "thighs": [
+      -83,
+      52
+     ],
+     "shanks_feet": [
+      -324,
+      9
+     ]
+    }
+   },
+   "3y P95": {
+    "weight_kg": 17.4,
+    "stature_mm": 1014,
+    "sitting_height_mm": 573,
+    "whole_body_cg_yz": [
+     -35,
+     199
+    ],
+    "cg_height_above_seat": 179.0,
+    "cg_fwd_of_backrest_at_that_z": 142,
+    "on_seat_load_excl_shanks": {
+     "kg": 15.8,
+     "cg_yz": [
+      -1,
+      219
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      26,
+      510
+     ],
+     "trunk": [
+      36,
+      164
+     ],
+     "arms": [
+      -61,
+      233
+     ],
+     "thighs": [
+      -100,
+      54
+     ],
+     "shanks_feet": [
+      -362,
+      9
+     ]
+    }
+   },
+   "4y P5": {
+    "weight_kg": 13.4,
+    "stature_mm": 948,
+    "sitting_height_mm": 529,
+    "whole_body_cg_yz": [
+     -28,
+     179
+    ],
+    "cg_height_above_seat": 159.0,
+    "cg_fwd_of_backrest_at_that_z": 134,
+    "on_seat_load_excl_shanks": {
+     "kg": 12.0,
+     "cg_yz": [
+      5,
+      198
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      29,
+      473
+     ],
+     "trunk": [
+      40,
+      153
+     ],
+     "arms": [
+      -50,
+      217
+     ],
+     "thighs": [
+      -83,
+      52
+     ],
+     "shanks_feet": [
+      -322,
+      9
+     ]
+    }
+   },
+   "4y P50": {
+    "weight_kg": 16.1,
+    "stature_mm": 1018,
+    "sitting_height_mm": 568,
+    "whole_body_cg_yz": [
+     -37,
+     191
+    ],
+    "cg_height_above_seat": 171.0,
+    "cg_fwd_of_backrest_at_that_z": 144,
+    "on_seat_load_excl_shanks": {
+     "kg": 14.5,
+     "cg_yz": [
+      -2,
+      211
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      26,
+      506
+     ],
+     "trunk": [
+      36,
+      163
+     ],
+     "arms": [
+      -60,
+      231
+     ],
+     "thighs": [
+      -98,
+      54
+     ],
+     "shanks_feet": [
+      -358,
+      9
+     ]
+    }
+   },
+   "4y P95": {
+    "weight_kg": 20.3,
+    "stature_mm": 1090,
+    "sitting_height_mm": 608,
+    "whole_body_cg_yz": [
+     -49,
+     203
+    ],
+    "cg_height_above_seat": 183.0,
+    "cg_fwd_of_backrest_at_that_z": 157,
+    "on_seat_load_excl_shanks": {
+     "kg": 18.3,
+     "cg_yz": [
+      -9,
+      225
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      23,
+      541
+     ],
+     "trunk": [
+      32,
+      173
+     ],
+     "arms": [
+      -71,
+      246
+     ],
+     "thighs": [
+      -118,
+      56
+     ],
+     "shanks_feet": [
+      -403,
+      8
+     ]
+    }
+   },
+   "5y P5": {
+    "weight_kg": 15.0,
+    "stature_mm": 1009,
+    "sitting_height_mm": 557,
+    "whole_body_cg_yz": [
+     -37,
+     182
+    ],
+    "cg_height_above_seat": 162.0,
+    "cg_fwd_of_backrest_at_that_z": 143,
+    "on_seat_load_excl_shanks": {
+     "kg": 13.4,
+     "cg_yz": [
+      -1,
+      203
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      27,
+      497
+     ],
+     "trunk": [
+      37,
+      160
+     ],
+     "arms": [
+      -57,
+      227
+     ],
+     "thighs": [
+      -93,
+      53
+     ],
+     "shanks_feet": [
+      -346,
+      9
+     ]
+    }
+   },
+   "5y P50": {
+    "weight_kg": 18.3,
+    "stature_mm": 1086,
+    "sitting_height_mm": 599,
+    "whole_body_cg_yz": [
+     -48,
+     195
+    ],
+    "cg_height_above_seat": 175.0,
+    "cg_fwd_of_backrest_at_that_z": 155,
+    "on_seat_load_excl_shanks": {
+     "kg": 16.3,
+     "cg_yz": [
+      -9,
+      217
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      24,
+      533
+     ],
+     "trunk": [
+      33,
+      171
+     ],
+     "arms": [
+      -69,
+      243
+     ],
+     "thighs": [
+      -111,
+      56
+     ],
+     "shanks_feet": [
+      -387,
+      8
+     ]
+    }
+   },
+   "5y P95": {
+    "weight_kg": 23.6,
+    "stature_mm": 1164,
+    "sitting_height_mm": 643,
+    "whole_body_cg_yz": [
+     -60,
+     207
+    ],
+    "cg_height_above_seat": 187.0,
+    "cg_fwd_of_backrest_at_that_z": 168,
+    "on_seat_load_excl_shanks": {
+     "kg": 21.1,
+     "cg_yz": [
+      -16,
+      231
+     ]
+    },
+    "segments_yz": {
+     "head": [
+      20,
+      570
+     ],
+     "trunk": [
+      29,
+      182
+     ],
+     "arms": [
+      -80,
+      259
+     ],
+     "thighs": [
+      -128,
+      59
+     ],
+     "shanks_feet": [
+      -428,
+      7
+     ]
+    }
+   }
+  }
+ },
+ "free_faces": [
+  {
+   "face": "underside z 0",
+   "area_mm2": 59012,
+   "note": "one plane; keep clear: pommel M3 tips (x 0, y -45..-75), arm-rest strap slot pairs, nut slots; M6 pattern lands here"
+  },
+  {
+   "face": "arm-rest outer walls",
+   "normal": "(+-0.996, 0.087, -0.008): vertical, toed in 5\u00b0 toward the rear",
+   "extent": "x 165 (y -87) -> 152 (y 73), z 0-149",
+   "area_mm2_each": 20800,
+   "note": "clean except the M5 \u00d89 cbores (y -75.8/36.7, z 10) and the \u00d86.15 channel exit (y -17.8, z 10.4); arm-rest top z ~150"
+  },
+  {
+   "face": "arm-rest front faces",
+   "extent": "y -90, x +-(60-165), z 0-~120",
+   "note": "child's legs pass between them (x +-60); free outboard"
+  },
+  {
+   "face": "rear plane",
+   "note": "flush against the car wall below z 260: no protrusion; usable only by things that sit IN the wall plane"
+  },
+  {
+   "face": "pan front face",
+   "note": "y -90, x +-60: pommel hook + rod holes, KEEP OUT"
+  }
+ ],
+ "keep_out": [
+  {
+   "what": "headrest receiver + mast/pad",
+   "box": "x +-29 y 113-160 z 330-391 (lens) + everything above z 391 at x +-103, y ~95-170; M5 knobs behind at x 0, z 360/379"
+  },
+  {
+   "what": "side pads + carriers (r5c)",
+   "box": "x +-(60-162), y -30..107, z 130-320 (carrier x 115-161, y 27-107, z 168-320; pad x 60-95, y -30..58, z 130-215 LOW)"
+  },
+  {
+   "what": "pommel",
+   "box": "x +-40, y -245..-28, z 14-105 above/in front of the pan; \u00d86.5 rods at x +-12 z 7 enter the pan front face; M3 tips flush at z 0"
+  },
+  {
+   "what": "child legs/feet",
+   "box": "x +-~90, y < -90 (forward of the pan), z -100..110 (feet to pedals)"
+  },
+  {
+   "what": "car rear wall",
+   "box": "behind y = 110 + 0.0875 z for z 0-260"
+  },
+  {
+   "what": "strap webbing under arm-rest floors",
+   "box": "x +-(88-116), y -68..-37 and 50..80, z -3..0"
+  }
+ ]
+}

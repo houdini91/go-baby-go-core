@@ -1,0 +1,111 @@
+{
+ "note": "Car mount export -> canonical parts. The ONLY place that knows Onshape part names. Patterns are Python regexes, matched case-insensitively against the file name without '.stl' and without an Onshape ' (n)' copy suffix. First matching role wins (order matters). Sides: L = bbox centre x > 0 (chair left, x +45), R = x < 0, same rule as design-cycle gbg/common.find. Pose contract (ONSHAPE_PLAN.md): every part in the CHAIR frame, installed, chair at position 0 (runner top z 0, chair underside z 0, -y front). Edit the patterns when the FS lane fixes its part names.",
+ "roles": [
+  {
+   "role": "hardware",
+   "re": "reference|stock|bought|ISO ?7380|DIN|washer|nut|screw|M6|M5",
+   "many": true,
+   "ignore": true
+  },
+  {
+   "role": "chair_base",
+   "re": "(^|[^a-z])(car-?ready )?base($|[^a-z])|GBG-CM-BA",
+   "count": 1,
+   "required": true
+  },
+  {
+   "role": "runner",
+   "re": "GBG-CM-RN-?T?(?P<tilt>\\d+)|runner.*?T(?P<tilt2>\\d+)|runner[_ -](?P<tilt3>\\d+)",
+   "per_tilt": true,
+   "sides": true,
+   "required": true
+  },
+  {
+   "role": "key",
+   "re": "GBG-CM-KY-?T?(?P<tilt>\\d+)|key.*?T(?P<tilt2>\\d+)|key[_ -](?P<tilt3>\\d+)",
+   "per_tilt": true,
+   "required": true
+  },
+  {
+   "role": "layer",
+   "re": "GBG-CM-LY-?(?P<t>\\d+)|layer[_ -]?(?P<t2>\\d+)",
+   "per_size": true
+  },
+  {
+   "role": "foot",
+   "re": "GBG-CM-FT|(^|[^a-z])foot($|[^a-z])",
+   "count": 1
+  },
+  {
+   "role": "spool",
+   "re": "GBG-CM-SP|spool",
+   "many": true
+  }
+ ],
+ "print_up": {
+  "note": "stated print orientation per role (up vector in the chair frame, side L; R is mirrored in x by the runner). D-cm-050 #6: runners print on their side with 45 deg rail flanks (outboard face on the bed). Base: pan down (round-12 ID #9 asks to confirm). Key / layers / foot / spool: provisional until the builder states them in round 12; edit here.",
+  "chair_base": "0,0,1",
+  "runner_L": "-1,0,0",
+  "runner_R": "1,0,0",
+  "key": "0,-1,0",
+  "layer": "0,-1,0",
+  "foot": "0,-1,0",
+  "spool": "0,0,-1"
+ },
+ "design": {
+  "note": "Design constants the mesh checks need (round 11 d11.py L + round8/HANDOFF/constants.json; D-cm-050 changes). cm_mesh.py overrides these from r1/round12/HANDOFF/constants.json when it exists (same keys as round8). Measured-from-mesh values always win where a check measures them.",
+  "XR": 45.0,
+  "SLOT_HW": 9.4,
+  "CHANNEL_H": 6.4,
+  "RAIL_H": 6.0,
+  "TILTS": [
+   0,
+   15,
+   30
+  ],
+  "POSITIONS": [
+   0.0,
+   25.0
+  ],
+  "DROP": 50.0,
+  "LOCK_RUNNER_Y": [
+   -58.4,
+   -33.4,
+   -8.4
+  ],
+  "LOCK_CHAIR_Y": [
+   -33.4,
+   -8.4
+  ],
+  "ACCESS_Y": [
+   16.0,
+   44.0
+  ],
+  "ACCESS_D": 13.0,
+  "SPOOL_Y": [
+   16.0,
+   96.0
+  ],
+  "SPOT_D": 21.0,
+  "LAYERS": [
+   11.0,
+   25.0,
+   44.0
+  ],
+  "LAYERS_CONTROL": [
+   11.0,
+   22.0,
+   44.0
+  ],
+  "TEETH_MARGIN": 1.0,
+  "DROP_CLEAR": 2.0,
+  "LIGAMENT_MIN": 4.0,
+  "BACK_GAP_MAX": 2.0,
+  "CLASH_MM3": 1.0,
+  "CARS": [
+   "S",
+   "M",
+   "L"
+  ]
+ }
+}

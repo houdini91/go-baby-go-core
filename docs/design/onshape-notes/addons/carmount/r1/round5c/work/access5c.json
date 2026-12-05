@@ -1,0 +1,48 @@
+{
+ "chair": {
+  "s62 standard": [
+   "pommel (ESTIMATE box)"
+  ],
+  "s62 stubby": [],
+  "s92 standard": [
+   "pommel (ESTIMATE box)"
+  ],
+  "s92 stubby": [],
+  "s122 standard": [],
+  "s122 stubby": []
+ },
+ "car": {
+  "A0": [],
+  "A10": [],
+  "A20": [],
+  "A30": [],
+  "B0": [],
+  "B10": [],
+  "B20": [],
+  "B30": []
+ },
+ "controls": {
+  "driver at x 80 (side pad) must clash": {
+   "hits": [
+    "base",
+    "sidepad: GBG-SP-FM-20-r5c foam 20 mm (reference, not printed)"
+   ],
+   "ok": true
+  },
+  "driver tilted 45 deg outward must clash": {
+   "hits": [
+    "base",
+    "left_arm_rest"
+   ],
+   "ok": true
+  },
+  "car A0: driver pointed rearward into the seat back must clash": {
+   "mm3": 388,
+   "ok": true
+  },
+  "car B0: driver pointed rearward into the seat back must clash": {
+   "mm3": 0,
+   "ok": false
+  }
+ }
+}
