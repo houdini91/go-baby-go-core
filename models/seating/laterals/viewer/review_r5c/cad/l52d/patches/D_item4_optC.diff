@@ -1,0 +1,41 @@
+--- a/gbg_sidepad_r5c.fs
++++ b/gbg_sidepad_r5c.fs
+@@ -760,6 +760,8 @@
+ // face's plane and runs on straight in front of it, so the lip has no edge to fillet (the crossing angle is measured after).
+ const LIP_N = 48;  const LIP_ANG = 5.0;  const LIP_TILT = 3.5;   // lip radius per point: the largest of LIP_RS whose crossing sits where the face tilts <= LIP_TILT deg
+ const LIP_RS = [1.5];   // lane 47 (#9): one constant R1.5 lip all round (was [3.0, 2.5, 2.0, 1.5]). NOTE fs47d-g: this line once swallowed
++const LIP_RS_CHILD = [3.0, 2.5, 2.0, 1.5];   // l52d item 4 (OPTION C, owner): the child-side half of the mouth (stadium normal nd < 0.5) keeps the fs37d lip list, so the D3b region matches stl_37d; the parent half stays LIP_RS
++const LIP_RMAX = 3.0;   // the largest lip radius of LIP_RS / LIP_RS_CHILD (loft station range)
+ const LIP_PIN_R = 2.0;   // the LIP_PIN_R declaration into its comment -> undefined -> 'wingX: socket tool: Execution error' (the wing X ERROR)
+ function lipG(u is number, R is number) returns number
+ {
+@@ -802,7 +804,8 @@
+     {
+         const p = stadiumPt(k / LIP_N, a0, e0[0], e0[1]);
+         var got = undefined;  var gr = 0;  var worst = 0;
+-        for (var R in LIP_RS)
++        const rsK = p[2] < 0.5 ? LIP_RS_CHILD : LIP_RS;   // l52d item 4 option C
++        for (var R in rsK)
+         {
+             if (got != undefined) continue;
+             const h1 = rayS(context, rayBody, p[0] + R * p[2], -60.0, p[1] + R * p[3], 0, 1);
+@@ -811,7 +814,7 @@
+             const tilt = atan2(h2[1] - h1[1], 0.5) / degree;      // + = the face turns rearward going outward
+             worst = tilt;
+             const nearPin = p[2] > 0.5 && (abs(p[1] - PIN_Z[0]) < 8 || abs(p[1] - PIN_Z[1]) < 8) && R > LIP_PIN_R;   // keep the lip clear of the pin holes (t' -9)
+-            if (!nearPin && (tilt <= LIP_TILT || R == LIP_RS[size(LIP_RS) - 1])) { got = h1[1];  gr = R; }
++            if (!nearPin && (tilt <= LIP_TILT || R == rsK[size(rsK) - 1])) { got = h1[1];  gr = R; }
+         }
+         if (worst > LIP_TILT) tiltInfo = tiltInfo ~ " k" ~ k ~ ":" ~ r1(worst);
+         tf = append(tf, got);  rk = append(rk, gr);  tmin = min(tmin, got);  tmax = max(tmax, got);
+@@ -837,8 +840,8 @@
+     for (var r in rm) { rmin = min(rmin, r);  rmax = max(rmax, r); }
+     setVariable(context, "gbgLip", "lip R " ~ roundToPrecision(rmin, 2) ~ ".." ~ roundToPrecision(rmax, 2) ~ (tiltInfo == "" ? "" : "; tilt > " ~ LIP_TILT ~ " even at R1.5:" ~ tiltInfo));
+     var ts = [];
+-    for (var t = tmin - 0.2; t < tmax + LIP_RS[0] + 0.3; t += 0.15) ts = append(ts, t);
+-    for (var t = ceil((tmax + LIP_RS[0] + 1.5) / 2.0) * 2.0; t < XT_END + c - 0.01; t += 2.0) ts = append(ts, t);
++    for (var t = tmin - 0.2; t < tmax + LIP_RMAX + 0.3; t += 0.15) ts = append(ts, t);
++    for (var t = ceil((tmax + LIP_RMAX + 1.5) / 2.0) * 2.0; t < XT_END + c - 0.01; t += 2.0) ts = append(ts, t);
+     ts = append(ts, XT_END + c - 0.05);
+     var profs = [];  var roof = [];  var info = "lip tf " ~ r1(tmin) ~ ".." ~ r1(tmax) ~ "; ";
+     for (var i = 0; i < size(ts); i += 1)

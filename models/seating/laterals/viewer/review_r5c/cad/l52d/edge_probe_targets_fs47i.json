@@ -1,0 +1,167 @@
+{
+ "source": "l52d ks3.log (stl_l51 = fs47i scratch export): LOW-R clusters (spread metric) in the latch box, swept-reachable kit on",
+ "targets": [
+  {
+   "label": "car LOW-R R~1.00 t -16.3 z 231.6 (L 33.9)",
+   "part": "car",
+   "S": [
+    22.5,
+    -16.3,
+    231.6
+   ]
+  },
+  {
+   "label": "car LOW-R R~0.50 t -16.0 z 255.9 (L 30.2)",
+   "part": "car",
+   "S": [
+    22.5,
+    -16.0,
+    255.9
+   ]
+  },
+  {
+   "label": "car LOW-R R~0.50 t -15.5 z 244.0 (L 21.7)",
+   "part": "car",
+   "S": [
+    22.6,
+    -15.5,
+    244.0
+   ]
+  },
+  {
+   "label": "car LOW-R R~0.79 t -29.0 z 230.9 (L 11.0)",
+   "part": "car",
+   "S": [
+    13.1,
+    -29.0,
+    230.9
+   ]
+  },
+  {
+   "label": "car LOW-R R~0.86 t -19.2 z 228.0 (L 8.7)",
+   "part": "car",
+   "S": [
+    20.6,
+    -19.2,
+    228.0
+   ]
+  },
+  {
+   "label": "car LOW-R R~1.06 t -21.0 z 260.6 (L 7.4)",
+   "part": "car",
+   "S": [
+    19.1,
+    -21.0,
+    260.6
+   ]
+  },
+  {
+   "label": "car LOW-R R~0.87 t -24.4 z 227.6 (L 7.3)",
+   "part": "car",
+   "S": [
+    16.6,
+    -24.4,
+    227.6
+   ]
+  },
+  {
+   "label": "car LOW-R R~1.03 t -21.6 z 227.3 (L 7.0)",
+   "part": "car",
+   "S": [
+    18.8,
+    -21.6,
+    227.3
+   ]
+  },
+  {
+   "label": "car LOW-R R~0.88 t -23.7 z 260.6 (L 6.6)",
+   "part": "car",
+   "S": [
+    17.0,
+    -23.7,
+    260.6
+   ]
+  },
+  {
+   "label": "car LOW-R R~0.95 t -29.1 z 257.1 (L 6.1)",
+   "part": "car",
+   "S": [
+    13.0,
+    -29.1,
+    257.1
+   ]
+  },
+  {
+   "label": "car LOW-R R~0.88 t -26.6 z 228.6 (L 3.9)",
+   "part": "car",
+   "S": [
+    15.0,
+    -26.6,
+    228.6
+   ]
+  },
+  {
+   "label": "car LOW-R R~1.15 t -26.2 z 259.7 (L 3.3)",
+   "part": "car",
+   "S": [
+    15.2,
+    -26.2,
+    259.7
+   ]
+  },
+  {
+   "label": "btn LOW-R R~0.81 t -18.5 z 239.1 (L 20.9)",
+   "part": "btn",
+   "S": [
+    20.8,
+    -18.5,
+    239.1
+   ]
+  },
+  {
+   "label": "btn LOW-R R~0.83 t -24.4 z 236.9 (L 6.3)",
+   "part": "btn",
+   "S": [
+    16.6,
+    -24.4,
+    236.9
+   ]
+  },
+  {
+   "label": "btn LOW-R R~0.24 t -25.7 z 248.5 (L 5.7)",
+   "part": "btn",
+   "S": [
+    15.6,
+    -25.7,
+    248.5
+   ]
+  },
+  {
+   "label": "btn LOW-R R~1.26 t -20.4 z 253.3 (L 4.0)",
+   "part": "btn",
+   "S": [
+    19.6,
+    -20.4,
+    253.3
+   ]
+  },
+  {
+   "label": "btn LOW-R R~1.12 t -24.5 z 229.5 (L 2.1)",
+   "part": "btn",
+   "S": [
+    16.6,
+    -24.5,
+    229.5
+   ]
+  },
+  {
+   "label": "CTL-known: cap edge at the jog R1 (l30 target, still present)",
+   "part": "btn",
+   "S": [
+    19.2,
+    -21.9,
+    257.5
+   ]
+  }
+ ]
+}

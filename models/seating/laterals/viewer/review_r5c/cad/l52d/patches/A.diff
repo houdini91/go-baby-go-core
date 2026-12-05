@@ -1,0 +1,20 @@
+--- a/gbg_sidepad_r5c.fs
++++ b/gbg_sidepad_r5c.fs
+@@ -2165,6 +2165,7 @@
+ const SNAP = [-22.5, -19.5, 17.0, 9.4, 1.0, 0.8, 0.75];
+ // lane 37: per-arm t' ranges (low arm centred on the stadium end; the high arm 1.5 rearward, clear of the tell-flag stem t' -23.7..-22.2)
+ const SNAP_T = [[-22.5 + 0.6, -19.5 + 0.6], [-21.0, -18.0]];   // lane 39 (D-sp-016): low arm +0.6 rearward (cap skin over it 0.8 -> >= 1.2 under the flush skin, l38)   // lane 29: root d' 17.5 -> 17.0 (cap bridge over the arm 2.0 -> 2.5: the cap edge took only R1 there); L 7.8, strain 1.5 x 0.5 x 1.0 / 7.8^2 = 1.23 %
++const TELL_LIP = 1.0;   // l52d (item 1): the recess keeps a lip over the strip's outer TELL_LIP in d' (flush with the well's low wall): latched, the 0.45 cap slit saw the strip at 25 deg (l51: 6 rays); 0.45 slit / tan 25 = 0.97 < TELL_LIP. The recess runs TELL_LIP longer at its inner end: the strip goes in there and slides out under the lip; the end bumps snap at the final place
+ const TELL_SNAP = [0.5, 0.3];   // lane 32: tell-strip end bump: radius, proud of the end face (recess clearance 0.15 -> 0.15 interference)
+ const TELL = [-22.4, -18.4, 11.2, 17.0, 1.2, 0.8];   // lane 39: front -23.6 -> -22.4: under the flush skin the recess roof at t' -23.7 was 0.19 mm (l39/tell_roof.log; >= 1.0 from -22.6)   // lane 37: t' -26.6..-15.4 -> -23.6..-18.4 (under the stadium's low end)   // lane 28: top 17.9 -> 17.0 (scr28d: 27 oblique rays saw orange LATCHED down the rim-round V); front -28.6 -> -26.6 (ps1a: 3 rays at the cap's front corner on the crease round)               // orange tell strip in the well's lower wall: t' range, d' range, thickness (z), set back from the wall (> the hook's 0.5 into it)
+ // lane 33 (owner 2026-11-26): STANDING-VIEW TELL on the collar TOP. An orange FLAG (separate printed part, snapped into a socket in the
+@@ -2391,7 +2392,8 @@
+         tipBox(context, W + ("ap" ~ k), SNAP[3] - STROKE - 0.2, CH_FLOOR + 0.5, SNAP_T[k][0] - 0.3, SNAP_T[k][1] + 0.3, min(zw - sg * 0.01, zi), max(zw - sg * 0.01, zi));
+     }
+     dtPrism(context, W + "ch", [[CH_FLOOR, RIB_T1], [CH_FLOOR, chT(CH_FLOOR)], [chFloor(BOLT[1] + CH_CLR), BOLT[1] + CH_CLR], [30.0, BOLT[1] + CH_CLR], [30.0, RIB_T1]], BOLT[4] - CH_CLR, BOLT[5] + CH_CLR);   // lane 28: sloped floor
+-    tipBox(context, W + "tr", TELL[2] - 0.15, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.7);   // lane 37: + 0.7 into the stadium's curved low end
++    tipBox(context, W + "tr", TELL[2] - 0.15 - TELL_LIP, TELL[3] - TELL_LIP, TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 + 0.7);   // l52d: open part (+ TELL_LIP inner insertion room)   // lane 37: + 0.7 into the stadium's curved low end
++    tipBox(context, W + "tq", TELL[3] - TELL_LIP - 0.05, TELL[3], TELL[0] - 0.15, TELL[1] + 0.15, z0 - TELL[5] - TELL[4] - 0.15, z0 - TELL[5] + 0.15);   // l52d (item 1): under the lip (strip top + 0.15)
+     opTransform(context, W + "sh", { "bodies" : solids(context, W), "transform" : shearS() });
+     stage(context, "latch: tools: W sheared");
+     for (var k = 0; k < 2; k += 1)   // lane 32: the tell strip SNAPS in: a dimple in each end wall of its recess for the strip's end bumps (lane 35: after the shear)

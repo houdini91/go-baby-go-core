@@ -1,0 +1,8 @@
+2026-11-30T12:08:24+02:00 l52d start: worktree r5c-design from laterals-r5c-x f3588b6; fs47i sha 84fe00ce verified; forking 4 groups
+2026-11-30T12:09:10+02:00 forks A(1,2,3,7) B(5,6,12) C(8,9,10) D(4,11) launched; outputs items/itemNN.md + patches/{A,B,C,D}.diff
+2026-11-30T12:14:06+02:00 fork D: item04 OWNER (default accept; optC diff), item11 ACCEPT (tool version), no D.diff hunks
+2026-11-30T12:14:21+02:00 fork D done: item04 OWNER (default keep R1.5; skill D3b mask d'<0.8 suggested; optC diff), item11 ACCEPT (stale interfere.py run; depths 0.001-0.165)
+2026-11-30T12:23:30+02:00 fork C done: item08 CAD-READY (convexInK skip tenon), item09 CAD-READY (CH_SKIN 1.25; THROUGH = tool artefact), item10 ACCEPT-DEVIATION 7.5 (collar bottom corner; owner confirms); C.diff applies on B.diff
+2026-11-30T12:30:37+02:00 fork B interim: item05 ACCEPT-DEV (Q-B1 support under skirt face), item06 instrument CAD-READY + geometry OWNER (Q-B2; new knife edge collar front child side t' -35..-37 z 277-307 ~128 mm, FS line UNDETERMINED), item12 CAD-READY (18/18 targets); edge_probe CTL still running
+2026-11-30T12:36:40+02:00 fork B final: edge_probe CTL contact-only 603/890 reachable >= main 529/890, no target lower -> item12 CAD-READY holds
+2026-11-30T12:42:29+02:00 fork A done: item01 CAD-READY (TELL_LIP), item02 OWNER (lug undercut 3 mm, no in-rule fix, REOPENED), item03 ACCEPT-DEV, item07 -> item06. Merged B+C+A on fs47i -> patches/fs52d_merged.fs sha 805d25a8, fs_modules verify BYTE-IDENTICAL; D optC not applied (default keep)

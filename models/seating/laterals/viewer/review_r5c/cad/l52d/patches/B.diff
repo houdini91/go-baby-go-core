@@ -1,0 +1,28 @@
+--- a/gbg_sidepad_r5c.fs
++++ b/gbg_sidepad_r5c.fs
+@@ -2458,7 +2458,9 @@
+         if (!cv) continue;
+         if (q[0] > skinD(q[1], q[2]) - 0.6 && q[1] > BTN_T[0] - 2.0 && q[1] < BOLT[0] && q[2] > z0 - 1.5 && q[2] < z1 + 1.5) rim = append(rim, e);   // lane 39: relative to the skin   // lane 28: + the web-slot / rib-end / tip-zone edges on the plug face up to the bolt (scr28c: 8 left sharp at t' -14.7..-12.9)
+     }
++    var skRim1 = "";  try silent { skRim1 = getVariable(context, "gbgSkipped"); }   // l52d: pass 1 failures are retried by pass 2 (RIM_REAR_RS), which reports what is left (gbgSkipped) and any fallback radius (gbgLowR)
+     const rimR = size(rim) > 0 ? roundEdgesR(context, id + "rim", rim, "button opening rim", 1, [1.5, 1.0]) : 0;   // batch, then edge by edge (each failure reported with its place)
++    setVariable(context, "gbgSkipped", skRim1);   // l52d: fs47i warned "5 of 8 edges could not take R1" although pass 2 rounded them (mesh: R~0.5 at t' -15.5, stl_l51)
+     if (size(rim) == 0) warn(context, "button opening rim: no edges found");
+     // lane 28: a second pass over the opening (scr28d: 10 edges at the rib fronts t' -14.7 and the channel z ends on the plug face
+     // were still >= 30 deg after the rim batch): every convex edge >= 10 deg left in the opening box, R1.5 / 1.0 / 0.5 edge by edge
+@@ -4074,6 +4076,7 @@
+     }
+     {
+         setVariable(context, "gbgSkipped", "");
++        setVariable(context, "gbgLowR", "");   // l52d: kit-only list of rounds that fell back below their first radius
+         if (definition.checkSet == XCheck.CAR_L || definition.checkSet == XCheck.CAR_R)
+         {
+             var rep = "";
+@@ -4211,6 +4214,7 @@
+         }
+         var msg = "";
+         try silent { msg = getVariable(context, "gbgSkipped"); }
++        { var lowR = "";  try silent { lowR = getVariable(context, "gbgLowR"); }  if (lowR != "") msg = msg ~ (msg == "" ? "" : "; ") ~ "rounds below their first radius (fallback taken, l52d): " ~ lowR; }   // no silent fallbacks: a sub-R1.5 round is a Finish warning with its place
+         var w2i = "";  try silent { w2i = getVariable(context, "gbgW2info"); }
+         info = w2i ~ info;
+         var ctl = "";  try silent { ctl = getVariable(context, "gbgCtl"); }
