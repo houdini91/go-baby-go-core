@@ -1,0 +1,17 @@
+GBG-SP-BT-r5c button.stl           x GBG-SP-SP-r5c spring Lee CI 01: vol  1.760 mm3, OBB [1.2  5.32 5.6 ], max penetration 0.149 (p90 0.099), S [  7.8 -28.  236.3]
+      spring overlap radial r 2.33..2.87 (tube 2.465..2.77), axial 5.81..7.30 of +-7.30
+GBG-SP-BT-r5c button.stl           x GBG-SP-SP-r5c spring Lee CI 01: vol  1.762 mm3, OBB [1.21 5.49 5.53], max penetration 0.149 (p90 0.074), S [  7.8 -28.  252.1]
+      spring overlap radial r 2.34..2.87 (tube 2.465..2.77), axial -7.30..-5.81 of +-7.30
+GBG-SP-BL-r5c bolt.stl             x GBG-SP-SP-r5c spring Lee CI 01: vol  1.733 mm3, OBB [1.2  5.35 5.71], max penetration 0.152 (p90 0.095), S [ 20.4   3.4 243.7]
+      spring overlap radial r 2.33..2.87 (tube 2.465..2.77), axial 6.89..8.40 of +-8.40
+GBG-SP-AR-L-L-LO-r5c carrier.stl   x GBG-SP-SP-r5c spring Lee CI 01: vol  0.432 mm3, OBB [0.29 2.77 5.52], max penetration 0.293 (p90 0.220), S [  4.5   4.9 244.2]
+      spring overlap radial r 2.35..2.86 (tube 2.465..2.77), axial -8.40..-7.92 of +-8.40
+GBG-SP-AR-L-L-LO-r5c carrier.stl   x GBG-SP-SP-r5c spring Lee CI 01: vol  0.001 mm3, OBB [0.   5.17 5.66], max penetration 0.001 (p90 0.000), S [ -6.  -28.2 236. ]
+      spring overlap radial r 2.34..2.87 (tube 2.465..2.77), axial -7.30..-7.00 of +-7.30
+GBG-SP-HW-M3x20K static pin M3x20  x left_wing.stl                 : vol  1.120 mm3, OBB [5.76 5.76 9.73], max penetration 0.085 (p90 0.000), S [ 26.5   5.3 265.6]
+GBG-SP-HW-M3x20K static pin M3x20  x GBG-SP-AR-L-L-LO-r5c carrier.s: vol 0
+GBG-SP-HW-M3x20K static pin M3x20  x GBG-SP-HW-M3N nut M3 z 266 (re: vol  0.003 mm3, OBB [2.44 2.87 2.95], max penetration 0.001 (p90 0.000), S [ 10.4   5.2 266.4]
+GBG-SP-AR-L-L-LO-r5c carrier.stl   x left_wing.stl                 : vol  1.071 mm3, OBB [ 5.07 10.3  85.02], max penetration 0.165 (p90 0.053), S [  9.7   4.7 222.9]
+GBG-SP-DP-D1-T0-r5c depth piece.st x GBG-SP-RG-r5c clip ring.stl   : vol  0.645 mm3, OBB [ 0.03  3.52 15.33], max penetration 0.031 (p90 0.020), S [-58.9  -9.3 202.4]
+GBG-SP-AR-L-L-LO-r5c carrier.stl   x GBG-SP-HW-M3N nut M3 z 266 (re: vol  0.264 mm3, OBB [2.46 5.53 6.35], max penetration 0.001 (p90 0.000), S [ 10.4   4.9 266.5]
+CONTROL stl_l47: GBG-SP-AR-L-L-LO-r5c carrier.stl   x left_wing.stl                 : vol 16221.189 mm3, OBB [19.15 24.2  94.21], max penetration 9.539 (p90 5.094), S [1.110e+01 1.000e-01 2.479e+02]

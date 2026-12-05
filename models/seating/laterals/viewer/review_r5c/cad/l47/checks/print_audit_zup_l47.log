@@ -1,0 +1,7 @@
+parts: {'car': 'GBG-SP-AR-L-L-LO-r5c carrier.stl', 'btn': 'GBG-SP-BT-r5c button.stl', 'bolt': 'GBG-SP-BL-r5c bolt.stl', 'tell': 'GBG-SP-TS-r5c tell strip (orange).stl', 'sb': 'GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (bolt, reference, bought).stl', 'sc': 'GBG-SP-SP-r5c spring Lee CI 012EG 13 M OD 5.54 x 0.30 x 44.45 (button 1, reference, bought).stl'} CONTROLS: []
+1 |x| max (world): car 161.40, btn 161.40, bolt 156.14, tell 160.33, sb 149.53, sc 158.60; left wing 161.47  (target kit <= 165)
+2 static overlaps (mm3, latched): carxbtn 0.000, carxbolt 0.000, carxtell 0.000, carxsb 0.432, carxsc 0.001, btnxbolt 0.000, btnxtell 0.000, btnxsb 0.000, btnxsc 1.760, boltxtell 0.000, boltxsb 1.733, boltxsc 0.000, tellxsb 0.000, tellxsc 0.000, sbxsc 0.000 ; bolt x wing 1809.462; carrier x wing 16221.279
+8 print btn z up: sloped overhang 45-80 deg 48.9 mm2; flat down-faces: 5 bridges <= 11 supported both ends (largest span 4.5); UNSUPPORTED / > 11: 6 [(57.8, 6.1, 19.9, 0, (18.8, -10.7, 247.9)), (57.8, 6.1, 7.8, 0, (18.9, -11.1, 235.8)), (19.4, 3.0, 0.9, 0, (11.8, -21.1, 228.9)), (13.6, 3.0, 2.5, 0, (15.4, -4.1, 230.5)), (6.6, 2.4, 3.9, 0, (7.9, -29.4, 231.9)), (6.4, 2.3, 19.9, 0, (7.8, -29.4, 247.9))] -> CHECK
+8 print bolt z up: sloped overhang 45-80 deg 20.8 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+8 print tell d face down: sloped overhang 45-80 deg 0.2 mm2; flat down-faces: 0 bridges <= 11 supported both ends (largest span 0.0); UNSUPPORTED / > 11: 0 [] -> PASS
+EXIT=0

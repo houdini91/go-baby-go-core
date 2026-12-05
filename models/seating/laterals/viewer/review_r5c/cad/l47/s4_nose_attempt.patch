@@ -1,0 +1,50 @@
+diff --git a/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs b/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
+index 4512284..f0064f5 100644
+--- a/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
++++ b/models/seating/laterals/featurescript/gbg_sidepad_r5c.fs
+@@ -2677,6 +2677,13 @@ function rectCorners(d0 is number, d1 is number, z0 is number, z1 is number, r i
+ }
+ // lane 47: a blend station = the hold outline scaled s about COL_BLEND_C (corner radii scaled, >= 1.5)
+ function colBlend(s is number) returns array { return colBlendC(s, COL_BLEND_C); }
++// lane 47 (S4): separate d' and z scales (the nose stations shrink into the arm)
++function colBlendC2(sd is number, sz is number, c is array) returns array
++{
++    var k = [];
++    for (var p in colHold()) k = append(k, [c[0] + (p[0] - c[0]) * sd, c[1] + (p[1] - c[1]) * sz, max(1.5, p[2] * min(sd, sz))]);
++    return k;
++}
+ function colBlendC(s is number, c is array) returns array
+ {
+     var k = [];
+@@ -2685,8 +2692,11 @@ function colBlendC(s is number, c is array) returns array
+ }
+ // lane 47 (MCP E: a 4-corner rect nose lofted into the 6-corner outline gave LOFT_INVALID): the nose stations are the hold outline
+ // scaled to the old nose rects' size about their centres (same corners at every station: [t, s, d centre, z centre] per LO / HI)
+-const COL_NOSE_LO = [[-42.4, 0.18, 0.36, 234.8], [-41.0, 0.26, 1.31, 231.1]];   // child side / z span = the old nose rects (d' 0.3 / -0.9, z 229..253 / 224..258); scratch fs47b: the LO nose cap (d' 0.3..2.9 after the skin cut) was too narrow for its rounds (7 sharp): child side -> d' -1.0 (cap 3.9)
+-const COL_NOSE_HI = [[-42.4, 0.22, 0.24, 233.1], [-41.0, 0.26, 1.31, 231.1]];   // HI nose: d' -1.4, z 227..255
++// lane 47 (S4 concepts/S4/PROOFS.md 2): the collar loft ENDS INSIDE THE ARM (no front cap face left: fs47b-e had a 4 mm fin above
++// the arm, 7 sharp cap edges). [t', sd, sz, d' centre, z centre]. LO = S4; HI derived by lane 47 the same way (the arm rises: the end
++// station sits in the HI arm's section at t' -43, d' -39..2.5 / z 224..262; checked in MCP: start-cap faces left on the body)
++const COL_NOSE_LO = [[-43.0, 0.16, 0.065, -14.0, 210.0], [-41.0, 0.30, 0.14, -3.5, 223.0], [-39.0, 0.36, 0.27, 1.5, 235.0]];
++const COL_NOSE_HI = [[-43.0, 0.16, 0.065, -14.0, 244.0], [-41.0, 0.30, 0.14, -3.5, 240.0], [-39.0, 0.36, 0.27, 1.5, 240.0]];
+ // lane 47 (S3): the hold outline = COL_OUT with its child side on the D3b plane line (+ COL_D3B_IN)
+ function colHold() returns array
+ {
+@@ -2842,7 +2852,7 @@ export function buildCarrierX(context is Context, id is Id, wing is Query, drop
+     // lane 47: the old rounded-rect stations (nose, -38.5, -33, -27, COL_T0; lanes 14 / 38 / 39) are replaced by the 6-corner stations below
+     // lane 47: the collar = ONE closed-spline loft (colLoft): the front stations above (rounded rects as before), then the wing outline
+     var cs = [];
+-    for (var nz in (zs < 0 ? COL_NOSE_HI : COL_NOSE_LO)) cs = append(cs, { "t" : nz[0], "cs" : colBlendC(nz[1], [nz[2], nz[3]]) });   // lane 47: the nose stations (MCP E)
++    for (var nz in (zs < 0 ? COL_NOSE_HI : COL_NOSE_LO)) cs = append(cs, { "t" : nz[0], "cs" : colBlendC2(nz[1], nz[2], [nz[3], nz[4]]) });   // lane 47: the nose stations (S4: buried in the arm)
+     for (var b in COL_BLEND) cs = append(cs, { "t" : b[0], "cs" : colBlend(b[1]) });
+     for (var t in COL_HOLD_TS) cs = append(cs, { "t" : t, "cs" : colHold() });
+     for (var t in COL_OUT_T) cs = append(cs, { "t" : t, "cs" : COL_OUT });
+diff --git a/models/seating/laterals/viewer/review_r5c/cad/l47/progress.txt b/models/seating/laterals/viewer/review_r5c/cad/l47/progress.txt
+index 4f47878..79d872f 100644
+--- a/models/seating/laterals/viewer/review_r5c/cad/l47/progress.txt
++++ b/models/seating/laterals/viewer/review_r5c/cad/l47/progress.txt
+@@ -13,3 +13,4 @@ lane 47 start 20:53 base ca8cb69 FS git fs46, FS1 fs37d, PS1 mv 9a607e8a; task D
+ 22:37 scratch fs47c: built 49 parts, kitErr empty; cap edge R1.5 (dish 9 fixed it); nose cap edges ok-ish; BUT long skin x roof edge (d 8 t -35 z 306 L 105) R0.5 (was R1.5 in fs47b) + nose R0.5 at (3,-42.1,228.9); rim rear R0.5 unchanged (geometry); arm root 1 concave edge no R1.5 (d -5.6 t -23.1 z 204.7, 51 deg crease). -> fs47d: start tangent off, nose child -1.0 kept, dish 9 kept (push_d)
+ 23:02 scratch fs47d: built 49 parts, kitErr empty; long roof edge R2, cap edge R1.5; nose cap 7 sharp (incl. the cap child edge 92 deg L 21 that takes no round), rim at the oval rear R0.5, arm root crease (d -6.2 t -23.1 z 205) no R1.5. MCP H (fs37d arm root list): nose still 7 sharp on LO-S/LO-L, 6 on HI -> not the arm root. MCP I (fs37d nose rects + ANGLE-matched sections): BOOLEAN_INVALID collar+arm in all 3 cases. = 3 failed attempts on the nose/loft transition: STOP (gate 6), reverted to fs47d (attempt saved as nose_attempt3_angleparam.patch). Next: FS1 push of fs47d (byte-identical to the scratch build)
+ 23:25 FS1 PUSH fs47d (byte-identical to scratch): specs 2, PS1 47 -> 49 parts, kitErr empty (postPush ok), carrier tab 29 parts (support_*_wing chair parts + 4x(carrier + 4 carbon)), mv f7b92cb5. Chair Assembly: 2 carriers lost their partIds + 2 flags gone -> REST: inserted 2 carriers + 2 button-2 springs (R with the R kit transform), deleted the 4 dead instances, UI Fix on the 4: 56 inst, 0 sup, 0 missing, all fixed; kit-off 16, 0 missing. Export tr 6b0b45ae (49 parts)
++23:33 !! export/renders showed the wing UNMODIFIED (no socket, supports kept): wing X feature ERROR in PS1 (featureStates is an array: helpers psStatus() is blind to it). Cause: pinHoles concentric rims (#5). Reverted pinHoles to lane 46 -> fs47e; scratch push (push_e) then FS1

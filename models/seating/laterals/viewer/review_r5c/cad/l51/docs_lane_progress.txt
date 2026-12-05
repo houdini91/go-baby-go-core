@@ -1,0 +1,5 @@
+docs lane started 2026-11-30T10:56:09+02:00: A) BOM/guide rewrite, gitignore, REPO_WEIGHT; B) interfere.py deliberate(); C) docs merge + M3 pins + build checks
+A done: BOM_r5c.md + PRINT_GUIDE.md rewritten (commits e8d3816, 88a5bed, f3588b6); .gitignore; REPO_WEIGHT.md. Crush ribs KEPT: FS hexRibsR l.2823 + mesh vol 0.264 mm3 = 2 ribs x 0.0553 mm2 x 2.4.
+B: interfere.py deliberate() extended (depth-bounded <= 0.2, exit 1 on unexplained). l51 run: 30 pairs, 0 unexplained, PASS (interfere_l51_docs.log). l47 control: 42 pairs, 18 unexplained -> FAIL; carrier x wing 16221.189 (L) / 16569.152 (R) UNEXPLAINED (interfere_l47_control.log). Exposure step (unchanged code) still running for exit codes.
+C done: docs merged (conflicts -> r5c-x versions), M5x20 -> M3x20 in release/src + CHANGELOG + laterals README; selftest PASSED; --check 43 problems (docs_build_check.log); PDFs restored. Commit 9fd422a.
+2026-11-30T11:20:08+02:00 coordinator: interference runs killed, EXIT lines not awaited (verdicts as printed: l51 30 pairs 0 unexplained PASS; l47 control 18 unexplained FAIL); any EXIT line in the logs is the kill, not the check.

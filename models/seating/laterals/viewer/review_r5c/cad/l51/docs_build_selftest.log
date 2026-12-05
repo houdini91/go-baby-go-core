@@ -1,0 +1,6 @@
+[1] this tree: exit 1, CHECK FAILED: 43 problems, 1 warnings
+[2] filled copy: exit 0, CHECK PASSED: 0 problems, 1 warnings
+[3] filled copy minus the BT row in the STL list: exit 1, caught: True
+[4] filled copy minus review/connect.png: exit 1, caught: True
+[5] filled copy plus one TO FILL box: exit 1, caught: True
+SELFTEST PASSED

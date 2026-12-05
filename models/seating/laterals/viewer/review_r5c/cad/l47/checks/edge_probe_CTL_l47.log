@@ -1,0 +1,11 @@
+CTL=True; probe 5.5 mm; candidate convex mesh edges: car 5705, btn 755
+rim pass 2 R0 #1 (43 deg)            @ S  18.3  -26.0  257.3:   0 mesh edges (max break   0.0) | kit on, latched: 0/0 | kit on, pressed: 0/0 | connect 6 out, pressed: 0/0 | kit off, latched: 0/0 | kit off, pressed: 0/0
+rim pass 2 R0 #2 (52 deg)            @ S  17.7  -27.6  257.7:   0 mesh edges (max break   0.0) | kit on, latched: 0/0 | kit on, pressed: 0/0 | connect 6 out, pressed: 0/0 | kit off, latched: 0/0 | kit off, pressed: 0/0
+D1 29 deg                            @ S  19.4  -19.9  257.5:   0 mesh edges (max break   0.0) | kit on, latched: 0/0 | kit on, pressed: 0/0 | connect 6 out, pressed: 0/0 | kit off, latched: 0/0 | kit off, pressed: 0/0
+D1 30 deg                            @ S  19.5  -21.3  257.7:   0 mesh edges (max break   0.0) | kit on, latched: 0/0 | kit on, pressed: 0/0 | connect 6 out, pressed: 0/0 | kit off, latched: 0/0 | kit off, pressed: 0/0
+cap low edge R1 (snap arm, L 5.2)    @ S  19.2  -25.4  230.5:   0 mesh edges (max break   0.0) | kit on, latched: 0/0 | kit on, pressed: 0/0 | connect 6 out, pressed: 0/0 | kit off, latched: 0/0 | kit off, pressed: 0/0
+cap edge at the jog R1 (L 1.1)       @ S  19.2  -21.9  257.5:   4 mesh edges (max break   8.7) | kit on, latched: 4/4 | kit on, pressed: 2/4 | connect 6 out, pressed: 2/4 | kit off, latched: 4/4 | kit off, pressed: 2/4
+rim R0.5 t -15.6 z 258.4 (L 6.3)     @ S  19.5  -15.6  258.4:   0 mesh edges (max break   0.0) | kit on, latched: 0/0 | kit on, pressed: 0/0 | connect 6 out, pressed: 0/0 | kit off, latched: 0/0 | kit off, pressed: 0/0
+rim R0.5 t -11.8 z 230.1 (L 1.8)     @ S  18.9  -11.8  230.1:   0 mesh edges (max break   0.0) | kit on, latched: 0/0 | kit on, pressed: 0/0 | connect 6 out, pressed: 0/0 | kit off, latched: 0/0 | kit off, pressed: 0/0
+rim R0.5 t -11.8 z 257.9 (L 1.6)     @ S  19.0  -11.8  257.9:   0 mesh edges (max break   0.0) | kit on, latched: 0/0 | kit on, pressed: 0/0 | connect 6 out, pressed: 0/0 | kit off, latched: 0/0 | kit off, pressed: 0/0
+EXIT=0

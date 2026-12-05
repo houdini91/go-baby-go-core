@@ -1,0 +1,6 @@
+plug t' max in the channel z band: 9.98
+t' 7.0: hits per ray min 2 max 2; first-hit d' range [4.73 4.73 4.73]
+t' 8.0: hits per ray min 2 max 2; first-hit d' range [4.84 4.84 4.84]
+t' 8.5: hits per ray min 2 max 2; first-hit d' range [4.9 4.9 4.9]
+t' 9.0: hits per ray min 1 max 1; first-hit d' range [3.96 3.98 4.  ]
+t' 9.5: hits per ray min 1 max 1; first-hit d' range [4.53 4.53 4.53]

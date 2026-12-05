@@ -1,0 +1,16 @@
+GBG-SP-AR-L-L-LO-r5c carrier.stl         watertight False open edges 0 total length 0.00 mm
+GBG-SP-AR-R-L-LO-r5c carrier.stl         watertight True open edges 0 total length 0.00 mm
+GBG-SP-BT-r5c button.stl                 watertight False open edges 0 total length 0.00 mm
+GBG-SP-BT-r5c button (1).stl             watertight False open edges 0 total length 0.00 mm
+GBG-SP-AR-L-L-LO-r5c carrier.stl plug-ish verts t' max 9.98
+   t' 8.0: hits per ray (z 231,244,257): [4.84, 3.84] | [4.84, 3.84] | [4.84, 3.84]
+   t' 8.5: hits per ray (z 231,244,257): [4.9, 3.89] | [4.9, 3.89] | [4.9, 3.9]
+   t' 9.0: hits per ray (z 231,244,257): [3.96] | [4.04] | [4.0]
+   t' 9.5: hits per ray (z 231,244,257): [4.53] | [4.53] | [4.53]
+   t' 10.0: hits per ray (z 231,244,257): [] | [] | []
+GBG-SP-AR-R-L-LO-r5c carrier.stl plug-ish verts t' max 9.98
+   t' 8.0: hits per ray (z 231,244,257): [4.84, 3.84] | [4.84, 3.84] | [4.84, 3.84]
+   t' 8.5: hits per ray (z 231,244,257): [4.9, 3.89] | [4.9, 3.89] | [4.9, 3.89]
+   t' 9.0: hits per ray (z 231,244,257): [3.96] | [4.04] | [4.0]
+   t' 9.5: hits per ray (z 231,244,257): [4.53] | [4.53] | [4.53]
+   t' 10.0: hits per ray (z 231,244,257): [] | [] | []

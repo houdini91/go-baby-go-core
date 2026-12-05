@@ -1,0 +1,28 @@
+A carrier upright as fitted (PRINT_GUIDE)                 h  165.8 bed     0.0 | bridges max  4.61 | to-bed  1141.2 on-part  919.7 INTERNAL    0.0 | real 11
+      SUPPORT-on-part 230.9 deg 0.0 w 13.73 S [11.4, -23.8, 258.7]
+      SUPPORT-on-part 150.08 deg 0.0 w 15.18 S [19.5, -12.6, 240.4]
+      SUPPORT-to-bed 300.7 deg 0.0 w 21.96 S [6.5, -20.5, 204.9]
+      SUPPORT-to-bed 374.34 deg 6.1 w 18.1 S [-21.6, -31.8, 171.0]
+      SUPPORT-on-part 150.06 deg 0.0 w 15.18 S [19.4, -12.6, 252.5]
+      SUPPORT-on-part 208.17 deg 0.0 w 16.04 S [12.6, 0.1, 257.7]
+      SUPPORT-to-bed 283.13 deg 1.4 w 12.13 S [10.8, 2.2, 211.3]
+      SUPPORT-on-part 52.34 deg 30.2 w 5.68 S [7.6, 4.8, 224.8]
+      SUPPORT-on-part 51.9 deg 30.2 w 5.69 S [7.5, 4.8, 268.8]
+      SUPPORT-to-bed 182.99 deg 0.0 w 18.18 S [-32.8, -25.3, 171.4]
+      SUPPORT-on-part 76.29 deg 0.0 w 11.09 S [-39.5, -28.4, 187.8]
+A wing upright, socket region only (S box as l14)         h  210.7 bed  1000.4 | bridges max  9.28 | to-bed   472.0 on-part   17.2 INTERNAL   18.2 | real 1
+      SUPPORT-to-bed 471.99 deg 31.5 w 14.0 S [20.1, 3.3, 206.3]
+A button -t' face down (PRINT_GUIDE)                      h   28.7 bed    13.6 | bridges max 10.17 | to-bed     0.0 on-part    0.0 INTERNAL    0.0 | real 0
+A button z-high face down (lane 51 audit, control)        h   32.0 bed     5.3 | bridges max  8.76 | to-bed     0.0 on-part    6.6 INTERNAL    0.0 | real 0
+A bolt z up (PRINT_GUIDE)                                 h   27.0 bed   135.2 | bridges max  0.00 | to-bed     0.0 on-part   19.9 INTERNAL    3.3 | real 0
+A bolt z down (symmetric alt)                             h   27.0 bed   135.2 | bridges max  4.91 | to-bed     0.0 on-part    0.0 INTERNAL    0.0 | real 0
+A tell strip flat (largest flat; guide says d' face)      h    1.2 bed    22.6 | bridges max  0.00 | to-bed     0.0 on-part    0.0 INTERNAL    0.0 | real 0
+A depth piece joint end down (l14 vector)                 h   36.0 bed   166.0 | bridges max  3.40 | to-bed   331.7 on-part    3.1 INTERNAL    0.0 | real 1
+      SUPPORT-to-bed 331.71 deg 0.0 w 16.4 S [-39.6, -21.9, 183.0]
+A pad shell child side down (l14 vector)                  h   11.0 bed     0.0 | bridges max  3.22 | to-bed  5979.2 on-part    0.0 INTERNAL   93.4 | real 2
+      SUPPORT-to-bed 5977.21 deg 0.0 w 88.29 S [-66.1, -10.4, 167.9]
+      SUPPORT-internal 93.36 deg 1.3 w 78.3 S [-73.8, -24.0, 172.2]
+A clip ring bottom end (l14 vector)                       h   68.8 bed     0.0 | bridges max  3.60 | to-bed     0.0 on-part    0.0 INTERNAL    0.0 | real 0
+B button -t' face down (stated)                           bed contact   13.5 mm2 | sloped 45-80  118.2 mm2 | bridges 10 (max 6.4) | UNSUPPORTED 1 [(121.3, 6.6, 3.0)]
+B button z-high face down (lane 51 = control)             bed contact    5.5 mm2 | sloped 45-80   61.2 mm2 | bridges 3 (max 4.0) | UNSUPPORTED 7 [(58.0, 6.2, 19.9), (57.8, 6.2, 7.8), (19.4, 3.3, 1.6), (13.6, 3.2, 2.5), (6.6, 2.4, 19.9), (6.5, 2.4, 3.9), (1.2, 0.5, 0.9)]
+B button z up (lane 51 zup)                               bed contact    5.4 mm2 | sloped 45-80   53.2 mm2 | bridges 6 (max 4.0) | UNSUPPORTED 5 [(57.8, 6.2, 19.9), (57.8, 6.2, 7.8), (19.4, 3.3, 0.9), (13.6, 3.2, 2.5), (6.6, 2.4, 3.9)]

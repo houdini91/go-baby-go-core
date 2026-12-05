@@ -1,0 +1,46 @@
+wrote release/GbG_SidePads_r5c_BuildPack.pdf (21 pages), release/GbG_SidePads_r5c_Checklist.pdf (1 page(s))
+WARN  36 expected STL files are not in stl/ yet
+FAIL  TO FILL [Cover] (meta) release date (buildpack.toml [pack] release_date)
+FAIL  TO FILL [Cover] (meta) Onshape version (buildpack.toml [pack] onshape)
+FAIL  TO FILL [Cover] (image) Image missing: review/cover.png The side pads on the chair
+FAIL  TO FILL [What it is and the safety rules] (cad-check) the lane 33 stowage pockets are not built yet
+FAIL  TO FILL [What it is and the safety rules] (cad-check) the R1.5 round on every finger-reachable edge is still OPEN in ACCEPTANCE (lanes 30-31)
+FAIL  TO FILL [What it is and the safety rules] (owner) the tug force; no number is given in the design docs
+FAIL  TO FILL [What it is and the safety rules] (owner) the parent rule for a hot chair
+FAIL  TO FILL [Parts list (BOM)] (flag) flag GBG-SP-FM-r5c BOUGHT or STOCK in the BOM
+FAIL  TO FILL [Parts list (BOM)] (flag) flag GBG-SP-CV-r5c BOUGHT or STOCK in the BOM
+FAIL  TO FILL [Print settings per part] (cad-check) slice the final STLs and add the times and grams here
+FAIL  TO FILL [Assembly] (confirm) This section shows the current, pre-final content of PRINT_GUIDE.md . Check it against the final design, fix the source, then set confirmed = true for
+FAIL  TO FILL [Assembly] (image) Image missing: review/assembly_parts.png All the parts of one side, laid out and labelled by part number
+FAIL  TO FILL [Assembly] (image) Image missing: review/assembly_carrier.png The carrier with its latch parts fitted: bolt, oval button, its 2 springs and the orange tell strip
+FAIL  TO FILL [Assembly] (image) Image missing: review/collar_seam.png Kit on: the collar flush on the wing with one even soft seam (parent side)
+FAIL  TO FILL [Assembly] (image) Image missing: review/assembly_pad.png Depth piece, pad, foam, cover and clip ring
+FAIL  TO FILL [Assembly] (image) Image missing: review/fitted_on_chair.png The kit fitted on the chair
+FAIL  TO FILL [Fitting to the chair: heights and depth pieces] (owner) the rule for choosing the depth with the PT/OT; ACCEPTANCE D7b (pad gap vs chest breadth 138-190 mm) is open
+FAIL  TO FILL [Fitting to the chair: heights and depth pieces] (cad-check) the H1-H6 heights were last verified on the lane 15 carriers (ACCEPTANCE D7); re-run on the final carriers
+FAIL  TO FILL [Fitting to the chair: heights and depth pieces] (image) Image missing: review/heights.png The six pad heights H1-H6 and the depth pieces D0-D3
+FAIL  TO FILL [Connect and release (for parents)] (cad-check) the lane 33 stowage pockets are not built yet
+FAIL  TO FILL [Connect and release (for parents)] (image) Image missing: review/connect.png Connecting the kit
+FAIL  TO FILL [Connect and release (for parents)] (image) Image missing: review/latched_check.png How to see that it is latched: no orange in the button well
+FAIL  TO FILL [Connect and release (for parents)] (image) Image missing: review/release.png Releasing the kit
+FAIL  TO FILL [Test plan (coupon and load tests)] (cad-check) the exact force at 14.3 mm and its pass band, from l47 ACCEPTANCE (not written yet): TBD
+FAIL  TO FILL [Test plan (coupon and load tests)] (image) Image missing: review/spring_weigh.png Test 0: weighing a stock spring pressed to 14.3 mm on a kitchen scale
+FAIL  TO FILL [Deviations] (cad-check) lane 32 estimate, not yet rebuilt
+FAIL  TO FILL [Deviations] (cad-check) their look in the final build
+FAIL  TO FILL [Deviations] (cad-check) the radius measured in the final build
+FAIL  TO FILL [Revision history] (inline) release date
+FAIL  TO FILL [Revision history] (inline) Onshape version and Part Studio microversion of the final CAD
+FAIL  TO FILL [Checklist] (flag) BOUGHT / STOCK
+FAIL  TO FILL [Checklist] (flag) BOUGHT / STOCK
+FAIL  image missing: review/cover.png
+FAIL  image missing: review/assembly_parts.png
+FAIL  image missing: review/assembly_carrier.png
+FAIL  image missing: review/collar_seam.png
+FAIL  image missing: review/assembly_pad.png
+FAIL  image missing: review/fitted_on_chair.png
+FAIL  image missing: review/heights.png
+FAIL  image missing: review/connect.png
+FAIL  image missing: review/latched_check.png
+FAIL  image missing: review/release.png
+FAIL  image missing: review/spring_weigh.png
+CHECK FAILED: 43 problems, 1 warnings
