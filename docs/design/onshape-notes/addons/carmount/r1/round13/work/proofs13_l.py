@@ -37,31 +37,7 @@ RES = json.load(open(OUTJ)) if os.path.exists(OUTJ) else {}
 PY = sys.executable
 
 
-import re as _re
-_ABS = _re.compile(r'(?:/private)?/(?:Users|home|tmp|var/folders)/[^\s"\'),\]]*')
-
-
-def _rel(m):
-    """privacy (PR #23 review, public repo): no host paths in committed results. Repo files -> repo-relative, the venv -> <venv>,
-    anything else (scratch, home) -> <host-path>."""
-    p = m.group(0)
-    if '/site-packages/' in p: return '<venv>/' + p.split('/site-packages/', 1)[1]
-    if '.venv' in p: return '<venv>'
-    if '/docs/' in p: return 'docs/' + p.split('/docs/', 1)[1]
-    return '<host-path>'
-
-
-def _scrub(o):
-    if isinstance(o, str): return _ABS.sub(_rel, o)
-    if isinstance(o, dict): return {k: _scrub(v) for k, v in o.items()}
-    if isinstance(o, list): return [_scrub(v) for v in o]
-    return o
-
-
-def last_line(s):
-    """stderr / traceback -> its last non-empty line only, scrubbed"""
-    ls = [l for l in str(s).splitlines() if l.strip()]
-    return _scrub(ls[-1].strip()) if ls else ''
+from scrub13 import scrub as _scrub, last_line          # privacy (PR #23, public repo): no host paths in committed results
 
 
 def save():

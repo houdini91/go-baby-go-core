@@ -63,4 +63,6 @@ if __name__ == '__main__':
         bins, tot = residual(os.path.join(TMP, 'print', nm + '.stl'))
         res[nm] = dict(total_mm2=tot, bins=bins); print(nm, tot, bins)
     d['print_residual'] = res
-    json.dump(d, open(OUTJ, 'w'), indent=1, default=float)
+    sys.path.insert(0, HERE)
+    from scrub13 import scrub                                  # privacy (PR #23, public repo): no host paths in the committed json
+    json.dump(scrub(d), open(OUTJ, 'w'), indent=1, default=float)
