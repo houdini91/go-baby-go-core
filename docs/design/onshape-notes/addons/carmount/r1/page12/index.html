@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car mount: choose point by point</title>
+<style>
+/* VOICE: calm workshop checklist, plain words
+   IDEA: a job sheet you tick down, one decision per card
+   PICTURE: the real concept renders beside each choice
+   COLOUR and TYPE: paper white, ink, the kit's orange as the one accent; Hanken Grotesk
+   LAYOUT: one column of numbered decision cards, summary + Copy at the end */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#161615);--card:light-dark(#fff,#20201e);--ink:light-dark(#1d1d1b,#ecebe7);--mut:light-dark(#6b6a66,#a3a19b);--line:light-dark(#dcd9d2,#3a3935);--acc:#e8772e;--accs:light-dark(#fdeee3,#3a2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1060px;margin:0 auto;padding:28px max(4vw,14px) 80px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.mut{color:var(--mut);font-size:14px}
+.intro{max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0}
+.card h2{font-size:21px;margin:0 0 4px}
+.card .why{color:var(--mut);margin:0 0 12px;max-width:760px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.opt{display:block;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px 10px 42px;margin:8px 0;position:relative;cursor:pointer;min-height:44px}
+.opt input{position:absolute;left:14px;top:14px;width:18px;height:18px;accent-color:var(--acc)}
+.opt.f{box-shadow:0 0 0 3px var(--acc) inset}
+.opt .pc{font-size:12.5px;color:var(--acc);font-weight:600}
+.view{position:sticky;top:12px;align-self:start}
+.big{aspect-ratio:1400/860;width:100%;border-radius:10px;border:1px solid var(--line);background:#f4f2ee;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.big img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.big .soon{color:#6b6a66;font-size:14px;padding:20px;text-align:center}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:6px}
+.thumbs button{padding:0;border:2px solid transparent;background:none;min-height:0;border-radius:6px;flex:none;width:86px;height:54px;overflow:hidden}
+.thumbs button.on{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .x{font-size:11px;color:#6b6a66;display:flex;align-items:center;justify-content:center;height:100%;background:#eeebe5}
+.nb{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:13px;color:var(--mut)}
+.nb button{padding:4px 12px;min-height:36px;font-size:14px}
+.both{display:none;border-left:4px solid var(--acc);padding:6px 10px;margin-top:8px;background:var(--accs);border-radius:0 8px 8px 0}
+.both.on{display:block}
+.opt:has(input:checked){border-color:var(--acc);background:var(--accs)}
+.opt b{display:block}
+.opt .d{font-size:14.5px;color:var(--mut)}
+.def{font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+figure{margin:0}
+figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#f4f2ee}
+figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);min-height:44px;margin-top:6px}
+textarea:focus,input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sum{border:2px solid var(--acc)}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+button{font:600 16px 'Hanken Grotesk',sans-serif;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 20px;min-height:44px;cursor:pointer}
+.ok{color:#2e7d4f;font-weight:600;margin-left:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+nav a{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--ink);text-decoration:none}
+nav a.ch{border-color:var(--acc)}
+#zoom{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:96vw;max-height:94vh;border-radius:8px;background:#fff}
+
+.recs{border:2px solid var(--acc)}
+.recs ol{margin:6px 0 10px;padding-left:22px}.recs li{margin:5px 0}
+.recs .r{color:var(--mut);font-size:14.5px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.tk{position:absolute;left:0;top:0;width:40px;height:100%;cursor:pointer}
+</style></head><body><main>
+<p class="mut">GoBabyGo chair · car mount · round 10 · 3 Dec 2026</p>
+<h1>Car mount: choose point by point</h1>
+<p class="intro">We're back on the earlier sketch (runner + spine), building it up slowly. Each card has the options and its pictures. <b>Click an option to see its pictures</b> on the right; arrows or thumbnails flip through them. Tick <b>one or more</b> options. If you tick two, a box opens to say what to keep from each, and we'll combine them. Then press <b>Copy my choices</b> at the bottom and paste it into the chat. Nothing gets built until we've agreed.</p>
+<p class="mut">Pictures are concept shapes. The car is an estimate; strength numbers are paper estimates. New pictures marked "rough concept" are quick sketches of options we never drew before.</p>
+
+<section class="card recs" id="recs"><h2>My recommended choices</h2>
+<p class="why">What I'd pick and why, in one line each. These start ticked. "Use all my picks" resets every card to them.</p>
+<ol id="reclist"></ol>
+<div class="row"><button id="useRec" type="button">Use all my picks</button><span class="mut">Your notes are kept.</span></div></section>
+
+<nav id="nav"></nav>
+<div id="cards"></div>
+<div class="card sum" id="summary"><h2>Your choices</h2><p class="why">This is what I'll work from. Copy it and paste it into the chat.</p>
+<pre id="out"></pre><button id="copy" type="button">Copy my choices</button><span id="copied" class="ok" hidden>Copied</span></div>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+{
+const v=n=>'img/v1_'+n+'.png',h=n=>'img/hg_'+n+'.png',t=n=>'img/p10_'+n+'.png',x=n=>'img/x_'+n+'.png',N=n=>'new/'+n+'.png';
+const P=[
+{id:'base',t:'Starting design',why:'You said the earlier sketch was better. Which design we build on.',rec:'A',rw:'Your call, and nothing sticks out in front. The back rail gets fixed in point 8.',o:[
+['A','Earlier sketch: runner + spine, keys + bolts','Runners under each side of the chair, back key in a rail, M6 bolts down through the chair into the runners.',[[v('hero'),'Seat in, 0°, chair 60 mm forward'],[v('lineup'),'The parts family'],[v('after'),'Chair base change (purple)'],[x('overhang'),'Expert sketch: chair pushed forward'],[v('cutseat'),'On the cut-down seat base']]],
+['B','Hinge version (last page)','Front hook on a pin, rear click latch. You didn\'t like it; shown for comparison.',[[h('hero'),'Hinge version, main view'],[h('hinge'),'Pin and hooks at the runner nose (sticks out ahead)'],[h('latch_c'),'Rear click latch']]],
+['C','Page 10: T-slot rail and key','The older back rail and key, same runners.',[[t('r_after'),'Chair base with the T-slot'],[t('r_key'),'Key sliding into the T-slot'],[t('q_key'),'Key, lip cut'],[t('f_lock'),'Front lock screw']]]]},
+{id:'ahead',t:'Anything sticking out ahead of the chair',why:'The hinge version had the runner nose and pin in front of the chair. This sets the rule.',rec:'A',rw:'Clean look, nothing for legs to hit. The chin still carries the overhang under the chair.',o:[
+['A','Nothing, ever','Every mount part stays behind the chair\'s front edge (seen from above), at every tilt and position.',[[N('ahead_A_top'),'Top view: red line = chair front; nothing crosses it'],[v('hero'),'Earlier sketch: the chin stays under the chair']]],
+['B','Up to 10 mm allowed','A rounded runner tip may peek out a little if it buys strength.',[[N('ahead_B_top'),'Top view: tip ≤ 10 mm past the line']]],
+['C','No rule','Whatever the strength needs.',[[h('hinge'),'Example: the hinge nose ahead of the chair']]]]},
+{id:'over',t:'Chair forward, front over air',why:'Your earlier ask: the chair may sit forward of the car seat, part of it over air.',rec:'A',rw:'Keeps the flexibility you asked for, at 2× strength up to about 60 mm.',o:[
+['A','Runner chin under the chair','The runner front drops down in front of the car seat edge but stays under the chair. About 60–66 mm overhang at 2× strength.',[[v('hero'),'Chair front 60 mm past the seat edge'],[x('section'),'Side sections at 0° and 20°'],[x('mech'),'Mechanical expert\'s sketch'],[x('overhang'),'Overhang view']]],
+['B','No overhang','The chair always sits fully on the seat. Simplest, less flexible.',[[N('over_B_full'),'Chair fully on the seat']]],
+['C','Overhang only on the cut-down base','With the car seat kept whole, no overhang.',[[v('cutseat'),'Cut-down base']]]]},
+{id:'joint',t:'How the chair connects to the runners',why:'What holds the chair to the mounts every day.',rec:'A',rw:'Proven on paper (≥ 2×), one tool, the keys mean it can only go on one way.',o:[
+['A','Pill keys + 4 M6 from the top','Shaped keys drop into sockets in the chair base, then 2 M6 per side from inside the seat. One 4 mm hex key.',[[v('lock'),'Keys + bolts through the chair'],[t('u_keys'),'Keys drop into the sockets'],[v('lineup'),'One key shape everywhere']]],
+['B','Keys + snap clip + 2 M6','A click tells you it is seated; fewer bolts.',[[N('joint_B_snap'),'Snap clip over the runner'],[N('joint_B_snap_2'),'Close-up']]],
+['C','Slide-on rail + 1 lock screw','Chair slides back onto the runners; one screw stops it.',[[N('joint_C_slide'),'Slide-on rail'],[N('joint_C_slide_2'),'Close-up']]]]},
+{id:'place',t:'Getting the mounts in exactly the right place',why:'Your point: once the chair is off, you can\'t find the spot again.',rec:'A',rw:'What you asked for: the chair itself is the jig, screws hold the place.',o:[
+['A','Access holes through the chair','Chair goes on with the mounts attached to it. Drive tack screws down through holes in the seat into the car seat. Lift the chair: the mounts stay put. Then finish all screws.',[[N('place_A_holes'),'Driver down through an access hole'],[N('place_A_holes_2'),'Side section'],[v('i3'),'Earlier: long bit through the back lock slot']]],
+['B','Tape pads, lift the chair off','Sticky pads hold the mounts while you lift the chair. No holes.',[[v('i1'),'1. Kit rides on the chair'],[v('i2'),'2. Place and press'],[v('i4'),'3. Lift: everything stays'],[v('i5'),'4. Runners as drill guides'],[v('i6'),'5. Spools and screws'],[v('i7'),'6. Chair back on']]],
+['C','Printed drilling template','Mark the holes from a template, then fit the mounts.',[[N('place_C_template'),'Template on the seat']]]]},
+{id:'holes',t:'The access holes themselves',why:'Holes in the chair seat must not trap a finger when the kit is off.',rec:'A',rw:'Above 12 mm a finger can\'t get stuck, and the cushion hides them.',o:[
+['A','Round Ø13 through-holes under the cushion','2 per runner + the back lock slot.',[[N('holes_A_round'),'Ø13 hole, cushion over it']]],
+['B','Same, with printed plug caps','Neat look, caps to lose.',[[N('holes_B_caps'),'Plug caps, one lifted']]],
+['C','Slots instead of round holes','More room to adjust, weaker seat.',[[N('holes_C_slots'),'Slots 13 × 30']]]]},
+{id:'rear',t:'The rear tack (there\'s no room for it)',why:'The earlier check found the rear tack about 13 mm short of room.',rec:'A',rw:'No new hole, no longer runner; the bush centres it exactly.',o:[
+['A','Tack through the rear spool hole','A printed centring bush in the spool hole; the tack comes out before you drill the big hole.',[[N('rear_A_bush'),'Tack through the spool hole'],[N('rear_A_bush_2'),'Section']]],
+['B','Lengthen the runner ~13 mm at the back','Makes room for its own tack hole.',[[N('rear_B_longer'),'Longer runner, old outline dashed']]],
+['C','Front tacks only, tape at the rear','Fewer holes; the back can twist a little.',[[N('rear_C_tape'),'Tape pad at the rear']]]]},
+{id:'rail',t:'Back rail in the chair',why:'The earlier dovetail jammed and left a 13 mm finger trap.',rec:'A',rw:'No trap, no jamming; the key just drops in.',o:[
+['A','Open U-rail, no lips','Key drops straight in; nothing to trap a finger.',[[h('rail'),'U-rail 20 × 7, key standing in it']]],
+['B','T-slot with the top lip cut (page 10)','Holds the key sideways better; deeper groove.',[[t('r_key'),'T-slot'],[t('r_after'),'In the chair base']]],
+['C','Dovetail (earlier sketch)','Known to jam and trap a finger.',[[N('rail_C_dovetail'),'Dovetail: 13 mm finger gap'],[v('lock'),'In the earlier sketch']]]]},
+{id:'gap',t:'Bridging the gap to the car seat back',why:'The gap behind the chair changes with each car, tilt and forward position.',rec:'A',rw:'Three parts cover every car; they only stack one way.',o:[
+['A','Stackable layers 11 / 22 / 44 mm','Lego-style; the foot screws into the seat back.',[[v('gap_matrix'),'Which layers fill which gap'],[v('spine11'),'11 mm'],[v('spine22'),'22 mm'],[v('spine44'),'44 mm'],[v('gap_foot'),'Foot on an uneven seat back']]],
+['B','One printed block per car','Printed to measure. Exact, but one-off.',[[N('gap_B_block'),'One solid block']]],
+['C','Screw-adjust','A threaded stop you wind out. Fiddly, can loosen.',[[N('gap_C_screw'),'Screw-adjust stop']]]]},
+{id:'fwd',t:'Forward positions',why:'You asked for more than one place to connect the chair.',rec:'A',rw:'Move the chair without new holes in the car seat, if the plastic between holes is thick enough.',o:[
+['A','2 bolt-hole rows, 25 mm apart','Move the chair without re-drilling the car seat. A 3rd row would hit the runner nose.',[[N('fwd_A_rows'),'Rows in the runner'],[N('fwd_A_rows_2'),'Chair at 0 and +25'],[h('stations'),'Same idea on the hinge page']]],
+['B','One position','Move it by reprinting the runner or chin.',[[v('hero'),'One position']]],
+['C','Long slot','Any position. Can slip in a hard stop.',[[N('fwd_C_slot'),'Long slot']]]]},
+{id:'extras',t:'Extra zip-tie slots and screw holes',why:'General flexibility for odd cars.',rec:'A',rw:'Useful where they are, without making the parts look busy.',o:[
+['A','Where they make sense','Runner tail, chin, back foot, layers.',[[v('extras_foot'),'Extras on the back'],[h('extras'),'Extras on the runners']]],
+['B','None','Cleanest look.',[[N('extras_B_none'),'No extras']]],
+['C','Lots, everywhere','Most options, busier look.',[[N('extras_C_lots'),'Many extras']]]]},
+{id:'rubber',t:'Rubber under the mounts',why:'The 3 mm rubber sheet already in your cart.',rec:'A',rw:'Helps on slippery seats; not needed on every car.',o:[
+['A','Optional','Use it when the seat is slippery or hard.',[[v('extras_rubber'),'Rubber strips under the runners']]],
+['B','Always','Every install uses it.',[[v('extras_rubber'),'Rubber strips under the runners']]],
+['C','None','Printed parts sit straight on the seat.',[[v('hero'),'No rubber']]]]},
+{id:'tilt',t:'Tilt angles',why:'How far back the chair tilts.',rec:'A',rw:'Solid, nothing to loosen; print only the pair you need.',o:[
+['A','One runner pair per angle: 0 / 10 / 20 / 30°','Print the pair you need.',[[v('tilt10'),'10°'],[v('tilt30'),'30°'],[v('lineup'),'All runners']]],
+['B','Fewer angles: 0 / 15 / 30°','Less printing.',[[N('tilt_B_15'),'0 / 15 / 30 runners']]],
+['C','One adjustable wedge','One part, but adds joints that can loosen.',[[N('tilt_C_adjust'),'Adjustable wedge']]]]}
+];
+const LS='gbg-cm-r10b';let st={};try{st=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const focus={},idx={};
+document.getElementById('reclist').innerHTML=P.map(p=>{const o=p.o.find(o=>o[0]===p.rec);return `<li><a href="#p-${p.id}"><b>${esc(p.t)}</b></a>: ${o[0]}. ${esc(o[1])}<br><span class="r">${esc(p.rw)}</span></li>`}).join('');
+const cards=document.getElementById('cards');
+cards.innerHTML=P.map((p,i)=>{const picks=(st[p.id]&&st[p.id].v)||[p.rec];focus[p.id]=picks[0];idx[p.id]=0;
+return `<section class="card" id="p-${p.id}"><h2>${i+1}. ${esc(p.t)}</h2><p class="why">${esc(p.why)}</p><div class="grid"><div>${p.o.map(o=>`<div class="opt" data-p="${p.id}" data-o="${o[0]}"><label class="tk" title="Tick to choose"><input type="checkbox" name="${p.id}" value="${o[0]}" aria-label="Choose ${o[0]}" ${picks.includes(o[0])?'checked':''}></label><b>${o[0]}. ${esc(o[1])}${o[0]===p.rec?'<span class="def">my pick</span>':''}</b><span class="d">${esc(o[2])}</span><br><span class="pc">${o[3].length} picture${o[3].length>1?'s':''}: click to view · tick the box to choose</span></div>`).join('')}
+<div class="both" id="b-${p.id}"><b>You ticked more than one.</b> What should we keep from each?<textarea id="m-${p.id}" rows="2">${esc((st[p.id]&&st[p.id].m)||'')}</textarea></div>
+<label class="mut" for="n-${p.id}">Note (optional)</label><textarea id="n-${p.id}" rows="2">${esc((st[p.id]&&st[p.id].n)||'')}</textarea></div>
+<div class="view"><div class="big" id="big-${p.id}"></div><div class="nb"><button class="ghost" data-nav="-1" data-p="${p.id}" type="button">‹ Prev</button><span id="cap-${p.id}"></span><button class="ghost" data-nav="1" data-p="${p.id}" type="button">Next ›</button></div><div class="thumbs" id="th-${p.id}"></div></div></div></section>`}).join('');
+function pics(pid){const p=P.find(q=>q.id===pid);return p.o.find(o=>o[0]===focus[pid])[3]}
+function show(pid){const ps=pics(pid),i=idx[pid]=(idx[pid]+ps.length)%ps.length,[src,cap]=ps[i];
+const big=document.getElementById('big-'+pid);big.innerHTML=`<img src="${src}" alt="${esc(cap)}">`;
+big.firstChild.onerror=()=>{big.innerHTML='<div class="soon">Picture coming: being drawn now.<br>'+esc(cap)+'</div>'};
+document.getElementById('cap-'+pid).textContent=`${focus[pid]} · ${i+1}/${ps.length}: ${cap}`;
+document.getElementById('th-'+pid).innerHTML=ps.map((q,j)=>`<button type="button" class="${j===i?'on':''}" data-th="${j}" data-p="${pid}" aria-label="${esc(q[1])}"><img src="${q[0]}" alt="" onerror="this.outerHTML='<span class=x>coming</span>'"></button>`).join('');
+document.querySelectorAll(`#p-${pid} .opt`).forEach(l=>l.classList.toggle('f',l.dataset.o===focus[pid]))}
+P.forEach(p=>show(p.id));
+cards.addEventListener('click',e=>{const l=e.target.closest('.opt');if(l&&focus[l.dataset.p]!==l.dataset.o){focus[l.dataset.p]=l.dataset.o;idx[l.dataset.p]=0;show(l.dataset.p)}
+const n=e.target.closest('[data-nav]');if(n){idx[n.dataset.p]+=+n.dataset.nav;show(n.dataset.p)}
+const tb=e.target.closest('[data-th]');if(tb){idx[tb.dataset.p]=+tb.dataset.th;show(tb.dataset.p)}});
+const nav=document.getElementById('nav');
+function upd(){const lines=['Car mount round 10 choices:'];let nv='';
+P.forEach((p,i)=>{const vs=[...document.querySelectorAll(`input[name=${p.id}]:checked`)].map(c=>c.value);const n=document.getElementById('n-'+p.id).value.trim(),m=document.getElementById('m-'+p.id).value.trim();
+document.getElementById('b-'+p.id).classList.toggle('on',vs.length>1);st[p.id]={v:vs,n,m};
+const same=vs.length===1&&vs[0]===p.rec;
+lines.push(`${i+1}. ${p.t}: ${vs.length?vs.map(k=>k+'. '+p.o.find(o=>o[0]===k)[1]).join(' + '):'(nothing ticked)'}${same?' (my pick)':' (CHANGED)'}${vs.length>1&&m?' / keep: '+m:''}${n?' / note: '+n:''}`);
+nv+=`<a href="#p-${p.id}" class="${same?'':'ch'}">${i+1}. ${vs.join('+')||'?'}</a>`});
+document.getElementById('out').textContent=lines.join('\n');nav.innerHTML=nv;try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}}
+cards.addEventListener('change',upd);cards.addEventListener('input',upd);
+document.getElementById('useRec').addEventListener('click',()=>{P.forEach(p=>document.querySelectorAll(`input[name=${p.id}]`).forEach(c=>c.checked=c.value===p.rec));upd()});
+upd();
+document.getElementById('copy').addEventListener('click',async()=>{const tx=document.getElementById('out').textContent;const ok=document.getElementById('copied');
+try{await navigator.clipboard.writeText(tx);ok.textContent='Copied';}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='Selected: press Ctrl+C';}ok.hidden=false;});
+const z=document.getElementById('zoom');document.addEventListener('click',e=>{if(e.target.matches('.big img')){z.firstChild.src=e.target.src;z.style.display='flex'}else if(e.target.closest('#zoom'))z.style.display='none'});
+}
+</script></body></html>

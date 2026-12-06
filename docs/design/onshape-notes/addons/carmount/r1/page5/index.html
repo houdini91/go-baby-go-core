@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car mount round 4: the minimal kit</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--card:#fff;--line:#d9d6cf;--part:#e8772e;--ok:#2e7d4f;--warn:#9a3412;--no:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--fg:#ecebe7;--mut:#a3a19b;--card:#21211f;--line:#3a3935;--ok:#6fcf97;--warn:#f0a070;--no:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 70px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:22px;margin:40px 0 8px;border-top:1px solid var(--line);padding-top:22px}
+.mut{color:var(--mut);font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;border:1.5px solid var(--part);color:var(--warn);margin:2px 4px 2px 0}
+.lead{font-size:18px;max-width:880px}
+.say{max-width:880px}
+.shots{display:grid;gap:14px;margin-top:12px;grid-template-columns:1fr}
+.pair{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{width:100%;display:block;cursor:zoom-in;background:#f4f2ee}
+figcaption{font-size:14px;padding:8px 12px 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.note{border-left:4px solid var(--part);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;max-width:900px}
+.rec{border:2px solid var(--part);border-radius:12px;padding:12px 16px;background:var(--card);max-width:900px}
+#zoom{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+#zoom img{max-width:96vw;max-height:94vh;border-radius:8px;background:#fff}
+</style>
+</head>
+<body>
+<main>
+<div class="mut">GoBabyGo chair · car mount · round 4 · 2 Dec 2026</div>
+<h1>Car mount round 4: the minimal kit</h1>
+<div><span class="pill">orange = new printed parts, APPROXIMATE concept shapes</span><span class="pill">chair = real CAD (l62)</span><span class="pill">cars = ESTIMATE shells</span></div>
+<p class="lead">Your three rejections are built in: <b>nothing at the back</b>, <b>no big base</b> (two cut beams and small clamps), and <b>no riser</b> (two narrow tilt strips, chair stays on the seat). Printed plastic drops from 0.6–4.5 kg in round 3 to <b>0.1–0.34 kg</b>.</p>
+
+<div class="rec"><b>Recommendation</b>
+<ul>
+<li><b>Back: nothing.</b> The chair just rests against the car seat back. Wobble stays at or under 3 mm in every case we checked, because the bottom is now wide: 4 small pads sit at the chair's corners, not under the screws.</li>
+<li><b>Seat in, no tilt (96 g printed):</b> 4 corner pads + 4 bolt spacers on top. The chair's own 4 × M6 go down through the seat into 4 jaws that clamp 2 square tubes under the seat skin. The tubes' end caps push on the seat's front wall.</li>
+<li><b>Seat out, no tilt (155 g printed):</b> the same 2 tubes, cut to the opening length, sit in 4 small end shoes on the ledges. 4 saddles clamp the tubes and take the chair's M6.</li>
+<li><b>Tilt:</b> add 2 strips per angle (129 / 157 / 186 g a pair at 10 / 20 / 30°). <b>Tilt mainly with the seat out.</b> On the seat, only 10° fits in most cars, and tilt always moves the child forward there.</li>
+<li><b>One change from your idea:</b> the beams are <b>20 × 20 steel square tube, not 20 mm PVC</b>. In a hard stop, PVC reaches only 0.16× of what it needs (we need 2×). See section 6.</li>
+</ul></div>
+
+<h2>1. Where the parts sit (from above)</h2>
+<div class="shots pair">
+<figure style="max-width:620px"><img src="img/plan.svg" alt="plan sketch"><figcaption>Corner pads are as far out as the chair allows; the strap webbing under the arm rests stays clear. Tubes run front to back beside the screw columns.</figcaption></figure>
+</div>
+
+<h2>2. No tilt, car seat in (the usual case)</h2>
+<p class="say">You drill down through the chair's own 4 holes (the chair is the drill guide). Under the seat skin: 2 tubes and 4 jaws. Nothing at the back.</p>
+<div class="shots pair">
+<figure><img src="img/a_M_iso.png" alt="no tilt seat in"><figcaption>Medium car (Jeep), car cut open.</figcaption></figure>
+<figure><img src="img/a_M_side.png" alt="no tilt seat in section"><figcaption>Cut through the left tube: screw → chair → spacer → seat skin → jaw on the tube → nut. The end cap pushes on the seat's front wall.</figcaption></figure>
+</div>
+
+<h2>3. No tilt, car seat out, on 2 beams</h2>
+<p class="say">The tubes are cut to the opening length and run front to back, so a hard stop pushes along them into the front shoe. Each shoe takes 1 M5 into the ledge, with a printed bar under the ledge.</p>
+<div class="shots pair">
+<figure><img src="img/b_M_iso.png" alt="seat out"><figcaption>Seat out: 2 tubes, 4 shoes, 4 saddles.</figcaption></figure>
+<figure><img src="img/b_M_side.png" alt="seat out section"><figcaption>Cut through the left tube. The front saddle reaches under the chair's front edge, so the chair tips about its edge, not about its screws.</figcaption></figure>
+</div>
+
+<h2>4. Tilt with 2 narrow strips (no riser, no setback)</h2>
+<p class="say">The chair's rear edge stays on the seat and the front rises. The chair slides forward only as far as it must to clear the top of the seat back. Each strip has a push lip in front of the chair, a low toe at the back for sideways stance, and open windows (45° corners) to save plastic. It is printed lying on its side.</p>
+<div class="shots pair">
+<figure><img src="img/c_M_10.png" alt="10"><figcaption>10° on the seat: fits.</figcaption></figure>
+<figure><img src="img/c_M_20.png" alt="20"><figcaption>20° on the seat: fits in the Jeep (6 of 13 cars).</figcaption></figure>
+<figure><img src="img/c_M_30.png" alt="30"><figcaption>30° on the seat: fits in the Jeep (front edge 77 mm inside the seat), but the knee reaches the wheel unless it comes off.</figcaption></figure>
+<figure><img src="img/c_S_10.png" alt="small car 10 does not fit"><figcaption><span class="no">Does not fit:</span> small car (8 in seat depth), even at 10°. The chair already fills that seat at no tilt.</figcaption></figure>
+<figure><img src="img/b_M_30.png" alt="seat out 30"><figcaption>Seat out, 30°: the same strips on the saddles. This is the tilt we recommend.</figcaption></figure>
+<figure><img src="img/c_M_30_iso.png" alt="30 iso"><figcaption>30° on the seat from the front.</figcaption></figure>
+</div>
+<table>
+<tr><th>13 cars</th><th>0°</th><th>10°</th><th>20°</th><th>30°</th></tr>
+<tr><td>on the seat: chair stays inside the seat</td><td>8</td><td>8</td><td>6</td><td>6</td></tr>
+<tr><td>on the seat: hip moves (− = forward, mm)</td><td>0</td><td>−11…−39</td><td>−22…−81</td><td>−36…−133</td></tr>
+<tr><td>seat out: fits</td><td>13</td><td>13</td><td>13</td><td>7</td></tr>
+<tr><td>seat out: hip vs seat-in no tilt (mm)</td><td>+40</td><td>+18…+34</td><td>−5…+29</td><td>−34…+21</td></tr>
+<tr><td>knee too close to the wheel (wheel on): seat in / seat out</td><td>0 / 0</td><td>0 / 0</td><td>5 / 0</td><td>10 / 7</td></tr>
+<tr><td>sideways tip margin (need ≥ 1)</td><td colspan="4">1.93 worst (both modes, all angles)</td></tr>
+</table>
+<p class="mut">The 5 cars that never fit on the seat have a listed seat depth of 7.5–8 in. That figure may be the cushion only, so measure it.</p>
+
+<h2>5. The back: nothing</h2>
+<p class="say">The chair back only leans on the car seat back. That stops backward push, which is all the seat back can do without nuts behind it. Forward and sideways wobble are held by the bottom.</p>
+<div class="shots pair">
+<figure><img src="img/k_M_0.png" alt="back no tilt"><figcaption>No tilt: the chair back on the seat back (cut at the centreline).</figcaption></figure>
+<figure><img src="img/k_M_30.png" alt="back 30"><figcaption>30°: the chair touches only the seat back's top corner, so a locator on the seat back's face could not reach the chair anyway.</figcaption></figure>
+</div>
+<table>
+<tr><th>Headrest movement under 50 N (limit 3 mm), worst direction</th><th>seat stiffness 75 N/mm per screw (soft)</th><th>150</th><th>300</th></tr>
+<tr><td>round-3 layout (pucks only under the screws), nothing at the back</td><td class="n no">4.8</td><td class="n">2.4</td><td class="n">1.2</td></tr>
+<tr><td><b>corner pads, nothing at the back</b> (no tilt)</td><td class="n ok">2.5</td><td class="n">1.3</td><td class="n">0.6</td></tr>
+<tr><td><b>tilt strips + toe, nothing at the back</b> (10–30°)</td><td class="n ok">3.0</td><td class="n">1.5</td><td class="n">0.8</td></tr>
+<tr><td>seat out on 2 steel square tubes (computed, not swept)</td><td colspan="3" class="n ok">1.1 no tilt · 1.0 tilt</td></tr>
+<tr><td>seat out on 2 PVC tubes</td><td colspan="3" class="n no">32 (sideways)</td></tr>
+</table>
+<p class="mut">The carbon tubes in the chair frame keep the chair itself stiff: their own sideways bend at the headrest is 0.013 mm. They are why the chair can be treated as rigid, but they don't stop the base rocking; that is the bottom's job. A thin locator between the chair and the seat back helps only sideways, and corner pads already cover sideways.</p>
+
+<h2>6. Why steel square tube, not PVC</h2>
+<p class="say">Round 1 tested PVC under the chair's weight only. Round 4 adds the hard stop's tipping force: in a 1.4 kN stop the chair tips forward, and its rear screws pull up about 1,060 N each. Over a 300–376 mm opening, that bends the beam a lot.</p>
+<table>
+<tr><th>beam, front to back, worst car, hot car</th><th>weight only</th><th>hard stop</th><th></th></tr>
+<tr><td>20 mm PVC</td><td class="n">0.45</td><td class="n no">0.16</td><td>would need 13 tubes a side</td></tr>
+<tr><td>PVC + 16 mm carbon tube inside</td><td class="n">2.30</td><td class="n no">0.84</td><td></td></tr>
+<tr><td>20 mm round steel tube 20×2</td><td class="n">3.88</td><td class="n no">1.42</td><td></td></tr>
+<tr><td>20 × 20 aluminium square tube</td><td class="n">2.80</td><td class="n no">1.02</td><td></td></tr>
+<tr><td><b>20 × 20 × 2 steel square tube</b></td><td class="n">6.58</td><td class="n ok">2.41</td><td>about 0.4 kg a tube, hardware-store stock</td></tr>
+<tr><td>side to side instead (any section)</td><td></td><td class="n no">≤ 0.68</td><td>longer span, and the push goes sideways into it</td></tr>
+</table>
+<p class="mut">The same hard-stop check would also fail round 3's bridge base (0.62). Seat in, PVC under the skin fails too (0.79), so both modes use the same steel tube.</p>
+
+<h2>7. Exploded</h2>
+<div class="shots pair">
+<figure><img src="img/x_a.png" alt="exploded seat in"><figcaption>Seat in: 4 M6 → chair → 4 corner pads + 4 spacers → seat → 4 jaws on 2 tubes (end caps) → 4 nuts.</figcaption></figure>
+<figure><img src="img/x_b.png" alt="exploded seat out"><figcaption>Seat out: 4 M6 → chair → 4 saddles on 2 tubes → 4 end shoes on the ledges (M5 + bar each).</figcaption></figure>
+</div>
+
+<h2>8. Fitting it: position with the chair, then fix</h2>
+<div class="shots pair">
+<figure><img src="img/e_1.png" alt="step 1"><figcaption><b>1</b> Chair in, on its 4 corner pads. Swap pads where it rocks.</figcaption></figure>
+<figure><img src="img/e_2.png" alt="step 2"><figcaption><b>2</b> Draw round it. Drill Ø6.5 down through the chair's own 4 holes: the chair is the jig.</figcaption></figure>
+<figure><img src="img/e_3.png" alt="step 3"><figcaption><b>3</b> Lift the chair off. Unscrew the car seat and fit the 2 tubes + 4 jaws under its skin (jaws slide to the holes).</figcaption></figure>
+<figure><img src="img/e_4.png" alt="step 4"><figcaption><b>4</b> Chair back on, 4 × M6 into the jaws. Done. To add tilt: drill 4 more holes through the strips, swap pads for strips.</figcaption></figure>
+</div>
+
+<h2>9. Grams (printed PETG, Medium car)</h2>
+<table>
+<tr><th>part</th><th>count</th><th>g each</th></tr>
+<tr><td>corner pad Ø30 (2–5 mm here; up to 19 g on the small car's curved seat)</td><td>4</td><td class="n">1.6–3.1</td></tr>
+<tr><td>bolt spacer Ø24</td><td>4</td><td class="n">1.0–2.7</td></tr>
+<tr><td>jaw (seat in)</td><td>4</td><td class="n">16.6</td></tr>
+<tr><td>tube end cap (seat in)</td><td>2</td><td class="n">6.4</td></tr>
+<tr><td>end shoe (seat out)</td><td>4</td><td class="n">10.3</td></tr>
+<tr><td>saddle, rear / front (seat out)</td><td>2 + 2</td><td class="n">19.4 / 37.3</td></tr>
+<tr><td>tilt strip 10° / 20° / 30°</td><td>2 per angle</td><td class="n">64.6 / 78.5 / 92.9</td></tr>
+</table>
+<table>
+<tr><th>configuration</th><th>round 4</th><th>round 3</th></tr>
+<tr><td>no tilt, seat in</td><td class="n ok">96 g</td><td class="n">641 g</td></tr>
+<tr><td>no tilt, seat out</td><td class="n ok">155 g</td><td class="n">1,594 g</td></tr>
+<tr><td>tilt 10 / 20 / 30°, seat in</td><td class="n ok">225 / 253 / 281 g</td><td class="n">1,674 / 2,225 / 2,704 g</td></tr>
+<tr><td>tilt 20 / 30°, seat out</td><td class="n ok">307 / 335 g</td><td class="n">4,531 g (20° + H40 riser)</td></tr>
+</table>
+<p class="mut">Both rounds were measured with one rule on the concept meshes: 1.2 mm walls + 30 % infill, PETG 1.27 g/cm³. Not included: the steel tubes (0.75 kg seat in, 0.8 kg seat out, per pair).</p>
+
+<h2>10. What this rests on</h2>
+<p class="mut">Every check has a negative control that came back red. Fit uses the review-2 kinematics (controls C1–C4 red, plus an overhang control). Wobble reproduces round 3's 2.86 mm, with a rigid-base control of 0.000. Strength: every recommended item is ≥ 2.20, and both controls fail as they should. Beams reproduce review 1's PVC 0.86. Seat stiffness per screw is an ESTIMATE (75–600 N/mm), so measure it on the Jeep: press 100 N on one screw. The bottom needs ≥ 64 N/mm for forward wobble ≤ 3 mm. Pinch, finger traps, printability and assembly are not run (no CAD yet). Files: round4/ROUND4.md, round4/proofs/.</p>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+const z=document.getElementById('zoom');
+document.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{z.querySelector('img').src=im.src;z.style.display='flex';}));
+z.onclick=()=>z.style.display='none';
+</script>
+</body>
+</html>
