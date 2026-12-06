@@ -1,0 +1,54 @@
+{
+ "C1 base": {
+  "removed_cm3": 28.8,
+  "grams_before": 462.6,
+  "grams_after": 462.1,
+  "dg": -0.6,
+  "note": "less plastic, but more wall area: at the 20 % infill rule the reprint weighs about the same"
+ },
+ "C2 wall in front of the rail floor": {
+  "min_mm": 13.0,
+  "at": [
+   -14,
+   108.0,
+   58
+  ],
+  "limit": ">= 8",
+  "verdict": "PASS"
+ },
+ "C2 CONTROL 16 mm deep rail (must be < 8, RED)": {
+  "min_mm": 1.0,
+  "ok": true
+ },
+ "C3 rail: tool volume over existing voids, mm3 (0 = hits no hole, rod or pocket)": 0.0,
+ "C3 sockets: tool volume over existing voids, mm3 (expect only the 4 M6 holes themselves)": {
+  "mm3": 425.3,
+  "m6_holes_mm3": 561.1
+ },
+ "C3 rail edge to rod channel edge, mm": 41.1,
+ "C3 CONTROL rail moved onto the rod channel (rail x 32..62) (must be > 10 mm3, RED)": {
+  "mm3": 32.2,
+  "ok": true
+ },
+ "C4 base back wall section modulus, rear fibre (before/after)": {
+  "z 60": {
+   "W0": 9348,
+   "W1": 8108,
+   "ratio": 0.867
+  },
+  "z 100": {
+   "W0": 9348,
+   "W1": 8108,
+   "ratio": 0.867
+  },
+  "z 140": {
+   "W0": 9348,
+   "W1": 8187,
+   "ratio": 0.876
+  }
+ },
+ "C4 CONTROL full-width 8 mm cut at z 100 (ratio must be < 0.75, RED)": {
+  "ratio": 0.39,
+  "ok": true
+ }
+}

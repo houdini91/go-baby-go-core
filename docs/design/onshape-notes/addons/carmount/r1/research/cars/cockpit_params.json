@@ -1,0 +1,952 @@
+[
+ {
+  "id": "pw_jeep_wrangler_12v",
+  "name": "Power Wheels Jeep Wrangler 12V (2-seat)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 381,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "Seat drops into a moulded recess of the body and is held by 3 screws (BCK85 manual). Exact ledge geometry not published. Instructables GoBabyGo Jeep build reports '4 holes in each of the corners surrounding the seat' used to socket PVC roll-cage tubes, fastened with 1.5 in wood screws through the shell."
+  },
+  "seat_pad": {
+   "width": 381,
+   "depth": 356
+  },
+  "rear_wall_height_above_seat_base": 152,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_screwed",
+  "overall": {
+   "L": 1194,
+   "W": 775,
+   "H": 838
+  }
+ },
+ {
+  "id": "pw_dune_racer_12v",
+  "name": "Power Wheels Dune Racer 12V (2-seat)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "Seat is a large one-piece two-bucket moulding with integral seat back that sits ON the vehicle frame (chassis tub) and is screwed down (6 x M4.5 screws); what remains is the frame/tub top surface - geometry not published."
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_screwed",
+  "overall": {
+   "L": null,
+   "W": null,
+   "H": null
+  }
+ },
+ {
+  "id": "pw_lightning_mcqueen_12v",
+  "name": "Power Wheels Disney Pixar Cars 3 Lightning McQueen 12V",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "N/A - seat moulded into body; nothing to remove"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "moulded_in_body",
+  "overall": {
+   "L": 1143,
+   "W": 610,
+   "H": 432
+  }
+ },
+ {
+  "id": "pw_lil_lightning_mcqueen_6v",
+  "name": "Power Wheels Lil' Lightning McQueen 6V (toddler; noted, outside the 12V envelope)",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "Removing the seat exposes the battery compartment and retainer; ledge geometry not published"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_screwed",
+  "overall": {
+   "L": null,
+   "W": null,
+   "H": null
+  }
+ },
+ {
+  "id": "pw_ford_f150_12v",
+  "name": "Power Wheels Ford F-150 12V (incl. F-150 Extreme Sport)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "UNKNOWN"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": null,
+   "W": null,
+   "H": null
+  }
+ },
+ {
+  "id": "pw_kawasaki_kfx_12v",
+  "name": "Power Wheels Kawasaki KFX 12V ATV",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "Clip-in saddle: front tab into slot by the drive buttons, rear snap tab into a slot at the rear; removing it exposes the battery compartment"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_clipped",
+  "overall": {
+   "L": null,
+   "W": null,
+   "H": null
+  }
+ },
+ {
+  "id": "pw_barbie_jeep_wrangler_12v",
+  "name": "Power Wheels Barbie Jeep Wrangler 12V (2-seat)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "UNKNOWN"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_screwed",
+  "overall": {
+   "L": 1180,
+   "W": 750,
+   "H": 790
+  }
+ },
+ {
+  "id": "pp_jd_gator_xuv_12v",
+  "name": "John Deere Gator XUV (12V)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "bench sits on the moulded chassis deck, located by holes; no separate rim documented"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_screwed",
+  "overall": {
+   "L": 1372,
+   "W": 876,
+   "H": 762
+  }
+ },
+ {
+  "id": "pp_polaris_rzr900_12v",
+  "name": "Polaris Ranger RZR 900 (12V)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "each bucket seat screws flat onto chassis pad; central slots for belt buckles between seats"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_screwed",
+  "overall": {
+   "L": 1270,
+   "W": 914,
+   "H": 864
+  }
+ },
+ {
+  "id": "pp_gaucho_rockin_12v",
+  "name": "Gaucho Rock'in (12V)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_screwed",
+  "overall": {
+   "L": 1311,
+   "W": 899,
+   "H": 1001
+  }
+ },
+ {
+  "id": "pp_polaris_outlaw_12v_atv",
+  "name": "Polaris Outlaw 330W (12V ATV)",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "moulded_in_body",
+  "overall": {
+   "L": 1099,
+   "W": 705,
+   "H": 749
+  }
+ },
+ {
+  "id": "kidtrax_ram3500_dually_12v",
+  "name": "RAM 3500 Dually (12V)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": null,
+   "W": null,
+   "H": null
+  }
+ },
+ {
+  "id": "qaba_ram3500_12v",
+  "name": "Licensed Dodge RAM 3500 (12V, parental remote)",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 340,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 340,
+   "depth": 190
+  },
+  "rear_wall_height_above_seat_base": 239,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": 970,
+   "W": 584,
+   "H": 500
+  }
+ },
+ {
+  "id": "costway_mercedes_amg_cla45_12v",
+  "name": "12V Kids Ride on Car Mercedes-Benz AMG CLA 45",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 330,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 330,
+   "depth": 203
+  },
+  "rear_wall_height_above_seat_base": 241,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": 1100,
+   "W": 610,
+   "H": 450
+  }
+ },
+ {
+  "id": "costway_mercedes_amg_gt3_12v",
+  "name": "Ride on Car Licensed Mercedes-AMG GT3",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 330,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 330,
+   "depth": 203
+  },
+  "rear_wall_height_above_seat_base": 229,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": 1143,
+   "W": 660,
+   "H": 432
+  }
+ },
+ {
+  "id": "moderno_mercedes_maybach_g650_12v",
+  "name": "12V Mercedes Maybach G650 (Landaulet) 1-seater",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 368,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": 406,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 368,
+   "depth": 190
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": 1118,
+   "W": 660,
+   "H": 508
+  }
+ },
+ {
+  "id": "costway_lamborghini_veneno_4wd_12v",
+  "name": "12V Licensed Lamborghini 4WD Kids Ride-on Sports Car (Veneno style)",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 406,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 406,
+   "depth": 203
+  },
+  "rear_wall_height_above_seat_base": 216,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": 1118,
+   "W": 610,
+   "H": 457
+  }
+ },
+ {
+  "id": "costway_audi_sq8_12v",
+  "name": "12V Kids Ride on Car Licensed Audi SQ8",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 318,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 318,
+   "depth": 190
+  },
+  "rear_wall_height_above_seat_base": 241,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown (photo shows a separate black seat shell with twin headrests and moulded cushion set into the body tub)",
+  "overall": {
+   "L": 978,
+   "W": 483,
+   "H": 432
+  }
+ },
+ {
+  "id": "generic_porsche_718_spyder_12v",
+  "name": "12V Porsche 718 Spyder licensed ride-on (multiple Walmart sellers)",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 360,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 360,
+   "depth": 200
+  },
+  "rear_wall_height_above_seat_base": 310,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": 1080,
+   "W": 640,
+   "H": 439
+  }
+ },
+ {
+  "id": "aosom_bmw_i4_12v",
+  "name": "Aosom 12V Licensed BMW i4 ride-on",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": 1151,
+   "W": 671,
+   "H": 450
+  }
+ },
+ {
+  "id": "bcp_chevrolet_silverado_12v",
+  "name": "12V Licensed Chevrolet Silverado Ride-On Truck",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown (photos: separate black seat shell with harness in cab)",
+  "overall": {
+   "L": 1090,
+   "W": 721,
+   "H": 640
+  }
+ },
+ {
+  "id": "bcp_jumbo_jeep_truck_12v",
+  "name": "Jumbo 12V Kids Electric Ride On Car (generic jeep/off-road truck with roll bars)",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 521,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 521,
+   "depth": 190
+  },
+  "rear_wall_height_above_seat_base": 298,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown (bench seat shell, black, with seat belt; same 20.5 bench as BCP 2-seat Land Rover)",
+  "overall": {
+   "L": 1168,
+   "W": 749,
+   "H": 787
+  }
+ },
+ {
+  "id": "bcp_land_rover_discovery_2seat_12v",
+  "name": "12V 2-Seater Licensed Land Rover (Discovery) Ride-On",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 521,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 521,
+   "depth": 190
+  },
+  "rear_wall_height_above_seat_base": 298,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown",
+  "overall": {
+   "L": 1302,
+   "W": 864,
+   "H": 660
+  }
+ },
+ {
+  "id": "costway_offroad_ty327424_12v",
+  "name": "Costway Ride On Car TY327424 (generic off-road jeep/UTV with rear roll bar)",
+  "seats": 2,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": null,
+   "width_basis": "cockpit.width_between_walls",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "body slots at rear for seat tabs; 2 threaded/self-tap points at front for M4x12"
+  },
+  "seat_pad": {
+   "width": null,
+   "depth": null
+  },
+  "rear_wall_height_above_seat_base": null,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "removable_screwed",
+  "overall": {
+   "L": 1151,
+   "W": 759,
+   "H": 749
+  }
+ },
+ {
+  "id": "costway_electric_go_kart_12v",
+  "name": "12V Kids Electric Go Kart 7AH with Remote Control",
+  "seats": 1,
+  "units": "mm (converted from inches; null = UNKNOWN)",
+  "cockpit_box": {
+   "width": 343,
+   "width_basis": "seat.width (lower bound: cockpit is at least this wide)",
+   "length": null,
+   "length_basis": "cockpit.seatback_to_dash",
+   "origin": "x=0 car centreline, y=0 seat-back wall face (+y toward dash), z=0 cockpit floor"
+  },
+  "seat_ledge": {
+   "height_above_floor": null,
+   "width": null,
+   "form": "unknown"
+  },
+  "seat_pad": {
+   "width": 343,
+   "depth": 203
+  },
+  "rear_wall_height_above_seat_base": 229,
+  "battery_opening_seat_removed": {
+   "L": null,
+   "W": null
+  },
+  "battery_bay": {
+   "L": null,
+   "W": null,
+   "H": null
+  },
+  "seat_type": "unknown (bucket seat with belt on open frame, per photos)",
+  "overall": {
+   "L": 838,
+   "W": 698,
+   "H": 457
+  }
+ }
+]

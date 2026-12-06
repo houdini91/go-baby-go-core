@@ -1,0 +1,185 @@
+{
+ "swing": {
+  "pw_jeep_wrangler_12v|0": {
+   "lkey": {
+    "a_tool": 16.5,
+    "a_hit": 57.0
+   },
+   "drv100": {
+    "a_tool": 24.5,
+    "a_hit": 57.0
+   },
+   "drv150": {
+    "a_tool": 24.5,
+    "a_hit": 57.0
+   },
+   "holesaw": {
+    "a_tool": 24.5,
+    "a_hit": 57.0
+   }
+  },
+  "pw_jeep_wrangler_12v|30": {
+   "lkey": {
+    "a_tool": 17.0,
+    "a_hit": 54.5
+   },
+   "drv100": {
+    "a_tool": null,
+    "a_hit": 54.5
+   },
+   "drv150": {
+    "a_tool": null,
+    "a_hit": 54.5
+   },
+   "holesaw": {
+    "a_tool": null,
+    "a_hit": 54.5
+   }
+  },
+  "pw_lightning_mcqueen_12v|0": {
+   "lkey": {
+    "a_tool": 16.5,
+    "a_hit": 50.5
+   },
+   "drv100": {
+    "a_tool": 24.5,
+    "a_hit": 50.5
+   },
+   "drv150": {
+    "a_tool": 24.5,
+    "a_hit": 50.5
+   },
+   "holesaw": {
+    "a_tool": 24.5,
+    "a_hit": 50.5
+   }
+  },
+  "pw_lightning_mcqueen_12v|30": {
+   "lkey": {
+    "a_tool": 17.0,
+    "a_hit": 37.5
+   },
+   "drv100": {
+    "a_tool": null,
+    "a_hit": 37.5
+   },
+   "drv150": {
+    "a_tool": null,
+    "a_hit": 37.5
+   },
+   "holesaw": {
+    "a_tool": null,
+    "a_hit": 37.5
+   }
+  },
+  "costway_mercedes_amg_cla45_12v|0": {
+   "lkey": {
+    "a_tool": 16.5,
+    "a_hit": 51.5
+   },
+   "drv100": {
+    "a_tool": 24.5,
+    "a_hit": 51.5
+   },
+   "drv150": {
+    "a_tool": 24.5,
+    "a_hit": 51.5
+   },
+   "holesaw": {
+    "a_tool": 24.5,
+    "a_hit": 51.5
+   }
+  },
+  "costway_mercedes_amg_cla45_12v|30": {
+   "lkey": {
+    "a_tool": 17.0,
+    "a_hit": 39.5
+   },
+   "drv100": {
+    "a_tool": null,
+    "a_hit": 39.5
+   },
+   "drv150": {
+    "a_tool": null,
+    "a_hit": 39.5
+   },
+   "holesaw": {
+    "a_tool": null,
+    "a_hit": 39.5
+   }
+  },
+  "pp_jd_gator_xuv_12v|0": {
+   "lkey": {
+    "a_tool": 16.5,
+    "a_hit": 69.0
+   },
+   "drv100": {
+    "a_tool": 24.5,
+    "a_hit": 69.0
+   },
+   "drv150": {
+    "a_tool": 24.5,
+    "a_hit": 69.0
+   },
+   "holesaw": {
+    "a_tool": 24.5,
+    "a_hit": 69.0
+   }
+  },
+  "pp_jd_gator_xuv_12v|30": {
+   "lkey": {
+    "a_tool": 17.0,
+    "a_hit": 86.5
+   },
+   "drv100": {
+    "a_tool": 65.5,
+    "a_hit": 86.5
+   },
+   "drv150": {
+    "a_tool": 65.5,
+    "a_hit": 86.5
+   },
+   "holesaw": {
+    "a_tool": 65.5,
+    "a_hit": 86.5
+   }
+  }
+ },
+ "side": {
+  "pw_jeep_wrangler_12v": {
+   "W": 564,
+   "side_gap_chair": 117,
+   "side_gap_ear": 196,
+   "wall_above_seat": 107
+  },
+  "pw_lightning_mcqueen_12v": {
+   "W": 401,
+   "side_gap_chair": 36,
+   "side_gap_ear": 115,
+   "wall_above_seat": 178
+  },
+  "costway_mercedes_amg_cla45_12v": {
+   "W": 401,
+   "side_gap_chair": 36,
+   "side_gap_ear": 115,
+   "wall_above_seat": 178
+  },
+  "pp_jd_gator_xuv_12v": {
+   "W": 561,
+   "side_gap_chair": 116,
+   "side_gap_ear": 195,
+   "wall_above_seat": 89
+  }
+ },
+ "lock": {
+  "20-60": 10.3,
+  "60-120": 40.5,
+  "120-200": 45.8,
+  "200-260": 52.7
+ },
+ "control_600": {
+  "a_tool": 24.5,
+  "a_hit": 57.0
+ },
+ "lock_control_x0": 40.5
+}

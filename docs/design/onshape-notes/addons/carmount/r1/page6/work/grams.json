@@ -1,0 +1,533 @@
+{
+ "grams_by_car": {
+  "S": {
+   "corner pad": {
+    "pad_S_0_n_0": 7.6,
+    "pad_S_0_n_1": 8.8,
+    "pad_S_0_n_2": 19.4,
+    "pad_S_0_n_3": 19.4
+   },
+   "spool": {
+    "spool_S_0_n_0": 69.2,
+    "spool_S_0_n_1": 70.3,
+    "spool_S_0_n_2": 70.1,
+    "spool_S_0_n_3": 69.0,
+    "spoolT_S_10_n_0": 68.6,
+    "spoolT_S_10_n_2": 68.9,
+    "spoolT_S_20_n_0": 68.9,
+    "spoolT_S_20_n_2": 67.9,
+    "spoolT_S_30_n_0": 68.9,
+    "spoolT_S_30_n_2": 67.8
+   },
+   "tilt strip 10\u00b0": {
+    "strip_S_10_n_-1": 64.6,
+    "strip_S_10_n_1": 64.6
+   },
+   "tilt strip 20\u00b0": {
+    "strip_S_20_n_-1": 78.5,
+    "strip_S_20_n_1": 78.5
+   },
+   "tilt strip 30\u00b0": {
+    "strip_S_30_n_-1": 92.6,
+    "strip_S_30_n_1": 92.6
+   },
+   "end shoe": {
+    "shoe_S_0_n_o_-1_rear": 10.3,
+    "shoe_S_0_n_o_-1_front": 10.3,
+    "shoe_S_0_n_o_1_rear": 10.3,
+    "shoe_S_0_n_o_1_front": 10.3,
+    "shoe_S_20_n_o_-1_rear": 10.3,
+    "shoe_S_20_n_o_-1_front": 10.3,
+    "shoe_S_20_n_o_1_rear": 10.3,
+    "shoe_S_20_n_o_1_front": 10.3,
+    "shoe_S_30_n_o_-1_rear": 10.3,
+    "shoe_S_30_n_o_-1_front": 10.3,
+    "shoe_S_30_n_o_1_rear": 10.3,
+    "shoe_S_30_n_o_1_front": 10.3
+   },
+   "saddle (rear)": {
+    "saddleR_S_0_n_o_-1": 19.4,
+    "saddleR_S_0_n_o_1": 19.4,
+    "saddleR_S_20_n_o_-1": 19.4,
+    "saddleR_S_20_n_o_1": 19.4,
+    "saddleR_S_30_n_o_-1": 19.4,
+    "saddleR_S_30_n_o_1": 19.4
+   },
+   "saddle (front)": {
+    "saddleF_S_0_n_o_-1": 37.3,
+    "saddleF_S_0_n_o_1": 37.3,
+    "saddleF_S_20_n_o_-1": 37.3,
+    "saddleF_S_20_n_o_1": 37.3,
+    "saddleF_S_30_n_o_-1": 37.3,
+    "saddleF_S_30_n_o_1": 37.3
+   },
+   "tilt strip 20\u00b0 (seat out)": {
+    "stripB_S_20_n_o_-1": 76.1,
+    "stripB_S_20_n_o_1": 76.1
+   },
+   "tilt strip 30\u00b0 (seat out)": {
+    "stripB_S_30_n_o_-1": 90.4,
+    "stripB_S_30_n_o_1": 90.4
+   }
+  },
+  "M": {
+   "corner pad": {
+    "pad_M_0_n_0": 1.6,
+    "pad_M_0_n_1": 3.1,
+    "pad_M_0_n_2": 2.0,
+    "pad_M_0_n_3": 2.1,
+    "pad_M_0_k_0": 1.6,
+    "pad_M_0_k_1": 3.1,
+    "pad_M_0_k_2": 2.0,
+    "pad_M_0_k_3": 2.1
+   },
+   "spool": {
+    "spool_M_0_n_0": 36.9,
+    "spool_M_0_n_1": 37.5,
+    "spool_M_0_n_2": 37.5,
+    "spool_M_0_n_3": 36.3,
+    "spoolT_M_10_n_0": 35.5,
+    "spoolT_M_10_n_1": 35.0,
+    "spoolT_M_10_n_2": 36.2,
+    "spoolT_M_10_n_3": 36.5,
+    "spoolT_M_20_n_0": 36.3,
+    "spoolT_M_20_n_1": 35.9,
+    "spoolT_M_20_n_2": 35.8,
+    "spoolT_M_20_n_3": 36.5,
+    "spoolT_M_30_n_0": 36.3,
+    "spoolT_M_30_n_1": 36.1,
+    "spoolT_M_30_n_2": 35.2,
+    "spoolT_M_30_n_3": 35.8,
+    "spool_M_0_k_0": 37.5,
+    "spool_M_0_k_1": 37.5,
+    "spool_M_0_k_2": 37.3,
+    "spool_M_0_k_3": 36.2,
+    "spoolT_M_10_k_0": 35.9,
+    "spoolT_M_10_k_1": 35.1,
+    "spoolT_M_10_k_2": 36.1,
+    "spoolT_M_10_k_3": 36.3,
+    "spoolT_M_20_k_0": 36.2,
+    "spoolT_M_20_k_1": 35.9,
+    "spoolT_M_20_k_2": 35.8,
+    "spoolT_M_20_k_3": 36.0,
+    "spoolT_M_30_k_0": 36.3,
+    "spoolT_M_30_k_1": 36.1,
+    "spoolT_M_30_k_2": 35.2,
+    "spoolT_M_30_k_3": 35.1
+   },
+   "tilt strip 10\u00b0": {
+    "strip_M_10_n_-1": 64.6,
+    "strip_M_10_n_1": 64.6,
+    "strip_M_10_k_-1": 64.6,
+    "strip_M_10_k_1": 64.6
+   },
+   "tilt strip 20\u00b0": {
+    "strip_M_20_n_-1": 78.5,
+    "strip_M_20_n_1": 78.5,
+    "strip_M_20_k_-1": 78.5,
+    "strip_M_20_k_1": 78.5
+   },
+   "tilt strip 30\u00b0": {
+    "strip_M_30_n_-1": 92.9,
+    "strip_M_30_n_1": 92.9,
+    "strip_M_30_k_-1": 92.6,
+    "strip_M_30_k_1": 92.6
+   },
+   "end shoe": {
+    "shoe_M_0_n_o_-1_rear": 10.3,
+    "shoe_M_0_n_o_-1_front": 10.3,
+    "shoe_M_0_n_o_1_rear": 10.3,
+    "shoe_M_0_n_o_1_front": 10.3,
+    "shoe_M_20_n_o_-1_rear": 10.3,
+    "shoe_M_20_n_o_-1_front": 10.3,
+    "shoe_M_20_n_o_1_rear": 10.3,
+    "shoe_M_20_n_o_1_front": 10.3,
+    "shoe_M_30_n_o_-1_rear": 10.3,
+    "shoe_M_30_n_o_-1_front": 10.3,
+    "shoe_M_30_n_o_1_rear": 10.3,
+    "shoe_M_30_n_o_1_front": 10.3,
+    "shoe_M_0_k_o_-1_rear": 10.3,
+    "shoe_M_0_k_o_-1_front": 10.3,
+    "shoe_M_0_k_o_1_rear": 10.3,
+    "shoe_M_0_k_o_1_front": 10.3,
+    "shoe_M_30_k_o_-1_rear": 10.3,
+    "shoe_M_30_k_o_-1_front": 10.3,
+    "shoe_M_30_k_o_1_rear": 10.3,
+    "shoe_M_30_k_o_1_front": 10.3
+   },
+   "saddle (rear)": {
+    "saddleR_M_0_n_o_-1": 19.4,
+    "saddleR_M_0_n_o_1": 19.4,
+    "saddleR_M_20_n_o_-1": 19.4,
+    "saddleR_M_20_n_o_1": 19.4,
+    "saddleR_M_30_n_o_-1": 19.4,
+    "saddleR_M_30_n_o_1": 19.4,
+    "saddleR_M_0_k_o_-1": 19.4,
+    "saddleR_M_0_k_o_1": 19.4,
+    "saddleR_M_30_k_o_-1": 19.4,
+    "saddleR_M_30_k_o_1": 19.4
+   },
+   "saddle (front)": {
+    "saddleF_M_0_n_o_-1": 37.3,
+    "saddleF_M_0_n_o_1": 37.3,
+    "saddleF_M_20_n_o_-1": 37.3,
+    "saddleF_M_20_n_o_1": 37.3,
+    "saddleF_M_30_n_o_-1": 37.3,
+    "saddleF_M_30_n_o_1": 37.3,
+    "saddleF_M_0_k_o_-1": 37.3,
+    "saddleF_M_0_k_o_1": 37.3,
+    "saddleF_M_30_k_o_-1": 37.3,
+    "saddleF_M_30_k_o_1": 37.3
+   },
+   "tilt strip 20\u00b0 (seat out)": {
+    "stripB_M_20_n_o_-1": 76.1,
+    "stripB_M_20_n_o_1": 76.1
+   },
+   "tilt strip 30\u00b0 (seat out)": {
+    "stripB_M_30_n_o_-1": 90.4,
+    "stripB_M_30_n_o_1": 90.4,
+    "stripB_M_30_k_o_-1": 90.4,
+    "stripB_M_30_k_o_1": 90.4
+   },
+   "back plate": {
+    "bplate_M_0_k": 84.4,
+    "bplate_M_10_k": 83.4,
+    "bplate_M_20_k": 78.9,
+    "bplate_M_30_k": 72.7,
+    "bplate_M_0_k_o": 86.1,
+    "bplate_M_30_k_o": 74.7
+   },
+   "back wedge 0\u00b0": {
+    "bwedge_M_0_k": 11.0,
+    "bwedge_M_0_k_o": 10.9
+   },
+   "back wedge 10\u00b0": {
+    "bwedge_M_10_k": 15.8
+   },
+   "back wedge 20\u00b0": {
+    "bwedge_M_20_k": 21.2
+   },
+   "back wedge 30\u00b0": {
+    "bwedge_M_30_k": 27.8,
+    "bwedge_M_30_k_o": 27.7
+   }
+  },
+  "L": {
+   "corner pad": {
+    "pad_L_0_n_0": 1.6,
+    "pad_L_0_n_1": 3.1,
+    "pad_L_0_n_2": 2.0,
+    "pad_L_0_n_3": 2.1
+   },
+   "spool": {
+    "spool_L_0_n_0": 37.7,
+    "spool_L_0_n_1": 37.5,
+    "spool_L_0_n_2": 37.4,
+    "spool_L_0_n_3": 36.4,
+    "spoolT_L_10_n_0": 36.1,
+    "spoolT_L_10_n_1": 35.9,
+    "spoolT_L_10_n_2": 35.9,
+    "spoolT_L_10_n_3": 36.5,
+    "spoolT_L_20_n_0": 36.3,
+    "spoolT_L_20_n_1": 36.2,
+    "spoolT_L_20_n_2": 35.2,
+    "spoolT_L_20_n_3": 35.1,
+    "spoolT_L_30_n_0": 35.1,
+    "spoolT_L_30_n_1": 36.1,
+    "spoolT_L_30_n_2": 36.5,
+    "spoolT_L_30_n_3": 34.7
+   },
+   "tilt strip 10\u00b0": {
+    "strip_L_10_n_-1": 64.6,
+    "strip_L_10_n_1": 64.6
+   },
+   "tilt strip 20\u00b0": {
+    "strip_L_20_n_-1": 78.5,
+    "strip_L_20_n_1": 78.5
+   },
+   "tilt strip 30\u00b0": {
+    "strip_L_30_n_-1": 92.6,
+    "strip_L_30_n_1": 92.6
+   },
+   "end shoe": {
+    "shoe_L_0_n_o_-1_rear": 10.3,
+    "shoe_L_0_n_o_-1_front": 10.3,
+    "shoe_L_0_n_o_1_rear": 10.3,
+    "shoe_L_0_n_o_1_front": 10.3,
+    "shoe_L_20_n_o_-1_rear": 10.3,
+    "shoe_L_20_n_o_-1_front": 10.3,
+    "shoe_L_20_n_o_1_rear": 10.3,
+    "shoe_L_20_n_o_1_front": 10.3,
+    "shoe_L_30_n_o_-1_rear": 10.3,
+    "shoe_L_30_n_o_-1_front": 10.3,
+    "shoe_L_30_n_o_1_rear": 10.3,
+    "shoe_L_30_n_o_1_front": 10.3
+   },
+   "saddle (rear)": {
+    "saddleR_L_0_n_o_-1": 19.4,
+    "saddleR_L_0_n_o_1": 19.4,
+    "saddleR_L_20_n_o_-1": 19.4,
+    "saddleR_L_20_n_o_1": 19.4,
+    "saddleR_L_30_n_o_-1": 19.4,
+    "saddleR_L_30_n_o_1": 19.4
+   },
+   "saddle (front)": {
+    "saddleF_L_0_n_o_-1": 37.3,
+    "saddleF_L_0_n_o_1": 37.3,
+    "saddleF_L_20_n_o_-1": 37.3,
+    "saddleF_L_20_n_o_1": 37.3,
+    "saddleF_L_30_n_o_-1": 37.3,
+    "saddleF_L_30_n_o_1": 37.3
+   },
+   "tilt strip 20\u00b0 (seat out)": {
+    "stripB_L_20_n_o_-1": 76.1,
+    "stripB_L_20_n_o_1": 76.1
+   },
+   "tilt strip 30\u00b0 (seat out)": {
+    "stripB_L_30_n_o_-1": 90.6,
+    "stripB_L_30_n_o_1": 90.6
+   }
+  }
+ },
+ "facts": {
+  "S": {
+   "title": "Small: Mercedes CLA45 (Costway)",
+   "cid": "costway_mercedes_amg_cla45_12v",
+   "sh": 134.6,
+   "z0": 190.5,
+   "D": 203,
+   "W": 401,
+   "ol": 284,
+   "rim": 376,
+   "wall_in": 0.0,
+   "wall_out": 0.0,
+   "a": {
+    "extra": 0.0,
+    "pads": [
+     19.3,
+     22.9,
+     55.1,
+     55.3
+    ],
+    "m6_len": 105
+   },
+   "c10": {
+    "extra": 0.0,
+    "fits": false,
+    "overhang": 44.4,
+    "front_margin": -44.4
+   },
+   "c20": {
+    "extra": 0.0,
+    "fits": false,
+    "overhang": 71.8,
+    "front_margin": -71.8
+   },
+   "c30": {
+    "extra": 0.0,
+    "fits": false,
+    "overhang": 100.8,
+    "front_margin": -100.8
+   },
+   "b": {
+    "extra": 0.0,
+    "tube_len": 280,
+    "zc": 142.61999999999998
+   },
+   "b20": {
+    "extra": 0.0,
+    "tube_len": 280,
+    "zc": 142.61999999999998,
+    "fits": false
+   },
+   "b30": {
+    "extra": 0.0,
+    "tube_len": 280,
+    "zc": 142.61999999999998,
+    "fits": false
+   }
+  },
+  "M": {
+   "title": "Medium: Power Wheels Jeep Wrangler",
+   "cid": "pw_jeep_wrangler_12v",
+   "sh": 127.0,
+   "z0": 130.2,
+   "D": 356,
+   "W": 564,
+   "ol": 307,
+   "rim": 279,
+   "wall_in": 0.0,
+   "wall_out": 0.0,
+   "a": {
+    "extra": 0.0,
+    "pads": [
+     2.0,
+     5.5,
+     2.6,
+     2.7
+    ],
+    "m6_len": 50
+   },
+   "c10": {
+    "extra": 0.0,
+    "fits": true,
+    "overhang": -117.7,
+    "front_margin": 117.7
+   },
+   "c20": {
+    "extra": 0.0,
+    "fits": true,
+    "overhang": -97.2,
+    "front_margin": 97.2
+   },
+   "c30": {
+    "extra": 0.0,
+    "fits": true,
+    "overhang": -77.0,
+    "front_margin": 77.0
+   },
+   "b": {
+    "extra": 0.0,
+    "tube_len": 303,
+    "zc": 135.0
+   },
+   "b20": {
+    "extra": 0.0,
+    "tube_len": 303,
+    "zc": 135.0,
+    "fits": true
+   },
+   "b30": {
+    "extra": 0.0,
+    "tube_len": 303,
+    "zc": 135.0,
+    "fits": true
+   },
+   "kA0": {
+    "extra": 6.3,
+    "pads": [
+     2.0,
+     5.5,
+     2.6,
+     2.7
+    ],
+    "m6_len": 50,
+    "rim_s": 149,
+    "plate_z0": 79
+   },
+   "kA10": {
+    "extra": 6.2,
+    "fits": true,
+    "overhang": -111.4,
+    "front_margin": 111.4,
+    "rim_s": 152,
+    "plate_z0": 82
+   },
+   "kA20": {
+    "extra": 7.8,
+    "fits": true,
+    "overhang": -89.4,
+    "front_margin": 89.4,
+    "rim_s": 166,
+    "plate_z0": 96
+   },
+   "kA30": {
+    "extra": 9.0,
+    "fits": true,
+    "overhang": -68.0,
+    "front_margin": 68.0,
+    "rim_s": 184,
+    "plate_z0": 114
+   },
+   "kB0": {
+    "extra": 6.3,
+    "tube_len": 303,
+    "zc": 135.0,
+    "rim_s": 144,
+    "plate_z0": 74
+   },
+   "kB30": {
+    "extra": 9.0,
+    "tube_len": 303,
+    "zc": 135.0,
+    "fits": true,
+    "rim_s": 178,
+    "plate_z0": 108
+   }
+  },
+  "L": {
+   "title": "Large: Power Wheels Dune Racer",
+   "cid": "pw_dune_racer_12v",
+   "sh": 106.7,
+   "z0": 109.9,
+   "D": 356,
+   "W": 495,
+   "ol": 356,
+   "rim": 345,
+   "wall_in": 0.0,
+   "wall_out": 0.0,
+   "a": {
+    "extra": 0.0,
+    "pads": [
+     2.0,
+     5.4,
+     2.6,
+     2.7
+    ],
+    "m6_len": 50
+   },
+   "c10": {
+    "extra": 0.0,
+    "fits": true,
+    "overhang": -94.7,
+    "front_margin": 94.7
+   },
+   "c20": {
+    "extra": 0.0,
+    "fits": true,
+    "overhang": -56.9,
+    "front_margin": 56.9
+   },
+   "c30": {
+    "extra": 0.0,
+    "fits": true,
+    "overhang": -16.6,
+    "front_margin": 16.6
+   },
+   "b": {
+    "extra": 0.0,
+    "tube_len": 352,
+    "zc": 114.67999999999999
+   },
+   "b20": {
+    "extra": 0.0,
+    "tube_len": 352,
+    "zc": 114.67999999999999,
+    "fits": true
+   },
+   "b30": {
+    "extra": 0.0,
+    "tube_len": 352,
+    "zc": 114.67999999999999,
+    "fits": true
+   }
+  }
+ },
+ "fits": {
+  "c_S_10": false,
+  "c_S_20": false,
+  "c_S_30": false,
+  "b_S_20": false,
+  "b_S_30": false,
+  "c_M_10": true,
+  "c_M_20": true,
+  "c_M_30": true,
+  "b_M_20": true,
+  "b_M_30": true,
+  "c_L_10": true,
+  "c_L_20": true,
+  "c_L_30": true,
+  "b_L_20": true,
+  "b_L_30": true
+ }
+}

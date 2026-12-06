@@ -1,0 +1,2014 @@
+{
+ "controls": {
+  "C1 L0 PVC hard stop widest wall (4b 0.04)": 0.043,
+  "C1 L0 PVC+2CF hard stop widest wall (4b 2-pipe wall 0.3x)": 0.288,
+  "C2 NEG pads moved to x45 == plain ladder": true,
+  "C2c rigid flat chair on a sagging beam: elastic share sends ALL down load to the outer pads": [
+   0,
+   1000
+  ],
+  "C2b pad beyond the support takes nothing": true,
+  "C3 pads never take uplift": true,
+  "C4 PL/4 moment formula err": 0.0,
+  "C5 NEG: 10x LC1 on steel 20x20, widest wall, loads +-45 (must be red)": 0.367,
+  "C6 positive: steel 20x20 span 130 loads at +-45 green": 8.71,
+  "C7 bridge at x45 == no bridge": true,
+  "C8 tie removed == layout 1+": true
+ },
+ "rows": [
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "PVC 20x2",
+   "support": "wall",
+   "worst": {
+    "LC1": 0.24849033752124539,
+    "LC2": 0.14842711192930183,
+    "LC3": 0.04258665743407466
+   },
+   "narrowest": {
+    "LC1": 0.404483447935516,
+    "LC2": 0.24160420320223439,
+    "LC3": 0.06932099737483935
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "PVC 20x2",
+   "support": "ledge",
+   "worst": {
+    "LC1": 0.2657512811289457,
+    "LC2": 0.15873733982154922,
+    "LC3": 0.045544864581051434
+   },
+   "narrowest": {
+    "LC1": 0.45230353927750083,
+    "LC2": 0.27016788145583803,
+    "LC3": 0.07751647840948181
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "wall",
+   "worst": {
+    "LC1": 1.890566896897654,
+    "LC2": 0.5489697918681947,
+    "LC3": 0.28796165863334494
+   },
+   "narrowest": {
+    "LC1": 3.077395381398006,
+    "LC2": 0.8935928714262595,
+    "LC3": 0.46873341522700857
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.36
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "ledge",
+   "worst": {
+    "LC1": 2.0218917963664125,
+    "LC2": 0.5871030115108207,
+    "LC3": 0.30796440803773606
+   },
+   "narrowest": {
+    "LC1": 3.44122072205154,
+    "LC2": 0.9992379675414476,
+    "LC3": 0.5241494646243365
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.37
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "steel 20x20x2 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 3.671660009427644,
+    "LC2": 1.885746832636554,
+    "LC3": 0.5068059447894603
+   },
+   "narrowest": {
+    "LC1": 5.976593356002294,
+    "LC2": 3.0695494577655285,
+    "LC3": 0.8249601092240905
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.28
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "steel 20x20x2 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 3.9267054047600096,
+    "LC2": 2.0167369148314247,
+    "LC3": 0.5420103270617097
+   },
+   "narrowest": {
+    "LC1": 6.683176633159021,
+    "LC2": 3.432447213404935,
+    "LC3": 0.9224910909686859
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.3
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 10.36821064992847,
+    "LC2": 3.6426425219964913,
+    "LC3": 1.2731118730820676
+   },
+   "narrowest": {
+    "LC1": 16.8769926204726,
+    "LC2": 5.929359755357462,
+    "LC3": 2.0723247638868476
+   },
+   "cars_pass": 2,
+   "widest_pass": 401.32,
+   "kg": 1.98
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 11.088420140270813,
+    "LC2": 3.8956722686755434,
+    "LC3": 1.3615463469001272
+   },
+   "narrowest": {
+    "LC1": 18.872276563012736,
+    "LC2": 6.630358835907938,
+    "LC3": 2.3173255420524965
+   },
+   "cars_pass": 3,
+   "widest_pass": 421.64,
+   "kg": 2.02
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 8.140956905748384,
+    "LC2": 2.911787082618657,
+    "LC3": 1.0058623692933928
+   },
+   "narrowest": {
+    "LC1": 13.25155075074105,
+    "LC2": 4.739700104962814,
+    "LC3": 1.637305833855989
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.51
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 8.706454137812093,
+    "LC2": 3.114049243522253,
+    "LC3": 1.075732827061179
+   },
+   "narrowest": {
+    "LC1": 14.81821650816015,
+    "LC2": 5.3000515683163165,
+    "LC3": 1.8308764606131072
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.54
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "steel 30x30x3 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 12.391852531818296,
+    "LC2": 6.3643955601483695,
+    "LC3": 1.710470063664429
+   },
+   "narrowest": {
+    "LC1": 20.17100257650774,
+    "LC2": 10.359729419958658,
+    "LC3": 2.784240368631305
+   },
+   "cars_pass": 7,
+   "widest_pass": 505.4599999999999,
+   "kg": 2.87
+  },
+  {
+   "layout": "L0 4b baseline: 2 beams at the bolt rows (CONTROL, must reproduce 4b)",
+   "section": "steel 30x30x3 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 13.252630741065031,
+    "LC2": 6.806487087556059,
+    "LC3": 1.8292848538332702
+   },
+   "narrowest": {
+    "LC1": 22.555721136911696,
+    "LC2": 11.584509345241656,
+    "LC3": 3.1134074320193155
+   },
+   "cars_pass": 7,
+   "widest_pass": 505.4599999999999,
+   "kg": 2.92
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "PVC 20x2",
+   "support": "wall",
+   "worst": {
+    "LC1": 0.2469810091321047,
+    "LC2": 0.14839790538495728,
+    "LC3": 0.050417179274287974
+   },
+   "narrowest": {
+    "LC1": 0.40202661859962935,
+    "LC2": 0.24155666186168726,
+    "LC3": 0.08206723332372427
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "PVC 20x2",
+   "support": "ledge",
+   "worst": {
+    "LC1": 0.2641371099017682,
+    "LC2": 0.15870610449604586,
+    "LC3": 0.05391931982829804
+   },
+   "narrowest": {
+    "LC1": 0.44955625107647795,
+    "LC2": 0.27011471953610755,
+    "LC3": 0.09176963922872469
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "wall",
+   "worst": {
+    "LC1": 1.8790836081809918,
+    "LC2": 0.5489442578820053,
+    "LC3": 0.327377932196373
+   },
+   "narrowest": {
+    "LC1": 3.058703305641309,
+    "LC2": 0.893551308141037,
+    "LC3": 0.5328937781392284
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.36
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "ledge",
+   "worst": {
+    "LC1": 2.009610841225589,
+    "LC2": 0.5870757038512558,
+    "LC3": 0.35011866361641863
+   },
+   "narrowest": {
+    "LC1": 3.4203187739882783,
+    "LC2": 0.9991914904331602,
+    "LC3": 0.5958951921062493
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.37
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "steel 20x20x2 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 3.649358374914278,
+    "LC2": 1.8839729004493235,
+    "LC3": 0.5835078167248648
+   },
+   "narrowest": {
+    "LC1": 5.940291574160203,
+    "LC2": 3.0666619160822086,
+    "LC3": 0.9498126002022891
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.28
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "steel 20x20x2 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 3.902854626487033,
+    "LC2": 2.014839759569393,
+    "LC3": 0.6240401594292531
+   },
+   "narrowest": {
+    "LC1": 6.642583069953749,
+    "LC2": 3.4292182918511784,
+    "LC3": 1.0621042787153803
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.3
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 10.305234218592622,
+    "LC2": 3.640297801450646,
+    "LC3": 1.4416959175499373
+   },
+   "narrowest": {
+    "LC1": 16.77448189776404,
+    "LC2": 5.925543105340848,
+    "LC3": 2.346739681800701
+   },
+   "cars_pass": 3,
+   "widest_pass": 421.64,
+   "kg": 1.98
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 11.021069162058236,
+    "LC2": 3.8931646762469465,
+    "LC3": 1.5418407850748312
+   },
+   "narrowest": {
+    "LC1": 18.757646501061803,
+    "LC2": 6.626090962106157,
+    "LC3": 2.6241831878634283
+   },
+   "cars_pass": 4,
+   "widest_pass": 457.2,
+   "kg": 2.02
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 8.091508796436823,
+    "LC2": 2.9098789852959857,
+    "LC3": 1.1399990790614791
+   },
+   "narrowest": {
+    "LC1": 13.171060933922632,
+    "LC2": 4.736594174197982,
+    "LC3": 1.8556486451014462
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.51
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 8.653571202684576,
+    "LC2": 3.112008603579964,
+    "LC3": 1.2191871071063447
+   },
+   "narrowest": {
+    "LC1": 14.728210775642339,
+    "LC2": 5.296578438612605,
+    "LC3": 2.075032869994447
+   },
+   "cars_pass": 2,
+   "widest_pass": 401.32,
+   "kg": 1.54
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "steel 30x30x3 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 12.316584515335688,
+    "LC2": 6.358408539016465,
+    "LC3": 1.9693388814464188
+   },
+   "narrowest": {
+    "LC1": 20.04848406279069,
+    "LC2": 10.349983966777453,
+    "LC3": 3.2056175256827246
+   },
+   "cars_pass": 12,
+   "widest_pass": 571.5,
+   "kg": 2.87
+  },
+  {
+   "layout": "1 ladder: beams y -80/+100, links at x+-45",
+   "section": "steel 30x30x3 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 13.172134364393738,
+    "LC2": 6.800084188546701,
+    "LC3": 2.106135538073729
+   },
+   "narrowest": {
+    "LC1": 22.4187178610939,
+    "LC2": 11.573611734997726,
+    "LC3": 3.5846019406644087
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.92
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "PVC 20x2",
+   "support": "wall",
+   "worst": {
+    "LC1": 0.4432944531810903,
+    "LC2": 0.1500888548521323,
+    "LC3": 0.0568916455324374
+   },
+   "narrowest": {
+    "LC1": 1.4402163616631072,
+    "LC2": 0.24525854977394598,
+    "LC3": 0.092606131784573
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "PVC 20x2",
+   "support": "ledge",
+   "worst": {
+    "LC1": 0.5017926072426907,
+    "LC2": 0.16060349714980418,
+    "LC3": 0.06084352348101443
+   },
+   "narrowest": {
+    "LC1": 2.3182580073326213,
+    "LC2": 0.2744396261951131,
+    "LC3": 0.10355449989053359
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "wall",
+   "worst": {
+    "LC1": 3.3726776949259127,
+    "LC2": 0.5504038191642071,
+    "LC3": 0.35642668120139076
+   },
+   "narrowest": {
+    "LC1": 10.957469835211816,
+    "LC2": 0.8967324192293735,
+    "LC3": 0.5801782652262099
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.36
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "ledge",
+   "worst": {
+    "LC1": 3.8177439888578673,
+    "LC2": 0.5887124162963029,
+    "LC3": 0.38118523280491534
+   },
+   "narrowest": {
+    "LC1": 17.637795863013185,
+    "LC2": 1.0029050880056898,
+    "LC3": 0.6487698918535986
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.37
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "steel 20x20x2 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 6.550059581318511,
+    "LC2": 2.0227025054055705,
+    "LC3": 0.6450117820855142
+   },
+   "narrowest": {
+    "LC1": 21.280444434141028,
+    "LC2": 3.4520571729770446,
+    "LC3": 1.0499264968589552
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.28
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "steel 20x20x2 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 7.414420485794132,
+    "LC2": 2.1743277582211635,
+    "LC3": 0.6898163894112557
+   },
+   "narrowest": {
+    "LC1": 34.25427041536718,
+    "LC2": 3.9183950781855157,
+    "LC3": 1.174054149642833
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.3
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 18.496374210660942,
+    "LC2": 3.8195524922253274,
+    "LC3": 1.5729246801525858
+   },
+   "narrowest": {
+    "LC1": 60.092745529471415,
+    "LC2": 6.415648956472087,
+    "LC3": 2.5603490434173968
+   },
+   "cars_pass": 4,
+   "widest_pass": 457.2,
+   "kg": 1.98
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 20.93719822817746,
+    "LC2": 4.098891205037645,
+    "LC3": 1.6821851225267388
+   },
+   "narrowest": {
+    "LC1": 96.72886117293389,
+    "LC2": 7.244984560776227,
+    "LC3": 2.8630465351157537
+   },
+   "cars_pass": 7,
+   "widest_pass": 505.4599999999999,
+   "kg": 2.02
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 14.523063857949818,
+    "LC2": 3.0558817085220937,
+    "LC3": 1.2445670271174916
+   },
+   "narrowest": {
+    "LC1": 47.183884299930355,
+    "LC2": 5.136026213214482,
+    "LC3": 2.0258605116679753
+   },
+   "cars_pass": 2,
+   "widest_pass": 401.32,
+   "kg": 1.51
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 16.43956071666813,
+    "LC2": 3.279583504609124,
+    "LC3": 1.3310186834892073
+   },
+   "narrowest": {
+    "LC1": 75.94998953425062,
+    "LC2": 5.801068851505024,
+    "LC3": 2.2653680495129525
+   },
+   "cars_pass": 3,
+   "widest_pass": 421.64,
+   "kg": 1.54
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "steel 30x30x3 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 22.106451086949974,
+    "LC2": 6.8266209557438,
+    "LC3": 2.1769147645386107
+   },
+   "narrowest": {
+    "LC1": 71.82149996522597,
+    "LC2": 11.650692958797524,
+    "LC3": 3.543501926898974
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.87
+  },
+  {
+   "layout": "1+ ladder + outer pads x+-150 (down loads)",
+   "section": "steel 30x30x3 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 25.023669139555196,
+    "LC2": 7.338356183996426,
+    "LC3": 2.3281303142629883
+   },
+   "narrowest": {
+    "LC1": 115.60816265186425,
+    "LC2": 13.224583388876116,
+    "LC3": 3.962432755044561
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.92
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "PVC 20x2",
+   "support": "wall",
+   "worst": {
+    "LC1": 0.4432944531810903,
+    "LC2": 0.26635233434347755,
+    "LC3": 0.09049139444310128
+   },
+   "narrowest": {
+    "LC1": 1.4402163616631072,
+    "LC2": 0.8653503041508444,
+    "LC3": 0.2939968816019103
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.86
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "PVC 20x2",
+   "support": "ledge",
+   "worst": {
+    "LC1": 0.5017926072426907,
+    "LC2": 0.30150080005804075,
+    "LC3": 0.10243284666609832
+   },
+   "narrowest": {
+    "LC1": 2.3182580073326213,
+    "LC2": 1.392919373189761,
+    "LC3": 0.4732348854288869
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.86
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "wall",
+   "worst": {
+    "LC1": 3.3726776949259127,
+    "LC2": 0.9852739102484747,
+    "LC3": 0.5875950622540503
+   },
+   "narrowest": {
+    "LC1": 10.957469835211816,
+    "LC2": 3.2010497674329392,
+    "LC3": 1.9090336380659123
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.04
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "ledge",
+   "worst": {
+    "LC1": 3.8177439888578673,
+    "LC2": 1.1152929181133115,
+    "LC3": 0.6651354560733507
+   },
+   "narrowest": {
+    "LC1": 17.637795863013185,
+    "LC2": 5.152600298647009,
+    "LC3": 3.0728942091749825
+   },
+   "cars_pass": 3,
+   "widest_pass": 421.64,
+   "kg": 1.05
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "steel 20x20x2 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 6.550059581318511,
+    "LC2": 3.3814532528125256,
+    "LC3": 1.0473103962563624
+   },
+   "narrowest": {
+    "LC1": 21.280444434141028,
+    "LC2": 10.98598068609282,
+    "LC3": 3.402599688771897
+   },
+   "cars_pass": 4,
+   "widest_pass": 457.2,
+   "kg": 1.95
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "steel 20x20x2 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 7.414420485794132,
+    "LC2": 3.8276775895161483,
+    "LC3": 1.1855158812807662
+   },
+   "narrowest": {
+    "LC1": 34.25427041536718,
+    "LC2": 17.683688626149426,
+    "LC3": 5.4770270524729
+   },
+   "cars_pass": 5,
+   "widest_pass": 485.14,
+   "kg": 1.97
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 18.496374210660942,
+    "LC2": 6.5337971894318585,
+    "LC3": 2.5876313554208195
+   },
+   "narrowest": {
+    "LC1": 60.092745529471415,
+    "LC2": 21.227609658729644,
+    "LC3": 8.406938073071569
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.66
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 20.93719822817746,
+    "LC2": 7.396012071327747,
+    "LC3": 2.9291011315431885
+   },
+   "narrowest": {
+    "LC1": 96.72886117293389,
+    "LC2": 34.16922441504149,
+    "LC3": 13.532308078032074
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.69
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 14.523063857949818,
+    "LC2": 5.222803235531251,
+    "LC3": 2.046130065446455
+   },
+   "narrowest": {
+    "LC1": 47.183884299930355,
+    "LC2": 16.968330236440664,
+    "LC3": 6.647658181147972
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.19
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 16.43956071666813,
+    "LC2": 5.912016344590215,
+    "LC3": 2.316142087793287
+   },
+   "narrowest": {
+    "LC1": 75.94998953425062,
+    "LC2": 27.313234656123438,
+    "LC3": 10.700466415102008
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.22
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "steel 30x30x3 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 22.106451086949974,
+    "LC2": 11.412404728242274,
+    "LC3": 3.5346725873652227
+   },
+   "narrowest": {
+    "LC1": 71.82149996522597,
+    "LC2": 37.07768481556327,
+    "LC3": 11.483773949605153
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 3.55
+  },
+  {
+   "layout": "2 ladder + pads + steel bridge to x+-150 (uplift)",
+   "section": "steel 30x30x3 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 25.023669139555196,
+    "LC2": 12.918411864617,
+    "LC3": 4.001116099322586
+   },
+   "narrowest": {
+    "LC1": 115.60816265186425,
+    "LC2": 59.682449113254314,
+    "LC3": 18.48496630209604
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 3.6
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "PVC 20x2",
+   "support": "wall",
+   "worst": {
+    "LC1": 0.4432944531810903,
+    "LC2": 0.1500888548521323,
+    "LC3": 0.06750568554158093
+   },
+   "narrowest": {
+    "LC1": 1.4402163616631072,
+    "LC2": 0.24525854977394598,
+    "LC3": 0.17352983461119637
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "PVC 20x2",
+   "support": "ledge",
+   "worst": {
+    "LC1": 0.5017926072426907,
+    "LC2": 0.16060349714980418,
+    "LC3": 0.07551001524017484
+   },
+   "narrowest": {
+    "LC1": 2.3182580073326213,
+    "LC2": 0.2744396261951131,
+    "LC3": 0.225429837302844
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "wall",
+   "worst": {
+    "LC1": 3.3726776949259127,
+    "LC2": 0.5504038191642071,
+    "LC3": 0.397620094154683
+   },
+   "narrowest": {
+    "LC1": 10.957469835211816,
+    "LC2": 0.8967324192293735,
+    "LC3": 0.8084303128574213
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.36
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "ledge",
+   "worst": {
+    "LC1": 3.8177439888578673,
+    "LC2": 0.5887124162963029,
+    "LC3": 0.43662580548332836
+   },
+   "narrowest": {
+    "LC1": 17.637795863013185,
+    "LC2": 1.0029050880056898,
+    "LC3": 0.9513932707630857
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.37
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "steel 20x20x2 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 6.550059581318511,
+    "LC2": 2.0227025054055705,
+    "LC3": 0.7433948769238142
+   },
+   "narrowest": {
+    "LC1": 21.280444434141028,
+    "LC2": 3.4520571729770446,
+    "LC3": 1.8130601546613725
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.28
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "steel 20x20x2 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 7.414420485794132,
+    "LC2": 2.1743277582211635,
+    "LC3": 0.8254091557227368
+   },
+   "narrowest": {
+    "LC1": 34.25427041536718,
+    "LC2": 3.9183950781855157,
+    "LC3": 2.392951689325557
+   },
+   "cars_pass": 2,
+   "widest_pass": 401.32,
+   "kg": 1.3
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 18.496374210660942,
+    "LC2": 3.8195524922253274,
+    "LC3": 1.7758868693456624
+   },
+   "narrowest": {
+    "LC1": 60.092745529471415,
+    "LC2": 6.415648956472087,
+    "LC3": 4.022453249125913
+   },
+   "cars_pass": 7,
+   "widest_pass": 505.4599999999999,
+   "kg": 1.98
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 20.93719822817746,
+    "LC2": 4.098891205037645,
+    "LC3": 1.9602734972167517
+   },
+   "narrowest": {
+    "LC1": 96.72886117293389,
+    "LC2": 7.244984560776227,
+    "LC3": 5.111469104129586
+   },
+   "cars_pass": 12,
+   "widest_pass": 571.5,
+   "kg": 2.02
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 14.523063857949818,
+    "LC2": 3.0558817085220937,
+    "LC3": 1.4065602739731309
+   },
+   "narrowest": {
+    "LC1": 47.183884299930355,
+    "LC2": 5.136026213214482,
+    "LC3": 3.196830019835506
+   },
+   "cars_pass": 5,
+   "widest_pass": 485.14,
+   "kg": 1.51
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 16.43956071666813,
+    "LC2": 3.279583504609124,
+    "LC3": 1.5530357373790333
+   },
+   "narrowest": {
+    "LC1": 75.94998953425062,
+    "LC2": 5.801068851505024,
+    "LC3": 4.069079715638286
+   },
+   "cars_pass": 7,
+   "widest_pass": 505.4599999999999,
+   "kg": 1.54
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "steel 30x30x3 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 22.106451086949974,
+    "LC2": 6.8266209557438,
+    "LC3": 2.508957709617873
+   },
+   "narrowest": {
+    "LC1": 71.82149996522597,
+    "LC2": 11.650692958797524,
+    "LC3": 6.119078021982132
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.87
+  },
+  {
+   "layout": "3a ladder + pads + rear ties to floor",
+   "section": "steel 30x30x3 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 25.023669139555196,
+    "LC2": 7.338356183996426,
+    "LC3": 2.785755900564236
+   },
+   "narrowest": {
+    "LC1": 115.60816265186425,
+    "LC2": 13.224583388876116,
+    "LC3": 8.076211951473756
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.92
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "PVC 20x2",
+   "support": "wall",
+   "worst": {
+    "LC1": 0.4432944531810903,
+    "LC2": 1.4776481772703007,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 1.4402163616631072,
+    "LC2": 4.800721205543698,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.18
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "PVC 20x2",
+   "support": "ledge",
+   "worst": {
+    "LC1": 0.5017926072426907,
+    "LC2": 1.672642024142303,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 2.3182580073326213,
+    "LC2": 7.72752669110874,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 2,
+   "widest_pass": 401.32,
+   "kg": 0.18
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "wall",
+   "worst": {
+    "LC1": 3.3726776949259127,
+    "LC2": 11.242258983086378,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 10.957469835211816,
+    "LC2": 36.524899450706116,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 0.36
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "ledge",
+   "worst": {
+    "LC1": 3.8177439888578673,
+    "LC2": 12.725813296192893,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 17.637795863013185,
+    "LC2": 58.79265287671065,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 0.37
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "steel 20x20x2 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 6.550059581318511,
+    "LC2": 21.833531937728374,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 21.280444434141028,
+    "LC2": 70.93481478047019,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 1.28
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "steel 20x20x2 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 7.414420485794132,
+    "LC2": 24.714734952647113,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 34.25427041536718,
+    "LC2": 114.18090138455733,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 1.3
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 18.496374210660942,
+    "LC2": 61.65458070220315,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 60.092745529471415,
+    "LC2": 200.30915176490498,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 1.98
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 20.93719822817746,
+    "LC2": 69.79066076059156,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 96.72886117293389,
+    "LC2": 322.4295372431131,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.02
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 14.523063857949818,
+    "LC2": 48.41021285983273,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 47.183884299930355,
+    "LC2": 157.27961433310142,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 1.51
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 16.43956071666813,
+    "LC2": 54.7985357222271,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 75.94998953425062,
+    "LC2": 253.1666317808355,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 1.54
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "steel 30x30x3 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 22.106451086949974,
+    "LC2": 73.68817028983327,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 71.82149996522597,
+    "LC2": 239.4049998840869,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.87
+  },
+  {
+   "layout": "3b ladder + pads + rear ties + front toe/strap",
+   "section": "steel 30x30x3 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 25.023669139555196,
+    "LC2": 83.412230465184,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 115.60816265186425,
+    "LC2": 385.36054217288097,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.92
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "PVC 20x2",
+   "support": "wall",
+   "worst": {
+    "LC1": 0.6629283688777495,
+    "LC2": 0.22512621784571596,
+    "LC3": 0.05794617831454562
+   },
+   "narrowest": {
+    "LC1": 2.1537835102988354,
+    "LC2": 0.36788490421748854,
+    "LC3": 0.09432266152944363
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.27
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "PVC 20x2",
+   "support": "ledge",
+   "worst": {
+    "LC1": 0.7504099188410516,
+    "LC2": 0.240898490571679,
+    "LC3": 0.0619713075253891
+   },
+   "narrowest": {
+    "LC1": 3.466858176118395,
+    "LC2": 0.41165786004078453,
+    "LC3": 0.10547396651603534
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.28
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "wall",
+   "worst": {
+    "LC1": 5.043698848481279,
+    "LC2": 0.8255997097113092,
+    "LC3": 0.39932210796563766
+   },
+   "narrowest": {
+    "LC1": 16.386439200304395,
+    "LC2": 1.3450961627829539,
+    "LC3": 0.6500018659800402
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.54
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "ledge",
+   "worst": {
+    "LC1": 5.709276931314285,
+    "LC2": 0.8830628762860897,
+    "LC3": 0.4270603148337965
+   },
+   "narrowest": {
+    "LC1": 26.376588198114675,
+    "LC2": 1.5043563005511023,
+    "LC3": 0.7268483939709249
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 0.55
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "steel 20x20x2 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 9.795340959345852,
+    "LC2": 3.033200356702025,
+    "LC3": 0.700247784246069
+   },
+   "narrowest": {
+    "LC1": 31.82401723388063,
+    "LC2": 5.177320572018703,
+    "LC3": 1.139837633150782
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.91
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "steel 20x20x2 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 11.08795664721154,
+    "LC2": 3.2606204460120187,
+    "LC3": 0.7488892631697921
+   },
+   "narrowest": {
+    "LC1": 51.22583296633358,
+    "LC2": 5.876980107233871,
+    "LC3": 1.274595037960563
+   },
+   "cars_pass": 0,
+   "widest_pass": 0,
+   "kg": 1.94
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 27.660556313383132,
+    "LC2": 5.728250999799023,
+    "LC3": 1.774498747905093
+   },
+   "narrowest": {
+    "LC1": 89.86619500732688,
+    "LC2": 9.622537439447822,
+    "LC3": 2.8884639099841922
+   },
+   "cars_pass": 7,
+   "widest_pass": 505.4599999999999,
+   "kg": 2.98
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 31.310706846597363,
+    "LC2": 6.147240345736133,
+    "LC3": 1.8977611778452743
+   },
+   "narrowest": {
+    "LC1": 144.65397818677397,
+    "LC2": 10.86673528171868,
+    "LC3": 3.229952810750018
+   },
+   "cars_pass": 8,
+   "widest_pass": 561.34,
+   "kg": 3.02
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 21.718636372210668,
+    "LC2": 4.5829439685801665,
+    "LC3": 1.4013802803289632
+   },
+   "narrowest": {
+    "LC1": 70.56153135191904,
+    "LC2": 7.703275353071807,
+    "LC3": 2.281115367746788
+   },
+   "cars_pass": 3,
+   "widest_pass": 421.64,
+   "kg": 2.27
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 24.58467750444756,
+    "LC2": 4.918481282679783,
+    "LC3": 1.498724693125833
+   },
+   "narrowest": {
+    "LC1": 113.58004215237642,
+    "LC2": 8.700997776273546,
+    "LC3": 2.550800433486851
+   },
+   "cars_pass": 4,
+   "widest_pass": 457.2,
+   "kg": 2.31
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "steel 30x30x3 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 33.05927573779224,
+    "LC2": 10.237051203869337,
+    "LC3": 2.363336271830483
+   },
+   "narrowest": {
+    "LC1": 107.40605816434712,
+    "LC2": 17.473456930563128,
+    "LC3": 3.8469520118838894
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 4.3
+  },
+  {
+   "layout": "4 three beams y -80/+10/+100 + ladder + pads",
+   "section": "steel 30x30x3 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 37.42185368433895,
+    "LC2": 11.004594005290565,
+    "LC3": 2.527501263198049
+   },
+   "narrowest": {
+    "LC1": 172.88718626137586,
+    "LC2": 19.834807861914317,
+    "LC3": 4.301758253116901
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 4.38
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "PVC 20x2",
+   "support": "wall",
+   "worst": {
+    "LC1": 0.6629283688777495,
+    "LC2": 2.209761229592498,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 2.1537835102988354,
+    "LC2": 7.17927836766278,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 2,
+   "widest_pass": 401.32,
+   "kg": 0.27
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "PVC 20x2",
+   "support": "ledge",
+   "worst": {
+    "LC1": 0.7504099188410516,
+    "LC2": 2.501366396136838,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 3.466858176118395,
+    "LC2": 11.556193920394623,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 3,
+   "widest_pass": 421.64,
+   "kg": 0.28
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "wall",
+   "worst": {
+    "LC1": 5.043698848481279,
+    "LC2": 16.812329494937604,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 16.386439200304395,
+    "LC2": 54.6214640010146,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 0.54
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "PVC 20x2 + 2 carbon 8 bonded",
+   "support": "ledge",
+   "worst": {
+    "LC1": 5.709276931314285,
+    "LC2": 19.03092310438095,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 26.376588198114675,
+    "LC2": 87.92196066038207,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 0.55
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "steel 20x20x2 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 9.795340959345852,
+    "LC2": 32.651136531152844,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 31.82401723388063,
+    "LC2": 106.08005744626867,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 1.91
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "steel 20x20x2 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 11.08795664721154,
+    "LC2": 36.95985549070513,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 51.22583296633358,
+    "LC2": 170.7527765544449,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 1.94
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 27.660556313383132,
+    "LC2": 92.2018543779438,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 89.86619500732688,
+    "LC2": 299.55398335775595,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.98
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 31.310706846597363,
+    "LC2": 104.36902282199118,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 144.65397818677397,
+    "LC2": 482.1799272892454,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 3.02
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "wall",
+   "worst": {
+    "LC1": 21.718636372210668,
+    "LC2": 72.39545457403558,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 70.56153135191904,
+    "LC2": 235.20510450639662,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.27
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "steel 40x20x1.5 rect (40 upright)",
+   "support": "ledge",
+   "worst": {
+    "LC1": 24.58467750444756,
+    "LC2": 81.94892501482518,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 113.58004215237642,
+    "LC2": 378.6001405079205,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 2.31
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "steel 30x30x3 sq",
+   "support": "wall",
+   "worst": {
+    "LC1": 33.05927573779224,
+    "LC2": 110.19758579264085,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 107.40605816434712,
+    "LC2": 358.0201938811568,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 4.3
+  },
+  {
+   "layout": "4+3b three beams + pads + ties + toe",
+   "section": "steel 30x30x3 sq",
+   "support": "ledge",
+   "worst": {
+    "LC1": 37.42185368433895,
+    "LC2": 124.73951228112982,
+    "LC3": 9000000000.0
+   },
+   "narrowest": {
+    "LC1": 172.88718626137586,
+    "LC2": 576.2906208712516,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "widest_pass": 584.1999999999999,
+   "kg": 4.38
+  },
+  {
+   "layout": "2m bridge; front 20x20x2 + rear 40x20x2",
+   "section": "mixed",
+   "support": "wall",
+   "worst": {
+    "LC1": 6.630608106074806,
+    "LC2": 3.387827147247628,
+    "LC3": 1.0473103962563624
+   },
+   "cars_pass": 4,
+   "kg": 2.31
+  },
+  {
+   "layout": "2m bridge; front 20x20x2 + rear 40x20x2",
+   "section": "mixed",
+   "support": "ledge",
+   "worst": {
+    "LC1": 7.505598378855881,
+    "LC2": 3.8348925976984702,
+    "LC3": 1.1855158812807662
+   },
+   "cars_pass": 5,
+   "kg": 2.33
+  },
+  {
+   "layout": "2m bridge; front 20x20x2 + rear 30x30x3",
+   "section": "mixed",
+   "support": "wall",
+   "worst": {
+    "LC1": 6.630608106074806,
+    "LC2": 3.387827147247628,
+    "LC3": 1.0473103962563624
+   },
+   "cars_pass": 4,
+   "kg": 2.75
+  },
+  {
+   "layout": "2m bridge; front 20x20x2 + rear 30x30x3",
+   "section": "mixed",
+   "support": "ledge",
+   "worst": {
+    "LC1": 7.505598378855881,
+    "LC2": 3.8348925976984702,
+    "LC3": 1.1855158812807662
+   },
+   "cars_pass": 5,
+   "kg": 2.78
+  },
+  {
+   "layout": "1m pads; front 20x20x2 + rear 30x30x3",
+   "section": "mixed",
+   "support": "wall",
+   "worst": {
+    "LC1": 6.630608106074806,
+    "LC2": 2.024981447528593,
+    "LC3": 0.8669387649515525
+   },
+   "cars_pass": 2,
+   "kg": 2.07
+  },
+  {
+   "layout": "1m pads; front 20x20x2 + rear 30x30x3",
+   "section": "mixed",
+   "support": "ledge",
+   "worst": {
+    "LC1": 7.505598378855881,
+    "LC2": 2.1766540419930167,
+    "LC3": 0.9595346232180282
+   },
+   "cars_pass": 3,
+   "kg": 2.11
+  },
+  {
+   "layout": "1m pads; front 40x20x2 + rear 30x30x3",
+   "section": "mixed",
+   "support": "wall",
+   "worst": {
+    "LC1": 18.723831020406358,
+    "LC2": 3.822429167305541,
+    "LC3": 2.0193280843733783
+   },
+   "cars_pass": 13,
+   "kg": 2.43
+  },
+  {
+   "layout": "1m pads; front 40x20x2 + rear 30x30x3",
+   "section": "mixed",
+   "support": "ledge",
+   "worst": {
+    "LC1": 21.194670760888425,
+    "LC2": 4.1018177127145945,
+    "LC3": 2.2214221093672655
+   },
+   "cars_pass": 13,
+   "kg": 2.47
+  },
+  {
+   "layout": "2r 40x20x2 both, bridge on REAR only",
+   "section": "mixed",
+   "support": "wall",
+   "worst": {
+    "LC1": 18.496374210660942,
+    "LC2": 3.822429167305541,
+    "LC3": 2.0193280843733783
+   },
+   "cars_pass": 13,
+   "kg": 2.32
+  },
+  {
+   "layout": "2r 40x20x2 both, bridge on REAR only",
+   "section": "mixed",
+   "support": "ledge",
+   "worst": {
+    "LC1": 20.93719822817746,
+    "LC2": 4.1018177127145945,
+    "LC3": 2.2214221093672655
+   },
+   "cars_pass": 13,
+   "kg": 2.36
+  },
+  {
+   "layout": "2r 40x20x1.5 both, bridges both",
+   "section": "mixed",
+   "support": "wall",
+   "worst": {
+    "LC1": 14.523063857949818,
+    "LC2": 5.222803235531251,
+    "LC3": 2.046130065446455
+   },
+   "cars_pass": 13,
+   "kg": 2.19
+  },
+  {
+   "layout": "2r 40x20x1.5 both, bridges both",
+   "section": "mixed",
+   "support": "ledge",
+   "worst": {
+    "LC1": 16.43956071666813,
+    "LC2": 5.912016344590215,
+    "LC3": 2.316142087793287
+   },
+   "cars_pass": 13,
+   "kg": 2.22
+  },
+  {
+   "layout": "2r front 40x20x2, rear 40x20x2 + bridge rear; ",
+   "section": "mixed",
+   "support": "wall",
+   "worst": {
+    "LC1": 18.496374210660942,
+    "LC2": 3.822429167305541,
+    "LC3": 2.0193280843733783
+   },
+   "cars_pass": 13,
+   "kg": 2.32
+  },
+  {
+   "layout": "2r front 40x20x2, rear 40x20x2 + bridge rear; ",
+   "section": "mixed",
+   "support": "ledge",
+   "worst": {
+    "LC1": 20.93719822817746,
+    "LC2": 4.1018177127145945,
+    "LC3": 2.2214221093672655
+   },
+   "cars_pass": 13,
+   "kg": 2.36
+  },
+  {
+   "layout": "3b PVC+2CF front, rear ties + toe (as above)",
+   "section": "mixed",
+   "support": "wall",
+   "worst": {
+    "LC1": 3.3726776949259127,
+    "LC2": 11.242258983086378,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "kg": 0.36
+  },
+  {
+   "layout": "3b PVC+2CF front, rear ties + toe (as above)",
+   "section": "mixed",
+   "support": "ledge",
+   "worst": {
+    "LC1": 3.8177439888578673,
+    "LC2": 12.725813296192893,
+    "LC3": 9000000000.0
+   },
+   "cars_pass": 13,
+   "kg": 0.37
+  }
+ ],
+ "pvc_pipes_needed_best_case": [
+  2,
+  2,
+  3,
+  4,
+  5,
+  5,
+  6,
+  8,
+  8,
+  8,
+  8,
+  8,
+  8
+ ],
+ "fixings": {
+  "2 ladder + pads + steel bridge to x+-150 (uplift)": {
+   "uplift": 860,
+   "down": 987,
+   "fwd": 350,
+   "R": 1047,
+   "selftap_needed": 17,
+   "boss_needed": 3
+  },
+  "3b ladder + pads + rear ties + front toe/strap": {
+   "uplift": 0,
+   "down": 214,
+   "fwd": 0,
+   "R": 214,
+   "selftap_needed": 4,
+   "boss_needed": 1
+  }
+ },
+ "split_fixing": {
+  "uplift_M5bar": 2.62,
+  "fwd_boss": 2.86,
+  "down_ledge": 5.78
+ },
+ "tie": {
+  "total": 1615,
+  "each": 808
+ },
+ "rec": {
+  "B (REC) 2 x 40x20x2 + rear bridge 40x20x2 300, ladder links + pads": [
+   "401:4.39(5.47) 1.87kg",
+   "401:4.39(5.47) 1.87kg",
+   "422:3.88(4.71) 1.94kg",
+   "457:3.23(3.78) 2.07kg",
+   "485:2.85(3.28) 2.16kg",
+   "495:2.74(3.12) 2.20kg",
+   "505:2.63(2.99) 2.23kg",
+   "561:2.17(2.40) 2.43kg",
+   "564:2.15(2.38) 2.44kg",
+   "564:2.15(2.38) 2.44kg",
+   "572:2.10(2.32) 2.47kg",
+   "572:2.10(2.32) 2.47kg",
+   "584:2.02(2.22) 2.51kg"
+  ],
+  "C (runner-up) 2 x 30x30x3, ladder links + pads, no bridge": [
+   "401:3.54(3.96) 1.94kg",
+   "401:3.54(3.96) 1.94kg",
+   "422:3.31(3.68) 2.04kg",
+   "457:2.97(3.26) 2.22kg",
+   "485:2.75(3.00) 2.37kg",
+   "495:2.68(2.91) 2.42kg",
+   "505:2.61(2.83) 2.47kg",
+   "561:2.29(2.45) 2.75kg",
+   "564:2.27(2.44) 2.77kg",
+   "564:2.27(2.44) 2.77kg",
+   "572:2.24(2.40) 2.81kg",
+   "572:2.24(2.40) 2.81kg",
+   "584:2.18(2.33) 2.87kg"
+  ]
+ }
+}

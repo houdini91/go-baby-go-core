@@ -1,0 +1,493 @@
+{
+ "concept": "Runner + Spine (D-cm-033) with the front HINGE + rear click-latch joint (D-cm-041, F1-F5) + 3 forward stations + extras (lead/owner additions 2026-12-03)",
+ "decision": "D-cm-034, D-cm-036, D-cm-041 ('default yes'); owner additions via lead 2026-12-03: stations, extras, access review",
+ "proofs": "carmount/r1/round9hinge/NOTE.md + work/hinge9.json (strength, swing, spine); page11/work/access9.json (access); round8/PROOFS.md (runner, spool, spine)",
+ "export_proved_on": "concept SDF meshes page11/work/mesh9 (kit9.py) + round8 mesh_cache (foot) + chair l62 + ESTIMATE car shells",
+ "frame": "chair frame: mm, z up, -y front, underside z 0, rear plane y = 110 + 0.0875 z. Runner frame = chair frame with the chair at station S0.",
+ "units": "mm, N, deg",
+ "constants": {
+  "KEY_PILL": {
+   "value": {
+    "L": 26.0,
+    "W": 10.0,
+    "H": 3.5,
+    "draft_deg": 20.0,
+    "dimple": 0.4,
+    "socket_clearance": 0.2,
+    "edge_R": 1.5
+   },
+   "why": "spool-to-runner key only (the chair-to-runner pill keys and the 4-bolt joint are GONE: the hinge + latch locate)"
+  },
+  "R_GENERAL": {
+   "value": 6.0,
+   "why": "visible edges",
+   "range": [
+    6,
+    8
+   ]
+  },
+  "R_NOSE_CHIN": {
+   "value": 10.0,
+   "why": "nose / chin (leg zone); 0 deg o 0 nose limited by its 16 mm thickness"
+  },
+  "R_MIN": {
+   "value": 1.5,
+   "why": "anywhere a finger reaches (all mouths)"
+  },
+  "BED_CHAMFER": {
+   "value": {
+    "size": 1.0,
+    "deg_from_bed": 50
+   },
+   "why": "bed edge only"
+  },
+  "RUNNER": {
+   "value": {
+    "x": 45.0,
+    "width": 30.0,
+    "nose_y": -150.0,
+    "tail_y": 118.0,
+    "h0_at_tail": 20.0,
+    "belly": 1.0
+   },
+   "why": "20 tall at 0 deg (was 16): the R11 hook cheeks reach z -19; nose extended to carry 3 stations",
+   "range": [
+    20,
+    22
+   ]
+  },
+  "RUNNER_TILTS_DEG": {
+   "value": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "why": "seat-parallel underside; wedge = (tail_y - y) * tan(theta)"
+  },
+  "CHIN": {
+   "value": {
+    "gap_to_seat_front": 3.0,
+    "depth": "max(30, ceil(sqrt(6*1189.5*(o_S0+50+10)*2/(30*13.33)))+2)  (sized for the S2 overhang)",
+    "o_steps": [
+     0,
+     22,
+     44,
+     66
+    ]
+   },
+   "why": "printed per car overhang o"
+  },
+  "O_MAX_2X": {
+   "value": {
+    "0": 70,
+    "10": 64,
+    "20": 66,
+    "30": 76
+   },
+   "why": "chair-front overhang at >= 2x hot, per tilt (10 deg: use <= 64)"
+  },
+  "SPOOL_STATIONS_Y": {
+   "value": [
+    -40.0,
+    96.0
+   ],
+   "why": "front moved 16 -> -40 to clear the 3 lock stations (54.5/29.5/4.5 with nut slots +-10.3); front spool >= 40 inside the seat edge -> o_S0 <= 10"
+  },
+  "SPOOL_STATION_HEAD": {
+   "value": {
+    "spot_d": 21.0,
+    "spot_depth_0deg": 5.2,
+    "tilt_well": "thickness - 9.8, teardrop roof capped at 12"
+   },
+   "why": "ISO 7380 M6 + O20 washer flush"
+  },
+  "SPOOL": {
+   "value": {
+    "boss_d": 40.0,
+    "boss_proud": 2.5,
+    "cone_h": 3.0,
+    "plate": 60.0,
+    "plate_t": 8.0,
+    "hole_saw": 41.0
+   },
+   "why": "boss = hard stop for the optional rubber; plate under the skin; boss length printed to the dry fit"
+  },
+  "LOCK_SLOT_W": {
+   "value": 5.0,
+   "why": "<= 5.0 (safety); captive slider washer; also the tack-screw driver path"
+  },
+  "SPINE": {
+   "value": {
+    "outline": "40 x 66 vertical pill",
+    "centre_s": 80,
+    "key_t_min": 12.0,
+    "key_thick_add": 5.5,
+    "layers": [
+     11.0,
+     22.0,
+     44.0
+    ],
+    "foot_t": 14.0,
+    "foot_h": 90.0,
+    "foot_lobe_x": 60.0,
+    "foot_screw_z": [
+     -30.0,
+     0.0,
+     30.0
+    ]
+   },
+   "why": "min gap 26; foot-to-chair never 5.5-12"
+  },
+  "SPINE_LANES": {
+   "value": {
+    "v": {
+     "A": -15.0,
+     "B": -7.5,
+     "C": 7.5,
+     "F": 15.0
+    },
+    "neck": 3.0,
+    "head": 5.0,
+    "height": 2.5,
+    "bottom_stop_w": -28.0,
+    "code": {
+     "0": [
+      null,
+      "ABCF"
+     ],
+     "11": [
+      "A",
+      "BCF"
+     ],
+     "22": [
+      "B",
+      "CF"
+     ],
+     "44": [
+      "C",
+      "F"
+     ],
+     "foot": [
+      "F",
+      null
+     ]
+    }
+   },
+   "why": "slide-down dovetail lanes (D-cm-036: stacking counts as a pinch); order code: ascending, each size once"
+  },
+  "SCREWS_BY_DEPTH": {
+   "value": [
+    {
+     "D": 0,
+     "stack_M5": 16,
+     "tack": 25,
+     "tack_spacer": 0.0,
+     "foot_screws": 4
+    },
+    {
+     "D": 11,
+     "stack_M5": 25,
+     "tack": 35,
+     "tack_spacer": 0.0,
+     "foot_screws": 4
+    },
+    {
+     "D": 22,
+     "stack_M5": 35,
+     "tack": 45,
+     "tack_spacer": 0.0,
+     "foot_screws": 4
+    },
+    {
+     "D": 33,
+     "stack_M5": 50,
+     "tack": 60,
+     "tack_spacer": 3.0,
+     "foot_screws": 4
+    },
+    {
+     "D": 44,
+     "stack_M5": 60,
+     "tack": 70,
+     "tack_spacer": 2.0,
+     "foot_screws": 4
+    },
+    {
+     "D": 55,
+     "stack_M5": 70,
+     "tack": 80,
+     "tack_spacer": 0.0,
+     "foot_screws": 6
+    },
+    {
+     "D": 66,
+     "stack_M5": 80,
+     "tack": 90,
+     "tack_spacer": 0.0,
+     "foot_screws": 6
+    }
+   ],
+   "why": "stack M5, tack 4.5, foot screws 4 (<= 44) or 6"
+  },
+  "TACK": {
+   "value": {
+    "w": -16.0,
+    "cb_d": 12.5,
+    "head_seat_from_key_rear": 6,
+    "foot_hole_last3": 4.0
+   },
+   "why": "driven through the lock slot with a T20 bit, shaft <= 4.5, >= 75 mm"
+  },
+  "RUBBER": {
+   "value": {
+    "t": 3.0,
+    "shore_A": 60,
+    "squeeze": 0.5
+   },
+   "why": "optional"
+  },
+  "HINGE": {
+   "value": {
+    "pin": "M6x80 ISO 7380 + M6 nyloc",
+    "pin_z": -8.0,
+    "bore": 6.4,
+    "head_pocket": "inner ear, D12 x 3.6",
+    "nyloc_pocket": "outer ear, hex AF10.3 x 8",
+    "rack_y": [
+     -150.0,
+     -62.0
+    ],
+    "inner_ear_x": [
+     6.5,
+     14.4
+    ],
+    "slot_in_x": [
+     14.4,
+     30.0
+    ],
+    "tongue_x": [
+     30.0,
+     60.0
+    ],
+    "slot_out_x": [
+     60.0,
+     75.6
+    ],
+    "outer_ear_x": [
+     75.6,
+     85.6
+    ],
+    "slot_floor_z": -21.0,
+    "relief_valley": "ahead of each pin: 16 long, z >= -0.5625*dy, <= 9 deep"
+   },
+   "why": "D-cm-041 F1; slots through where the runner sits on the seat"
+  },
+  "STATIONS": {
+   "value": {
+    "pin_y": [
+     -76.0,
+     -101.0,
+     -126.0
+    ],
+    "lock_y": [
+     54.5,
+     29.5,
+     4.5
+    ],
+    "pitch": 25.0,
+    "names": [
+     "S0",
+     "S1",
+     "S2"
+    ],
+    "all_pins_fitted": true,
+    "all_nuts_fitted": true
+   },
+   "why": "chair 0/25/50 mm forward with no new spool holes; equal pitch front and rear -> wrong pairing impossible; S2 overhang = o_S0 + 50 <= O_MAX_2X"
+  },
+  "HOOK_CHEEKS": {
+   "value": {
+    "x": [
+     [
+      15.0,
+      29.4
+     ],
+     [
+      60.6,
+      75.0
+     ]
+    ],
+    "width": 14.4,
+    "R_about_pin": 11.0,
+    "throat": 6.4,
+    "throat_len": 4.0,
+    "flare": 12.0,
+    "at_chair_y": -76.0,
+    "edge_R": 1.5
+   },
+   "why": "chair change; mouth down, lifts straight off; nose load bears on the tongue top (cradle 30x30, 6.2x)"
+  },
+  "SKIRTS": {
+   "value": {
+    "outer_x": [
+     87.6,
+     90.6
+    ],
+    "centre_fin_x": [
+     -3.0,
+     3.0
+    ],
+    "y": "pin-2 .. pin+80",
+    "bottom_z": -18.0,
+    "strap_slots": "2 x pill 8x3 per outer skirt at pin+30/+58"
+   },
+   "why": "F5 scissor guard; cheek-skirt gap 12.6, cheek-fin 12.0 (ON THE LINE: CAD widen to 13)"
+  },
+  "LATCH": {
+   "value": {
+    "side": "inboard of the runner",
+    "housing_x": [
+     13.0,
+     29.6
+    ],
+    "housing_y": [
+     42.0,
+     67.0
+    ],
+    "housing_z": [
+     -15.0,
+     0.0
+    ],
+    "pawl": "17 x 12 x 7 bar, 45 deg lead-in, travel 5.5 inboard",
+    "runner_notch": {
+     "depth_x": 4.0,
+     "len_y": 12.0,
+     "z": [
+      -12.0,
+      -5.0
+     ]
+    },
+    "window": "pill 12 x 5 through the seat pan at x +-19.5, y 54.5",
+    "flag": "red cap on the pawl top, under the window only when unlatched",
+    "release": "4 mm key pushed down through the window onto the pawl cam",
+    "spring": "the kit's one compression spring type"
+   },
+   "why": "F3: click shut, >= 1x alone, red while open; moved inboard (outboard was under the arm rest: not visible, not reachable)"
+  },
+  "LOCK": {
+   "value": {
+    "bolt": "M6x30 ISO 7380 + O20 washer from the seat, chair counterbore (x +-45, y 54.5) 1 mm deeper",
+    "runner_nut": "M6 + O20 washer, side slot from OUTBOARD, 6 mm PETG over, at every lock station"
+   },
+   "why": "2.05x at 0 deg (hinge9)"
+  },
+  "HOLD_OPEN": {
+   "value": {
+    "pin": "M5x25 + printed T-knob",
+    "hole": 5.3,
+    "ear_hole": "(pin_y - 8.5, -8) through the outer ear",
+    "cheek_hole": "outer cheek at R8.5, 30 deg",
+    "angle": 30.0
+   },
+   "why": "F4; over centre ~43 deg"
+  },
+  "RAIL_U": {
+   "value": {
+    "width": 20.0,
+    "depth": 7.0,
+    "clearance": 0.3,
+    "z": [
+     0,
+     146
+    ],
+    "lips": null
+   },
+   "why": "F2: dovetail bound at 0.13 deg and was a 13 mm trap; key clear by 10 deg"
+  },
+  "EXTRAS": {
+   "value": [
+    {
+     "where": "runner tail flange (outboard, y 80-110, z bottom+0..6)",
+     "what": "zip pill 8x3 + O4.5 countersunk"
+    },
+    {
+     "where": "runner tail",
+     "what": "vertical zip slot 12x4.5"
+    },
+    {
+     "where": "foot lobes",
+     "what": "2 spare spot-faced 4.5 points + 2 zip slots"
+    },
+    {
+     "where": "layers 11/22/44",
+     "what": "side-to-side zip pill 8x3 at w +22"
+    },
+    {
+     "where": "outer skirts",
+     "what": "2 strap slots 8x3 per side"
+    }
+   ],
+   "why": "owner addition; all < 5.5 wide, clear of load paths"
+  },
+  "ACCESS": {
+   "value": {
+    "lock": "straight 4 mm hex driver 100-150 (L-key cannot turn: 10.3 mm room low down)",
+    "rear_tack": "T20 L-key at the 30 deg swing (fits at ~17 deg, all 4 cars, both tilts)",
+    "hole_saw_and_spool_bolts": "chair OFF only",
+    "foot_screws": "chair OFF only",
+    "hold_open": "tight under the arm-rest corner: T-knob",
+    "side_slots": "bench only"
+   },
+   "why": "access review 2026-12-03 (page11 section 8)"
+  }
+ },
+ "fasteners_from_stock": [
+  "M6x80 ISO 7380 x6 + M6 nyloc x6 (hinge pins)",
+  "M6 nuts x6 + O20 washers x6 (lock stations)",
+  "M6x30 ISO 7380 x2 + O20 washers (locks)",
+  "M6 x30..55 ISO 7380 x4 + nuts + O20 washers (spools)",
+  "M5x25 x2 (hold-open, T-knob)",
+  "compression spring x2 (kit type)",
+  "M5 x16..80 ISO 7380 (stack, by depth)",
+  "4.5 x25 countersunk self-tappers x4-6 (foot) + spares",
+  "4.5 x25..90 tack screw (by depth)",
+  "4.5 x30 self-tapper x2 (rear tacks, first fit)"
+ ],
+ "print": {
+  "runner": {
+   "up": "+x (outboard)",
+   "bed_face": "inboard side",
+   "notes": "teardrop holes/wells peak up; pin bores horizontal along x = vertical in print (round)"
+  },
+  "spool": {
+   "up": "+z",
+   "bed_face": "plate underside"
+  },
+  "key": {
+   "up": "-u",
+   "bed_face": "rear (seat-back side)"
+  },
+  "layer": {
+   "up": "-u",
+   "bed_face": "rear (grooves at the bed)"
+  },
+  "foot": {
+   "up": "-u",
+   "bed_face": "rear (seat-back side)"
+  },
+  "pawl": {
+   "up": "+z",
+   "bed_face": "underside"
+  }
+ },
+ "not_decided": [
+  "seat-out beams (banked, D-cm-029)",
+  "short seats at 20-30 deg",
+  "real seat-back rake per car",
+  "30 deg tilt in small cars: wheel off; 2nd hold-open hole at 45 deg",
+  "roof bars (UNDETERMINED)",
+  "tape drag coupon >= 30 N",
+  "S0 nose 50 mm ahead of the chair (leg zone)"
+ ]
+}

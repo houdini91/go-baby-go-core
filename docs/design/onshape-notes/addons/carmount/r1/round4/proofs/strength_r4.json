@@ -1,0 +1,220 @@
+{
+ "concept": "carmount round 4 MINIMAL: corner pads + 2 tubes under the seat skin (seat in), 2 square steel tubes on end shoes (seat out), 2 tilt strips; nothing at the back. Paper sections, ESTIMATE. PETG at 60 C (x1/3), PE/PP halved hot, PVC x0.6 hot.",
+ "fuse_N": 348,
+ "allowables": {
+  "in_layer": 40,
+  "cross_layer": 18,
+  "bearing": 25,
+  "shear": 18,
+  "stall": 9,
+  "in_layer_hot": 13.33,
+  "cross_layer_hot": 6.0,
+  "bearing_hot": 8.33,
+  "shear_hot": 6.0,
+  "pe_bear_hot": 10,
+  "pe_shear_hot": 5,
+  "steel": 235,
+  "pvc_hot": 27
+ },
+ "hot_factor": 0.3333,
+ "_how": "value = allowable/stress = design margin at the real load (load_N = fuse_N trick, as rounds 1-3); >= 2 PASS. Hard stop 1.4 kN with the overturning couple: rear bolts 1,062 N up, chair front edge 1,190 N down per tube (r4_beam.py).",
+ "items": [
+  {
+   "name": "SEAT OUT: 20x20x2 steel square tube, front-to-back, hard stop (rear bolts 1,062 N up, front edge down), worst car span 376",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "76886",
+   "W": "787.2",
+   "allow": "steel"
+  },
+  {
+   "name": "SEAT OUT: same tube, 850 N down only, worst car",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "28121",
+   "W": "787.2",
+   "allow": "steel"
+  },
+  {
+   "name": "SEAT OUT: rear end shoe hold-down, M5 + printed backing bar 40x20 under the 2.5 mm ledge, uplift 445 N, PE 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "sigma": "445/(2*(40+20)*2.5)",
+   "allow": "pe_shear_hot"
+  },
+  {
+   "name": "SEAT OUT: front end shoe face on the opening front wall, 30 x 30, 700 N per tube, PE 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "F": "700",
+   "A": 900,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "SADDLE / JAW: M6 cross-bolt through the tube (push), 2 PETG cheeks 8 thick, 350 N per saddle, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "F": "350",
+   "A": "2*6*8",
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "SADDLE: chair rear M6 nut + 20 washer in the saddle, 1,062 N, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "F": "1062",
+   "A": "3.1416/4*(20**2-6.5**2)",
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "SEAT IN: tube end cap (26 x 26) on the inside of the seat front skirt, 700 N per tube, PP 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "F": "700",
+   "A": 676,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "SEAT IN: rear jaw pulls the tube up under the skin, 1,062 N over 20 x 120, PP punching 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "sigma": "1062/(2*(20+120)*2.5)",
+   "allow": "pe_shear_hot"
+  },
+  {
+   "name": "SEAT IN: corner pad, 1/4 of 850 N + rocking, 30 x 30 on the PP skin, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "F": "425",
+   "A": 900,
+   "allow": "pe_bear_hot"
+  },
+  {
+   "name": "TILT STRIP: push lip 12 thick x 8 tall x 24 wide (x2) bearing on the chair front face, 1.4 kN, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "F": "1400",
+   "A": "2*24*8",
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "TILT STRIP: push lip bending at its root, 700 N at 4 mm, 24 x 12, printed on its side (in-layer), 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "700*4",
+   "W": "24*12**2/6",
+   "allow": "in_layer_hot"
+  },
+  {
+   "name": "TILT STRIP: chair rear M6 nut + 20 washer pocket, shear-out through 7 mm above, 1,062 N, 60 C",
+   "kind": "stress",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "sigma": "1062/(3.1416*20*7)",
+   "allow": "shear_hot"
+  },
+  {
+   "name": "TILT STRIP: 2 down M6 per strip into the jaw / saddle, tension 1,062 N shared by 2, washers 20, 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "F": "531",
+   "A": "3.1416/4*(20**2-6.5**2)",
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "NO TILT: 4 x M6 shanks bearing in the chair pan (16 grip), all 4 sharing (= round 3), 60 C",
+   "kind": "bearing",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "F": "1400",
+   "A": 384,
+   "allow": "bearing_hot"
+  },
+  {
+   "name": "FINDING: 20 mm PVC tube alone (W 464), front-to-back, hard stop, worst car, 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "76886",
+   "W": "463.7",
+   "allow": "pvc_hot"
+  },
+  {
+   "name": "FINDING: 20 mm round steel tube 20x2 (W 464), hard stop, worst car",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "76886",
+   "W": "463.7",
+   "allow": "steel"
+  },
+  {
+   "name": "FINDING: round-3 bridge-base keel rib 10 x 70, hard-stop uplift 2 x 1,062 at x +-45, span 420, 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "1062*(210-45)",
+   "W": "10*70**2/6",
+   "allow": "in_layer_hot"
+  },
+  {
+   "name": "FINDING: M6 vertical through the steel tube top+bottom at the load point: net W 577 vs 787 (hard stop)",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "76886",
+   "W": "577",
+   "allow": "steel"
+  },
+  {
+   "name": "FINDING: SEAT IN with a 20 mm PVC tube: tube spreading the 1,062 N rear pull over 120 mm under the skin, 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "1062*120/8",
+   "W": "464",
+   "allow": "pvc_hot"
+  },
+  {
+   "name": "SEAT IN with the 20x20 steel tube: same spreading, 1,062 N over 120 mm",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "1062*120/8",
+   "W": "787",
+   "allow": "steel"
+  },
+  {
+   "name": "CONTROL: review-1 PVC rail 850 N span 320, PVC 60 C (review 1 cold: 0.86)",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "212*(160-45)",
+   "W": 464,
+   "allow": "pvc_hot",
+   "control": true
+  },
+  {
+   "name": "CONTROL: strip lip 6 thick (too thin), 700 N at 4 mm, 60 C",
+   "kind": "bend",
+   "rule": "STR-LATCH",
+   "load_N": 348,
+   "M": "700*4",
+   "W": "24*6**2/6",
+   "allow": "in_layer_hot",
+   "control": true
+  }
+ ]
+}

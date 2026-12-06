@@ -1,0 +1,3565 @@
+{
+"status": "ESTIMATE",
+"deck": {
+"A": 3.0,
+"B": -12.0
+},
+"F1": [
+"C1_unslid_30deg_intrusion_mm 144.3",
+"C2_tiny_cockpit_best_leg -474.7",
+"C3_trade_slope_30deg 0.7",
+"C4_null_modeB_gain_mm 0.0",
+"controls red: {'C1': True, 'C2': True, 'C3': True, 'C4': True}"
+],
+"rows": [
+{
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -149.6,
+"strip_in": 143.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -43,
+"knee_wheel": 191,
+"cg_z": 204.0,
+"hw": 236,
+"tip": 2.7
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -110.3,
+"strip_in": 104.4,
+"slide": 42.3,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -26.2,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -69,
+"knee_wheel": 126,
+"cg_z": 231.1,
+"hw": 236,
+"tip": 2.54
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -72.4,
+"strip_in": 66.8,
+"slide": 89.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -54.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -79,
+"knee_wheel": 75,
+"cg_z": 246.6,
+"hw": 236,
+"tip": 2.45
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -32.1,
+"strip_in": 26.9,
+"slide": 144.3,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -89.7,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 36,
+"cg_z": 257.1,
+"hw": 236,
+"tip": 2.4
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -159.6,
+"strip_in": 153.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -3,
+"knee_wheel": 243,
+"cg_z": 169.0,
+"hw": 155,
+"tip": 2.94
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -135.0,
+"strip_in": 129.0,
+"slide": 27.7,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 28.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -13,
+"knee_wheel": 190,
+"cg_z": 196.1,
+"hw": 155,
+"tip": 2.75
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -113.1,
+"strip_in": 107.4,
+"slide": 58.6,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 15.9,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -5,
+"knee_wheel": 154,
+"cg_z": 211.6,
+"hw": 155,
+"tip": 2.65
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -92.2,
+"strip_in": 87.0,
+"slide": 94.2,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": 0.3,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 132,
+"cg_z": 222.1,
+"hw": 155,
+"tip": 2.59
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"deg": 0,
+"D": 356,
+"D_src": "listing",
+"overhang": -149.6,
+"strip_in": 143.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -165,
+"knee_wheel": 136,
+"cg_z": 204.0,
+"hw": 149,
+"tip": 2.9
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"deg": 10,
+"D": 356,
+"D_src": "listing",
+"overhang": -125.9,
+"strip_in": 120.0,
+"slide": 26.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -10.6,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -175,
+"knee_wheel": 72,
+"cg_z": 231.1,
+"hw": 149,
+"tip": 2.73
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"deg": 20,
+"D": 356,
+"D_src": "listing",
+"overhang": -105.3,
+"strip_in": 99.7,
+"slide": 56.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -21.8,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -171,
+"knee_wheel": 18,
+"cg_z": 246.6,
+"hw": 149,
+"tip": 2.64
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"deg": 30,
+"D": 356,
+"D_src": "listing",
+"overhang": -85.5,
+"strip_in": 80.3,
+"slide": 90.9,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -36.4,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": -25,
+"cg_z": 257.1,
+"hw": 149,
+"tip": 2.59
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"deg": 0,
+"D": 356,
+"D_src": "listing",
+"overhang": -111.3,
+"strip_in": 105.3,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -125,
+"knee_wheel": 181,
+"cg_z": 169.0,
+"hw": 139,
+"tip": 3.15
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"deg": 10,
+"D": 356,
+"D_src": "listing",
+"overhang": -89.4,
+"strip_in": 83.5,
+"slide": 24.9,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 31.2,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -133,
+"knee_wheel": 119,
+"cg_z": 196.1,
+"hw": 139,
+"tip": 2.95
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"deg": 20,
+"D": 356,
+"D_src": "listing",
+"overhang": -71.1,
+"strip_in": 65.5,
+"slide": 52.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 22.2,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -127,
+"knee_wheel": 69,
+"cg_z": 211.6,
+"hw": 139,
+"tip": 2.85
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"deg": 30,
+"D": 356,
+"D_src": "listing",
+"overhang": -53.8,
+"strip_in": 48.6,
+"slide": 84.3,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": 10.2,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 33,
+"cg_z": 222.1,
+"hw": 139,
+"tip": 2.78
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"deg": 0,
+"D": 203,
+"D_src": "listing",
+"overhang": 2.8,
+"strip_in": -8.8,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -209,
+"knee_wheel": 132,
+"cg_z": 204.0,
+"hw": 238,
+"tip": 2.16
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"deg": 10,
+"D": 203,
+"D_src": "listing",
+"overhang": 42.6,
+"strip_in": -48.5,
+"slide": 42.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -26.7,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -235,
+"knee_wheel": 71,
+"cg_z": 231.1,
+"hw": 238,
+"tip": 2.04
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"deg": 20,
+"D": 203,
+"D_src": "listing",
+"overhang": 80.9,
+"strip_in": -86.5,
+"slide": 90.1,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -55.6,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -251,
+"knee_wheel": 25,
+"cg_z": 246.6,
+"hw": 238,
+"tip": 1.97
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"deg": 30,
+"D": 203,
+"D_src": "listing",
+"overhang": 121.6,
+"strip_in": -126.8,
+"slide": 145.6,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -91.0,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 2,
+"cg_z": 257.1,
+"hw": 238,
+"tip": 1.93
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"deg": 0,
+"D": 203,
+"D_src": "listing",
+"overhang": -88.5,
+"strip_in": 82.5,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -169,
+"knee_wheel": 170,
+"cg_z": 169.0,
+"hw": 210,
+"tip": 2.34
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"deg": 10,
+"D": 203,
+"D_src": "listing",
+"overhang": -53.8,
+"strip_in": 47.9,
+"slide": 37.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 18.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -189,
+"knee_wheel": 104,
+"cg_z": 196.1,
+"hw": 210,
+"tip": 2.2
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"deg": 20,
+"D": 203,
+"D_src": "listing",
+"overhang": -21.2,
+"strip_in": 15.6,
+"slide": 79.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -4.8,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -199,
+"knee_wheel": 48,
+"cg_z": 211.6,
+"hw": 210,
+"tip": 2.13
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"deg": 30,
+"D": 203,
+"D_src": "listing",
+"overhang": 13.2,
+"strip_in": -18.4,
+"slide": 128.5,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -33.9,
+"seat_rise": -1.4,
+"legs_clear": false,
+"leg": -201,
+"knee_wheel": -4,
+"cg_z": 222.1,
+"hw": 210,
+"tip": 2.08
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "A",
+"deg": 0,
+"D": 279,
+"D_src": "shell rule",
+"overhang": -73.4,
+"strip_in": 67.4,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -217,
+"knee_wheel": 132,
+"cg_z": 204.0,
+"hw": 238,
+"tip": 2.2
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "A",
+"deg": 10,
+"D": 279,
+"D_src": "shell rule",
+"overhang": -33.6,
+"strip_in": 27.7,
+"slide": 42.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -26.7,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -243,
+"knee_wheel": 72,
+"cg_z": 231.1,
+"hw": 238,
+"tip": 2.07
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "A",
+"deg": 20,
+"D": 279,
+"D_src": "shell rule",
+"overhang": 4.7,
+"strip_in": -10.3,
+"slide": 90.1,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -55.6,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -259,
+"knee_wheel": 29,
+"cg_z": 246.6,
+"hw": 238,
+"tip": 2.0
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "A",
+"deg": 30,
+"D": 279,
+"D_src": "shell rule",
+"overhang": 45.4,
+"strip_in": -50.6,
+"slide": 145.6,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -91.0,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 9,
+"cg_z": 257.1,
+"hw": 238,
+"tip": 1.96
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "B",
+"deg": 0,
+"D": 279,
+"D_src": "shell rule",
+"overhang": -83.4,
+"strip_in": 77.4,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -177,
+"knee_wheel": 169,
+"cg_z": 169.0,
+"hw": 210,
+"tip": 2.39
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "B",
+"deg": 10,
+"D": 279,
+"D_src": "shell rule",
+"overhang": -48.7,
+"strip_in": 42.8,
+"slide": 37.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 18.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -197,
+"knee_wheel": 103,
+"cg_z": 196.1,
+"hw": 210,
+"tip": 2.24
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "B",
+"deg": 20,
+"D": 279,
+"D_src": "shell rule",
+"overhang": -16.1,
+"strip_in": 10.5,
+"slide": 79.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -4.8,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -207,
+"knee_wheel": 48,
+"cg_z": 211.6,
+"hw": 210,
+"tip": 2.16
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "B",
+"deg": 30,
+"D": 279,
+"D_src": "shell rule",
+"overhang": 18.3,
+"strip_in": -23.5,
+"slide": 128.5,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -33.9,
+"seat_rise": -1.4,
+"legs_clear": false,
+"leg": -211,
+"knee_wheel": -2,
+"cg_z": 222.1,
+"hw": 210,
+"tip": 2.11
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "A",
+"deg": 0,
+"D": 307,
+"D_src": "shell rule",
+"overhang": -101.3,
+"strip_in": 95.3,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -165,
+"knee_wheel": 136,
+"cg_z": 204.0,
+"hw": 149,
+"tip": 2.79
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "A",
+"deg": 10,
+"D": 307,
+"D_src": "shell rule",
+"overhang": -77.6,
+"strip_in": 71.7,
+"slide": 26.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -10.6,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -175,
+"knee_wheel": 72,
+"cg_z": 231.1,
+"hw": 149,
+"tip": 2.63
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "A",
+"deg": 20,
+"D": 307,
+"D_src": "shell rule",
+"overhang": -57.1,
+"strip_in": 51.4,
+"slide": 56.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -21.8,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -171,
+"knee_wheel": 18,
+"cg_z": 246.6,
+"hw": 149,
+"tip": 2.55
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "A",
+"deg": 30,
+"D": 307,
+"D_src": "shell rule",
+"overhang": -37.2,
+"strip_in": 32.0,
+"slide": 90.9,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -36.4,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": -25,
+"cg_z": 257.1,
+"hw": 149,
+"tip": 2.49
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "B",
+"deg": 0,
+"D": 307,
+"D_src": "shell rule",
+"overhang": -111.3,
+"strip_in": 105.3,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -125,
+"knee_wheel": 181,
+"cg_z": 169.0,
+"hw": 139,
+"tip": 3.03
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "B",
+"deg": 10,
+"D": 307,
+"D_src": "shell rule",
+"overhang": -89.4,
+"strip_in": 83.5,
+"slide": 24.9,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 31.2,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -133,
+"knee_wheel": 119,
+"cg_z": 196.1,
+"hw": 139,
+"tip": 2.84
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "B",
+"deg": 20,
+"D": 307,
+"D_src": "shell rule",
+"overhang": -71.1,
+"strip_in": 65.5,
+"slide": 52.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 22.2,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -127,
+"knee_wheel": 69,
+"cg_z": 211.6,
+"hw": 139,
+"tip": 2.74
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "B",
+"deg": 30,
+"D": 307,
+"D_src": "shell rule",
+"overhang": -53.8,
+"strip_in": 48.6,
+"slide": 84.3,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": 10.2,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 33,
+"cg_z": 222.1,
+"hw": 139,
+"tip": 2.68
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "A",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -149.6,
+"strip_in": 143.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -65,
+"knee_wheel": 178,
+"cg_z": 204.0,
+"hw": 226,
+"tip": 3.43
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "A",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -112.1,
+"strip_in": 106.2,
+"slide": 40.5,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -24.4,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -87,
+"knee_wheel": 113,
+"cg_z": 231.1,
+"hw": 226,
+"tip": 3.22
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "A",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -76.5,
+"strip_in": 70.8,
+"slide": 85.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -50.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -97,
+"knee_wheel": 62,
+"cg_z": 246.6,
+"hw": 226,
+"tip": 3.12
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "A",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -38.7,
+"strip_in": 33.5,
+"slide": 137.7,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -83.1,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 23,
+"cg_z": 257.1,
+"hw": 226,
+"tip": 3.05
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "B",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -159.6,
+"strip_in": 153.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -23,
+"knee_wheel": 230,
+"cg_z": 169.0,
+"hw": 121,
+"tip": 3.73
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "B",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -140.9,
+"strip_in": 135.0,
+"slide": 21.7,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 34.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -29,
+"knee_wheel": 179,
+"cg_z": 196.1,
+"hw": 121,
+"tip": 3.49
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "B",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -126.1,
+"strip_in": 120.5,
+"slide": 45.5,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 29.0,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -13,
+"knee_wheel": 147,
+"cg_z": 211.6,
+"hw": 121,
+"tip": 3.37
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "B",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -112.6,
+"strip_in": 107.4,
+"slide": 73.8,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": 20.8,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 132,
+"cg_z": 222.1,
+"hw": 121,
+"tip": 3.29
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "A",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -149.6,
+"strip_in": 143.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -65,
+"knee_wheel": 178,
+"cg_z": 204.0,
+"hw": 226,
+"tip": 3.59
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "A",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -112.1,
+"strip_in": 106.2,
+"slide": 40.5,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -24.4,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -87,
+"knee_wheel": 113,
+"cg_z": 231.1,
+"hw": 226,
+"tip": 3.38
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "A",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -76.5,
+"strip_in": 70.8,
+"slide": 85.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -50.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -97,
+"knee_wheel": 62,
+"cg_z": 246.6,
+"hw": 226,
+"tip": 3.27
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "A",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -38.7,
+"strip_in": 33.5,
+"slide": 137.7,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -83.1,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 23,
+"cg_z": 257.1,
+"hw": 226,
+"tip": 3.2
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "B",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -159.6,
+"strip_in": 153.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -23,
+"knee_wheel": 230,
+"cg_z": 169.0,
+"hw": 121,
+"tip": 3.91
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "B",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -140.9,
+"strip_in": 135.0,
+"slide": 21.7,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 34.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -29,
+"knee_wheel": 179,
+"cg_z": 196.1,
+"hw": 121,
+"tip": 3.66
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "B",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -126.1,
+"strip_in": 120.5,
+"slide": 45.5,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 29.0,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -13,
+"knee_wheel": 147,
+"cg_z": 211.6,
+"hw": 121,
+"tip": 3.53
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "B",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -112.6,
+"strip_in": 107.4,
+"slide": 73.8,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": 20.8,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 132,
+"cg_z": 222.1,
+"hw": 121,
+"tip": 3.45
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "A",
+"deg": 0,
+"D": 190,
+"D_src": "listing",
+"overhang": 15.5,
+"strip_in": -21.5,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -165,
+"knee_wheel": 136,
+"cg_z": 204.0,
+"hw": 297,
+"tip": 2.79
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "A",
+"deg": 10,
+"D": 190,
+"D_src": "listing",
+"overhang": 66.0,
+"strip_in": -71.9,
+"slide": 53.5,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -37.4,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -203,
+"knee_wheel": 68,
+"cg_z": 231.1,
+"hw": 297,
+"tip": 2.63
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "A",
+"deg": 20,
+"D": 190,
+"D_src": "listing",
+"overhang": 115.7,
+"strip_in": -121.3,
+"slide": 112.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -77.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -229,
+"knee_wheel": 17,
+"cg_z": 246.6,
+"hw": 297,
+"tip": 2.54
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "A",
+"deg": 30,
+"D": 190,
+"D_src": "listing",
+"overhang": 169.9,
+"strip_in": -175.1,
+"slide": 181.2,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -126.6,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": -5,
+"cg_z": 257.1,
+"hw": 297,
+"tip": 2.49
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "B",
+"deg": 0,
+"D": 190,
+"D_src": "listing",
+"overhang": -111.3,
+"strip_in": 105.3,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -125,
+"knee_wheel": 181,
+"cg_z": 169.0,
+"hw": 159,
+"tip": 3.03
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "B",
+"deg": 10,
+"D": 190,
+"D_src": "listing",
+"overhang": -85.8,
+"strip_in": 79.9,
+"slide": 28.6,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 27.5,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -137,
+"knee_wheel": 117,
+"cg_z": 196.1,
+"hw": 159,
+"tip": 2.84
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "B",
+"deg": 20,
+"D": 190,
+"D_src": "listing",
+"overhang": -63.5,
+"strip_in": 57.8,
+"slide": 59.9,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 14.6,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -133,
+"knee_wheel": 65,
+"cg_z": 211.6,
+"hw": 159,
+"tip": 2.74
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "B",
+"deg": 30,
+"D": 190,
+"D_src": "listing",
+"overhang": -41.3,
+"strip_in": 36.1,
+"slide": 96.9,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -2.3,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 24,
+"cg_z": 222.1,
+"hw": 159,
+"tip": 2.68
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "A",
+"deg": 0,
+"D": 190,
+"D_src": "listing",
+"overhang": 15.5,
+"strip_in": -21.5,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -217,
+"knee_wheel": 132,
+"cg_z": 204.0,
+"hw": 297,
+"tip": 3.27
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "A",
+"deg": 10,
+"D": 190,
+"D_src": "listing",
+"overhang": 66.0,
+"strip_in": -71.9,
+"slide": 53.5,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -37.4,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -253,
+"knee_wheel": 75,
+"cg_z": 231.1,
+"hw": 297,
+"tip": 3.08
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "A",
+"deg": 20,
+"D": 190,
+"D_src": "listing",
+"overhang": 115.7,
+"strip_in": -121.3,
+"slide": 112.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -77.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -283,
+"knee_wheel": 43,
+"cg_z": 246.6,
+"hw": 297,
+"tip": 2.99
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "A",
+"deg": 30,
+"D": 190,
+"D_src": "listing",
+"overhang": 169.9,
+"strip_in": -175.1,
+"slide": 181.2,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -126.6,
+"seat_rise": 33.6,
+"legs_clear": false,
+"leg": -313,
+"knee_wheel": 43,
+"cg_z": 257.1,
+"hw": 297,
+"tip": 2.92
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "B",
+"deg": 0,
+"D": 190,
+"D_src": "listing",
+"overhang": -83.4,
+"strip_in": 77.4,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -177,
+"knee_wheel": 169,
+"cg_z": 169.0,
+"hw": 210,
+"tip": 3.56
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "B",
+"deg": 10,
+"D": 190,
+"D_src": "listing",
+"overhang": -48.7,
+"strip_in": 42.8,
+"slide": 37.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 18.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -197,
+"knee_wheel": 103,
+"cg_z": 196.1,
+"hw": 210,
+"tip": 3.33
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "B",
+"deg": 20,
+"D": 190,
+"D_src": "listing",
+"overhang": -16.1,
+"strip_in": 10.5,
+"slide": 79.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -4.8,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -207,
+"knee_wheel": 48,
+"cg_z": 211.6,
+"hw": 210,
+"tip": 3.22
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "B",
+"deg": 30,
+"D": 190,
+"D_src": "listing",
+"overhang": 18.3,
+"strip_in": -23.5,
+"slide": 128.5,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -33.9,
+"seat_rise": -1.4,
+"legs_clear": false,
+"leg": -211,
+"knee_wheel": -2,
+"cg_z": 222.1,
+"hw": 210,
+"tip": 3.14
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "A",
+"deg": 0,
+"D": 293,
+"D_src": "shell rule",
+"overhang": -87.4,
+"strip_in": 81.4,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -191,
+"knee_wheel": 133,
+"cg_z": 204.0,
+"hw": 226,
+"tip": 2.67
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "A",
+"deg": 10,
+"D": 293,
+"D_src": "shell rule",
+"overhang": -49.9,
+"strip_in": 44.0,
+"slide": 40.5,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -24.4,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -215,
+"knee_wheel": 68,
+"cg_z": 231.1,
+"hw": 226,
+"tip": 2.52
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "A",
+"deg": 20,
+"D": 293,
+"D_src": "shell rule",
+"overhang": -14.3,
+"strip_in": 8.6,
+"slide": 85.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -50.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -229,
+"knee_wheel": 16,
+"cg_z": 246.6,
+"hw": 226,
+"tip": 2.44
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "A",
+"deg": 30,
+"D": 293,
+"D_src": "shell rule",
+"overhang": 23.5,
+"strip_in": -28.7,
+"slide": 137.7,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -83.1,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": -20,
+"cg_z": 257.1,
+"hw": 226,
+"tip": 2.38
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "B",
+"deg": 0,
+"D": 293,
+"D_src": "shell rule",
+"overhang": -98.6,
+"strip_in": 92.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -151,
+"knee_wheel": 174,
+"cg_z": 169.0,
+"hw": 184,
+"tip": 2.9
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "B",
+"deg": 10,
+"D": 293,
+"D_src": "shell rule",
+"overhang": -68.5,
+"strip_in": 62.6,
+"slide": 33.2,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 22.9,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -167,
+"knee_wheel": 108,
+"cg_z": 196.1,
+"hw": 184,
+"tip": 2.72
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "B",
+"deg": 20,
+"D": 293,
+"D_src": "shell rule",
+"overhang": -41.3,
+"strip_in": 35.7,
+"slide": 69.4,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 5.1,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -171,
+"knee_wheel": 52,
+"cg_z": 211.6,
+"hw": 184,
+"tip": 2.63
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "B",
+"deg": 30,
+"D": 293,
+"D_src": "shell rule",
+"overhang": -12.8,
+"strip_in": 7.6,
+"slide": 112.7,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -18.1,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 0,
+"cg_z": 222.1,
+"hw": 184,
+"tip": 2.57
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "A",
+"deg": 0,
+"D": 203,
+"D_src": "listing",
+"overhang": 2.8,
+"strip_in": -8.8,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -217,
+"knee_wheel": 132,
+"cg_z": 204.0,
+"hw": 213,
+"tip": 2.2
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "A",
+"deg": 10,
+"D": 203,
+"D_src": "listing",
+"overhang": 38.0,
+"strip_in": -43.9,
+"slide": 38.2,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -22.1,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -239,
+"knee_wheel": 71,
+"cg_z": 231.1,
+"hw": 213,
+"tip": 2.07
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "A",
+"deg": 20,
+"D": 203,
+"D_src": "listing",
+"overhang": 71.0,
+"strip_in": -76.6,
+"slide": 80.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -45.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -249,
+"knee_wheel": 24,
+"cg_z": 246.6,
+"hw": 213,
+"tip": 2.0
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "A",
+"deg": 30,
+"D": 203,
+"D_src": "listing",
+"overhang": 105.8,
+"strip_in": -111.0,
+"slide": 129.8,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -75.2,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": -5,
+"cg_z": 257.1,
+"hw": 213,
+"tip": 1.96
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "B",
+"deg": 0,
+"D": 203,
+"D_src": "listing",
+"overhang": -83.4,
+"strip_in": 77.4,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -177,
+"knee_wheel": 169,
+"cg_z": 169.0,
+"hw": 210,
+"tip": 2.39
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "B",
+"deg": 10,
+"D": 203,
+"D_src": "listing",
+"overhang": -48.7,
+"strip_in": 42.8,
+"slide": 37.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 18.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -197,
+"knee_wheel": 103,
+"cg_z": 196.1,
+"hw": 210,
+"tip": 2.24
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "B",
+"deg": 20,
+"D": 203,
+"D_src": "listing",
+"overhang": -16.1,
+"strip_in": 10.5,
+"slide": 79.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -4.8,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -207,
+"knee_wheel": 48,
+"cg_z": 211.6,
+"hw": 210,
+"tip": 2.16
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "B",
+"deg": 30,
+"D": 203,
+"D_src": "listing",
+"overhang": 18.3,
+"strip_in": -23.5,
+"slide": 128.5,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -33.9,
+"seat_rise": -1.4,
+"legs_clear": false,
+"leg": -211,
+"knee_wheel": -2,
+"cg_z": 222.1,
+"hw": 210,
+"tip": 2.11
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "A",
+"deg": 0,
+"D": 200,
+"D_src": "listing",
+"overhang": 6.1,
+"strip_in": -12.1,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -217,
+"knee_wheel": 132,
+"cg_z": 204.0,
+"hw": 307,
+"tip": 2.33
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "A",
+"deg": 10,
+"D": 200,
+"D_src": "listing",
+"overhang": 58.4,
+"strip_in": -64.3,
+"slide": 55.4,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -39.2,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -255,
+"knee_wheel": 76,
+"cg_z": 231.1,
+"hw": 307,
+"tip": 2.19
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "A",
+"deg": 20,
+"D": 200,
+"D_src": "listing",
+"overhang": 109.9,
+"strip_in": -115.5,
+"slide": 115.8,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -81.3,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -287,
+"knee_wheel": 45,
+"cg_z": 246.6,
+"hw": 307,
+"tip": 2.12
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "A",
+"deg": 30,
+"D": 200,
+"D_src": "listing",
+"overhang": 167.1,
+"strip_in": -172.3,
+"slide": 187.8,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -133.2,
+"seat_rise": 33.6,
+"legs_clear": false,
+"leg": -321,
+"knee_wheel": 49,
+"cg_z": 257.1,
+"hw": 307,
+"tip": 2.08
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "B",
+"deg": 0,
+"D": 200,
+"D_src": "listing",
+"overhang": -83.4,
+"strip_in": 77.4,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -177,
+"knee_wheel": 169,
+"cg_z": 169.0,
+"hw": 210,
+"tip": 2.53
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "B",
+"deg": 10,
+"D": 200,
+"D_src": "listing",
+"overhang": -48.7,
+"strip_in": 42.8,
+"slide": 37.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 18.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -197,
+"knee_wheel": 103,
+"cg_z": 196.1,
+"hw": 210,
+"tip": 2.37
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "B",
+"deg": 20,
+"D": 200,
+"D_src": "listing",
+"overhang": -16.1,
+"strip_in": 10.5,
+"slide": 79.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -4.8,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -207,
+"knee_wheel": 48,
+"cg_z": 211.6,
+"hw": 210,
+"tip": 2.29
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "B",
+"deg": 30,
+"D": 200,
+"D_src": "listing",
+"overhang": 18.3,
+"strip_in": -23.5,
+"slide": 128.5,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -33.9,
+"seat_rise": -1.4,
+"legs_clear": false,
+"leg": -211,
+"knee_wheel": -2,
+"cg_z": 222.1,
+"hw": 210,
+"tip": 2.24
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "A",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -149.6,
+"strip_in": 143.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -65,
+"knee_wheel": 178,
+"cg_z": 204.0,
+"hw": 226,
+"tip": 2.92
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "A",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -112.1,
+"strip_in": 106.2,
+"slide": 40.5,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -24.4,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -87,
+"knee_wheel": 113,
+"cg_z": 231.1,
+"hw": 226,
+"tip": 2.74
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "A",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -76.5,
+"strip_in": 70.8,
+"slide": 85.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -50.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -97,
+"knee_wheel": 62,
+"cg_z": 246.6,
+"hw": 226,
+"tip": 2.65
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "A",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -38.7,
+"strip_in": 33.5,
+"slide": 137.7,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -83.1,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 23,
+"cg_z": 257.1,
+"hw": 226,
+"tip": 2.59
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "B",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -159.6,
+"strip_in": 153.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -23,
+"knee_wheel": 230,
+"cg_z": 169.0,
+"hw": 121,
+"tip": 3.18
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "B",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -140.9,
+"strip_in": 135.0,
+"slide": 21.7,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 34.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -29,
+"knee_wheel": 179,
+"cg_z": 196.1,
+"hw": 121,
+"tip": 2.97
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "B",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -126.1,
+"strip_in": 120.5,
+"slide": 45.5,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 29.0,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -13,
+"knee_wheel": 147,
+"cg_z": 211.6,
+"hw": 121,
+"tip": 2.87
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "B",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -112.6,
+"strip_in": 107.4,
+"slide": 73.8,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": 20.8,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 132,
+"cg_z": 222.1,
+"hw": 121,
+"tip": 2.8
+}
+],
+"F2": 313.0,
+"T1": 0.65,
+"summary": {
+"A_0": {
+"fits": 8,
+"n": 13,
+"hip": [
+0.0,
+0.0
+],
+"rise": [
+0.0,
+0.0
+],
+"slide": [
+0.0,
+0.0
+],
+"legs_clear": 0,
+"knee_lt25": 0,
+"tip_min": 2.16,
+"strip_front": null,
+"no_fit": [
+"costway_mercedes_amg_cla45_12v",
+"bcp_jumbo_jeep_truck_12v",
+"bcp_land_rover_discovery_2seat_12v",
+"costway_lamborghini_veneno_4wd_12v",
+"generic_porsche_718_spyder_12v"
+]
+},
+"A_10": {
+"fits": 8,
+"n": 13,
+"hip": [
+-39.2,
+-10.6
+],
+"rise": [
+16.7,
+16.7
+],
+"slide": [
+26.8,
+55.4
+],
+"legs_clear": 0,
+"knee_lt25": 0,
+"tip_min": 2.04,
+"strip_front": [
+27.3,
+27.3
+],
+"no_fit": [
+"costway_mercedes_amg_cla45_12v",
+"bcp_jumbo_jeep_truck_12v",
+"bcp_land_rover_discovery_2seat_12v",
+"costway_lamborghini_veneno_4wd_12v",
+"generic_porsche_718_spyder_12v"
+]
+},
+"A_20": {
+"fits": 6,
+"n": 13,
+"hip": [
+-81.3,
+-21.8
+],
+"rise": [
+25.7,
+25.7
+],
+"slide": [
+56.3,
+115.8
+],
+"legs_clear": 0,
+"knee_lt25": 5,
+"tip_min": 1.97,
+"strip_front": [
+49.0,
+49.0
+],
+"no_fit": [
+"costway_mercedes_amg_cla45_12v",
+"pw_lightning_mcqueen_12v",
+"bcp_jumbo_jeep_truck_12v",
+"bcp_land_rover_discovery_2seat_12v",
+"bcp_chevrolet_silverado_12v",
+"costway_lamborghini_veneno_4wd_12v",
+"generic_porsche_718_spyder_12v"
+]
+},
+"A_30": {
+"fits": 6,
+"n": 13,
+"hip": [
+-133.2,
+-36.4
+],
+"rise": [
+33.6,
+33.6
+],
+"slide": [
+90.9,
+187.8
+],
+"legs_clear": 11,
+"knee_lt25": 10,
+"tip_min": 1.93,
+"strip_front": [
+71.7,
+71.7
+],
+"no_fit": [
+"costway_mercedes_amg_cla45_12v",
+"pw_lightning_mcqueen_12v",
+"bcp_jumbo_jeep_truck_12v",
+"bcp_land_rover_discovery_2seat_12v",
+"bcp_chevrolet_silverado_12v",
+"costway_lamborghini_veneno_4wd_12v",
+"generic_porsche_718_spyder_12v"
+]
+},
+"B_0": {
+"fits": 13,
+"n": 13,
+"hip": [
+40.0,
+40.0
+],
+"rise": [
+-35.0,
+-35.0
+],
+"slide": [
+0.0,
+0.0
+],
+"legs_clear": 0,
+"knee_lt25": 0,
+"tip_min": 2.34,
+"strip_front": null,
+"no_fit": []
+},
+"B_10": {
+"fits": 13,
+"n": 13,
+"hip": [
+18.4,
+34.4
+],
+"rise": [
+-18.3,
+-18.3
+],
+"slide": [
+21.7,
+37.8
+],
+"legs_clear": 0,
+"knee_lt25": 0,
+"tip_min": 2.2,
+"strip_front": [
+27.3,
+27.3
+],
+"no_fit": []
+},
+"B_20": {
+"fits": 13,
+"n": 13,
+"hip": [
+-4.8,
+29.0
+],
+"rise": [
+-9.3,
+-9.3
+],
+"slide": [
+45.5,
+79.3
+],
+"legs_clear": 0,
+"knee_lt25": 0,
+"tip_min": 2.13,
+"strip_front": [
+49.0,
+49.0
+],
+"no_fit": []
+},
+"B_30": {
+"fits": 7,
+"n": 13,
+"hip": [
+-33.9,
+20.8
+],
+"rise": [
+-1.4,
+-1.4
+],
+"slide": [
+73.8,
+128.5
+],
+"legs_clear": 8,
+"knee_lt25": 7,
+"tip_min": 2.08,
+"strip_front": [
+71.7,
+71.7
+],
+"no_fit": [
+"costway_mercedes_amg_cla45_12v",
+"pw_lightning_mcqueen_12v",
+"bcp_land_rover_discovery_2seat_12v",
+"bcp_chevrolet_silverado_12v",
+"costway_lamborghini_veneno_4wd_12v",
+"generic_porsche_718_spyder_12v"
+]
+}
+},
+"sml": {
+"S_A_0": {
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"deg": 0,
+"D": 203,
+"D_src": "listing",
+"overhang": 2.8,
+"strip_in": -8.8,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -209,
+"knee_wheel": 132,
+"cg_z": 204.0,
+"hw": 238,
+"tip": 2.16,
+"fits": false
+},
+"S_A_10": {
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"deg": 10,
+"D": 203,
+"D_src": "listing",
+"overhang": 42.6,
+"strip_in": -48.5,
+"slide": 42.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -26.7,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -235,
+"knee_wheel": 71,
+"cg_z": 231.1,
+"hw": 238,
+"tip": 2.04,
+"fits": false
+},
+"S_A_20": {
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"deg": 20,
+"D": 203,
+"D_src": "listing",
+"overhang": 80.9,
+"strip_in": -86.5,
+"slide": 90.1,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -55.6,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -251,
+"knee_wheel": 25,
+"cg_z": 246.6,
+"hw": 238,
+"tip": 1.97,
+"fits": false
+},
+"S_A_30": {
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"deg": 30,
+"D": 203,
+"D_src": "listing",
+"overhang": 121.6,
+"strip_in": -126.8,
+"slide": 145.6,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -91.0,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 2,
+"cg_z": 257.1,
+"hw": 238,
+"tip": 1.93,
+"fits": false
+},
+"S_B_0": {
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"deg": 0,
+"D": 203,
+"D_src": "listing",
+"overhang": -88.5,
+"strip_in": 82.5,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -169,
+"knee_wheel": 170,
+"cg_z": 169.0,
+"hw": 210,
+"tip": 2.34,
+"fits": true
+},
+"S_B_10": {
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"deg": 10,
+"D": 203,
+"D_src": "listing",
+"overhang": -53.8,
+"strip_in": 47.9,
+"slide": 37.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 18.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -189,
+"knee_wheel": 104,
+"cg_z": 196.1,
+"hw": 210,
+"tip": 2.2,
+"fits": true
+},
+"S_B_20": {
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"deg": 20,
+"D": 203,
+"D_src": "listing",
+"overhang": -21.2,
+"strip_in": 15.6,
+"slide": 79.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -4.8,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -199,
+"knee_wheel": 48,
+"cg_z": 211.6,
+"hw": 210,
+"tip": 2.13,
+"fits": true
+},
+"S_B_30": {
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"deg": 30,
+"D": 203,
+"D_src": "listing",
+"overhang": 13.2,
+"strip_in": -18.4,
+"slide": 128.5,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -33.9,
+"seat_rise": -1.4,
+"legs_clear": false,
+"leg": -201,
+"knee_wheel": -4,
+"cg_z": 222.1,
+"hw": 210,
+"tip": 2.08,
+"fits": false
+},
+"M_A_0": {
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"deg": 0,
+"D": 356,
+"D_src": "listing",
+"overhang": -149.6,
+"strip_in": 143.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -165,
+"knee_wheel": 136,
+"cg_z": 204.0,
+"hw": 149,
+"tip": 2.9,
+"fits": true
+},
+"M_A_10": {
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"deg": 10,
+"D": 356,
+"D_src": "listing",
+"overhang": -125.9,
+"strip_in": 120.0,
+"slide": 26.8,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -10.6,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -175,
+"knee_wheel": 72,
+"cg_z": 231.1,
+"hw": 149,
+"tip": 2.73,
+"fits": true
+},
+"M_A_20": {
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"deg": 20,
+"D": 356,
+"D_src": "listing",
+"overhang": -105.3,
+"strip_in": 99.7,
+"slide": 56.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -21.8,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -171,
+"knee_wheel": 18,
+"cg_z": 246.6,
+"hw": 149,
+"tip": 2.64,
+"fits": true
+},
+"M_A_30": {
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"deg": 30,
+"D": 356,
+"D_src": "listing",
+"overhang": -85.5,
+"strip_in": 80.3,
+"slide": 90.9,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -36.4,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": -25,
+"cg_z": 257.1,
+"hw": 149,
+"tip": 2.59,
+"fits": true
+},
+"M_B_0": {
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"deg": 0,
+"D": 356,
+"D_src": "listing",
+"overhang": -111.3,
+"strip_in": 105.3,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -125,
+"knee_wheel": 181,
+"cg_z": 169.0,
+"hw": 139,
+"tip": 3.15,
+"fits": true
+},
+"M_B_10": {
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"deg": 10,
+"D": 356,
+"D_src": "listing",
+"overhang": -89.4,
+"strip_in": 83.5,
+"slide": 24.9,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 31.2,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -133,
+"knee_wheel": 119,
+"cg_z": 196.1,
+"hw": 139,
+"tip": 2.95,
+"fits": true
+},
+"M_B_20": {
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"deg": 20,
+"D": 356,
+"D_src": "listing",
+"overhang": -71.1,
+"strip_in": 65.5,
+"slide": 52.3,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 22.2,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -127,
+"knee_wheel": 69,
+"cg_z": 211.6,
+"hw": 139,
+"tip": 2.85,
+"fits": true
+},
+"M_B_30": {
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"deg": 30,
+"D": 356,
+"D_src": "listing",
+"overhang": -53.8,
+"strip_in": 48.6,
+"slide": 84.3,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": 10.2,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 33,
+"cg_z": 222.1,
+"hw": 139,
+"tip": 2.78,
+"fits": true
+},
+"L_A_0": {
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -149.6,
+"strip_in": 143.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 0.0,
+"seat_rise": 0.0,
+"legs_clear": false,
+"leg": -43,
+"knee_wheel": 191,
+"cg_z": 204.0,
+"hw": 236,
+"tip": 2.7,
+"fits": true
+},
+"L_A_10": {
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -110.3,
+"strip_in": 104.4,
+"slide": 42.3,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": -26.2,
+"seat_rise": 16.7,
+"legs_clear": false,
+"leg": -69,
+"knee_wheel": 126,
+"cg_z": 231.1,
+"hw": 236,
+"tip": 2.54,
+"fits": true
+},
+"L_A_20": {
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -72.4,
+"strip_in": 66.8,
+"slide": 89.2,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": -54.7,
+"seat_rise": 25.7,
+"legs_clear": false,
+"leg": -79,
+"knee_wheel": 75,
+"cg_z": 246.6,
+"hw": 236,
+"tip": 2.45,
+"fits": true
+},
+"L_A_30": {
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -32.1,
+"strip_in": 26.9,
+"slide": 144.3,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": -89.7,
+"seat_rise": 33.6,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 36,
+"cg_z": 257.1,
+"hw": 236,
+"tip": 2.4,
+"fits": true
+},
+"L_B_0": {
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"deg": 0,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -159.6,
+"strip_in": 153.6,
+"slide": 0.0,
+"strip": null,
+"hip_back": 40.0,
+"seat_rise": -35.0,
+"legs_clear": false,
+"leg": -3,
+"knee_wheel": 243,
+"cg_z": 169.0,
+"hw": 155,
+"tip": 2.94,
+"fits": true
+},
+"L_B_10": {
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"deg": 10,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -135.0,
+"strip_in": 129.0,
+"slide": 27.7,
+"strip": {
+"rear": 12.0,
+"front": 27.3,
+"lift": 2.4
+},
+"hip_back": 28.4,
+"seat_rise": -18.3,
+"legs_clear": false,
+"leg": -13,
+"knee_wheel": 190,
+"cg_z": 196.1,
+"hw": 155,
+"tip": 2.75,
+"fits": true
+},
+"L_B_20": {
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"deg": 20,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -113.1,
+"strip_in": 107.4,
+"slide": 58.6,
+"strip": {
+"rear": 19.0,
+"front": 49.0,
+"lift": 0.0
+},
+"hip_back": 15.9,
+"seat_rise": -9.3,
+"legs_clear": false,
+"leg": -5,
+"knee_wheel": 154,
+"cg_z": 211.6,
+"hw": 155,
+"tip": 2.65,
+"fits": true
+},
+"L_B_30": {
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"deg": 30,
+"D": 356,
+"D_src": "shell rule",
+"overhang": -92.2,
+"strip_in": 87.0,
+"slide": 94.2,
+"strip": {
+"rear": 27.7,
+"front": 71.7,
+"lift": 0.0
+},
+"hip_back": 0.3,
+"seat_rise": -1.4,
+"legs_clear": true,
+"leg": 300,
+"knee_wheel": 132,
+"cg_z": 222.1,
+"hw": 155,
+"tip": 2.59,
+"fits": true
+}
+},
+"wobble": {
+"W1": 9.972172004132232e-07,
+"W2_r3_notie_lat": 2.86,
+"carbon_lat_mm": 0.013,
+"h_c": 149,
+"tables": {
+"SEAT IN, pucks at the bolts | tilt strips": {
+"75|B0": {
+"notilt": {
+"lat": 4.59,
+"fwd": 4.76,
+"rear": 4.76,
+"worst": 4.76
+},
+"tilt": {
+"lat": 5.04,
+"fwd": 2.2,
+"rear": 2.24,
+"worst": 5.04
+}
+},
+"75|B1": {
+"notilt": {
+"lat": 4.59,
+"fwd": 4.76,
+"rear": 2.01,
+"worst": 4.76
+},
+"tilt": {
+"lat": 5.04,
+"fwd": 2.2,
+"rear": 1.38,
+"worst": 5.04
+}
+},
+"75|B2": {
+"notilt": {
+"lat": 2.06,
+"fwd": 4.76,
+"rear": 2.01,
+"worst": 4.76
+},
+"tilt": {
+"lat": 2.14,
+"fwd": 2.2,
+"rear": 1.38,
+"worst": 2.2
+}
+},
+"150|B0": {
+"notilt": {
+"lat": 2.3,
+"fwd": 2.38,
+"rear": 2.38,
+"worst": 2.38
+},
+"tilt": {
+"lat": 2.53,
+"fwd": 1.1,
+"rear": 1.12,
+"worst": 2.53
+}
+},
+"150|B1": {
+"notilt": {
+"lat": 2.3,
+"fwd": 2.38,
+"rear": 1.41,
+"worst": 2.38
+},
+"tilt": {
+"lat": 2.53,
+"fwd": 1.1,
+"rear": 0.85,
+"worst": 2.53
+}
+},
+"150|B2": {
+"notilt": {
+"lat": 1.79,
+"fwd": 2.38,
+"rear": 1.41,
+"worst": 2.38
+},
+"tilt": {
+"lat": 1.86,
+"fwd": 1.1,
+"rear": 0.85,
+"worst": 1.86
+}
+},
+"300|B0": {
+"notilt": {
+"lat": 1.16,
+"fwd": 1.19,
+"rear": 1.19,
+"worst": 1.19
+},
+"tilt": {
+"lat": 1.27,
+"fwd": 0.55,
+"rear": 0.56,
+"worst": 1.27
+}
+},
+"300|B1": {
+"notilt": {
+"lat": 1.16,
+"fwd": 1.19,
+"rear": 0.89,
+"worst": 1.19
+},
+"tilt": {
+"lat": 1.27,
+"fwd": 0.55,
+"rear": 0.48,
+"worst": 1.27
+}
+},
+"300|B2": {
+"notilt": {
+"lat": 1.49,
+"fwd": 1.19,
+"rear": 0.89,
+"worst": 1.49
+},
+"tilt": {
+"lat": 1.55,
+"fwd": 0.55,
+"rear": 0.48,
+"worst": 1.55
+}
+},
+"600|B0": {
+"notilt": {
+"lat": 0.58,
+"fwd": 0.6,
+"rear": 0.6,
+"worst": 0.6
+},
+"tilt": {
+"lat": 0.64,
+"fwd": 0.28,
+"rear": 0.28,
+"worst": 0.64
+}
+},
+"600|B1": {
+"notilt": {
+"lat": 0.58,
+"fwd": 0.6,
+"rear": 0.51,
+"worst": 0.6
+},
+"tilt": {
+"lat": 0.64,
+"fwd": 0.28,
+"rear": 0.26,
+"worst": 0.64
+}
+},
+"600|B2": {
+"notilt": {
+"lat": 1.23,
+"fwd": 0.6,
+"rear": 0.51,
+"worst": 1.23
+},
+"tilt": {
+"lat": 1.28,
+"fwd": 0.28,
+"rear": 0.26,
+"worst": 1.28
+}
+}
+},
+"SEAT IN, corner pads | tilt strips+toe": {
+"75|B0": {
+"notilt": {
+"lat": 1.73,
+"fwd": 2.54,
+"rear": 2.37,
+"worst": 2.54
+},
+"tilt": {
+"lat": 2.99,
+"fwd": 2.2,
+"rear": 2.24,
+"worst": 2.99
+}
+},
+"75|B1": {
+"notilt": {
+"lat": 1.73,
+"fwd": 2.54,
+"rear": 1.41,
+"worst": 2.54
+},
+"tilt": {
+"lat": 2.99,
+"fwd": 2.2,
+"rear": 1.38,
+"worst": 2.99
+}
+},
+"75|B2": {
+"notilt": {
+"lat": 1.67,
+"fwd": 2.54,
+"rear": 1.41,
+"worst": 2.54
+},
+"tilt": {
+"lat": 1.93,
+"fwd": 2.2,
+"rear": 1.38,
+"worst": 2.2
+}
+},
+"150|B0": {
+"notilt": {
+"lat": 0.87,
+"fwd": 1.27,
+"rear": 1.19,
+"worst": 1.27
+},
+"tilt": {
+"lat": 1.5,
+"fwd": 1.1,
+"rear": 1.12,
+"worst": 1.5
+}
+},
+"150|B1": {
+"notilt": {
+"lat": 0.87,
+"fwd": 1.27,
+"rear": 0.88,
+"worst": 1.27
+},
+"tilt": {
+"lat": 1.5,
+"fwd": 1.1,
+"rear": 0.85,
+"worst": 1.5
+}
+},
+"150|B2": {
+"notilt": {
+"lat": 1.38,
+"fwd": 1.27,
+"rear": 0.88,
+"worst": 1.38
+},
+"tilt": {
+"lat": 1.63,
+"fwd": 1.1,
+"rear": 0.85,
+"worst": 1.63
+}
+},
+"300|B0": {
+"notilt": {
+"lat": 0.44,
+"fwd": 0.64,
+"rear": 0.59,
+"worst": 0.64
+},
+"tilt": {
+"lat": 0.76,
+"fwd": 0.55,
+"rear": 0.56,
+"worst": 0.76
+}
+},
+"300|B1": {
+"notilt": {
+"lat": 0.44,
+"fwd": 0.64,
+"rear": 0.51,
+"worst": 0.64
+},
+"tilt": {
+"lat": 0.76,
+"fwd": 0.55,
+"rear": 0.48,
+"worst": 0.76
+}
+},
+"300|B2": {
+"notilt": {
+"lat": 1.15,
+"fwd": 0.64,
+"rear": 0.51,
+"worst": 1.15
+},
+"tilt": {
+"lat": 1.34,
+"fwd": 0.55,
+"rear": 0.48,
+"worst": 1.34
+}
+},
+"600|B0": {
+"notilt": {
+"lat": 0.23,
+"fwd": 0.32,
+"rear": 0.3,
+"worst": 0.32
+},
+"tilt": {
+"lat": 0.38,
+"fwd": 0.28,
+"rear": 0.28,
+"worst": 0.38
+}
+},
+"600|B1": {
+"notilt": {
+"lat": 0.23,
+"fwd": 0.32,
+"rear": 0.27,
+"worst": 0.32
+},
+"tilt": {
+"lat": 0.38,
+"fwd": 0.28,
+"rear": 0.26,
+"worst": 0.38
+}
+},
+"600|B2": {
+"notilt": {
+"lat": 0.99,
+"fwd": 0.32,
+"rear": 0.27,
+"worst": 0.99
+},
+"tilt": {
+"lat": 1.12,
+"fwd": 0.28,
+"rear": 0.26,
+"worst": 1.12
+}
+}
+},
+"SEAT OUT, saddles on 20 mm PVC alone (worst car) | tilt strips+toe": {
+"(8, 34)|B0": {
+"notilt": {
+"lat": 32.37,
+"fwd": 4.84,
+"rear": 10.65,
+"worst": 32.37
+},
+"tilt": {
+"lat": 28.6,
+"fwd": 4.98,
+"rear": 5.07,
+"worst": 28.6
+}
+},
+"(8, 34)|B1": {
+"notilt": {
+"lat": 32.37,
+"fwd": 4.84,
+"rear": 2.67,
+"worst": 32.37
+},
+"tilt": {
+"lat": 28.6,
+"fwd": 4.98,
+"rear": 2.13,
+"worst": 28.6
+}
+},
+"(8, 34)|B2": {
+"notilt": {
+"lat": 2.51,
+"fwd": 4.84,
+"rear": 2.67,
+"worst": 4.84
+},
+"tilt": {
+"lat": 2.55,
+"fwd": 4.98,
+"rear": 2.13,
+"worst": 4.98
+}
+}
+},
+"SEAT OUT, saddles on PVC + 16 mm carbon tube inside (worst car) | tilt strips+toe": {
+"(82, 382)|B0": {
+"notilt": {
+"lat": 3.17,
+"fwd": 0.43,
+"rear": 0.95,
+"worst": 3.17
+},
+"tilt": {
+"lat": 2.8,
+"fwd": 0.44,
+"rear": 0.45,
+"worst": 2.8
+}
+},
+"(82, 382)|B1": {
+"notilt": {
+"lat": 3.17,
+"fwd": 0.43,
+"rear": 0.75,
+"worst": 3.17
+},
+"tilt": {
+"lat": 2.8,
+"fwd": 0.44,
+"rear": 0.4,
+"worst": 2.8
+}
+},
+"(82, 382)|B2": {
+"notilt": {
+"lat": 1.95,
+"fwd": 0.43,
+"rear": 0.75,
+"worst": 1.95
+},
+"tilt": {
+"lat": 1.93,
+"fwd": 0.44,
+"rear": 0.4,
+"worst": 1.93
+}
+}
+},
+"SEAT OUT, saddles on 20x20 steel square tube instead (worst car) | tilt strips+toe": {
+"(238, 1432)|B0": {
+"notilt": {
+"lat": 1.1,
+"fwd": 0.11,
+"rear": 0.25,
+"worst": 1.1
+},
+"tilt": {
+"lat": 0.97,
+"fwd": 0.12,
+"rear": 0.12,
+"worst": 0.97
+}
+},
+"(238, 1432)|B1": {
+"notilt": {
+"lat": 1.1,
+"fwd": 0.11,
+"rear": 0.24,
+"worst": 1.1
+},
+"tilt": {
+"lat": 0.97,
+"fwd": 0.12,
+"rear": 0.12,
+"worst": 0.97
+}
+},
+"(238, 1432)|B2": {
+"notilt": {
+"lat": 1.49,
+"fwd": 0.11,
+"rear": 0.24,
+"worst": 1.49
+},
+"tilt": {
+"lat": 1.46,
+"fwd": 0.12,
+"rear": 0.12,
+"worst": 1.46
+}
+}
+}
+},
+"kv_needed_fwd_pucks_at_bolts": 119,
+"kv_needed_fwd_corner_pads": 64
+}
+}

@@ -1,0 +1,6 @@
+{"questions": [{"header": "Basic design", "multiSelect": false,
+  "question": "Agree on this basic design (integrated) so we can start CAD?",
+  "options": [
+    {"label": "Yes, start CAD with the integrated design (Recommended)", "description": "One chair part changes: the car-ready base (a T-slot back rail + 4 keyed sockets round the same M6 holes; same weight, no harm to other uses). No back plate: a back key per angle slides into the rail, held by 3 self-tapping screws. Spools, strips and 4 small seat-out clips key into the base; aluminium 6061-T6 ladder seat out. Open points 1-4 take their defaults."},
+    {"label": "Yes, but keep the chair unchanged", "description": "Stay with page 7: back plate on the chair's M5 holes + wedge, and the 2 long seat-out links. No chair reprint, about 70-150 g more printed parts, chair 7 mm forward of flush."},
+    {"label": "Not yet: change something first", "description": "Tell me what to change (for example carry the rail into the mid_back for flush in every car, or entry windows so the chair only drops 20 mm) and I'll revise the page before any CAD."}]}]}

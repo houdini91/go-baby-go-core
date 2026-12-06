@@ -1,0 +1,6 @@
+{"questions": [{"header": "Basic design", "multiSelect": false,
+  "question": "Agree on this basic design so we can start CAD?",
+  "options": [
+    {"label": "Yes, start CAD with this design (Recommended)", "description": "Spools through the seat (seat in); 2 steel 20x20 tubes front to back (seat out); 2 strips per tilt angle, 20-30 deg with the seat out; back plate + wedge held by 3 self-tapping screws. Open points 1-3 take their defaults (3 mm screw tips allowed at the hidden back spot only)."},
+    {"label": "Yes, but the back uses well nuts", "description": "Same design, but the back wedge is held by 2 M5 well nuts, so no screw tips behind the seat back. Needs about 16 mm of free space there (check on the Jeep)."},
+    {"label": "Not yet: change something first", "description": "Tell me what to change and I'll revise the page before any CAD."}]}]}

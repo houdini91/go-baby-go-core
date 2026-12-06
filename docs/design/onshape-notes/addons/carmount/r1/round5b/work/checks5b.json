@@ -1,0 +1,60 @@
+{
+ "S1 holes, rods": {
+  "base slots: tool volume over existing voids, mm3 (0 = hits nothing)": 0.0,
+  "mid_back slots: tool volume over existing voids, mm3 (expected: only the 2 M5 holes it runs through)": 2004.8,
+  "base: web from slot to the nearest other void, mm (grown until it overlaps > 25 mm3 more; mid_back hits its face recesses at once)": 8,
+  "mid_back: web from slot to the nearest other void, mm (grown until it overlaps > 25 mm3 more; mid_back hits its face recesses at once)": 0.5,
+  "mid_back: web from the slot edge to the through-holes beside it (x ~42-46, z 196-204 / 244-256), mm": 9.25,
+  "mid_back: the slots also cross the 2 shallow child-side recesses (z 192-212, 240-260, about 3 mm deep)": "washer must bridge or a flat land is added in CAD",
+  "slot edge to carbon-rod channel edge (x 59.3, r 3.15), mm": 23.5,
+  "CONTROL slot at x 59.3 (on the rod channel), mm3 (must be > 10, RED)": {
+   "mm3": 11282.6,
+   "ok": true
+  }
+ },
+ "S2 back strength": {
+  "base z 60": {
+   "W0": 9349,
+   "W1": 8641,
+   "ratio": 0.924
+  },
+  "base z 100": {
+   "W0": 9349,
+   "W1": 8641,
+   "ratio": 0.924
+  },
+  "base z 140": {
+   "W0": 9349,
+   "W1": 8641,
+   "ratio": 0.924
+  },
+  "mid_back z 200": {
+   "W0": 7904,
+   "W1": 7346,
+   "ratio": 0.929
+  },
+  "mid_back z 240": {
+   "W0": 9311,
+   "W1": 8603,
+   "ratio": 0.924
+  },
+  "child push 300 N at z 250 on base z 100: margin before / after (need >= 2)": [
+   2.77,
+   2.56
+  ],
+  "round 5 T-rail, same check (r5_strength)": 2.4,
+  "CONTROL full-width 8 mm cut at z 100 (ratio must be < 0.75, RED)": {
+   "ratio": 0.39,
+   "ok": true
+  }
+ },
+ "S3 finger trap (5.5 probe)": {
+  "slot width": 5.3,
+  "depth (wall)": 20.0,
+  "verdict": "PASS (narrower than the 5.5 probe)",
+  "CONTROL a 6.0 slot, 20 deep (must be a trap, RED)": {
+   "trap": true,
+   "ok": true
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "_comment": "Gate 4. build_page.py <this> page/index.html. Paths relative to this file. Plain words; the recommendation first; one question. Tags in tradeoffs: g: green, w: amber, r: red. Sketches: section_svg.py on the real export (concept parts dashed). For an EXPLAINER, drop 'options' and 'tradeoffs' and keep sections + recommendation + question.",
+  "title": "Side-pad mount: which latch to build",
+  "subtitle": "GoBabyGo side pads, round 5c. Sketches are traced from the real CAD cuts; concept parts are dashed.",
+  "decision": "The latch that holds the pad's plug in the wing. It decides how you click the pad on and off, and what a child's fingers can reach.",
+  "recommendation": {
+    "pick": "A",
+    "headline": "Straight push with a sliding bolt: one slider, one spring, nothing turns near the child.",
+    "why": [
+      "Every concept proof passes (forces, strength, pinch, fit, assembly, print), with the controls red.",
+      "It removes the turn, which was the root of the pinch, the thin catch and the cramped release shaft.",
+      "Less CAD: mostly deleting parts (cams, teeth, catch, shaft)."
+    ],
+    "when_other": "I'd pick B if keeping today's built CAD mattered more than the kit-off cap and the side-teeth margin."
+  },
+  "sections": [
+    {"h": "1. What goes wrong today", "text": "When you push the pad on, the last part of the push **turns** the plug 15 degrees. That swings the collar onto the wing's front face, and a fingertip there can be squeezed.", "figs": ["sketches/today_side.svg"], "caption": "Side cut through the mouth, z 244. Wing beige, kit purple."}
+  ],
+  "options": [
+    {"key": "A", "name": "Straight push + sliding bolt",
+     "sees": "Push the pad straight in with one hand; it clicks and the orange edge disappears. To take it off: press the flush button and pull.",
+     "child": "Kit on: the pad and the arm, as today; nothing moves. Kit off: a plain smooth opening, wider than a finger can get stuck in.",
+     "cost": "CAD medium, mostly deletion. 2 springs of the one type.",
+     "risk": "Wobble at the pad (target 0.5 mm at 60 mm): a coupon must confirm.",
+     "figs": ["sketches/A_section.svg"], "proofs": "../concepts/A/PROOFS.json"},
+    {"key": "B", "name": "Keep the turn, move the catch into the bulge",
+     "sees": "As today: push, turn, click.",
+     "child": "Kit off: the 7.7 mm gap between the side teeth stays, so a blank cap is needed.",
+     "cost": "CAD medium-large (keeps the cams and teeth).",
+     "risk": "Side teeth 1.56x (FAIL against 2x); the cap can get lost.",
+     "figs": ["sketches/B_section.svg"], "proofs": "../concepts/B/PROOFS.json"}
+  ],
+  "tradeoffs": {
+    "cols": ["", "A: straight push", "B: keep the turn"],
+    "rows": [
+      ["Pinch while connecting", "g:none closes through 5 mm", "w:needs a 12 mm float"],
+      ["Kit-off finger trap", "g:none", "r:7.7 mm slot, cap needed"],
+      ["Strength", "g:3.3x fuse", "r:teeth 1.56x"],
+      ["Looks", "g:flush, one line", "w:floating collar"],
+      ["CAD effort", "g:medium (deletion)", "w:medium-large"]
+    ]
+  },
+  "question": {
+    "header": "Latch",
+    "question": "Which latch should the CAD lane build for the side-pad mount?",
+    "options": [
+      {"label": "A: straight push + sliding bolt (Recommended)", "description": "One slider and one spring; no turn; all concept proofs pass."},
+      {"label": "B: keep the turn, bolt in the bulge", "description": "Keeps more of today's CAD; needs the kit-off cap; side teeth below the 2x rule."}
+    ],
+    "multiSelect": false
+  }
+}

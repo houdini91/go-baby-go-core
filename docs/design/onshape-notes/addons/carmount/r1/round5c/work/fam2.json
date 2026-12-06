@@ -1,0 +1,66 @@
+{
+ "0": {
+  "thin": 3.0,
+  "thick": 10.0,
+  "covered": "21/21",
+  "miss": [],
+  "lift": [
+   74.0,
+   134.0
+  ],
+  "uses_thick": 12,
+  "bottom_mm": [
+   8.4,
+   15.4
+  ]
+ },
+ "10": {
+  "thin": 5.0,
+  "thick": 31.0,
+  "covered": "21/21",
+  "miss": [],
+  "lift": [
+   74.0,
+   134.0
+  ],
+  "uses_thick": 18,
+  "bottom_mm": [
+   21.6,
+   47.6
+  ]
+ },
+ "20": {
+  "thin": 13.0,
+  "thick": 56.0,
+  "covered": "12/13",
+  "miss": [
+   "generic_porsche_718_spyder_12v|B|20"
+  ],
+  "lift": [
+   74.0,
+   134.0
+  ],
+  "uses_thick": 9,
+  "bottom_mm": [
+   41.9,
+   84.9
+  ]
+ },
+ "30": {
+  "thin": 3.0,
+  "thick": 50.0,
+  "covered": "6/7",
+  "miss": [
+   "bcp_jumbo_jeep_truck_12v|B|30"
+  ],
+  "lift": [
+   100.0,
+   134.0
+  ],
+  "uses_thick": 4,
+  "bottom_mm": [
+   46.4,
+   93.4
+  ]
+ }
+}

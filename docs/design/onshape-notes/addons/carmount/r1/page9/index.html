@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car mount: the basic design, integrated into the chair</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--card:#fff;--line:#d9d6cf;--part:#e8772e;--mod:#8e3fd6;--ok:#2e7d4f;--warn:#9a3412;--no:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--fg:#ecebe7;--mut:#a3a19b;--card:#21211f;--line:#3a3935;--ok:#6fcf97;--warn:#f0a070;--no:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 70px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:22px;margin:40px 0 8px;border-top:1px solid var(--line);padding-top:22px}
+h3{font-size:17px;margin:22px 0 6px}
+.mut{color:var(--mut);font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;border:1.5px solid var(--part);color:var(--warn);margin:2px 4px 2px 0}
+.say{max-width:900px}
+.shots{display:grid;gap:14px;margin-top:12px;grid-template-columns:1fr}
+.pair{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{width:100%;display:block;cursor:zoom-in;background:#f4f2ee}
+figcaption{font-size:14px;padding:8px 12px 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.c{text-align:center}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}.am{color:var(--warn);font-weight:600}
+.note{border-left:4px solid var(--part);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;max-width:920px}
+.modnote{border-left:4px solid var(--mod);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;max-width:920px}
+.rec{border:2px solid var(--part);border-radius:12px;padding:12px 18px;background:var(--card);max-width:940px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:10px 0 4px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:16px;height:16px;border-radius:4px;border:1px solid #0004;display:inline-block}
+.q{border:2px dashed var(--part);border-radius:12px;padding:12px 18px;background:var(--card);max-width:940px}
+.wrap{overflow-x:auto}
+.ba{font-weight:700;color:var(--mod)}
+ol li,ul li{margin:3px 0}
+#zoom{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+#zoom img{max-width:96vw;max-height:94vh;border-radius:8px;background:#fff}
+</style></head><body><main>
+
+<div class="mut">GoBabyGo chair · car mount + tilt · basic design review, page 9 (round 5b: the back fixed from the front, D-cm-019) · 2 Dec 2026</div>
+<h1>Car mount: the basic design, integrated into the chair</h1>
+<div><span class="pill">new parts and chair changes: APPROXIMATE concept shapes</span><span class="pill">chair: real CAD (l62)</span><span class="pill">cars: ESTIMATE shells</span><span class="pill">strengths: paper ESTIMATES</span></div>
+
+<div class="key" aria-label="colour key">
+<span><i style="background:#8e3fd6"></i><b>CHAIR CHANGE</b> (purple): the new features in the chair (back slots, sockets underneath)</span>
+<span><i style="background:#e8772e"></i>printed PETG (new part)</span>
+<span><i style="background:#d3d9e0"></i>aluminium 6061-T6 tube (silver)</span>
+<span><i style="background:#7d858f"></i>screws, nuts (steel, from stock)</span>
+<span><i style="background:#9ea3a8"></i>car</span>
+<span><i style="background:#eee8dc"></i>chair (existing, unchanged)</span>
+</div>
+<p class="mut">Every picture is re-rendered for page 9. <b>The T-slot and the back key are gone everywhere</b>, and there is no back plate. Every part is labelled with what it is made of. <b>New on this page:</b> section 4 (the back) and section 6 (fitting). The rest is page 8, with the T-slot wording replaced.</p>
+
+<h2>What you're deciding</h2>
+<p class="say">One thing: <b>is this the basic design we turn into CAD?</b> On page 8 you said the T-slot key fixes the chair's height to the car, and asked for a clean way to place the chair and to lock the back <b>from the front</b> (D-cm-019). This page drops the T-slot and replaces it with slots in the chair back, a pad that hangs on the seat-back top, and 2 screws driven from the child's side.</p>
+
+<h2>Why there was a back plate</h2>
+<ul class="say">
+<li><b>The limit we worked to.</b> Until your last answer, chair changes were "proposal only" (D-cm-008). So everything had to bolt to holes the chair already has. The only free holes on the back are the M5 pairs at z 231 and z 296, high on the back. The plate was the adapter between those holes and the wedge.</li>
+<li><b>Low car seat backs.</b> In many cars the top of the seat back sits low on the chair: chair height 101–231 mm with the seat out, and from 149 mm with the seat in. That is below the z 231 holes, so the plate had to reach down, up to 86 g in the Jeep, plus 4 × M5 and nuts.</li>
+<li><b>Now that the chair may change,</b> the plate isn't needed. Slots built into the chair's back reach every seat-back height, from low to tall (section 4).</li>
+</ul>
+
+<h2>My recommendation</h2>
+<div class="rec">
+<p><b>Start CAD with this design.</b> The car mount stays the same as page 8 at the bottom. Only the back changes:</p>
+<ol>
+<li><b>Back slots in the chair</b>: 2 vertical slots in the base (z 50–142) and 2 in the mid_back (z 172–262), 5.3 mm wide, at x ±30. They go through the back and are purple in the pictures. A screw fits through them, but a child's finger does not. <b>Two chair parts change</b> (page 8: one). The mid_back slots are what let the back fixing reach tall seat backs and tilts.</li>
+<li><b>Back pad, one per angle</b> (36–56 g): a printed wedge that <b>hangs on the top of the car seat back</b> by a lip. Because it hangs from the seat back and not from the chair, it is always the right thickness, whatever height the chair sits at.</li>
+<li><b>2 screws from the front</b> (4.5 mm self-tapping or wood screws, from stock): they go through the chair's slot and the pad's own slot into the seat back. Printed washers sit under the heads. The back cushion covers them, so no skin touches them. A second pair can go 25 mm away where there is room.</li>
+<li><b>4 keyed sockets</b> under the base, spools, strips, clips and the aluminium ladder: <b>unchanged from page 8</b>.</li>
+</ol>
+<p><b>The trade-offs:</b></p>
+<ul>
+<li>The chair sits 3 mm forward of flush (the pad's lip), the same as page 8 with a tongue.</li>
+<li>2 screws hold 2.08× (our rule is 2×). That is enough, but thin, so I'd add the second pair wherever it fits.</li>
+<li>Low back screws need a stubby screwdriver. A long one hits the pommel and the side-pad foam.</li>
+<li>Existing chairs reprint the base and the mid_back for car use.</li>
+</ul>
+</div>
+
+<h2>0. Integrated into the chair: before and after</h2>
+<p class="say">The chair is the real CAD; the purple surfaces are the proposed new features, cut into it as an APPROXIMATE concept. Left: today's chair. Right: the car-ready chair.</p>
+<div class="shots pair">
+<figure><img src="img/r_before.png" alt="today's chair from behind"><figcaption><span class="ba">Before.</span> Today's chair from behind. The bottom of the back (the base) is a plain 20 mm wall.</figcaption></figure>
+<figure><img src="img/r_after.png" alt="slots from behind"><figcaption><span class="ba">After.</span> 2 + 2 vertical slots (purple), 5.3 mm wide at x ±30: base z 50–142 and mid_back z 172–262. They run through the existing M5 holes at z 231. Nothing sticks out behind the chair.</figcaption></figure>
+<figure><img src="img/u_before.png" alt="today's chair from below"><figcaption><span class="ba">Before.</span> From below: the flat underside with the 4 M6 holes (the "bike chair" pattern).</figcaption></figure>
+<figure><img src="img/u_after.png" alt="car-ready base from below"><figcaption><span class="ba">After.</span> 4 keyed sockets, 26 × 10 × 3.5 mm, round the <b>same</b> 4 holes (no new holes). Unchanged from page 8.</figcaption></figure>
+<figure><img src="img/u_keys.png" alt="the 4 keys"><figcaption>The 4 keys that drop into the sockets, shown 30 mm below. On the real parts they are part of the spools, the strips or the clips.</figcaption></figure>
+</div>
+<h3>How it respects the chair</h3>
+<table>
+<tr><th>chair item</th><th>effect of the change (measured on the real base mesh)</th></tr>
+<tr><td>carbon rod channels (x ±59 in the base, x ±108 in the arm rests)</td><td>untouched; each slot's edge is 23.5 mm from the nearest rod channel</td></tr>
+<tr><td>existing holes, nut pockets, base/mid_back joint</td><td>The base slots cut no existing hole or pocket (0 mm³ overlap), with 8 mm or more of web to the next one. They stop at z 142, below the lap joint (z 150–166). The mid_back slots run through the existing M5 holes (z 231), which still work. They keep 9.3 mm from the strap holes beside them, and cross 2 shallow cushion recesses on the child side; CAD adds a flat land for the washers there.</td></tr>
+<tr><td>back wall strength</td><td>Section modulus down 7.6 % in the base (9,349 → 8,641 mm³) and 7.1–7.6 % in the mid_back. With a 300 N push at shoulder height (an ESTIMATE load): 2.56×. Today's chair: 2.77×. Page 8's T-rail: 2.40×.</td></tr>
+<tr><td>side-pad kit, headrest, pommel, wings, arm rests</td><td>not touched (all on other parts or other faces)</td></tr>
+<tr><td>flush rear (car wall up to z 260)</td><td>kept: slots only, nothing sticks out behind</td></tr>
+<tr><td>wheelchair / bike-seat use</td><td>the underside stays one flat plane with the same 4 holes. The sockets are recesses, so a flat plate still bolts on as before. The slots are 5.3 mm wide, which a 5.5 mm finger probe can't enter, and they sit under the back cushion.</td></tr>
+<tr><td>print mass and time</td><td>about the same mass; same print orientation (assumed flat underside on the bed). Socket ceilings are 10 mm bridges and the slot ends 5.3 mm bridges (rule ≤ 11).</td></tr>
+</table>
+<h3>Strength of the new interfaces (same loads as round 4 / 4b / 4c and the back study, hot car, need ≥ 2×)</h3>
+<table>
+<tr><th>check</th><th class="n">result</th><th>note</th></tr>
+<tr><td>back: 2 screws into the seat back, wobble 85 N / braking 73 N</td><td class="n ok">2.08× / 2.42×</td><td>section 4; with a second pair 4.16×</td></tr>
+<tr><td>hard stop 879 N on the back</td><td class="n am">0.20× (fuse)</td><td>As on pages 7 and 8, the back is a fuse. The bottom holds the hard stop alone at ≥ 2.2×.</td></tr>
+<tr><td>4 sockets alone, forward 1.4 kN</td><td class="n ok">2.01×</td><td>with the M6 shanks sharing: 3.80×</td></tr>
+<tr><td>M6 shanks alone (12.5 mm grip left under the socket)</td><td class="n no">1.78×</td><td>A finding: the socket must carry the forward load, and it does (row above). Page 7: 2.29× with 16 mm grip.</td></tr>
+<tr><td>rear M6 pull-through, 1,062 N</td><td class="n ok">4.4×</td><td>12.5 mm left under the counterbore</td></tr>
+<tr><td>seat-out rear clip / front clip arms</td><td class="n ok">3.96× / 3.42×</td><td>40 × 38 section</td></tr>
+</table>
+<p class="mut">Controls, all red as they should be: 1 back screw 1.04×; sockets 1.5 mm deep 0.79×; a 20 mm clip arm 1.10×. Page 7's M6 shank number reproduced (2.28×). Proofs: round5/work/r5_strength.*, round5b/work/holding.*, checks5b.*.</p>
+
+<h2>1. No tilt, car seat in (the usual case)</h2>
+<p class="say">Same as page 7: 4 small corner pads, and 4 printed spools through Ø40 holes in the seat skin. <b>New:</b> each spool's top has a key that drops into the chair's socket, so the chair is located before the bolts go in. One M6 per corner goes down through chair → spool → plate, with a Ø20 washer and nut.</p>
+<div class="shots pair">
+<figure><img src="img/a_M_iso.png" alt="no tilt seat in"><figcaption>Jeep, car cut open. Pads and spool tops under the car-ready base.</figcaption></figure>
+<figure><img src="img/a_M_side.png" alt="seat in section"><figcaption>Cut through one bolt column: M6 → chair → spool key in the socket (purple) → spool boss through the seat → plate under the skin → washer + nut.</figcaption></figure>
+<figure><img src="img/x_a.png" alt="exploded seat in"><figcaption>Every part and screw, pulled apart (seat in, no tilt).</figcaption></figure>
+</div>
+<table><tr><th>check (hard stop, hot car, need ≥ 2×)</th><th class="n">result</th><th>what it means</th></tr>
+<tr><td>spool bosses bear on the seat skin (forward)</td><td class="n ok">2.86×</td><td>unchanged from page 7; all 4 must share</td></tr>
+<tr><td>spool punching / plate / washer (uplift)</td><td class="n ok">2.82× / 3.28× / 2.20×</td><td>unchanged</td></tr>
+<tr><td>chair ↔ spool: keys in the sockets (forward)</td><td class="n ok">2.01×, 3.80× with the bolts</td><td>new</td></tr>
+<tr><td>the car seat's own fixings to the body, at the rear</td><td class="n am">about 1.1 kN</td><td><b>Check on your car</b> (unchanged)</td></tr>
+</table>
+
+<h2>2. No tilt, car seat out: the aluminium ladder, side to side, with clips</h2>
+<p class="say">The same side-to-side ladder as page 7 (D-cm-015/017): 2 × <b>aluminium 6061-T6 30×30×2</b> beams on the side ledges, a 300 mm rear bridge, 4 end shoes with the split fixing, and 4 pads. <b>New:</b> the 2 long links (143 g each) are replaced by <b>4 clips</b>. A front clip sits on the front beam and reaches back to the front M6. A rear clip caps the bridge and reaches forward to the rear M6. Each clip keys into the chair's socket, and the chair's own M6 goes down through it into a nut. The chair base itself now ties the front and rear together.</p>
+<div class="shots pair">
+<figure><img src="img/b_M_iso.png" alt="seat out, aluminium ladder, Jeep"><figcaption>Seat out, no tilt: 2 silver aluminium tubes on the side ledges, the rear bridge, 4 clips, 4 pads, 4 end shoes (Jeep, near half cut away).</figcaption></figure>
+<figure><img src="img/b_M_side.png" alt="side cut through the clips"><figcaption>Cut through one bolt column: front clip on the front beam, rear clip on the bridge, both keyed into the chair; M6 down through each.</figcaption></figure>
+<figure><img src="img/b_M_front.png" alt="split fixing detail"><figcaption>One end of the front beam, cut open: shoe on the ledge (down), 2 × M5 + nut + printed bar (up), Ø40 boss in the side wall (forward). Unchanged.</figcaption></figure>
+<figure><img src="img/x_b.png" alt="exploded seat out"><figcaption>Every part and screw, seat out, pulled apart.</figcaption></figure>
+</div>
+<table><tr><th>check (hard stop, hot car, 13 cars 401–584 mm, need ≥ 2×)</th><th class="n">result</th><th>what it means</th></tr>
+<tr><td>aluminium 6061-T6 ladder, worst beam</td><td class="n ok">2.21× – 5.17×</td><td>unchanged (round 4c)</td></tr>
+<tr><td>end fixings: ledge / M5 + bar / Ø40 boss</td><td class="n ok">5.78× / 2.62× / 2.86×</td><td>unchanged</td></tr>
+<tr><td>rear clip arm (1,062 N up) / front clip arm (1,189 N down)</td><td class="n ok">3.96× / 3.42×</td><td>new</td></tr>
+<tr><td>6063 aluminium / no bridge</td><td class="n no">1.33× / 1.64×</td><td>still fail: 6061-T6 and the bridge stay</td></tr>
+</table>
+<p class="mut">The chair still sits about 72 mm above the ledge (199 mm above the floor in the Jeep), as on page 7. The seat-out fit and knee numbers are re-checked in CAD.</p>
+
+<h2>3. Tilt: 2 narrow strips per angle, now keyed</h2>
+<p class="say">Your round-4 strips (D-cm-012), one pair per angle. <b>New:</b> 2 keys on each strip's top drop into the chair's sockets (+1–2 g a strip). Seat in: 4 more M6 go down into the spools. Seat out: the strips sit on the clips. <b>Tilt with the seat out;</b> with the seat in, use only no tilt or 10° (unchanged).</p>
+<div class="shots pair">
+<figure><img src="img/b_M_30_iso.png" alt="seat out 30 iso"><figcaption><b>Recommended:</b> seat out, 30°, keyed strips on the clips (Jeep).</figcaption></figure>
+<figure><img src="img/b_M_30.png" alt="seat out 30 cut"><figcaption>Seat out, 30°, cut through a bolt column.</figcaption></figure>
+<figure><img src="img/b_M_10.png" alt="seat out 10 cut"><figcaption>Seat out, 10°.</figcaption></figure>
+<figure><img src="img/c_M_10.png" alt="seat in 10"><figcaption>Seat in, 10°: the most we recommend on the seat.</figcaption></figure>
+<figure><img src="img/c_M_30.png" alt="seat in 30"><figcaption>Seat in, 30°: fits in the Jeep, but the knee reaches the wheel. Use seat out for 30°.</figcaption></figure>
+<figure><img src="img/c_S_10.png" alt="small car 10"><figcaption>Small car (8 in seat): <b>does not fit</b> even at 10°.</figcaption></figure>
+</div>
+<h3>Which cars fit which angles (13 cars, ESTIMATE shapes)</h3>
+<p class="mut">✓ fits · – does not fit · <span class="am">knee</span> = knee within 25 mm of the steering wheel (or past it), so take the wheel off or pick a smaller angle. Fit check from round 4.</p>
+<div class="wrap"><table>
+<tr><th>car (seat depth, mm)</th><th class="c">seat in 0°</th><th class="c">seat in 10°</th><th class="c">seat in 20°</th><th class="c">seat in 30°</th><th class="c">seat out 0°</th><th class="c">seat out 10°</th><th class="c">seat out 20°</th><th class="c">seat out 30°</th></tr>
+<tr><td><b>Power Wheels Jeep Wrangler (356)</b></td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">✓ knee</td><td class="c am">✓ knee</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+<tr><td>Power Wheels Barbie Jeep Wrangler (307)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">✓ knee</td><td class="c am">✓ knee</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+<tr><td>Power Wheels Dune Racer (356)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+<tr><td>John Deere Gator XUV (356)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">✓ knee</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+<tr><td>Polaris Ranger RZR 900 (356)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">✓ knee</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+<tr><td>Costway TY327424 (356)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">✓ knee</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+<tr><td>Power Wheels Lightning McQueen (279)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c">–</td><td class="c">–</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">– knee</td></tr>
+<tr><td>Chevrolet Silverado (293)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c">–</td><td class="c">–</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">– knee</td></tr>
+<tr><td>Mercedes-Benz AMG C-class (203)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">– knee</td></tr>
+<tr><td>Lamborghini 4WD (203)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">– knee</td></tr>
+<tr><td>Porsche 718 Spyder (200)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">– knee</td></tr>
+<tr><td>Land Rover Discovery 2-seat (190)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">– knee</td></tr>
+<tr><td>Jumbo 12V generic (190)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c am">✓ knee</td></tr>
+<tr><td><b>count</b></td><td class="c"><b>8</b></td><td class="c"><b>8</b></td><td class="c"><b>6</b></td><td class="c"><b>6</b></td><td class="c"><b>13</b></td><td class="c"><b>13</b></td><td class="c"><b>13</b></td><td class="c"><b>7</b></td></tr>
+</table></div>
+<p class="mut"><b>Seat-out columns:</b> checked in round 4 with the chair low, between the front and rear ledges. The side-to-side ladder raises it about 65 mm, so the seat-out fits and knee numbers get re-checked in CAD.</p>
+<p class="mut">The 5 cars that never fit on the seat have a listed seat depth of 7.5–8 in (190–203 mm). That figure may be the cushion only, so measure it. Sideways tip margin is at least 1.93× everywhere.</p>
+
+
+<h2>4. The back: a hanging pad + 2 screws from the front (extra, optional, always supplied)</h2>
+<p class="say">The back is always fastened (D-cm-013), from the chair side (D-cm-009/014). You asked for freedom of height, a clean way to place the chair, and a lock from the front (D-cm-019). The pieces:</p>
+<ol class="say">
+<li><b>2 + 2 slots in the chair back</b> (purple): base z 50–142 and mid_back z 172–262.</li>
+<li><b>Back pad, one per angle</b>, printed: a wedge with a 3 mm lip that hangs on the seat-back top, and its own 2 slots in line with the chair's. <b>Why hang it from the seat back and not key it to the chair:</b> below the seat-back top, the gap between the chair and the seat back grows by 0.09 mm (no tilt) to 0.7 mm (30°) for every mm you go down. A pad fixed to the chair would be the wrong thickness in most cars. Hung from the top, it is right at any chair height, with no marking.</li>
+<li><b>2 self-tapping or wood screws</b> (4.5 mm, 35–60 mm long, from stock), driven <b>from the child's side</b> through the slot and the pad into the seat back (3.2 mm pilot). They go in with 2 printed washers (16 × 24 × 2, rounded). The back cushion goes over them. To take the chair out: cushion off, 2 screws out, then the bottom M6.</li>
+</ol>
+<div class="shots pair">
+<figure><img src="img/kA_M_0.png" alt="back no tilt seat in, cut"><figcaption><b>Side section, no tilt, seat in</b> (cut through one screw): the pad hangs on the seat-back top, and the screw goes from the child side through the purple slot and the pad into the seat back.</figcaption></figure>
+<figure><img src="img/kB_M_30.png" alt="back seat out 30, cut"><figcaption><b>Side section, 30°, seat out</b> (the recommended tilt): the 30° pad fills the wedge-shaped gap below the seat-back top. The screw sits low, in the base slot.</figcaption></figure>
+<figure><img src="img/kA_M_0_front.png" alt="front view slots and screws"><figcaption><b>From the front</b> (car hidden, back cushion off): the 2 + 2 slots, the 2 screws with their orange washers, and the pad seen through the slots.</figcaption></figure>
+<figure><img src="img/kB_M_30_front.png" alt="front view seat out 30"><figcaption>From the front, 30° seat out: the same 2 screws, lower down the slots.</figcaption></figure>
+<figure><img src="img/kA_M_10.png" alt="back 10 seat in"><figcaption>Seat in, 10°: the 10° pad.</figcaption></figure>
+<figure><img src="img/kB_M_0.png" alt="back seat out no tilt"><figcaption>Seat out, no tilt: a low seat back (chair height 80 mm). The screws go at z 70, near the bottom of the base slot.</figcaption></figure>
+</div>
+<h3>The 4 pads (one per angle, PETG, APPROXIMATE)</h3>
+<table>
+<tr><th>angle</th><th class="n">wedge angle to the seat back</th><th class="n">length</th><th class="n">thickness</th><th class="n">mass</th><th class="n">at the screws (13 cars)</th></tr>
+<tr><td>no tilt</td><td class="n">5°</td><td class="n">90 mm</td><td class="n">3 → 11 mm</td><td class="n">36 g</td><td class="n">3.7–7 mm, screws 35–40</td></tr>
+<tr><td>10°</td><td class="n">15°</td><td class="n">82 mm</td><td class="n">3 → 25 mm</td><td class="n">52 g</td><td class="n">5–18 mm, screws 35–50</td></tr>
+<tr><td>20°</td><td class="n">25°</td><td class="n">69 mm</td><td class="n">3 → 35 mm</td><td class="n">56 g</td><td class="n">7–24 mm, screws 40–55</td></tr>
+<tr><td>30°</td><td class="n">35°</td><td class="n">46 mm</td><td class="n">3 → 35 mm</td><td class="n">40 g</td><td class="n">9–28 mm, screws 40–60</td></tr>
+</table>
+<p class="mut">They print lying on the chair-side face with no support. The wedge angles assume an upright car seat back (the ESTIMATE shells). A seat back that leans further back needs a measurement on the Jeep (section 8).</p>
+<h3>Checks (ESTIMATE, hot car; every control red)</h3>
+<table>
+<tr><th>check</th><th class="n">result</th><th>note</th></tr>
+<tr><td><b>Reach</b>: where both screws land on the seat back, inside a slot and inside the pad (13 cars)</td><td class="n ok">seat in 0°/10°: 8/8 and 8/8 · seat out 0/10/20°: 13/13 · seat out 30°: 7/7</td><td>Every case we recommend. Screws land at chair height 70–258 mm. Base slots alone would reach only 2/8 seat in and 10/13 seat out, which is why the mid_back slots are there. Controls: no slots 0/13; a 10 mm pad 0/13.</td></tr>
+<tr><td><b>Holding</b>: 2 screws in ~2.5 mm PP, wobble 85 N / braking 73 N / sideways 70 N</td><td class="n ok">2.08× / 2.42× / 4.8×</td><td>A second pair (25 mm away) gives 4.16×. It fits in 8/8, 8/8, 11/13, 11/13 and 10/13 of the cases above, but in only 2/7 at 30°. M5 well nuts: 4.7×. Controls: 1 screw 1.04×, a 1.5 mm skin 1.25×. The back study's 3.12× is reproduced.</td></tr>
+<tr><td><b>Chair back</b> with the slots</td><td class="n ok">2.56×</td><td>Section 0: −7.6 %, no hole, rod or pocket hit</td></tr>
+<tr><td><b>Screwdriver from the front</b>, side pads, headrest and pommel fitted</td><td class="n ok">stubby: clear at every height</td><td>Stubby driver: 25 mm shaft, 60 mm handle. A 200 mm driver hits the pommel below z 100 and the side-pad foam (your fist) at z 138–180: use the stubby, or take the pommel off. The Jeep's body never blocks, seat in or out, 0–30°. Controls: a driver at x 80 hits the side pad; a driver tilted 45° hits the arm rest.</td></tr>
+<tr><td><b>Fingers and edges</b></td><td class="n ok">no trap, nothing moves</td><td>The slots are 5.3 mm, narrower than the 5.5 mm finger probe; a 6 mm slot would be a trap (control). Heads plus washers stand ≤ 5 mm proud, under the back cushion. Pad and washer edges get R ≥ 1.5 in CAD.</td></tr>
+<tr><td>hard stop 879 N</td><td class="n am">0.20× (fuse)</td><td>as on pages 7 and 8: the bottom holds it alone at ≥ 2.2×</td></tr>
+<tr><td>chair forward of flush</td><td class="n ok">3 mm</td><td>the pad's lip</td></tr>
+</table>
+<div class="note"><b>Zip-tie slots: not worth adding.</b> You asked whether slots for zip ties have value here.
+<ul>
+<li>As the main hold, zip ties were weak: 0.53× in round 3.</li>
+<li>They can't be threaded behind the seat back, which we can't reach.</li>
+<li>The hanging pad already holds itself while you fit the chair, so nothing needs tacking.</li>
+<li>Seat out, the clips are bolted.</li>
+<li>The chair already has many tie holes and strap windows (you can see them in the front view). Where a seat-back edge or a post is exposed, a tie through those is a fine extra. We don't count it in the strength.</li>
+</ul>
+So I added no new slots.</div>
+<div class="note"><b>Still open: screw tips behind the seat back.</b> With 5 mm screw-length steps, the tips end 3–8 mm behind the skin, in a closed cavity nobody can reach (page 8 said ≤ 3 mm).</div>
+
+<h2>5. Fastener rules (D-cm-014), as used</h2>
+<table>
+<tr><th>joint</th><th>how</th><th>where in this design</th></tr>
+<tr><td>between our printed parts and the chair</td><td>keyed shape, locked with screw + nut</td><td>back pad in line with the chair's slots, clamped by the 2 back screws; spool / strip / clip keys in the 4 sockets, clamped by the chair's own 4 × M6 + nuts</td></tr>
+<tr><td>between our printed parts</td><td>keyed, screw + nut</td><td>strip push lip; pads, shoes and clips keyed on the tubes; M6 / M5 from below + nut</td></tr>
+<tr><td>to the car by shape</td><td>printed boss in a hole-saw hole</td><td>spools in the seat skin; Ø40 boss on each end shoe</td></tr>
+<tr><td>to the car, nut reachable</td><td>screw + nut</td><td>spools (M6 + Ø20 washer + nut); end shoes (2 × M5 + nut + bar); car seat rear fixings if reachable</td></tr>
+<tr><td>to the car, no nut reachable</td><td>self-tapping / wood screws</td><td>chair + pad to the seat back (2 screws from the front, or 4 where they fit)</td></tr>
+</table>
+
+<h2>6. Fitting it: hang the pad, place the chair, bolt the bottom, screw the back from the front</h2>
+<div class="shots pair">
+<figure><img src="img/e_1.png" alt="step 1"><figcaption><b>1 Place.</b> Hang the back pad for your angle on the seat-back top, centred. Put the whole chair in on its corner pads and push it back against the pad. Any height works, because the pad sits where the seat back is.</figcaption></figure>
+<figure><img src="img/e_2.png" alt="step 2"><figcaption><b>2 Bottom.</b> Draw round the chair and drill down through its own 4 holes (the chair is the drill guide). Lift the chair out, hole-saw Ø40 at the marks, fit the 4 spools, and refit the car seat. This is the same as page 8.</figcaption></figure>
+<figure><img src="img/e_3.png" alt="step 3"><figcaption><b>3 Chair in, pilot holes.</b> Put the chair back against the pad: the spool keys drop into the sockets. Fit 4 × M6. Take the back cushion off, and from the front drill a Ø3.2 pilot through each slot where it meets the pad.</figcaption></figure>
+<figure><img src="img/e_4.png" alt="step 4"><figcaption><b>4 Lock from the front.</b> Drive the 2 screws with their printed washers, with a stubby screwdriver. Back cushion on. To take the chair out: cushion off, 2 screws out, 4 M6 out.</figcaption></figure>
+</div>
+<p class="say">The back needs no marking and no alignment: the pad finds its own place on the seat back, and the slots meet it at any height. <b>Seat out:</b> the same order, with the clips and the ladder as on page 8. <b>Adding tilt later:</b> swap the pads for the strips, and hang the pad for that angle.</p>
+
+<h2>7. Mass: integrated vs page 7 (Jeep, concept shapes, ±20 %)</h2>
+<div class="wrap"><table>
+<tr><th>item</th><th class="n">page 7</th><th class="n">page 8 (integrated)</th><th class="n">change</th></tr>
+<tr><td>back: plate + wedge (p7) / key (p8) / <b>pad + 2 washers (p9)</b></td><td class="n">84–124 g + 4 × M5</td><td class="n">p8 16–31 g; <b>p9 38–58 g</b></td><td class="n ok">p9 vs p7: −45 to −65 g, −4 M5</td></tr>
+<tr><td>seat out: 2 links / 4 clips</td><td class="n">286 g</td><td class="n">206 g</td><td class="n ok">−80 g</td></tr>
+<tr><td>spools (4), keys added</td><td class="n">144 g</td><td class="n">148 g</td><td class="n">+4 g</td></tr>
+<tr><td>tilt strips (pair), keys added</td><td class="n">130–186 g</td><td class="n">134–188 g</td><td class="n">+2–4 g</td></tr>
+<tr><td>chair base + mid_back (printed once)</td><td class="n">—</td><td class="n">about the same mass</td><td class="n">≈ 0 (a reprint of 2 parts for existing chairs)</td></tr>
+</table></div>
+<div class="wrap"><table>
+<tr><th>configuration incl. the back (Jeep)</th><th class="n">page 7</th><th class="n">page 8</th><th class="n">page 9</th></tr>
+<tr><td>no tilt, seat in</td><td class="n">about 248 g</td><td class="n">about 176 g</td><td class="n">about 196 g</td></tr>
+<tr><td>10°, seat in</td><td class="n">about 373 g</td><td class="n">about 300 g</td><td class="n">about 330 g</td></tr>
+<tr><td>no tilt, seat out</td><td class="n">about 600 g</td><td class="n">about 450 g</td><td class="n">about 470 g</td></tr>
+<tr><td>30°, seat out</td><td class="n">about 800 g</td><td class="n">about 650 g</td><td class="n">about 660 g</td></tr>
+</table></div>
+<h3>Aluminium (silver), seat out only</h3>
+<p class="mut">6061-T6 30×30×2 square tube weighs about 0.60 kg per metre. Per car: 2 beams at the cockpit width less 14 mm, plus one 300 mm bridge.</p>
+<table>
+<tr><th>car (cockpit width)</th><th>cut list</th><th class="n">tube length</th><th class="n">mass</th></tr>
+<tr><td><b>Jeep (564 mm)</b></td><td>2 × 550 + 1 × 300 mm</td><td class="n">1.40 m</td><td class="n">0.85 kg</td></tr>
+<tr><td>Dune Racer (495 mm)</td><td>2 × 481 + 1 × 300 mm</td><td class="n">1.26 m</td><td class="n">0.76 kg</td></tr>
+<tr><td>Mercedes CLA45, Costway (401 mm)</td><td>2 × 387 + 1 × 300 mm</td><td class="n">1.07 m</td><td class="n">0.65 kg</td></tr>
+<tr><td>any of the 13 cars (401–584 mm)</td><td>up to 2 × 570 + 300 mm</td><td class="n">1.07–1.44 m</td><td class="n">0.64–0.86 kg</td></tr>
+</table>
+<table>
+<tr><th>to buy</th><th>amount</th><th class="n">cost (ESTIMATE)</th></tr>
+<tr><td><b>6061-T6</b> aluminium square tube 30×30×2 mm</td><td><b>1.5 m per car</b> (1.40 m for the Jeep + spare for one bad cut), or 2 × 1 m lengths (beam + bridge from one, the other beam from the second). Every car on the list fits in 1.5 m.</td><td class="n">about €10–20, UNVERIFIED</td></tr>
+</table>
+<p class="say"><b>Where to buy:</b> search AliExpress for "6061 T6 square tube 30x30x2" and pick a listing that names <b>6061-T6</b> in the title or the specs. My quick web search did <b>not</b> find a listing I could confirm, and the 30×30×2 tubes it did find were 6063 or 6060, which are <b>not good enough</b>. If AliExpress has no clear 6061-T6, a local metal supplier or online metal shop sells it by the metre. Don't buy anything that only says "aluminium" or "6063".</p>
+
+<h3>Screws and nuts from stock (metal), chair sizes</h3>
+<table>
+<tr><th>setup</th><th>screws</th></tr>
+<tr><td>seat in</td><td>4 × M6×50, 8 × Ø20 washers, 4 × M6 nuts</td></tr>
+<tr><td>seat out</td><td>4 × M6×65 + Ø20 washers + nuts (chair through the clips); 2 × M6×65 + washers + nuts (rear clips to bridge + rear beam); 2 × M5×65 + nuts (bridge ends); 8 × M5×25 + nuts (end shoes)</td></tr>
+<tr><td>tilt (add)</td><td>as page 7</td></tr>
+<tr><td>back</td><td>2 × 4.5 mm self-tapping or wood screws, 35–60 mm (2 more where they fit). <b>No M5, no plate.</b> A stubby screwdriver.</td></tr>
+</table>
+
+<h2>8. Check on the Jeep (before CAD numbers are frozen)</h2>
+<ol class="say">
+<li>Everything on page 7's list (car seat rear fixing, getting under the seat, seat depth, stiffness, seat-out widths and ledges, seat-back top and skin, screw pull test, knee to wheel).</li>
+<li><b>New:</b> the seat-back top: can a 3 mm lip hang on it (a top edge, not a rounded hump)?</li>
+<li><b>New:</b> how far the seat back leans back from upright (the pads assume upright; a phone level is enough).</li>
+<li><b>New:</b> a stubby screwdriver reaches the base slots with the pommel on.</li>
+</ol>
+
+<h2>9. Open questions (each has a default)</h2>
+<div class="wrap"><table>
+<tr><th>#</th><th>question</th><th>my recommendation</th><th>default if you just say yes</th></tr>
+<tr><td>1</td><td>Back screws: their tips end 3–8 mm behind the seat back, in a spot nobody can reach. OK?</td><td>Yes, as a named exception for this one spot</td><td>Allow it here only</td></tr>
+<tr><td>2</td><td>Aluminium 6061-T6 instead of PVC for seat out?</td><td>Yes (plain PVC fails in every layout)</td><td>6061-T6 30×30×2</td></tr>
+<tr><td>3</td><td>Tilt with the seat in: allow 10°?</td><td>No tilt and 10° on the seat; 20–30° seat out</td><td>As recommended</td></tr>
+<tr><td>4</td><td>Should the car-ready base and mid_back (slots + sockets) be the standard parts for every new chair?</td><td>Yes: they cost nothing in other uses and keep one design</td><td>Standard; existing chairs reprint the 2 parts for car use</td></tr>
+<tr><td>5 (new)</td><td>Back screws: 2, or 4 where they fit?</td><td>4 where they fit (4.16×), 2 elsewhere (2.08×)</td><td>As recommended</td></tr>
+</table></div>
+
+<h2>When I'd pick differently</h2>
+<ul class="say">
+<li>You'd rather change only the base → base slots only. The fixing then reaches 2/8 cars seat in and 10/13 seat out, unless the pads get up to about 110 mm longer.</li>
+<li>The seat back in some car has no top edge a lip can hang on → the same pad, pushed up from the front through the slot until it is snug (a wedge jams itself), then screwed.</li>
+<li>There is about 16 mm free behind the seat-back skin → M5 well nuts in place of the self-tappers (4.7×, and they come out cleanly).</li>
+<li>You'd rather not change the chair at all → page 7's plate stays valid.</li>
+</ul>
+
+<h2>What is checked, and what isn't yet</h2>
+<ul class="say">
+<li><b>Chair-side checks on the real base and mid_back meshes:</b> no hole, rod or pocket hit in the base; the mid_back slots run through its M5 holes and keep 9.3 mm from the strap holes; section loss 7.6 %. Controls are red: a slot on the rod channel overlaps 11,283 mm³, and a full-width cut drops the section to 0.39.</li>
+<li><b>Reach over 13 cars</b> (seat in and out, 0–30°): every recommended case is reached. Controls are red: no slots 0/13, a 10 mm pad 0/13.</li>
+<li><b>Screwdriver access</b> with the side pads, headrest (ESTIMATE box) and pommel (ESTIMATE box) fitted, in the Jeep at 0–30°: a stubby driver is clear. Controls are red.</li>
+<li><b>Strength</b> (paper, hot): sections 0 and 4. All controls are red, and the back study's 3.12× is reproduced.</li>
+<li><b>Bottom (unchanged from page 8):</b> clash, Jeep, seat in and out; the same results.</li>
+<li><b>Not checked yet:</b> the real seat-back rake and top edge on the Jeep, a pull test of the screws in the real seat back, and print slicing. These need the car or CAD. Car shapes are ESTIMATES. Proofs: round5b/work/ (range, coverage, checks5b, holding, access).</li>
+</ul>
+
+<h2>The question</h2>
+<div class="q">
+<p><b>Agree on this basic design so we can start CAD?</b></p>
+<ol>
+<li><b>Yes, start CAD with this design (Recommended).</b> Slots in the base and mid_back, a hanging pad per angle, and 2 screws from the front (4 where they fit). The bottom stays as on page 8: keyed sockets, spools, strips, clips and the aluminium ladder seat out. Open points 1–5 take their defaults.</li>
+<li><b>Yes, but change only the base</b> (base slots only). Fewer cars are reached seat in, unless the pads get longer.</li>
+<li><b>Not yet: change something first.</b> Tell me what, and I'll revise the page.</li>
+</ol>
+</div>
+
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+const z=document.getElementById('zoom');
+document.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{z.querySelector('img').src=im.src;z.style.display='flex';}));
+z.onclick=()=>z.style.display='none';
+</script>
+</body></html>

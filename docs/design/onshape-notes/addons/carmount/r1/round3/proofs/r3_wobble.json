@@ -1,0 +1,588 @@
+{
+"rows": [
+{
+"kv": 75,
+"riser": 0,
+"deg": 0,
+"tie": false,
+"h_top": 410,
+"lat": 5.72,
+"fa": 4.98
+},
+{
+"kv": 75,
+"riser": 0,
+"deg": 0,
+"tie": true,
+"h_top": 410,
+"lat": 0.84,
+"fa": 1.4
+},
+{
+"kv": 75,
+"riser": 0,
+"deg": 10,
+"tie": false,
+"h_top": 407,
+"lat": 5.63,
+"fa": 4.9
+},
+{
+"kv": 75,
+"riser": 0,
+"deg": 10,
+"tie": true,
+"h_top": 407,
+"lat": 0.87,
+"fa": 1.37
+},
+{
+"kv": 75,
+"riser": 0,
+"deg": 20,
+"tie": false,
+"h_top": 392,
+"lat": 5.22,
+"fa": 4.55
+},
+{
+"kv": 75,
+"riser": 0,
+"deg": 20,
+"tie": true,
+"h_top": 392,
+"lat": 0.9,
+"fa": 1.28
+},
+{
+"kv": 75,
+"riser": 0,
+"deg": 30,
+"tie": false,
+"h_top": 366,
+"lat": 4.55,
+"fa": 3.96
+},
+{
+"kv": 75,
+"riser": 0,
+"deg": 30,
+"tie": true,
+"h_top": 366,
+"lat": 0.94,
+"fa": 1.11
+},
+{
+"kv": 75,
+"riser": 40,
+"deg": 0,
+"tie": false,
+"h_top": 450,
+"lat": 6.89,
+"fa": 6.0
+},
+{
+"kv": 75,
+"riser": 40,
+"deg": 0,
+"tie": true,
+"h_top": 450,
+"lat": 0.8,
+"fa": 1.22
+},
+{
+"kv": 75,
+"riser": 40,
+"deg": 10,
+"tie": false,
+"h_top": 447,
+"lat": 6.79,
+"fa": 5.92
+},
+{
+"kv": 75,
+"riser": 40,
+"deg": 10,
+"tie": true,
+"h_top": 447,
+"lat": 0.82,
+"fa": 1.2
+},
+{
+"kv": 75,
+"riser": 40,
+"deg": 20,
+"tie": false,
+"h_top": 432,
+"lat": 6.35,
+"fa": 5.53
+},
+{
+"kv": 75,
+"riser": 40,
+"deg": 20,
+"tie": true,
+"h_top": 432,
+"lat": 0.85,
+"fa": 1.12
+},
+{
+"kv": 75,
+"riser": 40,
+"deg": 30,
+"tie": false,
+"h_top": 406,
+"lat": 5.6,
+"fa": 4.88
+},
+{
+"kv": 75,
+"riser": 40,
+"deg": 30,
+"tie": true,
+"h_top": 406,
+"lat": 0.88,
+"fa": 0.99
+},
+{
+"kv": 150,
+"riser": 0,
+"deg": 0,
+"tie": false,
+"h_top": 410,
+"lat": 2.86,
+"fa": 2.49
+},
+{
+"kv": 150,
+"riser": 0,
+"deg": 0,
+"tie": true,
+"h_top": 410,
+"lat": 0.79,
+"fa": 1.09
+},
+{
+"kv": 150,
+"riser": 0,
+"deg": 10,
+"tie": false,
+"h_top": 407,
+"lat": 2.81,
+"fa": 2.45
+},
+{
+"kv": 150,
+"riser": 0,
+"deg": 10,
+"tie": true,
+"h_top": 407,
+"lat": 0.82,
+"fa": 1.07
+},
+{
+"kv": 150,
+"riser": 0,
+"deg": 20,
+"tie": false,
+"h_top": 392,
+"lat": 2.61,
+"fa": 2.28
+},
+{
+"kv": 150,
+"riser": 0,
+"deg": 20,
+"tie": true,
+"h_top": 392,
+"lat": 0.84,
+"fa": 1.0
+},
+{
+"kv": 150,
+"riser": 0,
+"deg": 30,
+"tie": false,
+"h_top": 366,
+"lat": 2.27,
+"fa": 1.98
+},
+{
+"kv": 150,
+"riser": 0,
+"deg": 30,
+"tie": true,
+"h_top": 366,
+"lat": 0.87,
+"fa": 0.87
+},
+{
+"kv": 150,
+"riser": 40,
+"deg": 0,
+"tie": false,
+"h_top": 450,
+"lat": 3.44,
+"fa": 3.0
+},
+{
+"kv": 150,
+"riser": 40,
+"deg": 0,
+"tie": true,
+"h_top": 450,
+"lat": 0.76,
+"fa": 1.01
+},
+{
+"kv": 150,
+"riser": 40,
+"deg": 10,
+"tie": false,
+"h_top": 447,
+"lat": 3.4,
+"fa": 2.96
+},
+{
+"kv": 150,
+"riser": 40,
+"deg": 10,
+"tie": true,
+"h_top": 447,
+"lat": 0.78,
+"fa": 1.0
+},
+{
+"kv": 150,
+"riser": 40,
+"deg": 20,
+"tie": false,
+"h_top": 432,
+"lat": 3.17,
+"fa": 2.76
+},
+{
+"kv": 150,
+"riser": 40,
+"deg": 20,
+"tie": true,
+"h_top": 432,
+"lat": 0.81,
+"fa": 0.93
+},
+{
+"kv": 150,
+"riser": 40,
+"deg": 30,
+"tie": false,
+"h_top": 406,
+"lat": 2.8,
+"fa": 2.44
+},
+{
+"kv": 150,
+"riser": 40,
+"deg": 30,
+"tie": true,
+"h_top": 406,
+"lat": 0.83,
+"fa": 0.82
+},
+{
+"kv": 300,
+"riser": 0,
+"deg": 0,
+"tie": false,
+"h_top": 410,
+"lat": 1.43,
+"fa": 1.25
+},
+{
+"kv": 300,
+"riser": 0,
+"deg": 0,
+"tie": true,
+"h_top": 410,
+"lat": 0.71,
+"fa": 0.76
+},
+{
+"kv": 300,
+"riser": 0,
+"deg": 10,
+"tie": false,
+"h_top": 407,
+"lat": 1.41,
+"fa": 1.23
+},
+{
+"kv": 300,
+"riser": 0,
+"deg": 10,
+"tie": true,
+"h_top": 407,
+"lat": 0.73,
+"fa": 0.75
+},
+{
+"kv": 300,
+"riser": 0,
+"deg": 20,
+"tie": false,
+"h_top": 392,
+"lat": 1.31,
+"fa": 1.14
+},
+{
+"kv": 300,
+"riser": 0,
+"deg": 20,
+"tie": true,
+"h_top": 392,
+"lat": 0.75,
+"fa": 0.69
+},
+{
+"kv": 300,
+"riser": 0,
+"deg": 30,
+"tie": false,
+"h_top": 366,
+"lat": 1.14,
+"fa": 0.99
+},
+{
+"kv": 300,
+"riser": 0,
+"deg": 30,
+"tie": true,
+"h_top": 366,
+"lat": 0.76,
+"fa": 0.6
+},
+{
+"kv": 300,
+"riser": 40,
+"deg": 0,
+"tie": false,
+"h_top": 450,
+"lat": 1.72,
+"fa": 1.5
+},
+{
+"kv": 300,
+"riser": 40,
+"deg": 0,
+"tie": true,
+"h_top": 450,
+"lat": 0.7,
+"fa": 0.76
+},
+{
+"kv": 300,
+"riser": 40,
+"deg": 10,
+"tie": false,
+"h_top": 447,
+"lat": 1.7,
+"fa": 1.48
+},
+{
+"kv": 300,
+"riser": 40,
+"deg": 10,
+"tie": true,
+"h_top": 447,
+"lat": 0.72,
+"fa": 0.75
+},
+{
+"kv": 300,
+"riser": 40,
+"deg": 20,
+"tie": false,
+"h_top": 432,
+"lat": 1.59,
+"fa": 1.38
+},
+{
+"kv": 300,
+"riser": 40,
+"deg": 20,
+"tie": true,
+"h_top": 432,
+"lat": 0.73,
+"fa": 0.7
+},
+{
+"kv": 300,
+"riser": 40,
+"deg": 30,
+"tie": false,
+"h_top": 406,
+"lat": 1.4,
+"fa": 1.22
+},
+{
+"kv": 300,
+"riser": 40,
+"deg": 30,
+"tie": true,
+"h_top": 406,
+"lat": 0.74,
+"fa": 0.62
+},
+{
+"kv": 600,
+"riser": 0,
+"deg": 0,
+"tie": false,
+"h_top": 410,
+"lat": 0.71,
+"fa": 0.62
+},
+{
+"kv": 600,
+"riser": 0,
+"deg": 0,
+"tie": true,
+"h_top": 410,
+"lat": 0.62,
+"fa": 0.47
+},
+{
+"kv": 600,
+"riser": 0,
+"deg": 10,
+"tie": false,
+"h_top": 407,
+"lat": 0.7,
+"fa": 0.61
+},
+{
+"kv": 600,
+"riser": 0,
+"deg": 10,
+"tie": true,
+"h_top": 407,
+"lat": 0.63,
+"fa": 0.46
+},
+{
+"kv": 600,
+"riser": 0,
+"deg": 20,
+"tie": false,
+"h_top": 392,
+"lat": 0.65,
+"fa": 0.57
+},
+{
+"kv": 600,
+"riser": 0,
+"deg": 20,
+"tie": true,
+"h_top": 392,
+"lat": 0.63,
+"fa": 0.43
+},
+{
+"kv": 600,
+"riser": 0,
+"deg": 30,
+"tie": false,
+"h_top": 366,
+"lat": 0.57,
+"fa": 0.5
+},
+{
+"kv": 600,
+"riser": 0,
+"deg": 30,
+"tie": true,
+"h_top": 366,
+"lat": 0.63,
+"fa": 0.37
+},
+{
+"kv": 600,
+"riser": 40,
+"deg": 0,
+"tie": false,
+"h_top": 450,
+"lat": 0.86,
+"fa": 0.75
+},
+{
+"kv": 600,
+"riser": 40,
+"deg": 0,
+"tie": true,
+"h_top": 450,
+"lat": 0.62,
+"fa": 0.5
+},
+{
+"kv": 600,
+"riser": 40,
+"deg": 10,
+"tie": false,
+"h_top": 447,
+"lat": 0.85,
+"fa": 0.74
+},
+{
+"kv": 600,
+"riser": 40,
+"deg": 10,
+"tie": true,
+"h_top": 447,
+"lat": 0.63,
+"fa": 0.5
+},
+{
+"kv": 600,
+"riser": 40,
+"deg": 20,
+"tie": false,
+"h_top": 432,
+"lat": 0.79,
+"fa": 0.69
+},
+{
+"kv": 600,
+"riser": 40,
+"deg": 20,
+"tie": true,
+"h_top": 432,
+"lat": 0.64,
+"fa": 0.46
+},
+{
+"kv": 600,
+"riser": 40,
+"deg": 30,
+"tie": false,
+"h_top": 406,
+"lat": 0.7,
+"fa": 0.61
+},
+{
+"kv": 600,
+"riser": 40,
+"deg": 30,
+"tie": true,
+"h_top": 406,
+"lat": 0.63,
+"fa": 0.41
+}
+],
+"k_fin": 254.07407407407408,
+"k_lat": 168.46758349705306,
+"W1": 4.288265306122449e-07,
+"W3": 2.858843537414966,
+"fin_travel": [
+9.730338736620325,
+83.4427209240175
+]
+}

@@ -1,0 +1,23 @@
+{
+  "concept": "r5c Concept A straight push + bolt (mech expert hand numbers, lane 26 stall check)",
+  "fuse_N": 348,
+  "allowables": {"in_layer": 40, "cross_layer": 18, "bearing": 25, "bearing_local": 45, "shear": 18, "stall": 9},
+  "hot_factor": 0.3333,
+  "items": [
+    {"name": "bolt face bearing, 300 N forward pad load", "kind": "bearing", "rule": "STR-LATCH",
+     "F": "300*128/56*1.26", "load_N": 300, "A": 73, "allow": "bearing_local",
+     "source": "latch_rethink/mech/proposal.md: 865 N, 12 MPa vs 45, dents at ~1.15 kN = 3.3x fuse"},
+    {"name": "bolt shear, 224 mm2", "kind": "shear", "rule": "STR-LATCH",
+     "F": "300*128/56*1.26", "load_N": 300, "A": "224*1.5", "allow": "shear",
+     "source": "proposal.md: 224 mm2 x 18 MPa = 4.0 kN (A x1.5 cancels the 1.5 rectangular factor: the expert used F/A)"},
+    {"name": "50 N stall: bar webs at t' -14.3", "kind": "bend", "rule": "STR-STALL", "M": "50*12.3", "W": "3*4.0*6.3**2/6", "allow": "stall",
+     "source": "l26/final.log: 7.7 MPa (limit 9)"},
+    {"name": "50 N stall: full bar at t' -21", "kind": "bend", "rule": "STR-STALL", "M": "50*19", "W": "(27.0-6.6)*6.3**2/6", "allow": "stall",
+     "source": "l26/final.log: 7.0 MPa"},
+    {"name": "50 N stall: foot, 3 x (4.0 x 2.5), lever 1.5", "kind": "bend", "rule": "STR-STALL", "M": "50*1.5", "W": "3*4.0*2.5**2/6", "allow": "stall",
+     "source": "l26/final.log: 6.0 MPa"},
+    {"name": "CONTROL old turn-in catch notch, 14 mm2 bearing", "kind": "bearing", "rule": "STR-LATCH", "control": true,
+     "F": "300*128/56*1.26", "load_N": 300, "A": 14, "allow": "bearing_local",
+     "source": "r5c PROBLEM.md dead end 1: notch ~14 mm2 (31 needed); the lanes measured it denting at 298 N"}
+  ]
+}

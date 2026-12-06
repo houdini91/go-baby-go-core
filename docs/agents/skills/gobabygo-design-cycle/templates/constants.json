@@ -1,0 +1,22 @@
+{
+  "_comment": "Gate 5: every number the proofs used, frozen. The CAD lane copies these into ONE FeatureScript constants block and never re-derives them. 'range' = the envelope the proofs covered (a CAD fix inside it needs no re-proof; outside it goes back to gate 3). Example values from r5c lane 26.",
+  "concept": "<key>: <name>",
+  "decision": "D-<addon>-<NNN>",
+  "proofs": "<round dir>/concepts/<key>/PROOFS.md",
+  "export_proved_on": "<stl dir> mv <8>",
+  "frame": "r5c_S",
+  "units": "mm, N",
+  "constants": {
+    "BOLT_ENGAGE":   {"value": 8.0,  "range": [7.5, 8.0], "why": "pocket engagement; strength_d E8"},
+    "BOLT_RELEASE":  {"value": 8.3,  "why": "retract to release = E + 0.3"},
+    "BOLT_STOP":     {"value": 8.9,  "why": "hard stop = E + 0.9 (button skirt on the well floor)"},
+    "SPRING":        {"value": "MW OD 6 x 0.35 x 45, 10 active, closed ends", "k": 0.0822, "solid": 4.2, "source": "<listed product + link>", "why": "the ONE spring type"},
+    "LB_BOLT_SPRING_LATCHED":   {"value": 22.0, "why": "bolt spring length latched"},
+    "LC_BUTTON_SPRING_LATCHED": {"value": 14.5, "range": [14.0, 14.59], "why": "<= 18.0 - seat"},
+    "THUMB_CENTRE_T":   {"value": -22.0, "why": "cap centre; proofs ran +-5"},
+    "CLEARANCE_CHANNEL": {"value": 0.15, "range": [0.1, 0.2], "why": "coupon gauge C0.1/0.15/0.2"}
+  },
+  "fasteners_from_stock": ["M5x20 DIN 7991 + M5 nut (static pins, optional)"],
+  "print": {"<part>": {"up": "0,0,1", "bed_face": "<face>", "notes": "teardrops peak up"}},
+  "not_decided": ["<item>"]
+}

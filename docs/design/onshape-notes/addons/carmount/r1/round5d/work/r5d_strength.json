@@ -1,0 +1,72 @@
+{
+ "controls": {
+  "C1 r4c page-8 ladder B (6061 30x30x2) reproduces 2.21": 2.21,
+  "C2 NEG front beam gripped at the chair bolts (x 45, page-8 strips/clips) must be red": 1.38,
+  "C3 NEG rear beam WITHOUT the bridge must be red": 1.31,
+  "C4 FE: simply supported centre load = PL/4 (125000)": 125000,
+  "C5 FE NEG: a bridge UNDER a beam does nothing for DOWN load (beam M at 45 == 987 x (s-45) = 234,018)": 234027,
+  "C6 holes cost margin (rear, with vs without)": true
+ },
+ "controls_ok": true,
+ "beams": {
+  "front": 2.32,
+  "front_best": 9.55,
+  "front_fwd_at_124": 2.28,
+  "rear_beam": 2.13,
+  "bridge": 2.62
+ },
+ "saddle": {
+  "0": {
+   "block_realistic": 9.96,
+   "rail_share_pct": 2.1,
+   "rail_tip_sag": 0.03,
+   "rail_uplift": 3.48,
+   "rail_y": 105.9,
+   "block_conservative": 0.21,
+   "block_x": 62.0
+  },
+  "10": {
+   "block_realistic": 9.17,
+   "rail_share_pct": 2.3,
+   "rail_tip_sag": 0.04,
+   "rail_uplift": 2.74,
+   "rail_y": 162.8,
+   "block_conservative": 0.21,
+   "block_x": 62.0
+  },
+  "20": {
+   "block_realistic": 5.94,
+   "rail_share_pct": 7.9,
+   "rail_tip_sag": 0.04,
+   "rail_uplift": 2.68,
+   "rail_y": 121.4,
+   "block_conservative": 0.47,
+   "block_x": 62.0
+  },
+  "30": {
+   "block_realistic": 4.83,
+   "rail_share_pct": 22.9,
+   "rail_tip_sag": 0.03,
+   "rail_uplift": 2.51,
+   "rail_y": 137.0,
+   "block_conservative": 1.11,
+   "block_x": 62.0
+  }
+ },
+ "local": {
+  "stack washer on the 8 mm floor over the rear tube, punching 1,062 N (pi x 20 x 8, 75 % - the slot opens one side)": 2.13,
+  "rear chair-bolt washer under the 8 mm skin, punching 1,062 N (same)": 2.13,
+  "\u00d820 washer bearing on PETG, 1,062 N": 2.2,
+  "front grip bearing, 987 N on the snug roof 22 x 30": 5.57,
+  "front grip cheek, forward 350 N on 22 x 30": 15.71,
+  "rear notch cheek in the rail, forward 350 N on 28 x 30": 19.99,
+  "M6 8.8 bolt tension 1,062 N (A_s 20.1, proof 600)": 11.36,
+  "keys in the chair sockets, 1.4 kN forward (r5: sockets alone 2.01, with shanks 3.80) - unchanged": 2.01,
+  "CONTROL: a 3 mm floor must be red": 0.8
+ },
+ "option_b": {
+  "10": 32,
+  "20": 66,
+  "30": 104
+ }
+}

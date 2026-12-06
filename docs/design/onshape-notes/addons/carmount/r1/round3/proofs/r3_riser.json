@@ -1,0 +1,1346 @@
+{
+"r0_A_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -217,
+"hip": [
+0,
+0
+],
+"rise": [
+0,
+0
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r0_A_10": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -249,
+"hip": [
+-34,
+-7
+],
+"rise": [
+18,
+23
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r0_A_20": {
+"legs": 4,
+"knee_ok": 4,
+"worst_leg": -267,
+"hip": [
+-63,
+-10
+],
+"rise": [
+38,
+52
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r0_A_30": {
+"legs": 13,
+"knee_ok": 4,
+"worst_leg": 300,
+"hip": [
+-87,
+-10
+],
+"rise": [
+57,
+85
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r0_B_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -177,
+"hip": [
+40,
+40
+],
+"rise": [
+-20,
+-20
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r0_B_10": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -191,
+"hip": [
+25,
+41
+],
+"rise": [
+-3,
+0
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r0_B_20": {
+"legs": 4,
+"knee_ok": 7,
+"worst_leg": -187,
+"hip": [
+15,
+45
+],
+"rise": [
+14,
+22
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r0_B_30": {
+"legs": 13,
+"knee_ok": 7,
+"worst_leg": 300,
+"hip": [
+8,
+51
+],
+"rise": [
+29,
+45
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r20_A_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -217,
+"hip": [
+0,
+0
+],
+"rise": [
+20,
+20
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r20_A_10": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -247,
+"hip": [
+-30,
+-3
+],
+"rise": [
+38,
+43
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r20_A_20": {
+"legs": 13,
+"knee_ok": 4,
+"worst_leg": 300,
+"hip": [
+-56,
+-3
+],
+"rise": [
+56,
+70
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r20_A_30": {
+"legs": 13,
+"knee_ok": 4,
+"worst_leg": 300,
+"hip": [
+-77,
+0
+],
+"rise": [
+74,
+102
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r20_B_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -177,
+"hip": [
+40,
+40
+],
+"rise": [
+0,
+0
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r20_B_10": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -187,
+"hip": [
+29,
+44
+],
+"rise": [
+16,
+19
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r20_B_20": {
+"legs": 7,
+"knee_ok": 7,
+"worst_leg": -179,
+"hip": [
+21,
+51
+],
+"rise": [
+32,
+40
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r20_B_30": {
+"legs": 13,
+"knee_ok": 7,
+"worst_leg": 300,
+"hip": [
+18,
+61
+],
+"rise": [
+46,
+62
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r40_A_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -217,
+"hip": [
+0,
+0
+],
+"rise": [
+40,
+40
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r40_A_10": {
+"legs": 0,
+"knee_ok": 4,
+"worst_leg": -243,
+"hip": [
+-27,
+0
+],
+"rise": [
+57,
+62
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r40_A_20": {
+"legs": 13,
+"knee_ok": 4,
+"worst_leg": 300,
+"hip": [
+-50,
+3
+],
+"rise": [
+74,
+88
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r40_A_30": {
+"legs": 13,
+"knee_ok": 4,
+"worst_leg": 300,
+"hip": [
+-67,
+9
+],
+"rise": [
+90,
+118
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r40_B_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -177,
+"hip": [
+40,
+40
+],
+"rise": [
+20,
+20
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r40_B_10": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -183,
+"hip": [
+32,
+48
+],
+"rise": [
+36,
+39
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r40_B_20": {
+"legs": 13,
+"knee_ok": 7,
+"worst_leg": 300,
+"hip": [
+28,
+58
+],
+"rise": [
+50,
+58
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r40_B_30": {
+"legs": 13,
+"knee_ok": 7,
+"worst_leg": 300,
+"hip": [
+27,
+71
+],
+"rise": [
+62,
+78
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r60_A_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -217,
+"hip": [
+0,
+0
+],
+"rise": [
+60,
+60
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r60_A_10": {
+"legs": 0,
+"knee_ok": 4,
+"worst_leg": -239,
+"hip": [
+-23,
+4
+],
+"rise": [
+77,
+81
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r60_A_20": {
+"legs": 13,
+"knee_ok": 4,
+"worst_leg": 300,
+"hip": [
+-43,
+10
+],
+"rise": [
+92,
+106
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r60_A_30": {
+"legs": 13,
+"knee_ok": 7,
+"worst_leg": 300,
+"hip": [
+-58,
+19
+],
+"rise": [
+106,
+134
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r60_B_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -177,
+"hip": [
+40,
+40
+],
+"rise": [
+40,
+40
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r60_B_10": {
+"legs": 0,
+"knee_ok": 8,
+"worst_leg": -179,
+"hip": [
+36,
+51
+],
+"rise": [
+55,
+58
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r60_B_20": {
+"legs": 13,
+"knee_ok": 7,
+"worst_leg": 300,
+"hip": [
+35,
+65
+],
+"rise": [
+68,
+76
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r60_B_30": {
+"legs": 13,
+"knee_ok": 8,
+"worst_leg": 300,
+"hip": [
+37,
+80
+],
+"rise": [
+79,
+95
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r80_A_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -217,
+"hip": [
+0,
+0
+],
+"rise": [
+80,
+80
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r80_A_10": {
+"legs": 0,
+"knee_ok": 4,
+"worst_leg": -237,
+"hip": [
+-20,
+7
+],
+"rise": [
+96,
+101
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r80_A_20": {
+"legs": 13,
+"knee_ok": 4,
+"worst_leg": 300,
+"hip": [
+-36,
+17
+],
+"rise": [
+110,
+125
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r80_A_30": {
+"legs": 13,
+"knee_ok": 10,
+"worst_leg": 300,
+"hip": [
+-48,
+29
+],
+"rise": [
+123,
+151
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r80_B_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -177,
+"hip": [
+40,
+40
+],
+"rise": [
+60,
+60
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r80_B_10": {
+"legs": 0,
+"knee_ok": 7,
+"worst_leg": -177,
+"hip": [
+39,
+55
+],
+"rise": [
+75,
+77
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r80_B_20": {
+"legs": 13,
+"knee_ok": 7,
+"worst_leg": 300,
+"hip": [
+42,
+72
+],
+"rise": [
+86,
+94
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r80_B_30": {
+"legs": 13,
+"knee_ok": 9,
+"worst_leg": 300,
+"hip": [
+47,
+90
+],
+"rise": [
+95,
+111
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r100_A_0": {
+"legs": 0,
+"knee_ok": 7,
+"worst_leg": -217,
+"hip": [
+0,
+0
+],
+"rise": [
+100,
+100
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r100_A_10": {
+"legs": 4,
+"knee_ok": 4,
+"worst_leg": -233,
+"hip": [
+-17,
+11
+],
+"rise": [
+115,
+120
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r100_A_20": {
+"legs": 13,
+"knee_ok": 4,
+"worst_leg": 300,
+"hip": [
+-29,
+24
+],
+"rise": [
+129,
+143
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r100_A_30": {
+"legs": 13,
+"knee_ok": 13,
+"worst_leg": 300,
+"hip": [
+-38,
+39
+],
+"rise": [
+139,
+167
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r100_B_0": {
+"legs": 0,
+"knee_ok": 13,
+"worst_leg": -177,
+"hip": [
+40,
+40
+],
+"rise": [
+80,
+80
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r100_B_10": {
+"legs": 0,
+"knee_ok": 7,
+"worst_leg": -173,
+"hip": [
+43,
+56
+],
+"rise": [
+94,
+97
+],
+"legs_by_class": {
+"pw_dune_racer_12v": false,
+"pw_jeep_wrangler_12v": false,
+"costway_mercedes_amg_cla45_12v": false,
+"pw_lightning_mcqueen_12v": false,
+"pw_barbie_jeep_wrangler_12v": false,
+"pp_jd_gator_xuv_12v": false,
+"pp_polaris_rzr900_12v": false,
+"bcp_jumbo_jeep_truck_12v": false,
+"bcp_land_rover_discovery_2seat_12v": false,
+"bcp_chevrolet_silverado_12v": false,
+"costway_lamborghini_veneno_4wd_12v": false,
+"generic_porsche_718_spyder_12v": false,
+"costway_offroad_ty327424_12v": false
+}
+},
+"r100_B_20": {
+"legs": 13,
+"knee_ok": 7,
+"worst_leg": 300,
+"hip": [
+48,
+74
+],
+"rise": [
+106,
+113
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+},
+"r100_B_30": {
+"legs": 13,
+"knee_ok": 13,
+"worst_leg": 300,
+"hip": [
+57,
+95
+],
+"rise": [
+114,
+127
+],
+"legs_by_class": {
+"pw_dune_racer_12v": true,
+"pw_jeep_wrangler_12v": true,
+"costway_mercedes_amg_cla45_12v": true,
+"pw_lightning_mcqueen_12v": true,
+"pw_barbie_jeep_wrangler_12v": true,
+"pp_jd_gator_xuv_12v": true,
+"pp_polaris_rzr900_12v": true,
+"bcp_jumbo_jeep_truck_12v": true,
+"bcp_land_rover_discovery_2seat_12v": true,
+"bcp_chevrolet_silverado_12v": true,
+"costway_lamborghini_veneno_4wd_12v": true,
+"generic_porsche_718_spyder_12v": true,
+"costway_offroad_ty327424_12v": true
+}
+}
+}

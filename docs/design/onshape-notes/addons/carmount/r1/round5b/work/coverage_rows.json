@@ -1,0 +1,1002 @@
+{
+"bcp_chevrolet_silverado_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 214.0,
+"s_top": 224.0,
+"pad_t": 3.9,
+"gap": 3.9,
+"screw": 35,
+"L": 90
+},
+"bcp_chevrolet_silverado_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 220.0,
+"s_top": 228.0,
+"pad_t": 5.1,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"bcp_chevrolet_silverado_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 238.0,
+"s_top": 246.0,
+"pad_t": 6.7,
+"gap": 7.3,
+"screw": 40,
+"L": 69
+},
+"bcp_chevrolet_silverado_12v|A|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 272.0,
+"pad_t": 12.8,
+"gap": 14.0,
+"screw": 45,
+"L": 46
+},
+"bcp_chevrolet_silverado_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 156.0,
+"pad_t": 4.6,
+"gap": 4.6,
+"screw": 35,
+"L": 90
+},
+"bcp_chevrolet_silverado_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 158.0,
+"pad_t": 8.4,
+"gap": 9.1,
+"screw": 40,
+"L": 82
+},
+"bcp_chevrolet_silverado_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 170.0,
+"pad_t": 17.9,
+"gap": 18.8,
+"screw": 50,
+"L": 69
+},
+"bcp_chevrolet_silverado_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 182.0,
+"s_top": 190.0,
+"pad_t": 8.6,
+"gap": 8.9,
+"screw": 40,
+"L": 46
+},
+"bcp_jumbo_jeep_truck_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 258.0,
+"s_top": 296.0,
+"pad_t": 6.3,
+"gap": 6.3,
+"screw": 35,
+"L": 90
+},
+"bcp_jumbo_jeep_truck_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 258.0,
+"s_top": 302.0,
+"pad_t": 14.8,
+"gap": 15.9,
+"screw": 45,
+"L": 82
+},
+"bcp_jumbo_jeep_truck_12v|A|20": {
+"ok": false,
+"s_top": 324.0,
+"L": 69
+},
+"bcp_jumbo_jeep_truck_12v|A|30": {
+"ok": false,
+"s_top": 360.0,
+"L": 46
+},
+"bcp_jumbo_jeep_truck_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 216.0,
+"s_top": 226.0,
+"pad_t": 3.9,
+"gap": 4.0,
+"screw": 35,
+"L": 90
+},
+"bcp_jumbo_jeep_truck_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 222.0,
+"s_top": 232.0,
+"pad_t": 5.7,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"bcp_jumbo_jeep_truck_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 240.0,
+"s_top": 250.0,
+"pad_t": 7.7,
+"gap": 7.7,
+"screw": 40,
+"L": 69
+},
+"bcp_jumbo_jeep_truck_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 276.0,
+"pad_t": 15.6,
+"gap": 16.1,
+"screw": 45,
+"L": 46
+},
+"bcp_land_rover_discovery_2seat_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 258.0,
+"s_top": 296.0,
+"pad_t": 6.3,
+"gap": 6.3,
+"screw": 35,
+"L": 90
+},
+"bcp_land_rover_discovery_2seat_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 258.0,
+"s_top": 302.0,
+"pad_t": 14.8,
+"gap": 15.9,
+"screw": 45,
+"L": 82
+},
+"bcp_land_rover_discovery_2seat_12v|A|20": {
+"ok": false,
+"s_top": 324.0,
+"L": 69
+},
+"bcp_land_rover_discovery_2seat_12v|A|30": {
+"ok": false,
+"s_top": 360.0,
+"L": 46
+},
+"bcp_land_rover_discovery_2seat_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 216.0,
+"s_top": 226.0,
+"pad_t": 3.9,
+"gap": 4.0,
+"screw": 35,
+"L": 90
+},
+"bcp_land_rover_discovery_2seat_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 222.0,
+"s_top": 232.0,
+"pad_t": 5.7,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"bcp_land_rover_discovery_2seat_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 240.0,
+"s_top": 250.0,
+"pad_t": 7.7,
+"gap": 7.7,
+"screw": 40,
+"L": 69
+},
+"bcp_land_rover_discovery_2seat_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 276.0,
+"pad_t": 15.6,
+"gap": 16.1,
+"screw": 45,
+"L": 46
+},
+"costway_lamborghini_veneno_4wd_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 202.0,
+"s_top": 212.0,
+"pad_t": 3.9,
+"gap": 3.9,
+"screw": 35,
+"L": 90
+},
+"costway_lamborghini_veneno_4wd_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 206.0,
+"s_top": 216.0,
+"pad_t": 5.7,
+"gap": 6.4,
+"screw": 35,
+"L": 82
+},
+"costway_lamborghini_veneno_4wd_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 224.0,
+"s_top": 232.0,
+"pad_t": 6.7,
+"gap": 7.4,
+"screw": 40,
+"L": 69
+},
+"costway_lamborghini_veneno_4wd_12v|A|30": {
+"ok": true,
+"pair2": true,
+"s": 250.0,
+"s_top": 258.0,
+"pad_t": 8.6,
+"gap": 8.7,
+"screw": 40,
+"L": 46
+},
+"costway_lamborghini_veneno_4wd_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 134.0,
+"s_top": 142.0,
+"pad_t": 3.7,
+"gap": 3.8,
+"screw": 35,
+"L": 90
+},
+"costway_lamborghini_veneno_4wd_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 136.0,
+"s_top": 144.0,
+"pad_t": 5.1,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"costway_lamborghini_veneno_4wd_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 158.0,
+"pad_t": 12.3,
+"gap": 12.4,
+"screw": 45,
+"L": 69
+},
+"costway_lamborghini_veneno_4wd_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 138.0,
+"s_top": 174.0,
+"pad_t": 28.2,
+"gap": 28.8,
+"screw": 60,
+"L": 46
+},
+"costway_mercedes_amg_cla45_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 228.0,
+"s_top": 236.0,
+"pad_t": 3.7,
+"gap": 3.8,
+"screw": 35,
+"L": 90
+},
+"costway_mercedes_amg_cla45_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 232.0,
+"s_top": 242.0,
+"pad_t": 5.7,
+"gap": 6.5,
+"screw": 35,
+"L": 82
+},
+"costway_mercedes_amg_cla45_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 252.0,
+"s_top": 260.0,
+"pad_t": 6.7,
+"gap": 7.2,
+"screw": 40,
+"L": 69
+},
+"costway_mercedes_amg_cla45_12v|A|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 288.0,
+"pad_t": 24.0,
+"gap": 25.1,
+"screw": 55,
+"L": 46
+},
+"costway_mercedes_amg_cla45_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 168.0,
+"pad_t": 5.6,
+"gap": 5.7,
+"screw": 35,
+"L": 90
+},
+"costway_mercedes_amg_cla45_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 172.0,
+"pad_t": 12.1,
+"gap": 12.8,
+"screw": 45,
+"L": 82
+},
+"costway_mercedes_amg_cla45_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 176.0,
+"s_top": 184.0,
+"pad_t": 6.7,
+"gap": 7.4,
+"screw": 40,
+"L": 69
+},
+"costway_mercedes_amg_cla45_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 196.0,
+"s_top": 204.0,
+"pad_t": 8.6,
+"gap": 10.1,
+"screw": 40,
+"L": 46
+},
+"costway_offroad_ty327424_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 214.0,
+"s_top": 224.0,
+"pad_t": 3.9,
+"gap": 3.9,
+"screw": 35,
+"L": 90
+},
+"costway_offroad_ty327424_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 220.0,
+"s_top": 228.0,
+"pad_t": 5.1,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"costway_offroad_ty327424_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 238.0,
+"s_top": 246.0,
+"pad_t": 6.7,
+"gap": 7.3,
+"screw": 40,
+"L": 69
+},
+"costway_offroad_ty327424_12v|A|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 272.0,
+"pad_t": 12.8,
+"gap": 14.0,
+"screw": 45,
+"L": 46
+},
+"costway_offroad_ty327424_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 156.0,
+"pad_t": 4.6,
+"gap": 4.6,
+"screw": 35,
+"L": 90
+},
+"costway_offroad_ty327424_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 158.0,
+"pad_t": 8.4,
+"gap": 9.1,
+"screw": 40,
+"L": 82
+},
+"costway_offroad_ty327424_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 170.0,
+"pad_t": 17.9,
+"gap": 18.8,
+"screw": 50,
+"L": 69
+},
+"costway_offroad_ty327424_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 182.0,
+"s_top": 190.0,
+"pad_t": 8.6,
+"gap": 8.9,
+"screw": 40,
+"L": 46
+},
+"generic_porsche_718_spyder_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 258.0,
+"s_top": 304.0,
+"pad_t": 7.0,
+"gap": 7.2,
+"screw": 40,
+"L": 90
+},
+"generic_porsche_718_spyder_12v|A|10": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 312.0,
+"pad_t": 17.5,
+"gap": 18.5,
+"screw": 50,
+"L": 82
+},
+"generic_porsche_718_spyder_12v|A|20": {
+"ok": false,
+"s_top": 336.0,
+"L": 69
+},
+"generic_porsche_718_spyder_12v|A|30": {
+"ok": false,
+"s_top": 372.0,
+"L": 46
+},
+"generic_porsche_718_spyder_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 228.0,
+"s_top": 236.0,
+"pad_t": 3.7,
+"gap": 3.8,
+"screw": 35,
+"L": 90
+},
+"generic_porsche_718_spyder_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 232.0,
+"s_top": 242.0,
+"pad_t": 5.7,
+"gap": 6.5,
+"screw": 35,
+"L": 82
+},
+"generic_porsche_718_spyder_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 252.0,
+"s_top": 260.0,
+"pad_t": 6.7,
+"gap": 7.2,
+"screw": 40,
+"L": 69
+},
+"generic_porsche_718_spyder_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 288.0,
+"pad_t": 24.0,
+"gap": 25.1,
+"screw": 55,
+"L": 46
+},
+"pp_jd_gator_xuv_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 214.0,
+"s_top": 224.0,
+"pad_t": 3.9,
+"gap": 4.0,
+"screw": 35,
+"L": 90
+},
+"pp_jd_gator_xuv_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 220.0,
+"s_top": 228.0,
+"pad_t": 5.1,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"pp_jd_gator_xuv_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 238.0,
+"s_top": 246.0,
+"pad_t": 6.7,
+"gap": 7.3,
+"screw": 40,
+"L": 69
+},
+"pp_jd_gator_xuv_12v|A|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 272.0,
+"pad_t": 12.8,
+"gap": 14.0,
+"screw": 45,
+"L": 46
+},
+"pp_jd_gator_xuv_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 156.0,
+"pad_t": 4.6,
+"gap": 4.6,
+"screw": 35,
+"L": 90
+},
+"pp_jd_gator_xuv_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 158.0,
+"pad_t": 8.4,
+"gap": 9.1,
+"screw": 40,
+"L": 82
+},
+"pp_jd_gator_xuv_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 170.0,
+"pad_t": 17.9,
+"gap": 18.8,
+"screw": 50,
+"L": 69
+},
+"pp_jd_gator_xuv_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 182.0,
+"s_top": 190.0,
+"pad_t": 8.6,
+"gap": 8.9,
+"screw": 40,
+"L": 46
+},
+"pp_polaris_rzr900_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 214.0,
+"s_top": 224.0,
+"pad_t": 3.9,
+"gap": 4.0,
+"screw": 35,
+"L": 90
+},
+"pp_polaris_rzr900_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 220.0,
+"s_top": 228.0,
+"pad_t": 5.1,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"pp_polaris_rzr900_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 238.0,
+"s_top": 246.0,
+"pad_t": 6.7,
+"gap": 7.3,
+"screw": 40,
+"L": 69
+},
+"pp_polaris_rzr900_12v|A|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 272.0,
+"pad_t": 12.8,
+"gap": 14.0,
+"screw": 45,
+"L": 46
+},
+"pp_polaris_rzr900_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 156.0,
+"pad_t": 4.6,
+"gap": 4.6,
+"screw": 35,
+"L": 90
+},
+"pp_polaris_rzr900_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 158.0,
+"pad_t": 8.4,
+"gap": 9.1,
+"screw": 40,
+"L": 82
+},
+"pp_polaris_rzr900_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 170.0,
+"pad_t": 17.9,
+"gap": 18.8,
+"screw": 50,
+"L": 69
+},
+"pp_polaris_rzr900_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 182.0,
+"s_top": 190.0,
+"pad_t": 8.6,
+"gap": 8.9,
+"screw": 40,
+"L": 46
+},
+"pw_barbie_jeep_wrangler_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 148.0,
+"pad_t": 3.9,
+"gap": 4.0,
+"screw": 35,
+"L": 90
+},
+"pw_barbie_jeep_wrangler_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 150.0,
+"pad_t": 6.2,
+"gap": 7.3,
+"screw": 35,
+"L": 82
+},
+"pw_barbie_jeep_wrangler_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 162.0,
+"pad_t": 14.2,
+"gap": 15.1,
+"screw": 45,
+"L": 69
+},
+"pw_barbie_jeep_wrangler_12v|A|30": {
+"ok": false,
+"s_top": 180.0,
+"L": 46
+},
+"pw_barbie_jeep_wrangler_12v|B|0": {
+"ok": true,
+"pair2": false,
+"s": 70.0,
+"s_top": 78.0,
+"pad_t": 3.7,
+"gap": 3.9,
+"screw": 35,
+"L": 90
+},
+"pw_barbie_jeep_wrangler_12v|B|10": {
+"ok": true,
+"pair2": false,
+"s": 70.0,
+"s_top": 80.0,
+"pad_t": 5.7,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"pw_barbie_jeep_wrangler_12v|B|20": {
+"ok": true,
+"pair2": false,
+"s": 78.0,
+"s_top": 88.0,
+"pad_t": 7.7,
+"gap": 7.9,
+"screw": 40,
+"L": 69
+},
+"pw_barbie_jeep_wrangler_12v|B|30": {
+"ok": true,
+"pair2": true,
+"s": 88.0,
+"s_top": 96.0,
+"pad_t": 8.6,
+"gap": 9.6,
+"screw": 40,
+"L": 46
+},
+"pw_dune_racer_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 224.0,
+"s_top": 234.0,
+"pad_t": 3.9,
+"gap": 4.0,
+"screw": 35,
+"L": 90
+},
+"pw_dune_racer_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 230.0,
+"s_top": 240.0,
+"pad_t": 5.7,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"pw_dune_racer_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 250.0,
+"s_top": 258.0,
+"pad_t": 6.7,
+"gap": 7.2,
+"screw": 40,
+"L": 69
+},
+"pw_dune_racer_12v|A|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 286.0,
+"pad_t": 22.6,
+"gap": 23.0,
+"screw": 55,
+"L": 46
+},
+"pw_dune_racer_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 166.0,
+"pad_t": 5.4,
+"gap": 5.5,
+"screw": 35,
+"L": 90
+},
+"pw_dune_racer_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 168.0,
+"pad_t": 11.0,
+"gap": 12.0,
+"screw": 40,
+"L": 82
+},
+"pw_dune_racer_12v|B|20": {
+"ok": true,
+"pair2": false,
+"s": 138.0,
+"s_top": 182.0,
+"pad_t": 23.5,
+"gap": 24.3,
+"screw": 55,
+"L": 69
+},
+"pw_dune_racer_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 194.0,
+"s_top": 202.0,
+"pad_t": 8.6,
+"gap": 8.8,
+"screw": 40,
+"L": 46
+},
+"pw_jeep_wrangler_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 148.0,
+"pad_t": 3.9,
+"gap": 4.0,
+"screw": 35,
+"L": 90
+},
+"pw_jeep_wrangler_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 150.0,
+"pad_t": 6.2,
+"gap": 7.3,
+"screw": 35,
+"L": 82
+},
+"pw_jeep_wrangler_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 162.0,
+"pad_t": 14.2,
+"gap": 15.1,
+"screw": 45,
+"L": 69
+},
+"pw_jeep_wrangler_12v|A|30": {
+"ok": false,
+"s_top": 180.0,
+"L": 46
+},
+"pw_jeep_wrangler_12v|B|0": {
+"ok": true,
+"pair2": false,
+"s": 70.0,
+"s_top": 78.0,
+"pad_t": 3.7,
+"gap": 3.9,
+"screw": 35,
+"L": 90
+},
+"pw_jeep_wrangler_12v|B|10": {
+"ok": true,
+"pair2": false,
+"s": 70.0,
+"s_top": 80.0,
+"pad_t": 5.7,
+"gap": 6.3,
+"screw": 35,
+"L": 82
+},
+"pw_jeep_wrangler_12v|B|20": {
+"ok": true,
+"pair2": false,
+"s": 78.0,
+"s_top": 88.0,
+"pad_t": 7.7,
+"gap": 7.9,
+"screw": 40,
+"L": 69
+},
+"pw_jeep_wrangler_12v|B|30": {
+"ok": true,
+"pair2": true,
+"s": 88.0,
+"s_top": 96.0,
+"pad_t": 8.6,
+"gap": 9.6,
+"screw": 40,
+"L": 46
+},
+"pw_lightning_mcqueen_12v|A|0": {
+"ok": true,
+"pair2": true,
+"s": 226.0,
+"s_top": 236.0,
+"pad_t": 3.9,
+"gap": 4.0,
+"screw": 35,
+"L": 90
+},
+"pw_lightning_mcqueen_12v|A|10": {
+"ok": true,
+"pair2": true,
+"s": 232.0,
+"s_top": 242.0,
+"pad_t": 5.7,
+"gap": 6.5,
+"screw": 35,
+"L": 82
+},
+"pw_lightning_mcqueen_12v|A|20": {
+"ok": true,
+"pair2": true,
+"s": 252.0,
+"s_top": 260.0,
+"pad_t": 6.7,
+"gap": 7.2,
+"screw": 40,
+"L": 69
+},
+"pw_lightning_mcqueen_12v|A|30": {
+"ok": true,
+"pair2": false,
+"s": 258.0,
+"s_top": 288.0,
+"pad_t": 24.0,
+"gap": 25.1,
+"screw": 55,
+"L": 46
+},
+"pw_lightning_mcqueen_12v|B|0": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 168.0,
+"pad_t": 5.6,
+"gap": 5.7,
+"screw": 35,
+"L": 90
+},
+"pw_lightning_mcqueen_12v|B|10": {
+"ok": true,
+"pair2": true,
+"s": 138.0,
+"s_top": 172.0,
+"pad_t": 12.1,
+"gap": 12.8,
+"screw": 45,
+"L": 82
+},
+"pw_lightning_mcqueen_12v|B|20": {
+"ok": true,
+"pair2": true,
+"s": 176.0,
+"s_top": 184.0,
+"pad_t": 6.7,
+"gap": 7.4,
+"screw": 40,
+"L": 69
+},
+"pw_lightning_mcqueen_12v|B|30": {
+"ok": true,
+"pair2": false,
+"s": 196.0,
+"s_top": 204.0,
+"pad_t": 8.6,
+"gap": 10.1,
+"screw": 40,
+"L": 46
+}
+}

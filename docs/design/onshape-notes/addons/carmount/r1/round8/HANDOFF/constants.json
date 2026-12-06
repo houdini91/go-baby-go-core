@@ -1,0 +1,593 @@
+{
+ "concept": "Runner + Spine, round 12 (D-cm-050): runner with a 45 deg rail (click), drop-and-slide, push back to the stack stop, 0/+25, 2 M6 per side with snug washer pockets and captive (parked) bolts, windows, T key + tilt-coded tongue, layers 11/25/44",
+ "decision": "D-cm-050 (owner: all picks), D-cm-051 (round-12 results)",
+ "proofs": "carmount/r1/round12/NOTE.md + proofs12.json",
+ "export_proved_on": "concept meshes round12/work (kit8 SDF runners + manifold) + chair stl_l62 + ESTIMATE car shells",
+ "frame": "chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-45 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis",
+ "units": "mm, N, deg",
+ "gate5": "OPEN",
+ "constants": {
+  "TILTS": {
+   "value": [
+    0,
+    15,
+    30
+   ],
+   "why": "owner D-cm-045 #13",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "POSITIONS": {
+   "value": [
+    0,
+    25
+   ],
+   "why": "owner; drop at +50; push back until it stops (D-cm-050 #12)",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "POS_DROP": {
+   "value": 50,
+   "why": "drop position",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "RAIL_PROFILE": {
+   "value": {
+    "root": 12,
+    "top": 18,
+    "h": 6,
+    "flank_deg": 45,
+    "straight_top": 3,
+    "clearance": 0.4,
+    "leadin": 4,
+    "tail_taper": 3,
+    "taper_scale": [
+     0.62,
+     0.6
+    ]
+   },
+   "why": "D-cm-050 #6: 45 deg lip + 3 mm straight top, prints on the side. NOTE proofs12 strength: chair lip 1.07x (FAIL); variant 45 deg full to 24 top = 2.20x",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "RAIL_HEADS_Y": {
+   "value": [
+    [
+     -47.0,
+     4.0
+    ],
+    [
+     31.0,
+     84.0
+    ]
+   ],
+   "why": "unchanged from round 11",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "TEETH_CHAIR_Y": {
+   "value": [
+    [
+     -18.0,
+     0.0
+    ],
+    [
+     58.0,
+     76.0
+    ]
+   ],
+   "why": "unchanged; held >= 1 at 0/+25, >= 2 clear at +50 (proofs12 layout PASS)",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "CLICK": {
+   "value": {
+    "dimples_y": [
+     -34.0,
+     -9.0,
+     42.0,
+     67.0
+    ],
+    "dimple_r": 1.5,
+    "dimple_depth": 0.6,
+    "dimple_z": 4.5,
+    "bump_h": 0.7,
+    "bump_r": 1.5,
+    "interference": 0.3
+   },
+   "why": "round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Click force: printed 50 mm coupon",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "TOOTH_LEADIN": {
+   "value": 1.5,
+   "why": "1.5 x 45 deg at each tooth end",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "CHANNEL": {
+   "value": {
+    "half_w": 9.4,
+    "h": 6.4,
+    "y": [
+     -100,
+     125
+    ]
+   },
+   "why": "chair channel 18.8 x 6.4",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "CHAIR_HOLES_TODAY_Y": {
+   "value": [
+    -33.4,
+    54.5
+   ],
+   "why": "MESH-measured on stl_l62 base: centres y -33.34..-33.39 and 54.49..54.54, \u00d86.24-6.26 (proofs run 2026-12-05)",
+   "source": "chair0_base section z 3 / 10",
+   "kind": "measured"
+  },
+  "CHAIR_FILL": {
+   "value": {
+    "d": 21.6,
+    "z": [
+     0.5,
+     19.9
+    ]
+   },
+   "why": "today's -33.4 hole + counterbore filled before the snug pocket is cut",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "LOCK": {
+   "value": {
+    "chair_y": [
+     -33.4,
+     -8.4
+    ],
+    "runner_y": [
+     -58.4,
+     -33.4,
+     -8.4
+    ],
+    "cb_d": 18.4,
+    "cb_depth": 6.6,
+    "washers": 2,
+    "washer": "M6 DIN 9021 6.4 x 18.0 x 1.6 (one washer type everywhere)",
+    "bolt": "M6 x 30 ISO 7380 (4 mm key)",
+    "bolt_l": 30,
+    "tip_z": -13.4,
+    "nut_top_z": -6.0,
+    "nut_z": [
+     -7.6,
+     -12.8
+    ],
+    "nut_slot_y": 10.2,
+    "washer_slot_y": 18.6,
+    "pocket": "inner face",
+    "bore": 6.6,
+    "bore_below_nut": 3
+   },
+   "why": "D-cm-050 #1/#8. Bolt 30: tip ends 0.6 below the nut inside the 3 mm bore (full thread, nothing sticks out); x25 would engage 0.8 mm only. Nut top -6 at ALL tilts (the mech \"8 deeper\" was an alternative, not needed: 2.09x at the open rail). \u00d818 washers: runner ligament -8.4 pocket to spool well 4.6 (\u00d820 gave 3.6)",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "PARK": {
+   "value": {
+    "lift": 20.0,
+    "detent_z": [
+     6.4,
+     7.4
+    ],
+    "detent_d": 5.8,
+    "hold_N_target": 5,
+    "release_N_target": "< 30 (thumb)",
+    "parked_tip_z": 6.6
+   },
+   "why": "D-cm-050 #2. Forces are TARGETS (safety expert), unproven: coupon (5 N hold, thumb release, 200 cycles)",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "FLARE": {
+   "value": {
+    "d": 13.0,
+    "depth": 3.0
+   },
+   "why": "D-cm-050 #14",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "ACCESS_Y": {
+   "value": [
+    -58.4,
+    16.0
+   ],
+   "why": "D-cm-050 #5: rear tack through the spare lock bore -58.4; \u00d813",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "ACCESS_D": {
+   "value": 13,
+   "why": "D-cm-046 #4",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "TACK": {
+   "value": {
+    "screw": "4.5 x 30 pan head (also the foot screws)",
+    "d": 4.5,
+    "L": 30,
+    "head_d": 9,
+    "head_h": 3,
+    "recess": [
+     10.0,
+     6.0
+    ],
+    "floor": 4.0,
+    "through_d": 5,
+    "recess_reachable_through_W1": {
+     "15": {
+      "screw_drops_in_through_window_and_well": true,
+      "floor_inside_cut_runner_mm": {
+       "0": 6.91,
+       "1": 6.91
+      },
+      "insertion_box": [
+       -62.9,
+       -56.27,
+       -53.9,
+       -23.27
+      ]
+     },
+     "30": {
+      "screw_drops_in_through_window_and_well": true,
+      "floor_inside_cut_runner_mm": {
+       "0": -37.19,
+       "1": -37.19
+      },
+      "insertion_box": [
+       -62.9,
+       -110.84,
+       -53.9,
+       -77.84
+      ]
+     }
+    },
+    "embed_min": 8
+   },
+   "why": "D-cm-050 #5/#8; TACK_EMBED_MIN 8 mm below the seat top (ESTIMATE rule). Small car: see proofs12 tacks (FAIL)",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "SPOOL_STATION": {
+   "value": {
+    "y": [
+     16.0,
+     96.0
+    ],
+    "spot_d": 21,
+    "spot_depth": 5.2,
+    "grip": 9.8,
+    "well_cap": 12,
+    "axis": "chair-vertical (runner); the spool bore follows it, nut offset 20 tan(theta) = 0/5.4/11.5 in the plate"
+   },
+   "why": "cadprep #4: a car-vertical bore would exit the runner top at y +4 / -27 (front, 15/30) and 90 / 79 (rear): through rail head A, the -8.4 lock pocket and head B",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "SPOOL_BOSS_H": {
+   "value": {
+    "S0": [
+     30.0,
+     31.6,
+     31.9,
+     29.9
+    ],
+    "S15": [
+     32.4,
+     34.1,
+     34.3,
+     33.4
+    ],
+    "S30": [
+     null,
+     30.7,
+     null,
+     32.2
+    ],
+    "M0": [
+     10.4,
+     12.0,
+     12.2,
+     10.2
+    ],
+    "M15": [
+     12.1,
+     11.7,
+     11.9,
+     11.1
+    ],
+    "M30": [
+     16.9,
+     15.2,
+     14.6,
+     16.7
+    ],
+    "L0": [
+     10.4,
+     12.0,
+     12.2,
+     10.2
+    ],
+    "L15": [
+     12.1,
+     11.7,
+     11.9,
+     11.1
+    ],
+    "L30": [
+     16.9,
+     15.2,
+     14.6,
+     16.7
+    ]
+   },
+   "why": "boss height above the plate per car+tilt, stations [L front, L rear, R front, R rear] (None = station over air / at the curl). From the ESTIMATE seat shells",
+   "source": "build11.spool_mesh method",
+   "kind": "ESTIMATE"
+  },
+  "WINDOWS": {
+   "value": {
+    "band_z": -20,
+    "flange": 10,
+    "spool_keep": 15,
+    "nose_keep_from_cut": 12,
+    "tail_y": 81,
+    "post_y": [
+     -39.4,
+     -27.4
+    ],
+    "chin_keep": "ye-25 .. ye+15 (small-car runners)",
+    "r": 6,
+    "min_h": 12,
+    "min_area": 150
+   },
+   "why": "D-cm-050 #7 + round-12 fixes: nose keep measured from the real slanted nose cut; 12 mm post under -33.4 (Jeep band); chin keep (windowed chin 1.61x). min_h 12 (trap band ends at 12)",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "LABELS": {
+   "value": {
+    "depth": 0.6,
+    "engraved": true,
+    "runner": "angle + side (+x = child LEFT) + FRONT arrow on the outer face",
+    "marks": {
+     "0": 110,
+     "25": 85,
+     "DROP": 60
+    },
+    "mark_line": [
+     1.2,
+     -12,
+     -4,
+     2.2
+    ]
+   },
+   "why": "D-cm-050 #12/#13: ENGRAVED 0.6 (no print problem on the side-printed runner); position lines 2.2 deep (the tail is round)",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "BACK": {
+   "value": {
+    "tslot": [
+     20,
+     30,
+     3,
+     7
+    ],
+    "key_c": 0.4,
+    "key_front_gap": 0.4,
+    "key_t_top": 12,
+    "tongue": {
+     "0": [
+      8.4,
+      1.8
+     ],
+     "15": [
+      6.8,
+      3.2
+     ],
+     "30": [
+      5.2,
+      4.6
+     ]
+    },
+    "taper": 20.0,
+    "tongue_w": [
+     -29.0,
+     3.0
+    ],
+    "groove_c": 0.4,
+    "groove_w": [
+     -40.0,
+     17.0
+    ],
+    "layers": [
+     11,
+     25,
+     44
+    ],
+    "layer25_t": {
+     "0": 25.0,
+     "15": 24.15,
+     "30": 21.65
+    },
+    "stack_screw": {
+     "w": 24.0,
+     "head_pocket": [
+      11.2,
+      3.8
+     ],
+     "screw": "M6 ISO 7380",
+     "foot_nut_u": [
+      2.5,
+      7.7
+     ],
+     "blind_to": 13,
+     "lengths": {
+      "0": "no stack screw (the key docks on the foot)",
+      "11": {
+       "need": [
+        14.9,
+        20.2
+       ],
+       "fits": [
+        16,
+        20
+       ]
+      },
+      "25": {
+       "need": [
+        28.9,
+        34.2
+       ],
+       "fits": [
+        30
+       ]
+      },
+      "36": {
+       "need": [
+        39.9,
+        45.2
+       ],
+       "fits": [
+        40,
+        45
+       ]
+      },
+      "44": {
+       "need": [
+        47.9,
+        53.2
+       ],
+       "fits": [
+        50
+       ]
+      },
+      "55": {
+       "need": [
+        58.9,
+        64.2
+       ],
+       "fits": [
+        60
+       ]
+      },
+      "69": {
+       "need": [
+        72.9,
+        78.2
+       ],
+       "fits": []
+      },
+      "80": {
+       "need": [
+        83.9,
+        89.2
+       ],
+       "fits": []
+      }
+     }
+    },
+    "m5_back_lock": "M5 back lock REMOVED"
+   },
+   "why": "D-cm-050 #9-#13. The 25 layer is 25 cos(tilt) thick (cadprep #1): the key moves 25 cos(tilt) toward the stack",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  },
+  "CARS": {
+   "value": {
+    "keys": [
+     "S",
+     "M",
+     "L"
+    ],
+    "o": {
+     "S": [
+      32.7,
+      55.5,
+      65.2
+     ],
+     "M": [
+      -119.7,
+      -96.9,
+      -87.2
+     ],
+     "L": [
+      -119.7,
+      -96.9,
+      -87.2
+     ]
+    },
+    "seat_d": [
+     203.2,
+     355.6,
+     355.6
+    ],
+    "boss_proud": 2.5
+   },
+   "why": "ESTIMATE shells (place12)",
+   "source": "place12",
+   "kind": "ESTIMATE"
+  },
+  "X_AXIS_BORE_BLOCKER": {
+   "value": {
+    "y": -17.77,
+    "z": [
+     7.33,
+     14.8
+    ],
+    "d": 6.16,
+    "x": [
+     -86.3,
+     86.4
+    ],
+    "channel_roof_ligament": 0.93,
+    "lock_m8_4_pocket_to_bore": 0.0,
+    "lock_m33_4_pocket_to_bore": 4.04,
+    "feasible_two_bolt_layouts": 0,
+    "scan": "round12/work/lockscan12.py -> logs/lockscan12.json"
+   },
+   "why": "BLOCKER, OPEN (setup lane INTERFACE.md, confirmed on the l62 mesh at x 20/45/70: y -17.75..-17.94, z 7.33..14.75). Likely the pommel rod hole: treated as IN USE, not filled. No 2-bolt lock layout clears it (scan: 0 of ~23k pairs); the channel roof is 0.93 mm under it at every layout (rail head A passes under y -17.8). Owner decision needed.",
+   "source": "BR + mesh",
+   "kind": "measured"
+  },
+  "CHECKS": {
+   "value": {
+    "ligament": 4,
+    "trap": [
+     5.5,
+     12,
+     10
+    ],
+    "bridge": 11,
+    "back_gap": 2,
+    "hold": [
+     1,
+     2
+    ],
+    "tack_embed": 8,
+    "margin": 2,
+    "hot_petg": {
+     "bend": 13.33,
+     "shear": 6,
+     "bear": 8.33
+    }
+   },
+   "why": "rules",
+   "source": "round12/work/d12.py L",
+   "kind": "concept"
+  }
+ }
+}

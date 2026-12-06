@@ -1,0 +1,98 @@
+{
+ "lateral +x centre": {
+  "arm_sf": 1.903,
+  "arm_N": 571,
+  "arm_at": "arm L u 0.3",
+  "fuse_sf": 2.868,
+  "fuse_N": 860,
+  "fuse_at": "tenon at nut slot"
+ },
+ "lateral +x corners": {
+  "arm_sf": 1.237,
+  "arm_N": 371,
+  "arm_at": "arm L u 0.3",
+  "fuse_sf": 1.164,
+  "fuse_N": 349,
+  "fuse_at": "tenon at nut slot"
+ },
+ "inward -x centre": {
+  "arm_sf": 1.903,
+  "arm_N": 571,
+  "arm_at": "arm L u 0.3",
+  "fuse_sf": 2.868,
+  "fuse_N": 860,
+  "fuse_at": "tenon at nut slot"
+ },
+ "inward -x corners": {
+  "arm_sf": 1.237,
+  "arm_N": 371,
+  "arm_at": "arm L u 0.3",
+  "fuse_sf": 1.164,
+  "fuse_N": 349,
+  "fuse_at": "tenon at nut slot"
+ },
+ "forward -y centre": {
+  "arm_sf": 1.897,
+  "arm_N": 569,
+  "arm_at": "arm L u 0.3",
+  "fuse_sf": 2.65,
+  "fuse_N": 795,
+  "fuse_at": "tenon root"
+ },
+ "forward -y corners": {
+  "arm_sf": 1.568,
+  "arm_N": 470,
+  "arm_at": "arm S u 40",
+  "fuse_sf": 1.483,
+  "fuse_N": 445,
+  "fuse_at": "tenon root"
+ },
+ "back +y centre": {
+  "arm_sf": 1.897,
+  "arm_N": 569,
+  "arm_at": "arm L u 0.3",
+  "fuse_sf": 2.65,
+  "fuse_N": 795,
+  "fuse_at": "tenon root"
+ },
+ "back +y corners": {
+  "arm_sf": 1.568,
+  "arm_N": 470,
+  "arm_at": "arm S u 40",
+  "fuse_sf": 1.483,
+  "fuse_N": 445,
+  "fuse_at": "tenon root"
+ },
+ "up +z centre": {
+  "arm_sf": 2.434,
+  "arm_N": 730,
+  "arm_at": "arm S u 40",
+  "fuse_sf": 2.405,
+  "fuse_N": 721,
+  "fuse_at": "tenon root"
+ },
+ "up +z corners": {
+  "arm_sf": 1.874,
+  "arm_N": 562,
+  "arm_at": "arm S u 40",
+  "fuse_sf": 1.269,
+  "fuse_N": 381,
+  "fuse_at": "tenon root"
+ },
+ "down -z centre": {
+  "arm_sf": 2.434,
+  "arm_N": 730,
+  "arm_at": "arm S u 40",
+  "fuse_sf": 2.405,
+  "fuse_N": 721,
+  "fuse_at": "tenon root"
+ },
+ "down -z corners": {
+  "arm_sf": 1.874,
+  "arm_N": 562,
+  "arm_at": "arm S u 40",
+  "fuse_sf": 1.269,
+  "fuse_N": 381,
+  "fuse_at": "tenon root"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "rows": [
+  {
+   "item": "2 self-tapping 4.5 screws, pull-out, wobble 85 N",
+   "capacity_N": 177,
+   "load_N": 85.0,
+   "margin": 2.08,
+   "verdict": "PASS",
+   "note": "default"
+  },
+  {
+   "item": "2 self-tapping 4.5 screws, pull-out, braking 73 N",
+   "capacity_N": 177,
+   "load_N": 73.0,
+   "margin": 2.42,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "2 screws in PP, sideways 70 N (bearing 2 x 4.5 x 2.5)",
+   "capacity_N": 338,
+   "load_N": 70.0,
+   "margin": 4.82,
+   "verdict": "PASS",
+   "note": "pad friction ignored"
+  },
+  {
+   "item": "4 screws (2nd pair where it fits), wobble 85 N",
+   "capacity_N": 353,
+   "load_N": 85.0,
+   "margin": 4.16,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "2 M5 well nuts (alternative, needs ~16 mm free behind the skin), wobble 85 N",
+   "capacity_N": 400,
+   "load_N": 85.0,
+   "margin": 4.71,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "chair side: printed washer 16 x 24 bearing on the wall, wobble 85 N",
+   "capacity_N": 4985,
+   "load_N": 85.0,
+   "margin": 58.64,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "pad: 2 screws clamp the pad, sideways 70 N, pad slots bearing (2 x 4.5 x pad 4 min)",
+   "capacity_N": 300,
+   "load_N": 70.0,
+   "margin": 4.28,
+   "verdict": "PASS",
+   "note": ""
+  },
+  {
+   "item": "hard stop 879 N on 2 screws (INFO: the back is a fuse; the bottom holds the hard stop alone >= 2.2x)",
+   "capacity_N": 177,
+   "load_N": 879.0,
+   "margin": 0.2,
+   "verdict": "INFO (fuse)"
+  }
+ ],
+ "controls": [
+  {
+   "item": "CONTROL 1 screw, wobble",
+   "capacity_N": 88,
+   "load_N": 85.0,
+   "margin": 1.04,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "CONTROL 2 screws in 1.5 mm skin, wobble",
+   "capacity_N": 106,
+   "load_N": 85.0,
+   "margin": 1.25,
+   "verdict": "FAIL",
+   "note": "",
+   "expect": "FAIL",
+   "ok": true
+  },
+  {
+   "item": "REPRO r1/back (a) 3 screws, wobble (was 3.1x)",
+   "capacity_N": 265,
+   "load_N": 85.0,
+   "margin": 3.12,
+   "verdict": "PASS",
+   "note": "",
+   "expect": "PASS",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,2905 @@
+{
+ "C1": [
+  -1581,
+  -1581
+ ],
+ "C5_noX": {
+  "8.0": 0.3,
+  "6.0": 0.54,
+  "4.0": 1.21
+ },
+ "rows": [
+  {
+   "id": "costway_mercedes_amg_cla45_12v",
+   "name": "12V Kids Ride on Car Mercedes-Benz AMG CLA 45",
+   "Wc": 401,
+   "Wo": 351,
+   "sh": 135,
+   "d_avail": 185,
+   "bat": "unknown",
+   "v8": {
+    "d_req": 105,
+    "rod": 8,
+    "fits": true,
+    "d_build": 180,
+    "margin": 2.01,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 25,
+    "embed_X": 30,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 281,
+    "J": {
+     "dF": 330,
+     "dF_end": 304,
+     "Fdiag": 1001,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 696,
+     "Ncomp_top_out": 188
+    },
+    "Fx": 747,
+    "m": {
+     "chord": 3.54,
+     "chord_buck": 28.02,
+     "diag_t": 18.08,
+     "diag_c": 6.25,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 161.22,
+     "X_t": 24.22,
+     "rung": 11.48,
+     "joints": 2.01,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 1.87,
+    "kg_parts": {
+     "pvc": 0.23,
+     "cf": 0.67,
+     "nodes": 0.27,
+     "ends": 0.46,
+     "bolts": 0.24
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 60
+    },
+    "cut": {
+     "pvc_top": 361,
+     "pvc_bot": 361,
+     "cf_diag": [
+      214,
+      218
+     ],
+     "cf_X": 204,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 60,
+    "rod": 6,
+    "fits": true,
+    "d_build": 180,
+    "margin": 2.42,
+    "gov": "joints",
+    "margin_st": 3.18,
+    "gov_st": "diag_c",
+    "lift": 25,
+    "embed_X": 17,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 373,
+    "J": {
+     "dF": 205,
+     "dF_end": 189,
+     "Fdiag": 623,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 394,
+     "Ncomp_top_out": 188
+    },
+    "Fx": 420,
+    "m": {
+     "chord": 6.25,
+     "chord_buck": 49.5,
+     "diag_t": 16.35,
+     "diag_c": 3.18,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 161.22,
+     "X_t": 43.05,
+     "rung": 20.41,
+     "joints": 2.42,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.62,
+    "kg_parts": {
+     "pvc": 0.23,
+     "cf": 0.52,
+     "nodes": 0.27,
+     "ends": 0.46,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 361,
+     "pvc_bot": 361,
+     "cf_diag": [
+      214,
+      218
+     ],
+     "cf_X": 204,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 40,
+    "rod": 6,
+    "fits": true,
+    "d_build": 180,
+    "margin": 4.28,
+    "gov": "joints",
+    "margin_st": 5.62,
+    "gov_st": "diag_c",
+    "lift": 25,
+    "embed_X": 7,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 555,
+    "J": {
+     "dF": 116,
+     "dF_end": 107,
+     "Fdiag": 353,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 178,
+     "Ncomp_top_out": 188
+    },
+    "Fx": 187,
+    "m": {
+     "chord": 13.05,
+     "chord_buck": 71.96,
+     "diag_t": 28.87,
+     "diag_c": 5.62,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 161.22,
+     "X_t": 96.87,
+     "rung": 45.93,
+     "joints": 4.28,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.62,
+    "kg_parts": {
+     "pvc": 0.23,
+     "cf": 0.52,
+     "nodes": 0.27,
+     "ends": 0.46,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 361,
+     "pvc_bot": 361,
+     "cf_diag": [
+      214,
+      218
+     ],
+     "cf_X": 204,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "pw_lightning_mcqueen_12v",
+   "name": "Power Wheels Disney Pixar Cars 3 Lightning McQueen 12V",
+   "Wc": 401,
+   "Wo": 351,
+   "sh": 127,
+   "d_avail": 177,
+   "bat": "front/hood",
+   "v8": {
+    "d_req": 105,
+    "rod": 8,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.01,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 30,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 277,
+    "J": {
+     "dF": 339,
+     "dF_end": 313,
+     "Fdiag": 1002,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 716,
+     "Ncomp_top_out": 189
+    },
+    "Fx": 747,
+    "m": {
+     "chord": 3.44,
+     "chord_buck": 27.24,
+     "diag_t": 18.07,
+     "diag_c": 6.6,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 160.48,
+     "X_t": 24.22,
+     "rung": 11.48,
+     "joints": 2.01,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 1.85,
+    "kg_parts": {
+     "pvc": 0.23,
+     "cf": 0.66,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.24
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 60
+    },
+    "cut": {
+     "pvc_top": 361,
+     "pvc_bot": 361,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 204,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 60,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.42,
+    "gov": "joints",
+    "margin_st": 3.36,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 17,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 368,
+    "J": {
+     "dF": 211,
+     "dF_end": 195,
+     "Fdiag": 623,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 405,
+     "Ncomp_top_out": 189
+    },
+    "Fx": 420,
+    "m": {
+     "chord": 6.07,
+     "chord_buck": 48.12,
+     "diag_t": 16.33,
+     "diag_c": 3.36,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 160.48,
+     "X_t": 43.05,
+     "rung": 20.41,
+     "joints": 2.42,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.61,
+    "kg_parts": {
+     "pvc": 0.23,
+     "cf": 0.52,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 361,
+     "pvc_bot": 361,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 204,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 40,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 4.27,
+    "gov": "joints",
+    "margin_st": 5.93,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 7,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 547,
+    "J": {
+     "dF": 119,
+     "dF_end": 110,
+     "Fdiag": 353,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 183,
+     "Ncomp_top_out": 189
+    },
+    "Fx": 187,
+    "m": {
+     "chord": 12.99,
+     "chord_buck": 71.64,
+     "diag_t": 28.85,
+     "diag_c": 5.93,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 160.48,
+     "X_t": 96.87,
+     "rung": 45.93,
+     "joints": 4.27,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.61,
+    "kg_parts": {
+     "pvc": 0.23,
+     "cf": 0.52,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 361,
+     "pvc_bot": 361,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 204,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "generic_porsche_718_spyder_12v",
+   "name": "12V Porsche 718 Spyder licensed ride-on (multiple Walmart sellers)",
+   "Wc": 422,
+   "Wo": 371,
+   "sh": 127,
+   "d_avail": 177,
+   "bat": "unknown",
+   "v8": {
+    "d_req": 110,
+    "rod": 8,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.0,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 30,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 268,
+    "J": {
+     "dF": 368,
+     "dF_end": 327,
+     "Fdiag": 1004,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 765,
+     "Ncomp_top_out": 202
+    },
+    "Fx": 755,
+    "m": {
+     "chord": 3.21,
+     "chord_buck": 23.83,
+     "diag_t": 18.02,
+     "diag_c": 6.55,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 127.76,
+     "X_t": 23.96,
+     "rung": 11.48,
+     "joints": 2.0,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 1.87,
+    "kg_parts": {
+     "pvc": 0.24,
+     "cf": 0.66,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.24
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 60
+    },
+    "cut": {
+     "pvc_top": 381,
+     "pvc_bot": 381,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 206,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 65,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.41,
+    "gov": "joints",
+    "margin_st": 3.33,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 17,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 356,
+    "J": {
+     "dF": 229,
+     "dF_end": 204,
+     "Fdiag": 625,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 433,
+     "Ncomp_top_out": 202
+    },
+    "Fx": 425,
+    "m": {
+     "chord": 5.68,
+     "chord_buck": 42.09,
+     "diag_t": 16.29,
+     "diag_c": 3.33,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 127.76,
+     "X_t": 42.6,
+     "rung": 20.41,
+     "joints": 2.41,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.62,
+    "kg_parts": {
+     "pvc": 0.24,
+     "cf": 0.52,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 381,
+     "pvc_bot": 381,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 206,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 40,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 4.26,
+    "gov": "joints",
+    "margin_st": 5.88,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 529,
+    "J": {
+     "dF": 130,
+     "dF_end": 115,
+     "Fdiag": 354,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 196,
+     "Ncomp_top_out": 202
+    },
+    "Fx": 189,
+    "m": {
+     "chord": 12.17,
+     "chord_buck": 67.07,
+     "diag_t": 28.78,
+     "diag_c": 5.88,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 127.76,
+     "X_t": 95.84,
+     "rung": 45.93,
+     "joints": 4.26,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.62,
+    "kg_parts": {
+     "pvc": 0.24,
+     "cf": 0.52,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 381,
+     "pvc_bot": 381,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 206,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "costway_lamborghini_veneno_4wd_12v",
+   "name": "12V Licensed Lamborghini 4WD Kids Ride-on Sports Car (Veneno style)",
+   "Wc": 457,
+   "Wo": 406,
+   "sh": 127,
+   "d_avail": 177,
+   "bat": "unknown",
+   "v8": {
+    "d_req": 125,
+    "rod": 8,
+    "fits": true,
+    "d_build": 175,
+    "margin": 1.99,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 31,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 254,
+    "J": {
+     "dF": 418,
+     "dF_end": 352,
+     "Fdiag": 1009,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 853,
+     "Ncomp_top_out": 225
+    },
+    "Fx": 771,
+    "m": {
+     "chord": 2.88,
+     "chord_buck": 19.13,
+     "diag_t": 17.93,
+     "diag_c": 6.45,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 89.02,
+     "X_t": 23.48,
+     "rung": 11.48,
+     "joints": 1.99,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 1.89,
+    "kg_parts": {
+     "pvc": 0.26,
+     "cf": 0.67,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.24
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 60
+    },
+    "cut": {
+     "pvc_top": 416,
+     "pvc_bot": 416,
+     "cf_diag": [
+      211,
+      213
+     ],
+     "cf_X": 209,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 70,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.4,
+    "gov": "joints",
+    "margin_st": 3.28,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 17,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 337,
+    "J": {
+     "dF": 260,
+     "dF_end": 219,
+     "Fdiag": 628,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 483,
+     "Ncomp_top_out": 225
+    },
+    "Fx": 433,
+    "m": {
+     "chord": 5.1,
+     "chord_buck": 33.8,
+     "diag_t": 16.21,
+     "diag_c": 3.28,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 89.02,
+     "X_t": 41.75,
+     "rung": 20.41,
+     "joints": 2.4,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.65,
+    "kg_parts": {
+     "pvc": 0.26,
+     "cf": 0.52,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 416,
+     "pvc_bot": 416,
+     "cf_diag": [
+      211,
+      213
+     ],
+     "cf_X": 209,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 40,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 4.24,
+    "gov": "joints",
+    "margin_st": 5.8,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 501,
+    "J": {
+     "dF": 147,
+     "dF_end": 124,
+     "Fdiag": 355,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 218,
+     "Ncomp_top_out": 225
+    },
+    "Fx": 193,
+    "m": {
+     "chord": 10.95,
+     "chord_buck": 60.34,
+     "diag_t": 28.64,
+     "diag_c": 5.8,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 89.02,
+     "X_t": 93.93,
+     "rung": 45.93,
+     "joints": 4.24,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.65,
+    "kg_parts": {
+     "pvc": 0.26,
+     "cf": 0.52,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 416,
+     "pvc_bot": 416,
+     "cf_diag": [
+      211,
+      213
+     ],
+     "cf_X": 209,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "costway_offroad_ty327424_12v",
+   "name": "Costway Ride On Car TY327424 (generic off-road jeep/UTV with rear roll bar)",
+   "Wc": 485,
+   "Wo": 434,
+   "sh": 114,
+   "d_avail": 164,
+   "bat": "under seat",
+   "v8": {
+    "d_req": 135,
+    "rod": 8,
+    "fits": true,
+    "d_build": 160,
+    "margin": 1.97,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 26,
+    "embed_X": 31,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 41,
+    "L_bot_brace": 233,
+    "J": {
+     "dF": 500,
+     "dF_end": 407,
+     "Fdiag": 1018,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 1008,
+     "Ncomp_top_out": 246
+    },
+    "Fx": 784,
+    "m": {
+     "chord": 2.44,
+     "chord_buck": 14.89,
+     "diag_t": 17.77,
+     "diag_c": 7.51,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 67.9,
+     "X_t": 23.09,
+     "rung": 11.48,
+     "joints": 1.97,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 1.87,
+    "kg_parts": {
+     "pvc": 0.28,
+     "cf": 0.65,
+     "nodes": 0.27,
+     "ends": 0.43,
+     "bolts": 0.24
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 60
+    },
+    "cut": {
+     "pvc_top": 444,
+     "pvc_bot": 444,
+     "cf_diag": [
+      197,
+      198
+     ],
+     "cf_X": 212,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 75,
+    "rod": 6,
+    "fits": true,
+    "d_build": 160,
+    "margin": 2.38,
+    "gov": "joints",
+    "margin_st": 3.81,
+    "gov_st": "shoe_fwd",
+    "lift": 26,
+    "embed_X": 18,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 1,
+    "embed": 34,
+    "L_bot_brace": 310,
+    "J": {
+     "dF": 311,
+     "dF_end": 253,
+     "Fdiag": 634,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 570,
+     "Ncomp_top_out": 246
+    },
+    "Fx": 441,
+    "m": {
+     "chord": 4.31,
+     "chord_buck": 26.31,
+     "diag_t": 16.07,
+     "diag_c": 3.82,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 67.9,
+     "X_t": 41.05,
+     "rung": 20.41,
+     "joints": 2.38,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.7,
+    "kg_parts": {
+     "pvc": 0.28,
+     "cf": 0.51,
+     "nodes": 0.27,
+     "ends": 0.43,
+     "bolts": 0.21
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 52
+    },
+    "cut": {
+     "pvc_top": 444,
+     "pvc_bot": 444,
+     "cf_diag": [
+      197,
+      198
+     ],
+     "cf_X": 212,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 40,
+    "rod": 6,
+    "fits": true,
+    "d_build": 160,
+    "margin": 4.2,
+    "gov": "joints",
+    "margin_st": 6.75,
+    "gov_st": "diag_c",
+    "lift": 26,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 461,
+    "J": {
+     "dF": 176,
+     "dF_end": 143,
+     "Fdiag": 359,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 258,
+     "Ncomp_top_out": 246
+    },
+    "Fx": 196,
+    "m": {
+     "chord": 9.53,
+     "chord_buck": 54.1,
+     "diag_t": 28.38,
+     "diag_c": 6.75,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 67.9,
+     "X_t": 92.35,
+     "rung": 45.93,
+     "joints": 4.2,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.63,
+    "kg_parts": {
+     "pvc": 0.28,
+     "cf": 0.51,
+     "nodes": 0.27,
+     "ends": 0.43,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 444,
+     "pvc_bot": 444,
+     "cf_diag": [
+      197,
+      198
+     ],
+     "cf_X": 212,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "pw_dune_racer_12v",
+   "name": "Power Wheels Dune Racer 12V (2-seat)",
+   "Wc": 495,
+   "Wo": 444,
+   "sh": 107,
+   "d_avail": 157,
+   "bat": "rear",
+   "v8": {
+    "d_req": 135,
+    "rod": 8,
+    "fits": true,
+    "d_build": 155,
+    "margin": 1.97,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 31,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 41,
+    "L_bot_brace": 227,
+    "J": {
+     "dF": 533,
+     "dF_end": 428,
+     "Fdiag": 1022,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 1068,
+     "Ncomp_top_out": 254
+    },
+    "Fx": 789,
+    "m": {
+     "chord": 2.3,
+     "chord_buck": 13.64,
+     "diag_t": 17.7,
+     "diag_c": 7.91,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 61.84,
+     "X_t": 22.94,
+     "rung": 11.48,
+     "joints": 1.97,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 1.86,
+    "kg_parts": {
+     "pvc": 0.29,
+     "cf": 0.64,
+     "nodes": 0.27,
+     "ends": 0.42,
+     "bolts": 0.24
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 60
+    },
+    "cut": {
+     "pvc_top": 454,
+     "pvc_bot": 454,
+     "cf_diag": [
+      193
+     ],
+     "cf_X": 213,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 80,
+    "rod": 6,
+    "fits": true,
+    "d_build": 155,
+    "margin": 2.37,
+    "gov": "joints",
+    "margin_st": 3.81,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 18,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 1,
+    "embed": 34,
+    "L_bot_brace": 301,
+    "J": {
+     "dF": 331,
+     "dF_end": 266,
+     "Fdiag": 636,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 605,
+     "Ncomp_top_out": 254
+    },
+    "Fx": 444,
+    "m": {
+     "chord": 4.07,
+     "chord_buck": 24.1,
+     "diag_t": 16.0,
+     "diag_c": 4.02,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 61.84,
+     "X_t": 40.78,
+     "rung": 20.41,
+     "joints": 2.37,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.69,
+    "kg_parts": {
+     "pvc": 0.29,
+     "cf": 0.51,
+     "nodes": 0.27,
+     "ends": 0.42,
+     "bolts": 0.21
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 52
+    },
+    "cut": {
+     "pvc_top": 454,
+     "pvc_bot": 454,
+     "cf_diag": [
+      193
+     ],
+     "cf_X": 213,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 40,
+    "rod": 6,
+    "fits": true,
+    "d_build": 155,
+    "margin": 4.19,
+    "gov": "joints",
+    "margin_st": 6.79,
+    "gov_st": "shoe_bend",
+    "lift": 28,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 448,
+    "J": {
+     "dF": 188,
+     "dF_end": 151,
+     "Fdiag": 360,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 274,
+     "Ncomp_top_out": 254
+    },
+    "Fx": 197,
+    "m": {
+     "chord": 8.99,
+     "chord_buck": 51.03,
+     "diag_t": 28.26,
+     "diag_c": 7.1,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 61.84,
+     "X_t": 91.76,
+     "rung": 45.93,
+     "joints": 4.19,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.62,
+    "kg_parts": {
+     "pvc": 0.29,
+     "cf": 0.51,
+     "nodes": 0.27,
+     "ends": 0.42,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 454,
+     "pvc_bot": 454,
+     "cf_diag": [
+      193
+     ],
+     "cf_X": 213,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "bcp_chevrolet_silverado_12v",
+   "name": "12V Licensed Chevrolet Silverado Ride-On Truck",
+   "Wc": 505,
+   "Wo": 455,
+   "sh": 127,
+   "d_avail": 177,
+   "bat": "unknown",
+   "v8": {
+    "d_req": 140,
+    "rod": 8,
+    "fits": true,
+    "d_build": 175,
+    "margin": 1.98,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 32,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 238,
+    "J": {
+     "dF": 486,
+     "dF_end": 386,
+     "Fdiag": 1017,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 971,
+     "Ncomp_top_out": 255
+    },
+    "Fx": 794,
+    "m": {
+     "chord": 2.53,
+     "chord_buck": 14.58,
+     "diag_t": 17.8,
+     "diag_c": 6.31,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 57.94,
+     "X_t": 22.79,
+     "rung": 11.48,
+     "joints": 1.98,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 1.93,
+    "kg_parts": {
+     "pvc": 0.29,
+     "cf": 0.67,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.24
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 60
+    },
+    "cut": {
+     "pvc_top": 465,
+     "pvc_bot": 465,
+     "cf_diag": [
+      212,
+      213
+     ],
+     "cf_X": 215,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 80,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.38,
+    "gov": "joints",
+    "margin_st": 3.21,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 18,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 1,
+    "embed": 34,
+    "L_bot_brace": 316,
+    "J": {
+     "dF": 302,
+     "dF_end": 240,
+     "Fdiag": 632,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 550,
+     "Ncomp_top_out": 255
+    },
+    "Fx": 447,
+    "m": {
+     "chord": 4.47,
+     "chord_buck": 25.75,
+     "diag_t": 16.09,
+     "diag_c": 3.21,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 57.94,
+     "X_t": 40.52,
+     "rung": 20.41,
+     "joints": 2.38,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.76,
+    "kg_parts": {
+     "pvc": 0.29,
+     "cf": 0.53,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.21
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 52
+    },
+    "cut": {
+     "pvc_top": 465,
+     "pvc_bot": 465,
+     "cf_diag": [
+      212,
+      213
+     ],
+     "cf_X": 215,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 40,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 4.21,
+    "gov": "joints",
+    "margin_st": 5.67,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 470,
+    "J": {
+     "dF": 171,
+     "dF_end": 136,
+     "Fdiag": 358,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 249,
+     "Ncomp_top_out": 255
+    },
+    "Fx": 198,
+    "m": {
+     "chord": 9.63,
+     "chord_buck": 53.11,
+     "diag_t": 28.42,
+     "diag_c": 5.67,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 57.94,
+     "X_t": 91.17,
+     "rung": 45.93,
+     "joints": 4.21,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.68,
+    "kg_parts": {
+     "pvc": 0.29,
+     "cf": 0.53,
+     "nodes": 0.27,
+     "ends": 0.45,
+     "bolts": 0.14
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 20,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 18,
+     "end_frames": 4,
+     "bolts": 34
+    },
+    "cut": {
+     "pvc_top": 465,
+     "pvc_bot": 465,
+     "cf_diag": [
+      212,
+      213
+     ],
+     "cf_X": 215,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "pp_jd_gator_xuv_12v",
+   "name": "John Deere Gator XUV (12V)",
+   "Wc": 561,
+   "Wo": 511,
+   "sh": 114,
+   "d_avail": 164,
+   "bat": "front/hood",
+   "v8": {
+    "d_req": 160,
+    "rod": 8,
+    "fits": true,
+    "d_build": 160,
+    "margin": 1.99,
+    "gov": "joints",
+    "margin_st": 2.03,
+    "gov_st": "chord",
+    "lift": 26,
+    "embed_X": 33,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 213,
+    "J": {
+     "dF": 412,
+     "dF_end": 363,
+     "Fdiag": 1008,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 1212,
+     "Ncomp_top_out": 308
+    },
+    "Fx": 824,
+    "m": {
+     "chord": 2.03,
+     "chord_buck": 14.75,
+     "diag_t": 17.95,
+     "diag_c": 7.73,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 35.54,
+     "X_t": 21.95,
+     "rung": 11.48,
+     "joints": 1.99,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 2.28,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.83,
+     "nodes": 0.39,
+     "ends": 0.43,
+     "bolts": 0.3
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 5,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 76
+    },
+    "cut": {
+     "pvc_top": 521,
+     "pvc_bot": 521,
+     "cf_diag": [
+      195,
+      198
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 90,
+    "rod": 6,
+    "fits": true,
+    "d_build": 160,
+    "margin": 2.4,
+    "gov": "joints",
+    "margin_st": 3.58,
+    "gov_st": "chord",
+    "lift": 26,
+    "embed_X": 18,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 283,
+    "J": {
+     "dF": 256,
+     "dF_end": 226,
+     "Fdiag": 627,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 686,
+     "Ncomp_top_out": 308
+    },
+    "Fx": 464,
+    "m": {
+     "chord": 3.58,
+     "chord_buck": 26.05,
+     "diag_t": 16.22,
+     "diag_c": 3.93,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 35.54,
+     "X_t": 39.02,
+     "rung": 20.41,
+     "joints": 2.4,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.9,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.59,
+     "nodes": 0.39,
+     "ends": 0.43,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 521,
+     "pvc_bot": 521,
+     "cf_diag": [
+      195,
+      198
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 45,
+    "rod": 6,
+    "fits": true,
+    "d_build": 160,
+    "margin": 4.25,
+    "gov": "joints",
+    "margin_st": 6.79,
+    "gov_st": "shoe_bend",
+    "lift": 26,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 420,
+    "J": {
+     "dF": 145,
+     "dF_end": 128,
+     "Fdiag": 355,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 311,
+     "Ncomp_top_out": 308
+    },
+    "Fx": 206,
+    "m": {
+     "chord": 7.12,
+     "chord_buck": 43.99,
+     "diag_t": 28.66,
+     "diag_c": 6.95,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 35.54,
+     "X_t": 87.81,
+     "rung": 45.93,
+     "joints": 4.25,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.9,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.59,
+     "nodes": 0.39,
+     "ends": 0.43,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 521,
+     "pvc_bot": 521,
+     "cf_diag": [
+      195,
+      198
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "pw_jeep_wrangler_12v",
+   "name": "Power Wheels Jeep Wrangler 12V (2-seat)",
+   "Wc": 564,
+   "Wo": 513,
+   "sh": 127,
+   "d_avail": 177,
+   "bat": "front/hood",
+   "v8": {
+    "d_req": 160,
+    "rod": 8,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.0,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 33,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 222,
+    "J": {
+     "dF": 379,
+     "dF_end": 333,
+     "Fdiag": 1005,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 1115,
+     "Ncomp_top_out": 305
+    },
+    "Fx": 826,
+    "m": {
+     "chord": 2.21,
+     "chord_buck": 15.95,
+     "diag_t": 18.0,
+     "diag_c": 6.53,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 35.52,
+     "X_t": 21.91,
+     "rung": 11.48,
+     "joints": 2.0,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 2.34,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.86,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.3
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 5,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 76
+    },
+    "cut": {
+     "pvc_top": 523,
+     "pvc_bot": 523,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 90,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.41,
+    "gov": "joints",
+    "margin_st": 3.32,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 18,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 295,
+    "J": {
+     "dF": 236,
+     "dF_end": 207,
+     "Fdiag": 625,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 631,
+     "Ncomp_top_out": 305
+    },
+    "Fx": 465,
+    "m": {
+     "chord": 3.9,
+     "chord_buck": 28.18,
+     "diag_t": 16.28,
+     "diag_c": 3.32,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 35.52,
+     "X_t": 38.96,
+     "rung": 20.41,
+     "joints": 2.41,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.95,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.61,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 523,
+     "pvc_bot": 523,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 50,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 4.26,
+    "gov": "joints",
+    "margin_st": 5.86,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 439,
+    "J": {
+     "dF": 133,
+     "dF_end": 117,
+     "Fdiag": 354,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 286,
+     "Ncomp_top_out": 305
+    },
+    "Fx": 206,
+    "m": {
+     "chord": 7.75,
+     "chord_buck": 44.53,
+     "diag_t": 28.75,
+     "diag_c": 5.86,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 35.52,
+     "X_t": 87.65,
+     "rung": 45.93,
+     "joints": 4.26,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.95,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.61,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 523,
+     "pvc_bot": 523,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "pw_barbie_jeep_wrangler_12v",
+   "name": "Power Wheels Barbie Jeep Wrangler 12V (2-seat)",
+   "Wc": 564,
+   "Wo": 513,
+   "sh": 127,
+   "d_avail": 177,
+   "bat": "front/hood",
+   "v8": {
+    "d_req": 160,
+    "rod": 8,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.0,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 33,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 222,
+    "J": {
+     "dF": 379,
+     "dF_end": 333,
+     "Fdiag": 1005,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 1115,
+     "Ncomp_top_out": 305
+    },
+    "Fx": 826,
+    "m": {
+     "chord": 2.21,
+     "chord_buck": 15.95,
+     "diag_t": 18.0,
+     "diag_c": 6.53,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 35.52,
+     "X_t": 21.91,
+     "rung": 11.48,
+     "joints": 2.0,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 2.34,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.86,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.3
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 5,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 76
+    },
+    "cut": {
+     "pvc_top": 523,
+     "pvc_bot": 523,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 90,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.41,
+    "gov": "joints",
+    "margin_st": 3.32,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 18,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 295,
+    "J": {
+     "dF": 236,
+     "dF_end": 207,
+     "Fdiag": 625,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 631,
+     "Ncomp_top_out": 305
+    },
+    "Fx": 465,
+    "m": {
+     "chord": 3.9,
+     "chord_buck": 28.18,
+     "diag_t": 16.28,
+     "diag_c": 3.32,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 35.52,
+     "X_t": 38.96,
+     "rung": 20.41,
+     "joints": 2.41,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.95,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.61,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 523,
+     "pvc_bot": 523,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 50,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 4.26,
+    "gov": "joints",
+    "margin_st": 5.86,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 439,
+    "J": {
+     "dF": 133,
+     "dF_end": 117,
+     "Fdiag": 354,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 286,
+     "Ncomp_top_out": 305
+    },
+    "Fx": 206,
+    "m": {
+     "chord": 7.75,
+     "chord_buck": 44.53,
+     "diag_t": 28.75,
+     "diag_c": 5.86,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 35.52,
+     "X_t": 87.65,
+     "rung": 45.93,
+     "joints": 4.26,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.95,
+    "kg_parts": {
+     "pvc": 0.33,
+     "cf": 0.61,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 523,
+     "pvc_bot": 523,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 222,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "bcp_jumbo_jeep_truck_12v",
+   "name": "Jumbo 12V Kids Electric Ride On Car (generic jeep/off-road truck with roll bars)",
+   "Wc": 572,
+   "Wo": 521,
+   "sh": 127,
+   "d_avail": 177,
+   "bat": "unknown",
+   "v8": {
+    "d_req": 165,
+    "rod": 8,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.0,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 33,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 220,
+    "J": {
+     "dF": 386,
+     "dF_end": 336,
+     "Fdiag": 1006,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 1133,
+     "Ncomp_top_out": 310
+    },
+    "Fx": 830,
+    "m": {
+     "chord": 2.17,
+     "chord_buck": 15.44,
+     "diag_t": 17.99,
+     "diag_c": 6.52,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 33.65,
+     "X_t": 21.8,
+     "rung": 11.48,
+     "joints": 2.0,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 2.35,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.86,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.3
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 5,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 76
+    },
+    "cut": {
+     "pvc_top": 531,
+     "pvc_bot": 531,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 223,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 95,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.41,
+    "gov": "joints",
+    "margin_st": 3.31,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 19,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 293,
+    "J": {
+     "dF": 240,
+     "dF_end": 209,
+     "Fdiag": 626,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 642,
+     "Ncomp_top_out": 310
+    },
+    "Fx": 467,
+    "m": {
+     "chord": 3.83,
+     "chord_buck": 27.27,
+     "diag_t": 16.27,
+     "diag_c": 3.31,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 33.65,
+     "X_t": 38.75,
+     "rung": 20.41,
+     "joints": 2.41,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.96,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.61,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 531,
+     "pvc_bot": 531,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 223,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 50,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 4.26,
+    "gov": "joints",
+    "margin_st": 5.85,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 435,
+    "J": {
+     "dF": 136,
+     "dF_end": 118,
+     "Fdiag": 354,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 290,
+     "Ncomp_top_out": 310
+    },
+    "Fx": 208,
+    "m": {
+     "chord": 7.63,
+     "chord_buck": 43.8,
+     "diag_t": 28.73,
+     "diag_c": 5.85,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 33.65,
+     "X_t": 87.18,
+     "rung": 45.93,
+     "joints": 4.26,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.96,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.61,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 531,
+     "pvc_bot": 531,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 223,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "bcp_land_rover_discovery_2seat_12v",
+   "name": "12V 2-Seater Licensed Land Rover (Discovery) Ride-On",
+   "Wc": 572,
+   "Wo": 521,
+   "sh": 127,
+   "d_avail": 177,
+   "bat": "unknown",
+   "v8": {
+    "d_req": 165,
+    "rod": 8,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.0,
+    "gov": "joints",
+    "margin_st": 2.14,
+    "gov_st": "shoe_fwd",
+    "lift": 28,
+    "embed_X": 33,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 220,
+    "J": {
+     "dF": 386,
+     "dF_end": 336,
+     "Fdiag": 1006,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 1133,
+     "Ncomp_top_out": 310
+    },
+    "Fx": 830,
+    "m": {
+     "chord": 2.17,
+     "chord_buck": 15.44,
+     "diag_t": 17.99,
+     "diag_c": 6.52,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 33.65,
+     "X_t": 21.8,
+     "rung": 11.48,
+     "joints": 2.0,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 2.35,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.86,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.3
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 5,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 76
+    },
+    "cut": {
+     "pvc_top": 531,
+     "pvc_bot": 531,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 223,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 95,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 2.41,
+    "gov": "joints",
+    "margin_st": 3.31,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 19,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 293,
+    "J": {
+     "dF": 240,
+     "dF_end": 209,
+     "Fdiag": 626,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 642,
+     "Ncomp_top_out": 310
+    },
+    "Fx": 467,
+    "m": {
+     "chord": 3.83,
+     "chord_buck": 27.27,
+     "diag_t": 16.27,
+     "diag_c": 3.31,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 33.65,
+     "X_t": 38.75,
+     "rung": 20.41,
+     "joints": 2.41,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 1.96,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.61,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 531,
+     "pvc_bot": 531,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 223,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 50,
+    "rod": 6,
+    "fits": true,
+    "d_build": 175,
+    "margin": 4.26,
+    "gov": "joints",
+    "margin_st": 5.85,
+    "gov_st": "diag_c",
+    "lift": 28,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 435,
+    "J": {
+     "dF": 136,
+     "dF_end": 118,
+     "Fdiag": 354,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 290,
+     "Ncomp_top_out": 310
+    },
+    "Fx": 208,
+    "m": {
+     "chord": 7.63,
+     "chord_buck": 43.8,
+     "diag_t": 28.73,
+     "diag_c": 5.85,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 33.65,
+     "X_t": 87.18,
+     "rung": 45.93,
+     "joints": 4.26,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.96,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.61,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 531,
+     "pvc_bot": 531,
+     "cf_diag": [
+      210,
+      213
+     ],
+     "cf_X": 223,
+     "cf_rung": 193
+    }
+   }
+  },
+  {
+   "id": "pp_polaris_rzr900_12v",
+   "name": "Polaris Ranger RZR 900 (12V)",
+   "Wc": 584,
+   "Wo": 533,
+   "sh": 114,
+   "d_avail": 164,
+   "bat": "front/hood",
+   "v8": {
+    "d_req": 170,
+    "rod": 8,
+    "fits": false,
+    "d_build": 170,
+    "margin": 1.99,
+    "gov": "joints",
+    "margin_st": 2.05,
+    "gov_st": "chord",
+    "lift": 36,
+    "embed_X": 33,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 2,
+    "embed": 40,
+    "L_bot_brace": 214,
+    "J": {
+     "dF": 410,
+     "dF_end": 352,
+     "Fdiag": 1008,
+     "R_dn": 987,
+     "R_up": 860,
+     "Ncomp_bot": 1199,
+     "Ncomp_top_out": 320
+    },
+    "Fx": 838,
+    "m": {
+     "chord": 2.05,
+     "chord_buck": 14.21,
+     "diag_t": 17.95,
+     "diag_c": 6.86,
+     "shoe_bend": 2.39,
+     "ledge": 5.77,
+     "top_oop": 30.66,
+     "X_t": 21.6,
+     "rung": 11.48,
+     "joints": 1.99,
+     "shoe_up": 2.62,
+     "shoe_fwd": 2.14
+    },
+    "screws_up": 8,
+    "screws_fwd": 6,
+    "kg": 2.34,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.86,
+     "nodes": 0.39,
+     "ends": 0.45,
+     "bolts": 0.3
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 5,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 76
+    },
+    "cut": {
+     "pvc_top": 543,
+     "pvc_bot": 543,
+     "cf_diag": [
+      206,
+      208
+     ],
+     "cf_X": 225,
+     "cf_rung": 193
+    }
+   },
+   "v6": {
+    "d_req": 95,
+    "rod": 6,
+    "fits": true,
+    "d_build": 160,
+    "margin": 2.4,
+    "gov": "joints",
+    "margin_st": 3.41,
+    "gov_st": "chord",
+    "lift": 26,
+    "embed_X": 19,
+    "nx": 2,
+    "n_bolt": 2,
+    "n_bolt_end": 1,
+    "embed": 33,
+    "L_bot_brace": 276,
+    "J": {
+     "dF": 271,
+     "dF_end": 233,
+     "Fdiag": 629,
+     "R_dn": 614,
+     "R_up": 487,
+     "Ncomp_bot": 721,
+     "Ncomp_top_out": 324
+    },
+    "Fx": 471,
+    "m": {
+     "chord": 3.41,
+     "chord_buck": 23.63,
+     "diag_t": 16.19,
+     "diag_c": 3.91,
+     "shoe_bend": 3.85,
+     "ledge": 9.28,
+     "top_oop": 30.29,
+     "X_t": 38.4,
+     "rung": 20.41,
+     "joints": 2.4,
+     "shoe_up": 4.62,
+     "shoe_fwd": 3.81
+    },
+    "screws_up": 5,
+    "screws_fwd": 4,
+    "kg": 2.03,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.59,
+     "nodes": 0.39,
+     "ends": 0.43,
+     "bolts": 0.27
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 68
+    },
+    "cut": {
+     "pvc_top": 543,
+     "pvc_bot": 543,
+     "cf_diag": [
+      196,
+      198
+     ],
+     "cf_X": 225,
+     "cf_rung": 193
+    }
+   },
+   "v4": {
+    "d_req": 50,
+    "rod": 6,
+    "fits": true,
+    "d_build": 160,
+    "margin": 4.23,
+    "gov": "joints",
+    "margin_st": 6.79,
+    "gov_st": "shoe_bend",
+    "lift": 26,
+    "embed_X": 8,
+    "nx": 2,
+    "n_bolt": 1,
+    "n_bolt_end": 1,
+    "embed": 19,
+    "L_bot_brace": 410,
+    "J": {
+     "dF": 153,
+     "dF_end": 132,
+     "Fdiag": 356,
+     "R_dn": 348,
+     "R_up": 220,
+     "Ncomp_bot": 326,
+     "Ncomp_top_out": 324
+    },
+    "Fx": 209,
+    "m": {
+     "chord": 6.8,
+     "chord_buck": 41.9,
+     "diag_t": 28.59,
+     "diag_c": 6.9,
+     "shoe_bend": 6.79,
+     "ledge": 16.39,
+     "top_oop": 30.29,
+     "X_t": 86.4,
+     "rung": 45.93,
+     "joints": 4.23,
+     "shoe_up": 10.22,
+     "shoe_fwd": 8.57
+    },
+    "screws_up": 3,
+    "screws_fwd": 2,
+    "kg": 1.92,
+    "kg_parts": {
+     "pvc": 0.34,
+     "cf": 0.59,
+     "nodes": 0.39,
+     "ends": 0.43,
+     "bolts": 0.17
+    },
+    "parts": {
+     "pvc": 4,
+     "cf_diag": 28,
+     "cf_X": 12,
+     "cf_rung": 4,
+     "cf_bot_ties": 3,
+     "nodes": 26,
+     "end_frames": 4,
+     "bolts": 42
+    },
+    "cut": {
+     "pvc_top": 543,
+     "pvc_bot": 543,
+     "cf_diag": [
+      196,
+      198
+     ],
+     "cf_X": 225,
+     "cf_rung": 193
+    }
+   }
+  }
+ ],
+ "alt_boltrows": {
+  "8.0": null,
+  "6.0": null,
+  "4.0": 100
+ },
+ "lateral": {
+  "with_X": 1.5,
+  "no_X": 113
+ }
+}

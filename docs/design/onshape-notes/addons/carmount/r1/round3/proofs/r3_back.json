@@ -1,0 +1,1254 @@
+{
+"rows": [
+{
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+114,
+108,
+101,
+94
+],
+"spread": 21,
+"b296_above_top": [
+77,
+75,
+70,
+64
+],
+"sole_tie_N_per_strap": [
+424,
+389,
+345,
+295
+]
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+114,
+102,
+83,
+62
+],
+"spread": 53,
+"b296_above_top": [
+77,
+68,
+51,
+25
+],
+"sole_tie_N_per_strap": [
+424,
+384,
+333,
+289
+]
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+175,
+168,
+162,
+156
+],
+"spread": 18,
+"b296_above_top": [
+173,
+168,
+158,
+143
+],
+"sole_tie_N_per_strap": [
+495,
+467,
+428,
+377
+]
+},
+{
+"car": "pw_dune_racer_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+175,
+165,
+150,
+130
+],
+"spread": 44,
+"b296_above_top": [
+173,
+164,
+147,
+121
+],
+"sole_tie_N_per_strap": [
+495,
+466,
+422,
+365
+]
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+196,
+189,
+180,
+171
+],
+"spread": 25,
+"b296_above_top": [
+164,
+159,
+149,
+135
+],
+"sole_tie_N_per_strap": [
+478,
+441,
+395,
+340
+]
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+196,
+185,
+168,
+145
+],
+"spread": 52,
+"b296_above_top": [
+164,
+155,
+137,
+111
+],
+"sole_tie_N_per_strap": [
+478,
+440,
+389,
+327
+]
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+190,
+184,
+178,
+172
+],
+"spread": 18,
+"b296_above_top": [
+189,
+184,
+172,
+156
+],
+"sole_tie_N_per_strap": [
+502,
+474,
+434,
+383
+]
+},
+{
+"car": "pw_jeep_wrangler_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+190,
+181,
+167,
+149
+],
+"spread": 41,
+"b296_above_top": [
+189,
+180,
+163,
+137
+],
+"sole_tie_N_per_strap": [
+502,
+473,
+431,
+374
+]
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+112,
+106,
+99,
+91
+],
+"spread": 20,
+"b296_above_top": [
+75,
+72,
+68,
+61
+],
+"sole_tie_N_per_strap": [
+422,
+387,
+344,
+294
+]
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+112,
+100,
+81,
+60
+],
+"spread": 52,
+"b296_above_top": [
+75,
+66,
+48,
+22
+],
+"sole_tie_N_per_strap": [
+422,
+382,
+331,
+291
+]
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+121,
+115,
+108,
+102
+],
+"spread": 19,
+"b296_above_top": [
+118,
+115,
+108,
+97
+],
+"sole_tie_N_per_strap": [
+460,
+433,
+395,
+348
+]
+},
+{
+"car": "costway_mercedes_amg_cla45_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+121,
+109,
+92,
+66
+],
+"spread": 55,
+"b296_above_top": [
+118,
+109,
+91,
+66
+],
+"sole_tie_N_per_strap": [
+460,
+429,
+381,
+315
+]
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+112,
+106,
+99,
+91
+],
+"spread": 20,
+"b296_above_top": [
+75,
+72,
+68,
+61
+],
+"sole_tie_N_per_strap": [
+422,
+387,
+344,
+294
+]
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+112,
+100,
+81,
+60
+],
+"spread": 52,
+"b296_above_top": [
+75,
+66,
+48,
+22
+],
+"sole_tie_N_per_strap": [
+422,
+382,
+331,
+291
+]
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+121,
+115,
+108,
+102
+],
+"spread": 19,
+"b296_above_top": [
+118,
+115,
+108,
+97
+],
+"sole_tie_N_per_strap": [
+460,
+433,
+395,
+348
+]
+},
+{
+"car": "pw_lightning_mcqueen_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+121,
+109,
+92,
+66
+],
+"spread": 55,
+"b296_above_top": [
+118,
+109,
+91,
+66
+],
+"sole_tie_N_per_strap": [
+460,
+429,
+381,
+315
+]
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+196,
+189,
+180,
+171
+],
+"spread": 25,
+"b296_above_top": [
+164,
+159,
+149,
+135
+],
+"sole_tie_N_per_strap": [
+478,
+441,
+395,
+340
+]
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+196,
+185,
+168,
+145
+],
+"spread": 52,
+"b296_above_top": [
+164,
+155,
+137,
+111
+],
+"sole_tie_N_per_strap": [
+478,
+440,
+389,
+327
+]
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+190,
+184,
+178,
+172
+],
+"spread": 18,
+"b296_above_top": [
+189,
+184,
+172,
+156
+],
+"sole_tie_N_per_strap": [
+502,
+474,
+434,
+383
+]
+},
+{
+"car": "pw_barbie_jeep_wrangler_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+190,
+181,
+167,
+149
+],
+"spread": 41,
+"b296_above_top": [
+189,
+180,
+163,
+137
+],
+"sole_tie_N_per_strap": [
+502,
+473,
+431,
+374
+]
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+124,
+117,
+110,
+102
+],
+"spread": 22,
+"b296_above_top": [
+87,
+85,
+80,
+72
+],
+"sole_tie_N_per_strap": [
+432,
+396,
+352,
+301
+]
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+124,
+111,
+92,
+68
+],
+"spread": 55,
+"b296_above_top": [
+87,
+78,
+61,
+35
+],
+"sole_tie_N_per_strap": [
+432,
+391,
+339,
+284
+]
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+208,
+202,
+195,
+190
+],
+"spread": 18,
+"b296_above_top": [
+207,
+201,
+188,
+170
+],
+"sole_tie_N_per_strap": [
+510,
+482,
+441,
+389
+]
+},
+{
+"car": "pp_jd_gator_xuv_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+208,
+199,
+187,
+171
+],
+"spread": 37,
+"b296_above_top": [
+207,
+198,
+180,
+154
+],
+"sole_tie_N_per_strap": [
+510,
+481,
+438,
+383
+]
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+124,
+117,
+110,
+102
+],
+"spread": 22,
+"b296_above_top": [
+87,
+85,
+80,
+72
+],
+"sole_tie_N_per_strap": [
+432,
+396,
+352,
+301
+]
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+124,
+111,
+92,
+68
+],
+"spread": 55,
+"b296_above_top": [
+87,
+78,
+61,
+35
+],
+"sole_tie_N_per_strap": [
+432,
+391,
+339,
+284
+]
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+208,
+202,
+195,
+190
+],
+"spread": 18,
+"b296_above_top": [
+207,
+201,
+188,
+170
+],
+"sole_tie_N_per_strap": [
+510,
+482,
+441,
+389
+]
+},
+{
+"car": "pp_polaris_rzr900_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+208,
+199,
+187,
+171
+],
+"spread": 37,
+"b296_above_top": [
+207,
+198,
+180,
+154
+],
+"sole_tie_N_per_strap": [
+510,
+481,
+438,
+383
+]
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+64,
+62,
+115,
+107
+],
+"spread": 53,
+"b296_above_top": [
+16,
+16,
+15,
+13
+],
+"sole_tie_N_per_strap": [
+379,
+359,
+324,
+275
+]
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+64,
+114,
+91,
+63
+],
+"spread": 51,
+"b296_above_top": [
+16,
+7,
+-10,
+-36
+],
+"sole_tie_N_per_strap": [
+379,
+360,
+302,
+246
+]
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+170,
+164,
+158,
+152
+],
+"spread": 18,
+"b296_above_top": [
+169,
+164,
+154,
+139
+],
+"sole_tie_N_per_strap": [
+493,
+465,
+426,
+375
+]
+},
+{
+"car": "bcp_jumbo_jeep_truck_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+170,
+160,
+146,
+125
+],
+"spread": 45,
+"b296_above_top": [
+169,
+160,
+142,
+116
+],
+"sole_tie_N_per_strap": [
+493,
+463,
+420,
+362
+]
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+64,
+62,
+115,
+107
+],
+"spread": 53,
+"b296_above_top": [
+16,
+16,
+15,
+13
+],
+"sole_tie_N_per_strap": [
+379,
+359,
+324,
+275
+]
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+64,
+114,
+91,
+63
+],
+"spread": 51,
+"b296_above_top": [
+16,
+7,
+-10,
+-36
+],
+"sole_tie_N_per_strap": [
+379,
+360,
+302,
+246
+]
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+121,
+115,
+108,
+102
+],
+"spread": 19,
+"b296_above_top": [
+118,
+115,
+108,
+97
+],
+"sole_tie_N_per_strap": [
+460,
+433,
+395,
+348
+]
+},
+{
+"car": "bcp_land_rover_discovery_2seat_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+121,
+109,
+92,
+66
+],
+"spread": 55,
+"b296_above_top": [
+118,
+109,
+91,
+66
+],
+"sole_tie_N_per_strap": [
+460,
+429,
+381,
+315
+]
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+124,
+117,
+110,
+102
+],
+"spread": 22,
+"b296_above_top": [
+87,
+85,
+80,
+72
+],
+"sole_tie_N_per_strap": [
+432,
+396,
+352,
+301
+]
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+124,
+111,
+92,
+68
+],
+"spread": 55,
+"b296_above_top": [
+87,
+78,
+61,
+35
+],
+"sole_tie_N_per_strap": [
+432,
+391,
+339,
+284
+]
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+145,
+139,
+133,
+127
+],
+"spread": 19,
+"b296_above_top": [
+144,
+139,
+131,
+118
+],
+"sole_tie_N_per_strap": [
+478,
+451,
+412,
+363
+]
+},
+{
+"car": "bcp_chevrolet_silverado_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+145,
+135,
+118,
+95
+],
+"spread": 50,
+"b296_above_top": [
+144,
+135,
+117,
+91
+],
+"sole_tie_N_per_strap": [
+478,
+448,
+403,
+343
+]
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+135,
+129,
+121,
+113
+],
+"spread": 22,
+"b296_above_top": [
+100,
+97,
+91,
+82
+],
+"sole_tie_N_per_strap": [
+442,
+405,
+360,
+308
+]
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+135,
+123,
+104,
+79
+],
+"spread": 57,
+"b296_above_top": [
+100,
+91,
+73,
+47
+],
+"sole_tie_N_per_strap": [
+442,
+401,
+348,
+287
+]
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+121,
+115,
+108,
+102
+],
+"spread": 19,
+"b296_above_top": [
+118,
+115,
+108,
+97
+],
+"sole_tie_N_per_strap": [
+460,
+433,
+395,
+348
+]
+},
+{
+"car": "costway_lamborghini_veneno_4wd_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+121,
+109,
+92,
+66
+],
+"spread": 55,
+"b296_above_top": [
+118,
+109,
+91,
+66
+],
+"sole_tie_N_per_strap": [
+460,
+429,
+381,
+315
+]
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+120,
+113,
+106,
+98
+],
+"spread": 21,
+"b296_above_top": [
+6,
+6,
+6,
+5
+],
+"sole_tie_N_per_strap": [
+394,
+358,
+316,
+269
+]
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+120,
+105,
+83,
+58
+],
+"spread": 62,
+"b296_above_top": [
+6,
+-3,
+-21,
+-46
+],
+"sole_tie_N_per_strap": [
+394,
+351,
+294,
+252
+]
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+121,
+115,
+108,
+102
+],
+"spread": 19,
+"b296_above_top": [
+118,
+115,
+108,
+97
+],
+"sole_tie_N_per_strap": [
+460,
+433,
+395,
+348
+]
+},
+{
+"car": "generic_porsche_718_spyder_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+121,
+109,
+92,
+66
+],
+"spread": 55,
+"b296_above_top": [
+118,
+109,
+91,
+66
+],
+"sole_tie_N_per_strap": [
+460,
+429,
+381,
+315
+]
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "A",
+"fam": "R2A",
+"L": [
+124,
+117,
+110,
+102
+],
+"spread": 22,
+"b296_above_top": [
+87,
+85,
+80,
+72
+],
+"sole_tie_N_per_strap": [
+432,
+396,
+352,
+301
+]
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "A",
+"fam": "R2B",
+"L": [
+124,
+111,
+92,
+68
+],
+"spread": 55,
+"b296_above_top": [
+87,
+78,
+61,
+35
+],
+"sole_tie_N_per_strap": [
+432,
+391,
+339,
+284
+]
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "B",
+"fam": "R2A",
+"L": [
+208,
+202,
+195,
+190
+],
+"spread": 18,
+"b296_above_top": [
+207,
+201,
+188,
+170
+],
+"sole_tie_N_per_strap": [
+510,
+482,
+441,
+389
+]
+},
+{
+"car": "costway_offroad_ty327424_12v",
+"mode": "B",
+"fam": "R2B",
+"L": [
+208,
+199,
+187,
+171
+],
+"spread": 37,
+"b296_above_top": [
+207,
+198,
+180,
+154
+],
+"sole_tie_N_per_strap": [
+510,
+481,
+438,
+383
+]
+}
+],
+"C6_rimcontact_spread": 0.0,
+"C7_lowfoot_spread": 26.4
+}

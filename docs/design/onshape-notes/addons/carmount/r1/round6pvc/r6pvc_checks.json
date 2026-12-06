@@ -1,0 +1,713 @@
+{
+ "speeds": {
+  "12 V high gear 8 km/h": {
+   "v": 8.0,
+   "k": 1.0,
+   "g": 5.47
+  },
+  "typical 12 V 6 km/h": {
+   "v": 6.0,
+   "k": 0.562,
+   "g": 3.08
+  },
+  "typical 12 V 5 km/h": {
+   "v": 5.0,
+   "k": 0.391,
+   "g": 2.14
+  },
+  "low gear 4 km/h": {
+   "v": 4.0,
+   "k": 0.25,
+   "g": 1.37
+  }
+ },
+ "controls": {
+  "C1": 7500,
+  "C2": [
+   28417,
+   205000
+  ],
+  "C3": "True",
+  "C4_r4c_pvc40_layout2": 0.586,
+  "C5_my_free_span": 0.586
+ },
+ "rows": [
+  {
+   "speed": "12 V high gear 8 km/h",
+   "sec": "PVC 40x3.0",
+   "free_span": 0.59,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.66,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.37,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 90,
+    "best_m": 2.95,
+    "pass_f": [
+     60,
+     120
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 90,
+    "best_m": 1.61,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.55
+  },
+  {
+   "speed": "12 V high gear 8 km/h",
+   "sec": "PVC 40x2.4",
+   "free_span": 0.49,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.55,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.31,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 90,
+    "best_m": 2.47,
+    "pass_f": [
+     80,
+     110
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 90,
+    "best_m": 1.35,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.45
+  },
+  {
+   "speed": "12 V high gear 8 km/h",
+   "sec": "PVC 32x2.4",
+   "free_span": 0.3,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.34,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.19,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 90,
+    "best_m": 1.51,
+    "pass_f": null
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 90,
+    "best_m": 0.83,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.35
+  },
+  {
+   "speed": "12 V high gear 8 km/h",
+   "sec": "PVC 32x1.8",
+   "free_span": 0.24,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.27,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.15,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 90,
+    "best_m": 1.2,
+    "pass_f": null
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 90,
+    "best_m": 0.66,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.27
+  },
+  {
+   "speed": "12 V high gear 8 km/h",
+   "sec": "PVC 20x2.0",
+   "free_span": 0.09,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.1,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.06,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 90,
+    "best_m": 0.46,
+    "pass_f": null
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 90,
+    "best_m": 0.25,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.18
+  },
+  {
+   "speed": "typical 12 V 6 km/h",
+   "sec": "PVC 40x3.0",
+   "free_span": 0.95,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 1.17,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.65,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 5.18,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 2.84,
+    "pass_f": [
+     80,
+     120
+    ]
+   },
+   "kg_2pipes": 0.55
+  },
+  {
+   "speed": "typical 12 V 6 km/h",
+   "sec": "PVC 40x2.4",
+   "free_span": 0.8,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.98,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.55,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 4.33,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 2.38,
+    "pass_f": [
+     90,
+     110
+    ]
+   },
+   "kg_2pipes": 0.45
+  },
+  {
+   "speed": "typical 12 V 6 km/h",
+   "sec": "PVC 32x2.4",
+   "free_span": 0.49,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.6,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.33,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 2.65,
+    "pass_f": [
+     80,
+     110
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 1.46,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.35
+  },
+  {
+   "speed": "typical 12 V 6 km/h",
+   "sec": "PVC 32x1.8",
+   "free_span": 0.39,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.48,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.26,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 2.1,
+    "pass_f": [
+     100,
+     100
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 1.16,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.27
+  },
+  {
+   "speed": "typical 12 V 6 km/h",
+   "sec": "PVC 20x2.0",
+   "free_span": 0.15,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.18,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.1,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 0.8,
+    "pass_f": null
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 0.44,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.18
+  },
+  {
+   "speed": "typical 12 V 5 km/h",
+   "sec": "PVC 40x3.0",
+   "free_span": 1.26,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 1.67,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.93,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 7.41,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 4.07,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "kg_2pipes": 0.55
+  },
+  {
+   "speed": "typical 12 V 5 km/h",
+   "sec": "PVC 40x2.4",
+   "free_span": 1.06,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 1.4,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.78,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 6.21,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 3.41,
+    "pass_f": [
+     70,
+     140
+    ]
+   },
+   "kg_2pipes": 0.45
+  },
+  {
+   "speed": "typical 12 V 5 km/h",
+   "sec": "PVC 32x2.4",
+   "free_span": 0.65,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.86,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.48,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 3.79,
+    "pass_f": [
+     60,
+     140
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 2.08,
+    "pass_f": [
+     100,
+     100
+    ]
+   },
+   "kg_2pipes": 0.35
+  },
+  {
+   "speed": "typical 12 V 5 km/h",
+   "sec": "PVC 32x1.8",
+   "free_span": 0.51,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.68,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.38,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 3.01,
+    "pass_f": [
+     70,
+     120
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 1.66,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.27
+  },
+  {
+   "speed": "typical 12 V 5 km/h",
+   "sec": "PVC 20x2.0",
+   "free_span": 0.19,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.26,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.14,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 1.14,
+    "pass_f": null
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 0.63,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.18
+  },
+  {
+   "speed": "low gear 4 km/h",
+   "sec": "PVC 40x3.0",
+   "free_span": 1.71,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 2.59,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 1.44,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 10.2,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 5.95,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "kg_2pipes": 0.55
+  },
+  {
+   "speed": "low gear 4 km/h",
+   "sec": "PVC 40x2.4",
+   "free_span": 1.43,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 2.17,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 1.21,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 8.54,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 4.98,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "kg_2pipes": 0.45
+  },
+  {
+   "speed": "low gear 4 km/h",
+   "sec": "PVC 32x2.4",
+   "free_span": 0.88,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 1.33,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.74,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 5.22,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 3.05,
+    "pass_f": [
+     90,
+     130
+    ]
+   },
+   "kg_2pipes": 0.35
+  },
+  {
+   "speed": "low gear 4 km/h",
+   "sec": "PVC 32x1.8",
+   "free_span": 0.7,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 1.05,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.59,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 4.15,
+    "pass_f": [
+     60,
+     150
+    ]
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 2.42,
+    "pass_f": [
+     100,
+     110
+    ]
+   },
+   "kg_2pipes": 0.27
+  },
+  {
+   "speed": "low gear 4 km/h",
+   "sec": "PVC 20x2.0",
+   "free_span": 0.26,
+   "feet+bridge": {
+    "best_f": 70,
+    "best_m": 0.4,
+    "pass_f": null
+   },
+   "feet, no bridge": {
+    "best_f": 70,
+    "best_m": 0.22,
+    "pass_f": null
+   },
+   "screwed feet + ends": {
+    "best_f": 100,
+    "best_m": 1.58,
+    "pass_f": null
+   },
+   "screwed feet only (no wall brackets)": {
+    "best_f": 100,
+    "best_m": 0.92,
+    "pass_f": null
+   },
+   "kg_2pipes": 0.18
+  }
+ ],
+ "screwed_feet": {
+  "12 V high gear 8 km/h": {
+   "uplift": 860,
+   "down": 987,
+   "shear": 350,
+   "pry": 700,
+   "pull_margin_2": 0.19,
+   "shear_margin_2": 0.71
+  },
+  "typical 12 V 6 km/h": {
+   "uplift": 487,
+   "down": 614,
+   "shear": 197,
+   "pry": 394,
+   "pull_margin_2": 0.35,
+   "shear_margin_2": 1.27
+  },
+  "typical 12 V 5 km/h": {
+   "uplift": 340,
+   "down": 468,
+   "shear": 137,
+   "pry": 273,
+   "pull_margin_2": 0.5,
+   "shear_margin_2": 1.83
+  },
+  "low gear 4 km/h": {
+   "uplift": 220,
+   "down": 348,
+   "shear": 88,
+   "pry": 175,
+   "pull_margin_2": 0.77,
+   "shear_margin_2": 2.86
+  }
+ },
+ "sled": {
+  "12 V high gear 8 km/h": {
+   "m4": 0.66,
+   "m6": 1.0,
+   "n_2x": 14
+  },
+  "typical 12 V 6 km/h": {
+   "m4": 1.17,
+   "m6": 1.76,
+   "n_2x": 8
+  },
+  "typical 12 V 5 km/h": {
+   "m4": 1.68,
+   "m6": 2.53,
+   "n_2x": 6
+  },
+  "low gear 4 km/h": {
+   "m4": 2.61,
+   "m6": 3.92,
+   "n_2x": 4
+  }
+ },
+ "P2": {
+  "12 V high gear 8 km/h": {
+   "spool_fwd": 2.86,
+   "spool_up": 2.2,
+   "seat_pull_0": 1104,
+   "screws_0": 11
+  },
+  "typical 12 V 6 km/h": {
+   "spool_fwd": 5.08,
+   "spool_up": 3.91,
+   "seat_pull_0": 547,
+   "screws_0": 5
+  },
+  "typical 12 V 5 km/h": {
+   "spool_fwd": 7.32,
+   "spool_up": 5.63,
+   "seat_pull_0": 328,
+   "screws_0": 3
+  },
+  "low gear 4 km/h": {
+   "spool_fwd": 11.44,
+   "spool_up": 8.8,
+   "seat_pull_0": 148,
+   "screws_0": 2
+  }
+ }
+}

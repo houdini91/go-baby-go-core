@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "date": "2026-12-01",
+    "note": "AliExpress prices are as shown on he.aliexpress.com search pages (ILS, often a 'new-user/first-item' price; real per-variant price is usually higher). The Choice badge was NOT visible in fetched HTML (it is an image/app-only badge), so choice=null means 'unknown - check in app', not 'not Choice'. No purchases, no logins."
+  },
+  "gobabygo_practice": [
+    {"title": "Children's Wisconsin GoBabyGo Jeep manual (harness/lap belt riveted to seat with finishing washers)", "url": "https://childrenswi.org/-/media/chwlibrary/files/medical-care/go-baby-go--jeep-instruction-manual.pdf"},
+    {"title": "FRC 1939 'Lets Modify a McQueen' (seat belt: self-tapping screw + washer into body ~1in from wheel well)", "url": "https://first1939.github.io/GBGConnectBackup/uploads/short-url/hwczwVVkki8cZOSWLkHQH1I3vOo.pdf"},
+    {"title": "FRC 1939 Wild Thing manual (PVC T, PVC seat/tray mount)", "url": "https://first1939.github.io/GBGConnectBackup/uploads/short-url/xuBq1GcBKNvjAWFkuI50T9TK6iM.pdf"},
+    {"title": "Instructables Wild Thing mod (PVC exoskeleton + pool noodles, kickboard for back support)", "url": "https://instructables.com/Wild-Thing-Modification"},
+    {"title": "Parenting Special Needs: boogie board on seat back with Velcro, cars recline", "url": "https://www.parentingspecialneeds.org/article/go-baby-go-mobility-sociability/"},
+    {"title": "Hackaday log: luggage straps ineffective; seat holes over 2 PVC tubes + screws held; long frame tipped forward on stopping", "url": "https://hackaday.io/project/170932/log/184550"},
+    {"title": "NAU capstone GoBabyGo C operations manual (PVC back frame, harness strapped to frame, 2 screws into seat)", "url": "https://sce.nau.edu/capstone/projects/ME/2017/GoBabyGoC/Team22CGBGOperationsManual.pdf"},
+    {"title": "NAU GoBabyGo A final report (headboard, armrests, 4-point harness)", "url": "https://www.ceias.nau.edu/capstone/projects/ME/2017/GoBabyGoA/FinalReport.pdf"},
+    {"title": "Frontiers Pediatrics 2020 (1in Sch40 PVC frame, pool noodle/foam/neoprene padding)", "url": "https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2020.00567/full"},
+    {"title": "Penn State RESNA 2020 design brief (laterals adjustable in 3 axes, pelvic straps, foam-lined thigh straps common in GBG)", "url": "https://sites.psu.edu/resnasdc/files/2020/11/165-Design_Brief_with_images_Pocwierz.pdf"}
+  ],
+  "tilt_recline": [
+    {"title": "Rifton Activity Chair guidelines (standard base tilt 15 fwd/15 back; hi-lo 15 fwd/25 back; back recline 20 back/5 fwd)", "url": "https://www.rifton.com/education-center/articles/guidelines-for-the-rifton-activity-chair"},
+    {"title": "Rifton tilt video", "url": "https://www.rifton.com/education-center/videos/adaptive-seat-angle-adjustments-rifton-activity-chair-video-2"},
+    {"title": "Firefly GoTo user manual (floorsitter 26 recline positions, 106-140 deg)", "url": "https://firefly.sunrisemedical.com/Media/cd0fsug0/ls604-07_goto_english-user-manual.pdf"},
+    {"title": "RESNA tilt/recline/ELR position paper 2015 lit update (tilt <15 deg ineffective for pressure; 25-45 tilt with 110-150 recline)", "url": "https://www.ceibroda.com/wp-content/uploads/RESNA-Position-on-the-Application-of-Tilt-Recline-and-Elevating-Legrests-for-Wheelchairs-Literature-Update.pdf"},
+    {"title": "RESNA 2023 update announcement (anterior tilt, contraindications)", "url": "https://www.resna.org/About/RESNA-News/RESNA-Blog/resna-releases-update-tilt-recline-and-elevating-legrests-position-paper-1"},
+    {"title": "Seating & CP systematic review (no evidence-based angle criteria; anterior tilt helps postural control)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2630001"},
+    {"title": "Rifton: chair seating for child with CP (optimal angle varies per child)", "url": "https://www.rifton.com/education-center/articles/chair-seating-child-cerebral-palsy"},
+    {"title": "Car seat recline indicators & adjustable foot (rear-facing 30-45 deg)", "url": "https://csftl.org/recline-the-recline-a-brief-overview-of-rear-facing-recline-angle-indicators/"},
+    {"title": "Safe Kids glossary: recline/adjustable foot", "url": "https://www.safekids.org/ultimate-car-seat-guide/glossary/"},
+    {"title": "Bobike Go Maxi carrier (single-knob rack mount; rack >=27 kg per ISO 11243)", "url": "https://www.galaxus.at/en/s3/product/bobike-go-maxi-reclinable-child-bike-seat-for-rack-mounting-luggage-carrier-rear-child-bike-seats-40259935"},
+    {"title": "Bobike Click&Go rack bracket (rack 120-175 mm wide, tube 10-16 mm)", "url": "https://www.bike-components.de/en/bobike/Rack-Mounting-Bracket-for-ONE-Maxi-Exclusive-Maxi-p64083"},
+    {"title": "Thule bike seat mounting guide (frame tube 28-40 mm round)", "url": "https://www.thule.com/en-ca/articles/guides/choosing-the-right-child-bike-seat-mounting-options-and-bike-compatibility"}
+  ],
+  "clamping_fastening": [
+    {"title": "Well nut (Wikipedia: 'not particularly strong', sealing/vibration isolation)", "url": "https://en.wikipedia.com/wiki/Well_nut"},
+    {"title": "Kayfast metric EPDM well nuts (M5 most common; hole size specific; M5x15 grip 0-5 mm)", "url": "https://www.kayfast.co.uk/view-product/RUBBER-WELL-NUTS"},
+    {"title": "McMaster well nuts (reference specs)", "url": "https://www.mcmaster.com/well-nuts"}
+  ],
+  "safety_standards": [
+    {"title": "STC comparison EN71-1 / ASTM F963 / ISO 8124 stability, overload, dynamic strength for ride-ons", "url": "https://stc.group/getfile/index/action/images/name/5f582d2ec6189.pdf"},
+    {"title": "EN 14344:2022 (cycle child seats, 9-22 kg, up to 25 km/h) - paywalled", "url": "https://standards.iteh.ai/catalog/standards/cen/ad392ac0-f870-48aa-a69f-7bb4db1a7a1b/en-14344-2022"},
+    {"title": "Intertek EN 1888 summary (test masses 9-15 kg)", "url": "https://www.intertek.com/toys-childrens-products/baby-stroller-testing/"},
+    {"title": "ISO 16840-3:2022 postural support device strength (static/impact/repetitive) - paywalled", "url": "https://www.iso.org/standard/79160.html"},
+    {"title": "EN 71-1 (revised Jan 2026)", "url": "https://knowledge.bsigroup.com/products/safety-of-toys-mechanical-and-physical-properties-6"}
+  ],
+  "aliexpress": [
+    {"cat": "ball-lock pin", "title": "Ball-lock pin 304 SS with pull ring, 4-16 mm", "url": "https://www.aliexpress.com/item/1005013552592319.html", "variant": "6 mm x length to suit (plate stack + 5 mm)", "price": "ILS 10.59", "choice": null},
+    {"cat": "ball-lock pin", "title": "Self-locking steel ball pin 4-20 mm (10k+ sold)", "url": "https://www.aliexpress.com/item/1005008111937371.html", "variant": "6 mm or 8 mm", "price": "ILS 3.70 (first-item)", "choice": null},
+    {"cat": "ball-lock pin", "title": "T-handle ball-lock safety pin 5-25 mm", "url": "https://www.aliexpress.com/item/4001290410195.html", "variant": "6 mm", "price": "ILS 12.60", "choice": null},
+    {"cat": "ball-lock pin", "title": "Single-ball quick-release pin 5-16 mm (1k+ sold)", "url": "https://www.aliexpress.com/item/32976442479.html", "variant": "6 mm", "price": "ILS 9.19", "choice": null},
+    {"cat": "indexing plunger", "title": "SS spring indexing plunger, self-locking (rest position), M6-M12", "url": "https://www.aliexpress.com/item/1005013662491003.html", "variant": "M8 or M10, with lock-out (rest) notch", "price": "ILS 20.79", "choice": null},
+    {"cat": "indexing plunger", "title": "Push-handle self-locking SS spring locating pin M6-M12 (360 sold)", "url": "https://www.aliexpress.com/item/1005013093025110.html", "variant": "M8", "price": "ILS 3.70 (first-item)", "choice": null},
+    {"cat": "indexing plunger", "title": "Indexing locating pin with self-locking spring M6-M16", "url": "https://www.aliexpress.com/item/1005010769807342.html", "variant": "M8/M10", "price": "ILS 16.61", "choice": null},
+    {"cat": "20mm PVC fittings", "title": "20/25/32 mm PVC multi-way connector 3/4/5/6-way (10k+ sold)", "url": "https://www.aliexpress.com/item/1005003135254803.html", "variant": "20 mm, 3-way tee / 4-way cross", "price": "ILS 3.70+", "choice": null},
+    {"cat": "20mm PVC fittings", "title": "Grey PVC tee 20-50 mm (1k+ sold)", "url": "https://www.aliexpress.com/item/1005009364561470.html", "variant": "20 mm", "price": "ILS 6.99", "choice": null},
+    {"cat": "20mm PVC fittings", "title": "PVC Y-connector 20-50 mm", "url": "https://www.aliexpress.com/item/1005006356317619.html", "variant": "20 mm", "price": "ILS 3.70+", "choice": null},
+    {"cat": "20mm pipe clamp", "title": "PVC pipe clamp connector 20-110 mm (snap/screw saddle)", "url": "https://www.aliexpress.com/item/1005005099695120.html", "variant": "20 mm", "price": "ILS 6.39", "choice": null},
+    {"cat": "20mm pipe clamp", "title": "10-pack PVC clamp connector 16-50 mm", "url": "https://www.aliexpress.com/item/1005007593172595.html", "variant": "20 mm", "price": "ILS 3.70 (first-item)", "choice": null},
+    {"cat": "20mm pipe clamp", "title": "CNC aluminium tube connector for 16-30 mm carbon tubes (4 pcs)", "url": "https://www.aliexpress.com/item/1005007648063143.html", "variant": "20 mm", "price": "ILS 19.49", "choice": null},
+    {"cat": "20mm pipe clamp", "title": "CNC aluminium / CF tube clamp 8-40 mm, 2 pcs (1k+ sold)", "url": "https://www.aliexpress.com/item/1005005141195533.html", "variant": "20 mm", "price": "ILS 9.79", "choice": null},
+    {"cat": "20mm swivel/cross clamp", "title": "Y/cross clamp, 360 deg rotating, steel tube/optical axis (size unclear)", "url": "https://www.aliexpress.com/item/1005012914693457.html", "variant": "check 20 mm bore", "price": "ILS 14.90", "choice": null},
+    {"cat": "20mm swivel/cross clamp", "title": "Rotating tube fixtures 8/12/20 (EOAT)", "url": "https://www.aliexpress.com/item/1005013009335730.html", "variant": "20", "price": "ILS 78.39", "choice": null},
+    {"cat": "well nut", "title": "Metric rubber fairing nuts with brass insert", "url": "https://www.aliexpress.com/item/1005006221899366.html", "variant": "M5", "price": "ILS 6.17", "choice": null},
+    {"cat": "well nut", "title": "M5/M6 rubber well nuts 10-100 pack (592 sold)", "url": "https://www.aliexpress.com/item/1005004183817597.html", "variant": "M5", "price": "ILS 4.72", "choice": null},
+    {"cat": "well nut", "title": "M5 16 mm rubber well nut 10-pack", "url": "https://www.aliexpress.com/item/1005004046809976.html", "variant": "M5x16", "price": "ILS 3.70", "choice": null},
+    {"cat": "rivet nut", "title": "Flat-head rivet nuts M3-M8, carbon/SS (916 sold) - not recommended for PE body", "url": "https://www.aliexpress.com/item/1005006980061911.html", "variant": "M5", "price": "ILS 9.91", "choice": null},
+    {"cat": "fender washer", "title": "Black 304 SS extra-large flat washer DIN 9021", "url": "https://www.aliexpress.com/item/1005012225052954.html", "variant": "M5 (15 mm OD)", "price": "ILS 3.70", "choice": null},
+    {"cat": "fender washer", "title": "250 large wide flat washers SS M4-M8", "url": "https://www.aliexpress.com/item/1005012181087579.html", "variant": "M5", "price": "ILS 4.16", "choice": null},
+    {"cat": "fender washer", "title": "Bumper (penny) washer kit 100 pcs, 12 sizes", "url": "https://www.aliexpress.com/item/1005012163832273.html", "variant": "kit", "price": "ILS 52.03", "choice": null},
+    {"cat": "toggle clamp", "title": "GH-201B horizontal toggle clamp 100 kg, 4 pcs (771 sold)", "url": "https://www.aliexpress.com/item/1005007009714855.html", "variant": "GH-201B", "price": "ILS 34.44", "choice": null},
+    {"cat": "toggle clamp", "title": "GH-201 horizontal toggle clamp 27 kg", "url": "https://www.aliexpress.com/item/1005004858445940.html", "variant": "GH-201", "price": "ILS 5.90", "choice": null},
+    {"cat": "toggle clamp", "title": "Heavy latch clamp 181 kg with adjustable U-bolt and catch", "url": "https://www.aliexpress.com/item/1005012134976485.html", "variant": "latch type", "price": "ILS 14.93", "choice": null},
+    {"cat": "2020 extrusion", "title": "2020 profile cut to length 100-600 mm (3k+ sold)", "url": "https://www.aliexpress.com/item/1005001604693930.html", "variant": "2020, 400-600 mm", "price": "ILS 21.54", "choice": null},
+    {"cat": "2020 extrusion", "title": "2020 V-slot single piece 100-800 mm", "url": "https://www.aliexpress.com/item/1005003311298946.html", "variant": "2020 V-slot", "price": "ILS 5.26+", "choice": null},
+    {"cat": "2020 extrusion", "title": "2020/3030/4040 corner connectors", "url": "https://www.aliexpress.com/item/1005010254614442.html", "variant": "2020", "price": "ILS 12.09", "choice": null},
+    {"cat": "detent hinge", "title": "Sofa ratchet hinge 90-195 deg, pair (55 sold)", "url": "https://www.aliexpress.com/item/1005008539313606.html", "variant": "pair", "price": "ILS 91.39", "choice": null},
+    {"cat": "detent hinge", "title": "Adjustable sofa hinge 42 positions, 210 N.m, 19.1 mm tube", "url": "https://www.aliexpress.com/item/1005013679859065.html", "variant": "single", "price": "ILS 48.05", "choice": null},
+    {"cat": "detent hinge", "title": "Linear ratchet for bed/sofa headrest, 4/5/7/10 positions", "url": "https://www.aliexpress.com/item/1005006224294990.html", "variant": "4 positions", "price": "ILS 53.19", "choice": null},
+    {"cat": "strap", "title": "Cam-buckle strap 1 m x 25 mm, '250 lb'", "url": "https://www.aliexpress.com/item/1005013089821170.html", "variant": "1 m x 25 mm", "price": "ILS 3.67", "choice": null},
+    {"cat": "strap", "title": "Ratchet tie-down 5 m x 25 mm", "url": "https://www.aliexpress.com/item/1005007983087931.html", "variant": "25 mm", "price": "ILS 15.91", "choice": null}
+  ]
+}

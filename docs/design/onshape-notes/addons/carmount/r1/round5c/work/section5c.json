@@ -1,0 +1,53 @@
+{
+ "S1 section modulus + push margin (need >= 2)": {
+  "s 70": {
+   "W_today": 9348,
+   "W_page8": 8108,
+   "W_page10": 7961,
+   "r8": 0.867,
+   "r10": 0.852,
+   "push_page8": 2.4,
+   "push_page10": 2.36
+  },
+  "s 100": {
+   "W_today": 9348,
+   "W_page8": 8108,
+   "W_page10": 7961,
+   "r8": 0.867,
+   "r10": 0.852,
+   "push_page8": 2.4,
+   "push_page10": 2.36
+  },
+  "s 120": {
+   "W_today": 9348,
+   "W_page8": 8108,
+   "W_page10": 7961,
+   "r8": 0.867,
+   "r10": 0.852,
+   "push_page8": 2.4,
+   "push_page10": 2.36
+  }
+ },
+ "S2 slot+channel (inside the wall) over existing voids, mm3 (0 = hits nothing)": 0.0,
+ "S2 CONTROL slot moved onto the rod channel x 59.3 (RED > 10)": {
+  "mm3": 1905.7,
+  "ok": true
+ },
+ "S3 wall beside the slot, rail floor -> child face / channel, min mm (x 4..14)": {
+  "min": 9.9,
+  "at": [
+   4.0,
+   108.5,
+   64
+  ]
+ },
+ "S1 CONTROL full-width 8 mm cut (RED < 0.75)": {
+  "ratio": 0.39,
+  "ok": true
+ },
+ "mass base g (chair rule): today / page 8 / page 10": [
+  462.6,
+  462.1,
+  461.9
+ ]
+}

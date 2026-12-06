@@ -1,0 +1,5 @@
+# round 8b (D-cm-039 access holes): PAUSED 2026-12-03 by the lead (the owner is reconsidering the chair-to-runner joint). No files changed, no renders made, page11 untouched.
+1. Read: D-cm-035..039, HANDOFF constants/STATE, kit8.py, build11.py, render11.py, checks11 trap calls. Hand numbers only, nothing has been run yet (ESTIMATE).
+2. Front tack (dedicated, stays flush) fits at y -12, x +-45: 4x30 countersunk, PETG floor 12 under the head, Ø13 runner well and Ø13 chair hole (>12 = outside the trap band). Costs: a 6 x 8 notch in the front spool plate; ligaments ~4.5 mm to the chair M6 counterbore and the nut slot.
+3. Rear tack: there is NO room for a dedicated point. Between the rear M6 nut slot (edge 64.8) and the rear hole-saw ring (75.5), with the plate at 66..126, about 13 mm is missing. Fallback: tack through the rear spool-station bore with a printed centring bush. That hole becomes the pilot, and the tack comes out before the rear hole-saw.
+4. Next step if this resumes: kit8b/build8b wrappers (cache in round8b/work), the probe.py trap on the Ø13 holes with a control, base section, lift-off, reach, then the 8 install frames.

@@ -1,0 +1,229 @@
+{
+ "seat in 0 deg": {
+  "clashes_over_1mm3": [
+   [
+    "spool_M_0_k_0",
+    "car",
+    3659.2
+   ],
+   [
+    "spool_M_0_k_1",
+    "car",
+    3659.0
+   ],
+   [
+    "spool_M_0_k_2",
+    "car",
+    3659.4
+   ],
+   [
+    "spool_M_0_k_3",
+    "car",
+    3659.0
+   ]
+  ],
+  "back": {
+   "extra": 3.0,
+   "rim_s": 149,
+   "key": [
+    78,
+    138
+   ],
+   "tongue": true
+  }
+ },
+ "seat in 0 deg refit path (mm lifted, key-vs-chair mm3)": [
+  [
+   0,
+   0.0
+  ],
+  [
+   25,
+   0.0
+  ],
+  [
+   50,
+   0.0
+  ],
+  [
+   75,
+   0.0
+  ],
+  [
+   100,
+   0.0
+  ],
+  [
+   150,
+   0.0
+  ]
+ ],
+ "CONTROL seat in 0 deg: key vs TODAY's base (must be > 50 mm3, RED)": {
+  "mm3": 9499.6,
+  "ok": true
+ },
+ "spool keys vs car-ready base mm3": 0.0,
+ "CONTROL spool keys vs TODAY's base (must be > 50 mm3, RED)": {
+  "mm3": 2803.9,
+  "ok": true
+ },
+ "seat in 30 deg": {
+  "clashes_over_1mm3": [
+   [
+    "strip_M_30_k_-1",
+    "chair",
+    2.1
+   ],
+   [
+    "strip_M_30_k_-1",
+    "car",
+    45.8
+   ],
+   [
+    "strip_M_30_k_1",
+    "chair",
+    2.1
+   ],
+   [
+    "strip_M_30_k_1",
+    "car",
+    6.7
+   ],
+   [
+    "spoolT_M_30_k_0",
+    "car",
+    3660.1
+   ],
+   [
+    "spoolT_M_30_k_1",
+    "car",
+    3660.3
+   ],
+   [
+    "spoolT_M_30_k_2",
+    "car",
+    3622.4
+   ],
+   [
+    "spoolT_M_30_k_3",
+    "car",
+    3657.8
+   ]
+  ],
+  "back": {
+   "extra": 3.0,
+   "rim_s": 181,
+   "key": [
+    78,
+    138
+   ],
+   "tongue": true
+  }
+ },
+ "seat in 30 deg refit path (mm lifted, key-vs-chair mm3)": [
+  [
+   0,
+   0.0
+  ],
+  [
+   25,
+   0.0
+  ],
+  [
+   50,
+   0.0
+  ],
+  [
+   75,
+   0.0
+  ],
+  [
+   100,
+   0.0
+  ],
+  [
+   150,
+   0.0
+  ]
+ ],
+ "CONTROL seat in 30 deg: key vs TODAY's base (must be > 50 mm3, RED)": {
+  "mm3": 9498.4,
+  "ok": true
+ },
+ "seat out 0 deg": {
+  "clashes_over_1mm3": [
+   [
+    "shoe_M_0_k_o_-1_front",
+    "car",
+    12514.8
+   ],
+   [
+    "shoe_M_0_k_o_-1_rear",
+    "car",
+    12367.9
+   ],
+   [
+    "shoe_M_0_k_o_1_front",
+    "car",
+    12514.8
+   ],
+   [
+    "shoe_M_0_k_o_1_rear",
+    "car",
+    12367.9
+   ]
+  ],
+  "back": {
+   "extra": 0.0,
+   "rim_s": 80,
+   "key": [
+    23,
+    83
+   ],
+   "tongue": false
+  }
+ },
+ "seat out 30 deg": {
+  "clashes_over_1mm3": [
+   [
+    "shoe_M_30_k_o_-1_front",
+    "car",
+    12514.8
+   ],
+   [
+    "shoe_M_30_k_o_-1_rear",
+    "car",
+    12367.9
+   ],
+   [
+    "shoe_M_30_k_o_1_front",
+    "car",
+    12514.8
+   ],
+   [
+    "shoe_M_30_k_o_1_rear",
+    "car",
+    12367.9
+   ],
+   [
+    "stripB_M_30_k_o_-1",
+    "chair",
+    2.1
+   ],
+   [
+    "stripB_M_30_k_o_1",
+    "chair",
+    2.1
+   ]
+  ],
+  "back": {
+   "extra": 0.0,
+   "rim_s": 98,
+   "key": [
+    41,
+    101
+   ],
+   "tongue": false
+  }
+ }
+}

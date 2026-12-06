@@ -1,0 +1,356 @@
+{
+ "rows": [
+  {
+   "layout": "B",
+   "section": "Al 6061-T6 20x20x2",
+   "worst": 0.89,
+   "narrow": 2.07,
+   "bridge": 1.55,
+   "kg_min": 0.41,
+   "kg_max": 0.56,
+   "sag_mm_584": 1.87,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6063-T5 20x20x2",
+   "worst": 0.53,
+   "narrow": 1.25,
+   "bridge": 0.94,
+   "kg_min": 0.41,
+   "kg_max": 0.56,
+   "sag_mm_584": 1.87,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6061-T6 25x25x2",
+   "worst": 1.47,
+   "narrow": 3.44,
+   "bridge": 2.58,
+   "kg_min": 0.53,
+   "kg_max": 0.71,
+   "sag_mm_584": 0.9,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6063-T5 25x25x2",
+   "worst": 0.89,
+   "narrow": 2.08,
+   "bridge": 1.56,
+   "kg_min": 0.53,
+   "kg_max": 0.71,
+   "sag_mm_584": 0.9,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6061-T6 30x30x2",
+   "worst": 2.21,
+   "narrow": 5.17,
+   "bridge": 3.87,
+   "kg_min": 0.64,
+   "kg_max": 0.86,
+   "sag_mm_584": 0.5,
+   "PASS": true
+  },
+  {
+   "layout": "B",
+   "section": "Al 6063-T5 30x30x2",
+   "worst": 1.33,
+   "narrow": 3.12,
+   "bridge": 2.34,
+   "kg_min": 0.64,
+   "kg_max": 0.86,
+   "sag_mm_584": 0.5,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6061-T6 40x20x2 (40 up)",
+   "worst": 2.06,
+   "narrow": 4.48,
+   "bridge": 3.77,
+   "kg_min": 0.64,
+   "kg_max": 0.86,
+   "sag_mm_584": 0.33,
+   "PASS": true
+  },
+  {
+   "layout": "B",
+   "section": "Al 6063-T5 40x20x2 (40 up)",
+   "worst": 1.25,
+   "narrow": 2.71,
+   "bridge": 2.28,
+   "kg_min": 0.64,
+   "kg_max": 0.86,
+   "sag_mm_584": 0.33,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6061-T6 round 25x2",
+   "worst": 1.2,
+   "narrow": 2.85,
+   "bridge": 2.0,
+   "kg_min": 0.41,
+   "kg_max": 0.56,
+   "sag_mm_584": 1.52,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6063-T5 round 25x2",
+   "worst": 0.72,
+   "narrow": 1.72,
+   "bridge": 1.21,
+   "kg_min": 0.41,
+   "kg_max": 0.56,
+   "sag_mm_584": 1.52,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6061-T6 round 30x2",
+   "worst": 1.79,
+   "narrow": 4.27,
+   "bridge": 3.0,
+   "kg_min": 0.5,
+   "kg_max": 0.68,
+   "sag_mm_584": 0.85,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "Al 6063-T5 round 30x2",
+   "worst": 1.08,
+   "narrow": 2.58,
+   "bridge": 1.81,
+   "kg_min": 0.5,
+   "kg_max": 0.68,
+   "sag_mm_584": 0.85,
+   "PASS": false
+  },
+  {
+   "layout": "B",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "worst": 2.02,
+   "narrow": 4.39,
+   "bridge": 3.69,
+   "kg_min": 1.87,
+   "kg_max": 2.51,
+   "sag_mm_584": 0.11,
+   "PASS": true
+  },
+  {
+   "layout": "B",
+   "section": "steel 30x30x3 sq",
+   "worst": 2.93,
+   "narrow": 6.85,
+   "bridge": 5.14,
+   "kg_min": 2.7,
+   "kg_max": 3.63,
+   "sag_mm_584": 0.12,
+   "PASS": true
+  },
+  {
+   "layout": "C",
+   "section": "Al 6061-T6 20x20x2",
+   "worst": 0.66,
+   "narrow": 1.07,
+   "bridge": null,
+   "kg_min": 0.3,
+   "kg_max": 0.44,
+   "sag_mm_584": 1.87,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6063-T5 20x20x2",
+   "worst": 0.4,
+   "narrow": 0.65,
+   "bridge": null,
+   "kg_min": 0.3,
+   "kg_max": 0.44,
+   "sag_mm_584": 1.87,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6061-T6 25x25x2",
+   "worst": 1.09,
+   "narrow": 1.78,
+   "bridge": null,
+   "kg_min": 0.38,
+   "kg_max": 0.56,
+   "sag_mm_584": 0.9,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6063-T5 25x25x2",
+   "worst": 0.66,
+   "narrow": 1.08,
+   "bridge": null,
+   "kg_min": 0.38,
+   "kg_max": 0.56,
+   "sag_mm_584": 0.9,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6061-T6 30x30x2",
+   "worst": 1.64,
+   "narrow": 2.67,
+   "bridge": null,
+   "kg_min": 0.46,
+   "kg_max": 0.68,
+   "sag_mm_584": 0.5,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6063-T5 30x30x2",
+   "worst": 0.99,
+   "narrow": 1.61,
+   "bridge": null,
+   "kg_min": 0.46,
+   "kg_max": 0.68,
+   "sag_mm_584": 0.5,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6061-T6 40x20x2 (40 up)",
+   "worst": 1.61,
+   "narrow": 2.61,
+   "bridge": null,
+   "kg_min": 0.46,
+   "kg_max": 0.68,
+   "sag_mm_584": 0.33,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6063-T5 40x20x2 (40 up)",
+   "worst": 0.97,
+   "narrow": 1.58,
+   "bridge": null,
+   "kg_min": 0.46,
+   "kg_max": 0.68,
+   "sag_mm_584": 0.33,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6061-T6 round 25x2",
+   "worst": 0.84,
+   "narrow": 1.37,
+   "bridge": null,
+   "kg_min": 0.3,
+   "kg_max": 0.44,
+   "sag_mm_584": 1.52,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6063-T5 round 25x2",
+   "worst": 0.51,
+   "narrow": 0.83,
+   "bridge": null,
+   "kg_min": 0.3,
+   "kg_max": 0.44,
+   "sag_mm_584": 1.52,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6061-T6 round 30x2",
+   "worst": 1.26,
+   "narrow": 2.05,
+   "bridge": null,
+   "kg_min": 0.36,
+   "kg_max": 0.54,
+   "sag_mm_584": 0.85,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "Al 6063-T5 round 30x2",
+   "worst": 0.76,
+   "narrow": 1.24,
+   "bridge": null,
+   "kg_min": 0.36,
+   "kg_max": 0.54,
+   "sag_mm_584": 0.85,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "steel 40x20x2 rect (40 upright)",
+   "worst": 1.57,
+   "narrow": 2.56,
+   "bridge": null,
+   "kg_min": 1.34,
+   "kg_max": 1.98,
+   "sag_mm_584": 0.11,
+   "PASS": false
+  },
+  {
+   "layout": "C",
+   "section": "steel 30x30x3 sq",
+   "worst": 2.18,
+   "narrow": 3.54,
+   "bridge": null,
+   "kg_min": 1.94,
+   "kg_max": 2.87,
+   "sag_mm_584": 0.12,
+   "PASS": true
+  }
+ ],
+ "mixed": [
+  {
+   "kg": 0.75,
+   "layout": "B",
+   "front": "Al 6061-T6 30x30x2",
+   "rear": "Al 6061-T6 round 30x2",
+   "worst": 2.21
+  },
+  {
+   "kg": 0.75,
+   "layout": "B",
+   "front": "Al 6061-T6 40x20x2 (40 up)",
+   "rear": "Al 6061-T6 round 30x2",
+   "worst": 2.06
+  },
+  {
+   "kg": 0.86,
+   "layout": "B",
+   "front": "Al 6061-T6 30x30x2",
+   "rear": "Al 6061-T6 30x30x2",
+   "worst": 2.21
+  },
+  {
+   "kg": 0.86,
+   "layout": "B",
+   "front": "Al 6061-T6 30x30x2",
+   "rear": "Al 6061-T6 40x20x2 (40 up)",
+   "worst": 2.21
+  },
+  {
+   "kg": 0.86,
+   "layout": "B",
+   "front": "Al 6061-T6 40x20x2 (40 up)",
+   "rear": "Al 6061-T6 30x30x2",
+   "worst": 2.06
+  },
+  {
+   "kg": 0.86,
+   "layout": "B",
+   "front": "Al 6061-T6 40x20x2 (40 up)",
+   "rear": "Al 6061-T6 40x20x2 (40 up)",
+   "worst": 2.06
+  }
+ ]
+}

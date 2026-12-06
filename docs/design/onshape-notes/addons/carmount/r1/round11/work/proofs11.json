@@ -1,0 +1,687 @@
+{
+ "layout": {
+  "teeth_hold": {
+   "rows": [
+    {
+     "tooth": [
+      -18.0,
+      0.0
+     ],
+     "pos": 0.0,
+     "runner": [
+      -18.0,
+      0.0
+     ],
+     "held": true
+    },
+    {
+     "tooth": [
+      -18.0,
+      0.0
+     ],
+     "pos": 25.0,
+     "runner": [
+      -43.0,
+      -25.0
+     ],
+     "held": true
+    },
+    {
+     "tooth": [
+      -18.0,
+      0.0
+     ],
+     "pos": "drop 50.0",
+     "runner": [
+      -68.0,
+      -50.0
+     ],
+     "passes": true
+    },
+    {
+     "tooth": [
+      58.0,
+      76.0
+     ],
+     "pos": 0.0,
+     "runner": [
+      58.0,
+      76.0
+     ],
+     "held": true
+    },
+    {
+     "tooth": [
+      58.0,
+      76.0
+     ],
+     "pos": 25.0,
+     "runner": [
+      33.0,
+      51.0
+     ],
+     "held": true
+    },
+    {
+     "tooth": [
+      58.0,
+      76.0
+     ],
+     "pos": "drop 50.0",
+     "runner": [
+      8.0,
+      26.0
+     ],
+     "passes": true
+    }
+   ],
+   "ok": true,
+   "control": {
+    "name": "page13 sketch: gaps -55..-30 / 4..28, 20-long teeth, chair at 0 and +25",
+    "ok": false,
+    "rows": [
+     {
+      "tooth": [
+       -27.5,
+       -7.5
+      ],
+      "pos": 0.0,
+      "runner": [
+       -27.5,
+       -7.5
+      ],
+      "held": true
+     },
+     {
+      "tooth": [
+       -27.5,
+       -7.5
+      ],
+      "pos": -25.0,
+      "runner": [
+       -2.5,
+       17.5
+      ],
+      "held": false
+     },
+     {
+      "tooth": [
+       -27.5,
+       -7.5
+      ],
+      "pos": "drop 25.0",
+      "runner": [
+       -52.5,
+       -32.5
+      ],
+      "passes": true
+     },
+     {
+      "tooth": [
+       31.0,
+       51.0
+      ],
+      "pos": 0.0,
+      "runner": [
+       31.0,
+       51.0
+      ],
+      "held": true
+     },
+     {
+      "tooth": [
+       31.0,
+       51.0
+      ],
+      "pos": -25.0,
+      "runner": [
+       56.0,
+       76.0
+      ],
+      "held": true
+     },
+     {
+      "tooth": [
+       31.0,
+       51.0
+      ],
+      "pos": "drop 25.0",
+      "runner": [
+       6.0,
+       26.0
+      ],
+      "passes": true
+     }
+    ],
+    "red": true
+   },
+   "verdict": "PASS"
+  },
+  "spool_break": {
+   "ok": true,
+   "control": {
+    "name": "continuous rail -80..84",
+    "red": true
+   },
+   "verdict": "PASS"
+  },
+  "ligaments": {
+   "runner": [
+    [
+     "lock",
+     -58.4,
+     "lock",
+     -33.4,
+     18.4
+    ],
+    [
+     "lock",
+     -58.4,
+     "lock",
+     -8.4,
+     43.4
+    ],
+    [
+     "lock",
+     -58.4,
+     "tack",
+     44.0,
+     96.9
+    ],
+    [
+     "lock",
+     -58.4,
+     "spot",
+     16.0,
+     60.6
+    ],
+    [
+     "lock",
+     -58.4,
+     "spot",
+     96.0,
+     140.6
+    ],
+    [
+     "lock",
+     -33.4,
+     "lock",
+     -8.4,
+     18.4
+    ],
+    [
+     "lock",
+     -33.4,
+     "tack",
+     44.0,
+     71.9
+    ],
+    [
+     "lock",
+     -33.4,
+     "spot",
+     16.0,
+     35.6
+    ],
+    [
+     "lock",
+     -33.4,
+     "spot",
+     96.0,
+     115.6
+    ],
+    [
+     "lock",
+     -8.4,
+     "tack",
+     44.0,
+     46.9
+    ],
+    [
+     "lock",
+     -8.4,
+     "spot",
+     16.0,
+     10.6
+    ],
+    [
+     "lock",
+     -8.4,
+     "spot",
+     96.0,
+     90.6
+    ],
+    [
+     "tack",
+     44.0,
+     "spot",
+     16.0,
+     15.2
+    ],
+    [
+     "tack",
+     44.0,
+     "spot",
+     96.0,
+     39.2
+    ],
+    [
+     "spot",
+     16.0,
+     "spot",
+     96.0,
+     59.0
+    ]
+   ],
+   "nut_slot_gap": 4.4,
+   "chair": [
+    [
+     "cb",
+     -33.4,
+     "cb",
+     -8.4,
+     4.0
+    ],
+    [
+     "cb",
+     -33.4,
+     "acc",
+     16.0,
+     32.4
+    ],
+    [
+     "cb",
+     -33.4,
+     "acc",
+     44.0,
+     60.4
+    ],
+    [
+     "cb",
+     -8.4,
+     "acc",
+     16.0,
+     7.4
+    ],
+    [
+     "cb",
+     -8.4,
+     "acc",
+     44.0,
+     35.4
+    ],
+    [
+     "acc",
+     16.0,
+     "acc",
+     44.0,
+     15.0
+    ]
+   ],
+   "access_to_lips": {
+    "16.0": 10.7,
+    "44.0": 8.9
+   },
+   "min_runner": 10.6,
+   "min_chair": 4.0,
+   "control": {
+    "name": "keep today's \u00d821 counterbore at y 54.5 next to the \u00d813 rear access at 44",
+    "mm": -6.5,
+    "red": true
+   },
+   "verdict": "PASS"
+  }
+ },
+ "strength": {
+  "teeth_both_TF_TR (4 lips x 18)": {
+   "bearing": 2.12,
+   "lip_shear": 3.25,
+   "lip_bend": 2.3,
+   "rail_neck": 6.77
+  },
+  "teeth_TR_only (2 lips x 18, rear uplift on the rear tooth only)": {
+   "bearing": 1.06,
+   "lip_shear": 1.63,
+   "lip_bend": 1.15,
+   "rail_neck": 3.39
+  },
+  "teeth_control (4 lips x 6 mm)": {
+   "bearing": 0.71,
+   "lip_shear": 1.08,
+   "lip_bend": 0.77,
+   "rail_neck": 2.26
+  },
+  "teeth_verdict": "PASS",
+  "M6_lock": {
+   "grip_mm": {
+    "chair": 8.6,
+    "runner_head": 12.0,
+    "runner_open": 6.0
+   },
+   "bare": {
+    "chair": 1.23,
+    "runner_head": 1.71,
+    "runner_open": 0.86
+   },
+   "with_friction_mu025": {
+    "chair": 2.14,
+    "runner_head": 2.98,
+    "runner_open": 1.49
+   },
+   "friction_N": 595,
+   "uplift_washer_shear": 5.32,
+   "control_3mm_grip": 0.43,
+   "verdict": "FAIL",
+   "note": "bare = no friction credit (gate rule). Chair grip 8.6 mm and the open-rail runner hole (+25 front bolt) are short."
+  },
+  "overhang_S": {
+   "rows": [
+    {
+     "theta": 0,
+     "pos": 0,
+     "o": 32.7,
+     "chin_h": 52.0,
+     "chin": 3.55,
+     "punch": 2.72,
+     "plate": 3.17
+    },
+    {
+     "theta": 0,
+     "pos": 25,
+     "o": 57.7,
+     "chin_h": 52.0,
+     "chin": 2.24,
+     "punch": 2.24,
+     "plate": 2.6
+    },
+    {
+     "theta": 15,
+     "pos": 0,
+     "o": 55.5,
+     "chin_h": 59.0,
+     "chin": 2.98,
+     "punch": 2.17,
+     "plate": 2.52
+    },
+    {
+     "theta": 15,
+     "pos": 25,
+     "o": 80.5,
+     "chin_h": 59.0,
+     "chin": 2.16,
+     "punch": 1.72,
+     "plate": 2.0
+    },
+    {
+     "theta": 30,
+     "pos": 0,
+     "o": 65.2,
+     "chin_h": 98.4,
+     "chin": 7.22,
+     "punch": 2.23,
+     "plate": 2.59
+    },
+    {
+     "theta": 30,
+     "pos": 25,
+     "o": 90.2,
+     "chin_h": 98.4,
+     "chin": 5.42,
+     "punch": 1.73,
+     "plate": 2.01
+    }
+   ],
+   "control": {
+    "name": "rear anchor at L 100 (round 8 control)",
+    "value": 1.73,
+    "red": true
+   },
+   "verdict": "FAIL",
+   "note": "Jeep / Dune Racer: o < 0 at every tilt and position (chair fully on the seat)"
+  }
+ },
+ "ahead": {
+  "rows": [
+   {
+    "car": "M",
+    "theta": 0,
+    "pos": 0,
+    "chair_front": 235.9,
+    "runner_front": 232.3,
+    "behind": 3.6,
+    "ok": true
+   },
+   {
+    "car": "M",
+    "theta": 0,
+    "pos": 25,
+    "chair_front": 260.9,
+    "runner_front": 232.3,
+    "behind": 28.6,
+    "ok": true
+   },
+   {
+    "car": "M",
+    "theta": 15,
+    "pos": 0,
+    "chair_front": 258.7,
+    "runner_front": 256.7,
+    "behind": 2.0,
+    "ok": true
+   },
+   {
+    "car": "M",
+    "theta": 15,
+    "pos": 25,
+    "chair_front": 282.8,
+    "runner_front": 256.7,
+    "behind": 26.1,
+    "ok": true
+   },
+   {
+    "car": "M",
+    "theta": 30,
+    "pos": 0,
+    "chair_front": 268.4,
+    "runner_front": 266.4,
+    "behind": 2.0,
+    "ok": true
+   },
+   {
+    "car": "M",
+    "theta": 30,
+    "pos": 25,
+    "chair_front": 290.0,
+    "runner_front": 266.4,
+    "behind": 23.7,
+    "ok": true
+   },
+   {
+    "car": "S",
+    "theta": 0,
+    "pos": 0,
+    "chair_front": 235.9,
+    "runner_front": 231.5,
+    "behind": 4.3,
+    "ok": true
+   },
+   {
+    "car": "S",
+    "theta": 0,
+    "pos": 25,
+    "chair_front": 260.9,
+    "runner_front": 231.5,
+    "behind": 29.3,
+    "ok": true
+   },
+   {
+    "car": "S",
+    "theta": 15,
+    "pos": 0,
+    "chair_front": 258.7,
+    "runner_front": 255.7,
+    "behind": 2.9,
+    "ok": true
+   },
+   {
+    "car": "S",
+    "theta": 15,
+    "pos": 25,
+    "chair_front": 282.8,
+    "runner_front": 255.7,
+    "behind": 27.1,
+    "ok": true
+   },
+   {
+    "car": "S",
+    "theta": 30,
+    "pos": 0,
+    "chair_front": 268.4,
+    "runner_front": 266.4,
+    "behind": 2.0,
+    "ok": true
+   },
+   {
+    "car": "S",
+    "theta": 30,
+    "pos": 25,
+    "chair_front": 290.0,
+    "runner_front": 266.4,
+    "behind": 23.7,
+    "ok": true
+   }
+  ],
+  "control": {
+   "name": "old -88 nose (no cut), Jeep 30 deg",
+   "ahead_mm": 51.0,
+   "red": true
+  },
+  "verdict": "PASS"
+ },
+ "clash": {
+  "cases": [
+   {
+    "theta": 0,
+    "pos": 0,
+    "hits": [
+     [
+      "key",
+      "chair",
+      453.6
+     ]
+    ]
+   },
+   {
+    "theta": 0,
+    "pos": 25,
+    "hits": [
+     [
+      "key",
+      "chair",
+      453.6
+     ]
+    ]
+   },
+   {
+    "theta": 15,
+    "pos": 0,
+    "hits": [
+     [
+      "key",
+      "chair",
+      479.9
+     ]
+    ]
+   },
+   {
+    "theta": 15,
+    "pos": 25,
+    "hits": [
+     [
+      "key",
+      "chair",
+      923.0
+     ]
+    ]
+   },
+   {
+    "theta": 30,
+    "pos": 0,
+    "hits": [
+     [
+      "key",
+      "chair",
+      553.4
+     ]
+    ]
+   },
+   {
+    "theta": 30,
+    "pos": 25,
+    "hits": [
+     [
+      "key",
+      "chair",
+      10344.5
+     ]
+    ]
+   }
+  ],
+  "control": {
+   "name": "runner raised 2 mm into the chair",
+   "mm3": 5436.4,
+   "red": true
+  },
+  "verdict": "FAIL",
+  "note": "runner and key vs the chair base (channel + teeth). Car body and seat shells are open surfaces: the section method cannot measure them (not checked)"
+ },
+ "drop": {
+  "rows": [
+   {
+    "theta": 0,
+    "hits": [],
+    "chair_rear_at_drop": 62.4,
+    "seat_back_y": 0.0
+   },
+   {
+    "theta": 30,
+    "hits": [],
+    "chair_rear_at_drop": -19.8,
+    "seat_back_y": 0.0
+   }
+  ],
+  "control": {
+   "name": "chair 25 mm behind position 0",
+   "mm3": 67888.7,
+   "red": true
+  },
+  "verdict": "PASS",
+  "note": "chair base (with teeth) + arm rests + mid back vs runners (rails) and the back stack along the path. Car body / seat shells not checked (open surfaces)"
+ },
+ "trap": {
+  "access y 16.0": {
+   "rc": 0,
+   "verdict": "PASS",
+   "s": 8.3,
+   "tail": [
+    "|---|---|---|---|---|",
+    "| TRAP-KITOFF | 1.0 | < 10.0 mm | PASS | 2 regions; deepest at [10.0, 4.0, -4.0]..[34.0, 27.5, -3.0] |",
+    "| control: 7.5 x 40 slot cut at 23.0,16.0,26 | FAIL | must be FAIL | OK, the instrument sees | deepest 23.0 mm |",
+    "VERDICT PASS",
+    "RESULT {\"check\": \"probe trap\", \"concept\": \"access \\u00d813 at y 16.0 (chair off the car)\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"2 regions; deepest at [10.0, 4.0, -4.0]..[34.0, 27.5, -3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 23.0,16.0,26\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 23.0 mm\"}], \"info\": {}}"
+   ]
+  },
+  "access y 44.0": {
+   "rc": 0,
+   "verdict": "PASS",
+   "s": 8.3,
+   "tail": [
+    "|---|---|---|---|---|",
+    "| TRAP-KITOFF | 1.0 | < 10.0 mm | PASS | 2 regions; deepest at [10.0, 32.0, -4.0]..[34.5, 55.5, -3.0] |",
+    "| control: 7.5 x 40 slot cut at 23.0,44.0,26 | FAIL | must be FAIL | OK, the instrument sees | deepest 23.0 mm |",
+    "VERDICT PASS",
+    "RESULT {\"check\": \"probe trap\", \"concept\": \"access \\u00d813 at y 44.0 (chair off the car)\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"2 regions; deepest at [10.0, 32.0, -4.0]..[34.5, 55.5, -3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 23.0,44.0,26\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 23.0 mm\"}], \"info\": {}}"
+   ]
+  }
+ }
+}

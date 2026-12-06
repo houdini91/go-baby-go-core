@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="system-ui,sans-serif" font-size="13">
+<rect width="600" height="520" fill="#fbfaf7"/>
+<polygon points="36.3,404.0 563.7,404.0 543.2,164.0 428.0,84.0 172.0,84.0 56.8,164.0" fill="#eee8dc" stroke="#6b6a66" stroke-width="1.5"/>
+<rect x="440.8" y="319.2" width="44.8" height="49.6" fill="none" stroke="#9a3412" stroke-dasharray="3 3"/>
+<rect x="440.8" y="132.0" width="44.8" height="48.0" fill="none" stroke="#9a3412" stroke-dasharray="3 3"/>
+<rect x="114.4" y="319.2" width="44.8" height="49.6" fill="none" stroke="#9a3412" stroke-dasharray="3 3"/>
+<rect x="114.4" y="132.0" width="44.8" height="48.0" fill="none" stroke="#9a3412" stroke-dasharray="3 3"/>
+<rect x="186.4" y="20.0" width="32.0" height="448.0" fill="#3a3d42" opacity=".28"/>
+<rect x="208.8" y="100.0" width="38.4" height="323.2" fill="#e8772e" opacity=".35" stroke="#e8772e" stroke-dasharray="5 3"/>
+<rect x="140.0" y="100.0" width="68.8" height="24.0" fill="#e8772e" opacity=".35" stroke="#e8772e" stroke-dasharray="5 3"/>
+<rect x="381.6" y="20.0" width="32.0" height="448.0" fill="#3a3d42" opacity=".28"/>
+<rect x="352.8" y="100.0" width="38.4" height="323.2" fill="#e8772e" opacity=".35" stroke="#e8772e" stroke-dasharray="5 3"/>
+<rect x="391.2" y="100.0" width="68.8" height="24.0" fill="#e8772e" opacity=".35" stroke="#e8772e" stroke-dasharray="5 3"/>
+<circle cx="76.0" cy="378.4" r="24.0" fill="#e8772e" stroke="#9a3412"/>
+<circle cx="524.0" cy="378.4" r="24.0" fill="#e8772e" stroke="#9a3412"/>
+<circle cx="159.2" cy="108.0" r="24.0" fill="#e8772e" stroke="#9a3412"/>
+<circle cx="440.8" cy="108.0" r="24.0" fill="#e8772e" stroke="#9a3412"/>
+<circle cx="228.0" cy="313.4" r="5.1" fill="#1d1d1b"/>
+<circle cx="372.0" cy="313.4" r="5.1" fill="#1d1d1b"/>
+<circle cx="228.0" cy="172.8" r="5.1" fill="#1d1d1b"/>
+<circle cx="372.0" cy="172.8" r="5.1" fill="#1d1d1b"/>
+<text x="300" y="22" fill="#1d1d1b" text-anchor="middle">Chair seen from above (front at the bottom), 1 square = real size x1.6</text>
+<text x="300" y="505" fill="#6b6a66" text-anchor="middle">FRONT</text>
+<text x="300" y="44" fill="#6b6a66" text-anchor="middle">BACK (rests on the car seat back, nothing fixed)</text>
+<text x="470" y="410" fill="#9a3412" text-anchor="start">corner pad Ø30</text>
+<text x="470" y="426" fill="#9a3412" text-anchor="start">(4, no tilt)</text>
+<text x="8" y="300" fill="#3a3d42" text-anchor="start">tube under it</text>
+<text x="8" y="316" fill="#3a3d42" text-anchor="start">(20x20 steel, 2)</text>
+<text x="8" y="180" fill="#e8772e" text-anchor="start">tilt strip + toe</text>
+<text x="8" y="196" fill="#e8772e" text-anchor="start">(dashed: tilt only)</text>
+<text x="470" y="140" fill="#9a3412" text-anchor="start">strap webbing</text>
+<text x="470" y="156" fill="#9a3412" text-anchor="start">keep clear</text>
+<text x="248" y="238" fill="#1d1d1b" text-anchor="start">chair M6 x4</text>
+</svg>

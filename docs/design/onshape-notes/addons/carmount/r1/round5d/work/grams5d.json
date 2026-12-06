@@ -1,0 +1,112 @@
+{
+ "grams": {
+  "end shoe": {
+   "shoe5d_M_-1_front": 36.1,
+   "shoe5d_M_-1_rear": 36.1,
+   "shoe5d_M_1_front": 36.1,
+   "shoe5d_M_1_rear": 36.1
+  },
+  "backing bar": {
+   "bar5d_M_-1_front": 10.6,
+   "bar5d_M_-1_rear": 10.9,
+   "bar5d_M_1_front": 10.6,
+   "bar5d_M_1_rear": 10.9
+  },
+  "saddle 0\u00b0": {
+   "saddle_M_0_-1": 183.1,
+   "saddle_M_0_1": 183.1
+  },
+  "saddle 10\u00b0": {
+   "saddle_M_10_-1": 231.0,
+   "saddle_M_10_1": 231.0
+  },
+  "saddle 20\u00b0": {
+   "saddle_M_20_-1": 274.5,
+   "saddle_M_20_1": 274.5
+  },
+  "saddle 30\u00b0": {
+   "saddle_M_30_-1": 315.8,
+   "saddle_M_30_1": 315.8
+  }
+ },
+ "facts": {
+  "M": {
+   "title": "Medium: Power Wheels Jeep Wrangler",
+   "s0": {
+    "lift": 0.0,
+    "yf": 198.0,
+    "yr": 37.0,
+    "zb": 131.0,
+    "zt": 161.0,
+    "zc": 199.0,
+    "tube_len": 550,
+    "front_edge_y": 208.0,
+    "arch": true,
+    "window_block": true,
+    "plastic_above_stack_nut": 22.4,
+    "y_rear_chair_bolt": 63.5,
+    "y_stack": 43.0,
+    "top_snug": 198.8,
+    "rail_top_over_rear_tube": 37.8,
+    "fits": true
+   },
+   "s10": {
+    "lift": 0.0,
+    "yf": 198.0,
+    "yr": 37.0,
+    "zb": 131.0,
+    "zt": 161.0,
+    "zc": 199.0,
+    "tube_len": 550,
+    "front_edge_y": 219.3,
+    "arch": true,
+    "window_block": true,
+    "plastic_above_stack_nut": 28.4,
+    "y_rear_chair_bolt": 77.0,
+    "y_stack": 43.0,
+    "top_snug": 232.2,
+    "rail_top_over_rear_tube": 42.8,
+    "fits": true
+   },
+   "s20": {
+    "lift": 0.0,
+    "yf": 198.0,
+    "yr": 37.0,
+    "zb": 131.0,
+    "zt": 161.0,
+    "zc": 199.0,
+    "tube_len": 550,
+    "front_edge_y": 226.4,
+    "arch": true,
+    "window_block": true,
+    "plastic_above_stack_nut": 24.1,
+    "y_rear_chair_bolt": 90.6,
+    "y_stack": 43.0,
+    "top_snug": 256.9,
+    "rail_top_over_rear_tube": 37.3,
+    "fits": true
+   },
+   "s30": {
+    "lift": 0.0,
+    "yf": 198.0,
+    "yr": 37.0,
+    "zb": 131.0,
+    "zt": 161.0,
+    "zc": 199.0,
+    "tube_len": 550,
+    "front_edge_y": 230.1,
+    "arch": true,
+    "window_block": true,
+    "plastic_above_stack_nut": 14.4,
+    "y_rear_chair_bolt": 104.9,
+    "y_stack": 43.0,
+    "top_snug": 280.4,
+    "rail_top_over_rear_tube": 26.4,
+    "fits": true
+   },
+   "sh": 127.0,
+   "W": 563.88,
+   "ol": 307.34
+  }
+ }
+}

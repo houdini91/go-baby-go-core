@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car mount round 3, in 3D</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--card:#fff;--line:#d9d6cf;--part:#e8772e;--chair:#e9e3d6;--car:#9ea3a8;--steel:#9aa3ad;--ok:#2e7d4f;--warn:#9a3412}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--fg:#ecebe7;--mut:#a3a19b;--card:#21211f;--line:#3a3935;--ok:#6fcf97;--warn:#f0a070}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 70px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:22px;margin:44px 0 8px;border-top:1px solid var(--line);padding-top:24px}
+h3{font-size:16px;margin:16px 0 4px}
+.mut{color:var(--mut);font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;border:1.5px solid var(--part);color:var(--warn);margin:2px 4px 2px 0}
+.lead{font-size:18px;max-width:860px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:10px 0 0}
+.sw{display:inline-block;width:16px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid #0002}
+/* viewer */
+.viewer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:18px}
+#v3{height:min(68vh,700px);min-height:420px}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 2px 10px}
+.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.grp>span{font-size:12px;color:var(--mut);margin-right:2px;text-transform:uppercase;letter-spacing:.04em}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--part)}
+button.on{background:var(--part);border-color:var(--part);color:#fff}
+button:disabled{opacity:.35;cursor:default}
+#vtitle{font-weight:600;margin:2px 4px 6px}
+#vnote{font-size:13px;color:var(--mut);margin:8px 4px 0}
+/* scenes */
+.say{max-width:880px}
+.say b{font-weight:650}
+.shots{display:grid;gap:14px;margin-top:12px}
+.s1,.s3{grid-template-columns:1fr}.s2{grid-template-columns:1fr}.pair{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{width:100%;display:block;cursor:zoom-in}
+figcaption{font-size:14px;padding:8px 12px 10px;color:var(--fg)}
+figcaption .mut{font-size:13px}
+.open3d{font-size:13px;padding:3px 9px;margin-left:6px}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.note{border-left:4px solid var(--part);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0;max-width:900px}
+#zoom{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+#zoom img{max-width:96vw;max-height:94vh;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+<div class="mut">GoBabyGo chair · car mount · round 3, drawn in 3D · 2 Dec 2026</div>
+<h1>Car mount round 3, in 3D</h1>
+<div><span class="pill">APPROXIMATE CONCEPT: orange parts are quick sketches, not CAD</span><span class="pill">chair = the real CAD (l62 export)</span><span class="pill">cars = ESTIMATE shells from photos</span></div>
+<p class="lead">Same design as the round-3 page, now as 3D pictures you can turn around. Nothing new was decided here: the parts are sized from the round-3 numbers, sitting on the real chair in three car shapes (small, medium, large). Start with the viewer, then scroll: each picture says what you see, what you do and why.</p>
+<div class="legend">
+  <span><i class="sw" style="background:var(--chair)"></i>the chair (real CAD)</span>
+  <span><i class="sw" style="background:#e8772e"></i>new printed parts (approximate)</span>
+  <span><i class="sw" style="background:#9aa3ad"></i>screws, nuts, washers</span>
+  <span><i class="sw" style="background:#9ea3a8"></i>car body (estimate)</span>
+  <span><i class="sw" style="background:#80858c"></i>car seat (bumpy, hollow)</span>
+  <span><i class="sw" style="background:#d8232a"></i>pen marks</span>
+</div>
+
+<section class="viewer" aria-label="interactive 3D viewer">
+  <div id="vtitle">Loading the 3D models…</div>
+  <div class="bar">
+    <div class="grp" id="g-scene"><span>Scene</span></div>
+  </div>
+  <div class="bar">
+    <div class="grp" id="g-car"><span>Car</span></div>
+    <div class="grp" id="g-angle"><span>Tilt</span></div>
+    <div class="grp" id="g-step"><span>Step</span></div>
+    <div class="grp" id="g-view"><span>View</span></div>
+    <div class="grp" id="g-tog"><span>Show</span></div>
+  </div>
+  <div id="v3" class="v3-host"></div>
+  <div id="vnote">Drag to turn · scroll or pinch to zoom · right-drag or Shift-drag to move. "Cut open" slices the car (and the car seat) so you can see inside; the chair is never cut except in the side section.</div>
+</section>
+
+<h2 id="s-a">1. No tilt, car seat in (the usual case)</h2>
+<p class="say"><b>You see:</b> the chair stands on four small orange pucks on the car seat. Its own four bottom screws (M6) go straight down through the car seat into one orange <b>under-plate</b> hidden inside the seat. The plate's front edge leans on the inside of the seat's front wall. A <b>fin</b> on the chair back drops into a <b>slot pad</b> on the back of the car's seat back.
+<b>You do:</b> drill four holes through the car seat where the chair's holes are, put the plate underneath, screw down. <b>Why:</b> thin seat plastic on its own takes only 0.43× of a hard stop; the plate's front edge pushes on the seat's front wall instead (17×), so the screws only hold the chair down (3.2×).</p>
+<div class="shots s2">
+  <figure><img src="img/a_M_iso.png" alt="No tilt seat in, medium car, front three-quarter view, car cut open"><figcaption>Medium car, cut open at the left. The orange plate is inside the seat, under the chair. <button class="open3d" data-s='{"scene":"a","car":"M","view":"iso"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/a_M_section.png" alt="Section through the left screws"><figcaption>Cut through the left pair of screws. Top to bottom: screw and washer → chair → puck → car seat skin → under-plate → nut. Behind: fin into the slot pad. <button class="open3d" data-s='{"scene":"a","car":"M","view":"side"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/a_M_rear.png" alt="Rear view"><figcaption>From behind, nothing cut: the fin (a T on the chair's z296 screw pair) drops into the pad on the back of the seat back. <button class="open3d" data-s='{"scene":"a","car":"M","view":"rear","cut":false}'>open in 3D</button></figcaption></figure>
+</div>
+<div class="shots pair" style="margin-top:14px">
+  <figure><img src="img/a_S_iso.png" alt="Small car"><figcaption>The same parts in the small car (CLA45, narrow seat). <button class="open3d" data-s='{"scene":"a","car":"S"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/a_L_iso.png" alt="Large car"><figcaption>And in the large car (Dune Racer). Only the plate size and the pad's height change per car. <button class="open3d" data-s='{"scene":"a","car":"L"}'>open in 3D</button></figcaption></figure>
+</div>
+
+<h2 id="s-b">2. No tilt, car seat out</h2>
+<p class="say"><b>You see:</b> the car seat lifted out. An orange <b>bridge base</b> lies on the ledges around the opening. Two deep ribs (10 × 70 mm) hang into the opening, and a lip at the front pushes on the opening's front wall. <b>You do:</b> put the base on the ledges, fix it with 4 small screws and printed backing bars under the ledges, then screw the chair on with the same 4 M6 (nuts sit in the ribs). <b>Why:</b> the ribs stop the base sagging across the opening (2.44×; round 1's thin rails were 0.40×) and the front lip takes the push (11×). Check first that nothing (like a battery) sits in the opening.</p>
+<div class="shots s3">
+  <figure><img src="img/b_M_iso.png" alt="Seat out iso"><figcaption>Medium car, seat out, cut open at the left. <button class="open3d" data-s='{"scene":"b","car":"M"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/b_M_section.png" alt="Seat out section"><figcaption>Section through the left screws: the ribs hang into the opening; the front lip sits against the front ledge. <button class="open3d" data-s='{"scene":"b","car":"M","view":"side"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/b_M_H40_20_section.png" alt="Seat out with riser and 20 degree wedge"><figcaption>Seat out with tilt: the 40 mm riser keys onto the base (2 unequal tenons) and the 20° wedge sits on top. The pad is fitted higher for this height. <button class="open3d" data-s='{"scene":"b","car":"M","angle":20,"view":"side"}'>open in 3D</button></figcaption></figure>
+</div>
+
+<h2 id="s-c">3. Tilt: add one wedge per angle</h2>
+<p class="say"><b>You see:</b> an orange wedge between the pucks and the chair. It is screwed to the same under-plate through its outer four holes (screw heads in pockets, under the chair). The chair drops into a shallow socket on top of the wedge (a 6 mm rim at the front and sides) and the same 4 M6 lock it. <b>You do:</b> to change angle, child out, undo 4 screws, lift the chair, swap the wedge, chair back on. <b>Why:</b> the rim takes the push (7.1×), turned the wrong way round the holes miss by 21 mm, and every wedge has the same footprint, so the car is drilled once.</p>
+<div class="shots s3">
+  <figure><img src="img/c_M_10_section.png" alt="10 degrees"><figcaption>10°. <button class="open3d" data-s='{"scene":"c","car":"M","angle":10,"view":"side"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/c_M_20_section.png" alt="20 degrees"><figcaption>20°. <button class="open3d" data-s='{"scene":"c","car":"M","angle":20,"view":"side"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/c_M_30_section.png" alt="30 degrees"><figcaption>30°. The chair's back keeps resting on the top of the seat back; only the front rises. <button class="open3d" data-s='{"scene":"c","car":"M","angle":30,"view":"side"}'>open in 3D</button></figcaption></figure>
+</div>
+<div class="shots s2" style="margin-top:14px">
+  <figure><img src="img/c_M_30_iso.png" alt="30 degrees iso"><figcaption>30° from the front. <button class="open3d" data-s='{"scene":"c","car":"M","angle":30}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/c_S_30_section.png" alt="small car 30"><figcaption>Small car at 30°. Its seat back is taller, so the wedge is lower; round 3 found the steering wheel has to come off from 20° in this car. <button class="open3d" data-s='{"scene":"c","car":"S","angle":30,"view":"side"}'>open in 3D</button></figcaption></figure>
+</div>
+<p class="mut" id="wedge-table"></p>
+
+<h2 id="s-d">4. Exploded: every part and screw, in order</h2>
+<p class="say"><b>You see:</b> the parts pulled apart along the way they go together, with the car seat cut open. From the top: 4 × M6 with Ø20 washers → chair → 4 pucks → car seat → under-plate → 4 nuts. Behind: the fin with its 2 × M5, and the slot pad with its 2 × M5, penny washers and nuts (those sit on the front face of the seat back). <b>Why it matters:</b> no metal rails, no stay, no jaw; one plate, four pucks, a fin and a pad, all stock screws.</p>
+<div class="shots s2">
+  <figure><img src="img/d_M_notilt.png" alt="Exploded no tilt"><figcaption>No tilt. <button class="open3d" data-s='{"scene":"d","car":"M"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/d_M_20.png" alt="Exploded 20 degrees"><figcaption>20° wedge: 4 M6 into captive nuts in the wedge on top, 4 shorter M6 from the wedge pockets down to the plate below. <button class="open3d" data-s='{"scene":"d","car":"M","angle":20}'>open in 3D</button></figcaption></figure>
+</div>
+
+<h2 id="s-e">5. Fitting it: position with the chair, then fix</h2>
+<p class="say"><b>Your sequence, designed in.</b> You place the whole assembled chair where you want it, mark it, lift the chair off, fix the parts, and put the chair back. Each part is its own drilling template, and the fin lifts straight out of its slot, so nothing moves when the chair comes off. (To fit the plate under the seat skin you need to reach the seat's underside; most ride-on seats unscrew. Not checked on a real car.)</p>
+<div class="steps">
+  <figure><img src="img/e_1.png" alt="step 1"><figcaption><b>1</b> Put the assembled chair in the car: pucks, fin and pad already on it. <button class="open3d" data-s='{"scene":"e","step":1}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/e_2.png" alt="step 2"><figcaption><b>2</b> Check it sits flat (swap pucks where it rocks). Draw round it, one tack screw in the pad. <button class="open3d" data-s='{"scene":"e","step":2}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/e_3.png" alt="step 3"><figcaption><b>3</b> Undo the 4 M6 and lift the chair straight up. The fin leaves the slot; pucks and pad stay. <button class="open3d" data-s='{"scene":"e","step":3}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/e_4.png" alt="step 4"><figcaption><b>4</b> Drill through each part's own holes. Fit the under-plate below the seat skin, screw the pad on. <button class="open3d" data-s='{"scene":"e","step":4}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/e_5.png" alt="step 5"><figcaption><b>5</b> Put the chair back: fin into the slot, 4 M6 into the plate. Done. <button class="open3d" data-s='{"scene":"e","step":5}'>open in 3D</button></figcaption></figure>
+</div>
+
+<h2 id="s-f">6. Close-up: the back fin in the slot pad</h2>
+<p class="say"><b>You see:</b> the fin, bolted to the chair's z296 screw pair, hangs over the top of the car seat back and down into an upward-open slot in the pad. The pad sits on 3 small bosses (so an uneven surface doesn't matter) and is held by 2 × M5 with penny washers, or zip ties. <b>Why:</b> the slot walls stop the chair top wobbling sideways, the seat back stops it going backwards, and because the slot is open on top the chair lifts straight out. With tilt the fin just sits deeper in the slot (<span id="fin-range">…</span> here), so no adjusting.</p>
+<div class="shots s2">
+  <figure><img src="img/f_M_0.png" alt="fin no tilt"><figcaption>No tilt, from behind on the left, car and pad cut down the middle. <button class="open3d" data-s='{"scene":"f","car":"M"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/f_M_30.png" alt="fin 30"><figcaption>30° tilt, from behind. The fin is the T bolted to the chair back. <button class="open3d" data-s='{"scene":"f","car":"M","angle":30,"view":"f2"}'>open in 3D</button></figcaption></figure>
+</div>
+
+<h2 id="s-g">7. Close-up: pucks on a bumpy seat</h2>
+<p class="say"><b>You see:</b> a cut through the front pair of screws. The car seat top (the dark wavy line) is bumpy and curves up at the ends; the chair's underside is flat. Each screw has its own puck that fills the gap at that spot. <b>You do:</b> in the dry fit, pick the puck (0, 2, 4, 6 or 8 mm) that stops the chair rocking at each screw; tightening the screw takes up the last millimetre. <b>Why:</b> the chair stands only on the 4 pucks, so humps and dips between them don't matter. It adds about 3 mm of height.</p>
+<div class="shots s2">
+  <figure><img src="img/g_M.png" alt="puck section front"><figcaption>Front view of the cut. <button class="open3d" data-s='{"scene":"g","car":"M"}'>open in 3D</button></figcaption></figure>
+  <figure><img src="img/g_M_2.png" alt="puck section angled"><figcaption>Same cut from above: you can see the bumps behind the cut, and the pucks at the back screws too. <button class="open3d" data-s='{"scene":"g","car":"M","view":"g2"}'>open in 3D</button></figcaption></figure>
+</div>
+<div class="note">The bumps in these pictures (about ±4 mm, rising 15–25 mm at the ends) are invented to match your description ("mostly bumpy and curves up at the ends"). Measure the real seat on the Jeep before the pucks are finalised.</div>
+
+<h2 id="s-n">What is real and what is approximate</h2>
+<table>
+<tr><th>thing</th><th>where it comes from</th><th>how sure</th></tr>
+<tr><td>the chair</td><td>the real CAD export (l62: base, arm rests, backs, wings), in its own frame</td><td>exact</td></tr>
+<tr><td>orange parts (plate, pucks, base, wedges, riser, fin, pad, backing bars)</td><td>quick shapes sized from the round-3 numbers (pucks Ø30, ribs 10 × 70, socket rim 6, riser 40, fin 14 thick)</td><td><b>approximate concept</b>: no fillets, no print orientation, no CAD</td></tr>
+<tr><td>screws, nuts, washers</td><td>plain cylinders and hexes at the real hole positions (chair M6 pattern 90 × 87.9, z296 M5 pair)</td><td>positions exact, shapes simplified</td></tr>
+<tr><td>cars</td><td>round-1 ESTIMATE box shells (photo-scaled or by analogy); the seat is drawn hollow, 3 mm skin, bumpy</td><td><b>estimate</b> (±10–15 %), seat-out ledges are guesses</td></tr>
+<tr><td>chair position</td><td>chair back resting on the top of the car seat back (round 3); wedges per car, per angle</td><td>same rule as the round-3 legroom proof</td></tr>
+</table>
+<div id="nums"></div>
+<p class="mut">Not checked here (as in round 3): pinch, finger traps, printability and assembly need real CAD shapes. Clash checks of the sketch parts: against the car shells, none (work/facts.json); against the real chair, none except the pucks' 2.5 mm key tabs, which go into the proposed underside sockets (round 3, chair change 2), and a 1.2 mm nut graze in the small car (work/clash_chair.json; its control, a box 5 mm into the chair, reads 5.0). Two things were trimmed to get there: the 30° wedge top is cut flat to the chair underside, and the H40 pad has its top front corner cut back so the chair back clears it. Files: page4/work/build.py (meshes and scenes), viewer.js, presets.js, work/render_all.sh (pictures).</p>
+</main>
+<div id="zoom"><img alt=""></div>
+
+<script type="module">
+import { Viewer, CSS } from './viewer.js';
+import { SCENES, preset } from './presets.js';
+const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+const host = document.getElementById('v3');
+const v = new Viewer(host, {});
+const S = { scene: 'a', car: 'M', angle: undefined, step: 1, view: 'side', cut: true, labels: true, exploded: false };
+const ANG = { b: [0, 20], c: [0, 10, 20, 30], d: [0, 20], f: [0, 10, 20, 30] };
+const VIEWS = { a: ['iso', 'side', 'rear'], b: ['iso', 'side', 'rear'], c: ['iso', 'side', 'rear'], d: ['exploded', 'side'], e: ['iso'], f: ['f', 'f2'], g: ['g', 'g2'] };
+const VNAME = { iso: 'Front 3/4', side: 'Side section', rear: 'Rear', exploded: 'Angled', f: 'Behind left', f2: 'Behind', g: 'Front', g2: 'From above', wide: 'Wide' };
+function btn(parent, label, on, fn, dis) { const b = document.createElement('button'); b.textContent = label; if (on) b.classList.add('on'); if (dis) b.disabled = true; b.onclick = fn; parent.appendChild(b); }
+function clear(id) { const g = document.getElementById(id); [...g.querySelectorAll('button')].forEach((b) => b.remove()); return g; }
+function ui() {
+  let g = clear('g-scene'); for (const [k, n] of Object.entries(SCENES)) btn(g, n, S.scene === k, () => { S.scene = k; S.view = VIEWS[k][0]; S.angle = k === 'c' ? 20 : undefined; S.exploded = false; go(); });
+  g = clear('g-car'); for (const k of ['S', 'M', 'L']) btn(g, { S: 'Small', M: 'Medium', L: 'Large' }[k], S.car === k && S.scene !== 'e', () => { S.car = k; go(); }, S.scene === 'e');
+  g = clear('g-angle'); const A = ANG[S.scene];
+  document.getElementById('g-angle').style.display = A ? '' : 'none';
+  if (A) for (const a of A) btn(g, S.scene === 'b' && a === 20 ? '20° + H40 riser' : a + '°', (S.angle || 0) === a, () => { S.angle = a || undefined; go(true); });
+  g = clear('g-step'); document.getElementById('g-step').style.display = S.scene === 'e' ? '' : 'none';
+  for (let i = 1; i <= 5; i++) btn(g, String(i), S.step === i, () => { S.step = i; go(true); });
+  g = clear('g-view'); for (const k of VIEWS[S.scene]) btn(g, VNAME[k], S.view === k, () => { S.view = k; go(); });
+  g = clear('g-tog');
+  btn(g, 'Cut open', S.cut, () => { S.cut = !S.cut; go(true); }, ['f', 'g'].includes(S.scene));
+  btn(g, 'Exploded', S.exploded || S.scene === 'd', () => { S.exploded = !S.exploded; go(true, true); }, !['a', 'b', 'c'].includes(S.scene));
+  btn(g, 'Labels', S.labels, () => { S.labels = !S.labels; v.labelsOn = S.labels; v.requestRender(); ui(); });
+}
+function go(keepCam, animate) {
+  const { id, o } = preset(v.data, S);
+  if (S.exploded && ['a', 'b', 'c'].includes(S.scene)) { o.hide = ['car']; }
+  o.keepCam = !!keepCam;
+  const target = S.exploded ? 1 : (o.explode || 0);
+  if (animate) o.explode = S.exploded ? 0 : 1;
+  v.show(id, o);
+  if (animate) { const t0 = performance.now(), from = o.explode; const step = (t) => { const k = Math.min((t - t0) / 700, 1); v.setExplode(from + (target - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  else if (S.exploded) v.setExplode(1);
+  document.getElementById('vtitle').textContent = (o.title || v.data.configs[id].title) + (S.exploded && S.scene !== 'd' ? ' (exploded)' : '');
+  ui();
+}
+await v.load('./');
+v.labelsOn = true; go();
+// fill numbers from the model
+const F = v.data.facts;
+const fr = F.M.pads.in.fin_in_slot; document.getElementById('fin-range').textContent = `${Math.min(...Object.values(fr)).toFixed(0)}–${Math.max(...Object.values(fr)).toFixed(0)} mm of fin in the slot over no tilt…30°`;
+const rows = ['S', 'M', 'L'].map((k) => { const f = F[k]; return `<tr><td>${f.title}</td><td>${(f.z0 - f.sh).toFixed(0)} mm</td><td>${Math.min(...f.pucks_in).toFixed(1)}–${Math.max(...f.pucks_in).toFixed(1)} mm</td><td>${f.pads.in.slot_len.toFixed(0)} × ${f.pads.in.slot_depth.toFixed(0)} mm</td><td>${f.wedge_front ? f.wedge_front.map((x) => x.toFixed(0)).join(' / ') + ' mm' : ''}</td></tr>`; }).join('');
+document.getElementById('nums').innerHTML = `<h3>Numbers read off these models (approximate)</h3><table><tr><th>car</th><th>chair underside above the nominal seat top</th><th>pucks in this model</th><th>slot (length × depth)</th><th>wedge height at the front (incl. 6 mm rim), 0/10/20/30°</th></tr>${rows}</table>`;
+document.querySelectorAll('.open3d').forEach((b) => b.addEventListener('click', () => {
+  Object.assign(S, { angle: undefined, step: 1, cut: true, exploded: false, view: undefined }, JSON.parse(b.dataset.s));
+  if (!S.view) S.view = VIEWS[S.scene][0];
+  go(); document.querySelector('.viewer').scrollIntoView({ behavior: 'smooth' });
+}));
+const z = document.getElementById('zoom');
+document.querySelectorAll('figure img').forEach((im) => im.addEventListener('click', () => { z.querySelector('img').src = im.src; z.style.display = 'flex'; }));
+z.onclick = () => (z.style.display = 'none');
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{"concept":"carmount A wedge stack (mech r1 hand numbers)","fuse_N":348,
+ "allowables":{"in_layer":40,"cross_layer":18,"bearing":25,"bearing_local":45,"shear":18,"stall":9},"hot_factor":0.3333,
+ "items":[
+  {"name":"chair pan: M6 head+washer on Ø20 counterbore floor, 1505 N per rear bolt (30 deg, 1.4 kN hit)","kind":"bearing","rule":"STR-LATCH","F":"1505","load_N":696,"A":283,"allow":"bearing"},
+  {"name":"chair pan: M6 shank bearing 6x16, 1400 N / 4 bolts","kind":"bearing","rule":"STR-LATCH","F":"350","load_N":348,"A":96,"allow":"bearing"},
+  {"name":"wedge: nut + Ø18 washer pull, 1505 N","kind":"bearing","rule":"STR-LATCH","F":"1505","load_N":696,"A":226,"allow":"bearing"},
+  {"name":"wedge: saddle-notch faces on 2020, 1400 N over 4 x (20x12)","kind":"bearing","rule":"STR-LATCH","F":"1400","load_N":696,"A":960,"allow":"bearing"},
+  {"name":"wedge web shear at nut boss, 1505 N on 2 webs 4 x 30 (ESTIMATE section)","kind":"shear","rule":"STR-LATCH","F":"1505","load_N":696,"A":"240*1.5","allow":"shear"},
+  {"name":"back link: 2 PETG links 20x10, 1 kN tension (ESTIMATE share), M5 hole bearing 5x10","kind":"bearing","rule":"STR-LATCH","F":"500","load_N":348,"A":50,"allow":"bearing"},
+  {"name":"CONTROL back link 6 mm thick, single link","kind":"bearing","rule":"STR-LATCH","control":true,"F":"1000","load_N":348,"A":30,"allow":"bearing"}
+ ]}

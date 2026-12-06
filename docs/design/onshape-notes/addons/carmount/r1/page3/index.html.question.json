@@ -1,0 +1,23 @@
+{
+ "questions": [
+  {
+   "header": "Car mount",
+   "question": "Go with the simplified kit (no-tilt first: chair screwed through the seat into a printed under-plate or bridge base, levelling pucks, back fin in a slot pad; tilt adds one keyed wedge per angle on the same holes) as the base for CAD?",
+   "options": [
+    {
+     "label": "Yes, simplified kit (Recommended)",
+     "description": "No metal, no jaw, no stay. A plate face, not the screws, takes the crash push (17x; screws alone 0.43x). The fin keeps headrest wobble at 1.4 mm or less under 50 N (up to 6.9 mm without it). Per-car wedges; the 40 mm riser only with the seat out. About 40 shekels no-tilt, 95 with tilt (ESTIMATE)."
+    },
+    {
+     "label": "Same kit, but generic wedges",
+     "description": "The same 4 wedges for every car, no measuring. Up to 36 mm less rear room at 30 degrees, and a toothed base is needed to slide them."
+    },
+    {
+     "label": "Simplest: screws + zip ties only",
+     "description": "No printed parts beyond backing plates. Bolts in thin plastic hold 0.43x the crash push, the back is steady only if the seat back reaches the chair's holes (3 of 13 cars), and there is no tilt."
+    }
+   ],
+   "multiSelect": false
+  }
+ ]
+}
