@@ -612,7 +612,7 @@
   },
   "rule": "aligned nut fits (overlap <= 0.5 mm3); the walls are hit within 10 deg of turn (> 0.5 mm3) and the overlap keeps rising to >= 5 mm3 at 30 deg. (First run used \">= 5 mm3 at every 10-30 deg\": 4.98 at 10 deg read FAIL although contact starts before 5 deg; that rule measured how fast the overlap grows, not whether the nut turns.)",
   "paper": "corner circle 5.77 vs pocket flats 5.15: 0.62 mm of corner engagement per side",
-  "control": "round \u00d811.6 pocket: every angle <= 0.5 mm3 (red = the instrument sees a free nut)",
+  "control": "round Ø11.6 pocket: every angle <= 0.5 mm3 (red = the instrument sees a free nut)",
   "verdict": "PASS"
  },
  "stack_unchanged": {
@@ -856,7 +856,7 @@
    "control": 0.43
   },
   "lips": {
-   "verdict": "PASS",
+   "verdict": "PASS, control not recorded",
    "control": {
     "name": "lips_control_6mm_teeth (min)",
     "value": 0.73,
@@ -865,7 +865,7 @@
    }
   },
   "rear_tooth": {
-   "verdict": "PASS",
+   "verdict": "PASS, control not recorded",
    "control": {
     "name": "control_bolts_missing",
     "value": 1.1,
@@ -873,7 +873,7 @@
     "source": "copied from proofs13.json strength.rear_tooth_moment.control_bolts_missing (not recomputed); proofs13.json records no red flag for it"
    }
   },
-  "note": "paper (proofs13 functions, unchanged formulas): bores / flares became teardrops with the peak in +x (print up), so their y extent (the bearing direction) is still the \u00d86.6 / \u00d813 circle; washer / nut pockets keep their y and z sizes."
+  "note": "paper (proofs13 functions, unchanged formulas): bores / flares became teardrops with the peak in +x (print up), so their y extent (the bearing direction) is still the Ø6.6 / Ø13 circle; washer / nut pockets keep their y and z sizes."
  },
  "print_residual": {
   "runner_0_0": {
@@ -944,7 +944,7 @@
  },
  "print_r13_before": {
   "runner_0_0": {
-   "verdict": "FAIL",
+   "verdict": "FAIL, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -963,7 +963,7 @@
    ]
   },
   "runner_15_0": {
-   "verdict": "FAIL",
+   "verdict": "FAIL, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -982,7 +982,7 @@
    ]
   },
   "runner_30_0": {
-   "verdict": "FAIL",
+   "verdict": "FAIL, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1001,7 +1001,7 @@
    ]
   },
   "runner_15_56": {
-   "verdict": "FAIL",
+   "verdict": "FAIL, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1020,7 +1020,7 @@
    ]
   },
   "runner_30_66": {
-   "verdict": "FAIL",
+   "verdict": "FAIL, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1039,7 +1039,7 @@
    ]
   },
   "spool": {
-   "verdict": "PASS",
+   "verdict": "PASS, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1058,7 +1058,7 @@
    ]
   },
   "key_0": {
-   "verdict": "PASS",
+   "verdict": "PASS, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1077,7 +1077,7 @@
    ]
   },
   "key_15": {
-   "verdict": "PASS",
+   "verdict": "PASS, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1096,7 +1096,7 @@
    ]
   },
   "key_30": {
-   "verdict": "PASS",
+   "verdict": "PASS, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1115,7 +1115,7 @@
    ]
   },
   "layer11": {
-   "verdict": "PASS",
+   "verdict": "PASS, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1134,7 +1134,7 @@
    ]
   },
   "layer25": {
-   "verdict": "FAIL",
+   "verdict": "FAIL, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1153,7 +1153,7 @@
    ]
   },
   "layer44": {
-   "verdict": "FAIL",
+   "verdict": "FAIL, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -1172,7 +1172,7 @@
    ]
   },
   "foot": {
-   "verdict": "FAIL",
+   "verdict": "FAIL, control not recorded here (recorded in commit dd45856 proofs13_l.json print.<part>.controls)",
    "rows": [
     {
      "rule": "PRINT-UNSUP",

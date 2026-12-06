@@ -107,7 +107,8 @@ All new flanks are 50° from the bed.
 | foot nut anti-spin | PASS: aligned 0.03 mm³; turned 5 / 10 / 30° gives 0.92 / 4.98 / 13.5 mm³ | round Ø11.6 pocket: ≤ 0.04 at every angle |
 | stack u-extent unchanged (12 parts) | PASS: identical before/after | layer 25 1 mm thinner: flagged |
 | tilt code (2D) | PASS: wrong key ≥ 1.0 short | same-tilt pair 0.0 |
-| teeth_hold, ligaments, click, lock, lips, rear tooth (paper) | PASS. Lock 2.37 / 2.95 / 2.09; click interference 0.3; ligament minimum 4.5 | as in proofs13 (3 mm grip 0.43, page-13 layout) |
+| teeth_hold, ligaments, click, lock (paper) | PASS. Lock 2.37 / 2.95 / 2.09; click interference 0.3; ligament minimum 4.5 | as in proofs13 (3 mm grip 0.43, page-13 layout, Ø13 beside the 54.5 counterbore −6.5, r11 bump 0.0) |
+| lips, rear tooth (paper) | PASS, control not recorded | proofs13.json has values only (6 mm teeth 0.73, bolts missing 1.1), no red flag |
 
 - The foot anti-spin rule was rewritten after its first run. The first rule, "≥ 5 mm³ at every angle from 10 to 30°", read 4.98 at 10° and gave FAIL although contact starts before 5°. The rule now says "contact within 10°, rising to ≥ 5 mm³ by 30°". Both rules and the raw numbers are in the json.
 - Stop gap: pending (chair STLs). The check above only shows that the stack parts' u extents did not change.
