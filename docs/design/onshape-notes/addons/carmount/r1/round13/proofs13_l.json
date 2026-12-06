@@ -155,7 +155,7 @@
   "runner_0_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.2,
+   "s": 1.1,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -182,13 +182,20 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   },
    "nose_planes_from": "none: theta 0 has no nose cut and no window (nose_lines not called)",
    "lock_holes": "cap15"
   },
   "runner_15_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.7,
+   "s": 1.6,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -215,13 +222,20 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
-   "nose_planes_from": "chair_facts.json",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   },
+   "nose_planes_from": "n/a",
    "lock_holes": "cap15"
   },
   "runner_30_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 2.3,
+   "s": 2.2,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -248,13 +262,20 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
-   "nose_planes_from": "chair_facts.json",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   },
+   "nose_planes_from": "n/a",
    "lock_holes": "cap15"
   },
   "runner_15_56": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.6,
+   "s": 1.5,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -281,13 +302,20 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
-   "nose_planes_from": "chair_facts.json",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   },
+   "nose_planes_from": "n/a",
    "lock_holes": "cap15"
   },
   "runner_30_66": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 2.0,
+   "s": 1.9,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -314,7 +342,14 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
-   "nose_planes_from": "chair_facts.json",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   },
+   "nose_planes_from": "n/a",
    "lock_holes": "cap15"
   },
   "spool": {
@@ -346,7 +381,14 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "plate on the bed"
+   "orientation": "plate on the bed",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   }
   },
   "key_0": {
    "rc": 0,
@@ -377,7 +419,14 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "standing on its bottom end (T section in the bed plane)"
+   "orientation": "standing on its bottom end (T section in the bed plane)",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   }
   },
   "key_15": {
    "rc": 0,
@@ -408,7 +457,14 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "standing on its bottom end (T section in the bed plane)"
+   "orientation": "standing on its bottom end (T section in the bed plane)",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   }
   },
   "key_30": {
    "rc": 0,
@@ -439,12 +495,19 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "standing on its bottom end (T section in the bed plane)"
+   "orientation": "standing on its bottom end (T section in the bed plane)",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   }
   },
   "layer11": {
    "rc": 0,
    "verdict": "PASS",
-   "s": 0.9,
+   "s": 0.8,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -470,7 +533,14 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "rear face on the bed (front face up)"
+   "orientation": "rear face on the bed (front face up)",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   }
   },
   "layer25": {
    "rc": 0,
@@ -501,7 +571,14 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "rear face on the bed (front face up)"
+   "orientation": "rear face on the bed (front face up)",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   }
   },
   "layer44": {
    "rc": 0,
@@ -532,12 +609,19 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "rear face on the bed (front face up)"
+   "orientation": "rear face on the bed (front face up)",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   }
   },
   "foot": {
    "rc": 0,
    "verdict": "PASS",
-   "s": 2.0,
+   "s": 1.9,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -563,7 +647,14 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "rear face on the bed (front face up)"
+   "orientation": "rear face on the bed (front face up)",
+   "run": {
+    "commit": "bbcecd4",
+    "work_dirty": false,
+    "date": "2026-12-06 15:49",
+    "lock_holes": "cap15",
+    "cache": "m2"
+   }
   }
  },
  "car_shells": {
@@ -831,7 +922,7 @@
    "red": true
   },
   "verdict": "PASS",
-  "note": "the stop gap itself (scene12) needs the chair STLs: pending; with the stack u extents unchanged it carries over from proofs13 back.stop_gap"
+  "note": "stop gap: pending (chair STLs). This check only shows that the print pass did not move the stack parts' mating faces (u extents, front-face area); it is not a stop-gap proof."
  },
  "tilt_code": {
   "matrix": {
@@ -2315,33 +2406,167 @@
   "rule": "3D wall from the rear-groove cavity (+ tents) to every front-face feature >= 1.5 mm",
   "control": "the cavity moved toward the front by (its wall + 0.5): < 1.5 (red)",
   "mesh": "SDF h 0.25, no smooth-subtract rounding (cutters as drawn)",
-  "verdict": "PASS"
+  "analytic_groove_to_m6": {
+   "value": 1.5,
+   "formula": "domino lane v 7.5 - (lane_head 5 / 2 + sock_c 0.2) - M6 r 3.3",
+   "pre_existing": true,
+   "note": "the tent does not change it; carry to CAD (#26) as a named constant check"
+  },
+  "tent_apex_min_wall": 2.373,
+  "verdict": "AT LIMIT (pre-existing, analytic = limit; UNDET at h 0.25 mesh)"
  },
  "trap_layers": {
   "rows": {
    "layer25 0": {
     "rc": 0,
     "verdict": "PASS",
-    "s": 24.5,
+    "s": 24.4,
     "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 0 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[23.1, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.3,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 31.8 mm\"}], \"info\": {}}",
     "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 0 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[23.1, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.3,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 31.8 mm\"}], \"info\": {}}"
    },
    "layer25 30": {
     "rc": 0,
     "verdict": "PASS",
-    "s": 22.2,
+    "s": 22.1,
     "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 30 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[20.1, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 9.6,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 31.8 mm\"}], \"info\": {}}",
     "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 30 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[20.1, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 9.6,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 31.8 mm\"}], \"info\": {}}"
    },
    "layer44 15": {
     "rc": 0,
     "verdict": "PASS",
-    "s": 34.1,
+    "s": 34.4,
     "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 15 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[42.3, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 20.8,19.9,22.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 37.2 mm\"}], \"info\": {}}",
     "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 15 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[42.3, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 20.8,19.9,22.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 37.2 mm\"}], \"info\": {}}"
    }
   },
-  "rule": "probe.py TRAP-KITOFF < 10 mm (its own 7.5 x 40 slot control must FAIL, else UNDETERMINED)",
+  "green_control": {
+   "rc": 0,
+   "verdict": "PASS",
+   "s": 27.4,
+   "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"green control: block with a \\u00d813 through hole\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.3,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 36.0 mm\"}], \"info\": {}}",
+   "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"green control: block with a \\u00d813 through hole\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.3,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 36.0 mm\"}], \"info\": {}}"
+  },
+  "rule": "probe.py TRAP-KITOFF < 10 mm from the side face (its own 7.5 x 40 slot control must FAIL, and the green control - a block with a \u00d813 through hole - must PASS; else UNDETERMINED)",
   "verdict": "PASS"
+ },
+ "trap_m6": {
+  "rows": {
+   "layer11 front (as designed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 3.7,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer11 M6 hole from the front face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 16.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [4.5, -8.0, 17.0]..[20.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 19.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer11 M6 hole from the front face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 16.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [4.5, -8.0, 17.0]..[20.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 19.0 mm\"}], \"info\": {}}"
+   },
+   "layer11 rear (as designed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 3.6,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer11 M6 hole from the rear face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 22.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [-12.5, -8.0, 17.0]..[9.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.0,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 22.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer11 M6 hole from the rear face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 22.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [-12.5, -8.0, 17.0]..[9.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.0,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 22.5 mm\"}], \"info\": {}}"
+   },
+   "layer11 front (green: hole and pocket filled)": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 3.0,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer11 M6 hole from the front face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer11 M6 hole from the front face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}"
+   },
+   "layer11 rear (green: hole and pocket filled)": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 3.0,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer11 M6 hole from the rear face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.0,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer11 M6 hole from the rear face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.0,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}"
+   },
+   "layer25 front (as designed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 3.9,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 M6 hole from the front face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 31.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [3.5, -8.0, 17.0]..[34.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 33.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 M6 hole from the front face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 31.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [3.5, -8.0, 17.0]..[34.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 33.5 mm\"}], \"info\": {}}"
+   },
+   "layer25 rear (as designed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 3.8,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 M6 hole from the rear face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 36.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [-12.5, -8.0, 17.0]..[23.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 25.0,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 36.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 M6 hole from the rear face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 36.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [-12.5, -8.0, 17.0]..[23.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 25.0,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 36.5 mm\"}], \"info\": {}}"
+   },
+   "layer25 front (green: hole and pocket filled)": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 4.9,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 M6 hole from the front face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 M6 hole from the front face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}"
+   },
+   "layer25 rear (green: hole and pocket filled)": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 4.9,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 M6 hole from the rear face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 25.0,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 M6 hole from the rear face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 25.0,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}"
+   },
+   "layer44 front (as designed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 4.3,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 M6 hole from the front face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 50.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [3.5, -8.0, 17.0]..[53.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 36.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 M6 hole from the front face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 50.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [3.5, -8.0, 17.0]..[53.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 36.0 mm\"}], \"info\": {}}"
+   },
+   "layer44 rear (as designed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 4.3,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 M6 hole from the rear face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 55.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [-12.5, -8.0, 17.0]..[42.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 44.0,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 38.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 M6 hole from the rear face (as designed)\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 55.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"1 regions; deepest at [-12.5, -8.0, 17.0]..[42.5, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 44.0,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 38.5 mm\"}], \"info\": {}}"
+   },
+   "layer44 front (green: hole and pocket filled)": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 8.5,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 M6 hole from the front face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 M6 hole from the front face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}"
+   },
+   "layer44 rear (green: hole and pocket filled)": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 8.6,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 M6 hole from the rear face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 44.0,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 M6 hole from the rear face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 44.0,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}"
+   },
+   "foot front (as designed)": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 3.9,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"foot M6 hole from the front face (as designed)\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 22.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"foot M6 hole from the front face (as designed)\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 22.5 mm\"}], \"info\": {}}"
+   },
+   "foot rear (as designed)": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 3.8,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"foot M6 hole from the rear face (as designed)\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 14.0,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 25.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"foot M6 hole from the rear face (as designed)\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 14.0,0.0,24.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 25.5 mm\"}], \"info\": {}}"
+   },
+   "foot front (green: hole and pocket filled)": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 3.6,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"foot M6 hole from the front face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [-2.5, 6.5, 29.0]..[-2.0, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"foot M6 hole from the front face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [-2.5, 6.5, 29.0]..[-2.0, 7.5, 29.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at -2.5,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.5 mm\"}], \"info\": {}}"
+   },
+   "foot rear (green: hole and pocket filled)": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 3.6,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"foot M6 hole from the rear face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 14.0,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"foot M6 hole from the rear face (green: hole and pocket filled)\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"0 regions\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 14.0,0.0,24.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 0.0 mm\"}], \"info\": {}}"
+   }
+  },
+  "rule": "probe.py TRAP-KITOFF < 10 mm along u (screw out, part off the stack)",
+  "controls": "probe.py slot (red) per row; green = the same part with the M6 hole and head pocket filled must PASS",
+  "verdict": "UNDETERMINED",
+  "note": "a FAIL here is a deviation question for the owner (screw always in when the layers are reachable), not a geometry fix"
  }
 }

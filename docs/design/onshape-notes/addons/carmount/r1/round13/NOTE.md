@@ -145,9 +145,9 @@ Command (from the worktree root):
 | #7 foot membrane, rays along the M6 axis | production mesh (h 0.5): **no membrane** (hits only at 13/14) | explicit manifold disc Ø7 × 0.4 at u 2.1: hits 2.1 / 2.5 on all 5 rays. Fine crop h 0.1 agrees (2.1 / 2.46) | PASS | crop without the membrane: no pair |
 | #7 foot print with the membrane in the mesh | 16.2 mm² (measured without the membrane) | 16.0 mm², 0 unsupported | PASS | shelf, red |
 | anti-spin (rule committed before the run) | — | analytic free play 3.12° (≤ 5); mesh 0.03 aligned, 0.92 at 5°, rising to 13.51 at 30° | PASS | round Ø11.6 pocket: free (360°), ≤ 0.04 mm³ |
-| #6 layer11 groove tent, 3D wall to front-face features (0/15/30°) | head pocket 4.5, front face 8.0, groove 4.9–6.3, M6 hole 1.5 | head pocket 2.37, front face 5.13, groove 4.74–4.82, M6 hole 1.50 | PASS at the limit: the 1.50 is the B/C-groove-to-M6-hole side wall, the same before and after (the tent does not change it) and within mesh precision (h 0.25). Tent apex minimum 2.37 | cavity moved 2.0 toward the front: 1.09 |
+| #6 layer11 groove tent, 3D wall to front-face features (0/15/30°) | head pocket 4.5, front face 8.0, groove 4.9–6.3, M6 hole 1.5 | head pocket 2.37, front face 5.13, groove 4.74–4.82, M6 hole 1.50 | **AT LIMIT (pre-existing; UNDET at h 0.25)** (details below the table) | cavity moved 2.0 toward the front: 1.09 |
 | #6 stack front-face area (u 0, facing −u), 12 parts | — | before = after within 0.4 mm² (foot +0.4: membrane) | PASS (≤ 1%) | layer11 0° vs 30° face: 1,188 vs 1,335 |
-| #8 trap: layer25 vents (0°, 30°), layer44 window (15°), finger from the side face | — | deepest 5.5–12 region 0.6 mm (at the M6 hole, w 24); vents and window none | PASS | probe.py's 7.5 × 40 slot: 31.8 / 31.8 / 37.2, FAIL |
+| #8 trap: layer25 vents (0°, 30°), layer44 window (15°), finger from the side face | — | deepest 5.5–12 region 0.6 mm (at the M6 hole, w 24); vents and window none | PASS | red: probe.py's 7.5 × 40 slot, 31.8 / 31.8 / 37.2 (FAIL). Green: a layer25-size block with a Ø13 through hole, 0.0 (PASS) |
 
 **Notes:**
 - **Hand numbers versus measured (#1).**
@@ -162,6 +162,28 @@ Command (from the worktree root):
 - **Not re-run in this pass.**
   - spool and key print: need the car shells (shells13.py), and are unchanged by this pass.
   - socket and paper: the lock-hole caps keep the y extents.
+
+**#6 tent-wall detail.**
+- The 1.50 minimum is the B/C groove to the M6 hole side wall.
+- Analytic value: lane v 7.5 − (lane_head 5 / 2 + sock_c 0.2) − M6 r 3.3 = **1.50**, the rule limit exactly.
+- It is the same before and after: the tent does not change it. Carry it to CAD (#26) as a named check.
+- The tent apex itself has 2.37 mm.
+
+## Re-review of 54d2b6f (fourth pass)
+| item | before | after | verdict | controls |
+|---|---|---|---|---|
+| must fix: stop-gap note in `stack_unchanged` | "…carries over from proofs13 back.stop_gap" | "stop gap: pending (chair STLs)…" (code string fixed; stack re-run; json checked) | stack PASS | as above |
+| a: print provenance | spool / keys / layers from ac0d923; runners and foot from 54d2b6f | all 13 parts re-run at **bbcecd4** with a clean `work/`. Each entry has `run` = commit, work_dirty, date, lock_holes, cache. Numbers unchanged (runners 117.7 / 272.3 / 470.8 / 224.7 / 376.3 FAIL; spool 15.6; keys 3.4 / 7.8 / 22.8; layers 14.3 / 18.5 / 12.4; foot 16.0) | as before | shelf, red |
+| c: tentwall 1.50 | PASS | **AT LIMIT (pre-existing, analytic = limit; UNDET at h 0.25 mesh)** | — | as above |
+| b: the M6 stack-screw hole probed along u (`trap_m6`), front and rear face, screw out, part off the stack | not probed | layer11 **FAIL** 16 / 22 mm, layer25 **FAIL** 31 / 36, layer44 **FAIL** 50 / 55; foot **PASS** 0.0 / 0.0 (blind; the membrane closes it) | **FAIL (layers): deviation question for the owner** | red: probe.py's slot, every designed row (19–38.5). Green (hole and head pocket filled): 0 regions on every part, but those rows read UNDETERMINED because probe.py's own slot sanity did not come back red inside the narrow box |
+
+**M6 hole (b), plainly:**
+- The Ø6.6 M6 hole runs through every layer (11 / 25 / 44 mm), with the Ø11.2 head pocket on the front. With the screw out it is a 5.5-finger opening that a 12 finger cannot enter, the full layer thickness deep.
+- The probe's numbers are larger than the thickness because its region runs on into the air beyond the far face (a 12 finger cannot follow through the hole).
+- The foot is blind and is closed by the membrane, so it passes.
+- **Open owner question (lead → Mikey):** accept "the screw is always in whenever the layers are reachable" as a deviation, or change the hole?
+- **Probe box.** The first box (v ±14, w 10–38) reached past the spine's R20 top into thin air slivers, and its green control failed too (20 / 39 mm). The box is now v ±8, w 17–30, inside the outline.
+- **Interrupted run.** The first run was killed by the OS (exit 137) at the foot's green rows. The probe now saves each row as it goes.
 
 ## Pending
 - From the first pass, still waiting for the chair STLs:
