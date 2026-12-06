@@ -1,6 +1,12 @@
-# Round 13, lane A (branch `carmount/r13-gate5-l`): partial, chair-dependent checks pending
+# Round 13, lane A (branch `carmount/r13-gate5-l`)
 
-**Status: PARTIAL.** Gate 5 stays OPEN. No constants were frozen and D-cm-055 is not written yet.
+**Status (fifth pass, 6 Dec):**
+- Every check has now run on the repo chair STLs.
+- **Gate 5 is NOT READY**: every remaining item is a deviation (DEV-1 to DEV-4), and each needs a yes. Details: "Fifth pass" below.
+- Constants: a candidate freeze in `round8/HANDOFF/constants.json`.
+- D-cm-055 is drafted in DECISIONS.md.
+
+The text below is the history of the earlier passes.
 
 Chair-dependent checks still pending (they need the real chair STLs `stl_l62/*.stl`, which are laptop-only):
 - pan_overhang;
@@ -185,8 +191,80 @@ Command (from the worktree root):
 - **Probe box.** The first box (v ±14, w 10–38) reached past the spine's R20 top into thin air slivers, and its green control failed too (20 / 39 mm). The box is now v ±8, w 17–30, inside the outline.
 - **Interrupted run.** The first run was killed by the OS (exit 137) at the foot's green rows. The probe now saves each row as it goes.
 
+## Fifth pass: chair-dependent checks on the repo chair STLs (gate 5 verdict)
+Setup:
+- Source: the merge of `handover/leos-carmount-meshes` d560ed5 (merge commit 7d30ea2).
+  - Chair: `r1/meshes/stl_l62` (V17 r5c export, ASCII, metres → mm).
+  - Cars: `r1/research/cars/estimates/stl`.
+- `page4/work/build.py` CHAIR_DIR / CAR_DIR now resolve to those repo folders, relative to the file.
+- Every gate run used `REQUIRE_CHAIR_STL=1`.
+- The laptop's chair-dependent proofs (`proofs13.py` functions, same formulas and controls) were re-run here on the lane-A geometry:
+  - PRINT_FIX;
+  - cap15;
+  - the explicit membrane;
+  - the D-cm-054 bore fill.
+  - Driver: `proofs13_l.py p13 P13=...`. Results are in `proofs13_l.json['p13']`, each with a `run` stamp. `proofs13.json` stays the laptop record.
+
+| check | laptop r13 | lane A (repo STLs) | verdict | red control |
+|---|---|---|---|---|
+| **baseref**: stl_l62 vs measured.json / chair_facts | — | all 7 parts: bounds 0.0 mm, volume ≤ 0.01 %. Envelope = chair_facts. STL nose planes = the chair_facts fallback on all 5 runners (Δc 0.0) | PASS | base moved 1 mm: flagged |
+| **car shells**: shells13 vs committed laptop STLs (26) | — | worst 0.0 mm, no extras | PASS | a shell moved 1 mm: 1.0 |
+| **D-cm-054 bore fill** (`BORE_FILL='bands'`, x ±(41.5 ∓ 18)): channel-roof skin to the bore level | 0.93 (setup lane) | **7.0** (the −8.4 pocket floor over the channel) | PASS (≥ 4) | `none` (bore as exported): 0.95 |
+| D-cm-054: the remaining bore (outboard / centre) to every lock feature | 0 (−8.4 pocket broke in) | **5.68** (band ±16 gave 3.72, so the band was widened to ±18) | PASS (≥ 4) | `none`: 0.0 |
+| layout (teeth, ligaments, click) | PASS | PASS (mins: runner 7.4, pockets 6.4, chair 6.6, windows 4.5) | PASS | as before |
+| stop gap at 0 / +25 (mesh, M and S × 0/15/30) | PASS 0.0 | 0.0 in all 12 cases. Tilt code PASS; M5 back lock still removed | PASS | r11 layer 22: 3.0 |
+| ahead / clash / drop | PASS | PASS (ahead 2.0–29.4; clash 0 at every pose; drop clear) | PASS | uncut nose; runner +2 mm 5,657 mm³; chair 25 behind 67,621 mm³ |
+| **pan over the runner nose at +25** (real STL, conservative mech load) | FAIL 1.64 | FAIL **1.64–1.77** half, 1.18–1.27 strip. **Today's unmodified base reads the same at every section** (the cuts are not in that section). Pivot model 12.4–13.4 | **DEV-3** | 60 × 3 strip 0.03 |
+| **chin13**, small car 0° (pan + runner) | FAIL 1.41 / 0.67 | FAIL **1.41 (pos 0) / 0.67 (+25)**; pivot model 10.67 / 5.07 | **DEV-2** | runner alone 0.06 / 0.04 |
+| windows_hardstop (small-car chins 15/56, 30/66; runner alone 0/33; Jeep band) | — | 15/56: 1.60 / 2.59; 30/66: 6.69 / 5.94; 0/33 runner alone 0.06; Jeep band 3.35 / 3.37 | FAIL only in combinations outside the fit table (S 15/30), or superseded by chin13 (S0) | 4 mm strip 1.06 |
+| **car body → fit table** (D-cm-053-pre: per-car rule) | FAIL | allowed tilts **S [0], M [0, 15, 30], L [0]**. L15 pos 0 and L30 pos 0/+25: the chair enters the body shell (45,677 / 95,573 / 53,434 mm³, all chair, 0 stack). S15/30 likewise | **fit-table rule** (not a FAIL by D-cm-053-pre) | Jeep chair +450 toward the dash: 31,707 mm³ |
+| tacks (4.5 × 45, ≥ 8 into the seat) | FAIL S30 | FAIL **only S30** (front not over the seat; rear 4.31). Every other car/tilt 8.35–33.8 | PASS on the fit table (S30 is not allowed) | r11 rear tack: −32.4 |
+| traps: chair Ø13 (y 16); runner windows 15/30 | PASS | PASS 1.0; windows 2.1 | PASS | slot, red |
+| traps: runner lock bores, kit off (no nuts, chair off) | FAIL −33.4/−8.4 15–18; −58.4 0° 18 | −58.4 **PASS 9.0** at 0/15/30. **−33.4 / −8.4 FAIL 15–18** at every tilt | **DEV-1** (with the M6 hole) | slot, red |
+| traps: runner lock bores, nuts in | PASS −33.4/−8.4 | PASS −33.4/−8.4 and the inner-face pockets at 0/15/30. −58.4 nut-in UNDET at 0/15 (control not red), PASS at 30 | PASS | slot |
+| print: car-ready base, underside on the bed | FAIL | FAIL: 2 unsupported patches = the two **channel roofs, 24.8 wide** (bridge limit 11) at z 6.4. Overhang 185.8 mm², the same as **today's base (187.0)**, which fails the 50 mm² rule too | **DEV-4** | shelf, red |
+| print: car-ready base, rear face on the bed / channel crop | FAIL | FAIL (rear face: 10 patches, 9,601 mm²; today's base 9,709). Channel crop: the same channel roof | not the print orientation | shelf |
+| print: runners | FAIL | FAIL 117.7–470.8 (unchanged; see the second pass) | **DEV-4** (CAD export) | shelf |
+| print: spool, keys, layers, foot | PASS | PASS (unchanged) | PASS | shelf |
+| fallback_c (one bolt per side) | FAIL | not re-run: documented only (D-cm-054 fills the bore, the brief keeps the fallback on paper) | — | — |
+| lockscan12 | 0 pairs | superseded: its round-12 rules (Ø24 spot, Ø18.4 pocket) reject the round-13 pair on runner-to-spool whatever the bore. The round-13 ligaments are the layout row; the bore clearance is the borefill row | — | — |
+
+**Instrument notes from this pass:**
+- **borefill.** The skin minimum over all air (0.97 at x 41.5 − 12, y −18, the TF tooth start) is the same with and without the fill. Its rays read an odd number of hits on a watertight mesh, so it is grazing-hit noise at the tooth start, not the bore. The verdict uses the skin to the bore level. Recorded as UNRESOLVED for review / CAD.
+- **proofs13.tacks and back** assumed the chair meshes were already loaded (on the laptop an earlier proof loaded them). The driver now loads them first.
+
+### Deviations (gate 5): each with numbers and a recommendation
+- **DEV-1: finger traps with the hardware out (owner).**
+  - What fails:
+    - the M6 stack-screw hole through layers 11 / 25 / 44 (depth = the layer thickness);
+    - the empty runner lock bores at −33.4 / −8.4 (15–18 mm, chair off, no nut).
+  - With the hardware in, both pass: nuts in → −33.4 / −8.4 PASS; the screw fills the M6 hole.
+  - Recommendation: accept "hardware always in whenever the part is reachable". The bolts are captive in the chair (D-cm-050 #2), the nuts are pressed in at assembly, and the stack screw goes in at install.
+  - Alternative: a 0.4 sacrificial plug, like the foot membrane.
+- **DEV-2: small car S0 chin root (lead / owner).**
+  - Numbers: 1.41× at position 0 and 0.67× at +25 under the conservative model (hard-stop load at the front edge). The pivot model gives 10.67 / 5.07.
+  - Recommendation: in the small car, allow position 0 only (fit-table rule, like the tilts), and accept 1.41× on the conservative model because the pivot model is 10.7×.
+  - Alternative: drop small-car support in r1.
+- **DEV-3: pan over the runner nose at +25 (lead).**
+  - Numbers: 1.64–1.77× under the conservative model, identical to today's unmodified chair at the same section. The mount adds no cut there. The pivot model gives ≥ 12.4×.
+  - Recommendation: accept (pre-existing chair strength).
+- **DEV-4: print (coupon / CAD #26).**
+  - The car-ready base channel roof is a 24.8 mm bridge (limit 11). Recommendation: print a channel-roof bridge coupon (25 × 60, PETG on the P1S). If it sags, tree supports inside the channel, removed through its open rear end.
+  - The runner overhang (118–471 mm²) goes the CAD-export path: 0.6 × 55° bed-band chamfer, re-measured on the B-rep, then "supports at listed faces".
+  - Today's base already fails the 50 mm² overhang rule (187 mm²), so that rule is stricter than the chair's own print.
+
+**Gate 5 verdict: NOT READY.**
+- No check FAILs outside the deviations, and every remaining item is a deviation with numbers and a recommendation.
+- DEV-1 needs the owner; DEV-2 and DEV-3 need the lead (and the owner if he wants); DEV-4 needs a print coupon.
+- HANDOFF `round8/HANDOFF/constants.json` is written from this run as a **candidate freeze**. `gate5` = NOT READY and `freeze_blocked_by` = DEV-1 to DEV-4.
+- It carries the review carry-overs: LOCK_HOLES_RUNNER (BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6), FOOT_MEMBRANE, CHAIR_FILL (bore bands ±18) and FIT_TABLE S[0] / M[0, 15, 30] / L[0].
+
 ## Pending
-- From the first pass, still waiting for the chair STLs:
+- Owner / lead decisions: DEV-1 to DEV-4 above (D-cm-055 draft).
+- Not in this brief:
+  - pinch13 (the lead's < 5.5-or-enclosed rule) was not re-run on the repo STLs;
+  - the edge audit stays CAD-only.
+- Earlier list, kept for history; covered by the fifth pass above. Waiting for the chair STLs:
   - the stop gap, pan_overhang, chin13, tacks and carbody / fit_table checks;
   - trap;
   - the car-ready base and channel-crop print checks;

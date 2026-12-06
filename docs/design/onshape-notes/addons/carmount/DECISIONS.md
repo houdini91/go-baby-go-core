@@ -456,3 +456,51 @@ Lead reading:
 - Rules out: re-routing the bore, lowering the rail, the one-bolt lock, a sub-4 mm skin over the bore.
 
 Status: the fill is NOT modelled and NOT proved. The ligament, channel-roof and pocket checks against the filled base are pending the chair STLs (`stl_l62`, laptop-only).
+- Update (2026-12-06, lane A fifth pass): the fill is now modelled and proved. In `d13.BORE_FILL = 'bands'` it is filled only inside the runner bands, x ±(41.5 ∓ 18); a band of ±16 left the stub 3.72 mm from the channel side, so it was widened to ±18. Results (proofs13_l `borefill`, repo chair STLs):
+  - channel-roof skin to the bore level: 7.0 mm (was 0.95);
+  - remaining bore to every lock feature: 5.68 mm;
+  - control (no fill): 0.95 / 0.0. PASS.
+
+## D-cm-055 (2026-12-06) DRAFT: gate 5 verdict for car mount r1, round 13. NOT READY: every remaining item is a deviation that needs a yes.
+Source: carmount/r13-gate5-l (PR #23, issue #24), r1/round13/NOTE.md "Fifth pass", proofs13_l.json (`p13`, `baseref`, `carsdiff`, `borefill` and the third/fourth-pass checks). Chair meshes: r1/meshes/stl_l62 (d560ed5); baseref PASS against measured.json. Every gate run used REQUIRE_CHAIR_STL=1, and every verdict has a control that comes back red. Onshape calls: 0.
+
+What PASSes:
+- baseref; car shells;
+- the bore fill (D-cm-054);
+- layout and ligaments; stop gap at 0/+25; tilt code; ahead, clash and drop;
+- the rail wall at the lock stations (cap15 1.60); the spool socket; foot anti-spin and membrane;
+- the tent wall: AT LIMIT 1.50, pre-existing;
+- the stack and layer traps; the chair Ø13 and window traps; the lock bores with the nuts in;
+- tacks on every allowed car and tilt;
+- print of the spool, keys, layers and foot.
+
+Fit table (D-cm-053-pre rule, ESTIMATE shells): S [0°], M [0, 15, 30°], L [0°]. At S 15/30 and L 15/30 the chair enters the body shell.
+
+Deviations proposed, each needing a yes (numbers in NOTE.md):
+- **DEV-1 (owner): finger traps with the hardware out.**
+  - The M6 stack-screw hole through layers 11/25/44, as deep as the layer is thick.
+  - The empty runner lock bores at −33.4/−8.4: 15–18 mm with the chair off and no nut.
+  - Both pass with the hardware in.
+  - Recommendation: accept "hardware always in whenever the part is reachable" (captive bolts, nuts pressed in at assembly, stack screw in at install).
+  - Alternative: sacrificial plugs.
+- **DEV-2 (lead/owner): small car S0 chin root.**
+  - 1.41× at position 0 and 0.67× at +25 on the conservative model; the pivot model gives 10.7× / 5.1×.
+  - Recommendation: small car at position 0 only (a fit-table rule), and accept 1.41× on the conservative model.
+- **DEV-3 (lead): pan over the runner nose at +25.**
+  - 1.64–1.77× on the conservative model, identical to today's unmodified chair at the same section. The pivot model gives ≥ 12.4×.
+  - Recommendation: accept, as pre-existing chair strength.
+- **DEV-4 (print):**
+  - The car-ready base channel roof is a 24.8 mm bridge (limit 11). Recommendation: a bridge coupon; tree supports if it sags.
+  - Runner overhang 118–471 mm²: the CAD-export path (#26).
+  - Today's base already fails the 50 mm² overhang rule (187 mm²).
+
+Pending owner, not decided here: DEV-1, which includes the M6 stack-hole question the lead asked Mikey.
+
+Constants: round8/HANDOFF/constants.json is written as a CANDIDATE FREEZE, with gate5 = NOT READY and freeze_blocked_by = DEV-1 to DEV-4. It includes the review carry-overs:
+- BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6;
+- the explicit foot membrane;
+- the bore-fill bands ±18;
+- the fit table.
+
+If DEV-1 to DEV-4 are accepted as written, no constant changes, and gate 5 becomes READY.
+Status: DRAFT (builder@). Lead to confirm, then owner for DEV-1.

@@ -3021,5 +3021,2856 @@
   "band_hw": 18.0,
   "lockscan": "lockscan12 (paper, round-12 rules: \u00d824 spot, \u00d818.4 pocket) is superseded: it rejects the round-13 pair on runner-to-spool with round-12 sizes regardless of the bore; the round-13 layout ligaments are proofs13.layout (PASS, proofs13_l paper_rerun) and the bore clearance is this check",
   "verdict": "PASS"
+ },
+ "p13": {
+  "layout": {
+   "teeth_hold": {
+    "rows": [
+     {
+      "tooth": [
+       -18.0,
+       0.0
+      ],
+      "pos": 0.0,
+      "runner": [
+       -18.0,
+       0.0
+      ],
+      "held": true
+     },
+     {
+      "tooth": [
+       -18.0,
+       0.0
+      ],
+      "pos": 25.0,
+      "runner": [
+       -43.0,
+       -25.0
+      ],
+      "held": true
+     },
+     {
+      "tooth": [
+       -18.0,
+       0.0
+      ],
+      "pos": "drop 50.0",
+      "runner": [
+       -68.0,
+       -50.0
+      ],
+      "passes": true
+     },
+     {
+      "tooth": [
+       58.0,
+       76.0
+      ],
+      "pos": 0.0,
+      "runner": [
+       58.0,
+       76.0
+      ],
+      "held": true
+     },
+     {
+      "tooth": [
+       58.0,
+       76.0
+      ],
+      "pos": 25.0,
+      "runner": [
+       33.0,
+       51.0
+      ],
+      "held": true
+     },
+     {
+      "tooth": [
+       58.0,
+       76.0
+      ],
+      "pos": "drop 50.0",
+      "runner": [
+       8.0,
+       26.0
+      ],
+      "passes": true
+     }
+    ],
+    "ok": true,
+    "control": {
+     "name": "page13 sketch layout at 0 and +25",
+     "red": true
+    },
+    "verdict": "PASS"
+   },
+   "ligaments": {
+    "runner": [
+     [
+      "flare",
+      -58.4,
+      "flare",
+      -33.4,
+      12.0
+     ],
+     [
+      "flare",
+      -58.4,
+      "flare",
+      -8.4,
+      37.0
+     ],
+     [
+      "flare",
+      -58.4,
+      "spot",
+      16.0,
+      57.4
+     ],
+     [
+      "flare",
+      -58.4,
+      "spot",
+      96.0,
+      137.4
+     ],
+     [
+      "flare",
+      -33.4,
+      "flare",
+      -8.4,
+      12.0
+     ],
+     [
+      "flare",
+      -33.4,
+      "spot",
+      16.0,
+      32.4
+     ],
+     [
+      "flare",
+      -33.4,
+      "spot",
+      96.0,
+      112.4
+     ],
+     [
+      "flare",
+      -8.4,
+      "spot",
+      16.0,
+      7.4
+     ],
+     [
+      "flare",
+      -8.4,
+      "spot",
+      96.0,
+      87.4
+     ],
+     [
+      "spot",
+      16.0,
+      "spot",
+      96.0,
+      59.0
+     ]
+    ],
+    "chair": [
+     [
+      "cb",
+      -33.4,
+      "cb",
+      -8.4,
+      6.6
+     ],
+     [
+      "cb",
+      -33.4,
+      "acc",
+      16.0,
+      33.7
+     ],
+     [
+      "cb",
+      -33.4,
+      "today54.5",
+      54.5,
+      68.2
+     ],
+     [
+      "cb",
+      -8.4,
+      "acc",
+      16.0,
+      8.7
+     ],
+     [
+      "cb",
+      -8.4,
+      "today54.5",
+      54.5,
+      43.2
+     ],
+     [
+      "acc",
+      16.0,
+      "today54.5",
+      54.5,
+      21.5
+     ]
+    ],
+    "access_to_lips": {
+     "16.0": 10.8
+    },
+    "windows": {
+     "15": {
+      "n": 2,
+      "bounds": [
+       [
+        -68.0,
+        -52.4,
+        -39.4,
+        -20.0
+       ],
+       [
+        -27.4,
+        -42.8,
+        1.0,
+        -20.0
+       ]
+      ],
+      "to_pocket": 7.2,
+      "to_spot": 4.5
+     },
+     "30": {
+      "n": 3,
+      "bounds": [
+       [
+        -27.4,
+        -84.8,
+        1.0,
+        -20.0
+       ],
+       [
+        31.0,
+        -51.1,
+        74.6,
+        -20.0
+       ],
+       [
+        -57.2,
+        -40.5,
+        -39.4,
+        -20.0
+       ]
+      ],
+      "to_pocket": 7.2,
+      "to_spot": 4.5
+     }
+    },
+    "mins": {
+     "runner": 7.4,
+     "pockets": 6.4,
+     "pocket_to_spot": 4.6,
+     "chair": 6.6,
+     "access_to_lips": 10.8,
+     "window_to_pocket": 7.2,
+     "window_to_spot": 4.5
+    },
+    "control": {
+     "name": "a \u00d813 hole at y 44 beside today's \u00d821 counterbore at 54.5",
+     "mm": -6.5,
+     "red": true
+    },
+    "verdict": "PASS",
+    "note": "paper / polygon (ESTIMATE). Window to tack recess: the recess sits in the bottom strip under W1 by design (screw stood in through the window)."
+   },
+   "click": {
+    "bump": 0.7,
+    "clearance": 0.4,
+    "interference": 0.3,
+    "dimple_depth": 0.6,
+    "bump_free_in_dimple": 0.3,
+    "control": {
+     "name": "round-11 bump 0.4 vs clearance 0.4",
+     "interference": 0.0,
+     "red": true
+    },
+    "verdict": "PASS",
+    "note": "geometry only; click force needs the 50 mm printed coupon (ID kill check). ESTIMATE"
+   },
+   "spool_axis": {
+    "car_vertical_exit_y": {
+     "15": {
+      "16.0": 4.39,
+      "96.0": 90.13
+     },
+     "30": {
+      "16.0": -27.24,
+      "96.0": 79.43
+     }
+    },
+    "decision": "runner bore stays CHAIR-vertical (a car-vertical bore exits through rail head A / the -8.4 lock pocket at 30 deg and through head B); the per-car spool gets its bore along the same axis, nut pocket square to it: nut offset in the plate 20 tan(theta) = 5.4 / 11.5 mm (concept spool mesh not redrawn)"
+   },
+   "tack_reach": "round 13: no -58.4 tack well; tacks = front spool bore 16 (chair on) + rear spool bore 96 (chair off)",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": false,
+    "date": "2026-12-06 17:02",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "layout",
+    "s": 1.1,
+    "bore_fill": "bands"
+   }
+  },
+  "pan_overhang": {
+   "rows": [
+    {
+     "car": "M",
+     "theta": 0,
+     "runner_nose_y": -84.9,
+     "section_y": -56.9,
+     "overhang_a": 33.1,
+     "round12 chair (\u00d813 access at -58.4)": {
+      "half": {
+       "A": 1620,
+       "Z": 5231,
+       "margin": 1.77
+      },
+      "strip_x15_75": {
+       "A": 1177,
+       "Z": 3737,
+       "margin": 1.27
+      },
+      "pivot_model_margin": 13.41
+     },
+     "today's chair base (raw STL)": {
+      "half": {
+       "A": 1620,
+       "Z": 5231,
+       "margin": 1.77
+      },
+      "strip_x15_75": {
+       "A": 1177,
+       "Z": 3737,
+       "margin": 1.27
+      },
+      "pivot_model_margin": 13.41
+     }
+    },
+    {
+     "car": "M",
+     "theta": 15,
+     "runner_nose_y": -84.9,
+     "section_y": -56.9,
+     "overhang_a": 33.1,
+     "round12 chair (\u00d813 access at -58.4)": {
+      "half": {
+       "A": 1620,
+       "Z": 5231,
+       "margin": 1.77
+      },
+      "strip_x15_75": {
+       "A": 1177,
+       "Z": 3737,
+       "margin": 1.27
+      },
+      "pivot_model_margin": 13.41
+     },
+     "today's chair base (raw STL)": {
+      "half": {
+       "A": 1620,
+       "Z": 5231,
+       "margin": 1.77
+      },
+      "strip_x15_75": {
+       "A": 1177,
+       "Z": 3737,
+       "margin": 1.27
+      },
+      "pivot_model_margin": 13.41
+     }
+    },
+    {
+     "car": "M",
+     "theta": 30,
+     "runner_nose_y": -84.28,
+     "section_y": -56.28,
+     "overhang_a": 33.72,
+     "round12 chair (\u00d813 access at -58.4)": {
+      "half": {
+       "A": 1621,
+       "Z": 5232,
+       "margin": 1.74
+      },
+      "strip_x15_75": {
+       "A": 1178,
+       "Z": 3741,
+       "margin": 1.24
+      },
+      "pivot_model_margin": 13.19
+     },
+     "today's chair base (raw STL)": {
+      "half": {
+       "A": 1621,
+       "Z": 5232,
+       "margin": 1.74
+      },
+      "strip_x15_75": {
+       "A": 1178,
+       "Z": 3741,
+       "margin": 1.24
+      },
+      "pivot_model_margin": 13.19
+     }
+    },
+    {
+     "car": "S",
+     "theta": 0,
+     "runner_nose_y": -82.95,
+     "section_y": -54.95,
+     "overhang_a": 35.05,
+     "round12 chair (\u00d813 access at -58.4)": {
+      "half": {
+       "A": 1621,
+       "Z": 5236,
+       "margin": 1.67
+      },
+      "strip_x15_75": {
+       "A": 1178,
+       "Z": 3749,
+       "margin": 1.2
+      },
+      "pivot_model_margin": 12.66
+     },
+     "today's chair base (raw STL)": {
+      "half": {
+       "A": 1621,
+       "Z": 5236,
+       "margin": 1.67
+      },
+      "strip_x15_75": {
+       "A": 1178,
+       "Z": 3749,
+       "margin": 1.2
+      },
+      "pivot_model_margin": 12.66
+     }
+    },
+    {
+     "car": "S",
+     "theta": 15,
+     "runner_nose_y": -82.95,
+     "section_y": -54.95,
+     "overhang_a": 35.05,
+     "round12 chair (\u00d813 access at -58.4)": {
+      "half": {
+       "A": 1621,
+       "Z": 5236,
+       "margin": 1.67
+      },
+      "strip_x15_75": {
+       "A": 1178,
+       "Z": 3749,
+       "margin": 1.2
+      },
+      "pivot_model_margin": 12.66
+     },
+     "today's chair base (raw STL)": {
+      "half": {
+       "A": 1621,
+       "Z": 5236,
+       "margin": 1.67
+      },
+      "strip_x15_75": {
+       "A": 1178,
+       "Z": 3749,
+       "margin": 1.2
+      },
+      "pivot_model_margin": 12.66
+     }
+    },
+    {
+     "car": "S",
+     "theta": 30,
+     "runner_nose_y": -82.3,
+     "section_y": -54.3,
+     "overhang_a": 35.7,
+     "round12 chair (\u00d813 access at -58.4)": {
+      "half": {
+       "A": 1622,
+       "Z": 5238,
+       "margin": 1.64
+      },
+      "strip_x15_75": {
+       "A": 1179,
+       "Z": 3752,
+       "margin": 1.18
+      },
+      "pivot_model_margin": 12.43
+     },
+     "today's chair base (raw STL)": {
+      "half": {
+       "A": 1622,
+       "Z": 5238,
+       "margin": 1.64
+      },
+      "strip_x15_75": {
+       "A": 1179,
+       "Z": 3752,
+       "margin": 1.18
+      },
+      "pivot_model_margin": 12.43
+     }
+    }
+   ],
+   "worst_half": 1.64,
+   "worst_strip": 1.18,
+   "worst_pivot_model": 12.43,
+   "options_scan": "logs/pan_options.log: no hole 1.77, \u00d813 1.49, stepped \u00d813/\u00d88 1.52, + 5 mm top deck 1.73-1.92: nothing inside the rules reaches 2x under the mech model; today's chair is 1.77",
+   "control": {
+    "name": "60 x 3 strip, a 30",
+    "value": 0.03,
+    "red": true
+   },
+   "verdict": "FAIL",
+   "note": "mesh-measured section of the real chair base STL (stl_l62) + the round-12 cuts at the runner nose + 25 (+3); load = 1189.5 N per side at the chair front edge (mech, conservative: the pivot load put at the front edge). half = x >= 0 half of the chair section; strip = x 15..75 over the runner (the mech 60 x 20 guess).",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": false,
+    "date": "2026-12-06 17:02",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "pan",
+    "s": 22.0,
+    "bore_fill": "bands"
+   }
+  },
+  "chin13": {
+   "rows": [
+    {
+     "pos": 0,
+     "chair": "round13 chair",
+     "section_chair_y": -57.3,
+     "runner_y": -57.3,
+     "I_pan": 52120,
+     "I_runner": 1723,
+     "pivot_model": 10.67,
+     "pan": 1.41,
+     "runner": 1.78,
+     "runner_alone": 0.06,
+     "margin": 1.41
+    },
+    {
+     "pos": 25,
+     "chair": "round13 chair",
+     "section_chair_y": -32.3,
+     "runner_y": -57.3,
+     "I_pan": 41323,
+     "I_runner": 1723,
+     "pivot_model": 5.07,
+     "pan": 0.67,
+     "runner": 0.9,
+     "runner_alone": 0.04,
+     "margin": 0.67
+    }
+   ],
+   "rib": {
+    "x_in": 17.0,
+    "w": 10.0,
+    "depth": 10.0,
+    "y0": -88.0,
+    "y1": -15.0,
+    "r": 3.0
+   },
+   "verdict": "FAIL",
+   "control": "runner alone (round-12 model) is the red reference",
+   "note": "S0 only (fit table). Pivot = seat front edge, chair y -57.3 at position 0 (runner y -57.3 at +25 = chair y -32.3). ESTIMATE load model (strength8).",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": false,
+    "date": "2026-12-06 17:02",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "chin13",
+    "s": 0.1,
+    "bore_fill": "bands"
+   }
+  },
+  "tacks": {
+   "rows": [
+    {
+     "car": "M",
+     "theta": 0,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -6.2,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 29.45,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 0,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -6.2,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 33.82,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 15,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -33.53,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 32.26,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 15,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -12.09,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 30.3,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 30,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -65.09,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 23.8,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 30,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -18.9,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 19.36,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 0,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -6.2,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 10.17,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 0,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -6.2,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 14.54,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 15,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -33.53,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 17.74,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 15,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -12.09,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 8.35,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 30,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -65.09,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": false,
+     "engagement_below_seat_top": null,
+     "ok": false
+    },
+    {
+     "car": "S",
+     "theta": 30,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -18.9,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 4.31,
+     "ok": false
+    },
+    {
+     "car": "L",
+     "theta": 0,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -6.2,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 29.44,
+     "ok": true
+    },
+    {
+     "car": "L",
+     "theta": 0,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -6.2,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 33.81,
+     "ok": true
+    },
+    {
+     "car": "L",
+     "theta": 15,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -33.53,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 32.25,
+     "ok": true
+    },
+    {
+     "car": "L",
+     "theta": 15,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -12.09,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 30.3,
+     "ok": true
+    },
+    {
+     "car": "L",
+     "theta": 30,
+     "tack": "front (spool bore 16, chair on)",
+     "head_z_runner": -65.09,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 23.8,
+     "ok": true
+    },
+    {
+     "car": "L",
+     "theta": 30,
+     "tack": "rear (spool bore 96, chair off at DROP)",
+     "head_z_runner": -18.9,
+     "head_seat_inside_cut_runner": true,
+     "over_seat": true,
+     "engagement_below_seat_top": 19.35,
+     "ok": true
+    }
+   ],
+   "rule": "4.5 x 45 pan head (one size: tacks + foot); tip >= 8 mm below the seat top (TACK_EMBED_MIN, through the 2.5-3 mm skin + bite) ESTIMATE",
+   "failing": [
+    [
+     "S",
+     30,
+     "front (spool bore 16, chair on)"
+    ],
+    [
+     "S",
+     30,
+     "rear (spool bore 96, chair off at DROP)"
+    ]
+   ],
+   "control": {
+    "name": "round-11 rear tack: 4 x 35 from the rail top at y 44, Jeep 30 deg",
+    "engagement": -32.4,
+    "red": true
+   },
+   "verdict": "FAIL",
+   "note": "mesh/function-measured: runner pose from place12 lowered by the 2.5 boss (no spools at tack time), seat height from the ESTIMATE seat function. Head seats: front = spool well floor; rear = \u00d813 flare floor (0 deg) or the \u00d810 recess floor in the bottom strip, screw stood in through window W1 (15/30).",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:03",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "tacks",
+    "s": 10.2,
+    "bore_fill": "bands"
+   }
+  },
+  "back": {
+   "stop_gap": {
+    "rows": [
+     {
+      "car": "M",
+      "theta": 0,
+      "pos": 0,
+      "stack": [],
+      "gap_along_rail": 0.0,
+      "paper": 0.0,
+      "ok": true
+     },
+     {
+      "car": "M",
+      "theta": 0,
+      "pos": 25,
+      "stack": [
+       25.0
+      ],
+      "gap_along_rail": 0.0,
+      "paper": 0.0,
+      "ok": true
+     },
+     {
+      "car": "M",
+      "theta": 15,
+      "pos": 0,
+      "stack": [],
+      "gap_along_rail": 0.0,
+      "paper": 0.0,
+      "ok": true
+     },
+     {
+      "car": "M",
+      "theta": 15,
+      "pos": 25,
+      "stack": [
+       25.0
+      ],
+      "gap_along_rail": 0.0,
+      "paper": -0.85,
+      "ok": true
+     },
+     {
+      "car": "M",
+      "theta": 30,
+      "pos": 0,
+      "stack": [],
+      "gap_along_rail": 0.0,
+      "paper": 0.0,
+      "ok": true
+     },
+     {
+      "car": "M",
+      "theta": 30,
+      "pos": 25,
+      "stack": [
+       25.0
+      ],
+      "gap_along_rail": 0.0,
+      "paper": -3.35,
+      "ok": true
+     },
+     {
+      "car": "S",
+      "theta": 0,
+      "pos": 0,
+      "stack": [],
+      "gap_along_rail": 0.0,
+      "paper": 0.0,
+      "ok": true
+     },
+     {
+      "car": "S",
+      "theta": 0,
+      "pos": 25,
+      "stack": [
+       25.0
+      ],
+      "gap_along_rail": 0.0,
+      "paper": 0.0,
+      "ok": true
+     },
+     {
+      "car": "S",
+      "theta": 15,
+      "pos": 0,
+      "stack": [],
+      "gap_along_rail": 0.0,
+      "paper": 0.0,
+      "ok": true
+     },
+     {
+      "car": "S",
+      "theta": 15,
+      "pos": 25,
+      "stack": [
+       25.0
+      ],
+      "gap_along_rail": 0.0,
+      "paper": -0.85,
+      "ok": true
+     },
+     {
+      "car": "S",
+      "theta": 30,
+      "pos": 0,
+      "stack": [],
+      "gap_along_rail": 0.0,
+      "paper": 0.0,
+      "ok": true
+     },
+     {
+      "car": "S",
+      "theta": 30,
+      "pos": 25,
+      "stack": [
+       25.0
+      ],
+      "gap_along_rail": 0.0,
+      "paper": -3.35,
+      "ok": true
+     }
+    ],
+    "rule": "0 <= gap <= 2 mm along the rail (bolt holes line up: \u00d86.6 over \u00d86, a stop short by > 0.3 blocks the drop-in)",
+    "control": {
+     "name": "round-11 layer 22 at +25 (paper)",
+     "gap": 3.0,
+     "red": true
+    },
+    "verdict": "PASS",
+    "fix": {
+     "per_tilt_plus25_layer": {
+      "0": 25.0,
+      "15": 24.15,
+      "30": 21.65
+     }
+    }
+   },
+   "combos": {
+    "0": {
+     "seq": [],
+     "plus25": [
+      25.0
+     ],
+     "cars": [
+      "L0",
+      "L15",
+      "L30",
+      "M0",
+      "M15",
+      "M30",
+      "S0",
+      "S15",
+      "S30"
+     ]
+    },
+    "11.0": {
+     "seq": [
+      11.0
+     ],
+     "plus25": [
+      11.0,
+      25.0
+     ],
+     "cars": [
+      "L0",
+      "L15",
+      "L30",
+      "M0",
+      "M15",
+      "M30",
+      "S0",
+      "S15",
+      "S30"
+     ]
+    },
+    "25.0": {
+     "seq": [
+      25.0
+     ],
+     "plus25": null,
+     "cars": [
+      "L0",
+      "L15",
+      "L30",
+      "M0",
+      "M15",
+      "M30",
+      "S0",
+      "S15",
+      "S30"
+     ]
+    },
+    "36.0": {
+     "seq": [
+      11.0,
+      25.0
+     ],
+     "plus25": null,
+     "cars": [
+      "L0",
+      "L15",
+      "L30",
+      "M0",
+      "M15",
+      "M30",
+      "S0",
+      "S15",
+      "S30"
+     ]
+    },
+    "44.0": {
+     "seq": [
+      44.0
+     ],
+     "plus25": [
+      25.0,
+      44.0
+     ],
+     "cars": [
+      "L0",
+      "L15",
+      "L30",
+      "M0",
+      "M15",
+      "M30",
+      "S0",
+      "S15",
+      "S30"
+     ]
+    },
+    "55.0": {
+     "seq": [
+      11.0,
+      44.0
+     ],
+     "plus25": [
+      11.0,
+      25.0,
+      44.0
+     ],
+     "cars": [
+      "L0",
+      "L15",
+      "L30",
+      "M0",
+      "M15",
+      "M30",
+      "S0",
+      "S15",
+      "S30"
+     ]
+    },
+    "69.0": {
+     "seq": [
+      25.0,
+      44.0
+     ],
+     "plus25": null,
+     "cars": [
+      "L0",
+      "L15",
+      "L30",
+      "M0",
+      "M15",
+      "M30",
+      "S0",
+      "S15",
+      "S30"
+     ]
+    },
+    "80.0": {
+     "seq": [
+      11.0,
+      25.0,
+      44.0
+     ],
+     "plus25": null,
+     "cars": [
+      "L0",
+      "L15",
+      "L30",
+      "M0",
+      "M15",
+      "M30",
+      "S0",
+      "S15",
+      "S30"
+     ]
+    }
+   },
+   "tilt_code": {
+    "matrix": {
+     "key 0 -> stack 0": 0.0,
+     "key 0 -> stack 15": 1.42,
+     "key 0 -> stack 30": 1.8,
+     "key 15 -> stack 0": 1.0,
+     "key 15 -> stack 15": 0.0,
+     "key 15 -> stack 30": 1.26,
+     "key 30 -> stack 0": 2.4,
+     "key 30 -> stack 15": 1.0,
+     "key 30 -> stack 30": 0.0
+    },
+    "min_wrong_stop_short": 1.0,
+    "max_right": 0.0,
+    "rule": "a wrong key stops >= 1.0 mm short (its bolts will not drop in); the right key goes fully home",
+    "control": {
+     "name": "same-tilt pair must enter fully (0.0)",
+     "value": 0.0,
+     "red": true
+    },
+    "verdict": "PASS"
+   },
+   "stack_screw": {
+    "0": "no stack screw (the key docks on the foot)",
+    "11": {
+     "need": [
+      14.9,
+      20.2
+     ],
+     "fits": [
+      16,
+      20
+     ]
+    },
+    "25": {
+     "need": [
+      28.9,
+      34.2
+     ],
+     "fits": [
+      30
+     ]
+    },
+    "36": {
+     "need": [
+      39.9,
+      45.2
+     ],
+     "fits": [
+      40,
+      45
+     ]
+    },
+    "44": {
+     "need": [
+      47.9,
+      53.2
+     ],
+     "fits": [
+      50
+     ]
+    },
+    "55": {
+     "need": [
+      58.9,
+      64.2
+     ],
+     "fits": [
+      60
+     ]
+    },
+    "69": {
+     "need": [
+      72.9,
+      78.2
+     ],
+     "fits": []
+    },
+    "80": {
+     "need": [
+      83.9,
+      89.2
+     ],
+     "fits": []
+    }
+   },
+   "back_lock_removal": {
+    "lateral_N": 71.09,
+    "rows": {
+     "0": {
+      "flank_bearing": 10.12,
+      "tongue_root_shear": 34.03,
+      "wedge_out_N": 25.88,
+      "tongue_stays_in_groove_at_25": true
+     },
+     "15": {
+      "flank_bearing": 18.0,
+      "tongue_root_shear": 27.55,
+      "wedge_out_N": 25.88,
+      "tongue_stays_in_groove_at_25": true
+     },
+     "30": {
+      "flank_bearing": 25.87,
+      "tongue_root_shear": 21.07,
+      "wedge_out_N": 25.88,
+      "tongue_stays_in_groove_at_25": true
+     }
+    },
+    "control": {
+     "name": "850 N on a 0.5 x 3 mm flank",
+     "value": 0.01,
+     "red": true
+    },
+    "verdict": "PASS",
+    "decision": "M5 back lock REMOVED",
+    "note": "forward pull-off is held by the 4 front M6 (lock check); uplift by the runners (teeth + bolts); the groove is open at the bottom and 2.5 mm above the tongue at 30/+25 so the key never pries a layer up. ESTIMATE."
+   },
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:03",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "back",
+    "s": 38.2,
+    "bore_fill": "bands"
+   }
+  },
+  "carbody": {
+   "rows": [
+    {
+     "car": "S",
+     "theta": 0,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 12.2,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "S",
+     "theta": 0,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 29.72,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "S",
+     "theta": 15,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 0.01,
+     "overlap_body_mm3": 9991.02,
+     "by_group": {
+      "chair": 9991.02,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "S",
+     "theta": 15,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 18.9,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "S",
+     "theta": 30,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 0.0,
+     "overlap_body_mm3": 89740.71,
+     "by_group": {
+      "chair": 89740.71,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "S",
+     "theta": 30,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 0.01,
+     "overlap_body_mm3": 25134.59,
+     "by_group": {
+      "chair": 25134.59,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "M",
+     "theta": 0,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 12.2,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "M",
+     "theta": 0,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 29.74,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "M",
+     "theta": 15,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 10.8,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "M",
+     "theta": 15,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 34.95,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "M",
+     "theta": 30,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 6.02,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "M",
+     "theta": 30,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 30.93,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "L",
+     "theta": 0,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 12.2,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "L",
+     "theta": 0,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 29.74,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "L",
+     "theta": 15,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 0.01,
+     "overlap_body_mm3": 45676.55,
+     "by_group": {
+      "chair": 45676.55,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "L",
+     "theta": 15,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 12.25,
+     "overlap_body_mm3": 0.0,
+     "by_group": {
+      "chair": 0.0,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "L",
+     "theta": 30,
+     "pos": 0,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 0.0,
+     "overlap_body_mm3": 95573.22,
+     "by_group": {
+      "chair": 95573.22,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    },
+    {
+     "car": "L",
+     "theta": 30,
+     "pos": 25,
+     "min_dist_body": 0.0,
+     "min_dist_body_without_stack": 0.0,
+     "overlap_body_mm3": 53434.47,
+     "by_group": {
+      "chair": 53434.47,
+      "runners": 0.0,
+      "key": 0.0,
+      "stack": 0.0
+     },
+     "overlap_seat_mm3": 0.0
+    }
+   ],
+   "control": {
+    "name": "Jeep chair base moved 450 toward the dash",
+    "mm3": 31707.04,
+    "red": true
+   },
+   "verdict": "FAIL",
+   "note": "manifold overlap of chair (all parts) + runners + key + stack with the ESTIMATE body tub, and chair + runners with the seat block (spools excluded: they sit in their holes). Min distance = sampled points to the body surface.",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:04",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "carbody",
+    "s": 64.4,
+    "bore_fill": "bands"
+   }
+  },
+  "fit_table": {
+   "table": {
+    "S": {
+     "0": {
+      "0": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 12.2
+      },
+      "25": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 29.72
+      }
+     },
+     "15": {
+      "0": {
+       "ok": false,
+       "body": 9991.02,
+       "seat": 0.0,
+       "clear_wo_stack": 0.01
+      },
+      "25": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 18.9
+      }
+     },
+     "30": {
+      "0": {
+       "ok": false,
+       "body": 89740.71,
+       "seat": 0.0,
+       "clear_wo_stack": 0.0
+      },
+      "25": {
+       "ok": false,
+       "body": 25134.59,
+       "seat": 0.0,
+       "clear_wo_stack": 0.01
+      }
+     }
+    },
+    "M": {
+     "0": {
+      "0": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 12.2
+      },
+      "25": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 29.74
+      }
+     },
+     "15": {
+      "0": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 10.8
+      },
+      "25": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 34.95
+      }
+     },
+     "30": {
+      "0": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 6.02
+      },
+      "25": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 30.93
+      }
+     }
+    },
+    "L": {
+     "0": {
+      "0": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 12.2
+      },
+      "25": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 29.74
+      }
+     },
+     "15": {
+      "0": {
+       "ok": false,
+       "body": 45676.55,
+       "seat": 0.0,
+       "clear_wo_stack": 0.01
+      },
+      "25": {
+       "ok": true,
+       "body": 0.0,
+       "seat": 0.0,
+       "clear_wo_stack": 12.25
+      }
+     },
+     "30": {
+      "0": {
+       "ok": false,
+       "body": 95573.22,
+       "seat": 0.0,
+       "clear_wo_stack": 0.0
+      },
+      "25": {
+       "ok": false,
+       "body": 53434.47,
+       "seat": 0.0,
+       "clear_wo_stack": 0.0
+      }
+     }
+    }
+   },
+   "allowed_tilts": {
+    "S": [
+     0
+    ],
+    "M": [
+     0,
+     15,
+     30
+    ],
+    "L": [
+     0
+    ]
+   },
+   "rule": "a tilt is allowed in a car only if BOTH positions (0, +25) clear the body and the seat; seat overlap < 20 mm3 = tessellation contact",
+   "note": "ESTIMATE car shells; measure the real cars before printing",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:04",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "fit13",
+    "s": 0.0,
+    "bore_fill": "bands"
+   }
+  },
+  "trap": {
+   "chair access \u00d813 y 16.0": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 4.9,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"access \\u00d813 at y 16.0 (chair off)\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"2 regions; deepest at [10.0, 4.0, -4.0]..[28.0, 27.5, -3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 19.5,16.0,26\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 23.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"access \\u00d813 at y 16.0 (chair off)\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"2 regions; deepest at [10.0, 4.0, -4.0]..[28.0, 27.5, -3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 19.5,16.0,26\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 23.0 mm\"}], \"info\": {}}"
+   },
+   "runner 0 lock bore y -58.4 (kit off, from above)": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.1,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 deg lock bore -58.4 with the \\u00d813 x 3 flare\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 9.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [27.5, -60.4, -13.0]..[45.5, -56.4, -4.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-49.4,0.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 19.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 deg lock bore -58.4 with the \\u00d813 x 3 flare\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 9.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [27.5, -60.4, -13.0]..[45.5, -56.4, -4.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-49.4,0.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 19.0 mm\"}], \"info\": {}}"
+   },
+   "runner 0 lock bore y -33.4 (kit off, from above)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 4.5,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 deg lock bore -33.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 18.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -35.4, -16.0]..[45.5, -31.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-24.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 deg lock bore -33.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 18.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -35.4, -16.0]..[45.5, -31.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-24.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 0 lock bore y -8.4 (kit off, from above)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 4.5,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 deg lock bore -8.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -10.4, -13.0]..[45.5, -6.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,0.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 deg lock bore -8.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -10.4, -13.0]..[45.5, -6.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,0.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 15 lock bore y -58.4 (kit off, from above)": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 7.4,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 deg lock bore -58.4 with the \\u00d813 x 3 flare\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 9.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [27.5, -60.4, -13.0]..[46.0, -56.4, -4.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-49.4,0.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 19.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 deg lock bore -58.4 with the \\u00d813 x 3 flare\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 9.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [27.5, -60.4, -13.0]..[46.0, -56.4, -4.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-49.4,0.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 19.0 mm\"}], \"info\": {}}"
+   },
+   "runner 15 lock bore y -33.4 (kit off, from above)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 5.0,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 deg lock bore -33.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -35.4, -13.0]..[46.0, -31.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-24.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 deg lock bore -33.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -35.4, -13.0]..[46.0, -31.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-24.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 15 lock bore y -8.4 (kit off, from above)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 5.0,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 deg lock bore -8.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -10.4, -13.0]..[46.0, -6.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,0.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 deg lock bore -8.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -10.4, -13.0]..[46.0, -6.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,0.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 15 window 1": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.7,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 window 1\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [21.5, -72.0, -56.4]..[23.6, -35.6, -16.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,-53.710957082461306,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 window 1\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [21.5, -72.0, -56.4]..[23.6, -35.6, -16.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,-53.710957082461306,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}"
+   },
+   "runner 15 window 2": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 7.0,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 window 2\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [21.5, -31.4, -46.8]..[23.6, 4.3, -16.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,-13.2,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 window 2\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [21.5, -31.4, -46.8]..[23.6, 4.3, -16.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,-13.2,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}"
+   },
+   "runner 15 nut pockets (inner face)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 8.1,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 inner-face nut pockets\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 17.4, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.9, -60.6, -12.8]..[45.3, -56.4, -3.8]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 inner-face nut pockets\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 17.4, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.9, -60.6, -12.8]..[45.3, -56.4, -3.8]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 30 lock bore y -58.4 (kit off, from above)": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 7.1,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 deg lock bore -58.4 with the \\u00d813 x 3 flare\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 9.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [27.5, -60.4, -13.0]..[46.0, -56.4, -4.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-49.4,0.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 24.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 deg lock bore -58.4 with the \\u00d813 x 3 flare\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 9.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [27.5, -60.4, -13.0]..[46.0, -56.4, -4.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-49.4,0.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 24.0 mm\"}], \"info\": {}}"
+   },
+   "runner 30 lock bore y -33.4 (kit off, from above)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 5.3,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 deg lock bore -33.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -35.4, -13.0]..[46.0, -31.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-24.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 deg lock bore -33.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -35.4, -13.0]..[46.0, -31.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,-24.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 30 lock bore y -8.4 (kit off, from above)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 5.2,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 deg lock bore -8.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -10.4, -13.0]..[46.0, -6.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,0.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 deg lock bore -8.4 with the \\u00d813 x 3 flare\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 15.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"3 regions; deepest at [27.5, -10.4, -13.0]..[46.0, -6.4, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 50.5,0.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 30 window 1": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 9.4,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 window 1\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [21.5, -31.4, -88.8]..[23.6, 4.3, -16.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,-13.2,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 window 1\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [21.5, -31.4, -88.8]..[23.6, 4.3, -16.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,-13.2,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}"
+   },
+   "runner 30 window 2": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.8,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 window 2\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"2 regions; deepest at [21.5, 27.0, -55.1]..[23.6, 78.1, -16.6]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,52.812808417096534,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 window 2\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"2 regions; deepest at [21.5, 27.0, -55.1]..[23.6, 78.1, -16.6]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,52.812808417096534,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}"
+   },
+   "runner 30 window 3": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 6.2,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 window 3\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"2 regions; deepest at [21.5, -61.2, -44.5]..[23.6, -36.0, -16.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,-48.28032784996077,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 window 3\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 2.1, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"2 regions; deepest at [21.5, -61.2, -44.5]..[23.6, -36.0, -16.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 56.5,-48.28032784996077,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 27.3 mm\"}], \"info\": {}}"
+   },
+   "runner 30 nut pockets (inner face)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 8.2,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 inner-face nut pockets\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 17.4, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"4 regions; deepest at [27.9, -60.6, -12.8]..[45.3, -56.4, -3.8]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 inner-face nut pockets\", \"verdict\": \"FAIL\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 17.4, \"limit\": \"< 10.0 mm\", \"verdict\": \"FAIL\", \"note\": \"4 regions; deepest at [27.9, -60.6, -12.8]..[45.3, -56.4, -3.8]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:05",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "trap",
+    "s": 115.0,
+    "bore_fill": "bands"
+   }
+  },
+  "trap_hw": {
+   "runner 0 lock bore y -58.4, nut in": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 12.6,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 lock bore -58.4, nut + washer in\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [54.0, -44.9, 2.0]..[55.0, -44.4, 3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-66.4,0.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 1.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 lock bore -58.4, nut + washer in\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [54.0, -44.9, 2.0]..[55.0, -44.4, 3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-66.4,0.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 1.0 mm\"}], \"info\": {}}"
+   },
+   "runner 0 lock bore y -33.4, nut in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.0,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 lock bore -33.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -33.9, -4.5]..[42.0, -32.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-22.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 lock bore -33.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -33.9, -4.5]..[42.0, -32.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-22.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 0 lock bore y -8.4, nut in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.1,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 lock bore -8.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -8.9, -4.5]..[42.0, -7.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,2.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 lock bore -8.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -8.9, -4.5]..[42.0, -7.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,2.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 0 inner-face pockets, nuts in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 12.8,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 inner-face pockets, nuts in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 3.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [27.9, -60.6, -9.8]..[30.9, -56.4, -9.2]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.6 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 0 inner-face pockets, nuts in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 3.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [27.9, -60.6, -9.8]..[30.9, -56.4, -9.2]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.6 mm\"}], \"info\": {}}"
+   },
+   "runner 15 lock bore y -58.4, nut in": {
+    "rc": 2,
+    "verdict": "UNDETERMINED",
+    "s": 11.6,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 lock bore -58.4, nut + washer in\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [54.0, -44.9, 2.0]..[55.0, -44.4, 3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-66.4,0.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 1.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 lock bore -58.4, nut + washer in\", \"verdict\": \"UNDETERMINED\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [54.0, -44.9, 2.0]..[55.0, -44.4, 3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-66.4,0.0\", \"verdict\": \"PASS\", \"expect\": \"FAIL\", \"ok\": false, \"note\": \"deepest 1.5 mm\"}], \"info\": {}}"
+   },
+   "runner 15 lock bore y -33.4, nut in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.6,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 lock bore -33.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -33.9, -4.5]..[42.0, -32.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-22.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 21.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 lock bore -33.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -33.9, -4.5]..[42.0, -32.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-22.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 21.0 mm\"}], \"info\": {}}"
+   },
+   "runner 15 lock bore y -8.4, nut in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.6,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 lock bore -8.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -8.9, -4.5]..[42.0, -7.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,2.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 21.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 lock bore -8.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -8.9, -4.5]..[42.0, -7.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,2.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 21.0 mm\"}], \"info\": {}}"
+   },
+   "runner 15 inner-face pockets, nuts in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 13.7,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 inner-face pockets, nuts in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 3.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [27.9, -60.6, -9.8]..[30.9, -56.4, -9.2]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 15 inner-face pockets, nuts in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 3.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [27.9, -60.6, -9.8]..[30.9, -56.4, -9.2]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "runner 30 lock bore y -58.4, nut in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 11.8,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 lock bore -58.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [54.0, -45.4, 1.5]..[55.0, -44.4, 3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-66.4,0.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 20.5 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 lock bore -58.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 1.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [54.0, -45.4, 1.5]..[55.0, -44.4, 3.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-66.4,0.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 20.5 mm\"}], \"info\": {}}"
+   },
+   "runner 30 lock bore y -33.4, nut in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.5,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 lock bore -33.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -33.9, -4.5]..[42.0, -32.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-22.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 21.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 lock bore -33.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -33.9, -4.5]..[42.0, -32.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,-22.4,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 21.0 mm\"}], \"info\": {}}"
+   },
+   "runner 30 lock bore y -8.4, nut in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 8.5,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 lock bore -8.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -8.9, -4.5]..[42.0, -7.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,2.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 21.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 lock bore -8.4, nut + washer in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 6.5, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"3 regions; deepest at [41.0, -8.9, -4.5]..[42.0, -7.9, 2.0]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 49.5,2.5999999999999996,6.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 21.0 mm\"}], \"info\": {}}"
+   },
+   "runner 30 inner-face pockets, nuts in": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 13.4,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 inner-face pockets, nuts in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 3.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [27.9, -60.6, -9.8]..[30.9, -56.4, -9.2]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"runner 30 inner-face pockets, nuts in\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 3.0, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"4 regions; deepest at [27.9, -60.6, -9.8]..[30.9, -56.4, -9.2]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 26.5,-45.9,-10\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 18.0 mm\"}], \"info\": {}}"
+   },
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:07",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "trap_hw",
+    "s": 126.9,
+    "bore_fill": "bands"
+   }
+  },
+  "print": {
+   "runner_0_0": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 1.3,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 117.7,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "on its side, inboard face on the bed"
+   },
+   "runner_15_0": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 1.7,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 272.3,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "on its side, inboard face on the bed"
+   },
+   "runner_30_0": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 2.2,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 470.8,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "on its side, inboard face on the bed"
+   },
+   "runner_15_56": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 1.5,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 224.7,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "on its side, inboard face on the bed"
+   },
+   "runner_30_66": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 2.0,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 376.3,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "on its side, inboard face on the bed"
+   },
+   "spool": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 0.9,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 15.6,
+      "limit": "<= 50.0 mm2",
+      "verdict": "PASS",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "plate on the bed"
+   },
+   "key_0": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 0.4,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 3.4,
+      "limit": "<= 50.0 mm2",
+      "verdict": "PASS",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "standing on its bottom end (T section in the bed plane)"
+   },
+   "key_15": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 0.4,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 7.8,
+      "limit": "<= 50.0 mm2",
+      "verdict": "PASS",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "standing on its bottom end (T section in the bed plane)"
+   },
+   "key_30": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 0.4,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 22.8,
+      "limit": "<= 50.0 mm2",
+      "verdict": "PASS",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "standing on its bottom end (T section in the bed plane)"
+   },
+   "layer11": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 0.8,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 14.3,
+      "limit": "<= 50.0 mm2",
+      "verdict": "PASS",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "rear face on the bed (front face up)"
+   },
+   "layer25": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 1.1,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 18.5,
+      "limit": "<= 50.0 mm2",
+      "verdict": "PASS",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "rear face on the bed (front face up)"
+   },
+   "layer44": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 1.3,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 12.4,
+      "limit": "<= 50.0 mm2",
+      "verdict": "PASS",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "rear face on the bed (front face up)"
+   },
+   "foot": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 1.9,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 16.0,
+      "limit": "<= 50.0 mm2",
+      "verdict": "PASS",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "rear face on the bed (front face up)"
+   },
+   "car-ready base (underside on the bed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 0.4,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 2,
+      "limit": "<= 0 patches",
+      "verdict": "FAIL",
+      "note": "[(3821.8, 24.8, 6.4), (3821.8, 24.8, 6.4)]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 185.8,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 2 -> 3"
+     }
+    ],
+    "orientation": "underside on the bed"
+   },
+   "car-ready base (rear face on the bed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 1.4,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 10,
+      "limit": "<= 0 patches",
+      "verdict": "FAIL",
+      "note": "[(15989.3, 143.7, 180.7), (2174.5, 15.9, 0.9), (1387.5, 14.7, 185.7)]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 9601.3,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 10 -> 11"
+     }
+    ],
+    "orientation": "rear face on the bed"
+   },
+   "today's base (reference) (underside on the bed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 0.4,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 0,
+      "limit": "<= 0 patches",
+      "verdict": "PASS",
+      "note": "[]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 187.0,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 0 -> 1"
+     }
+    ],
+    "orientation": "underside on the bed"
+   },
+   "today's base (reference) (rear face on the bed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 0.9,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 6,
+      "limit": "<= 0 patches",
+      "verdict": "FAIL",
+      "note": "[(15989.3, 143.7, 180.7), (2174.5, 15.9, 0.9), (1387.5, 14.7, 185.7)]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 9709.0,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 6 -> 7"
+     }
+    ],
+    "orientation": "rear face on the bed"
+   },
+   "chair channel crop (underside on the bed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 0.4,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 1,
+      "limit": "<= 0 patches",
+      "verdict": "FAIL",
+      "note": "[(3821.8, 24.8, 6.4)]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 83.1,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 1 -> 2"
+     }
+    ],
+    "orientation": "underside on the bed"
+   },
+   "chair channel crop (pan top on the bed)": {
+    "rc": 1,
+    "verdict": "FAIL",
+    "s": 0.5,
+    "rows": [
+     {
+      "rule": "PRINT-UNSUP",
+      "value": 8,
+      "limit": "<= 0 patches",
+      "verdict": "FAIL",
+      "note": "[(6593.7, 60.0, 1.0), (717.3, 23.1, 2.5), (231.5, 18.4, 7.6)]"
+     },
+     {
+      "rule": "PRINT-OVH",
+      "value": 597.4,
+      "limit": "<= 50.0 mm2",
+      "verdict": "FAIL",
+      "note": ""
+     }
+    ],
+    "controls": [
+     {
+      "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+      "verdict": "FAIL",
+      "expect": "FAIL",
+      "ok": true,
+      "note": "unsupported 8 -> 9"
+     }
+    ],
+    "orientation": "pan top on the bed"
+   },
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:10",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "printc",
+    "s": 39.9,
+    "bore_fill": "bands"
+   }
+  },
+  "ahead": {
+   "rows": [
+    {
+     "car": "M",
+     "theta": 0,
+     "pos": 0,
+     "chair_front": 235.89,
+     "runner_front": 232.21,
+     "behind": 3.68,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 0,
+     "pos": 25,
+     "chair_front": 260.89,
+     "runner_front": 232.21,
+     "behind": 28.68,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 15,
+     "pos": 0,
+     "chair_front": 258.66,
+     "runner_front": 256.66,
+     "behind": 2.0,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 15,
+     "pos": 25,
+     "chair_front": 282.81,
+     "runner_front": 256.66,
+     "behind": 26.15,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 30,
+     "pos": 0,
+     "chair_front": 268.37,
+     "runner_front": 266.37,
+     "behind": 2.0,
+     "ok": true
+    },
+    {
+     "car": "M",
+     "theta": 30,
+     "pos": 25,
+     "chair_front": 290.02,
+     "runner_front": 266.37,
+     "behind": 23.65,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 0,
+     "pos": 0,
+     "chair_front": 235.89,
+     "runner_front": 231.46,
+     "behind": 4.43,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 0,
+     "pos": 25,
+     "chair_front": 260.89,
+     "runner_front": 231.46,
+     "behind": 29.43,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 15,
+     "pos": 0,
+     "chair_front": 258.66,
+     "runner_front": 255.66,
+     "behind": 3.01,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 15,
+     "pos": 25,
+     "chair_front": 282.81,
+     "runner_front": 255.66,
+     "behind": 27.15,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 30,
+     "pos": 0,
+     "chair_front": 268.37,
+     "runner_front": 266.37,
+     "behind": 2.0,
+     "ok": true
+    },
+    {
+     "car": "S",
+     "theta": 30,
+     "pos": 25,
+     "chair_front": 290.02,
+     "runner_front": 266.37,
+     "behind": 23.65,
+     "ok": true
+    }
+   ],
+   "control": {
+    "name": "uncut nose, Jeep 30",
+    "ahead_mm": 50.99,
+    "red": true
+   },
+   "verdict": "PASS",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:11",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "ahead",
+    "s": 4.3,
+    "bore_fill": "bands"
+   }
+  },
+  "clash": {
+   "cases": [
+    {
+     "theta": 0,
+     "pos": 0,
+     "hits": []
+    },
+    {
+     "theta": 0,
+     "pos": 25,
+     "hits": []
+    },
+    {
+     "theta": 15,
+     "pos": 0,
+     "hits": []
+    },
+    {
+     "theta": 15,
+     "pos": 25,
+     "hits": []
+    },
+    {
+     "theta": 30,
+     "pos": 0,
+     "hits": []
+    },
+    {
+     "theta": 30,
+     "pos": 25,
+     "hits": []
+    }
+   ],
+   "control": {
+    "name": "runner raised 2 mm into the chair",
+    "mm3": 5657.17,
+    "red": true
+   },
+   "control_key": {
+    "name": "key moved 2 mm sideways in the T-slot (30/+25)",
+    "mm3": 641.93,
+    "red": true
+   },
+   "verdict": "PASS",
+   "note": "runners and the T key vs the chair base (Jeep). Section method (0.5 mm z slices).",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:11",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "clash",
+    "s": 31.5,
+    "bore_fill": "bands"
+   }
+  },
+  "drop": {
+   "rows": [
+    {
+     "theta": 0,
+     "hits": [],
+     "chair_rear_at_drop": 62.44
+    },
+    {
+     "theta": 30,
+     "hits": [],
+     "chair_rear_at_drop": -19.78
+    }
+   ],
+   "control": {
+    "name": "chair 25 mm behind position 0",
+    "mm3": 67621.42,
+    "red": true
+   },
+   "verdict": "PASS",
+   "note": "chair + arm rests + mid back + the T key vs runners and stack along the path (Jeep). The last slide step stops 0.5 short of the stop (contact is the stop).",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:11",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "drop",
+    "s": 34.7,
+    "bore_fill": "bands"
+   }
+  },
+  "windows_hardstop": {
+   "chin_rows": [
+    {
+     "theta": 15,
+     "o": 56,
+     "at": "seat edge",
+     "y": -34.0,
+     "depth": 60.23,
+     "A": 1412,
+     "Z": 9451,
+     "margin": 1.6
+    },
+    {
+     "theta": 15,
+     "o": 56,
+     "at": "seat edge + 10",
+     "y": -24.0,
+     "depth": 59.98,
+     "A": 1703,
+     "Z": 15255,
+     "margin": 2.59
+    },
+    {
+     "theta": 30,
+     "o": 66,
+     "at": "seat edge",
+     "y": -24.0,
+     "depth": 101.48,
+     "A": 2924,
+     "Z": 45383,
+     "margin": 6.69
+    },
+    {
+     "theta": 30,
+     "o": 66,
+     "at": "seat edge + 10",
+     "y": -14.0,
+     "depth": 98.24,
+     "A": 2783,
+     "Z": 40274,
+     "margin": 5.94
+    },
+    {
+     "theta": 0,
+     "o": 33,
+     "at": "seat edge",
+     "y": -57.0,
+     "depth": 13.6,
+     "A": 145,
+     "Z": 216,
+     "margin": 0.06
+    },
+    {
+     "theta": 0,
+     "o": 33,
+     "at": "seat edge + 10",
+     "y": -47.0,
+     "depth": 19.5,
+     "A": 502,
+     "Z": 1224,
+     "margin": 0.32
+    }
+   ],
+   "jeep_band": [
+    {
+     "theta": 15,
+     "span": 28.62,
+     "band_A": 405,
+     "band_Z": 1536,
+     "margin": 3.37,
+     "forward_shear_margin": 3.47
+    },
+    {
+     "theta": 30,
+     "span": 28.4,
+     "band_A": 403,
+     "band_Z": 1519,
+     "margin": 3.35,
+     "forward_shear_margin": 3.46
+    }
+   ],
+   "control": {
+    "name": "4 mm strip + 6 mm band, o 56",
+    "value": 1.06,
+    "red": true
+   },
+   "verdict": "FAIL",
+   "note": "small-car chin: mesh section of the windowed runner at the seat edge, 1189.5 N at lever o + 10 (strength8 model). Jeep: the runner sits on the seat; the nose column carries the front-edge load straight down; band check = 850 N at mid-window (ESTIMATE).",
+   "run": {
+    "commit": "13b8318",
+    "work_dirty": true,
+    "date": "2026-12-06 17:11",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "fn": "windows",
+    "s": 1.9,
+    "bore_fill": "bands"
+   }
+  }
  }
 }

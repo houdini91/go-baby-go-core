@@ -163,6 +163,7 @@ def p13():
     P13.OUTJ = os.path.join(TMP, 'proofs13_scratch_p13.json')
     if os.path.exists(P13.OUTJ): os.remove(P13.OUTJ)
     P13.RES.clear(); P13.RES.done.clear()
+    B.chair_parts()                              # tacks / back read P.MESHES['chair_*'] directly (on the laptop an earlier proof had loaded them)
     out = dict(RES.get('p13', {}))
     for n in [x for x in os.environ.get('P13', '').split(',') if x]:
         t = time.time(); P13.RES.done.clear()
