@@ -59,6 +59,36 @@ def ztb(theta, y):
 # ================================================================ runner (SDF base, kit8 style) + manifold details
 _NL = {}
 SPOOL_SOCKET = True      # False only for the socket check's red control (proofs13_l.py)
+PRINT_FIX = True         # lane A print pass (proofs13_l.py); False rebuilds the round-13 laptop geometry (before numbers)
+ROUND_NUT_POCKET = False # True only for the foot nut anti-spin check's red control
+TD_BETA = 40.0
+BED_CH_FIX = 35.0        # lane A: bed (elephant-foot) chamfer angle for the runner and the foot: its face 55 deg from the bed, not 50
+                         # (the 40 deg kit value put the 1 mm chamfer at 41-43 deg on the marching-cube meshes: foot 64 mm2)           # teardrop flank angle from the print-up axis: 50 deg from the bed plane (45 deg read 43-47 on the meshes)
+
+
+def teardrop13(p, cx, cy, r, z0, z1, peak=(1.0, 0.0), cap=None, beta=TD_BETA):
+    """lane A: a TRUE teardrop (convex hull of the circle and the apex), flanks `beta` from the peak axis.
+    kit8.teardrop_z keeps every point with u + |v| <= 2r (u >= 0): its 'triangle' is not tangent to the circle, so a vertical
+    hole is 4r wide at its centre line (the spool well Ø21 was a 42 mm notch there, the spool bore 13.2 wide) and the capped
+    well roof was 17.6 flat. This is the shape the docstring describes."""
+    d = S.cyl_z(p, (cx, cy), r, z0, z1)
+    u = (p[:, 0] - cx) * peak[0] + (p[:, 1] - cy) * peak[1]; v = -(p[:, 0] - cx) * peak[1] + (p[:, 1] - cy) * peak[0]
+    sb, cb = math.sin(math.radians(beta)), math.cos(math.radians(beta))
+    tri = np.maximum(np.maximum(u * sb + np.abs(v) * cb - r, np.abs(v) * sb - u * cb), np.maximum(z0 - p[:, 2], p[:, 2] - z1))
+    if cap is not None: tri = np.maximum(tri, u - cap)
+    return np.minimum(d, tri)
+
+
+def mteardrop(r, z0, z1, x, y, cap=None, beta=TD_BETA, seg=48):
+    """manifold prism along z: the teardrop13 section (peak +x), for the lock bores / flares (horizontal holes in print)"""
+    pg = Point(0, 0).buffer(r, seg // 4)
+    pg = unary_union([pg, Polygon([(0, 0), (r * math.sin(math.radians(beta)), r * math.cos(math.radians(beta))), (r / math.sin(math.radians(beta)), 0.0),
+                                    (r * math.sin(math.radians(beta)), -r * math.cos(math.radians(beta)))])])
+    if cap is not None: pg = pg.intersection(sbox(-2 * r, -2 * r, cap, 2 * r))
+    from shapely.geometry.polygon import orient
+    pg = orient(pg, 1.0)
+    cs = mf.CrossSection([np.asarray(pg.exterior.coords)[:-1]])
+    return mf.Manifold.extrude(cs, z1 - z0).translate((x, y, z0))
 
 
 NOSE_SOURCE = {}
@@ -134,11 +164,20 @@ def runner_sdf(theta, o):
     finally:
         KT.chin_depth = _cd
     fP, fT = KT.sdf2(prof, 0.2, thick=True)
-    nose = Point(xc, yn + 15).buffer(15, 64).intersection(sbox(xc - 4, yn - 1, xc + hw + 1, yn + 15))
-    pl = unary_union([sbox(xb, yn + 15, xc + hw, yt - 15), nose,
-                      Polygon([(xb, yn + 15), (xc - 4, yn + 15 - (xc - 4 - xb)), (xc + 4, yn + 1.5), (xc + 4, yn + 15)]),
+    if PRINT_FIX:   # lane A: plan nose = the R15 bullet + a line TANGENT to it at 50 deg from the bed (print up = +x). Round 13 had a
+        #             45 deg chamfer that met the bullet with a 3.5 mm step at x = xc - 4 (a flat ceiling) and a 0.5 bed strip to yn - 0.5.
+        sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
+        Tn = (xc - 15 * sb_, yn + 15 - 15 * cb_); y_at = lambda xx: Tn[1] + (Tn[0] - xx) * sb_ / cb_
+        nose = Point(xc, yn + 15).buffer(15, 64).intersection(sbox(Tn[0] - 0.01, yn - 1, xc + hw + 1, yn + 15))
+        fill = Polygon([(xb - 7, yn + 15), (xb - 7, y_at(xb - 7)), Tn, (Tn[0], yn + 15)])
+        y_strip0 = y_at(xb + 0.5)
+    else:
+        nose = Point(xc, yn + 15).buffer(15, 64).intersection(sbox(xc - 4, yn - 1, xc + hw + 1, yn + 15))
+        fill = Polygon([(xb, yn + 15), (xc - 4, yn + 15 - (xc - 4 - xb)), (xc + 4, yn + 1.5), (xc + 4, yn + 15)])
+        y_strip0 = yn - 0.5
+    pl = unary_union([sbox(xb, yn + 15, xc + hw, yt - 15), nose, fill,
                       Point(xc, yt - 15).buffer(15, 64).intersection(sbox(xb, yt - 15, xc + hw + 1, yt + 1)), sbox(xb, yt - 15, xc, yt)]).buffer(0)
-    pl = pl.union(sbox(xb - 7, yn - 0.5, xb + 0.5, yt + 0.5))
+    pl = pl.union(sbox(xb - 7, y_strip0, xb + 0.5, yt + 0.5))
     pl = KT.soften(pl, 2.0)
     fQ = KT.sdf2(pl, 0.2)
     win = runner_window12(theta, prof, o)
@@ -161,7 +200,8 @@ def runner_sdf(theta, o):
         r = np.minimum(r, np.maximum(1.5, 0.88 * fT(y, z)))
         d = KT.rint(dP, dQ, r)
         cut = xb - x
-        ch = (cut * math.sin(math.radians(K['bed_chamfer_deg'])) + (np.maximum(dP, -50) + K['bed_chamfer']) * math.cos(math.radians(K['bed_chamfer_deg'])))
+        bcd = BED_CH_FIX if PRINT_FIX else K['bed_chamfer_deg']
+        ch = (cut * math.sin(math.radians(bcd)) + (np.maximum(dP, -50) + K['bed_chamfer']) * math.cos(math.radians(bcd)))
         d = np.maximum(d, np.maximum(cut, ch))
         if fW is not None:
             d = _ss(d, np.maximum(fW(y, z), np.abs(x - xc) - 40), 2.0)
@@ -169,30 +209,49 @@ def runner_sdf(theta, o):
         for yy in L['lock_runner']:
             wl = np.maximum(np.abs(y - yy) - L['washer_slot_y'] / 2, np.maximum(z - zt_n, (zt_n - 1.6) - z))
             nl = np.maximum(np.abs(y - yy) - L['nut_slot_y'] / 2, np.maximum(z - (zt_n - 1.6), zb_n - z))
-            wl = np.where(x > xc, np.maximum(np.hypot(x - xc, y - yy) - L['washer_slot_y'] / 2, np.maximum(z - zt_n, (zt_n - 1.6) - z)), wl)
-            nl = np.maximum(nl, x - (xc + 5.9))                                      # hex end (corner at xc + 5.77)
+            if PRINT_FIX:   # lane A: outboard ends as 50 deg tents (print up = +x), not a round end / flat ceiling
+                t50 = math.tan(math.radians(50))
+                wl = np.maximum(wl, (x - (xc + L['washer_slot_y'] / 2) - (0.8 - np.abs(z - (zt_n - 0.8))) * t50) * math.cos(math.radians(50)))
+            else:
+                wl = np.where(x > xc, np.maximum(np.hypot(x - xc, y - yy) - L['washer_slot_y'] / 2, np.maximum(z - zt_n, (zt_n - 1.6) - z)), wl)
+            if PRINT_FIX:
+                zm = (zt_n - 1.6 + zb_n) / 2; hh = (zt_n - 1.6 - zb_n) / 2
+                nl = np.maximum(nl, (x - (xc + 5.9) - (hh - np.abs(z - zm)) * math.tan(math.radians(50))) * math.cos(math.radians(50)))
+            else:
+                nl = np.maximum(nl, x - (xc + 5.9))                                  # hex end (corner at xc + 5.77)
             pocket = np.maximum(np.minimum(wl, nl), xb - 6 - x)
             d = _ss(d, pocket, 0.5)
         # round 13: no tack recess / well at -58.4 any more (rear tack goes down the rear spool bore 96, chair off)
         # spool stations: spot face + teardrop well (kit8), bore, pill socket under it (round 13: restored; d12 had dropped it)
         for yy in K['spool_y']:
             well = max(K['spot_depth'], -ztb(theta, yy) - 9.8)
-            d = _ss(d, KT.teardrop_z(q, xc, yy, K['spot_d'] / 2, -well, 6, cap=12.0), 1.5)       # cap 12 keeps a 3 mm outer wall; leaves a 17.6 mm flat roof in print (finding)
-            d = _ss(d, KT.teardrop_z(q, xc, yy, K['m6_bore'] / 2, -400, 6), 0.5)
+            TD = teardrop13 if PRINT_FIX else KT.teardrop_z
+            d = _ss(d, TD(q, xc, yy, K['spot_d'] / 2, -well, 6, cap=12.0), 1.5)       # cap 12 keeps a 3 mm outer wall (lane A: flat cap 7.3 = a bridge)
+            d = _ss(d, TD(q, xc, yy, K['m6_bore'] / 2, -400, 6), 0.5)
             # round 13: pill socket back (forward hard-stop share into the spool key). Aligned to the runner bottom face, which is
             # car-horizontal at every tilt (the spool key is car-vertical)
             zb_ = ztb(theta, yy); th_ = math.radians(theta)
             tv = np.array([0, math.cos(th_), math.sin(th_)]); nin = np.array([0, -math.sin(th_), math.cos(th_)])
             rel = q - np.array([xc, yy, zb_])
             qq = np.c_[x, yy + rel @ tv, zb_ + rel @ nin]
-            if SPOOL_SOCKET: d = _ss(d, KT.pill_key(qq, (xc, yy), zb_, grow=K['sock_c'], dimple=False), 0.6)
+            if SPOOL_SOCKET:
+                sock = KT.pill_key(qq, (xc, yy), zb_, grow=K['sock_c'], dimple=False)
+                if PRINT_FIX:   # lane A: the +x (print-up) end of the socket gets a 40 deg wedge over its drafted end circle (clearance only:
+                    #             the key bears on the long flanks, normal +-y); the round end read 8.6 mm2 of overhang per station
+                    rz = (K['key_W'] + 2 * K['sock_c']) / 2 - (qq[:, 2] - (zb_ - 3.0)) * math.tan(math.radians(K['key_draft']))
+                    uu = qq[:, 0] - (xc + (K['key_L'] - K['key_W']) / 2); vv = np.abs(qq[:, 1] - yy)
+                    sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
+                    wedge = np.maximum(np.maximum(uu * sb_ + vv * cb_ - rz, vv * sb_ - uu * cb_),
+                                       np.maximum((zb_ - 3.0) - qq[:, 2], qq[:, 2] - (zb_ + K['key_H'] + K['sock_c'])))
+                    sock = np.minimum(sock, wedge)
+                d = _ss(d, sock, 0.6)
         # round 13: chin runners (o > 0): 2.5 mm relief under the runner across the seat front corner (ye - 4 .. ye + 5)
         if o > 0:
             d = _ss(d, np.maximum(np.maximum(np.abs(y - (ye + 0.5)) - 4.5, z - (ztb(theta, ye) + 2.5)), -400 - z), 1.0)
         # tail zip slot (kit8 extra)
         ytz = yt - 6.0
         zs = np.stack([x, y, z], -1)
-        d = _ss(d, np.minimum(S.stadium_z(zs, (xc, ytz), 12.0, 4.5, -400, 10), KT.teardrop_z(q, xc + 3.75, ytz, 2.25, -400, 10)), 1.2)
+        d = _ss(d, np.minimum(S.stadium_z(zs, (xc, ytz), 12.0, 4.5, -400, 10), (teardrop13 if PRINT_FIX else KT.teardrop_z)(q, xc + 3.75, ytz, 2.25, -400, 10)), 1.2)
         return d
     zmin = min(prof.bounds[1], -K['run_h0']) - 2
     b = (xb - 2, yn - 2, zmin - 2, xc + hw + 2, yt + 2, 2.0)
@@ -317,8 +376,12 @@ def runner12_local(theta, o):
     m = to_mf(base) + rail_heads(XR)
     for y in L['lock_runner']:
         ztop = 6.0 if any(h[0] <= y <= h[1] for h in L['heads']) else 0.0
-        m = m - mcyl(3.3, L['zb_n'] - 3.0, 10, XR, y, 32)                            # Ø6.6 bore (through the rail, to below the nut)
-        m = m - mcyl(L['flare_d'] / 2, ztop - L['flare_h'], ztop + 5, XR, y, 48)     # Ø13 x 3 flare
+        if PRINT_FIX:   # lane A: teardrops, peak up in print (+x); flare capped at 7.5 (keeps the rail-head flank >= 1.5 at z 3)
+            m = m - mteardrop(3.3, L['zb_n'] - 3.0, 10, XR, y)
+            m = m - mteardrop(L['flare_d'] / 2, ztop - L['flare_h'], ztop + 5, XR, y, cap=7.5)
+        else:
+            m = m - mcyl(3.3, L['zb_n'] - 3.0, 10, XR, y, 32)                        # Ø6.6 bore (through the rail, to below the nut)
+            m = m - mcyl(L['flare_d'] / 2, ztop - L['flare_h'], ztop + 5, XR, y, 48) # Ø13 x 3 flare
     out = to_tm(m)
     assert out.volume > 0, 'runner volume must be positive'
     _RB[(theta, o)] = out; return out
@@ -495,6 +558,21 @@ def key12_car(theta, info, M, add=0.0):
     return out
 
 
+def groove_tent(q, face_u, which, deg=50.0):
+    """lane A: a 50 deg tent over each rear domino groove roof (print: rear face on the bed, up = -u). The flat 5.4 roof read as
+    35 deg facets on the marching-cube mesh (layer25: 23 mm2); the tent never touches the tongue (it is above the 2.5 lane)."""
+    d = np.full(len(q), 1e9)
+    if not which: return d
+    u, v, w = q[:, 0], q[:, 1], q[:, 2]
+    out = face_u - u; out0 = K['lane_h'] + K['sock_c'] - 0.05; hb = K['lane_head'] / 2 + K['sock_c']
+    sn, cs = math.sin(math.radians(deg)), math.cos(math.radians(deg))
+    for k in which:
+        cv = K['domino'][k]
+        t_ = np.maximum((np.abs(v - cv) - hb) * sn + (out - out0) * cs, out0 - out)
+        d = np.minimum(d, np.maximum(t_, K['lane_w0'] - K['sock_c'] - w))
+    return d
+
+
 def layer12_sdf(t, theta, nominal=None):
     """kit8 layer + the tilt-coded groove (front face, vertical) + a side window (25, 44) + M6 stack screw (head pocket front)"""
     fS = KT._o('spine', lambda: KT.sdf2(KT.spine_outline(), 0.2))
@@ -511,7 +589,7 @@ def layer12_sdf(t, theta, nominal=None):
         ch = (u - t) * math.sin(math.radians(40)) + (np.maximum(fo, -50) + 1.0) * math.cos(math.radians(40))
         d = np.maximum(d, np.maximum(u - t, ch))                                 # ... + 1 mm 40 deg bed chamfer (kit rule)
         d = S.smin(d, np.maximum(KT.domino(q, 0.0, code, True), fS(v, w) + 1.5), 0.6)
-        d = _ssub(d, KT.domino(q, t, rear, False), 0.5)
+        d = _ssub(d, np.minimum(KT.domino(q, t, rear, False), groove_tent(q, t, rear)) if PRINT_FIX else KT.domino(q, t, rear, False), 0.5)
         # groove: tapered, in the front face (u from 0 into +u), z range groove_w (open at the bottom)
         gw = np.maximum(fG(v, u), np.maximum(L['groove_w'][0] - w, w - L['groove_w'][1]))
         d = _ss(d, gw, 0.4)
@@ -522,10 +600,17 @@ def layer12_sdf(t, theta, nominal=None):
             if nominal < 30:     # 25: three 5-wide vents (opening < 5.5, roof span 5 = a short bridge), u 9..18
                 for wc in (-20.0, -8.0, 4.0):
                     vent = np.hypot(np.maximum(np.abs(u - 13.5) - 2.0, 0), w - wc) - 2.5
-                    tri = np.maximum(((11.5 - u) + np.abs(w - wc)) / math.sqrt(2) - 2.5, u - 11.5)   # 45 deg roof toward -u (up in print)
+                    if PRINT_FIX:   # lane A: true teardrop roof (hull of the r 2.5 end), 50 deg flanks: the vent stays 5.0 wide (< 5.5)
+                        tri = teardrop13(np.stack([w, -u, u], -1), wc, -11.5, 2.5, -1e3, 1e3, peak=(0.0, 1.0))
+                    else:           # round 13: ((11.5-u)+|w|)/sqrt2 <= 2.5 is 7.1 wide at u 11.5 (not tangent)
+                        tri = np.maximum(((11.5 - u) + np.abs(w - wc)) / math.sqrt(2) - 2.5, u - 11.5)
                     d = _ss(d, np.minimum(vent, tri), 0.8)
             else:          # 44: one 45 deg diamond window, 28 x 28 (sides at 45: no support; 90 deg corners: no 5.5-12 trap)
-                d = _ss(d, (np.abs(u - 23.0) + np.abs(w + 8.0)) / math.sqrt(2) - 14.0 / math.sqrt(2) + 0.0, 3.0)
+                if PRINT_FIX:   # lane A: 50 deg flanks (Hu 13.1 x Hw 11): 45 deg flanks read 43-47 deg (24 mm2); 4.9 / 5.2 walls to the grooves
+                    Hu, Hw = 13.1, 11.0; nn = math.hypot(Hu, Hw)
+                    d = _ss(d, (np.abs(u - 23.0) * Hw + np.abs(w + 8.0) * Hu - Hu * Hw) / nn, 3.0)
+                else:
+                    d = _ss(d, (np.abs(u - 23.0) + np.abs(w + 8.0)) / math.sqrt(2) - 14.0 / math.sqrt(2) + 0.0, 3.0)
         lab = None
         return d
     b = (-2, -K['spine_w'] / 2 - 2, -K['spine_h'] / 2 - 2, t + K['key_H'] + 2, K['spine_w'] / 2 + 2, K['spine_h'] / 2 + 2)
@@ -544,23 +629,41 @@ def foot12_sdf(theta):
         p = np.stack([v, w, u], -1)
         fo = fF(v, w)
         d = KT.rint(fo, np.abs(u - (Tt + 4) / 2) - (Tt + 4) / 2, K['R_child'] * 0.75)
-        ch = (u - Tt) * math.sin(math.radians(40)) + (np.maximum(fo, -50) + 1.0) * math.cos(math.radians(40))
+        bcd = BED_CH_FIX if PRINT_FIX else 40.0
+        ch = (u - Tt) * math.sin(math.radians(bcd)) + (np.maximum(fo, -50) + 1.0) * math.cos(math.radians(bcd))
         d = np.maximum(d, np.maximum(u - Tt, ch))
         d = S.smin(d, np.maximum(KT.domino(q, 0.0, 'F', True), KT._o('spine', lambda: KT.sdf2(KT.spine_outline(), 0.2))(v, w) + 1.5), 0.6)
         gw = np.maximum(fG(v, u), np.maximum(L['groove_w'][0] - w, w - L['groove_w'][1]))
         d = _ss(d, gw, 0.4)
-        d = _ss(d, S.cyl_z(p, (0, ws), 3.3, -5, Tt - 1.0), 0.5)                 # blind M6 hole to u 13 (1 mm wall)
+        if PRINT_FIX:   # lane A: 0.4 mm sacrificial membrane (u 2.1-2.5) over the nut pocket: its ceiling prints as one flat bridge
+            d = _ss(d, S.cyl_z(p, (0, ws), 3.3, -5, 2.1), 0.5)                 # front mouth rounded (faces up in print)
+            d = _ssub(d, S.cyl_z(p, (0, ws), 3.3, 2.5, Tt - 1.0), 0.1)
+        else:
+            d = _ss(d, S.cyl_z(p, (0, ws), 3.3, -5, Tt - 1.0), 0.5)             # blind M6 hole to u 13 (1 mm wall)
         rr = np.hypot(p[:, 0], p[:, 1] - ws); a = np.arctan2(p[:, 1] - ws, p[:, 0])
         hexr = (5.0 + 0.15) / np.cos(((a + np.pi / 6) % (np.pi / 3)) - np.pi / 6)
-        d = _ss(d, np.maximum(rr - hexr, np.maximum(2.5 - p[:, 2], p[:, 2] - 7.7)), 0.3)    # M6 nut (AF10 x 5.2) pocket u 2.5..7.7
-        d = _ss(d, np.maximum(np.maximum(np.abs(p[:, 0]) - 5.15, ws - p[:, 1]), np.maximum(2.5 - p[:, 2], p[:, 2] - 7.7)), 0.3)   # nut drops in from the top
+        hexr = np.full_like(hexr, 5.8) if ROUND_NUT_POCKET else hexr        # red control of the anti-spin check only
+        kk = 0.1          # lane A: crisp pocket/slot edges (_ss forces k >= 1.5: it rounded the membrane away)
+        cutp = np.maximum(rr - hexr, np.maximum(2.5 - p[:, 2], p[:, 2] - 7.7))
+        d = _ssub(d, cutp, kk) if PRINT_FIX else _ss(d, cutp, 0.3)    # M6 nut (AF10 x 5.2) pocket u 2.5..7.7
+        cuts = np.maximum(np.maximum(np.abs(p[:, 0]) - 5.15, ws - p[:, 1]), np.maximum(2.5 - p[:, 2], p[:, 2] - 7.7))
+        d = _ssub(d, cuts, kk) if PRINT_FIX else _ss(d, cuts, 0.3)    # nut drops in from the top
         for x in (-K['foot_lobe_x'], K['foot_lobe_x']):
             for zz in K['foot_screw_z']:
-                d = _ss(d, S.cyl_z(p, (x, zz), 2.5, -5, Tt + 5), 0.4)                 # Ø5 clearance (4.5 pan head)
+                if PRINT_FIX:   # lane A: crisp at the bed (the forced 1.5 round flared the hole at the bed = 6 x 2.4-4.8 mm2 undercut)
+                    d = _ssub(d, S.cyl_z(p, (x, zz), 2.5, -5, Tt + 5), 0.1)
+                else:
+                    d = _ss(d, S.cyl_z(p, (x, zz), 2.5, -5, Tt + 5), 0.4)             # Ø5 clearance (4.5 pan head)
                 d = _ss(d, S.cyl_z(p, (x, zz), 5.0, -5, 3.5), 0.6)                    # Ø10 x 3.5 flush pocket
         for x in (-47.0, 47.0):
-            zslot = np.hypot(np.maximum(np.abs(v - x) - 1.75, 0), u - Tt / 2) - 2.25
-            roof = np.maximum((Tt / 2 - u) * 0.7071 + (np.abs(v - x) - 1.75) * 0.7071 - 2.25, u - Tt / 2)
+            uz = Tt / 2 + (1.5 if PRINT_FIX else 0.0)     # lane A: slot centre 1.5 deeper (u 8.5) so the 50 deg ridge keeps a 2.9 top wall
+            zslot = np.hypot(np.maximum(np.abs(v - x) - 1.75, 0), u - uz) - 2.25
+            if PRINT_FIX:   # lane A: roof flanks 50 deg from the bed, tangent to the R2.25 ends, ridge at u 2.9 (a flat cap read as
+                #             20 deg facets on the mesh: 158 mm2); bottom wall to the bed 3.25
+                sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
+                roof = np.maximum((uz - u) * sb_ + (np.abs(v - x) - 1.75) * cb_ - 2.25, u - uz)
+            else:
+                roof = np.maximum((Tt / 2 - u) * 0.7071 + (np.abs(v - x) - 1.75) * 0.7071 - 2.25, u - Tt / 2)
             zslot = np.minimum(zslot, np.maximum(roof, np.abs(v - x) - 4.0))
             d = _ss(d, zslot, 1.2)
         return d

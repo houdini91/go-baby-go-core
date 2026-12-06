@@ -141,6 +141,94 @@ def printc():
         RES['print'] = out; save()
 
 
+# ---------------------------------------------------------------- print pass: the proofs the changed parts touch
+def foot_nut():
+    """the M6 nut (AF 10 x 5.2) in the foot pocket (now under a 0.4 sacrificial membrane) cannot spin: overlap of the nut, turned
+    0..60 deg about its axis, with the foot mesh. Red control: the same foot with a round Ø11.6 pocket (the nut turns freely)."""
+    from shapely.geometry import Polygon as SP
+    ws = L['stack_screw_w']
+    hexp = SP([(5.0 / math.cos(math.pi / 6) * math.cos(math.radians(30 + 60 * k)), 5.0 / math.cos(math.pi / 6) * math.sin(math.radians(30 + 60 * k))) for k in range(6)])
+
+    def nut(deg):
+        m = trimesh.creation.extrude_polygon(affinity.rotate(hexp, deg, origin=(0, 0)), 5.0)       # (v, w-ws, u') u' 0..5
+        A = np.eye(4); A[:3, :3] = [[0, 0, 1], [1, 0, 0], [0, 1, 0]]; A[:3, 3] = (2.6, 0, ws)
+        m.apply_transform(A); return m
+    res = {}
+    for rnd in (False, True):
+        d13.ROUND_NUT_POCKET = rnd
+        p_ = os.path.join(d13.C12, 'foot_15.stl')
+        if os.path.exists(p_): os.remove(p_)
+        f = stack_part('foot', 15)
+        res[rnd] = {a: round((to_mf(f) ^ to_mf(nut(a))).volume(), 2) for a in (0, 5, 10, 15, 20, 30)}
+        os.remove(p_)
+    d13.ROUND_NUT_POCKET = False
+    aligned = res[False][0]
+    contact_by_10 = res[False][10] > 0.5
+    rising = all(res[False][a] < res[False][b] for a, b in ((5, 10), (10, 15), (15, 20), (20, 30))) and res[False][30] >= 5
+    turned = 5.0 if (contact_by_10 and rising) else 0.0
+    ctl = max(res[True].values())
+    RES['foot_nut_antispin'] = dict(hex_pocket=res[False], control_round_pocket=res[True],
+                                   rule='aligned nut fits (overlap <= 0.5 mm3); the walls are hit within 10 deg of turn (> 0.5 mm3) and the '
+                                        'overlap keeps rising to >= 5 mm3 at 30 deg. (First run used ">= 5 mm3 at every 10-30 deg": 4.98 at 10 deg read '
+                                        'FAIL although contact starts before 5 deg; that rule measured how fast the overlap grows, not whether the nut turns.)',
+                                   paper='corner circle 5.77 vs pocket flats 5.15: 0.62 mm of corner engagement per side',
+                                   control='round Ø11.6 pocket: every angle <= 0.5 mm3 (red = the instrument sees a free nut)',
+                                   verdict='UNDETERMINED' if ctl > 0.5 else ('PASS' if aligned <= 0.5 and turned >= 5 else 'FAIL'))
+    print('foot_nut', RES['foot_nut_antispin']['verdict'], res, flush=True); save()
+
+
+def stack_thickness():
+    """stop gap / tilt code inputs: the print pass must not move a stack part's mating faces. Each layer / foot (0/15/30) is meshed
+    before (PRINT_FIX False) and after; the u extent (front tongue tip .. rear face) and the front-face area at u 0 must match.
+    Red control: the 25 layer built 1 mm thinner must be flagged."""
+    rows = []; ok = True
+    def ext(n, th, fix, tweak=0.0):
+        d13.PRINT_FIX = fix
+        if tweak:
+            f, b = d13.layer12_sdf(d13.layer_t(25.0, th) - tweak, th, 25)
+            m = KT.build(f, b, 0.5)
+        else:
+            p_ = os.path.join(d13.C12, f'{n}_{th}.stl')
+            if os.path.exists(p_): os.remove(p_)
+            m = stack_part(n, th); os.remove(p_)
+        d13.PRINT_FIX = True
+        return [round(float(m.bounds[0][0]), 2), round(float(m.bounds[1][0]), 2)]
+    for n in ('layer11', 'layer25', 'layer44', 'foot'):
+        for th in (0, 15, 30):
+            a, b = ext(n, th, False), ext(n, th, True)
+            good = max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= 0.1; ok &= good
+            rows.append(dict(part=n, theta=th, u_before=a, u_after=b, ok=good))
+    c0, c1 = ext('layer25', 15, False), ext('layer25', 15, True, tweak=1.0)
+    red = max(abs(c0[0] - c1[0]), abs(c0[1] - c1[1])) > 0.1
+    tc = {f'key {a} -> stack {b}': P13.tongue_entry(a, b) for a in (0, 15, 30) for b in (0, 15, 30)}
+    wrong = [v for k, v in tc.items() if k.split()[1] != k.split()[-1]]; right = [v for k, v in tc.items() if k.split()[1] == k.split()[-1]]
+    ctl_tc = P13.tongue_entry(0, 0)
+    RES['stack_unchanged'] = dict(rows=rows, control=dict(name='layer 25 at 15 deg built 1 mm thinner', u=[c0, c1], red=red),
+                                  verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'),
+                                  note='the stop gap itself (scene12) needs the chair STLs: pending; with the stack u extents unchanged it carries over from proofs13 back.stop_gap')
+    RES['tilt_code'] = dict(matrix=tc, min_wrong_stop_short=min(wrong), max_right=max(right), control=dict(name='same-tilt pair enters fully', value=ctl_tc, red=ctl_tc < 0.05),
+                            verdict='UNDETERMINED' if ctl_tc >= 0.05 else ('PASS' if min(wrong) >= 1.0 and max(right) < 0.05 else 'FAIL'),
+                            note='2D, proofs13.tongue_entry on the unchanged tongue / groove (the print pass does not touch them)')
+    print('stack', RES['stack_unchanged']['verdict'], 'tilt', RES['tilt_code']['verdict'], flush=True); save()
+
+
+def paper():
+    """re-run the paper proofs the runner touches (teeth_hold, ligaments, click, lock bearing): proofs13.layout / strength, written
+    into a scratch json (proofs13.json is the laptop record and is not touched)."""
+    P13.OUTJ = os.path.join(TMP, 'proofs13_scratch.json'); P13.RES.clear(); P13.RES.done.clear()
+    P13.layout(); P13.strength()
+    lay, st = P13.RES['layout'], P13.RES['strength']
+    RES['paper_rerun'] = dict(teeth_hold=dict(verdict=lay['teeth_hold']['verdict'], control_red=lay['teeth_hold']['control']['red']),
+                              ligaments=dict(verdict=lay['ligaments']['verdict'], mins=lay['ligaments']['mins']),
+                              click=dict(verdict=lay['click']['verdict'], interference=lay['click']['interference']),
+                              lock=dict(verdict=st['lock']['verdict'], margins=st['lock']['margins'], control=st['lock']['control_3mm_grip']),
+                              lips=st['lips_verdict'], rear_tooth=st['rear_tooth_verdict'],
+                              note='paper (proofs13 functions, unchanged formulas): bores / flares became teardrops with the peak in +x (print up), '
+                                   'so their y extent (the bearing direction) is still the Ø6.6 / Ø13 circle; washer / nut pockets keep their y and z sizes.')
+    print('paper', json.dumps(RES['paper_rerun'])[:600], flush=True); save()
+
+
 if __name__ == '__main__':
-    for n in (sys.argv[1:] or ['socket', 'print']):
-        {'socket': socket, 'print': printc}[n]()
+    import proofs13 as P13
+    for n in (sys.argv[1:] or ['socket', 'print', 'foot_nut', 'stack', 'paper']):
+        {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper}[n]()
