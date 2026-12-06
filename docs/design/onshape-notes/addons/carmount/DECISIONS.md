@@ -441,3 +441,11 @@ Owner, quoted: "ok issue the modeling session iwth onshape , greenlight. (in bra
   - the car-body clash becomes a per-car fit-table rule;
   - pinch rule: designed-contact faces are ignored only where the gap is < 5.5 mm or enclosed.
 - The Onshape session (D-cm-052) waits for gate 5 READY.
+
+## D-cm-054 (2026-12-06) Owner closes U3: fill the x-axis Ø6.16 bore at y −17.77 in the car-ready base. CLOSED.
+Question (D-cm-051 blocker, D-cm-053-pre provisional default): what is the Ø6.16 x-axis bore at y −17.77, z 7.33–14.8 in the seat pan for, and may the car-ready base fill it?
+Owner (Mikey, 6 Dec 2026), quoted: "fill it its fine".
+- The car-ready base fills the bore. The rail channel roof and the −8.4 lock pocket no longer have to clear it, so the two-bolt lock layout (−33.4 / −8.4 / −58.4 stations) stands as built in round 12/13.
+- The one-bolt-per-side fallback (option c) stays documented only; it is not built (proofs13 `fallback_c`: 1.05–1.48× one-bolt bearing, below 2×).
+- Rules out: re-routing the bore, lowering the rail, the one-bolt lock, a sub-4 mm skin over the bore.
+- Status of the proof: the fill is NOT yet modelled in the round-13 concept mesh nor re-proved. The lane-A round-13 fix pass (branch `carmount/r13-gate5-l`) stopped before any computation: the CAD venv has no `skimage` (scikit-image; `kit8.build` needs it for every runner/stack mesh) and the real chair STLs (`stl_l62/*.stl`) and the car-shell STLs (`research/cars/estimates/stl/`) are not on this machine. The ligament / channel-roof / pocket checks against the filled base must be re-run once those inputs exist.
