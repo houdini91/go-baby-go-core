@@ -61,6 +61,9 @@ _NL = {}
 SPOOL_SOCKET = True      # False only for the socket check's red control (proofs13_l.py)
 PRINT_FIX = True         # lane A print pass (proofs13_l.py); False rebuilds the round-13 laptop geometry (before numbers)
 ROUND_NUT_POCKET = False # True only for the foot nut anti-spin check's red control
+BORE_FILL = 'bands'      # D-cm-054 x-axis bore fill in the car-ready base: 'bands' | 'full' | 'none' (red control); see chair12
+BORE_BAND_HW = 18.0      # half-width of the filled band around each runner axis. 16 left the bore stub 3.72 from the channel side
+                         # (slot half-width 12.4; proofs13_l.borefill, 6 Dec); 18 -> 5.6 (>= 4)
 NO_REAR_GROOVES = False  # True only for proofs13_l.tentwall: the layer without its rear domino grooves (the air around them)
 TD_BETA = 40.0           # teardrop flank angle from the print-up axis: 50 deg from the bed plane (45 deg read 43-47 on the meshes)
 BED_CH_FIX = 35.0        # lane A: bed (elephant-foot) chamfer angle for the runner and the foot: its face 55 deg from the bed, not 50
@@ -494,9 +497,19 @@ def chair12():
     b = b0
     cut = rail_toolT()                                    # page-10 back T-slot (top lip cut); no M5 lock slot (back lock removed)
     env = rail_toolT(1.0)
-    # round 13 (a'): FILL the x-axis bore (Ø6.16, y -17.77, z 7.33..14.8 teardrop, x -86.3..86.4; purpose unknown, not the pommel)
-    bfill = (mf.Manifold.cube((176, 8.0, 9.0)).translate((-88, -17.77 - 4.0, 6.9))) ^ hull
-    b = b + bfill; env = env + (mf.Manifold.cube((176, 12.0, 12.0)).translate((-88, -17.77 - 6.0, 5.5)) ^ hull)
+    # D-cm-054 (owner, 6 Dec: "fill it its fine"): FILL the x-axis bore (Ø6.16, y -17.77, z 7.33..14.8 teardrop, x -86.3..86.4) in the
+    # car-ready base. BORE_FILL 'bands' (lane A default, the brief): only inside the runner bands x +-(XR -+ BORE_BAND_HW), the bore stays
+    # open outboard / at the centre; 'full' = the laptop round-13 fill across the width; 'none' = red control (the bore as exported).
+    if BORE_FILL == 'full':
+        xs = [(-88.0, 176.0)]
+    elif BORE_FILL == 'bands':
+        xs = [(s * XR - BORE_BAND_HW, 2 * BORE_BAND_HW) for s in (1, -1)]
+    else:
+        assert BORE_FILL == 'none', BORE_FILL
+        xs = []
+    for x0, w in xs:
+        b = b + (mf.Manifold.cube((w, 8.0, 9.0)).translate((x0, -17.77 - 4.0, 6.9)) ^ hull)
+        env = env + (mf.Manifold.cube((w, 12.0, 12.0)).translate((x0, -17.77 - 6.0, 5.5)) ^ hull)
     # round 13: outboard downstand RIB under the pan (pan-over-nose at +25 and the small-car chin root), x xr+17..xr+27, y -88..RIB_Y1
     # (a downstand rib was tried and REJECTED in round 13: in hogging it pushes the extreme fibre down; Z 5231 -> 3467, proofs13 log)
     for xc in (XR, -XR):
@@ -515,10 +528,12 @@ def chair12():
         for y in L['access']:
             cut = cut + mcyl(L['access_d'] / 2, -2, 60, xc, y, 48)
             env = env + mcyl(L['access_d'] / 2 + 2, -2, 60, xc, y, 48)
+    _CH['cut_mf'] = cut                                   # lane A: the lock / channel / access cutters (proofs13_l.borefill measures to them)
     _CH['chair_base'] = to_tm(b - env - cut)
     _CH['chair_base_hl8'] = to_tm((b ^ env) - cut)
     _CH['plain'] = to_tm(b - cut)
-    for k, v in _CH.items(): assert v.volume > 0, k
+    for k, v in _CH.items():
+        if k != 'cut_mf': assert v.volume > 0, k
     return _CH
 
 

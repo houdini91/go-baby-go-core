@@ -2597,5 +2597,429 @@
   ],
   "verdict": "FAIL (analytic: \u00d86.6/\u00d811.2 through 11/25/44; probe green rows UNDET)",
   "note": "a FAIL here is a deviation question for the owner (screw always in when the layers are reachable), not a geometry fix"
+ },
+ "baseref": {
+  "parts": {
+   "base": {
+    "bounds": [
+     [
+      -92.1,
+      -90.0,
+      -0.0
+     ],
+     [
+      92.1,
+      123.1,
+      166.4
+     ]
+    ],
+    "d_bounds_mm": 0.0,
+    "volume_cm3": 1091.9,
+    "d_volume": 0.0,
+    "watertight": false,
+    "ok": 1.0
+   },
+   "left_arm_rest": {
+    "bounds": [
+     [
+      60.1,
+      -90.0,
+      -0.0
+     ],
+     [
+      165.0,
+      125.7,
+      197.8
+     ]
+    ],
+    "d_bounds_mm": 0.0,
+    "volume_cm3": 909.3,
+    "d_volume": 0.0,
+    "watertight": false,
+    "ok": 1.0
+   },
+   "right_arm_rest": {
+    "bounds": [
+     [
+      -165.0,
+      -90.0,
+      -0.0
+     ],
+     [
+      -60.1,
+      125.7,
+      197.8
+     ]
+    ],
+    "d_bounds_mm": 0.0,
+    "volume_cm3": 910.0,
+    "d_volume": 0.0,
+    "watertight": false,
+    "ok": 1.0
+   },
+   "mid_back": {
+    "bounds": [
+     [
+      -92.1,
+      102.9,
+      149.6
+     ],
+     [
+      92.1,
+      133.4,
+      285.9
+     ]
+    ],
+    "d_bounds_mm": 0.0,
+    "volume_cm3": 342.0,
+    "d_volume": 0.0001,
+    "watertight": false,
+    "ok": 1.0
+   },
+   "top_back": {
+    "bounds": [
+     [
+      -92.1,
+      113.4,
+      268.2
+     ],
+     [
+      92.1,
+      159.9,
+      391.1
+     ]
+    ],
+    "d_bounds_mm": 0.0,
+    "volume_cm3": 338.6,
+    "d_volume": 0.0001,
+    "watertight": true,
+    "ok": 1.0
+   },
+   "left_wing": {
+    "bounds": [
+     [
+      60.5,
+      65.5,
+      179.3
+     ],
+     [
+      161.7,
+      143.7,
+      390.0
+     ]
+    ],
+    "d_bounds_mm": 0.0,
+    "volume_cm3": 333.7,
+    "d_volume": 0.0,
+    "watertight": false,
+    "ok": 1.0
+   },
+   "right_wing": {
+    "bounds": [
+     [
+      -161.7,
+      65.5,
+      179.3
+     ],
+     [
+      -60.5,
+      143.7,
+      390.0
+     ]
+    ],
+    "d_bounds_mm": 0.0,
+    "volume_cm3": 334.4,
+    "d_volume": 0.0001,
+    "watertight": false,
+    "ok": 1.0
+   }
+  },
+  "envelope": [
+   [
+    -165.0,
+    -90.0,
+    -0.0
+   ],
+   [
+    165.0,
+    159.9,
+    391.1
+   ]
+  ],
+  "envelope_ok": true,
+  "nose": {
+   "0_0": {
+    "source": "chair STL",
+    "n_planes": 2,
+    "d_normal": 0.0,
+    "d_c_mm": 0.0,
+    "c_stl": [
+     88.0,
+     88.0
+    ],
+    "ok": true
+   },
+   "15_0": {
+    "source": "chair STL",
+    "n_planes": 2,
+    "d_normal": 0.0,
+    "d_c_mm": 0.0,
+    "c_stl": [
+     84.933,
+     84.933
+    ],
+    "ok": true
+   },
+   "30_0": {
+    "source": "chair STL",
+    "n_planes": 2,
+    "d_normal": 0.0,
+    "d_c_mm": 0.0,
+    "c_stl": [
+     75.942,
+     75.942
+    ],
+    "ok": true
+   },
+   "15_56": {
+    "source": "chair STL",
+    "n_planes": 1,
+    "d_normal": 0.0,
+    "d_c_mm": 0.0,
+    "c_stl": [
+     84.933
+    ],
+    "ok": true
+   },
+   "30_66": {
+    "source": "chair STL",
+    "n_planes": 1,
+    "d_normal": 0.0,
+    "d_c_mm": 0.0,
+    "c_stl": [
+     75.942
+    ],
+    "ok": true
+   }
+  },
+  "rule": "per part bounds within 0.1 mm and volume within 0.5 % of measured.json; envelope = chair_facts; STL nose planes = chair_facts fallback (c within 0.05 mm)",
+  "control": {
+   "name": "base.stl moved +1 mm in y",
+   "d_bounds_mm": 1.0,
+   "red": true
+  },
+  "source": "r1/meshes/stl_l62 (merge of handover/leos-carmount-meshes d560ed5)",
+  "verdict": "PASS"
+ },
+ "carsdiff": {
+  "rows": {
+   "bcp_chevrolet_silverado_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "bcp_chevrolet_silverado_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "bcp_jumbo_jeep_truck_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "bcp_jumbo_jeep_truck_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "bcp_land_rover_discovery_2seat_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "bcp_land_rover_discovery_2seat_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "costway_lamborghini_veneno_4wd_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "costway_lamborghini_veneno_4wd_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "costway_mercedes_amg_cla45_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "costway_mercedes_amg_cla45_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "costway_offroad_ty327424_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "costway_offroad_ty327424_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "generic_porsche_718_spyder_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "generic_porsche_718_spyder_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pp_jd_gator_xuv_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pp_jd_gator_xuv_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pp_polaris_rzr900_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pp_polaris_rzr900_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pw_barbie_jeep_wrangler_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pw_barbie_jeep_wrangler_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pw_dune_racer_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pw_dune_racer_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pw_jeep_wrangler_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pw_jeep_wrangler_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pw_lightning_mcqueen_12v_with_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   },
+   "pw_lightning_mcqueen_12v_without_seat.stl": {
+    "max_dist_mm": 0.0,
+    "d_volume_mm3": 0.0
+   }
+  },
+  "worst_mm": 0.0,
+  "extra_in_regenerated": [],
+  "control": {
+   "name": "a committed shell moved 1 mm",
+   "mm": 1.0,
+   "red": true
+  },
+  "verdict": "PASS",
+  "rule": "regenerated shells13 output = committed laptop shells within 0.05 mm (every file, no extras)"
+ },
+ "borefill": {
+  "rows": {
+   "bands": {
+    "channel_roof_skin_min": 0.97,
+    "at_x_y_roofz": [
+     29.5,
+     -18.0,
+     5.43
+    ],
+    "hits_at_min": [
+     5.43,
+     6.4,
+     20.0
+    ],
+    "skin_min_to_bore_level": 7.0,
+    "bore_level_at": [
+     34.5,
+     -14.0,
+     6.4,
+     [
+      6.4,
+      13.4
+     ]
+    ],
+    "n_rays": 640,
+    "bore_left_to_lock_features": 5.677,
+    "plain_watertight": true,
+    "odd_parity_rays": 20
+   },
+   "full": {
+    "channel_roof_skin_min": 0.97,
+    "at_x_y_roofz": [
+     29.5,
+     -18.0,
+     5.43
+    ],
+    "hits_at_min": [
+     5.43,
+     6.4,
+     20.0
+    ],
+    "skin_min_to_bore_level": 7.0,
+    "bore_level_at": [
+     34.5,
+     -14.0,
+     6.4,
+     [
+      6.4,
+      13.4
+     ]
+    ],
+    "n_rays": 640,
+    "bore_left_to_lock_features": 10.0,
+    "plain_watertight": true,
+    "odd_parity_rays": 20
+   },
+   "none": {
+    "channel_roof_skin_min": 0.95,
+    "at_x_y_roofz": [
+     34.5,
+     -18.0,
+     6.4
+    ],
+    "hits_at_min": [
+     6.4,
+     7.35,
+     14.53,
+     20.0
+    ],
+    "skin_min_to_bore_level": 0.95,
+    "bore_level_at": [
+     34.5,
+     -18.0,
+     6.4,
+     [
+      6.4,
+      7.35,
+      14.53,
+      20.0
+     ]
+    ],
+    "n_rays": 640,
+    "bore_left_to_lock_features": 0.0,
+    "plain_watertight": true,
+    "odd_parity_rays": 20
+   }
+  },
+  "rule": "channel-roof skin to the bore level (air at z 7..15 above the roof) >= 4, and the remaining bore to every lock feature >= 4 (ligament rule)",
+  "observation": "channel_roof_skin_min over ALL air (0.97 at x 41.5 - 12, y -18 = the TF tooth start, z 5.43-6.4, then air to z 20) is the same in every bore mode, so it is not the bore or the fill. Its rays read an odd number of hits (see odd_parity_rays / plain_watertight): treated as a mesh seam at the tooth start, UNRESOLVED, flagged for review / CAD (#26). The bore verdict uses skin_min_to_bore_level.",
+  "control": "BORE_FILL 'none' (bore as exported): both < 4 (red)",
+  "band_hw": 18.0,
+  "lockscan": "lockscan12 (paper, round-12 rules: \u00d824 spot, \u00d818.4 pocket) is superseded: it rejects the round-13 pair on runner-to-spool with round-12 sizes regardless of the bore; the round-13 layout ligaments are proofs13.layout (PASS, proofs13_l paper_rerun) and the bore clearance is this check",
+  "verdict": "PASS"
  }
 }

@@ -91,6 +91,110 @@ def baseref():
     save()
 
 
+def borefill():
+    """D-cm-054 (lead step 4): the x-axis bore (Ø6.16 teardrop to z 14.8, y -17.77, x -86.3..86.4) filled in the car-ready base inside the
+    runner bands (d13.BORE_FILL 'bands', x = +-(41.5 -+ 16)). Unblocked checks, on the meshes (plain base = base + fill - lock cuts):
+    (a) channel-roof skin: rays +z from inside each channel (x 41.5 +- 12, y -21.5..-14 every 0.5, both sides): material from the channel
+        roof to the next air (was 0.93 mm to the bore). Rule >= 4 (the ligament rule).
+    (b) what is left of the bore (outside the bands) to every lock feature (Ø6.6 holes, Ø18.4 pockets incl. -8.4, channels, Ø13 access),
+        manifold min_gap. Rule >= 4.
+    Red control: BORE_FILL 'none' (the bore as exported) must fail both. 'full' (laptop) is recorded too."""
+    from shapely.geometry import Point as SPt, Polygon as SPg
+    from shapely.ops import unary_union as su
+    BY, BZ, BR = -17.77, 10.41, 3.08
+    sec = su([SPt(BY, BZ).buffer(BR, 64), SPg([(BY - BR * 0.7071, BZ + BR * 0.7071), (BY, 14.8), (BY + BR * 0.7071, BZ + BR * 0.7071), (BY, BZ)])])
+    from shapely.geometry.polygon import orient as _orient
+    sec = _orient(sec, 1.0)                                                                  # CCW, else the extrusion is empty
+    bore = mf.Manifold.extrude(mf.CrossSection([np.asarray(sec.exterior.coords)[:-1]]), 86.4 + 86.3).translate((0, 0, -86.3))
+    assert bore.volume() > 0, 'bore cutter empty'
+    bore = bore.transform(np.array([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0]], float))      # (y, z, x) -> (x, y, z)
+    def measure(mode):
+        old = d13.BORE_FILL; d13.BORE_FILL = mode; d13._CH.clear()
+        try:
+            c = d13.chair12(); plain = c['plain']; cut = c['cut_mf']
+        finally:
+            d13.BORE_FILL = old
+        xs = []
+        if mode == 'bands': xs = [(s * XR - d13.BORE_BAND_HW, 2 * d13.BORE_BAND_HW) for s in (1, -1)]
+        elif mode == 'full': xs = [(-88.0, 176.0)]
+        left = bore
+        for x0, w in xs: left = left - mf.Manifold.cube((w, 20.0, 20.0)).translate((x0, BY - 10, 0))
+        gap = round(left.min_gap(cut, 10.0), 3) if left.volume() > 0 else 10.0
+        skins = []
+        for s in (1, -1):
+            for x in np.arange(-12.0, 12.01, 1.0):
+                for y in np.arange(-21.5, -13.99, 0.5):
+                    o = np.array([s * XR + x, y, 0.5])
+                    if plain.contains([o])[0]: continue          # start must be channel air (at x 41.5 -+ 12 the wall / lip is there)
+                    loc, _, _ = plain.ray.intersects_location([o], [[0, 0, 1.0]])
+                    h = sorted(float(p[2]) for p in loc if p[2] > 0.5)
+                    if len(h) >= 2: skins.append((round(h[1] - h[0], 2), round(float(s * XR + x), 1), round(float(y), 1), round(h[0], 2), [round(v, 2) for v in h[:6]]))
+        mn = min(skins, key=lambda t: t[0]) if skins else (None,)
+        # skins whose air above is the bore level (z 7.0..15): the bore-related minimum (the overall minimum may be another feature)
+        bz = [t for t in skins if 7.0 <= t[3] + t[0] <= 15.0]
+        mb = min(bz, key=lambda t: t[0]) if bz else None
+        return dict(channel_roof_skin_min=mn[0], at_x_y_roofz=list(mn[1:4]) if skins else None, hits_at_min=mn[4] if skins else None,
+                    skin_min_to_bore_level=mb[0] if mb else None, bore_level_at=list(mb[1:5]) if mb else None,
+                    n_rays=len(skins), bore_left_to_lock_features=gap, plain_watertight=bool(plain.is_watertight),
+                    odd_parity_rays=sum(1 for t in skins if len(t[4]) % 2 == 1))
+    res = {m: measure(m) for m in ('bands', 'full', 'none')}
+    d13._CH.clear()
+    ok = res['bands']['skin_min_to_bore_level'] >= 4.0 and res['bands']['bore_left_to_lock_features'] >= 4.0
+    red = res['none']['skin_min_to_bore_level'] < 4.0 and res['none']['bore_left_to_lock_features'] < 4.0
+    RES['borefill'] = dict(rows=res, rule='channel-roof skin to the bore level (air at z 7..15 above the roof) >= 4, and the remaining bore to every lock feature >= 4 (ligament rule)',
+                           observation='channel_roof_skin_min over ALL air (0.97 at x 41.5 - 12, y -18 = the TF tooth start, z 5.43-6.4, then air to z 20) is '
+                                       'the same in every bore mode, so it is not the bore or the fill. Its rays read an odd number of hits (see odd_parity_rays / '
+                                       'plain_watertight): treated as a mesh seam at the tooth start, UNRESOLVED, flagged for review / CAD (#26). The bore verdict '
+                                       'uses skin_min_to_bore_level.',
+                           control="BORE_FILL 'none' (bore as exported): both < 4 (red)", band_hw=d13.BORE_BAND_HW,
+                           lockscan='lockscan12 (paper, round-12 rules: Ø24 spot, Ø18.4 pocket) is superseded: it rejects the round-13 pair on '
+                                    'runner-to-spool with round-12 sizes regardless of the bore; the round-13 layout ligaments are proofs13.layout (PASS, '
+                                    'proofs13_l paper_rerun) and the bore clearance is this check',
+                           verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'))
+    print('borefill', RES['borefill']['verdict'], json.dumps(res), flush=True); save()
+
+
+def p13():
+    """lead step 5: the laptop's chair-dependent proofs (proofs13.py functions, unchanged formulas and controls), re-run here on the lane-A
+    geometry (PRINT_FIX, LOCK_HOLES cap15, explicit membrane, D-cm-054 bore fill 'bands') with the repo chair STLs and car shells.
+    P13=back,pan,... picks the functions. Results go to proofs13_l.json['p13'][key] with the run stamp; proofs13.json (the laptop record)
+    is not touched. P13's own scratch (logs/, trap12/, print12/ ...) lands in work/ and is never committed."""
+    import proofs13 as P13
+    P13.OUTJ = os.path.join(TMP, 'proofs13_scratch_p13.json')
+    if os.path.exists(P13.OUTJ): os.remove(P13.OUTJ)
+    P13.RES.clear(); P13.RES.done.clear()
+    out = dict(RES.get('p13', {}))
+    for n in [x for x in os.environ.get('P13', '').split(',') if x]:
+        t = time.time(); P13.RES.done.clear()
+        getattr(P13, n)()
+        for k in sorted(P13.RES.done):
+            out[k] = dict(P13.RES[k]); out[k]['run'] = dict(RUN_STAMP, fn=n, s=round(time.time() - t, 1), bore_fill=d13.BORE_FILL)
+            print('p13', n, k, out[k].get('verdict'), flush=True)
+        RES['p13'] = out; save()
+
+
+def carsdiff():
+    """lead step 2: shells13.py output (SHELLS/stl, regenerated from estimates.json) vs the laptop's committed estimates/stl (d560ed5).
+    Per file: symmetric max vertex-to-surface distance and volume difference. Red control: one committed shell moved 1 mm must read >= 1."""
+    ref_d = os.path.join(R1, 'research', 'cars', 'estimates', 'stl'); new_d = os.path.join(SHELLS, 'stl')
+    rows = {}; worst = 0.0
+    def dist(a, b):
+        return max(float(np.abs(trimesh.proximity.signed_distance(b, a.vertices)).max()), float(np.abs(trimesh.proximity.signed_distance(a, b.vertices)).max()))
+    for f in sorted(os.listdir(ref_d)):
+        if not f.endswith('.stl'): continue
+        a = trimesh.load(os.path.join(ref_d, f), force='mesh')
+        if not os.path.exists(os.path.join(new_d, f)): rows[f] = dict(missing=True); worst = 9e9; continue
+        b = trimesh.load(os.path.join(new_d, f), force='mesh')
+        d = dist(a, b); rows[f] = dict(max_dist_mm=round(d, 4), d_volume_mm3=round(abs(a.volume - b.volume), 2)); worst = max(worst, d)
+    extra = sorted(set(os.listdir(new_d)) - set(os.listdir(ref_d)))
+    a = trimesh.load(os.path.join(ref_d, sorted(rows)[0]), force='mesh'); b = a.copy(); b.apply_translation((0, 1.0, 0))
+    ctl = dist(a, b)
+    RES['carsdiff'] = dict(rows=rows, worst_mm=round(worst, 4), extra_in_regenerated=extra, control=dict(name='a committed shell moved 1 mm', mm=round(ctl, 3), red=ctl >= 0.99),
+                           verdict='UNDETERMINED' if ctl < 0.99 else ('PASS' if worst <= 0.05 and not extra else 'FAIL'),
+                           rule='regenerated shells13 output = committed laptop shells within 0.05 mm (every file, no extras)')
+    print('carsdiff', RES['carsdiff']['verdict'], RES['carsdiff']['worst_mm'], len(rows), extra, flush=True); save()
+
+
 # ---------------------------------------------------------------- spool socket
 def _frame(theta, yy):
     zb_ = d13.ztb(theta, yy); th_ = math.radians(theta)
@@ -555,4 +659,4 @@ if __name__ == '__main__':
     import proofs13 as P13
     for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers', 'trap_m6']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
-         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref}[n]()
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13}[n]()
