@@ -448,19 +448,24 @@ def trap_m6():
     is a 5.5-finger opening whenever the screw is out. Probe it ALONG u, from the front face (into +u) and from the rear face (into
     -u), on layer11 / 25 / 44 (0 deg) and the foot (blind, behind the membrane). Box: the hole +- 14 in v / w, 10 of air at both faces.
     Controls: probe.py's slot (red); green = the same layer with the hole filled (stack_part on a copy with a Ø6.6 plug) must PASS."""
-    ws = L['stack_screw_w']; out = {}
-    for n in ('layer11', 'layer25', 'layer44', 'foot'):
+    ws = L['stack_screw_w']; out = dict(RES.get('trap_m6', {}).get('rows', {}))
+    parts = os.environ.get('M6_PARTS', 'layer11,layer25,layer44,foot').split(',')
+    for n in parts:
         m = stack_part(n, 0); bx = m.bounds; u0, u1 = float(bx[0][0]), float(bx[1][0])
         plug = mf.Manifold.cylinder(u1 - u0 + 2.0, 5.7, circular_segments=64).rotate((0.0, 90.0, 0.0)).translate((u0 - 1.0, 0.0, ws))
         for tag, part_m in (('as designed', to_mf(m)), ('green: hole and pocket filled', to_mf(m) + plug)):
             for into, face in (('1,0,0', 'front'), ('-1,0,0', 'rear')):
                 d = os.path.join(TMP, 'trap', f'm6_{n}_{face}_{"g" if tag.startswith("green") else "d"}'); os.makedirs(d, exist_ok=True)
                 t_ = to_tm(part_m); t_.apply_scale(0.001); t_.export(os.path.join(d, 'part.stl'))
-                box = f'{u0 - 10:.1f},-14.0,{ws - 14:.1f}:{u1 + 10:.1f},14.0,{ws + 14:.1f}'
+                # box inside the spine outline in (v, w) (stadium 40 x 66, R20 ends: at v +-8 the top is at w 31.3): only the hole, the
+                # head pocket and 10 of air at both faces. The first run used v +-14, w 10..38, which reached past the rounded top into
+                # thin air slivers only a 5.5 finger fits: its green control (hole filled) failed too (20 / 39 mm) - a setup error.
+                box = f'{u0 - 10:.1f},-8.0,{ws - 7:.1f}:{u1 + 10:.1f},8.0,{ws + 6:.1f}'
                 ctl = f'{(u0 if face == "front" else u1):.1f},0.0,{ws:.1f}'
                 r = _probe_l(f'm6_{n}_{face}', d, 'part', box, into, ctl, f'{n} M6 hole from the {face} face ({tag})', step='0.5')
                 out[f'{n} {face} ({tag})'] = r
-                print('trap_m6', n, face, tag, r['verdict'], r['row'][:160], flush=True)
+                print('trap_m6', n, face, tag, r['verdict'], str(r['row'])[str(r['row']).find('"value"'):][:260], flush=True)
+                RES['trap_m6'] = dict(RES.get('trap_m6', {}), rows=out); save()          # one row at a time (the first run was killed)
     green_ok = all(v['verdict'] == 'PASS' for k, v in out.items() if 'green' in k)
     des = [v['verdict'] for k, v in out.items() if 'green' not in k]
     RES['trap_m6'] = dict(rows=out, rule='probe.py TRAP-KITOFF < 10 mm along u (screw out, part off the stack)',
