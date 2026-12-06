@@ -468,9 +468,21 @@ def trap_m6():
                 RES['trap_m6'] = dict(RES.get('trap_m6', {}), rows=out); save()          # one row at a time (the first run was killed)
     green_ok = all(v['verdict'] == 'PASS' for k, v in out.items() if 'green' in k)
     des = [v['verdict'] for k, v in out.items() if 'green' not in k]
+    # analytic (re-check of 6faa0f2): the Ø6.6 hole (a 5.5 finger fits, a 12 does not) runs through the whole layer, with the Ø11.2 x 3.8
+    # head pocket (< 12) on the front, so the honest trap depth is the layer thickness. The probe reads more because its region carries
+    # on into the air beyond the far face. The foot's hole is blind behind the 0.4 membrane.
+    analytic = {n: dict(through=n != 'foot', depth_mm=round(float(L['layers'][('layer11', 'layer25', 'layer44').index(n)]), 1) if n != 'foot' else 0.0)
+                for n in ('layer11', 'layer25', 'layer44', 'foot')}
+    layers_trap = [n for n, a in analytic.items() if a['through'] and a['depth_mm'] >= 10.0]
+    if layers_trap:
+        v_ = f"FAIL (analytic: Ø6.6/Ø11.2 through {'/'.join(str(int(analytic[n]['depth_mm'])) for n in layers_trap)}; probe green rows " \
+             f"{'PASS' if green_ok else 'UNDET'})"
+    else:
+        v_ = 'UNDETERMINED' if not green_ok else ('FAIL' if 'FAIL' in des else ('PASS' if all(v == 'PASS' for v in des) else 'UNDETERMINED'))
     RES['trap_m6'] = dict(rows=out, rule='probe.py TRAP-KITOFF < 10 mm along u (screw out, part off the stack)',
                           controls='probe.py slot (red) per row; green = the same part with the M6 hole and head pocket filled must PASS',
-                          verdict='UNDETERMINED' if not green_ok else ('FAIL' if 'FAIL' in des else ('PASS' if all(v == 'PASS' for v in des) else 'UNDETERMINED')),
+                          analytic=analytic, honest_depth='the layer thickness (11 / 25 / 44 mm); the probe numbers (16-55) include the air beyond the far face',
+                          probe_designed_rows=des, verdict=v_,
                           note='a FAIL here is a deviation question for the owner (screw always in when the layers are reachable), not a geometry fix')
     save()
 
