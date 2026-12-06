@@ -6,12 +6,15 @@
  "freeze_blocked_by": [
   "DEV-1 M6 stack-hole + empty lock-bore finger traps (owner)",
   "DEV-2 small car S0 chin root 1.41x pos 0 / 0.67x +25, position 0 only (owner)",
-  "DEV-5 pinch while mounting: drop 0 deg 3834 mm2, slide 516 + 2206-2454, stack 200",
-  " drop 30 UNDET (lead)"
+  "DEV-3 pan over the runner nose at +25: section unchanged, load case new, 1.64x conservative / 12.4x pivot (owner)",
+  "DEV-5 pinch while mounting: drop 0 deg 3834 mm2, slide 516 + 2206-2454, stack 200 (owner)",
+  "(a) -58.4 nut-in trap UNDET at 0/15 deg (CAD #26)",
+  "(b) pinch drop 30 deg UNDET, out of memory (CAD #26)",
+  "(c) borefill 0.97 rays = coplanar seam at the channel-roof plane, confirm on CAD (#26)"
  ],
  "frame": "chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-41.5 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis",
  "units": "mm, N, deg",
- "gate5": "NOT READY (D-cm-055 draft): DEV-3 and DEV-4 lead-accepted 6 Dec; DEV-1, DEV-2 with the owner; DEV-5 (pinch) with the lead",
+ "gate5": "NOT READY (D-cm-055 draft): READY when DEV-1/2/3/5 are decided by the owner and conditions (a)-(c) are signed off on the CAD export (#26). DEV-4 lead-accepted.",
  "constants": {
   "TILTS": {
    "value": [
