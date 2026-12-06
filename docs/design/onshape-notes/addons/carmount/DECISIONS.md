@@ -461,8 +461,8 @@ Status: the fill is NOT modelled and NOT proved. The ligament, channel-roof and 
   - remaining bore to every lock feature: 5.68 mm;
   - control (no fill): 0.95 / 0.0. PASS.
 
-## D-cm-055 (2026-12-06) DRAFT: gate 5 verdict for car mount r1, round 13. NOT READY: every remaining item is a deviation that needs a yes.
-Source: carmount/r13-gate5-l (PR #23, issue #24), r1/round13/NOTE.md "Fifth pass", proofs13_l.json (`p13`, `baseref`, `carsdiff`, `borefill` and the third/fourth-pass checks). Chair meshes: r1/meshes/stl_l62 (d560ed5); baseref PASS against measured.json. Every gate run used REQUIRE_CHAIR_STL=1, and every verdict has a control that comes back red. Onshape calls: 0.
+## D-cm-055 (2026-12-06) DRAFT: gate 5 verdict for car mount r1, round 13. NOT READY: four deviations need the owner, and three checks are UNDETERMINED (READY conditions a–c below).
+Source: carmount/r13-gate5-l (PR #23, issue #24), r1/round13/NOTE.md "Fifth pass" and "Sixth pass", proofs13_l.json (`p13`, `baseref`, `carsdiff`, `borefill`, `pinch_l` and the third/fourth-pass checks). Chair meshes: r1/meshes/stl_l62 (d560ed5); baseref PASS against measured.json. Every gate run used REQUIRE_CHAIR_STL=1. Three checks are UNDETERMINED: their control did not come back red, or they could not run (conditions a–c). Onshape calls: 0.
 
 What PASSes:
 - baseref; car shells;
@@ -470,7 +470,7 @@ What PASSes:
 - layout and ligaments; stop gap at 0/+25; tilt code; ahead, clash and drop;
 - the rail wall at the lock stations (cap15 1.60); the spool socket; foot anti-spin and membrane;
 - the tent wall: AT LIMIT 1.50, pre-existing;
-- the stack and layer traps; the chair Ø13 and window traps; the lock bores with the nuts in;
+- the stack and layer traps; the chair Ø13 and window traps; the −33.4 / −8.4 lock bores with the nuts in (−58.4 nut-in: condition a);
 - tacks on every allowed car and tilt;
 - print of the spool, keys, layers and foot.
 
@@ -486,9 +486,12 @@ Deviations proposed, each needing a yes (numbers in NOTE.md):
 - **DEV-2 (lead/owner): small car S0 chin root.**
   - 1.41× at position 0 and 0.67× at +25 on the conservative model; the pivot model gives 10.7× / 5.1×.
   - Recommendation: small car at position 0 only (a fit-table rule), and accept 1.41× on the conservative model.
-- **DEV-3 (lead): pan over the runner nose at +25.**
-  - 1.64–1.77× on the conservative model, identical to today's unmodified chair at the same section. The pivot model gives ≥ 12.4×.
-  - Recommendation: accept, as pre-existing chair strength.
+- **DEV-3 (owner): pan over the runner nose at +25.**
+  - Section unchanged; load case new.
+  - pan() applies the hard-stop load at the front edge over the runner nose at +25. That is a load case the car mount introduces.
+  - It reads the same on today's base only because the section there is unchanged. That does not show the strength existed before.
+  - Numbers: 1.64× conservative / 12.4× pivot.
+  - Owner decision.
 - **DEV-4 (print):**
   - The car-ready base channel roof is a 24.8 mm bridge (limit 11). Recommendation: a bridge coupon; tree supports if it sags.
   - Runner overhang 118–471 mm²: the CAD-export path (#26).
@@ -501,29 +504,38 @@ Deviations proposed, each needing a yes (numbers in NOTE.md):
     - slide, chair moving: 516 at 0° and at 30°;
     - slide, key moving: 2,454 at 0°, 2,206 at 30°;
     - stack: 200.
-  - All are designed landing/stop faces that the D-cm-053-pre rule counts. Every control is red.
+  - All are designed landing/stop faces that the D-cm-053-pre rule counts.
+  - The overtravel controls come back red, but they are weak: each is the designed value again (for example drop 0°: control 3,899 vs measured 3,834). They only show the instrument sees the same closing area.
   - Recommendation: a procedure deviation. The child is out, the adult holds the arm-rest "hold here" marks, and the layers are stacked before the chair goes on.
   - Alternative: an owner-approved skirt study in round 14.
 
 Lead decisions (lead, 6 Dec, reversible):
-- **DEV-3 ACCEPTED**: the pan overhang equals today's unmodified chair (1.64–1.77×); the car mount makes it no worse.
 - **DEV-4 ACCEPTED as written**:
   - the 25 × 60 channel-roof bridge coupon, added to cadprep/setup/OWNER_ACTIONS.md as C5;
   - tree supports as the fallback;
   - the runner overhang goes to the CAD export (#26).
-- The borefill 0.97 grazing rays stay UNRESOLVED for review.
+- DEV-3: the lead's acceptance (15:16) is WITHDRAWN after the #23 review at 3d617e1 (not like-for-like: new load case). Now with the owner.
 
 Going to the owner (Mikey), not decided here:
 - DEV-1, which includes the M6 stack-hole question;
 - DEV-2;
+- DEV-3;
+- DEV-5;
 - the fit-table outcome: tilt only in the M car; S and L at 0° only.
-No constants change for these. DEV-5 waits on the lead.
+No constants change for these.
 
-Constants: round8/HANDOFF/constants.json is written as a CANDIDATE FREEZE, with gate5 = NOT READY and freeze_blocked_by = DEV-1, DEV-2, DEV-5. DEV-3 and DEV-4 are lead-accepted. It includes the review carry-overs:
+READY conditions (each signed off on the CAD export #26, or still open):
+- **(a)** the −58.4 lock bore with its nut in, at 0° and 15°: UNDETERMINED (the probe's slot control did not come back red). Kit-off it passes at 9.0.
+- **(b)** the pinch drop at 30°: UNDETERMINED (out of memory on this host at n 40k / 20k and with decimated runners).
+- **(c)** the borefill 0.97 rays: a coplanar seam at the channel-roof plane (hits 5.43 / 6.4 / 20, the same in every fill mode). Confirm on CAD.
+
+**Gate 5 is READY when DEV-1/2/3/5 are decided by the owner and conditions (a)–(c) are signed off on the CAD export (#26).**
+
+Constants: round8/HANDOFF/constants.json is written as a CANDIDATE FREEZE, with gate5 = NOT READY and freeze_blocked_by = DEV-1, DEV-2, DEV-3, DEV-5 and conditions (a)–(c). DEV-4 is lead-accepted. It includes the review carry-overs:
 - BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6;
 - the explicit foot membrane;
 - the bore-fill bands ±18;
 - the fit table.
 
-If DEV-1, DEV-2 and DEV-5 are accepted as written, no constant changes, and gate 5 becomes READY.
-Status: DRAFT (builder@). Lead to confirm, then owner for DEV-1.
+If DEV-1/2/3/5 are accepted as written, no constant changes.
+Status: DRAFT (builder@). Lead to confirm; owner for DEV-1/2/3/5; CAD (#26) for (a)–(c).

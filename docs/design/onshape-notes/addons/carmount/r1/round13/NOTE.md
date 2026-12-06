@@ -2,7 +2,7 @@
 
 **Status (fifth pass, 6 Dec):**
 - Every check has now run on the repo chair STLs.
-- **Gate 5 is NOT READY**: every remaining item is a deviation (DEV-1 to DEV-4), and each needs a yes. Details: "Fifth pass" below.
+- **Gate 5 is NOT READY**: DEV-1/2/3/5 are with the owner, and READY conditions (a)–(c) wait on the CAD export (#26). Details: "Fifth pass" and "Sixth pass" below.
 - Constants: a candidate freeze in `round8/HANDOFF/constants.json`.
 - D-cm-055 is drafted in DECISIONS.md.
 
@@ -230,7 +230,10 @@ Setup:
 | lockscan12 | 0 pairs | superseded: its round-12 rules (Ø24 spot, Ø18.4 pocket) reject the round-13 pair on runner-to-spool whatever the bore. The round-13 ligaments are the layout row; the bore clearance is the borefill row | — | — |
 
 **Instrument notes from this pass:**
-- **borefill.** The skin minimum over all air (0.97 at x 41.5 − 12, y −18, the TF tooth start) is the same with and without the fill. Its rays read an odd number of hits on a watertight mesh, so it is grazing-hit noise at the tooth start, not the bore. The verdict uses the skin to the bore level. Recorded as UNRESOLVED for review / CAD.
+- **borefill.** The skin minimum over all air is 0.97 at x 41.5 − 12, y −18 (the TF tooth start), and it is the same with and without the fill.
+  - Review reading: a coplanar seam at the channel-roof plane (hits 5.43 / 6.4 / 20, odd parity on a watertight mesh), not the bore.
+  - The verdict uses the skin to the bore level.
+  - **Condition (c):** confirm on the CAD export (#26).
 - **proofs13.tacks and back** assumed the chair meshes were already loaded (on the laptop an earlier proof loaded them). The driver now loads them first.
 
 ### Deviations (gate 5): each with numbers and a recommendation
@@ -245,9 +248,12 @@ Setup:
   - Numbers: 1.41× at position 0 and 0.67× at +25 under the conservative model (hard-stop load at the front edge). The pivot model gives 10.67 / 5.07.
   - Recommendation: in the small car, allow position 0 only (fit-table rule, like the tilts), and accept 1.41× on the conservative model because the pivot model is 10.7×.
   - Alternative: drop small-car support in r1.
-- **DEV-3: pan over the runner nose at +25 (lead).**
-  - Numbers: 1.64–1.77× under the conservative model, identical to today's unmodified chair at the same section. The mount adds no cut there. The pivot model gives ≥ 12.4×.
-  - Recommendation: accept (pre-existing chair strength).
+- **DEV-3: pan over the runner nose at +25 (owner).**
+  - Section unchanged; load case new.
+  - pan() applies the hard-stop load at the front edge over the runner nose at +25. That is a load case the car mount introduces.
+  - It reads the same on today's base only because the section there is unchanged. That does not show the strength existed before.
+  - Numbers: 1.64× conservative / 12.4× pivot.
+  - Owner decision. (The lead's 15:16 acceptance was withdrawn after the #23 review.)
 - **DEV-4: print (coupon / CAD #26).**
   - The car-ready base channel roof is a 24.8 mm bridge (limit 11). Recommendation: print a channel-roof bridge coupon (25 × 60, PETG on the P1S). If it sags, tree supports inside the channel, removed through its open rear end.
   - The runner overhang (118–471 mm²) goes the CAD-export path: 0.6 × 55° bed-band chamfer, re-measured on the B-rep, then "supports at listed faces".
@@ -259,6 +265,8 @@ Setup:
 - Rule: proofs13.KEEP_RULE (D-cm-053-pre). Designed contact is ignored only where it is enclosed: the channel interior under the rail, and the bolt-filled lock holes.
 - pinch.py's rule is "closes through 5": a gap that was ≥ 5 at some earlier pose and ends < 5. The lead's rule ignores openings below 5.5, so points that only ever opened to 5.0–5.5 are still counted here. That makes this conservative.
 - Red control in every row: pinch.py's overtravel sweep (seat pushed 0.25 mm past) must FAIL.
+  - These controls come back red but are weak: each equals the designed value (drop 0°: 3,899 vs 3,834; slides 516 / 2,470 / 2,209; stack 200).
+  - They show the instrument sees the closing area. They do not separate a design that passes from one that fails.
 - Driver: `proofs13_l.py pinch PINCH=<th>:<case>`, one case per run, because the whole pinch13 in one process was killed by the OS (exit 137).
 - Results: `proofs13_l.json['pinch_l']`.
 
@@ -288,19 +296,22 @@ Setup:
 - The 30° drop must be measured on a bigger host or on the CAD export (#26).
 
 **Gate 5 verdict: NOT READY.**
-- No check FAILs outside the deviations, and every remaining item is a deviation with numbers and a recommendation.
+- Open: four deviations with the owner, and three UNDETERMINED checks (conditions a–c).
 - **Lead, 6 Dec (reversible):**
-  - **DEV-3 ACCEPTED** (the pan overhang equals today's chair).
   - **DEV-4 ACCEPTED**: coupon C5 added to `cadprep/setup/OWNER_ACTIONS.md`, tree supports as the fallback, runner overhang to the CAD export (#26).
-  - The borefill 0.97 grazing rays stay UNRESOLVED for review.
-- **Still open:**
-  - DEV-1 and DEV-2 are with Mikey, together with the fit-table outcome (tilt only in the M car).
-  - DEV-5 (pinch) is new and needs the lead.
-- HANDOFF `round8/HANDOFF/constants.json` is written from this run as a **candidate freeze**. `gate5` = NOT READY and `freeze_blocked_by` = DEV-1 to DEV-4.
+  - The DEV-3 acceptance is **withdrawn** (#23 review at 3d617e1: not like-for-like, new load case).
+- **With the owner (Mikey):** DEV-1, DEV-2, DEV-3 and DEV-5, plus the fit-table outcome (tilt only in the M car; S and L at 0° only).
+- **READY conditions** (each signed off on the CAD export #26, or still open):
+  - **(a)** −58.4 lock bore with the nut in, 0° / 15°: UNDETERMINED (slot control not red).
+  - **(b)** pinch drop at 30°: UNDETERMINED (out of memory on this host).
+  - **(c)** borefill 0.97 rays: a coplanar seam at the channel-roof plane (hits 5.43 / 6.4 / 20, the same in every fill mode). Confirm on CAD.
+- **READY when DEV-1/2/3/5 are decided by the owner and conditions (a)–(c) are signed off on the CAD export (#26).**
+- HANDOFF `round8/HANDOFF/constants.json` is written from this run as a **candidate freeze**. `gate5` = NOT READY and `freeze_blocked_by` = DEV-1, DEV-2, DEV-3, DEV-5 and conditions (a)–(c).
 - It carries the review carry-overs: LOCK_HOLES_RUNNER (BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6), FOOT_MEMBRANE, CHAIR_FILL (bore bands ±18) and FIT_TABLE S[0] / M[0, 15, 30] / L[0].
 
 ## Pending
-- Owner / lead decisions: DEV-1 to DEV-4 above (D-cm-055 draft).
+- Owner decisions: DEV-1, DEV-2, DEV-3, DEV-5 (D-cm-055 draft). DEV-4 is lead-accepted.
+- READY conditions (a)–(c): the CAD export (#26).
 - Not in this brief:
   - pinch13 ran in the sixth pass (DEV-5). The 30° drop is UNDETERMINED because the host ran out of memory;
   - the edge audit stays CAD-only.
