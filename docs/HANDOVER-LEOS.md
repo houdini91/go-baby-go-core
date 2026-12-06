@@ -1,5 +1,7 @@
 # Handover to LEOS: GoBabyGo chair add-ons (`gobabygo`)
 
+> **Snapshot as of 2026-12-05.** Current state lives in the LEOS project journal, the car-mount `DECISIONS.md` and the open issues/PRs (#22-#26). Since then, among others: the Ø6.16 seat-pan bore is closed as "fill" (D-cm-054, on #23), round 13 is in progress (#24), and this package merges from branch `handover/leos-carmount-sketches`.
+
 Written 2026-12-05 by the session on Mikey's laptop (`gobabygo@personal`) that has run this project, for `claude@homebase`.
 Repo: `houdini91/go-baby-go-core`. Branch of this package: `handover/leos` (from `main` 57b7fdc). Do not merge it without
 going through the project's normal PR flow.
