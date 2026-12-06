@@ -37,7 +37,37 @@ RES = json.load(open(OUTJ)) if os.path.exists(OUTJ) else {}
 PY = sys.executable
 
 
-def save(): json.dump(RES, open(OUTJ, 'w'), indent=1, default=float)
+import re as _re
+_ABS = _re.compile(r'(?:/private)?/(?:Users|home|tmp|var/folders)/[^\s"\'),\]]*')
+
+
+def _rel(m):
+    """privacy (PR #23 review, public repo): no host paths in committed results. Repo files -> repo-relative, the venv -> <venv>,
+    anything else (scratch, home) -> <host-path>."""
+    p = m.group(0)
+    if '/site-packages/' in p: return '<venv>/' + p.split('/site-packages/', 1)[1]
+    if '.venv' in p: return '<venv>'
+    if '/docs/' in p: return 'docs/' + p.split('/docs/', 1)[1]
+    return '<host-path>'
+
+
+def _scrub(o):
+    if isinstance(o, str): return _ABS.sub(_rel, o)
+    if isinstance(o, dict): return {k: _scrub(v) for k, v in o.items()}
+    if isinstance(o, list): return [_scrub(v) for v in o]
+    return o
+
+
+def last_line(s):
+    """stderr / traceback -> its last non-empty line only, scrubbed"""
+    ls = [l for l in str(s).splitlines() if l.strip()]
+    return _scrub(ls[-1].strip()) if ls else ''
+
+
+def save():
+    global RES
+    RES = _scrub(RES)
+    json.dump(RES, open(OUTJ, 'w'), indent=1, default=float)
 
 
 def _stamp():
@@ -225,8 +255,19 @@ def pinch_l():
             out[key] = P13._run(f'pinchl_slide_{th}_{mv}', [PY_, f'{SK_}/pinch.py', d, '--moving', mv, '--fixed', fixed, '--push=0,1,0',
                                 '--travel', '50', '--n', '40000', f'--keep={P13.KEEP_RULE}', '--concept', f'round 13 slide {th} {mv}'])
     out[key]['run'] = dict(RUN_STAMP, bore_fill=d13.BORE_FILL)
+    if isinstance(out[key].get('controls'), str): out[key]['controls'] = last_line(out[key]['controls'])   # P13._run puts raw stderr here on a crash
+    if isinstance(out[key].get('rows'), list): out[key]['rows'] = [_scrub(r) for r in out[key]['rows']]
     RES['pinch_l'] = out; save()
     r = out[key]; print('pinch', key, r['verdict'], json.dumps(r.get('rows'))[:300], json.dumps(r.get('controls'))[:200], flush=True)
+
+
+def scrub():
+    """privacy fix (PR #23, public repo): crash entries keep one error line; every string is scrubbed of host paths. No re-run."""
+    for k, v in RES.get('pinch_l', {}).items():
+        if isinstance(v.get('controls'), str) and v.get('verdict', '').startswith('COULD NOT LOOK'):
+            v['controls'] = last_line(v['controls'])
+            v['note'] = 'crash entry: only the last error line is kept (the full traceback held host paths)'
+    save(); print('scrubbed', OUTJ.split('/docs/', 1)[-1], flush=True)
 
 
 def carsdiff():
@@ -715,4 +756,4 @@ if __name__ == '__main__':
     import proofs13 as P13
     for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers', 'trap_m6']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
-         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l}[n]()
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l, 'scrub': scrub}[n]()

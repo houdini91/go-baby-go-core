@@ -309,6 +309,15 @@ Setup:
 - HANDOFF `round8/HANDOFF/constants.json` is written from this run as a **candidate freeze**. `gate5` = NOT READY and `freeze_blocked_by` = DEV-1, DEV-2, DEV-3, DEV-5 and conditions (a)–(c).
 - It carries the review carry-overs: LOCK_HOLES_RUNNER (BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6), FOOT_MEMBRANE, CHAIR_FILL (bore bands ±18) and FIT_TABLE S[0] / M[0, 15, 30] / L[0].
 
+## Privacy (PR #23 review, 6 Dec; the repo is public)
+- **What leaked.** The 30° drop pinch crash entry in `proofs13_l.json` held a Python traceback with the host's absolute paths. It was pushed from 3d617e1 to e736067.
+- **Fix.**
+  - The entry now keeps only the last error line.
+  - `proofs13_l.save()` scrubs every string: repo paths become repo-relative, the venv becomes `<venv>`, anything else becomes `<host-path>`.
+  - Crash output from pinch runs keeps only its last stderr line.
+- **Gate.** `work/privacy13.py` runs before every lane commit. It refuses any macOS or Linux home-directory path, or the house folder name, in the staged diff or anywhere in the tracked files at HEAD. The patterns are in the script.
+- **History.** Not rewritten: that is Mikey's call.
+
 ## Pending
 - Owner decisions: DEV-1, DEV-2, DEV-3, DEV-5 (D-cm-055 draft). DEV-4 is lead-accepted.
 - READY conditions (a)–(c): the CAD export (#26).

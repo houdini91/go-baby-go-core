@@ -5915,7 +5915,7 @@
    "rows": [
     "chair: 10377 leading-face points within 30 of the fixed parts (~25868 mm2), 17 poses, push 80 along [ 0.     0.5   -0.866]"
    ],
-   "controls": "._mesh, points=points)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/oryan-fuchs/leos_agent/data/work/gobabygo/.venv-checks/lib/python3.12/site-packages/trimesh/proximity.py\", line 168, in closest_point\n    candidates = nearby_faces(mesh, points)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/oryan-fuchs/leos_agent/data/work/gobabygo/.venv-checks/lib/python3.12/site-packages/trimesh/proximity.py\", line 86, in nearby_faces\n    raise MemoryError(f\"{total} candidate faces exceeds `_MEMORY_LIMIT`\")\nMemoryError: 48958554 candidate faces exceeds `_MEMORY_LIMIT`\n",
+   "controls": "MemoryError: 48958554 candidate faces exceeds `_MEMORY_LIMIT`",
    "n": 40000,
    "runners_decimated": false,
    "run": {
@@ -5928,7 +5928,8 @@
     "chair_stl": true,
     "require_chair_stl": "1",
     "bore_fill": "bands"
-   }
+   },
+   "note": "crash entry: only the last error line is kept (the full traceback held host paths)"
   },
   "0 slide 50 to the stop: chair": {
    "rc": 1,
