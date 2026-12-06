@@ -38,6 +38,16 @@ PY = sys.executable
 def save(): json.dump(RES, open(OUTJ, 'w'), indent=1, default=float)
 
 
+def _stamp():
+    """provenance for every print entry (re-review a): the code commit the run used, whether work/ had uncommitted edits, the date"""
+    g = lambda *a: subprocess.run(['git', *a], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    return dict(commit=g('rev-parse', '--short', 'HEAD') or '?', work_dirty=bool(g('status', '--porcelain', '--untracked-files=no', '--', HERE)),
+                date=time.strftime('%Y-%m-%d %H:%M'), lock_holes=d13.LOCK_HOLES, cache=CACHE_TAG)
+
+
+RUN_STAMP = _stamp()
+
+
 # ---------------------------------------------------------------- spool socket
 def _frame(theta, yy):
     zb_ = d13.ztb(theta, yy); th_ = math.radians(theta)
@@ -143,6 +153,7 @@ def printc():
         p = os.path.join(TMP, 'print', nm + '.stl'); m.export(p)
         out[nm] = _run(f'print_{nm}', [PY, f'{SK}/printcheck.py', p, f'--up={up}', '--units', 'mm', '--concept', f'{nm}: {how}'])
         out[nm]['orientation'] = how
+        out[nm]['run'] = RUN_STAMP
         if nm.startswith('runner'):
             th_, o_ = map(int, nm.split('_')[1:])
             out[nm]['nose_planes_from'] = d13.NOSE_SOURCE.get((th_, o_), 'none: theta 0 has no nose cut and no window (nose_lines not called)' if th_ == 0 else 'n/a')
@@ -294,7 +305,7 @@ def stack_thickness():
                                   control=dict(name='layer 25 at 15 deg built 1 mm thinner (u); layer11 front face at 0 vs 30 deg (area)',
                                                u=[c0[:2], c1[:2]], red_u=red_u, area_0_30=[a0, a30], red_area=red_a, red=red),
                                   verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'),
-                                  note='the stop gap itself (scene12) needs the chair STLs: pending; with the stack u extents unchanged it carries over from proofs13 back.stop_gap')
+                                  note='stop gap: pending (chair STLs). This check only shows that the print pass did not move the stack parts\' mating faces (u extents, front-face area); it is not a stop-gap proof.')
     RES['tilt_code'] = dict(matrix=tc, min_wrong_stop_short=min(wrong), max_right=max(right), control=dict(name='same-tilt pair enters fully', value=ctl_tc, red=ctl_tc < 0.05),
                             verdict='UNDETERMINED' if ctl_tc >= 0.05 else ('PASS' if min(wrong) >= 1.0 and max(right) < 0.05 else 'FAIL'),
                             note='2D, proofs13.tongue_entry on the unchanged tongue / groove (the print pass does not touch them)')
@@ -335,9 +346,19 @@ def tentwall():
         ctl = min(moved.min_gap(m, 8.0) for m in F.values()); bad = ctl < WALL_MIN; red &= bad
         rows.append(dict(theta=th, after=g[True], before=g[False], min_wall_after=wall, ok=good, control_moved_mm=round(wall + 0.5, 2), control_wall=round(ctl, 3), control_red=bad))
         print('tentwall', th, rows[-1], flush=True)
+    # re-review c: the 1.50 minimum is the B / C groove (lanes v +-7.5) to the M6 hole (Ø6.6 at v 0, w 24), not the tent. Analytic, from
+    # the constants: groove half-width at the dovetail head (and under the tent) = lane_head / 2 + sock_c; the groove runs up through w 24.
+    an = K['domino']['C'] - (K['lane_head'] / 2 + K['sock_c']) - 3.3
+    tent_apex = min(min(v for k, v in r_['after'].items() if k != 'M6 hole') for r_ in rows)
+    pre = all(abs(r_['after']['M6 hole'] - r_['before']['M6 hole']) < 0.05 for r_ in rows)
+    at_limit = pre and abs(an - WALL_MIN) < 0.05
+    v_ = 'UNDETERMINED' if not red else ('FAIL' if not ok else ('AT LIMIT (pre-existing, analytic = limit; UNDET at h 0.25 mesh)' if at_limit else 'PASS'))
     RES['tentwall_layer11'] = dict(rows=rows, rule=f'3D wall from the rear-groove cavity (+ tents) to every front-face feature >= {WALL_MIN} mm',
                                    control='the cavity moved toward the front by (its wall + 0.5): < 1.5 (red)', mesh=f'SDF h {h}, no smooth-subtract rounding (cutters as drawn)',
-                                   verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'))
+                                   analytic_groove_to_m6=dict(value=round(an, 3), formula="domino lane v 7.5 - (lane_head 5 / 2 + sock_c 0.2) - M6 r 3.3",
+                                                              pre_existing=pre, note='the tent does not change it; carry to CAD (#26) as a named constant check'),
+                                   tent_apex_min_wall=tent_apex,
+                                   verdict=v_)
     save()
 
 
@@ -402,9 +423,50 @@ def trap_layers():
         out[f'{n} {th}'] = _probe_l(f'{n}_{th}', d, 'part', f'{lo[0]:.1f},{lo[1]:.1f},{lo[2]:.1f}:{hi[0]:.1f},{hi[1]:.1f},{hi[2]:.1f}', '0,-1,0', ctl,
                                     f'{n} {th} deg: vents / window from the side face', step='0.6')
         print('trap', n, th, out[f'{n} {th}'], flush=True)
+    # green control (re-review b): a plain block of layer25's size with one Ø13 hole through v at the vent zone must PASS with the
+    # same box / step / direction (a 12 finger goes through a Ø13): shows the probe does not flag good openings.
+    d = os.path.join(TMP, 'trap', 'green'); os.makedirs(d, exist_ok=True)
+    bx = stack_part('layer25', 0).bounds
+    blk = mf.Manifold.cube(tuple(float(v) for v in (bx[1] - bx[0]))).translate(tuple(float(v) for v in bx[0]))
+    hole = mf.Manifold.cylinder(80.0, 6.5, circular_segments=64).rotate((90.0, 0.0, 0.0)).translate(((bx[0][0] + bx[1][0]) / 2, 40.0, -8.0))
+    g = to_tm(blk - hole); g.apply_scale(0.001); g.export(os.path.join(d, 'part.stl'))
+    lo = (bx[0][0] - 8, bx[0][1] - 8, bx[0][2] - 8); hi = (bx[1][0] + 8, bx[1][1] + 10, bx[1][2] + 8)
+    green = _probe_l('green', d, 'part', f'{lo[0]:.1f},{lo[1]:.1f},{lo[2]:.1f}:{hi[0]:.1f},{hi[1]:.1f},{hi[2]:.1f}', '0,-1,0',
+                     f'{(bx[0][0] + bx[1][0]) / 2:.1f},{bx[1][1]:.1f},30.0', 'green control: block with a Ø13 through hole', step='0.6')
+    print('trap green', green['verdict'], green['row'][:200], flush=True)
     vs = [v['verdict'] for v in out.values()]
-    RES['trap_layers'] = dict(rows=out, rule='probe.py TRAP-KITOFF < 10 mm (its own 7.5 x 40 slot control must FAIL, else UNDETERMINED)',
-                              verdict='FAIL' if 'FAIL' in vs else ('PASS' if all(v == 'PASS' for v in vs) else 'UNDETERMINED'))
+    gok = green['verdict'] == 'PASS'
+    RES['trap_layers'] = dict(rows=out, green_control=green,
+                              rule='probe.py TRAP-KITOFF < 10 mm from the side face (its own 7.5 x 40 slot control must FAIL, and the green control '
+                                   '- a block with a Ø13 through hole - must PASS; else UNDETERMINED)',
+                              verdict='UNDETERMINED' if not gok else ('FAIL' if 'FAIL' in vs else ('PASS' if all(v == 'PASS' for v in vs) else 'UNDETERMINED')))
+    save()
+
+
+def trap_m6():
+    """re-review b: the M6 stack-screw hole (Ø6.6 along u at v 0, w 24, through every layer; the head pocket Ø11.2 x 3.8 on the front)
+    is a 5.5-finger opening whenever the screw is out. Probe it ALONG u, from the front face (into +u) and from the rear face (into
+    -u), on layer11 / 25 / 44 (0 deg) and the foot (blind, behind the membrane). Box: the hole +- 14 in v / w, 10 of air at both faces.
+    Controls: probe.py's slot (red); green = the same layer with the hole filled (stack_part on a copy with a Ø6.6 plug) must PASS."""
+    ws = L['stack_screw_w']; out = {}
+    for n in ('layer11', 'layer25', 'layer44', 'foot'):
+        m = stack_part(n, 0); bx = m.bounds; u0, u1 = float(bx[0][0]), float(bx[1][0])
+        plug = mf.Manifold.cylinder(u1 - u0 + 2.0, 5.7, circular_segments=64).rotate((0.0, 90.0, 0.0)).translate((u0 - 1.0, 0.0, ws))
+        for tag, part_m in (('as designed', to_mf(m)), ('green: hole and pocket filled', to_mf(m) + plug)):
+            for into, face in (('1,0,0', 'front'), ('-1,0,0', 'rear')):
+                d = os.path.join(TMP, 'trap', f'm6_{n}_{face}_{"g" if tag.startswith("green") else "d"}'); os.makedirs(d, exist_ok=True)
+                t_ = to_tm(part_m); t_.apply_scale(0.001); t_.export(os.path.join(d, 'part.stl'))
+                box = f'{u0 - 10:.1f},-14.0,{ws - 14:.1f}:{u1 + 10:.1f},14.0,{ws + 14:.1f}'
+                ctl = f'{(u0 if face == "front" else u1):.1f},0.0,{ws:.1f}'
+                r = _probe_l(f'm6_{n}_{face}', d, 'part', box, into, ctl, f'{n} M6 hole from the {face} face ({tag})', step='0.5')
+                out[f'{n} {face} ({tag})'] = r
+                print('trap_m6', n, face, tag, r['verdict'], r['row'][:160], flush=True)
+    green_ok = all(v['verdict'] == 'PASS' for k, v in out.items() if 'green' in k)
+    des = [v['verdict'] for k, v in out.items() if 'green' not in k]
+    RES['trap_m6'] = dict(rows=out, rule='probe.py TRAP-KITOFF < 10 mm along u (screw out, part off the stack)',
+                          controls='probe.py slot (red) per row; green = the same part with the M6 hole and head pocket filled must PASS',
+                          verdict='UNDETERMINED' if not green_ok else ('FAIL' if 'FAIL' in des else ('PASS' if all(v == 'PASS' for v in des) else 'UNDETERMINED')),
+                          note='a FAIL here is a deviation question for the owner (screw always in when the layers are reachable), not a geometry fix')
     save()
 
 
@@ -431,6 +493,6 @@ def paper():
 
 if __name__ == '__main__':
     import proofs13 as P13
-    for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers']):
+    for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers', 'trap_m6']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
-         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers}[n]()
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6}[n]()
