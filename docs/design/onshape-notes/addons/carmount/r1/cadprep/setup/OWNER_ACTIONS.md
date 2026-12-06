@@ -6,7 +6,7 @@ Everything else (FS modules, MCP tests, the integration lane, export, checks, re
 - Open https://cad.onshape.com in that Chrome window and sign in. The agents never type credentials.
 - Keep that window signed in during the L2 / L3 session (about 2 h). If it signs you out, those lanes stop with "BLOCKED: signed out" and wait.
 
-## 2. Print the 4 test coupons now (P1S, PETG, the same settings as the real parts)
+## 2. Print the 5 test coupons now (P1S, PETG, the same settings as the real parts)
 Their results are the only numbers that can still change the constants before CAD freezes. Send back each line marked **report**; the lead writes it into `round12/HANDOFF/constants.json`.
 
 | # | coupon | what it settles | report |
@@ -15,6 +15,7 @@ Their results are the only numbers that can still change the constants before CA
 | C2 | **lock pocket**: a pan slice with the **Ø20.4 × 6.6 snug counterbore** + a runner slice with the **10.2 nut-flat slot** and the 20.6 washer layer; an M6 × 30 ISO 7380 + **2 × Ø20 washers** + a nut | that the washers drop in snug and the nut can't spin (D-cm-050 #1) | washers in by hand / need a push / too loose (gap); nut turns? bolt reaches the nut by ≥ 1 thread past it? |
 | C3 | **parked-bolt snap**: the counterbore top with the park-snap lip, and an M6 lifted into it | the bolt stays parked and releases with a thumb (D-cm-050 #2) | holds when turned upside down? releases with a thumb push? still OK after about 50 cycles? |
 | C4 | **tack well**: the short-screw well through the unused lock hole, with a 4 × 30 pan-head tack | one short tack works at every tilt (D-cm-050 #5) | the tack reaches through by how many mm; the driver passes the Ø13 hole on a 150 mm shaft? |
+| C5 | **channel-roof bridge** (round 13, DEV-4, lead 6 Dec): a 25 × 60 piece of the car-ready base with the 24.8 wide × 6.4 tall rail channel, printed underside on the bed like the base, so the channel roof is a 24.8 mm bridge | whether the base prints without supports in the channel (printcheck flags the 24.8 span, limit 11); if it sags, the base gets tree supports inside the channel, pulled out through the open rear end | roof flat or sagging (mm)? strings hanging into the channel? the C1 rail still slides in it? |
 
 The builder (round 12) makes the coupon STLs from the same constants. If they are not in `r1/round12/`, ask the lead for them before printing.
 

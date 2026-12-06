@@ -13,8 +13,10 @@ import manifold3d as mf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'assets')
-CHAIR_DIR = os.path.expanduser('<worktree:r5c-x>/models/seating/laterals/viewer/review_r5c/cad/stl_l62/')
-CAR_DIR = os.path.expanduser('docs/design/onshape-notes/addons/carmount/r1/research/cars/estimates/')
+# repo paths (round 13 lane A): the chair STLs were synced from the laptop into r1/meshes/stl_l62 (V17 r5c export, ASCII, metres;
+# see r1/meshes/README.md); the car estimate shells are committed under r1/research/cars/estimates/stl. Resolved from this file, not cwd.
+CHAIR_DIR = os.path.normpath(os.path.join(HERE, '..', '..', 'meshes', 'stl_l62')) + '/'
+CAR_DIR = os.path.normpath(os.path.join(HERE, '..', '..', 'research', 'cars', 'estimates')) + '/'
 CHAIR_PARTS = ['base', 'left_arm_rest', 'right_arm_rest', 'mid_back', 'top_back', 'left_wing', 'right_wing']
 CARS = {'S': ('costway_mercedes_amg_cla45_12v', 'Small: Mercedes CLA45 (Costway)'),
         'M': ('pw_jeep_wrangler_12v', 'Medium: Power Wheels Jeep Wrangler'),

@@ -1,11 +1,20 @@
 {
- "concept": "Runner + Spine, round 12 (D-cm-050): runner with a 45 deg rail (click), drop-and-slide, push back to the stack stop, 0/+25, 2 M6 per side with snug washer pockets and captive (parked) bolts, windows, T key + tilt-coded tongue, layers 11/25/44",
- "decision": "D-cm-050 (owner: all picks), D-cm-051 (round-12 results)",
- "proofs": "carmount/r1/round12/NOTE.md + proofs12.json",
- "export_proved_on": "concept meshes round12/work (kit8 SDF runners + manifold) + chair stl_l62 + ESTIMATE car shells",
- "frame": "chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-45 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis",
+ "concept": "Runner + Spine, round 13 (D-cm-050 + D-cm-053): runner at x +-41.5 with a 12/24/6 45 deg rail (click), drop-and-slide, push back to the stack stop, 0/+25, 2 M6 per side with snug washer pockets and captive (parked) bolts, windows, T key + tilt-coded tongue, layers 11/25/44",
+ "decision": "D-cm-050 (owner), D-cm-053 (round-13 lead decisions), D-cm-054 (bore fill), D-cm-055 (gate 5 verdict, draft)",
+ "proofs": "carmount/r1/round13/NOTE.md + proofs13_l.json (lane A; p13 = the chair-dependent proofs re-run) + proofs13.json (laptop record)",
+ "export_proved_on": "concept meshes round13/work (kit8 SDF runners + manifold) + chair r1/meshes/stl_l62 (repo, baseref PASS) + ESTIMATE car shells (repo, = shells13)",
+ "freeze_blocked_by": [
+  "DEV-1 M6 stack-hole + empty lock-bore finger traps (owner)",
+  "DEV-2 small car S0 chin root 1.41x pos 0 / 0.67x +25, position 0 only (owner)",
+  "DEV-3 pan over the runner nose at +25: section unchanged, load case new, 1.64x conservative / 12.4x pivot (owner)",
+  "DEV-5 pinch while mounting: drop 0 deg 3834 mm2, slide 516 + 2206-2454, stack 200 (owner)",
+  "(a) -58.4 nut-in trap UNDET at 0/15 deg (CAD #26)",
+  "(b) pinch drop 30 deg UNDET, out of memory (CAD #26)",
+  "(c) borefill 0.97 rays = coplanar seam at the channel-roof plane, confirm on CAD (#26)"
+ ],
+ "frame": "chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-41.5 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis",
  "units": "mm, N, deg",
- "gate5": "OPEN",
+ "gate5": "NOT READY (D-cm-055 draft): READY when DEV-1/2/3/5 are decided by the owner and conditions (a)-(c) are signed off on the CAD export (#26). DEV-4 lead-accepted.",
  "constants": {
   "TILTS": {
    "value": [
@@ -14,7 +23,7 @@
     30
    ],
    "why": "owner D-cm-045 #13",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "POSITIONS": {
@@ -23,22 +32,28 @@
     25
    ],
    "why": "owner; drop at +50; push back until it stops (D-cm-050 #12)",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "POS_DROP": {
    "value": 50,
    "why": "drop position",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
+   "kind": "concept"
+  },
+  "RUN_X": {
+   "value": 41.5,
+   "why": "round 13: runner, rail, lock bolts and spools at x +-41.5 (was 45): the 24.8 channel keeps 4.47 mm to the chair side M5 bores (y 36.7 / -75.8, inner end x 58.05 measured) and 4.86 to the pommel rod bores (x 22)",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "RAIL_PROFILE": {
    "value": {
     "root": 12,
-    "top": 18,
+    "top": 24,
     "h": 6,
     "flank_deg": 45,
-    "straight_top": 3,
+    "straight_top": 0,
     "clearance": 0.4,
     "leadin": 4,
     "tail_taper": 3,
@@ -47,8 +62,8 @@
      0.6
     ]
    },
-   "why": "D-cm-050 #6: 45 deg lip + 3 mm straight top, prints on the side. NOTE proofs12 strength: chair lip 1.07x (FAIL); variant 45 deg full to 24 top = 2.20x",
-   "source": "round12/work/d12.py L",
+   "why": "lead pick 1 (D-cm-053): 45 deg all the way to a 24 top. Lips 2.20x (teeth only), rear tooth 3.21x, rail coupon prints clean",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "RAIL_HEADS_Y": {
@@ -62,8 +77,8 @@
      84.0
     ]
    ],
-   "why": "unchanged from round 11",
-   "source": "round12/work/d12.py L",
+   "why": "head B 31..84 (round 12)",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "TEETH_CHAIR_Y": {
@@ -78,7 +93,7 @@
     ]
    ],
    "why": "unchanged; held >= 1 at 0/+25, >= 2 clear at +50 (proofs12 layout PASS)",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "CLICK": {
@@ -91,32 +106,32 @@
     ],
     "dimple_r": 1.5,
     "dimple_depth": 0.6,
-    "dimple_z": 4.5,
+    "dimple_on": "45 deg flank at z 3, along the flank normal",
     "bump_h": 0.7,
     "bump_r": 1.5,
     "interference": 0.3
    },
    "why": "round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Click force: printed 50 mm coupon",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "TOOTH_LEADIN": {
    "value": 1.5,
    "why": "1.5 x 45 deg at each tooth end",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "CHANNEL": {
    "value": {
-    "half_w": 9.4,
+    "half_w": 12.4,
     "h": 6.4,
     "y": [
-     -100,
-     125
+     -51.0,
+     125.0
     ]
    },
-   "why": "chair channel 18.8 x 6.4",
-   "source": "round12/work/d12.py L",
+   "why": "chair channel 24.8 x 6.4, from y -51 (front closed: the rail never reaches ahead of chair y -47)",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "CHAIR_HOLES_TODAY_Y": {
@@ -130,14 +145,67 @@
   },
   "CHAIR_FILL": {
    "value": {
-    "d": 21.6,
-    "z": [
-     0.5,
-     19.9
-    ]
+    "holes_x45": {
+     "y": [
+      -33.43,
+      54.45
+     ],
+     "d": 23.0,
+     "z": [
+      0.3,
+      21.0
+     ]
+    },
+    "x_axis_bore": {
+     "y": -17.77,
+     "box_y": 8.0,
+     "z": [
+      6.9,
+      15.9
+     ],
+     "mode": "bands",
+     "x_bands": [
+      [
+       -59.5,
+       -23.5
+      ],
+      [
+       23.5,
+       59.5
+      ]
+     ]
+    }
    },
-   "why": "today's -33.4 hole + counterbore filled before the snug pocket is cut",
-   "source": "round12/work/d12.py L",
+   "why": "round 13: today's 4 holes at x +-45 filled (new lock holes at x +-41.5). D-cm-054 (owner: 'fill it its fine'): the x-axis bore filled inside the runner bands x +-(41.5 -+ 18); the bore stays open outboard / at the centre (stub 5.68 from every lock feature; channel-roof skin to the bore level 7.0; proofs13_l borefill PASS)",
+   "source": "round13/work/d13.py L",
+   "kind": "concept"
+  },
+  "LOCK_HOLES_RUNNER": {
+   "value": {
+    "mode": "cap15",
+    "bore_cap_x": 3.85,
+    "bore_cap_from_z": -1.5,
+    "flare_cap_x": 6.6,
+    "teardrop_flank_from_peak_deg": 40.0,
+    "applies": "stations under a rail head (y -33.4 / -8.4); -58.4 keeps the teardrop bore and the 7.5-capped flare",
+    "print_peak": "+x (outboard, print up)"
+   },
+   "why": "review must-fix #1 (PR #23): 3D wall to the 45 deg flank / click dimple 1.60 (>= 1.5), uncapped control 0.0; print cost 0 (caps are bridges). proofs13_l railwall",
+   "source": "round13/work/d13.py lock_cutters",
+   "kind": "concept"
+  },
+  "FOOT_MEMBRANE": {
+   "value": {
+    "u": [
+     2.1,
+     2.5
+    ],
+    "d": 7.0,
+    "modelled": "explicit solid disc (the SDF step 0.5 lost it)",
+    "assembly": "pierce with the M6 screw or a \u00d86 drill"
+   },
+   "why": "review #7: rays along the M6 axis hit 2.1 / 2.5 on the production mesh; foot print 16.0 mm2 PASS. proofs13_l membrane",
+   "source": "round13/work/d13.py stack_part",
    "kind": "concept"
   },
   "LOCK": {
@@ -170,7 +238,7 @@
     "bore_below_nut": 3
    },
    "why": "D-cm-050 #1/#8. Bolt 30: tip ends 0.6 below the nut inside the 3 mm bore (full thread, nothing sticks out); x25 would engage 0.8 mm only. Nut top -6 at ALL tilts (the mech \"8 deeper\" was an alternative, not needed: 2.09x at the open rail). \u00d818 washers: runner ligament -8.4 pocket to spool well 4.6 (\u00d820 gave 3.6)",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "PARK": {
@@ -186,7 +254,7 @@
     "parked_tip_z": 6.6
    },
    "why": "D-cm-050 #2. Forces are TARGETS (safety expert), unproven: coupon (5 N hold, thumb release, 200 cycles)",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "FLARE": {
@@ -195,69 +263,146 @@
     "depth": 3.0
    },
    "why": "D-cm-050 #14",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "ACCESS_Y": {
    "value": [
-    -58.4,
     16.0
    ],
-   "why": "D-cm-050 #5: rear tack through the spare lock bore -58.4; \u00d813",
-   "source": "round12/work/d12.py L",
+   "why": "round 13: one \u00d813 per side at y 16 (front tack + pilot); the -58.4 \u00d813 is removed (rear tack goes down the rear spool bore with the chair off)",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "ACCESS_D": {
    "value": 13,
    "why": "D-cm-046 #4",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "TACK": {
    "value": {
-    "screw": "4.5 x 30 pan head (also the foot screws)",
+    "screw": "4.5 x 45 pan head (tacks AND foot screws: one type)",
     "d": 4.5,
-    "L": 30,
+    "L": 45,
     "head_d": 9,
     "head_h": 3,
-    "recess": [
-     10.0,
-     6.0
-    ],
-    "floor": 4.0,
-    "through_d": 5,
-    "recess_reachable_through_W1": {
-     "15": {
-      "screw_drops_in_through_window_and_well": true,
-      "floor_inside_cut_runner_mm": {
-       "0": 6.91,
-       "1": 6.91
-      },
-      "insertion_box": [
-       -62.9,
-       -56.27,
-       -53.9,
-       -23.27
-      ]
-     },
-     "30": {
-      "screw_drops_in_through_window_and_well": true,
-      "floor_inside_cut_runner_mm": {
-       "0": -37.19,
-       "1": -37.19
-      },
-      "insertion_box": [
-       -62.9,
-       -110.84,
-       -53.9,
-       -77.84
-      ]
-     }
-    },
-    "embed_min": 8
+    "front": "spool bore y 16, head on the spot-face / well floor, chair ON (through its \u00d813)",
+    "rear": "spool bore y 96, head on the well floor, chair OFF (lifted at DROP; the front tacks hold the runner)",
+    "embed_min": 8,
+    "engagement": [
+     [
+      "M",
+      0,
+      "front",
+      29.45
+     ],
+     [
+      "M",
+      0,
+      "rear ",
+      33.82
+     ],
+     [
+      "M",
+      15,
+      "front",
+      32.26
+     ],
+     [
+      "M",
+      15,
+      "rear ",
+      30.3
+     ],
+     [
+      "M",
+      30,
+      "front",
+      23.8
+     ],
+     [
+      "M",
+      30,
+      "rear ",
+      19.36
+     ],
+     [
+      "S",
+      0,
+      "front",
+      10.17
+     ],
+     [
+      "S",
+      0,
+      "rear ",
+      14.54
+     ],
+     [
+      "S",
+      15,
+      "front",
+      17.74
+     ],
+     [
+      "S",
+      15,
+      "rear ",
+      8.35
+     ],
+     [
+      "S",
+      30,
+      "front",
+      null
+     ],
+     [
+      "S",
+      30,
+      "rear ",
+      4.31
+     ],
+     [
+      "L",
+      0,
+      "front",
+      29.44
+     ],
+     [
+      "L",
+      0,
+      "rear ",
+      33.81
+     ],
+     [
+      "L",
+      15,
+      "front",
+      32.25
+     ],
+     [
+      "L",
+      15,
+      "rear ",
+      30.3
+     ],
+     [
+      "L",
+      30,
+      "front",
+      23.8
+     ],
+     [
+      "L",
+      30,
+      "rear ",
+      19.35
+     ]
+    ]
    },
-   "why": "D-cm-050 #5/#8; TACK_EMBED_MIN 8 mm below the seat top (ESTIMATE rule). Small car: see proofs12 tacks (FAIL)",
-   "source": "round12/work/d12.py L",
+   "why": "lead pick 5 (D-cm-053). Every allowed car/tilt bites >= 8 (fit table); S 30 fails but is not allowed",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "SPOOL_STATION": {
@@ -270,67 +415,68 @@
     "spot_depth": 5.2,
     "grip": 9.8,
     "well_cap": 12,
-    "axis": "chair-vertical (runner); the spool bore follows it, nut offset 20 tan(theta) = 0/5.4/11.5 in the plate"
+    "socket": "pill socket 26 x 10 x 3.5 (+0.2) in the runner bottom, aligned to the bottom face (car-horizontal)",
+    "axis": "chair-vertical in the runner; the spool bore + hidden nut pocket follow it (spool13_sdf)"
    },
-   "why": "cadprep #4: a car-vertical bore would exit the runner top at y +4 / -27 (front, 15/30) and 90 / 79 (rear): through rail head A, the -8.4 lock pocket and head B",
-   "source": "round12/work/d12.py L",
+   "why": "round 13: pill socket restored (forward hard-stop share into the spool key). Nut offset in the plate 0 / 5.4 / 13-14.5 mm at 0 / 15 / 30 (spool13 mesh)",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "SPOOL_BOSS_H": {
    "value": {
     "S0": [
-     30.0,
+     29.1,
+     31.3,
      31.6,
-     31.9,
-     29.9
+     29.8
     ],
     "S15": [
-     32.4,
-     34.1,
-     34.3,
-     33.4
+     31.6,
+     33.8,
+     34.0,
+     32.9
     ],
     "S30": [
      null,
-     30.7,
+     30.3,
      null,
-     32.2
+     31.8
     ],
     "M0": [
-     10.4,
+     9.9,
      12.0,
-     12.2,
-     10.2
+     12.3,
+     10.4
     ],
     "M15": [
-     12.1,
-     11.7,
+     12.3,
      11.9,
+     12.1,
      11.1
     ],
     "M30": [
-     16.9,
-     15.2,
-     14.6,
-     16.7
+     17.1,
+     15.3,
+     14.8,
+     16.8
     ],
     "L0": [
-     10.4,
+     9.9,
      12.0,
-     12.2,
-     10.2
+     12.3,
+     10.5
     ],
     "L15": [
-     12.1,
-     11.7,
+     12.3,
      11.9,
-     11.1
+     12.1,
+     11.0
     ],
     "L30": [
-     16.9,
-     15.2,
-     14.6,
-     16.7
+     17.1,
+     15.3,
+     14.8,
+     16.8
     ]
    },
    "why": "boss height above the plate per car+tilt, stations [L front, L rear, R front, R rear] (None = station over air / at the curl). From the ESTIMATE seat shells",
@@ -339,6 +485,7 @@
   },
   "WINDOWS": {
    "value": {
+    "tack_well": "none (round 13)",
     "band_z": -20,
     "flange": 10,
     "spool_keep": 15,
@@ -354,7 +501,7 @@
     "min_area": 150
    },
    "why": "D-cm-050 #7 + round-12 fixes: nose keep measured from the real slanted nose cut; 12 mm post under -33.4 (Jeep band); chin keep (windowed chin 1.61x). min_h 12 (trap band ends at 12)",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "LABELS": {
@@ -375,7 +522,7 @@
     ]
    },
    "why": "D-cm-050 #12/#13: ENGRAVED 0.6 (no print problem on the side-printed runner); position lines 2.2 deep (the tail is round)",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   },
   "BACK": {
@@ -405,7 +552,7 @@
     },
     "taper": 20.0,
     "tongue_w": [
-     -29.0,
+     -45.0,
      3.0
     ],
     "groove_c": 0.4,
@@ -423,6 +570,8 @@
      "15": 24.15,
      "30": 21.65
     },
+    "tongue_note": "tongue runs w -45..3 (to the print base); key base trimmed flat, square to its print axis",
+    "tslot_roof_deg": 55,
     "stack_screw": {
      "w": 24.0,
      "head_pocket": [
@@ -503,8 +652,56 @@
     "m5_back_lock": "M5 back lock REMOVED"
    },
    "why": "D-cm-050 #9-#13. The 25 layer is 25 cos(tilt) thick (cadprep #1): the key moves 25 cos(tilt) toward the stack",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
+  },
+  "FIT_TABLE": {
+   "value": {
+    "S": [
+     0
+    ],
+    "M": [
+     0,
+     15,
+     30
+    ],
+    "L": [
+     0
+    ]
+   },
+   "why": "D-cm-053-pre (car body = per-car fit-table rule): a tilt is allowed in a car only if both positions clear the body and the seat (ESTIMATE shells). Lane A re-run on the repo chair STLs: S [0], M [0, 15, 30], L [0]",
+   "source": "proofs13_l p13 carbody + fit13",
+   "kind": "ESTIMATE"
+  },
+  "PRINT": {
+   "value": {
+    "car_ready_base": "underside on the bed (as today: its holes along y have +z teardrops)",
+    "runner": "inner face on the bed",
+    "key": "bottom end on the bed (flat base, square to the T axis)",
+    "layers_foot": "rear face on the bed",
+    "spool": "plate down"
+   },
+   "why": "round 13 printcheck",
+   "source": "round13/work/d13.py L",
+   "kind": "concept"
+  },
+  "PINCH_RULE": {
+   "value": "ignore designed-contact faces only where the gap is < 5.5 or enclosed; channel interior under the rail and the bolt-filled lock holes are enclosed (proofs13 KEEP_RULE)",
+   "why": "lead pick 7",
+   "source": "round13/work/d13.py L",
+   "kind": "concept"
+  },
+  "EDGES": {
+   "value": "CAD-only: kit_sharp.py on the Onshape export (validated lane 30); on SDF concept meshes its --rmin 3 control is not red (round 12)",
+   "why": "lead pick 11",
+   "source": "round13/work/d13.py L",
+   "kind": "concept"
+  },
+  "CUSHION_T": {
+   "value": 25,
+   "why": "lead pick 12: assumed (no value in the chair files). Parked bolt head stands 19.9 above the pan: 5.1 of foam left over it = a visible lump (the tell)",
+   "source": "assumed",
+   "kind": "ESTIMATE"
   },
   "CARS": {
    "value": {
@@ -541,7 +738,7 @@
    "source": "place12",
    "kind": "ESTIMATE"
   },
-  "X_AXIS_BORE_BLOCKER": {
+  "X_AXIS_BORE": {
    "value": {
     "y": -17.77,
     "z": [
@@ -549,17 +746,20 @@
      14.8
     ],
     "d": 6.16,
-    "x": [
-     -86.3,
-     86.4
-    ],
-    "channel_roof_ligament": 0.93,
-    "lock_m8_4_pocket_to_bore": 0.0,
-    "lock_m33_4_pocket_to_bore": 4.04,
-    "feasible_two_bolt_layouts": 0,
-    "scan": "round12/work/lockscan12.py -> logs/lockscan12.json"
+    "status": "FILLED inside the runner bands (D-cm-054, owner closed U3 6 Dec)",
+    "fallback_c": {
+     "one_bolt_per_side_bearing": {
+      "chair": 1.19,
+      "runner_head": 1.48,
+      "runner_open": 1.05
+     },
+     "channel_roof_to_bore_mm": 0.93,
+     "rail_h_needed_for_4mm": 2.93,
+     "verdict": "FAIL",
+     "note": "one M6 per side at -33.43 carries 700 N: below 2x everywhere; and the rail still passes under the bore (chair y -47..54 at positions 0..+50), so the channel roof stays 0.93 under it. Keeping the bore needs the bore re-routed, or a rail <= 2.9 tall (lips ~0.3x). So (c) is not a working fallback; the only fallback is moving the bore."
+    }
    },
-   "why": "BLOCKER, OPEN (setup lane INTERFACE.md, confirmed on the l62 mesh at x 20/45/70: y -17.75..-17.94, z 7.33..14.75). Likely the pommel rod hole: treated as IN USE, not filled. No 2-bolt lock layout clears it (scan: 0 of ~23k pairs); the channel roof is 0.93 mm under it at every layout (rail head A passes under y -17.8). Owner decision needed.",
+   "why": "D-cm-054. The one-bolt fallback (c) stays documented only: it does NOT work (0.93 roof + 1.05-1.48x)",
    "source": "BR + mesh",
    "kind": "measured"
   },
@@ -586,7 +786,7 @@
     }
    },
    "why": "rules",
-   "source": "round12/work/d12.py L",
+   "source": "round13/work/d13.py L",
    "kind": "concept"
   }
  }

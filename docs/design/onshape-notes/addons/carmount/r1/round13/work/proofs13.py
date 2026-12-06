@@ -240,6 +240,9 @@ def strength():
 
 
 # ================================================================ 3 new: chair pan bending over the runner nose at +25 (real chair STL)
+PAN_LABEL = 'round13 car-ready base (chair12 plain: lock cuts + D-cm-054 fill)'   # lane A (#23 review): was the stale 'round12 chair (Ø13 access at -58.4)'
+
+
 def pan():
     ch = chair12()['plain']; base_raw = P.MESHES['chair0_base']
     rows = []
@@ -253,7 +256,7 @@ def pan():
             y_sup = nose + 25.0 + 3.0                                       # chair y over the nose at +25 (3 mm in from the nose round)
             a = y_sup - (-90.0)
             res = {}
-            for nm, mesh in (('round12 chair (Ø13 access at -58.4)', ch), ('today\'s chair base (raw STL)', base_raw)):
+            for nm, mesh in ((PAN_LABEL, ch), ('today\'s chair base (raw STL)', base_raw)):
                 pg = mesh_section_xz(mesh, y_sup)
                 half = pg.intersection(sbox(0, -50, 400, 400))
                 strip = pg.intersection(sbox(15, -50, 75, 400))
@@ -269,9 +272,9 @@ def pan():
             rows.append(dict(car=key, theta=th, runner_nose_y=r2(nose), section_y=r2(y_sup), overhang_a=r2(a), **res))
             print(rows[-1], flush=True)
     a = 30.0; Zc = 60 * 3 ** 2 / 6; ctl = r2(BEND / (FF * a / Zc))
-    worst = min(r['round12 chair (Ø13 access at -58.4)']['half']['margin'] for r in rows)
-    worst_strip = min(r['round12 chair (Ø13 access at -58.4)']['strip_x15_75']['margin'] for r in rows)
-    pv = min(r['round12 chair (Ø13 access at -58.4)']['pivot_model_margin'] for r in rows)
+    worst = min(r[PAN_LABEL]['half']['margin'] for r in rows)
+    worst_strip = min(r[PAN_LABEL]['strip_x15_75']['margin'] for r in rows)
+    pv = min(r[PAN_LABEL]['pivot_model_margin'] for r in rows)
     RES['pan_overhang'] = dict(rows=rows, worst_half=worst, worst_strip=worst_strip, worst_pivot_model=pv,
                                options_scan='logs/pan_options.log: no hole 1.77, Ø13 1.49, stepped Ø13/Ø8 1.52, + 5 mm top deck 1.73-1.92: nothing inside the rules reaches 2x under the mech model; today\'s chair is 1.77',
                                control=dict(name='60 x 3 strip, a 30', value=ctl, red=ctl < 2), verdict=verdict(worst >= 2, ctl < 2),
