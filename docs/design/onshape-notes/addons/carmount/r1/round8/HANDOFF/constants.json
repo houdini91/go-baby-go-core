@@ -5,13 +5,13 @@
  "export_proved_on": "concept meshes round13/work (kit8 SDF runners + manifold) + chair r1/meshes/stl_l62 (repo, baseref PASS) + ESTIMATE car shells (repo, = shells13)",
  "freeze_blocked_by": [
   "DEV-1 M6 stack-hole + empty lock-bore finger traps (owner)",
-  "DEV-2 small car S0 chin root 1.41x pos 0 / 0.67x +25 under the conservative model (lead/owner)",
-  "DEV-3 pan over the runner nose 1.64x = today's chair (lead)",
-  "DEV-4 car-ready base channel roof 24.8 bridge + runner overhang (print coupon / CAD #26)"
+  "DEV-2 small car S0 chin root 1.41x pos 0 / 0.67x +25, position 0 only (owner)",
+  "DEV-5 pinch while mounting: drop 0 deg 3834 mm2, slide 516 + 2206-2454, stack 200",
+  " drop 30 UNDET (lead)"
  ],
  "frame": "chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-41.5 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis",
  "units": "mm, N, deg",
- "gate5": "NOT READY (D-cm-055 draft): all remaining items are deviations; 4 need an owner/lead yes",
+ "gate5": "NOT READY (D-cm-055 draft): DEV-3 and DEV-4 lead-accepted 6 Dec; DEV-1, DEV-2 with the owner; DEV-5 (pinch) with the lead",
  "constants": {
   "TILTS": {
    "value": [

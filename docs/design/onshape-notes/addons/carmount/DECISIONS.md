@@ -494,13 +494,36 @@ Deviations proposed, each needing a yes (numbers in NOTE.md):
   - Runner overhang 118–471 mm²: the CAD-export path (#26).
   - Today's base already fails the 50 mm² overhang rule (187 mm²).
 
-Pending owner, not decided here: DEV-1, which includes the M6 stack-hole question the lead asked Mikey.
+- **DEV-5 (pinch while mounting; pinch13 re-run 6 Dec, sixth pass in NOTE):**
+  - Area closing to below 5 mm:
+    - drop 0°: 3,834 mm² (round 12: 8,794);
+    - drop 30°: UNDETERMINED, the host ran out of memory (to the CAD export, #26);
+    - slide, chair moving: 516 at 0° and at 30°;
+    - slide, key moving: 2,454 at 0°, 2,206 at 30°;
+    - stack: 200.
+  - All are designed landing/stop faces that the D-cm-053-pre rule counts. Every control is red.
+  - Recommendation: a procedure deviation. The child is out, the adult holds the arm-rest "hold here" marks, and the layers are stacked before the chair goes on.
+  - Alternative: an owner-approved skirt study in round 14.
 
-Constants: round8/HANDOFF/constants.json is written as a CANDIDATE FREEZE, with gate5 = NOT READY and freeze_blocked_by = DEV-1 to DEV-4. It includes the review carry-overs:
+Lead decisions (lead, 6 Dec, reversible):
+- **DEV-3 ACCEPTED**: the pan overhang equals today's unmodified chair (1.64–1.77×); the car mount makes it no worse.
+- **DEV-4 ACCEPTED as written**:
+  - the 25 × 60 channel-roof bridge coupon, added to cadprep/setup/OWNER_ACTIONS.md as C5;
+  - tree supports as the fallback;
+  - the runner overhang goes to the CAD export (#26).
+- The borefill 0.97 grazing rays stay UNRESOLVED for review.
+
+Going to the owner (Mikey), not decided here:
+- DEV-1, which includes the M6 stack-hole question;
+- DEV-2;
+- the fit-table outcome: tilt only in the M car; S and L at 0° only.
+No constants change for these. DEV-5 waits on the lead.
+
+Constants: round8/HANDOFF/constants.json is written as a CANDIDATE FREEZE, with gate5 = NOT READY and freeze_blocked_by = DEV-1, DEV-2, DEV-5. DEV-3 and DEV-4 are lead-accepted. It includes the review carry-overs:
 - BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6;
 - the explicit foot membrane;
 - the bore-fill bands ±18;
 - the fit table.
 
-If DEV-1 to DEV-4 are accepted as written, no constant changes, and gate 5 becomes READY.
+If DEV-1, DEV-2 and DEV-5 are accepted as written, no constant changes, and gate 5 becomes READY.
 Status: DRAFT (builder@). Lead to confirm, then owner for DEV-1.

@@ -207,12 +207,15 @@ def pinch_l():
             dd = os.path.join(d, 'drop'); os.makedirs(dd, exist_ok=True)
             for n, m, k, g in items:
                 if g == 'runner':
-                    mm = m.copy(); mm.apply_transform(B.T(0, L['drop'], 0) @ Minv); mm.apply_scale(0.001); mm.export(os.path.join(dd, n + '.stl'))
+                    src = deci(m, 0.3, 20000) if os.environ.get('PINCH_DECI') else m      # 30 deg drop: full-res runners exceed the proximity memory
+                    mm = src.copy(); mm.apply_transform(B.T(0, L['drop'], 0) @ Minv); mm.apply_scale(0.001); mm.export(os.path.join(dd, n + '.stl'))
             c2.export(os.path.join(dd, 'chair.stl'))
             down = info['M0'][:3, :3].T @ np.array([0, 0, -1.0])
             key = f'{th} drop: chair base onto the runners'
+            nn = os.environ.get('PINCH_N', '40000')      # 30 deg drop at 40000 hit trimesh's proximity memory limit (48.9 M candidate faces)
             out[key] = P13._run(f'pinchl_drop_{th}', [PY_, f'{SK_}/pinch.py', dd, '--moving', 'chair', '--fixed', 'runnerL,runnerR',
-                                f"--push={','.join(f'{v:.5f}' for v in down)}", '--travel', '80', '--n', '40000', f'--keep={P13.KEEP_RULE}', '--concept', f'round 13 drop {th}'])
+                                f"--push={','.join(f'{v:.5f}' for v in down)}", '--travel', '80', '--n', nn, f'--keep={P13.KEEP_RULE}', '--concept', f'round 13 drop {th}'])
+            out[key]['n'] = int(nn); out[key]['runners_decimated'] = bool(os.environ.get('PINCH_DECI'))
         else:
             mv = case.split('_')[1]
             c2.export(os.path.join(d, 'chair.stl'))

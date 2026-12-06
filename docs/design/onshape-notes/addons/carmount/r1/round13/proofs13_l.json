@@ -5872,5 +5872,232 @@
     "bore_fill": "bands"
    }
   }
+ },
+ "pinch_l": {
+  "0 drop: chair base onto the runners": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 371.1,
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 3834.0,
+     "limit": "<= 0.0 mm2",
+     "verdict": "FAIL",
+     "note": "min seated gap 0.00; 5-12 band seated 4602 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 0.25 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 3899 mm2"
+    }
+   ],
+   "run": {
+    "commit": "fa2a31f",
+    "work_dirty": false,
+    "date": "2026-12-06 17:18",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "bore_fill": "bands"
+   }
+  },
+  "30 drop: chair base onto the runners": {
+   "rc": 1,
+   "verdict": "COULD NOT LOOK (crash: MemoryError: 47824172 candidate faces exceeds `_MEMORY_LIMIT`)",
+   "s": 22.6,
+   "rows": [
+    "chair: 5166 leading-face points within 30 of the fixed parts (~25756 mm2), 17 poses, push 80 along [ 0.     0.5   -0.866]"
+   ],
+   "controls": "._mesh, points=points)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/oryan-fuchs/leos_agent/data/work/gobabygo/.venv-checks/lib/python3.12/site-packages/trimesh/proximity.py\", line 168, in closest_point\n    candidates = nearby_faces(mesh, points)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/oryan-fuchs/leos_agent/data/work/gobabygo/.venv-checks/lib/python3.12/site-packages/trimesh/proximity.py\", line 86, in nearby_faces\n    raise MemoryError(f\"{total} candidate faces exceeds `_MEMORY_LIMIT`\")\nMemoryError: 47824172 candidate faces exceeds `_MEMORY_LIMIT`\n",
+   "n": 20000,
+   "run": {
+    "commit": "fa2a31f",
+    "work_dirty": true,
+    "date": "2026-12-06 17:30",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "bore_fill": "bands"
+   }
+  },
+  "0 slide 50 to the stop: chair": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 139.3,
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 516.0,
+     "limit": "<= 0.0 mm2",
+     "verdict": "FAIL",
+     "note": "min seated gap 0.05; 5-12 band seated 1508 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 0.25 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 516 mm2"
+    }
+   ],
+   "run": {
+    "commit": "fa2a31f",
+    "work_dirty": false,
+    "date": "2026-12-06 17:26",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "bore_fill": "bands"
+   }
+  },
+  "0 slide 50 to the stop: key": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 90.8,
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 2454.1,
+     "limit": "<= 0.0 mm2",
+     "verdict": "FAIL",
+     "note": "min seated gap 0.00; 5-12 band seated 152 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 0.25 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 2470 mm2"
+    }
+   ],
+   "run": {
+    "commit": "fa2a31f",
+    "work_dirty": false,
+    "date": "2026-12-06 17:28",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "bore_fill": "bands"
+   }
+  },
+  "30 slide 50 to the stop: chair": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 96.1,
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 516.0,
+     "limit": "<= 0.0 mm2",
+     "verdict": "FAIL",
+     "note": "min seated gap 0.20; 5-12 band seated 1501 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 0.25 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 516 mm2"
+    }
+   ],
+   "run": {
+    "commit": "fa2a31f",
+    "work_dirty": true,
+    "date": "2026-12-06 17:31",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "bore_fill": "bands"
+   }
+  },
+  "30 slide 50 to the stop: key": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 136.7,
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 2205.6,
+     "limit": "<= 0.0 mm2",
+     "verdict": "FAIL",
+     "note": "min seated gap 0.00; 5-12 band seated 322 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 0.25 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 2209 mm2"
+    }
+   ],
+   "run": {
+    "commit": "fa2a31f",
+    "work_dirty": true,
+    "date": "2026-12-06 17:33",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "bore_fill": "bands"
+   }
+  },
+  "stack: layer 25 slides down 60 onto the foot": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 46.2,
+   "rows": [
+    {
+     "rule": "PINCH-5",
+     "value": 200.0,
+     "limit": "<= 0.0 mm2",
+     "verdict": "FAIL",
+     "note": "min seated gap 0.07; 5-12 band seated 1159 mm2"
+    }
+   ],
+   "controls": [
+    {
+     "name": "overtravel 0.25 mm past the seat (closest point < 4 mm)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "closing area 200 mm2"
+    }
+   ],
+   "run": {
+    "commit": "fa2a31f",
+    "work_dirty": true,
+    "date": "2026-12-06 17:35",
+    "lock_holes": "cap15",
+    "cache": "m3",
+    "cars": "repo",
+    "chair_stl": true,
+    "require_chair_stl": "1",
+    "bore_fill": "bands"
+   }
+  }
  }
 }

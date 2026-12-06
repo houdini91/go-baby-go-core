@@ -253,16 +253,56 @@ Setup:
   - The runner overhang (118–471 mm²) goes the CAD-export path: 0.6 × 55° bed-band chamfer, re-measured on the B-rep, then "supports at listed faces".
   - Today's base already fails the 50 mm² overhang rule (187 mm²), so that rule is stricter than the chair's own print.
 
+- **DEV-5: pinch while mounting (lead, sixth pass below).**
+
+### Sixth pass: pinch13 on the ee478c5 geometry (lead 15:16)
+- Rule: proofs13.KEEP_RULE (D-cm-053-pre). Designed contact is ignored only where it is enclosed: the channel interior under the rail, and the bolt-filled lock holes.
+- pinch.py's rule is "closes through 5": a gap that was ≥ 5 at some earlier pose and ends < 5. The lead's rule ignores openings below 5.5, so points that only ever opened to 5.0–5.5 are still counted here. That makes this conservative.
+- Red control in every row: pinch.py's overtravel sweep (seat pushed 0.25 mm past) must FAIL.
+- Driver: `proofs13_l.py pinch PINCH=<th>:<case>`, one case per run, because the whole pinch13 in one process was killed by the OS (exit 137).
+- Results: `proofs13_l.json['pinch_l']`.
+
+| case | round 12 | round 13 lane A | verdict | control |
+|---|---|---|---|---|
+| drop 0°: chair base lowered onto the runners | 8,794 mm² | **3,834 mm²** (5–12 band seated 4,602) | FAIL | overtravel 3,899, red |
+| drop 30° | 9,406 | **could not run on this host**: pinch.py hit trimesh's proximity memory limit at n 40,000 and n 20,000 (47.8 M candidate faces). With decimated runners the process was killed by the OS (exit 137) | UNDETERMINED (instrument / memory) | — |
+| slide 0° to the stop: chair moving | 2,827 (chair + key) | **516** | FAIL | 516, red |
+| slide 0°: key moving | (in the 2,827) | **2,454** | FAIL | 2,470, red |
+| slide 30°: chair moving | 2,594 (chair + key) | **516** | FAIL | 516, red |
+| slide 30°: key moving | (in the 2,594) | **2,206** | FAIL | 2,209, red |
+| stack: layer 25 down 60 onto the foot | 228 | **200** | FAIL | 200, red |
+
+**DEV-5 (lead / owner): pinch while mounting.**
+- Every motion still closes finger-accessible area to below 5 mm:
+  - the drop (3,834 mm² at 0°; 30° could not be measured here);
+  - the slide to the stop (chair 516, key 2,206–2,454);
+  - the stack (200).
+- These are the designed landing and stop faces:
+  - the chair underside onto the runner tops;
+  - the key face onto the stack;
+  - layer onto foot.
+- The D-cm-053-pre rule counts them because they are not enclosed.
+- A fix inside the envelope would mean skirts or covers over the landing faces. That is new chair geometry (round 12 noted that "a lip skirt on the chair edge would need owner OK"), so it is not done here.
+- **Recommendation:** accept as a procedure deviation. The adult mounts the chair with the child out of it, holding the "hold here" marks on the arm rests (round 12 safety note), and stacks the layers before the chair goes on.
+- Alternative: an owner-approved skirt study in round 14.
+- The 30° drop must be measured on a bigger host or on the CAD export (#26).
+
 **Gate 5 verdict: NOT READY.**
 - No check FAILs outside the deviations, and every remaining item is a deviation with numbers and a recommendation.
-- DEV-1 needs the owner; DEV-2 and DEV-3 need the lead (and the owner if he wants); DEV-4 needs a print coupon.
+- **Lead, 6 Dec (reversible):**
+  - **DEV-3 ACCEPTED** (the pan overhang equals today's chair).
+  - **DEV-4 ACCEPTED**: coupon C5 added to `cadprep/setup/OWNER_ACTIONS.md`, tree supports as the fallback, runner overhang to the CAD export (#26).
+  - The borefill 0.97 grazing rays stay UNRESOLVED for review.
+- **Still open:**
+  - DEV-1 and DEV-2 are with Mikey, together with the fit-table outcome (tilt only in the M car).
+  - DEV-5 (pinch) is new and needs the lead.
 - HANDOFF `round8/HANDOFF/constants.json` is written from this run as a **candidate freeze**. `gate5` = NOT READY and `freeze_blocked_by` = DEV-1 to DEV-4.
 - It carries the review carry-overs: LOCK_HOLES_RUNNER (BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6), FOOT_MEMBRANE, CHAIR_FILL (bore bands ±18) and FIT_TABLE S[0] / M[0, 15, 30] / L[0].
 
 ## Pending
 - Owner / lead decisions: DEV-1 to DEV-4 above (D-cm-055 draft).
 - Not in this brief:
-  - pinch13 (the lead's < 5.5-or-enclosed rule) was not re-run on the repo STLs;
+  - pinch13 ran in the sixth pass (DEV-5). The 30° drop is UNDETERMINED because the host ran out of memory;
   - the edge audit stays CAD-only.
 - Earlier list, kept for history; covered by the fifth pass above. Waiting for the chair STLs:
   - the stop gap, pan_overhang, chin13, tacks and carbody / fit_table checks;
