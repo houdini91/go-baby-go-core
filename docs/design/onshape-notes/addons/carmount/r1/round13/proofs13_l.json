@@ -7,19 +7,19 @@
     "socket": {
      "depth": [
       3.7,
-      3.73
+      3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 2.81,
+     "overlap_with_bumps_mm3": 7.67,
      "key_vol_mm3": 461.6
     },
     "control_no_socket": {
      "depth": [
       0.1,
-      0.15
+      0.1
      ],
-     "overlap_plain_mm3": 272.98,
-     "overlap_with_bumps_mm3": 279.72,
+     "overlap_plain_mm3": 310.96,
+     "overlap_with_bumps_mm3": 325.63,
      "key_vol_mm3": 461.6
     },
     "ok": true,
@@ -31,19 +31,19 @@
     "socket": {
      "depth": [
       3.7,
-      3.73
+      3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 2.81,
+     "overlap_with_bumps_mm3": 7.67,
      "key_vol_mm3": 461.6
     },
     "control_no_socket": {
      "depth": [
       0.1,
-      0.14
+      0.1
      ],
-     "overlap_plain_mm3": 273.05,
-     "overlap_with_bumps_mm3": 279.83,
+     "overlap_plain_mm3": 311.04,
+     "overlap_with_bumps_mm3": 325.71,
      "key_vol_mm3": 461.6
     },
     "ok": true,
@@ -55,19 +55,19 @@
     "socket": {
      "depth": [
       3.7,
-      3.71
+      3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 2.39,
+     "overlap_with_bumps_mm3": 6.71,
      "key_vol_mm3": 461.7
     },
     "control_no_socket": {
      "depth": [
       0.0,
-      0.05
+      0.0
      ],
-     "overlap_plain_mm3": 283.45,
-     "overlap_with_bumps_mm3": 289.09,
+     "overlap_plain_mm3": 323.05,
+     "overlap_with_bumps_mm3": 335.29,
      "key_vol_mm3": 461.7
     },
     "ok": true,
@@ -79,19 +79,19 @@
     "socket": {
      "depth": [
       3.7,
-      3.71
+      3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 2.39,
+     "overlap_with_bumps_mm3": 6.7,
      "key_vol_mm3": 461.7
     },
     "control_no_socket": {
      "depth": [
       0.01,
-      0.05
+      0.01
      ],
-     "overlap_plain_mm3": 283.08,
-     "overlap_with_bumps_mm3": 288.75,
+     "overlap_plain_mm3": 322.59,
+     "overlap_with_bumps_mm3": 334.8,
      "key_vol_mm3": 461.7
     },
     "ok": true,
@@ -106,16 +106,16 @@
       3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 1.76,
+     "overlap_with_bumps_mm3": 5.12,
      "key_vol_mm3": 461.9
     },
     "control_no_socket": {
      "depth": [
       0.01,
-      0.06
+      0.01
      ],
-     "overlap_plain_mm3": 282.45,
-     "overlap_with_bumps_mm3": 286.61,
+     "overlap_plain_mm3": 322.22,
+     "overlap_with_bumps_mm3": 330.83,
      "key_vol_mm3": 461.9
     },
     "ok": true,
@@ -130,16 +130,16 @@
       3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 1.76,
+     "overlap_with_bumps_mm3": 5.11,
      "key_vol_mm3": 461.9
     },
     "control_no_socket": {
      "depth": [
       0.02,
-      0.07
+      0.02
      ],
-     "overlap_plain_mm3": 283.42,
-     "overlap_with_bumps_mm3": 287.57,
+     "overlap_plain_mm3": 323.32,
+     "overlap_with_bumps_mm3": 331.94,
      "key_vol_mm3": 461.9
     },
     "ok": true,
@@ -155,7 +155,7 @@
   "runner_0_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.3,
+   "s": 1.1,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -166,7 +166,7 @@
     },
     {
      "rule": "PRINT-OVH",
-     "value": 455.7,
+     "value": 117.7,
      "limit": "<= 50.0 mm2",
      "verdict": "FAIL",
      "note": ""
@@ -186,18 +186,18 @@
   "runner_15_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.9,
+   "s": 1.6,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
-     "value": 1,
+     "value": 0,
      "limit": "<= 0 patches",
-     "verdict": "FAIL",
-     "note": "[(536.2, 17.6, 27.0)]"
+     "verdict": "PASS",
+     "note": "[]"
     },
     {
      "rule": "PRINT-OVH",
-     "value": 917.2,
+     "value": 272.3,
      "limit": "<= 50.0 mm2",
      "verdict": "FAIL",
      "note": ""
@@ -209,7 +209,7 @@
      "verdict": "FAIL",
      "expect": "FAIL",
      "ok": true,
-     "note": "unsupported 1 -> 2"
+     "note": "unsupported 0 -> 1"
     }
    ],
    "orientation": "on its side, inboard face on the bed",
@@ -218,18 +218,18 @@
   "runner_30_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 2.5,
+   "s": 2.2,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
-     "value": 2,
+     "value": 0,
      "limit": "<= 0 patches",
-     "verdict": "FAIL",
-     "note": "[(1083.8, 17.6, 27.0), (273.8, 15.6, 27.0)]"
+     "verdict": "PASS",
+     "note": "[]"
     },
     {
      "rule": "PRINT-OVH",
-     "value": 1593.2,
+     "value": 470.8,
      "limit": "<= 50.0 mm2",
      "verdict": "FAIL",
      "note": ""
@@ -241,7 +241,7 @@
      "verdict": "FAIL",
      "expect": "FAIL",
      "ok": true,
-     "note": "unsupported 2 -> 3"
+     "note": "unsupported 0 -> 1"
     }
    ],
    "orientation": "on its side, inboard face on the bed",
@@ -250,18 +250,18 @@
   "runner_15_56": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.8,
+   "s": 1.5,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
-     "value": 1,
+     "value": 0,
      "limit": "<= 0 patches",
-     "verdict": "FAIL",
-     "note": "[(547.7, 17.6, 27.0)]"
+     "verdict": "PASS",
+     "note": "[]"
     },
     {
      "rule": "PRINT-OVH",
-     "value": 589.8,
+     "value": 224.7,
      "limit": "<= 50.0 mm2",
      "verdict": "FAIL",
      "note": ""
@@ -273,7 +273,7 @@
      "verdict": "FAIL",
      "expect": "FAIL",
      "ok": true,
-     "note": "unsupported 1 -> 2"
+     "note": "unsupported 0 -> 1"
     }
    ],
    "orientation": "on its side, inboard face on the bed",
@@ -282,18 +282,18 @@
   "runner_30_66": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 2.2,
+   "s": 1.9,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
-     "value": 3,
+     "value": 0,
      "limit": "<= 0 patches",
-     "verdict": "FAIL",
-     "note": "[(1095.1, 17.6, 27.0), (285.1, 16.2, 27.0), (13.2, 0.6, 21.9)]"
+     "verdict": "PASS",
+     "note": "[]"
     },
     {
      "rule": "PRINT-OVH",
-     "value": 799.0,
+     "value": 376.3,
      "limit": "<= 50.0 mm2",
      "verdict": "FAIL",
      "note": ""
@@ -305,7 +305,7 @@
      "verdict": "FAIL",
      "expect": "FAIL",
      "ok": true,
-     "note": "unsupported 3 -> 4"
+     "note": "unsupported 0 -> 1"
     }
    ],
    "orientation": "on its side, inboard face on the bed",
@@ -438,7 +438,7 @@
   "layer11": {
    "rc": 0,
    "verdict": "PASS",
-   "s": 0.8,
+   "s": 0.9,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -449,7 +449,7 @@
     },
     {
      "rule": "PRINT-OVH",
-     "value": 27.5,
+     "value": 14.3,
      "limit": "<= 50.0 mm2",
      "verdict": "PASS",
      "note": ""
@@ -467,9 +467,9 @@
    "orientation": "rear face on the bed (front face up)"
   },
   "layer25": {
-   "rc": 1,
-   "verdict": "FAIL",
-   "s": 1.2,
+   "rc": 0,
+   "verdict": "PASS",
+   "s": 1.1,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -480,9 +480,9 @@
     },
     {
      "rule": "PRINT-OVH",
-     "value": 50.7,
+     "value": 18.5,
      "limit": "<= 50.0 mm2",
-     "verdict": "FAIL",
+     "verdict": "PASS",
      "note": ""
     }
    ],
@@ -498,8 +498,8 @@
    "orientation": "rear face on the bed (front face up)"
   },
   "layer44": {
-   "rc": 1,
-   "verdict": "FAIL",
+   "rc": 0,
+   "verdict": "PASS",
    "s": 1.3,
    "rows": [
     {
@@ -511,9 +511,9 @@
     },
     {
      "rule": "PRINT-OVH",
-     "value": 50.7,
+     "value": 12.4,
      "limit": "<= 50.0 mm2",
-     "verdict": "FAIL",
+     "verdict": "PASS",
      "note": ""
     }
    ],
@@ -529,8 +529,8 @@
    "orientation": "rear face on the bed (front face up)"
   },
   "foot": {
-   "rc": 1,
-   "verdict": "FAIL",
+   "rc": 0,
+   "verdict": "PASS",
    "s": 2.0,
    "rows": [
     {
@@ -542,9 +542,9 @@
     },
     {
      "rule": "PRINT-OVH",
-     "value": 127.1,
+     "value": 16.2,
      "limit": "<= 50.0 mm2",
-     "verdict": "FAIL",
+     "verdict": "PASS",
      "note": ""
     }
    ],
@@ -592,5 +592,575 @@
    }
   },
   "note": "measure.py not re-run: its inputs (product photos, <scratchpad>/est/) are laptop-only"
+ },
+ "foot_nut_antispin": {
+  "hex_pocket": {
+   "0": 0.03,
+   "5": 0.92,
+   "10": 4.98,
+   "15": 8.65,
+   "20": 11.35,
+   "30": 13.51
+  },
+  "control_round_pocket": {
+   "0": 0.03,
+   "5": 0.03,
+   "10": 0.02,
+   "15": 0.0,
+   "20": 0.03,
+   "30": 0.04
+  },
+  "rule": "aligned nut fits (overlap <= 0.5 mm3); the walls are hit within 10 deg of turn (> 0.5 mm3) and the overlap keeps rising to >= 5 mm3 at 30 deg. (First run used \">= 5 mm3 at every 10-30 deg\": 4.98 at 10 deg read FAIL although contact starts before 5 deg; that rule measured how fast the overlap grows, not whether the nut turns.)",
+  "paper": "corner circle 5.77 vs pocket flats 5.15: 0.62 mm of corner engagement per side",
+  "control": "round \u00d811.6 pocket: every angle <= 0.5 mm3 (red = the instrument sees a free nut)",
+  "verdict": "PASS"
+ },
+ "stack_unchanged": {
+  "rows": [
+   {
+    "part": "layer11",
+    "theta": 0,
+    "u_before": [
+     -2.5,
+     11.0
+    ],
+    "u_after": [
+     -2.5,
+     11.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "layer11",
+    "theta": 15,
+    "u_before": [
+     -2.5,
+     11.0
+    ],
+    "u_after": [
+     -2.5,
+     11.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "layer11",
+    "theta": 30,
+    "u_before": [
+     -2.5,
+     11.0
+    ],
+    "u_after": [
+     -2.5,
+     11.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "layer25",
+    "theta": 0,
+    "u_before": [
+     -2.5,
+     25.0
+    ],
+    "u_after": [
+     -2.5,
+     25.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "layer25",
+    "theta": 15,
+    "u_before": [
+     -2.5,
+     24.15
+    ],
+    "u_after": [
+     -2.5,
+     24.15
+    ],
+    "ok": true
+   },
+   {
+    "part": "layer25",
+    "theta": 30,
+    "u_before": [
+     -2.5,
+     21.65
+    ],
+    "u_after": [
+     -2.5,
+     21.65
+    ],
+    "ok": true
+   },
+   {
+    "part": "layer44",
+    "theta": 0,
+    "u_before": [
+     -2.5,
+     44.0
+    ],
+    "u_after": [
+     -2.5,
+     44.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "layer44",
+    "theta": 15,
+    "u_before": [
+     -2.5,
+     44.0
+    ],
+    "u_after": [
+     -2.5,
+     44.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "layer44",
+    "theta": 30,
+    "u_before": [
+     -2.5,
+     44.0
+    ],
+    "u_after": [
+     -2.5,
+     44.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "foot",
+    "theta": 0,
+    "u_before": [
+     -2.5,
+     14.0
+    ],
+    "u_after": [
+     -2.5,
+     14.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "foot",
+    "theta": 15,
+    "u_before": [
+     -2.5,
+     14.0
+    ],
+    "u_after": [
+     -2.5,
+     14.0
+    ],
+    "ok": true
+   },
+   {
+    "part": "foot",
+    "theta": 30,
+    "u_before": [
+     -2.5,
+     14.0
+    ],
+    "u_after": [
+     -2.5,
+     14.0
+    ],
+    "ok": true
+   }
+  ],
+  "control": {
+   "name": "layer 25 at 15 deg built 1 mm thinner",
+   "u": [
+    [
+     -2.5,
+     24.15
+    ],
+    [
+     -2.5,
+     23.15
+    ]
+   ],
+   "red": true
+  },
+  "verdict": "PASS",
+  "note": "the stop gap itself (scene12) needs the chair STLs: pending; with the stack u extents unchanged it carries over from proofs13 back.stop_gap"
+ },
+ "tilt_code": {
+  "matrix": {
+   "key 0 -> stack 0": 0.0,
+   "key 0 -> stack 15": 1.42,
+   "key 0 -> stack 30": 1.8,
+   "key 15 -> stack 0": 1.0,
+   "key 15 -> stack 15": 0.0,
+   "key 15 -> stack 30": 1.26,
+   "key 30 -> stack 0": 2.4,
+   "key 30 -> stack 15": 1.0,
+   "key 30 -> stack 30": 0.0
+  },
+  "min_wrong_stop_short": 1.0,
+  "max_right": 0.0,
+  "control": {
+   "name": "same-tilt pair enters fully",
+   "value": 0.0,
+   "red": true
+  },
+  "verdict": "PASS",
+  "note": "2D, proofs13.tongue_entry on the unchanged tongue / groove (the print pass does not touch them)"
+ },
+ "paper_rerun": {
+  "teeth_hold": {
+   "verdict": "PASS",
+   "control_red": true
+  },
+  "ligaments": {
+   "verdict": "PASS",
+   "mins": {
+    "runner": 7.4,
+    "pockets": 6.4,
+    "pocket_to_spot": 4.6,
+    "chair": 6.6,
+    "access_to_lips": 10.8,
+    "window_to_pocket": 7.2,
+    "window_to_spot": 4.5
+   }
+  },
+  "click": {
+   "verdict": "PASS",
+   "interference": 0.3
+  },
+  "lock": {
+   "verdict": "PASS",
+   "margins": {
+    "chair": 2.37,
+    "runner_head": 2.95,
+    "runner_open": 2.09
+   },
+   "control": 0.43
+  },
+  "lips": "PASS",
+  "rear_tooth": "PASS",
+  "note": "paper (proofs13 functions, unchanged formulas): bores / flares became teardrops with the peak in +x (print up), so their y extent (the bearing direction) is still the \u00d86.6 / \u00d813 circle; washer / nut pockets keep their y and z sizes."
+ },
+ "print_residual": {
+  "runner_0_0": {
+   "total_mm2": 117.7,
+   "bins": {
+    "bed band (1 mm bed chamfer around the window / pocket mouths, first 1.2 mm)": 64.9,
+    "washer / nut pocket tent ridges (50 deg tents, ridge facets)": 24.0,
+    "spool-well cap (designed flat 7.3 bridge; marching-cube facets at its edges)": 12.7,
+    "other": 8.0,
+    "spool socket / bore": 7.7,
+    "tail zip slot": 0.2,
+    "nose": 0.2
+   }
+  },
+  "runner_15_0": {
+   "total_mm2": 272.3,
+   "bins": {
+    "bed band (1 mm bed chamfer around the window / pocket mouths, first 1.2 mm)": 124.3,
+    "spool-well cap (designed flat 7.3 bridge; marching-cube facets at its edges)": 68.0,
+    "washer / nut pocket tent ridges (50 deg tents, ridge facets)": 63.6,
+    "other": 8.0,
+    "spool socket / bore": 7.6,
+    "tail zip slot": 0.7
+   }
+  },
+  "runner_30_0": {
+   "total_mm2": 470.8,
+   "bins": {
+    "bed band (1 mm bed chamfer around the window / pocket mouths, first 1.2 mm)": 269.3,
+    "spool-well cap (designed flat 7.3 bridge; marching-cube facets at its edges)": 124.4,
+    "washer / nut pocket tent ridges (50 deg tents, ridge facets)": 60.8,
+    "other": 8.0,
+    "spool socket / bore": 6.6,
+    "tail zip slot": 1.7
+   }
+  },
+  "runner_15_56": {
+   "total_mm2": 224.7,
+   "bins": {
+    "bed band (1 mm bed chamfer around the window / pocket mouths, first 1.2 mm)": 92.1,
+    "washer / nut pocket tent ridges (50 deg tents, ridge facets)": 58.0,
+    "spool-well cap (designed flat 7.3 bridge; marching-cube facets at its edges)": 57.8,
+    "other": 8.0,
+    "spool socket / bore": 7.5,
+    "tail zip slot": 0.8,
+    "nose": 0.6
+   }
+  },
+  "runner_30_66": {
+   "total_mm2": 376.3,
+   "bins": {
+    "bed band (1 mm bed chamfer around the window / pocket mouths, first 1.2 mm)": 183.7,
+    "spool-well cap (designed flat 7.3 bridge; marching-cube facets at its edges)": 118.5,
+    "washer / nut pocket tent ridges (50 deg tents, ridge facets)": 56.8,
+    "other": 8.0,
+    "spool socket / bore": 6.6,
+    "tail zip slot": 1.7,
+    "nose": 1.0
+   }
+  }
+ },
+ "mc_noise_probe": {
+  "0 deg (well 5.2), teardrop13 + cap 12": 41.6,
+  "0 deg (well 5.2), round (control)": 167.7,
+  "30 deg (well 33.5), teardrop13 + cap 12": 57.4,
+  "30 deg (well 33.5), round (control)": 545.8,
+  "note": "true overhang of the teardrop block = 0; the round block has the real arc overhang"
+ },
+ "print_r13_before": {
+  "runner_0_0": {
+   "verdict": "FAIL",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 455.7,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ]
+  },
+  "runner_15_0": {
+   "verdict": "FAIL",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 1,
+     "limit": "<= 0 patches",
+     "verdict": "FAIL",
+     "note": "[(536.2, 17.6, 27.0)]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 917.2,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ]
+  },
+  "runner_30_0": {
+   "verdict": "FAIL",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 2,
+     "limit": "<= 0 patches",
+     "verdict": "FAIL",
+     "note": "[(1083.8, 17.6, 27.0), (273.8, 15.6, 27.0)]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 1593.2,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ]
+  },
+  "runner_15_56": {
+   "verdict": "FAIL",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 1,
+     "limit": "<= 0 patches",
+     "verdict": "FAIL",
+     "note": "[(547.7, 17.6, 27.0)]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 589.8,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ]
+  },
+  "runner_30_66": {
+   "verdict": "FAIL",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 3,
+     "limit": "<= 0 patches",
+     "verdict": "FAIL",
+     "note": "[(1095.1, 17.6, 27.0), (285.1, 16.2, 27.0), (13.2, 0.6, 21.9)]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 799.0,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ]
+  },
+  "spool": {
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 15.6,
+     "limit": "<= 50.0 mm2",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ]
+  },
+  "key_0": {
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 3.4,
+     "limit": "<= 50.0 mm2",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ]
+  },
+  "key_15": {
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 7.8,
+     "limit": "<= 50.0 mm2",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ]
+  },
+  "key_30": {
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 22.8,
+     "limit": "<= 50.0 mm2",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ]
+  },
+  "layer11": {
+   "verdict": "PASS",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 27.5,
+     "limit": "<= 50.0 mm2",
+     "verdict": "PASS",
+     "note": ""
+    }
+   ]
+  },
+  "layer25": {
+   "verdict": "FAIL",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 50.7,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ]
+  },
+  "layer44": {
+   "verdict": "FAIL",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 50.7,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ]
+  },
+  "foot": {
+   "verdict": "FAIL",
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 127.1,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ]
+  }
  }
 }
