@@ -82,7 +82,7 @@ All new flanks are 50° from the bed.
   - a 40° wedge on the print-up end of the spool socket (clearance only: the key bears on the long flanks);
   - the plan nose is now a line tangent to the R15 bullet (it had a 3.5 mm step);
   - bed chamfer 35°.
-- **Rail:** outer faces and contact faces unchanged. At the head-A lock stations the walls are thinned by the teardrops (review must-fix #1, pending).
+- **Rail:** outer faces and contact faces unchanged. At the head-A lock stations the teardrops thinned the walls (review must-fix #1). This is fixed in the third pass below, with caps (`LOCK_HOLES = 'cap15'`).
 - **Layer grooves:** roofs tented.
 - **Unchanged:** teeth, tongues, layer thicknesses, the washer/nut y-z sizes and the bore y extents.
 
@@ -130,13 +130,43 @@ Instrument probe: a plain block with only the teardrop well reads 41.6 mm² (wel
 
 The runners therefore stay **FAIL** in the concept mesh, but there is a specified path to PASS.
 
-## Pending (needs runs; house rule: no runs until LEO's pinned env is ready)
-- Review #1 (must-fix): check the rail walls and dimples in x at the head-A lock stations, against the teardrop bores and flares. The red control is an uncapped flare.
-- Review #6: the wall at the tent apex in layer11.
-- Review #7: a ray probe along the M6 axis that confirms the foot's 0.4 mm membrane is present.
-- Review #8: a trap probe on the layer25 vents and the layer44 window.
-- A `REQUIRE_CHAIR_STL` env flag, so a run without the chair STLs fails instead of falling back to chair_facts.json without saying so. Also record `nose_planes_from` for runner_0_0.
-- Restate the foot nut anti-spin rule:
-  - an analytic free-play angle of ≤ 5°;
-  - plus a mesh check that the nut hits the pocket walls when turned.
-- From the first pass, still pending the chair STLs: the stop gap, pan_overhang, chin13, tacks, carbody / fit_table, trap, the car-ready base and channel-crop print checks, and the D-cm-054 bore fill.
+## Third pass: review fixes (builder@, LEO pinned env `.venv-checks`, Python 3.12.16)
+Code: `work/d13.py` and `work/proofs13_l.py`. Results are in `proofs13_l.json` under the keys `railwall`, `print`, `print_lockholes_r13`, `print_lockholes_round`, `foot_nut_antispin`, `foot_membrane`, `stack_unchanged`, `tentwall_layer11` and `trap_layers`.
+
+Command (from the worktree root):
+`.venv-checks/bin/python docs/.../work/proofs13_l.py <check> [KEY=VALUE ...]`
+- `KEY=VALUE` arguments set the switches `LOCK_HOLES`, `PRINT_ONLY`, `GBG_TMP` and `REQUIRE_CHAIR_STL`.
+- Scratch files go to `$TMPDIR/gbg_r13l` and are not committed.
+
+| item | before | after | verdict | red control |
+|---|---|---|---|---|
+| **#1 rail-head wall** at y −33.4 / −8.4, 3D gap from the bore and flare to the flanks and click dimples (manifold `min_gap`), all 5 runners | f59d2e4 (`r13`): 0.73 (flare to +x dimple); bore 0.97 | `cap15`: 1.60–1.61 (flare to dimple; flare to flank and bore 1.87 / 2.25). `round`: 1.74 | PASS (≥ 1.5) | `open` (uncapped flare): 0.0 |
+| #1 print cost, runners 0_0 / 15_0 / 30_0 / 15_56 / 30_66 | r13: 117.7 / 272.3 / 470.8 / 224.7 / 376.3 mm² | cap15: identical (+0). round: 265.1 / 421.8 / 620.3 / 374.2 / 525.8 (+148–150) | runners still FAIL as before (bed band etc., see above) | printcheck shelf, red |
+| #7 foot membrane, rays along the M6 axis | production mesh (h 0.5): **no membrane** (hits only at 13/14) | explicit manifold disc Ø7 × 0.4 at u 2.1: hits 2.1 / 2.5 on all 5 rays. Fine crop h 0.1 agrees (2.1 / 2.46) | PASS | crop without the membrane: no pair |
+| #7 foot print with the membrane in the mesh | 16.2 mm² (measured without the membrane) | 16.0 mm², 0 unsupported | PASS | shelf, red |
+| anti-spin (rule committed before the run) | — | analytic free play 3.12° (≤ 5); mesh 0.03 aligned, 0.92 at 5°, rising to 13.51 at 30° | PASS | round Ø11.6 pocket: free (360°), ≤ 0.04 mm³ |
+| #6 layer11 groove tent, 3D wall to front-face features (0/15/30°) | head pocket 4.5, front face 8.0, groove 4.9–6.3, M6 hole 1.5 | head pocket 2.37, front face 5.13, groove 4.74–4.82, M6 hole 1.50 | PASS at the limit: the 1.50 is the B/C-groove-to-M6-hole side wall, the same before and after (the tent does not change it) and within mesh precision (h 0.25). Tent apex minimum 2.37 | cavity moved 2.0 toward the front: 1.09 |
+| #6 stack front-face area (u 0, facing −u), 12 parts | — | before = after within 0.4 mm² (foot +0.4: membrane) | PASS (≤ 1%) | layer11 0° vs 30° face: 1,188 vs 1,335 |
+| #8 trap: layer25 vents (0°, 30°), layer44 window (15°), finger from the side face | — | deepest 5.5–12 region 0.6 mm (at the M6 hole, w 24); vents and window none | PASS | probe.py's 7.5 × 40 slot: 31.8 / 31.8 / 37.2, FAIL |
+
+**Notes:**
+- **Hand numbers versus measured (#1).**
+  - The review's 0.62 for the f59d2e4 bore was "normal to the flank". That normal points into the runner body, so it is not a wall.
+  - The measured wall is 0.97 mm, to the rail root.
+  - The flare-to-dimple figure of 0.73 matches the review exactly.
+  - The cap15 hand values (1.60 / 1.70 / 1.73) match the measurements.
+- **Why the caps cost nothing.** printcheck counts the 2.1 mm (bore) and 5.8 mm (flare) cap flats as bridges supported at both ends (≤ 11 mm).
+- **Instrument error in #8, first run.** The box margins were 2 mm (6 mm at the mouth), which left no room for a 12 finger at the mouth. Every 5.5-finger point then read as a trap: 39 mm, region = the whole box. The margins are now 8 mm (10 mm at the mouth). The controls were red in both runs.
+- **`REQUIRE_CHAIR_STL=1`** makes `nose_lines` raise instead of using chair_facts.json.
+- **`nose_planes_from` and `lock_holes`.** The print rows now record both. runner_0_0: "none: theta 0 has no nose cut and no window".
+- **Not re-run in this pass.**
+  - spool and key print: need the car shells (shells13.py), and are unchanged by this pass.
+  - socket and paper: the lock-hole caps keep the y extents.
+
+## Pending
+- From the first pass, still waiting for the chair STLs:
+  - the stop gap, pan_overhang, chin13, tacks and carbody / fit_table checks;
+  - trap;
+  - the car-ready base and channel-crop print checks;
+  - the D-cm-054 bore fill.
+- Runners: overhang FAIL (bed band, caps, ridges), as in the second-pass recommendation.

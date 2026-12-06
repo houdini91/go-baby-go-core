@@ -155,7 +155,7 @@
   "runner_0_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.1,
+   "s": 1.2,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -181,12 +181,14 @@
      "note": "unsupported 0 -> 1"
     }
    ],
-   "orientation": "on its side, inboard face on the bed"
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "none: theta 0 has no nose cut and no window (nose_lines not called)",
+   "lock_holes": "cap15"
   },
   "runner_15_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.6,
+   "s": 1.7,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -213,12 +215,13 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
-   "nose_planes_from": "chair_facts.json"
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "cap15"
   },
   "runner_30_0": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 2.2,
+   "s": 2.3,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -245,12 +248,13 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
-   "nose_planes_from": "chair_facts.json"
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "cap15"
   },
   "runner_15_56": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.5,
+   "s": 1.6,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -277,12 +281,13 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
-   "nose_planes_from": "chair_facts.json"
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "cap15"
   },
   "runner_30_66": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 1.9,
+   "s": 2.0,
    "rows": [
     {
      "rule": "PRINT-UNSUP",
@@ -309,7 +314,8 @@
     }
    ],
    "orientation": "on its side, inboard face on the bed",
-   "nose_planes_from": "chair_facts.json"
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "cap15"
   },
   "spool": {
    "rc": 0,
@@ -542,7 +548,7 @@
     },
     {
      "rule": "PRINT-OVH",
-     "value": 16.2,
+     "value": 16.0,
      "limit": "<= 50.0 mm2",
      "verdict": "PASS",
      "note": ""
@@ -610,9 +616,14 @@
    "20": 0.03,
    "30": 0.04
   },
-  "rule": "aligned nut fits (overlap <= 0.5 mm3); the walls are hit within 10 deg of turn (> 0.5 mm3) and the overlap keeps rising to >= 5 mm3 at 30 deg. (First run used \">= 5 mm3 at every 10-30 deg\": 4.98 at 10 deg read FAIL although contact starts before 5 deg; that rule measured how fast the overlap grows, not whether the nut turns.)",
-  "paper": "corner circle 5.77 vs pocket flats 5.15: 0.62 mm of corner engagement per side",
-  "control": "round Ø11.6 pocket: every angle <= 0.5 mm3 (red = the instrument sees a free nut)",
+  "analytic_free_play_deg": 3.13,
+  "control_analytic_free_play_deg": "free (360)",
+  "rule": "fixed before the run (review, 6 Dec): (1) analytic free play of the M6 nut (AF 10) in the hex pocket (AF 10.3), nut centred, <= 5 deg; (2) mesh: the aligned nut fits (overlap <= 0.5 mm3) and, turned 5 deg, it hits the pocket walls (overlap > 0.5 mm3), the overlap not falling from 5 to 30 deg.",
+  "superseded_rules": [
+   "run 1: \">= 5 mm3 at every 10-30 deg\" (4.98 at 10 deg read FAIL)",
+   "run 2 (ac0d923): \"contact within 10 deg, rising to >= 5 mm3 by 30 deg\" (written after run 1)"
+  ],
+  "control": "round \u00d811.6 pocket: analytic free play 360 deg and mesh overlap <= 0.5 mm3 at every angle (red)",
   "verdict": "PASS"
  },
  "stack_unchanged": {
@@ -628,6 +639,8 @@
      -2.5,
      11.0
     ],
+    "front_area_before": 1188.0,
+    "front_area_after": 1188.0,
     "ok": true
    },
    {
@@ -641,6 +654,8 @@
      -2.5,
      11.0
     ],
+    "front_area_before": 1237.2,
+    "front_area_after": 1237.2,
     "ok": true
    },
    {
@@ -654,6 +669,8 @@
      -2.5,
      11.0
     ],
+    "front_area_before": 1335.1,
+    "front_area_after": 1335.1,
     "ok": true
    },
    {
@@ -667,6 +684,8 @@
      -2.5,
      25.0
     ],
+    "front_area_before": 1151.1,
+    "front_area_after": 1151.1,
     "ok": true
    },
    {
@@ -680,6 +699,8 @@
      -2.5,
      24.15
     ],
+    "front_area_before": 1200.4,
+    "front_area_after": 1200.4,
     "ok": true
    },
    {
@@ -693,6 +714,8 @@
      -2.5,
      21.65
     ],
+    "front_area_before": 1298.2,
+    "front_area_after": 1298.2,
     "ok": true
    },
    {
@@ -706,6 +729,8 @@
      -2.5,
      44.0
     ],
+    "front_area_before": 1151.0,
+    "front_area_after": 1151.0,
     "ok": true
    },
    {
@@ -719,6 +744,8 @@
      -2.5,
      44.0
     ],
+    "front_area_before": 1200.3,
+    "front_area_after": 1200.3,
     "ok": true
    },
    {
@@ -732,6 +759,8 @@
      -2.5,
      44.0
     ],
+    "front_area_before": 1298.2,
+    "front_area_after": 1298.2,
     "ok": true
    },
    {
@@ -745,6 +774,8 @@
      -2.5,
      14.0
     ],
+    "front_area_before": 6380.4,
+    "front_area_after": 6380.8,
     "ok": true
    },
    {
@@ -758,6 +789,8 @@
      -2.5,
      14.0
     ],
+    "front_area_before": 6412.8,
+    "front_area_after": 6413.2,
     "ok": true
    },
    {
@@ -771,11 +804,14 @@
      -2.5,
      14.0
     ],
+    "front_area_before": 6497.5,
+    "front_area_after": 6497.9,
     "ok": true
    }
   ],
+  "rule": "u extent within 0.1 mm and front-face area (faces at u 0 facing -u) within 1%, before vs after",
   "control": {
-   "name": "layer 25 at 15 deg built 1 mm thinner",
+   "name": "layer 25 at 15 deg built 1 mm thinner (u); layer11 front face at 0 vs 30 deg (area)",
    "u": [
     [
      -2.5,
@@ -786,10 +822,16 @@
      23.15
     ]
    ],
+   "red_u": true,
+   "area_0_30": [
+    1188.0,
+    1335.1
+   ],
+   "red_area": true,
    "red": true
   },
   "verdict": "PASS",
-  "note": "stop gap: pending (chair STLs). This check only shows the stack parts' u extents are unchanged by the print pass."
+  "note": "the stop gap itself (scene12) needs the chair STLs: pending; with the stack u extents unchanged it carries over from proofs13 back.stop_gap"
  },
  "tilt_code": {
   "matrix": {
@@ -830,7 +872,7 @@
     "window_to_spot": 4.5
    },
    "control": {
-    "name": "a Ø13 hole at y 44 beside today's Ø21 counterbore at 54.5",
+    "name": "a \u00d813 hole at y 44 beside today's \u00d821 counterbore at 54.5",
     "mm": -6.5,
     "red": true,
     "source": "copied from proofs13.json layout.ligaments.control (not recomputed)"
@@ -873,7 +915,7 @@
     "source": "copied from proofs13.json strength.rear_tooth_moment.control_bolts_missing (not recomputed); proofs13.json records no red flag for it"
    }
   },
-  "note": "paper (proofs13 functions, unchanged formulas): bores / flares became teardrops with the peak in +x (print up), so their y extent (the bearing direction) is still the Ø6.6 / Ø13 circle; washer / nut pockets keep their y and z sizes."
+  "note": "paper (proofs13 functions, unchanged formulas): bores / flares became teardrops with the peak in +x (print up), so their y extent (the bearing direction) is still the \u00d86.6 / \u00d813 circle; washer / nut pockets keep their y and z sizes."
  },
  "print_residual": {
   "runner_0_0": {
@@ -1190,5 +1232,1116 @@
     }
    ]
   }
+ },
+ "railwall": {
+  "rows": [
+   {
+    "runner": "0_0",
+    "min_wall": {
+     "cap15": 1.61,
+     "r13": 0.73,
+     "open": 0.0,
+     "round": 1.736
+    },
+    "stations": {
+     "cap15": {
+      "-33.4": {
+       "per_cutter": [
+        1.869,
+        2.25,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        1.869,
+        2.25,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      }
+     },
+     "r13": {
+      "-33.4": {
+       "per_cutter": [
+        0.966,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.966,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      }
+     },
+     "open": {
+      "-33.4": {
+       "per_cutter": [
+        0.966,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.966,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      }
+     },
+     "round": {
+      "-33.4": {
+       "per_cutter": [
+        2.8,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        2.8,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      }
+     }
+    },
+    "ok": true,
+    "control_red": true
+   },
+   {
+    "runner": "15_0",
+    "min_wall": {
+     "cap15": 1.61,
+     "r13": 0.73,
+     "open": 0.0,
+     "round": 1.736
+    },
+    "stations": {
+     "cap15": {
+      "-33.4": {
+       "per_cutter": [
+        1.823,
+        2.216,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        1.823,
+        2.216,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      }
+     },
+     "r13": {
+      "-33.4": {
+       "per_cutter": [
+        0.932,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.932,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      }
+     },
+     "open": {
+      "-33.4": {
+       "per_cutter": [
+        0.932,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.932,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      }
+     },
+     "round": {
+      "-33.4": {
+       "per_cutter": [
+        2.766,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        2.766,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      }
+     }
+    },
+    "ok": true,
+    "control_red": true
+   },
+   {
+    "runner": "30_0",
+    "min_wall": {
+     "cap15": 1.61,
+     "r13": 0.73,
+     "open": 0.0,
+     "round": 1.736
+    },
+    "stations": {
+     "cap15": {
+      "-33.4": {
+       "per_cutter": [
+        1.679,
+        2.15,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        1.679,
+        2.15,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      }
+     },
+     "r13": {
+      "-33.4": {
+       "per_cutter": [
+        0.866,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.866,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      }
+     },
+     "open": {
+      "-33.4": {
+       "per_cutter": [
+        0.866,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.866,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      }
+     },
+     "round": {
+      "-33.4": {
+       "per_cutter": [
+        2.7,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        2.7,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      }
+     }
+    },
+    "ok": true,
+    "control_red": true
+   },
+   {
+    "runner": "15_56",
+    "min_wall": {
+     "cap15": 1.61,
+     "r13": 0.73,
+     "open": 0.0,
+     "round": 1.736
+    },
+    "stations": {
+     "cap15": {
+      "-33.4": {
+       "per_cutter": [
+        1.774,
+        2.181,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        1.869,
+        2.25,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      }
+     },
+     "r13": {
+      "-33.4": {
+       "per_cutter": [
+        0.897,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.966,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      }
+     },
+     "open": {
+      "-33.4": {
+       "per_cutter": [
+        0.897,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.966,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      }
+     },
+     "round": {
+      "-33.4": {
+       "per_cutter": [
+        2.731,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        2.8,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      }
+     }
+    },
+    "ok": true,
+    "control_red": true
+   },
+   {
+    "runner": "30_66",
+    "min_wall": {
+     "cap15": 1.604,
+     "r13": 0.73,
+     "open": 0.0,
+     "round": 1.736
+    },
+    "stations": {
+     "cap15": {
+      "-33.4": {
+       "per_cutter": [
+        1.604,
+        2.15,
+        1.61
+       ],
+       "wall": 1.604,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        1.66,
+        2.15,
+        1.61
+       ],
+       "wall": 1.61,
+       "to_dimple": {
+        "+x": 1.61,
+        "-x": 1.744
+       }
+      }
+     },
+     "r13": {
+      "-33.4": {
+       "per_cutter": [
+        0.866,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.866,
+        0.73
+       ],
+       "wall": 0.73,
+       "to_dimple": {
+        "+x": 0.73,
+        "-x": 1.744
+       }
+      }
+     },
+     "open": {
+      "-33.4": {
+       "per_cutter": [
+        0.866,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        0.866,
+        0.0
+       ],
+       "wall": 0.0,
+       "to_dimple": {
+        "+x": 0.0,
+        "-x": 1.744
+       }
+      }
+     },
+     "round": {
+      "-33.4": {
+       "per_cutter": [
+        2.7,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      },
+      "-8.4": {
+       "per_cutter": [
+        2.7,
+        1.736
+       ],
+       "wall": 1.736,
+       "to_dimple": {
+        "+x": 1.736,
+        "-x": 1.736
+       }
+      }
+     }
+    },
+    "ok": true,
+    "control_red": true
+   }
+  ],
+  "rule": "3D wall from each lock cutter to the air (flanks, dimples) >= 1.5 mm at the head stations, all five runners (LOCK_HOLES cap15)",
+  "control": "LOCK_HOLES 'open' (uncapped flare teardrop): wall < 1.5 (red)",
+  "before": "LOCK_HOLES 'r13' (f59d2e4)",
+  "hand": "cap15: bore 1.73 (full teardrop below z -1.5 to the rail root corner), flare 1.70 (flank at z 3), dimple 1.60; r13: bore 0.87 horizontal at the root corner (the review read 0.62 normal), flare 1.06, dimple 0.73",
+  "verdict": "PASS"
+ },
+ "print_lockholes_r13": {
+  "runner_0_0": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 1.1,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 117.7,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "none: theta 0 has no nose cut and no window (nose_lines not called)",
+   "lock_holes": "r13"
+  },
+  "runner_15_0": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 1.6,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 272.3,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "r13"
+  },
+  "runner_30_0": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 2.3,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 470.8,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "r13"
+  },
+  "runner_15_56": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 1.5,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 224.7,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "r13"
+  },
+  "runner_30_66": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 1.9,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 376.3,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "r13"
+  }
+ },
+ "print_lockholes_round": {
+  "runner_0_0": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 1.2,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 265.1,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "none: theta 0 has no nose cut and no window (nose_lines not called)",
+   "lock_holes": "round"
+  },
+  "runner_15_0": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 1.7,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 421.8,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "round"
+  },
+  "runner_30_0": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 2.3,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 620.3,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "round"
+  },
+  "runner_15_56": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 1.6,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 374.2,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "round"
+  },
+  "runner_30_66": {
+   "rc": 1,
+   "verdict": "FAIL",
+   "s": 2.0,
+   "rows": [
+    {
+     "rule": "PRINT-UNSUP",
+     "value": 0,
+     "limit": "<= 0 patches",
+     "verdict": "PASS",
+     "note": "[]"
+    },
+    {
+     "rule": "PRINT-OVH",
+     "value": 525.8,
+     "limit": "<= 50.0 mm2",
+     "verdict": "FAIL",
+     "note": ""
+    }
+   ],
+   "controls": [
+    {
+     "name": "14 x 14 x 1 shelf 10 above the bed (lane 28 CTL8)",
+     "verdict": "FAIL",
+     "expect": "FAIL",
+     "ok": true,
+     "note": "unsupported 0 -> 1"
+    }
+   ],
+   "orientation": "on its side, inboard face on the bed",
+   "nose_planes_from": "chair_facts.json",
+   "lock_holes": "round"
+  }
+ },
+ "foot_membrane": {
+  "rays_vw": [
+   [
+    0.0,
+    24.0
+   ],
+   [
+    1.5,
+    24.0
+   ],
+   [
+    -1.5,
+    24.0
+   ],
+   [
+    0,
+    25.5
+   ],
+   [
+    0,
+    22.5
+   ]
+  ],
+  "hits_u": {
+   "production_h05": [
+    [
+     2.1,
+     2.5,
+     13.0,
+     14.0
+    ],
+    [
+     2.1,
+     2.5,
+     13.0,
+     14.0
+    ],
+    [
+     2.1,
+     2.5,
+     13.0,
+     14.0
+    ],
+    [
+     2.1,
+     2.5,
+     13.0,
+     14.0
+    ],
+    [
+     2.1,
+     2.5,
+     13.0,
+     14.0
+    ]
+   ],
+   "fine_h01": [
+    [
+     2.1,
+     2.46,
+     13.0,
+     14.0
+    ],
+    [
+     2.1,
+     2.46,
+     13.0,
+     14.0
+    ],
+    [
+     2.1,
+     2.46,
+     13.0,
+     14.0
+    ],
+    [
+     2.1,
+     2.46,
+     13.0,
+     14.0
+    ],
+    [
+     2.1,
+     2.48,
+     13.0,
+     14.0
+    ]
+   ],
+   "control_fine_no_membrane": [
+    [
+     13.07,
+     13.93
+    ],
+    [
+     13.07,
+     13.93
+    ],
+    [
+     13.07,
+     13.93
+    ],
+    [
+     13.07,
+     13.93
+    ],
+    [
+     13.07,
+     13.93
+    ]
+   ]
+  },
+  "present_production": true,
+  "present_fine": true,
+  "rule": "a hit pair in u 1.9..2.7 on all 5 rays, in the production mesh (the one printcheck reads)",
+  "control": "fine crop with PRINT_FIX False (no membrane): no pair (red)",
+  "note": "if the production mesh loses it (h 0.5 > 0.4), the foot print PASS is not on the designed part: rebuild finer",
+  "verdict": "PASS"
+ },
+ "tentwall_layer11": {
+  "rows": [
+   {
+    "theta": 0,
+    "after": {
+     "front face air": 5.132,
+     "tilt-code groove": 4.744,
+     "M6 hole": 1.5,
+     "M6 head pocket": 2.373
+    },
+    "before": {
+     "front face air": 8.0,
+     "tilt-code groove": 6.276,
+     "M6 hole": 1.5,
+     "M6 head pocket": 4.5
+    },
+    "min_wall_after": 1.5,
+    "ok": true,
+    "control_moved_mm": 2.0,
+    "control_wall": 1.087,
+    "control_red": true
+   },
+   {
+    "theta": 15,
+    "after": {
+     "front face air": 5.132,
+     "tilt-code groove": 4.816,
+     "M6 hole": 1.5,
+     "M6 head pocket": 2.373
+    },
+    "before": {
+     "front face air": 8.0,
+     "tilt-code groove": 5.368,
+     "M6 hole": 1.5,
+     "M6 head pocket": 4.5
+    },
+    "min_wall_after": 1.5,
+    "ok": true,
+    "control_moved_mm": 2.0,
+    "control_wall": 1.087,
+    "control_red": true
+   },
+   {
+    "theta": 30,
+    "after": {
+     "front face air": 5.132,
+     "tilt-code groove": 4.812,
+     "M6 hole": 1.5,
+     "M6 head pocket": 2.373
+    },
+    "before": {
+     "front face air": 8.0,
+     "tilt-code groove": 4.941,
+     "M6 hole": 1.5,
+     "M6 head pocket": 4.5
+    },
+    "min_wall_after": 1.5,
+    "ok": true,
+    "control_moved_mm": 2.0,
+    "control_wall": 1.087,
+    "control_red": true
+   }
+  ],
+  "rule": "3D wall from the rear-groove cavity (+ tents) to every front-face feature >= 1.5 mm",
+  "control": "the cavity moved toward the front by (its wall + 0.5): < 1.5 (red)",
+  "mesh": "SDF h 0.25, no smooth-subtract rounding (cutters as drawn)",
+  "verdict": "PASS"
+ },
+ "trap_layers": {
+  "rows": {
+   "layer25 0": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 24.5,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 0 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[23.1, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.3,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 31.8 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 0 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[23.1, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 11.3,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 31.8 mm\"}], \"info\": {}}"
+   },
+   "layer25 30": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 22.2,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 30 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[20.1, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 9.6,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 31.8 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer25 30 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[20.1, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 9.6,19.9,30.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 31.8 mm\"}], \"info\": {}}"
+   },
+   "layer44 15": {
+    "rc": 0,
+    "verdict": "PASS",
+    "s": 34.1,
+    "row": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 15 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[42.3, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 20.8,19.9,22.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 37.2 mm\"}], \"info\": {}}",
+    "control": "RESULT {\"check\": \"probe trap\", \"concept\": \"layer44 15 deg: vents / window from the side face\", \"verdict\": \"PASS\", \"rows\": [{\"rule\": \"TRAP-KITOFF\", \"value\": 0.6, \"limit\": \"< 10.0 mm\", \"verdict\": \"PASS\", \"note\": \"1 regions; deepest at [3.9, -0.3, 23.3]..[42.3, 0.3, 24.5]\"}], \"controls\": [{\"name\": \"7.5 x 40 slot cut at 20.8,19.9,22.0\", \"verdict\": \"FAIL\", \"expect\": \"FAIL\", \"ok\": true, \"note\": \"deepest 37.2 mm\"}], \"info\": {}}"
+   }
+  },
+  "rule": "probe.py TRAP-KITOFF < 10 mm (its own 7.5 x 40 slot control must FAIL, else UNDETERMINED)",
+  "verdict": "PASS"
  }
 }

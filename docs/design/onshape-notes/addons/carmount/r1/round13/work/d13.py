@@ -739,6 +739,9 @@ def stack_part(name, theta):
         lab = text_polys(f'{theta}°', 9.0); lb = lab.bounds; lab = affinity.translate(lab, -(lb[0] + lb[2]) / 2, -(lb[1] + lb[3]) / 2)
         c = emboss_on_plane(lab, (0.0, 60.0, 15.0), np.array([0, -1.0, 0]), np.array([0, 0, 1.0]), np.array([-1.0, 0, 0]), 0.6)
         if c is not None: mm = mm - c
+        if PRINT_FIX:   # review #7: the 0.4 membrane (u 2.1-2.5) is thinner than the SDF step (h 0.5) and the mesh lost it
+            #             (proofs13_l.membrane, 6 Dec): add it as an explicit manifold disc, Ø7.0 so it overlaps the Ø6.6 hole wall by 0.2
+            mm = mm + mf.Manifold.cylinder(0.4, 3.5, circular_segments=64).rotate((0.0, 90.0, 0.0)).translate((2.1, 0.0, L['stack_screw_w']))
     m = to_tm(mm); assert m.volume > 0
     m.export(p); return m
 

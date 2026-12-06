@@ -9,7 +9,12 @@ Car shells: shells13.py output (ESTIMATE) under $GBG_SHELLS. Every mesh/cache go
 Writes ../proofs13_l.json.   usage: GBG_TMP=... GBG_SHELLS=... proofs13_l.py [socket] [print]"""
 import os, sys, json, time, subprocess, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-TMP = os.environ['GBG_TMP']; SHELLS = os.environ['GBG_SHELLS']
+import tempfile
+for _a in sys.argv[1:]:                     # KEY=VALUE arguments set the env switches (LOCK_HOLES, PRINT_ONLY, GBG_TMP, REQUIRE_CHAIR_STL)
+    if '=' in _a: os.environ[_a.split('=', 1)[0]] = _a.split('=', 1)[1]
+ARGS = [a for a in sys.argv[1:] if '=' not in a]
+TMP = os.environ.get('GBG_TMP') or os.path.join(tempfile.gettempdir(), 'gbg_r13l')                # default: the session's TMPDIR
+SHELLS = os.environ.get('GBG_SHELLS') or os.path.join(TMP, 'shells'); os.makedirs(SHELLS, exist_ok=True)
 os.makedirs(os.path.join(TMP, 'cache'), exist_ok=True); os.makedirs(os.path.join(TMP, 'print'), exist_ok=True); os.makedirs(os.path.join(TMP, 'logs'), exist_ok=True)
 import types
 try:
@@ -19,7 +24,8 @@ except Exception:
 import d13
 from d13 import *
 d13.LOCK_HOLES = os.environ.get('LOCK_HOLES', d13.LOCK_HOLES)      # must-fix #1 variants (d13.lock_cutters); default cap15
-d13.C12 = os.path.join(TMP, 'cache', d13.LOCK_HOLES); os.makedirs(d13.C12, exist_ok=True); B.CACHE = d13.C12   # per variant: runner STLs are cached by name
+CACHE_TAG = 'm2'                            # bump when d13 geometry changes (m2: explicit foot membrane): STLs are cached by name
+d13.C12 = os.path.join(TMP, 'cache', d13.LOCK_HOLES + '-' + CACHE_TAG);os.makedirs(d13.C12, exist_ok=True); B.CACHE = d13.C12   # per variant: runner STLs are cached by name
 shutil.copy(os.path.join(R1, 'research/cars/estimates/estimates.json'), os.path.join(SHELLS, 'estimates.json'))
 P.CAR_DIR = SHELLS.rstrip('/') + '/'
 ROOT = os.path.abspath(os.path.join(R1, '../../../../../..'))
@@ -388,10 +394,13 @@ def trap_layers():
     for n, th in (('layer25', 0), ('layer25', 30), ('layer44', 15)):
         d = os.path.join(TMP, 'trap', f'{n}_{th}'); os.makedirs(d, exist_ok=True)
         m = stack_part(n, th).copy(); bx = m.bounds; m.apply_scale(0.001); m.export(os.path.join(d, 'part.stl'))
-        lo = (bx[0][0] - 2, bx[0][1] - 2, bx[0][2] - 2); hi = (bx[1][0] + 2, bx[1][1] + 6, bx[1][2] + 2)
+        # margins: >= 8 all round and 10 on the entry (+v) side, so a 12 finger (cl >= 6) fits in the air at the mouth and around the
+        # part. The first run used 2 / 6: no 12 centre was reachable at the mouth, so every 5.5 point in the box read as a trap (39 mm,
+        # region = the whole box): an instrument setup error, not the part.
+        lo = (bx[0][0] - 8, bx[0][1] - 8, bx[0][2] - 8); hi = (bx[1][0] + 8, bx[1][1] + 10, bx[1][2] + 8)
         ctl = f'{(bx[0][0] + bx[1][0]) / 2:.1f},{bx[1][1]:.1f},{ws_ctl(n):.1f}'
         out[f'{n} {th}'] = _probe_l(f'{n}_{th}', d, 'part', f'{lo[0]:.1f},{lo[1]:.1f},{lo[2]:.1f}:{hi[0]:.1f},{hi[1]:.1f},{hi[2]:.1f}', '0,-1,0', ctl,
-                                    f'{n} {th} deg: vents / window from the side face', step='0.5')
+                                    f'{n} {th} deg: vents / window from the side face', step='0.6')
         print('trap', n, th, out[f'{n} {th}'], flush=True)
     vs = [v['verdict'] for v in out.values()]
     RES['trap_layers'] = dict(rows=out, rule='probe.py TRAP-KITOFF < 10 mm (its own 7.5 x 40 slot control must FAIL, else UNDETERMINED)',
@@ -422,6 +431,6 @@ def paper():
 
 if __name__ == '__main__':
     import proofs13 as P13
-    for n in (sys.argv[1:] or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers']):
+    for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
          'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers}[n]()
