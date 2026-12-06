@@ -24,10 +24,12 @@ except Exception:
 import d13
 from d13 import *
 d13.LOCK_HOLES = os.environ.get('LOCK_HOLES', d13.LOCK_HOLES)      # must-fix #1 variants (d13.lock_cutters); default cap15
-CACHE_TAG = 'm2'                            # bump when d13 geometry changes (m2: explicit foot membrane): STLs are cached by name
+CACHE_TAG = 'm3'                           # bump when d13 geometry changes (m2: explicit foot membrane): STLs are cached by name
 d13.C12 = os.path.join(TMP, 'cache', d13.LOCK_HOLES + '-' + CACHE_TAG);os.makedirs(d13.C12, exist_ok=True); B.CACHE = d13.C12   # per variant: runner STLs are cached by name
-shutil.copy(os.path.join(R1, 'research/cars/estimates/estimates.json'), os.path.join(SHELLS, 'estimates.json'))
-P.CAR_DIR = SHELLS.rstrip('/') + '/'
+CARS = os.environ.get('CARS', 'repo')      # repo: the committed laptop estimate STLs (d560ed5); shells: shells13.py output under SHELLS
+if CARS == 'shells':
+    shutil.copy(os.path.join(R1, 'research/cars/estimates/estimates.json'), os.path.join(SHELLS, 'estimates.json'))
+    P.CAR_DIR = SHELLS.rstrip('/') + '/'
 ROOT = os.path.abspath(os.path.join(R1, '../../../../../..'))
 SK = os.path.join(ROOT, 'docs/agents/skills/gobabygo-design-cycle/scripts')
 OUTJ = os.path.abspath(os.path.join(HERE, '..', 'proofs13_l.json'))
@@ -42,10 +44,51 @@ def _stamp():
     """provenance for every print entry (re-review a): the code commit the run used, whether work/ had uncommitted edits, the date"""
     g = lambda *a: subprocess.run(['git', *a], cwd=HERE, capture_output=True, text=True).stdout.strip()
     return dict(commit=g('rev-parse', '--short', 'HEAD') or '?', work_dirty=bool(g('status', '--porcelain', '--untracked-files=no', '--', HERE)),
-                date=time.strftime('%Y-%m-%d %H:%M'), lock_holes=d13.LOCK_HOLES, cache=CACHE_TAG)
+                date=time.strftime('%Y-%m-%d %H:%M'), lock_holes=d13.LOCK_HOLES, cache=CACHE_TAG, cars=CARS,
+                chair_stl=os.path.exists(P.CHAIR_DIR + 'base.stl'), require_chair_stl=os.environ.get('REQUIRE_CHAIR_STL', ''))
 
 
 RUN_STAMP = _stamp()
+
+
+# ---------------------------------------------------------------- baseref: the synced chair STLs are the meshes the gate-1 facts came from
+def baseref():
+    """lead 6 Dec, step 1 (stop if it fails): the stl_l62 meshes merged from handover/leos-carmount-meshes (d560ed5) vs the committed
+    research/chair/measured.json (gate 1, analyze.py on the laptop's stl_l62): per part bounds (0.1 mm) and volume (0.5 %); the
+    chair_facts envelope / footprint; and the nose planes from the STLs vs the chair_facts fallback (nose_lines_facts) for every
+    runner (0/15/30, o 0 / 56 / 66). Red control: base.stl moved 1 mm in y must fail the bounds check."""
+    rc = os.path.join(R1, 'research', 'chair')
+    ms = json.load(open(os.path.join(rc, 'measured.json')))['parts']; fc = json.load(open(os.path.join(rc, 'chair_facts.json')))
+    rows = {}; ok = True; allm = []
+    def cmp(n, m):
+        ref = ms[n]; b = np.round(m.bounds, 1); db = float(np.abs(b - np.asarray(ref['bounds'])).max())
+        dv = abs(m.volume / 1000.0 - ref['volume_cm3']) / ref['volume_cm3']
+        return dict(bounds=b.tolist(), d_bounds_mm=round(db, 2), volume_cm3=round(m.volume / 1000.0, 1), d_volume=round(dv, 4),
+                    watertight=bool(m.is_watertight), ok=db <= 0.1 and dv <= 0.005)
+    for n in ms:
+        p = P.CHAIR_DIR + n + '.stl'
+        if not os.path.exists(p): rows[n] = dict(ok=False, note='missing'); ok = False; continue
+        m = trimesh.load(p, force='mesh'); m.apply_scale(1000.0); allm.append(m)
+        rows[n] = cmp(n, m); ok &= rows[n]['ok']
+    env = trimesh.util.concatenate(allm).bounds
+    env_ok = bool(np.abs(np.round(env[:, 0], 1) - fc['envelope']['x']).max() <= 0.1 and np.abs(np.round(env[:, 1], 1) - fc['envelope']['y']).max() <= 0.1
+                  and np.abs(np.round(env[:, 2], 1) - fc['envelope']['z']).max() <= 0.1)
+    mb = trimesh.load(P.CHAIR_DIR + 'base.stl', force='mesh'); mb.apply_scale(1000.0); mb.apply_translation((0, 1.0, 0))
+    ctl = cmp('base', mb); red = not ctl['ok']
+    noses = {}; nose_ok = True
+    for th, o in RUNNERS:
+        d13._NL.pop((th, o), None); a = d13.nose_lines(th, o); src = d13.NOSE_SOURCE.get((th, o)); b = d13.nose_lines_facts(th, o)
+        dn = max(float(np.abs(x[0] - y[0]).max()) for x, y in zip(a, b)) if len(a) == len(b) else 9e9
+        dc = max(abs(x[1] - y[1]) for x, y in zip(a, b)) if len(a) == len(b) else 9e9
+        good = src == 'chair STL' and dn < 1e-6 and dc <= 0.05; nose_ok &= good
+        noses[f'{th}_{o}'] = dict(source=src, n_planes=len(a), d_normal=dn, d_c_mm=round(dc, 4), c_stl=[round(x[1], 3) for x in a], ok=good)
+    RES['baseref'] = dict(parts=rows, envelope=np.round(env, 1).tolist(), envelope_ok=env_ok, nose=noses,
+                          rule='per part bounds within 0.1 mm and volume within 0.5 % of measured.json; envelope = chair_facts; STL nose planes = chair_facts fallback (c within 0.05 mm)',
+                          control=dict(name='base.stl moved +1 mm in y', d_bounds_mm=ctl['d_bounds_mm'], red=red),
+                          source='r1/meshes/stl_l62 (merge of handover/leos-carmount-meshes d560ed5)',
+                          verdict='UNDETERMINED' if not red else ('PASS' if ok and env_ok and nose_ok else 'FAIL'))
+    print('baseref', RES['baseref']['verdict'], json.dumps({k: (v.get('d_bounds_mm'), v.get('d_volume')) for k, v in rows.items()}), json.dumps(noses)[:500], flush=True)
+    save()
 
 
 # ---------------------------------------------------------------- spool socket
@@ -512,4 +555,4 @@ if __name__ == '__main__':
     import proofs13 as P13
     for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers', 'trap_m6']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
-         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6}[n]()
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref}[n]()
