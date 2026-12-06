@@ -61,9 +61,9 @@ _NL = {}
 SPOOL_SOCKET = True      # False only for the socket check's red control (proofs13_l.py)
 PRINT_FIX = True         # lane A print pass (proofs13_l.py); False rebuilds the round-13 laptop geometry (before numbers)
 ROUND_NUT_POCKET = False # True only for the foot nut anti-spin check's red control
-TD_BETA = 40.0
+TD_BETA = 40.0           # teardrop flank angle from the print-up axis: 50 deg from the bed plane (45 deg read 43-47 on the meshes)
 BED_CH_FIX = 35.0        # lane A: bed (elephant-foot) chamfer angle for the runner and the foot: its face 55 deg from the bed, not 50
-                         # (the 40 deg kit value put the 1 mm chamfer at 41-43 deg on the marching-cube meshes: foot 64 mm2)           # teardrop flank angle from the print-up axis: 50 deg from the bed plane (45 deg read 43-47 on the meshes)
+                         # (the 40 deg kit value put the 1 mm chamfer at 41-43 deg on the marching-cube meshes: foot 64 mm2)
 
 
 def teardrop13(p, cx, cy, r, z0, z1, peak=(1.0, 0.0), cap=None, beta=TD_BETA):

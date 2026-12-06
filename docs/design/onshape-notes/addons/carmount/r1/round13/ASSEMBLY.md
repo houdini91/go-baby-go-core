@@ -15,6 +15,7 @@ Which tilts fit which car: see img/r13_fit_table.png (small car and Dune Racer: 
 2. **Back stack.**
    - For position 0, use the foot alone (Jeep, Dune and small car at the default spot). For a chair further forward, add the layers that fill the room.
    - Slide each layer down its lanes onto the foot. Each size fits only in order.
+   - Pierce the foot's 0.4 mm membrane over the M6 nut pocket with the M6 screw or a Ø6 drill (it is a print bridge; lane A print pass).
    - Fit the M6 ISO 7380 stack screw (length from the table in NOTE.md) into the foot's nut.
    - Screw the foot to the seat back with 4 × 4.5 × 45 pan heads.
 3. **Chair on.**

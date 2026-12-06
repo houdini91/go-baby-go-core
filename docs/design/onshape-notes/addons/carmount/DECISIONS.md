@@ -445,7 +445,14 @@ Owner, quoted: "ok issue the modeling session iwth onshape , greenlight. (in bra
 ## D-cm-054 (2026-12-06) Owner closes U3: fill the x-axis Ø6.16 bore at y −17.77 in the car-ready base. CLOSED.
 Question (D-cm-051 blocker, D-cm-053-pre provisional default): what is the Ø6.16 x-axis bore at y −17.77, z 7.33–14.8 in the seat pan for, and may the car-ready base fill it?
 Owner (Mikey, 6 Dec 2026), quoted: "fill it its fine".
+
+The bore's numbers differ between the two sources; both are kept:
+- **D-cm-051 / round12/NOTE.md** (setup lane, measured on the l62 mesh): Ø6.16, y −17.77, z 7.33–14.8.
+- **research/chair/chair_facts.json** (`holes_side.cross_channel`): Ø6.15, y −17.8, z 10.4 (axis height). It also says "unused in CAD".
+
+Lead reading:
 - The car-ready base fills the bore. The rail channel roof and the −8.4 lock pocket no longer have to clear it, so the two-bolt lock layout (−33.4 / −8.4 / −58.4 stations) stands as built in round 12/13.
 - The one-bolt-per-side fallback (option c) stays documented only; it is not built (proofs13 `fallback_c`: 1.05–1.48× one-bolt bearing, below 2×).
 - Rules out: re-routing the bore, lowering the rail, the one-bolt lock, a sub-4 mm skin over the bore.
-- Status of the proof: the fill is NOT yet modelled in the round-13 concept mesh nor re-proved. The lane-A round-13 fix pass (branch `carmount/r13-gate5-l`) stopped before any computation: the CAD venv has no `skimage` (scikit-image; `kit8.build` needs it for every runner/stack mesh) and the real chair STLs (`stl_l62/*.stl`) and the car-shell STLs (`research/cars/estimates/stl/`) are not on this machine. The ligament / channel-roof / pocket checks against the filled base must be re-run once those inputs exist.
+
+Status: the fill is NOT modelled and NOT proved. The ligament, channel-roof and pocket checks against the filled base are pending the chair STLs (`stl_l62`, laptop-only).

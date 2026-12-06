@@ -82,7 +82,9 @@ All new flanks are 50° from the bed.
   - a 40° wedge on the print-up end of the spool socket (clearance only: the key bears on the long flanks);
   - the plan nose is now a line tangent to the R15 bullet (it had a 3.5 mm step);
   - bed chamfer 35°.
-- **No change** to mating faces, rail, teeth, tongues or grooves, layer thicknesses, the washer/nut y-z sizes or the bore y extents.
+- **Rail:** outer faces and contact faces unchanged. At the head-A lock stations the walls are thinned by the teardrops (review must-fix #1, pending).
+- **Layer grooves:** roofs tented.
+- **Unchanged:** teeth, tongues, layer thicknesses, the washer/nut y-z sizes and the bore y extents.
 
 ### Results (computed here; every control red)
 | part | before (round 13) | after | verdict |
@@ -108,7 +110,7 @@ All new flanks are 50° from the bed.
 | teeth_hold, ligaments, click, lock, lips, rear tooth (paper) | PASS. Lock 2.37 / 2.95 / 2.09; click interference 0.3; ligament minimum 4.5 | as in proofs13 (3 mm grip 0.43, page-13 layout) |
 
 - The foot anti-spin rule was rewritten after its first run. The first rule, "≥ 5 mm³ at every angle from 10 to 30°", read 4.98 at 10° and gave FAIL although contact starts before 5°. The rule now says "contact within 10°, rising to ≥ 5 mm³ by 30°". Both rules and the raw numbers are in the json.
-- The stop gap itself needs the chair (scene12) and is pending. Since the stack u-extents are unchanged, it carries over from proofs13.
+- Stop gap: pending (chair STLs). The check above only shows that the stack parts' u extents did not change.
 
 ### Runners: remaining area (`print_residual`) and recommendation
 | bin | 0_0 | 15_0 | 30_0 | 15_56 | 30_66 |
@@ -126,3 +128,14 @@ Instrument probe: a plain block with only the teardrop well reads 41.6 mm² (wel
 3. **The rest (16–17 mm² per runner) is under the 50 mm² limit on its own.**
 
 The runners therefore stay **FAIL** in the concept mesh, but there is a specified path to PASS.
+
+## Pending (needs runs; house rule: no runs until LEO's pinned env is ready)
+- Review #1 (must-fix): check the rail walls and dimples in x at the head-A lock stations, against the teardrop bores and flares. The red control is an uncapped flare.
+- Review #6: the wall at the tent apex in layer11.
+- Review #7: a ray probe along the M6 axis that confirms the foot's 0.4 mm membrane is present.
+- Review #8: a trap probe on the layer25 vents and the layer44 window.
+- A `REQUIRE_CHAIR_STL` env flag, so a run without the chair STLs fails instead of falling back to chair_facts.json without saying so. Also record `nose_planes_from` for runner_0_0.
+- Restate the foot nut anti-spin rule:
+  - an analytic free-play angle of ≤ 5°;
+  - plus a mesh check that the nut hits the pocket walls when turned.
+- From the first pass, still pending the chair STLs: the stop gap, pan_overhang, chin13, tacks, carbody / fit_table, trap, the car-ready base and channel-crop print checks, and the D-cm-054 bore fill.
