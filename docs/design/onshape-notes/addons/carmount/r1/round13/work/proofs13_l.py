@@ -174,6 +174,58 @@ def p13():
         RES['p13'] = out; save()
 
 
+def pinch_l():
+    """lead 15:16: proofs13.pinch13 (KEEP_RULE = the D-cm-053-pre rule: designed contact is ignored only where enclosed - the channel
+    interior under the rail, the bolt-filled lock holes - everything else counts), split ONE CASE PER RUN because the whole pinch13 in
+    one process was killed by the OS (exit 137). PINCH=<th>:<case> with case drop | slide_chair | slide_key | stack. Same scenes, same
+    pinch.py arguments as pinch13; pinch.py's own control (overtravel to 4 mm must FAIL) is the red control of every row.
+    Note: pinch.py judges 'closes through 5' (gap >= 5 then < 5); the lead's rule says < 5.5 openings are ignored, so points that only
+    ever opened to 5.0-5.5 are counted here (conservative)."""
+    import proofs13 as P13
+    B.chair_parts()
+    th_s, case = os.environ['PINCH'].split(':'); th = int(th_s)
+    PY_, SK_ = P13.PY, P13.SK
+    out = dict(RES.get('pinch_l', {}))
+    d = os.path.join(TMP, f'pinch_{th}'); os.makedirs(d, exist_ok=True)
+    def ex(m, n, Minv, dd=d):
+        mm = m.copy(); mm.apply_transform(Minv); mm.apply_scale(0.001); mm.export(os.path.join(dd, n + '.stl'))
+    if case == 'stack':
+        d = os.path.join(TMP, 'pinch_stack'); os.makedirs(d, exist_ok=True)
+        info, items = scene12('M', 0, 25, hardware=False, spools=False)
+        for n, m, k, g in items:
+            if g == 'spine': mm = deci(m, 0.4, 20000); mm.apply_scale(0.001); mm.export(os.path.join(d, n + '.stl'))
+        key = 'stack: layer 25 slides down 60 onto the foot'
+        out[key] = P13._run('pinchl_stack', [PY_, f'{SK_}/pinch.py', d, '--moving', 'layer25', '--fixed', 'foot', '--push=0,0,-1', '--travel', '60', '--n', '20000', '--concept', 'round 13 stack'])
+    else:
+        info, items = scene12('M', th, 0, hardware=False, spools=False)
+        Minv = np.linalg.inv(info['M0'])
+        zone = mf.Manifold.cube((160, 260, 40)).translate((-80, -100, -6))
+        chm = to_tm(to_mf(chair12()['plain']) ^ zone); c2 = chm.copy(); c2.apply_scale(0.001)
+        for n, m, k, g in items:
+            if g in ('runner', 'spine'): ex(deci(m, 0.3, 20000), n, Minv)
+        if case == 'drop':
+            dd = os.path.join(d, 'drop'); os.makedirs(dd, exist_ok=True)
+            for n, m, k, g in items:
+                if g == 'runner':
+                    mm = m.copy(); mm.apply_transform(B.T(0, L['drop'], 0) @ Minv); mm.apply_scale(0.001); mm.export(os.path.join(dd, n + '.stl'))
+            c2.export(os.path.join(dd, 'chair.stl'))
+            down = info['M0'][:3, :3].T @ np.array([0, 0, -1.0])
+            key = f'{th} drop: chair base onto the runners'
+            out[key] = P13._run(f'pinchl_drop_{th}', [PY_, f'{SK_}/pinch.py', dd, '--moving', 'chair', '--fixed', 'runnerL,runnerR',
+                                f"--push={','.join(f'{v:.5f}' for v in down)}", '--travel', '80', '--n', '40000', f'--keep={P13.KEEP_RULE}', '--concept', f'round 13 drop {th}'])
+        else:
+            mv = case.split('_')[1]
+            c2.export(os.path.join(d, 'chair.stl'))
+            km = [m for n, m, k, g in items if n == 'key'][0]; ex(deci(km, 0.5, 20000), 'key', Minv)
+            fixed = 'runnerL,runnerR,' + ','.join(n for n, m, k, g in items if g == 'spine')
+            key = f'{th} slide 50 to the stop: {mv}'
+            out[key] = P13._run(f'pinchl_slide_{th}_{mv}', [PY_, f'{SK_}/pinch.py', d, '--moving', mv, '--fixed', fixed, '--push=0,1,0',
+                                '--travel', '50', '--n', '40000', f'--keep={P13.KEEP_RULE}', '--concept', f'round 13 slide {th} {mv}'])
+    out[key]['run'] = dict(RUN_STAMP, bore_fill=d13.BORE_FILL)
+    RES['pinch_l'] = out; save()
+    r = out[key]; print('pinch', key, r['verdict'], json.dumps(r.get('rows'))[:300], json.dumps(r.get('controls'))[:200], flush=True)
+
+
 def carsdiff():
     """lead step 2: shells13.py output (SHELLS/stl, regenerated from estimates.json) vs the laptop's committed estimates/stl (d560ed5).
     Per file: symmetric max vertex-to-surface distance and volume difference. Red control: one committed shell moved 1 mm must read >= 1."""
@@ -660,4 +712,4 @@ if __name__ == '__main__':
     import proofs13 as P13
     for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers', 'trap_m6']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
-         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13}[n]()
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l}[n]()
