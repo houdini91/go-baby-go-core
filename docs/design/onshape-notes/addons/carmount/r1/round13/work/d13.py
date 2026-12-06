@@ -61,6 +61,7 @@ _NL = {}
 SPOOL_SOCKET = True      # False only for the socket check's red control (proofs13_l.py)
 PRINT_FIX = True         # lane A print pass (proofs13_l.py); False rebuilds the round-13 laptop geometry (before numbers)
 ROUND_NUT_POCKET = False # True only for the foot nut anti-spin check's red control
+NO_REAR_GROOVES = False  # True only for proofs13_l.tentwall: the layer without its rear domino grooves (the air around them)
 TD_BETA = 40.0           # teardrop flank angle from the print-up axis: 50 deg from the bed plane (45 deg read 43-47 on the meshes)
 BED_CH_FIX = 35.0        # lane A: bed (elephant-foot) chamfer angle for the runner and the foot: its face 55 deg from the bed, not 50
                          # (the 40 deg kit value put the 1 mm chamfer at 41-43 deg on the marching-cube meshes: foot 64 mm2)
@@ -115,6 +116,8 @@ def nose_lines(theta, o):
     """the nose cut planes (chair frame, n . p <= c) of every car that uses this runner (o 0: Jeep + Dune; o > 0: small car)"""
     if (theta, o) in _NL: return _NL[(theta, o)]
     if not os.path.exists(P.CHAIR_DIR + 'base.stl'):
+        if os.environ.get('REQUIRE_CHAIR_STL', '') not in ('', '0'):   # gate runs: no silent fallback (review nit 10)
+            raise FileNotFoundError(f'REQUIRE_CHAIR_STL is set and {P.CHAIR_DIR}base.stl is missing (nose planes would come from chair_facts.json)')
         out = nose_lines_facts(theta, o); NOSE_SOURCE[(theta, o)] = 'chair_facts.json'
         _NL[(theta, o)] = out; return out
     NOSE_SOURCE[(theta, o)] = 'chair STL'
@@ -351,6 +354,7 @@ def runner_marks(theta, side=1):
 
 
 _RB = {}
+_RB0 = {}
 TACK_INFO = {}
 
 
@@ -366,6 +370,34 @@ def lean(m, keep=0.4):
     return m
 
 
+LOCK_HOLES = 'cap15'     # review must-fix #1: lock-bore / flare shape at the stations under a rail head (y -33.4 / -8.4).
+                         # 'cap15' (default): bore teardrop capped at x 3.85 from z BORE_CAP_Z up, flare capped at 6.6;
+                         # 'r13' = f59d2e4 (bore uncapped, apex 5.13; flare cap 7.5); 'round' = plain circles;
+                         # 'open' = flare teardrop uncapped (apex 10.1, through the 45 deg flank): red control of proofs13_l.railwall.
+BORE_CAP, FLARE_CAP, BORE_CAP_Z = 3.85, 6.6, -1.5
+# Why these numbers (rail flank x = 6 + z for z 0..6, runner top z 0, click dimple R1.5 centre (9.64, 2.36) at y station -0.6):
+# - bore cap 3.85: the reviewer's normal-to-flank wall (6 - c) / sqrt 2 = 1.52; the true wall is to the root corner (6, 0): 2.15.
+#   Below z -1.5 the bore keeps its full teardrop (apex 5.13): sqrt(0.87^2 + 1.5^2) = 1.73 to that corner.
+# - flare cap 6.6: flank (9 - 6.6) / sqrt 2 = 1.70 at the flare floor z 3; dimple: hypot(9.64 - 6.6, 0.64) - 1.5 = 1.60.
+# - the bridges they leave in print (peak +x up): bore 2 x 1.05 = 2.1 wide, flare 2 x 2.9 = 5.8 wide (flat, short spans).
+# The station not under a head (-58.4, no rail) keeps the r13 shapes: no flank there.
+
+
+def lock_cutters(y, ztop, mode=None):
+    """manifold cutters for the lock bore (Ø6.6) and flare (Ø13 x 3) at runner station y; ztop = 6 under a rail head, else 0"""
+    mode = LOCK_HOLES if mode is None else mode
+    zb, r, R, fz = L['zb_n'] - 3.0, 3.3, L['flare_d'] / 2, ztop - L['flare_h']
+    if ztop == 0.0 or mode == 'r13':
+        return [mteardrop(r, zb, 10, XR, y), mteardrop(R, fz, ztop + 5, XR, y, cap=7.5)]
+    if mode == 'open':
+        return [mteardrop(r, zb, 10, XR, y), mteardrop(R, fz, ztop + 5, XR, y)]
+    if mode == 'round':
+        return [mcyl(r, zb, 10, XR, y, 48), mcyl(R, fz, ztop + 5, XR, y, 64)]
+    assert mode == 'cap15', mode
+    return [mteardrop(r, zb, BORE_CAP_Z, XR, y), mteardrop(r, BORE_CAP_Z, 10, XR, y, cap=BORE_CAP),
+            mteardrop(R, fz, ztop + 5, XR, y, cap=FLARE_CAP)]
+
+
 def runner12_local(theta, o):
     """runner base (side +1) in the chair frame, uncut nose, no marks; kept in memory only."""
     o = max(0, int(math.ceil(o)))
@@ -374,11 +406,12 @@ def runner12_local(theta, o):
     base = KT.build(f, b, 0.65)
     assert base.volume > 0
     m = to_mf(base) + rail_heads(XR)
+    _RB0[(theta, o)] = m                 # uncut (no lock holes): proofs13_l.railwall measures the wall from the cutters to the air around it
     for y in L['lock_runner']:
         ztop = 6.0 if any(h[0] <= y <= h[1] for h in L['heads']) else 0.0
-        if PRINT_FIX:   # lane A: teardrops, peak up in print (+x); flare capped at 7.5 (keeps the rail-head flank >= 1.5 at z 3)
-            m = m - mteardrop(3.3, L['zb_n'] - 3.0, 10, XR, y)
-            m = m - mteardrop(L['flare_d'] / 2, ztop - L['flare_h'], ztop + 5, XR, y, cap=7.5)
+        if PRINT_FIX:   # lane A: teardrops, peak up in print (+x); under a rail head the peaks are capped (review must-fix #1)
+            for c in lock_cutters(y, ztop):
+                m = m - c
         else:
             m = m - mcyl(3.3, L['zb_n'] - 3.0, 10, XR, y, 32)                        # Ø6.6 bore (through the rail, to below the nut)
             m = m - mcyl(L['flare_d'] / 2, ztop - L['flare_h'], ztop + 5, XR, y, 48) # Ø13 x 3 flare
@@ -573,6 +606,14 @@ def groove_tent(q, face_u, which, deg=50.0):
     return d
 
 
+def rear_groove_cavity(q, t, rear):
+    """SDF of the rear domino grooves of a layer (negative inside the cavity): + the 50 deg tents under PRINT_FIX"""
+    return np.minimum(KT.domino(q, t, rear, False), groove_tent(q, t, rear)) if PRINT_FIX else KT.domino(q, t, rear, False)
+
+
+REAR_CODES = {11: 'BCF', 25: 'CF', 44: 'F'}
+
+
 def layer12_sdf(t, theta, nominal=None):
     """kit8 layer + the tilt-coded groove (front face, vertical) + a side window (25, 44) + M6 stack screw (head pocket front)"""
     fS = KT._o('spine', lambda: KT.sdf2(KT.spine_outline(), 0.2))
@@ -589,7 +630,8 @@ def layer12_sdf(t, theta, nominal=None):
         ch = (u - t) * math.sin(math.radians(40)) + (np.maximum(fo, -50) + 1.0) * math.cos(math.radians(40))
         d = np.maximum(d, np.maximum(u - t, ch))                                 # ... + 1 mm 40 deg bed chamfer (kit rule)
         d = S.smin(d, np.maximum(KT.domino(q, 0.0, code, True), fS(v, w) + 1.5), 0.6)
-        d = _ssub(d, np.minimum(KT.domino(q, t, rear, False), groove_tent(q, t, rear)) if PRINT_FIX else KT.domino(q, t, rear, False), 0.5)
+        if not NO_REAR_GROOVES:
+            d = _ssub(d, rear_groove_cavity(q, t, rear), 0.5)
         # groove: tapered, in the front face (u from 0 into +u), z range groove_w (open at the bottom)
         gw = np.maximum(fG(v, u), np.maximum(L['groove_w'][0] - w, w - L['groove_w'][1]))
         d = _ss(d, gw, 0.4)

@@ -18,7 +18,8 @@ except Exception:
     sys.modules['gl12'] = types.ModuleType('gl12')
 import d13
 from d13 import *
-d13.C12 = os.path.join(TMP, 'cache'); B.CACHE = d13.C12
+d13.LOCK_HOLES = os.environ.get('LOCK_HOLES', d13.LOCK_HOLES)      # must-fix #1 variants (d13.lock_cutters); default cap15
+d13.C12 = os.path.join(TMP, 'cache', d13.LOCK_HOLES); os.makedirs(d13.C12, exist_ok=True); B.CACHE = d13.C12   # per variant: runner STLs are cached by name
 shutil.copy(os.path.join(R1, 'research/cars/estimates/estimates.json'), os.path.join(SHELLS, 'estimates.json'))
 P.CAR_DIR = SHELLS.rstrip('/') + '/'
 ROOT = os.path.abspath(os.path.join(R1, '../../../../../..'))
@@ -129,19 +130,84 @@ def printc():
         parts.append((f'key_{th}', km, ax, 'standing on its bottom end (T section in the bed plane)'))
     for n in ('layer11', 'layer25', 'layer44', 'foot'):
         if want(n): parts.append((n, lambda n=n: stack_part(n, 15), '-1,0,0', 'rear face on the bed (front face up)'))
-    out = dict(RES.get('print', {}))
+    pkey = 'print' if d13.LOCK_HOLES == 'cap15' else 'print_lockholes_' + d13.LOCK_HOLES      # variants kept apart for the cost table
+    out = dict(RES.get(pkey, {}))
     for nm, mk, up, how in parts:
         m = mk(); up = up() if callable(up) else up
         p = os.path.join(TMP, 'print', nm + '.stl'); m.export(p)
         out[nm] = _run(f'print_{nm}', [PY, f'{SK}/printcheck.py', p, f'--up={up}', '--units', 'mm', '--concept', f'{nm}: {how}'])
         out[nm]['orientation'] = how
-        if nm.startswith('runner') and nm != 'runner_0_0':
-            th_, o_ = map(int, nm.split('_')[1:]); out[nm]['nose_planes_from'] = d13.NOSE_SOURCE.get((th_, o_), 'n/a')
+        if nm.startswith('runner'):
+            th_, o_ = map(int, nm.split('_')[1:])
+            out[nm]['nose_planes_from'] = d13.NOSE_SOURCE.get((th_, o_), 'none: theta 0 has no nose cut and no window (nose_lines not called)' if th_ == 0 else 'n/a')
+            out[nm]['lock_holes'] = d13.LOCK_HOLES
         print(nm, out[nm]['verdict'], out[nm]['rows'], flush=True)
-        RES['print'] = out; save()
+        RES[pkey] = out; save()
+
+
+# ---------------------------------------------------------------- review must-fix #1: rail-head wall at the lock stations
+RUNNERS = ((0, 0), (15, 0), (30, 0), (15, 56), (30, 66))
+WALL_MIN = 1.5
+
+
+def railwall():
+    """must-fix #1: at the lock stations under a rail head (y -33.4 / -8.4) the lock-bore / flare teardrops (peak +x, print up) thin
+    the rail head between the hole and its 45 deg flanks / click dimples. Measured in 3D on the meshes (manifold min_gap, exact on
+    the manifold rail heads and cutters): gap between each lock cutter (clipped to the rail band z -4..5.9, i.e. without the hole
+    mouth at the rail top) and the air around the uncut runner (box - runner0; the dimples are air). This is the true minimum wall
+    in any direction, so it is <= the x-direction (horizontal) wall the review asks for. Also the gap to each click dimple sphere.
+    Rule: >= 1.5 mm at both head stations of all five runners. Red control: LOCK_HOLES 'open' (flare teardrop uncapped, apex 10.1
+    from the bore axis, past the flank at 9): must come back < 1.5. 'r13' (f59d2e4 shapes) is recorded as the before number."""
+    def measure(R0, mode):
+        out = {}
+        for y in L['lock_runner']:
+            ztop = 6.0 if any(h[0] <= y <= h[1] for h in L['heads']) else 0.0
+            if not ztop: continue
+            box = mf.Manifold.cube((36.0, 20.0, 9.9)).translate((XR - 18.0, y - 10.0, -4.0))
+            air = box - R0
+            cut = [c ^ box for c in d13.lock_cutters(y, ztop, mode)]
+            gaps = [round(c.min_gap(air, 5.0), 3) for c in cut]
+            yd = min(L['dimples'], key=lambda v: abs(v - y)); dim = {}
+            for sx in (1, -1):
+                c0 = np.array([XR + sx * 9.0, yd, 3.0]) + (1.5 - L['dimple_d']) * np.array([sx / math.sqrt(2), 0, -1 / math.sqrt(2)])
+                sph = to_mf(trimesh.creation.icosphere(2, radius=1.5).apply_translation(c0))
+                dim['+x' if sx > 0 else '-x'] = round(min(c.min_gap(sph, 5.0) for c in cut), 3)
+            out[str(y)] = dict(per_cutter=gaps, wall=min(gaps), to_dimple=dim)
+        return out
+    rows = []; ok = True; red = True
+    for th, o in RUNNERS:
+        d13._RB.pop((th, o), None); d13.runner12_local(th, o); R0 = d13._RB0[(th, o)]     # the uncut runner does not depend on LOCK_HOLES
+        res = {m: measure(R0, m) for m in ('cap15', 'r13', 'open', 'round')}
+        w = {m: min(v['wall'] for v in res[m].values()) for m in res}
+        good = w['cap15'] >= WALL_MIN; bad = w['open'] < WALL_MIN
+        ok &= good; red &= bad
+        rows.append(dict(runner=f'{th}_{o}', min_wall=w, stations=res, ok=good, control_red=bad))
+        print('railwall', th, o, w, flush=True)
+    RES['railwall'] = dict(rows=rows, rule=f'3D wall from each lock cutter to the air (flanks, dimples) >= {WALL_MIN} mm at the head stations, all five runners (LOCK_HOLES cap15)',
+                           control="LOCK_HOLES 'open' (uncapped flare teardrop): wall < 1.5 (red)", before="LOCK_HOLES 'r13' (f59d2e4)",
+                           hand='cap15: bore 1.73 (full teardrop below z -1.5 to the rail root corner), flare 1.70 (flank at z 3), dimple 1.60; '
+                                'r13: bore 0.87 horizontal at the root corner (the review read 0.62 normal), flare 1.06, dimple 0.73',
+                           verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'))
+    print('railwall', RES['railwall']['verdict'], flush=True); save()
 
 
 # ---------------------------------------------------------------- print pass: the proofs the changed parts touch
+ANTISPIN_MAX_DEG = 5.0
+ANTISPIN_RULE = ('fixed before the run (review, 6 Dec): (1) analytic free play of the M6 nut (AF 10) in the hex pocket (AF 10.3), nut '
+                 'centred, <= 5 deg; (2) mesh: the aligned nut fits (overlap <= 0.5 mm3) and, turned 5 deg, it hits the pocket walls '
+                 '(overlap > 0.5 mm3), the overlap not falling from 5 to 30 deg.')
+
+
+def antispin_free_play(nut_af, pocket_af, pocket_r=None):
+    """deg the centred hex nut turns before a corner meets a pocket flat: Rc cos(30 - phi) = AF_pocket / 2, Rc = AF_nut / sqrt 3.
+    A round pocket of radius >= Rc never stops it (360). Hand: AF 10 in AF 10.3 -> 3.12 deg."""
+    rc = nut_af / math.sqrt(3)
+    if pocket_r is not None: return 360.0 if pocket_r >= rc else 0.0
+    h = pocket_af / 2
+    if h >= rc: return 360.0
+    return 30.0 - math.degrees(math.acos(h / rc))
+
+
 def foot_nut():
     """the M6 nut (AF 10 x 5.2) in the foot pocket (now under a 0.4 sacrificial membrane) cannot spin: overlap of the nut, turned
     0..60 deg about its axis, with the foot mesh. Red control: the same foot with a round Ø11.6 pocket (the nut turns freely)."""
@@ -162,19 +228,29 @@ def foot_nut():
         res[rnd] = {a: round((to_mf(f) ^ to_mf(nut(a))).volume(), 2) for a in (0, 5, 10, 15, 20, 30)}
         os.remove(p_)
     d13.ROUND_NUT_POCKET = False
-    aligned = res[False][0]
-    contact_by_10 = res[False][10] > 0.5
-    rising = all(res[False][a] < res[False][b] for a, b in ((5, 10), (10, 15), (15, 20), (20, 30))) and res[False][30] >= 5
-    turned = 5.0 if (contact_by_10 and rising) else 0.0
-    ctl = max(res[True].values())
+    an, an_ctl = antispin_free_play(10.0, 10.3), antispin_free_play(10.0, None, 5.8)
+    hit = res[False][5] > 0.5 and all(res[False][a] <= res[False][b] for a, b in ((5, 10), (10, 15), (15, 20), (20, 30)))
+    fits = res[False][0] <= 0.5
+    ok = an <= ANTISPIN_MAX_DEG and fits and hit
+    red = an_ctl > ANTISPIN_MAX_DEG and max(res[True].values()) <= 0.5
     RES['foot_nut_antispin'] = dict(hex_pocket=res[False], control_round_pocket=res[True],
-                                   rule='aligned nut fits (overlap <= 0.5 mm3); the walls are hit within 10 deg of turn (> 0.5 mm3) and the '
-                                        'overlap keeps rising to >= 5 mm3 at 30 deg. (First run used ">= 5 mm3 at every 10-30 deg": 4.98 at 10 deg read '
-                                        'FAIL although contact starts before 5 deg; that rule measured how fast the overlap grows, not whether the nut turns.)',
-                                   paper='corner circle 5.77 vs pocket flats 5.15: 0.62 mm of corner engagement per side',
-                                   control='round Ø11.6 pocket: every angle <= 0.5 mm3 (red = the instrument sees a free nut)',
-                                   verdict='UNDETERMINED' if ctl > 0.5 else ('PASS' if aligned <= 0.5 and turned >= 5 else 'FAIL'))
+                                   analytic_free_play_deg=round(an, 2), control_analytic_free_play_deg=round(an_ctl, 2) if an_ctl < 360 else 'free (360)',
+                                   rule=ANTISPIN_RULE,
+                                   superseded_rules=['run 1: ">= 5 mm3 at every 10-30 deg" (4.98 at 10 deg read FAIL)',
+                                                     'run 2 (ac0d923): "contact within 10 deg, rising to >= 5 mm3 by 30 deg" (written after run 1)'],
+                                   control='round Ø11.6 pocket: analytic free play 360 deg and mesh overlap <= 0.5 mm3 at every angle (red)',
+                                   verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'))
     print('foot_nut', RES['foot_nut_antispin']['verdict'], res, flush=True); save()
+
+
+FRONT_AREA_TOL = 0.01
+
+
+def front_area(m, tol=0.25):
+    """area of the mesh faces lying on the front face u 0 and facing -u (the face that mates the next part's rear face)"""
+    n, c = m.face_normals, m.triangles_center
+    sel = (n[:, 0] < -0.98) & (np.abs(c[:, 0]) < tol)
+    return round(float(m.area_faces[sel].sum()), 1)
 
 
 def stack_thickness():
@@ -192,24 +268,140 @@ def stack_thickness():
             if os.path.exists(p_): os.remove(p_)
             m = stack_part(n, th); os.remove(p_)
         d13.PRINT_FIX = True
-        return [round(float(m.bounds[0][0]), 2), round(float(m.bounds[1][0]), 2)]
+        return [round(float(m.bounds[0][0]), 2), round(float(m.bounds[1][0]), 2), front_area(m)]
     for n in ('layer11', 'layer25', 'layer44', 'foot'):
         for th in (0, 15, 30):
             a, b = ext(n, th, False), ext(n, th, True)
-            good = max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= 0.1; ok &= good
-            rows.append(dict(part=n, theta=th, u_before=a, u_after=b, ok=good))
+            good_u = max(abs(a[0] - b[0]), abs(a[1] - b[1])) <= 0.1
+            good_a = abs(a[2] - b[2]) <= FRONT_AREA_TOL * a[2]
+            ok &= good_u and good_a
+            rows.append(dict(part=n, theta=th, u_before=a[:2], u_after=b[:2], front_area_before=a[2], front_area_after=b[2], ok=good_u and good_a))
     c0, c1 = ext('layer25', 15, False), ext('layer25', 15, True, tweak=1.0)
-    red = max(abs(c0[0] - c1[0]), abs(c0[1] - c1[1])) > 0.1
+    red_u = max(abs(c0[0] - c1[0]), abs(c0[1] - c1[1])) > 0.1
+    a0, a30 = ext('layer11', 0, True)[2], ext('layer11', 30, True)[2]            # front-area control: the 0 and 30 deg tilt-code grooves differ
+    red_a = abs(a0 - a30) > FRONT_AREA_TOL * a0
+    red = red_u and red_a
     tc = {f'key {a} -> stack {b}': P13.tongue_entry(a, b) for a in (0, 15, 30) for b in (0, 15, 30)}
     wrong = [v for k, v in tc.items() if k.split()[1] != k.split()[-1]]; right = [v for k, v in tc.items() if k.split()[1] == k.split()[-1]]
     ctl_tc = P13.tongue_entry(0, 0)
-    RES['stack_unchanged'] = dict(rows=rows, control=dict(name='layer 25 at 15 deg built 1 mm thinner', u=[c0, c1], red=red),
+    RES['stack_unchanged'] = dict(rows=rows, rule=f'u extent within 0.1 mm and front-face area (faces at u 0 facing -u) within {FRONT_AREA_TOL:.0%}, before vs after',
+                                  control=dict(name='layer 25 at 15 deg built 1 mm thinner (u); layer11 front face at 0 vs 30 deg (area)',
+                                               u=[c0[:2], c1[:2]], red_u=red_u, area_0_30=[a0, a30], red_area=red_a, red=red),
                                   verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'),
                                   note='the stop gap itself (scene12) needs the chair STLs: pending; with the stack u extents unchanged it carries over from proofs13 back.stop_gap')
     RES['tilt_code'] = dict(matrix=tc, min_wrong_stop_short=min(wrong), max_right=max(right), control=dict(name='same-tilt pair enters fully', value=ctl_tc, red=ctl_tc < 0.05),
                             verdict='UNDETERMINED' if ctl_tc >= 0.05 else ('PASS' if min(wrong) >= 1.0 and max(right) < 0.05 else 'FAIL'),
                             note='2D, proofs13.tongue_entry on the unchanged tongue / groove (the print pass does not touch them)')
     print('stack', RES['stack_unchanged']['verdict'], 'tilt', RES['tilt_code']['verdict'], flush=True); save()
+
+
+def tentwall():
+    """review #6: layer11 (rear grooves B, C, F + the 50 deg tents that make their roofs 3-4 mm deeper toward the front face).
+    Minimum wall (manifold min_gap, 3D) from the rear-groove cavity, clipped inside the outline and to u <= t - 0.3 (no rear mouth),
+    to each front-face feature: the air in front of the front face (u <= 0 over the outline), the tilt-code groove, the M6 hole,
+    the M6 head pocket. 0 / 15 / 30 deg (the groove differs), PRINT_FIX before (no tent) and after. SDF meshes at h 0.25.
+    Rule: >= 1.5. Red control: the after-cavity moved toward the front by (its wall + 0.5) must read < 1.5."""
+    t, h = 11.0, 0.25; rear = d13.REAR_CODES[11]; ws = L['stack_screw_w']
+    fS = KT._o('spine', lambda: KT.sdf2(KT.spine_outline(), 0.2))
+    b = (-5.0, -K['spine_w'] / 2 - 2, -K['spine_h'] / 2 - 2, t + 1, K['spine_w'] / 2 + 2, K['spine_h'] / 2 + 2)
+    def clip(dd, u, v, w): return np.maximum(np.maximum(dd, u - (t - 0.3)), fS(v, w))
+    def cavity(fix):
+        d13.PRINT_FIX = fix
+        try:
+            return to_mf(KT.build(lambda q: clip(d13.rear_groove_cavity(q, t, rear), q[:, 0], q[:, 1], q[:, 2]), b, h))
+        finally:
+            d13.PRINT_FIX = True
+    def features(th):
+        fG = KT.sdf2(d13.tongue_poly(th, 0.4), 0.1)
+        def p_(q): return np.stack([q[:, 1], q[:, 2], q[:, 0]], -1)
+        fs = {'front face air': lambda q: np.maximum(np.maximum(q[:, 0], -4.0 - q[:, 0]), fS(q[:, 1], q[:, 2]) - 1.0),
+              'tilt-code groove': lambda q: np.maximum(fG(q[:, 1], q[:, 0]), np.maximum(L['groove_w'][0] - q[:, 2], q[:, 2] - L['groove_w'][1])),
+              'M6 hole': lambda q: S.cyl_z(p_(q), (0, ws), 3.3, -5, t + 5),
+              'M6 head pocket': lambda q: S.cyl_z(p_(q), (0, ws), 5.6, -5, 3.8)}
+        return {k: to_mf(KT.build(lambda q, f=f: clip(f(q), q[:, 0], q[:, 1], q[:, 2]) if k != 'front face air' else f(q), b, h)) for k, f in fs.items()}
+    cav = {fix: cavity(fix) for fix in (False, True)}
+    rows = []; ok = True; red = True
+    for th in (0, 15, 30):
+        F = features(th)
+        g = {fix: {k: round(cav[fix].min_gap(m, 8.0), 3) for k, m in F.items()} for fix in (False, True)}
+        wall = min(g[True].values()); good = wall >= WALL_MIN; ok &= good
+        moved = cav[True].translate((-(wall + 0.5), 0, 0))
+        ctl = min(moved.min_gap(m, 8.0) for m in F.values()); bad = ctl < WALL_MIN; red &= bad
+        rows.append(dict(theta=th, after=g[True], before=g[False], min_wall_after=wall, ok=good, control_moved_mm=round(wall + 0.5, 2), control_wall=round(ctl, 3), control_red=bad))
+        print('tentwall', th, rows[-1], flush=True)
+    RES['tentwall_layer11'] = dict(rows=rows, rule=f'3D wall from the rear-groove cavity (+ tents) to every front-face feature >= {WALL_MIN} mm',
+                                   control='the cavity moved toward the front by (its wall + 0.5): < 1.5 (red)', mesh=f'SDF h {h}, no smooth-subtract rounding (cutters as drawn)',
+                                   verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'))
+    save()
+
+
+def membrane():
+    """review #7: the foot's 0.4 sacrificial membrane (u 2.1-2.5 over the nut pocket) must exist in the meshes the print check reads.
+    Rays along +u (the M6 axis) at (v, w) = (0, ws) and 4 points 1.5 off-axis (inside the Ø6.6 hole). Present = a hit pair (enter
+    + leave) with both hits in u 1.9..2.7 on every ray. Meshes: the production foot (stack_part, h 0.5) and a fine crop (h 0.1).
+    Red control: the same fine crop with PRINT_FIX False (blind hole, no membrane): no hit pair in u 1.9..2.7."""
+    ws = L['stack_screw_w']; Tt = K['foot_t']
+    rays = [(0.0, ws)] + [(dv, ws + dw) for dv, dw in ((1.5, 0), (-1.5, 0), (0, 1.5), (0, -1.5))]
+    def hits(m):
+        out = []
+        for v, w in rays:
+            loc, _, _ = m.ray.intersects_location([[-10.0, v, w]], [[1.0, 0, 0]], multiple_hits=True)
+            out.append(sorted(round(float(p[0]), 2) for p in loc))
+        return out
+    def present(hs): return all(sum(1 for x in h_ if 1.9 <= x <= 2.7) >= 2 for h_ in hs)
+    def crop(fix):
+        d13.PRINT_FIX = fix
+        try:
+            f, _ = d13.foot12_sdf(15)
+            fc = lambda q: np.maximum(f(q), np.maximum(np.abs(q[:, 1]) - 9.0, np.abs(q[:, 2] - ws) - 9.0))   # closed crop
+            return KT.build(fc, (-2.0, -9.0, ws - 9.0, Tt + 2, 9.0, ws + 9.0), 0.1)
+        finally:
+            d13.PRINT_FIX = True
+    prod = stack_part('foot', 15)
+    res = dict(production_h05=hits(prod), fine_h01=hits(crop(True)), control_fine_no_membrane=hits(crop(False)))
+    ok_prod, ok_fine = present(res['production_h05']), present(res['fine_h01'])
+    red = not present(res['control_fine_no_membrane'])
+    RES['foot_membrane'] = dict(rays_vw=rays, hits_u=res, present_production=ok_prod, present_fine=ok_fine,
+                                rule='a hit pair in u 1.9..2.7 on all 5 rays, in the production mesh (the one printcheck reads)',
+                                control='fine crop with PRINT_FIX False (no membrane): no pair (red)',
+                                note='if the production mesh loses it (h 0.5 > 0.4), the foot print PASS is not on the designed part: rebuild finer',
+                                verdict='UNDETERMINED' if not red else ('PASS' if ok_prod else 'FAIL'))
+    print('membrane', RES['foot_membrane']['verdict'], json.dumps(res)[:400], flush=True); save()
+
+
+def _probe_l(tag, d, fixed, box, into, ctl, concept, step='0.5'):
+    cmd = [PY, f'{SK}/probe.py', 'trap', d, '--fixed', fixed, f'--box={box}', '--step', step, f'--into={into}', f'--ctl-at={ctl}', '--concept', concept]
+    t = time.time(); r = subprocess.run(cmd, capture_output=True, text=True)
+    open(os.path.join(TMP, 'logs', f'trap_{tag}.log'), 'w').write(' '.join(cmd) + '\n' + r.stdout + r.stderr)
+    tail = [l for l in r.stdout.splitlines() if l.strip()]
+    deep = [l for l in tail if 'TRAP-KITOFF' in l]; ctl_l = [l for l in tail if 'control' in l]
+    return dict(rc=r.returncode, verdict={0: 'PASS', 1: 'FAIL', 2: 'UNDETERMINED'}.get(r.returncode, 'ERROR (could not look)'), s=round(time.time() - t, 1),
+                row=deep[-1] if deep else (tail[-3:] if tail else r.stderr[-400:]), control=ctl_l[-1] if ctl_l else None)
+
+
+def trap_layers():
+    """review #8: probe.py trap (kit off: a 5.5 finger, 12 finger, TRAP-KITOFF deepest 5.5-12 region < 10 mm) on the layer25 vents
+    (5.0 wide teardrops through v) and the layer44 window (50 deg diamond, 26.2 x 22, 80 / 100 deg corners, through v). The finger comes
+    from the +v side face (into -v); the box spans the whole part. Control (probe.py's own): a 7.5 x 40 slot cut from the +v face at
+    mid-thickness must FAIL. Layer25 at 0 and 30 deg (thickest / thinnest), layer44 at 15."""
+    out = {}
+    for n, th in (('layer25', 0), ('layer25', 30), ('layer44', 15)):
+        d = os.path.join(TMP, 'trap', f'{n}_{th}'); os.makedirs(d, exist_ok=True)
+        m = stack_part(n, th).copy(); bx = m.bounds; m.apply_scale(0.001); m.export(os.path.join(d, 'part.stl'))
+        lo = (bx[0][0] - 2, bx[0][1] - 2, bx[0][2] - 2); hi = (bx[1][0] + 2, bx[1][1] + 6, bx[1][2] + 2)
+        ctl = f'{(bx[0][0] + bx[1][0]) / 2:.1f},{bx[1][1]:.1f},{ws_ctl(n):.1f}'
+        out[f'{n} {th}'] = _probe_l(f'{n}_{th}', d, 'part', f'{lo[0]:.1f},{lo[1]:.1f},{lo[2]:.1f}:{hi[0]:.1f},{hi[1]:.1f},{hi[2]:.1f}', '0,-1,0', ctl,
+                                    f'{n} {th} deg: vents / window from the side face', step='0.5')
+        print('trap', n, th, out[f'{n} {th}'], flush=True)
+    vs = [v['verdict'] for v in out.values()]
+    RES['trap_layers'] = dict(rows=out, rule='probe.py TRAP-KITOFF < 10 mm (its own 7.5 x 40 slot control must FAIL, else UNDETERMINED)',
+                              verdict='FAIL' if 'FAIL' in vs else ('PASS' if all(v == 'PASS' for v in vs) else 'UNDETERMINED'))
+    save()
+
+
+def ws_ctl(n):
+    """w of the control slot mouth: clear of the vents (w -20 / -8 / 4) and window (w -8 +- 11); the slot is 20 tall"""
+    return 30.0 if n == 'layer25' else 22.0
 
 
 def paper():
@@ -230,5 +422,6 @@ def paper():
 
 if __name__ == '__main__':
     import proofs13 as P13
-    for n in (sys.argv[1:] or ['socket', 'print', 'foot_nut', 'stack', 'paper']):
-        {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper}[n]()
+    for n in (sys.argv[1:] or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers']):
+        {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers}[n]()
