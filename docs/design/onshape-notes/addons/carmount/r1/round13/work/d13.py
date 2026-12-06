@@ -58,11 +58,36 @@ def ztb(theta, y):
 
 # ================================================================ runner (SDF base, kit8 style) + manifold details
 _NL = {}
+SPOOL_SOCKET = True      # False only for the socket check's red control (proofs13_l.py)
+
+
+NOSE_SOURCE = {}
+CHAIR_FACTS = os.path.join(R1, 'research', 'chair', 'chair_facts.json')
+
+
+def nose_lines_facts(theta, o, margin=2.0):
+    """lane A (round 13): the same planes from the committed chair_facts.json, for hosts without the chair STLs.
+    nose_plane gives c = max over the chair (base + arm rests) of n . p - margin, with n = (Rx(theta) FLIP)^T y_car: it depends on
+    theta only (the placement translation cancels). For theta >= 0, n_y < 0 and n_z <= 0, so over the chair envelope (y >= y_min,
+    z >= z_min) n . p <= n_y y_min + n_z z_min, and the footprint's front edge (y -90 at z 0, x -161..162) reaches it: the bound
+    is exact. Every car using this runner gets the same plane."""
+    import json
+    fc = json.load(open(CHAIR_FACTS))
+    y0, z0 = float(fc['envelope']['y'][0]), float(fc['envelope']['z'][0])
+    assert abs(float(fc['footprint']['bounds_xy'][1]) - y0) < 1e-6 and abs(float(fc['footprint']['z']) - z0) < 1e-6, 'front edge not at (y_min, z_min)'
+    n = (B.Rx(theta) @ B.FLIP)[:3, :3].T @ np.array([0, 1.0, 0])
+    assert n[1] < 0 and n[2] <= 1e-12, 'bound is exact only for n_y < 0, n_z <= 0'
+    c = float(n[1] * y0 + n[2] * z0) - margin
+    return [(np.asarray(n, float), c)] * (2 if o <= 0 else 1)
 
 
 def nose_lines(theta, o):
     """the nose cut planes (chair frame, n . p <= c) of every car that uses this runner (o 0: Jeep + Dune; o > 0: small car)"""
     if (theta, o) in _NL: return _NL[(theta, o)]
+    if not os.path.exists(P.CHAIR_DIR + 'base.stl'):
+        out = nose_lines_facts(theta, o); NOSE_SOURCE[(theta, o)] = 'chair_facts.json'
+        _NL[(theta, o)] = out; return out
+    NOSE_SOURCE[(theta, o)] = 'chair STL'
     B.chair_parts(); out = []
     for key in (('M', 'L') if o <= 0 else ('S',)):
         f0, M0, info = fwd0_for(key, theta)
@@ -149,7 +174,7 @@ def runner_sdf(theta, o):
             pocket = np.maximum(np.minimum(wl, nl), xb - 6 - x)
             d = _ss(d, pocket, 0.5)
         # round 13: no tack recess / well at -58.4 any more (rear tack goes down the rear spool bore 96, chair off)
-        # spool stations: spot face + teardrop well (kit8), bore, plain bottom (no pill socket: no pill keys any more)
+        # spool stations: spot face + teardrop well (kit8), bore, pill socket under it (round 13: restored; d12 had dropped it)
         for yy in K['spool_y']:
             well = max(K['spot_depth'], -ztb(theta, yy) - 9.8)
             d = _ss(d, KT.teardrop_z(q, xc, yy, K['spot_d'] / 2, -well, 6, cap=12.0), 1.5)       # cap 12 keeps a 3 mm outer wall; leaves a 17.6 mm flat roof in print (finding)
@@ -160,7 +185,7 @@ def runner_sdf(theta, o):
             tv = np.array([0, math.cos(th_), math.sin(th_)]); nin = np.array([0, -math.sin(th_), math.cos(th_)])
             rel = q - np.array([xc, yy, zb_])
             qq = np.c_[x, yy + rel @ tv, zb_ + rel @ nin]
-            d = _ss(d, KT.pill_key(qq, (xc, yy), zb_, grow=K['sock_c'], dimple=False), 0.6)
+            if SPOOL_SOCKET: d = _ss(d, KT.pill_key(qq, (xc, yy), zb_, grow=K['sock_c'], dimple=False), 0.6)
         # round 13: chin runners (o > 0): 2.5 mm relief under the runner across the seat front corner (ye - 4 .. ye + 5)
         if o > 0:
             d = _ss(d, np.maximum(np.maximum(np.abs(y - (ye + 0.5)) - 4.5, z - (ztb(theta, ye) + 2.5)), -400 - z), 1.0)
