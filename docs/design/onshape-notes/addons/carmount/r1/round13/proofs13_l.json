@@ -6101,5 +6101,36 @@
     "bore_fill": "bands"
    }
   }
+ },
+ "fillside": {
+  "rows": {
+   "band +x": [
+    0.0,
+    null
+   ],
+   "band -x": [
+    0.0,
+    null
+   ]
+  },
+  "full_fill": [
+   152.45,
+   [
+    -88.0,
+    -21.77,
+    6.9,
+    88.0,
+    -13.77,
+    15.79
+   ]
+  ],
+  "rule": "the fill closes no air of today's base except the x-axis bore (other air closed <= 1 mm3)",
+  "control": {
+   "name": "laptop 'full' fill x +-88",
+   "other_mm3": 152.45,
+   "red": true
+  },
+  "verdict": "PASS",
+  "note": "bbox = where the extra closed air sits (x, y, z min .. max)"
  }
 }

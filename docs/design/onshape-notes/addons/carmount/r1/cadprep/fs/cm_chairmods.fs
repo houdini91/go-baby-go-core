@@ -7,9 +7,9 @@ import(path : "onshape/std/common.fs", version : "3112.0");
 // Studio (never to chair Main). Source: round12 d12.py chair12() + D-cm-046/050:
 //  - per side: channel SLOT_HW wide x CHANNEL_H under the pan, front to back, minus the two 18 mm TEETH (the chair material
 //    left under the rail's 45 deg lip) with a click bump on the slot wall at each tooth centre;
-//  - today's -33.4 hole + counterbore filled, then the LOCK holes: Ø5.8 detent at the bottom (parked bolt), Ø6.6 bore,
-//    snug Ø20.4 x 6.6 counterbore (2 washers bear on its wall);
-//  - Ø13 ACCESS holes over the tack points; today's 54.5 hole stays;
+//  - round 13: today's 4 holes (x +-45) and the x-axis bore inside the runner bands filled (fillTools), then the LOCK holes
+//    at x +-RUN_X: Ø5.8 detent at the bottom (parked bolt), Ø6.6 bore, snug counterbore (2 washers bear on its wall);
+//  - Ø13 ACCESS hole(s) over the tack point(s) (ACCESS_Y);
 //  - back T-SLOT (mouth 20 / head 30 / depth 7, lips 3) open at the bottom with a lead-in, 45 deg roof; no M5 lock slot.
 // The base prints pan-down as today (assumed; ID idea 9: the 18.8 channel roof is then a bridge > 11, OPEN).
 // ================================================================================================================
@@ -23,7 +23,8 @@ export function findBase(context is Context) returns Query
     return b[0];
 }
 
-// today's chair holes: measured centre vs CHAIR_HOLE_TODAY_Y (vertical cylinders of Ø CHAIR_HOLE_TODAY_D near (+-RUN_X, y))
+// today's chair holes: measured centre vs (+-CHAIR_HOLE_TODAY_X, CHAIR_HOLE_TODAY_Y) (vertical cylinders of Ø CHAIR_HOLE_TODAY_D).
+// A missing hole is a kit error (guardFail): the fills below assume it is there.
 export function probeHoles(context is Context, base is Query) returns string
 {
     var rep = "";
@@ -31,6 +32,7 @@ export function probeHoles(context is Context, base is Query) returns string
     for (var s in [-1, 1])
         for (var y in CHAIR_HOLE_TODAY_Y)
         {
+            const xh = s * CHAIR_HOLE_TODAY_X;
             var best = undefined;  var bd = PROBE[1];
             for (var f in cyls)
             {
@@ -38,13 +40,34 @@ export function probeHoles(context is Context, base is Query) returns string
                 if (abs(sd.radius / millimeter - CHAIR_HOLE_TODAY_D / 2) > PROBE[0]) continue;
                 if (abs(dot(sd.coordSystem.zAxis, vector(0, 0, 1))) < 1 - MERGE_TOL) continue;
                 const o = sd.coordSystem.origin / millimeter;
-                const d = norm(vector(o[0] - s * RUN_X, o[1] - y));
+                const d = norm(vector(o[0] - xh, o[1] - y));
                 if (d < bd) { bd = d;  best = o; }
             }
-            if (best == undefined) throw regenError("chair hole probe: no Ø" ~ CHAIR_HOLE_TODAY_D ~ " hole within " ~ PROBE[1] ~ " of (" ~ s * RUN_X ~ ", " ~ y ~ ")");
-            rep = rep ~ "hole (" ~ s * RUN_X ~ ", " ~ y ~ ") at (" ~ roundToPrecision(best[0], 2) ~ ", " ~ roundToPrecision(best[1], 2) ~ ") d " ~ roundToPrecision(bd, 2) ~ "; ";
+            if (best == undefined) guardFail(context, "chair hole probe: no Ø" ~ CHAIR_HOLE_TODAY_D ~ " hole within " ~ PROBE[1] ~ " of (" ~ xh ~ ", " ~ y ~ ")");
+            rep = rep ~ "hole (" ~ xh ~ ", " ~ y ~ ") at (" ~ roundToPrecision(best[0], 2) ~ ", " ~ roundToPrecision(best[1], 2) ~ ") d " ~ roundToPrecision(bd, 2) ~ "; ";
         }
     return rep;
+}
+
+// round 13 fills (united BEFORE the cuts): today's 4 holes at (+-CHAIR_HOLE_TODAY_X, CHAIR_HOLE_TODAY_Y), Ø CHAIR_FILL[0]
+// z CHAIR_FILL[1..2] (the new lock holes are at +-RUN_X); D-cm-054 x-axis bore filled in the runner BANDS only:
+// x = +-RUN_X -+ BORE_FILL[4], y BORE_FILL[0] +- BORE_FILL[1] / 2, z BORE_FILL[2..3] (outboard / centre stays as exported)
+export function fillTools(context is Context, id is Id) returns Query
+{
+    var fills = [];
+    var k = 0;
+    for (var s in [-1, 1])
+    {
+        for (var y in CHAIR_HOLE_TODAY_Y)
+        {
+            fills = append(fills, cylW(context, id + ("fi" ~ k), vector(s * CHAIR_HOLE_TODAY_X, y, CHAIR_FILL[1]), vector(s * CHAIR_HOLE_TODAY_X, y, CHAIR_FILL[2]), CHAIR_FILL[0] / 2));
+            k += 1;
+        }
+        const xc = s * RUN_X;
+        fills = append(fills, boxW(context, id + ("bf" ~ (s + 1)), vector(xc - BORE_FILL[4], BORE_FILL[0] - BORE_FILL[1] / 2, BORE_FILL[2]),
+                                   vector(xc + BORE_FILL[4], BORE_FILL[0] + BORE_FILL[1] / 2, BORE_FILL[3])));
+    }
+    return qUnion(fills);
 }
 
 // one tooth lip [x, z] (x >= 0 about the rail centre): between the rail's lip flank grown by RAIL_C and the slot wall
@@ -113,20 +136,8 @@ export function chairMods(context is Context, id is Id, base is Query) returns m
 {
     stage(context, "chair: probe today's holes");
     const rep = probeHoles(context, base);
-    stage(context, "chair: fill today's lock-hole counterbores");
-    var fills = [];
-    var k = 0;
-    for (var s in [-1, 1])
-        for (var y in CHAIR_HOLE_TODAY_Y)
-        {
-            var reused = false;
-            for (var yl in LOCK_CHAIR_Y) if (abs(yl - y) < CB_D / 2) reused = true;
-            if (!reused) continue;
-            fills = append(fills, cylW(context, id + ("fi" ~ k), vector(s * RUN_X, y, CHAIR_FILL[1]), vector(s * RUN_X, y, CHAIR_FILL[2]), CHAIR_FILL[0] / 2));
-            k += 1;
-        }
-    var b = base;
-    if (size(fills) > 0) b = unite(context, id + "fu", base, qUnion(fills), "chair base + fills");
+    stage(context, "chair: fill today's holes + the x-axis bore bands");
+    const b = unite(context, id + "fu", base, fillTools(context, id + "fl"), "chair base + fills");
     var tools = [];
     for (var s in [-1, 1])
     {

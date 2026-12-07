@@ -14,8 +14,9 @@ export function standInBase(context is Context, id is Id) returns Query
     for (var s in [-1, 1])
         for (var y in CHAIR_HOLE_TODAY_Y)
         {
-            holes = append(holes, cylW(context, id + ("h" ~ k), vector(s * RUN_X, y, -1), vector(s * RUN_X, y, 21), CHAIR_HOLE_TODAY_D / 2));
-            holes = append(holes, cylW(context, id + ("c" ~ k), vector(s * RUN_X, y, 15), vector(s * RUN_X, y, 21), 10));
+            const xh = s * CHAIR_HOLE_TODAY_X;           // round 13: today's holes at x +-45 (the probe looks there)
+            holes = append(holes, cylW(context, id + ("h" ~ k), vector(xh, y, -1), vector(xh, y, 21), CHAIR_HOLE_TODAY_D / 2));
+            holes = append(holes, cylW(context, id + ("c" ~ k), vector(xh, y, 15), vector(xh, y, 21), 10));
             k += 1;
         }
     cutAway(context, id + "hc", b, qUnion(holes), "stand-in holes");
@@ -51,7 +52,8 @@ export const cmStubKit = defineFeature(function(context is Context, id is Id, de
                     opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() });
                 }
                 catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
-                println(line ~ "warn [" ~ warnings(context) ~ "]");
+                var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
+                println(line ~ "warn [" ~ warnings(context) ~ "] kitErr [" ~ ke ~ "]");
                 sum = sum ~ TILTS[ti] ~ "/" ~ pos ~ (bad ? " X; " : " ok; ");
             }
         }

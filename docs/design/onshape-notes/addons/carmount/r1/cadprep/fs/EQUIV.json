@@ -1,0 +1,722 @@
+{
+ "verdict": "PASS",
+ "constants": [
+  {
+   "name": "RUN_X",
+   "fs": 41.5,
+   "d13": 41.5,
+   "ok": true
+  },
+  {
+   "name": "RUN_W",
+   "fs": 30,
+   "d13": 30.0,
+   "ok": true
+  },
+  {
+   "name": "RUN_H0",
+   "fs": 16,
+   "d13": 16.0,
+   "ok": true
+  },
+  {
+   "name": "RUN_NOSE_Y",
+   "fs": -88,
+   "d13": -88.0,
+   "ok": true
+  },
+  {
+   "name": "RUN_TAIL_Y",
+   "fs": 118,
+   "d13": 118.0,
+   "ok": true
+  },
+  {
+   "name": "RAIL_HEADS_Y",
+   "fs": [
+    [
+     -47,
+     4
+    ],
+    [
+     31,
+     84
+    ]
+   ],
+   "d13": [
+    [
+     -47.0,
+     4.0
+    ],
+    [
+     31.0,
+     84.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "TEETH_Y",
+   "fs": [
+    [
+     -18,
+     0
+    ],
+    [
+     58,
+     76
+    ]
+   ],
+   "d13": [
+    [
+     -18.0,
+     0.0
+    ],
+    [
+     58.0,
+     76.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "CLICK_Y",
+   "fs": [
+    -34,
+    -9,
+    42,
+    67
+   ],
+   "d13": [
+    -34.0,
+    -9.0,
+    42.0,
+    67.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "RAIL_LEADIN",
+   "fs": 4,
+   "d13": 4.0,
+   "ok": true
+  },
+  {
+   "name": "RAIL_C",
+   "fs": 0.4,
+   "d13": 0.4,
+   "ok": true
+  },
+  {
+   "name": "CHANNEL_H",
+   "fs": 6.4,
+   "d13": 6.4,
+   "ok": true
+  },
+  {
+   "name": "CHANNEL_Y",
+   "fs": [
+    -51,
+    125
+   ],
+   "d13": [
+    -51.0,
+    125.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "SPOOL_Y",
+   "fs": [
+    16,
+    96
+   ],
+   "d13": [
+    16.0,
+    96.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "LOCK_CHAIR_Y",
+   "fs": [
+    -33.4,
+    -8.4
+   ],
+   "d13": [
+    -33.4,
+    -8.4
+   ],
+   "ok": true
+  },
+  {
+   "name": "LOCK_RUNNER_Y",
+   "fs": [
+    -58.4,
+    -33.4,
+    -8.4
+   ],
+   "d13": [
+    -58.4,
+    -33.4,
+    -8.4
+   ],
+   "ok": true
+  },
+  {
+   "name": "ACCESS_Y",
+   "fs": [
+    16
+   ],
+   "d13": [
+    16.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "PAN_TOP_Z",
+   "fs": 20,
+   "d13": 20.0,
+   "ok": true
+  },
+  {
+   "name": "CB_D",
+   "fs": 18.4,
+   "d13": 18.4,
+   "ok": true
+  },
+  {
+   "name": "CB_DEPTH",
+   "fs": 6.6,
+   "d13": 6.6,
+   "ok": true
+  },
+  {
+   "name": "WASHER_T",
+   "fs": 1.6,
+   "d13": 1.6,
+   "ok": true
+  },
+  {
+   "name": "WASHERS",
+   "fs": 2,
+   "d13": 2,
+   "ok": true
+  },
+  {
+   "name": "FLARE",
+   "fs": [
+    13,
+    3
+   ],
+   "d13": [
+    13.0,
+    3.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "NUT_TOP_Z",
+   "fs": -6,
+   "d13": -6.0,
+   "ok": true
+  },
+  {
+   "name": "NUT_SLOT_Y",
+   "fs": 10.2,
+   "d13": 10.2,
+   "ok": true
+  },
+  {
+   "name": "WASHER_SLOT_Y",
+   "fs": 18.6,
+   "d13": 18.6,
+   "ok": true
+  },
+  {
+   "name": "NUT_H",
+   "fs": 5.2,
+   "d13": 5.2,
+   "ok": true
+  },
+  {
+   "name": "NUT_AF",
+   "fs": 10,
+   "d13": 10.0,
+   "ok": true
+  },
+  {
+   "name": "M6_BORE",
+   "fs": 6.6,
+   "d13": 6.6,
+   "ok": true
+  },
+  {
+   "name": "SPOT_D",
+   "fs": 21,
+   "d13": 21.0,
+   "ok": true
+  },
+  {
+   "name": "SPOT_DEPTH",
+   "fs": 5.2,
+   "d13": 5.2,
+   "ok": true
+  },
+  {
+   "name": "ACCESS_D",
+   "fs": 13,
+   "d13": 13.0,
+   "ok": true
+  },
+  {
+   "name": "LAYERS",
+   "fs": [
+    11,
+    25,
+    44
+   ],
+   "d13": [
+    11.0,
+    25.0,
+    44.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "BED_CHAMFER",
+   "fs": 1,
+   "d13": 1.0,
+   "ok": true
+  },
+  {
+   "name": "TD_BETA",
+   "fs": 40,
+   "d13": 40.0,
+   "ok": true
+  },
+  {
+   "name": "BED_CHAMFER_DEG",
+   "fs": 35,
+   "d13": 35.0,
+   "ok": true
+  },
+  {
+   "name": "KIT_CHAMFER_DEG",
+   "fs": 40,
+   "d13": 40.0,
+   "ok": true
+  },
+  {
+   "name": "BORE_CAP",
+   "fs": 3.85,
+   "d13": 3.85,
+   "ok": true
+  },
+  {
+   "name": "BORE_CAP_Z",
+   "fs": -1.5,
+   "d13": -1.5,
+   "ok": true
+  },
+  {
+   "name": "FLARE_CAP",
+   "fs": 6.6,
+   "d13": 6.6,
+   "ok": true
+  },
+  {
+   "name": "FLARE_CAP_OPEN",
+   "fs": 7.5,
+   "d13": 7.5,
+   "ok": true
+  },
+  {
+   "name": "SOCKET",
+   "fs": [
+    26,
+    10,
+    3.5,
+    0.2,
+    20,
+    3
+   ],
+   "d13": [
+    26.0,
+    10.0,
+    3.5,
+    0.2,
+    20.0,
+    3.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "SPOOL_KEY",
+   "fs": [
+    1.5,
+    1.6,
+    1.2
+   ],
+   "d13": [
+    1.5,
+    1.6,
+    1.2
+   ],
+   "ok": true
+  },
+  {
+   "name": "SPOOL_NUT_AF",
+   "fs": 10.3,
+   "d13": 10.3,
+   "ok": true
+  },
+  {
+   "name": "CHIN_RELIEF",
+   "fs": [
+    0.5,
+    4.5,
+    2.5
+   ],
+   "d13": [
+    0.5,
+    4.5,
+    2.5
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_MEMBRANE",
+   "fs": [
+    2.1,
+    2.5,
+    7
+   ],
+   "d13": [
+    2.1,
+    2.5,
+    7.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_NUT_AF",
+   "fs": 10.3,
+   "d13": 10.3,
+   "ok": true
+  },
+  {
+   "name": "FOOT_NUT_U",
+   "fs": [
+    2.5,
+    7.7
+   ],
+   "d13": [
+    2.5,
+    7.7
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_BLIND_WALL",
+   "fs": 1,
+   "d13": 1.0,
+   "ok": true
+  },
+  {
+   "name": "FOOT_ZIP_DEEPER",
+   "fs": 1.5,
+   "d13": 1.5,
+   "ok": true
+  },
+  {
+   "name": "BORE_FILL",
+   "fs": [
+    -17.77,
+    8,
+    6.9,
+    15.9,
+    18
+   ],
+   "d13": [
+    -17.77,
+    8.0,
+    6.9,
+    15.9,
+    18.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "CHAIR_HOLE_TODAY_X",
+   "fs": 45,
+   "d13": 45.0,
+   "ok": true
+  },
+  {
+   "name": "CHAIR_FILL",
+   "fs": [
+    23,
+    0.3,
+    21
+   ],
+   "d13": [
+    23.0,
+    0.3,
+    21.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "WIN_POST",
+   "fs": [
+    -39.4,
+    -27.4
+   ],
+   "d13": [
+    -39.4,
+    -27.4
+   ],
+   "ok": true
+  },
+  {
+   "name": "CHIN_KEEP",
+   "fs": [
+    25,
+    15
+   ],
+   "d13": [
+    25.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "VENT25",
+   "fs": [
+    [
+     13.5,
+     2,
+     2.5
+    ],
+    [
+     -20,
+     -8,
+     4
+    ]
+   ],
+   "d13": [
+    [
+     13.5,
+     2.0,
+     2.5
+    ],
+    [
+     -20.0,
+     -8.0,
+     4.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "DIAMOND44",
+   "fs": [
+    23,
+    -8,
+    13.1,
+    11,
+    3
+   ],
+   "d13": [
+    23.0,
+    -8.0,
+    13.1,
+    11.0,
+    3.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "TACK",
+   "fs": [
+    4.5,
+    45,
+    9,
+    3
+   ],
+   "d13": [
+    4.5,
+    45.0,
+    9.0,
+    3.0
+   ],
+   "ok": true
+  }
+ ],
+ "shapes": [
+  {
+   "check": "lock bore teardrop apex (tdPrism)",
+   "fs": 5.1339,
+   "d13": 5.1339,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "bore cap 3.85: flat half-width (tdPrism)",
+   "fs": 1.0773,
+   "d13": 1.0773,
+   "tol": 1e-06,
+   "ok": true,
+   "note": "bridge 2.15 wide"
+  },
+  {
+   "check": "flare cap 6.60: flat half-width (tdPrism)",
+   "fs": 2.9471,
+   "d13": 2.9471,
+   "tol": 1e-06,
+   "ok": true,
+   "note": "bridge 5.89 wide"
+  },
+  {
+   "check": "flare open cap 7.50: flat half-width (tdPrism)",
+   "fs": 2.1919,
+   "d13": 2.1919,
+   "tol": 1e-06,
+   "ok": true,
+   "note": "bridge 4.38 wide"
+  },
+  {
+   "check": "vent teardrop apex from the end centre (pillTdPts)",
+   "fs": 3.8893,
+   "d13": 3.8893,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "vent width (pillTdPts, tangent roof)",
+   "fs": 5.0,
+   "d13": 5.0,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "foot zip roof ridge u (slotTentPts)",
+   "fs": 2.9141,
+   "d13": 2.9141,
+   "tol": 1e-06,
+   "ok": true,
+   "note": "d13 NOTE: ridge at u 2.9"
+  },
+  {
+   "check": "layer 11 at 0 deg thickness (layerT)",
+   "fs": 11,
+   "d13": 11.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 25 at 0 deg thickness (layerT)",
+   "fs": 25.0,
+   "d13": 25.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 44 at 0 deg thickness (layerT)",
+   "fs": 44,
+   "d13": 44.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 11 at 15 deg thickness (layerT)",
+   "fs": 11,
+   "d13": 11.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 25 at 15 deg thickness (layerT)",
+   "fs": 24.1481,
+   "d13": 24.1481,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 44 at 15 deg thickness (layerT)",
+   "fs": 44,
+   "d13": 44.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 11 at 30 deg thickness (layerT)",
+   "fs": 11,
+   "d13": 11.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 25 at 30 deg thickness (layerT)",
+   "fs": 21.6506,
+   "d13": 21.6506,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 44 at 30 deg thickness (layerT)",
+   "fs": 44,
+   "d13": 44.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "diamond u half-height (diamondPts)",
+   "fs": 13.1,
+   "d13": 13.1,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "diamond w half-width (diamondPts)",
+   "fs": 11,
+   "d13": 11.0,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "spool socket half-width at the runner face",
+   "fs": 4.1081,
+   "d13": 4.1081,
+   "tol": 1e-09,
+   "ok": true,
+   "note": "apex 14.39 from the station (RUN_W/2 15.0)"
+  }
+ ],
+ "fs_derived_not_compared": [
+  "SPOOL_BOSS_H",
+  "SLOT_HW",
+  "CB_FLOOR",
+  "UNDER_HEAD",
+  "NUT_BOT_Z",
+  "RUN_XB",
+  "RUN_XO",
+  "KEY_TOP_S"
+ ],
+ "note": "FS cm_constants.fs vs d13 by an independent mapping (fsequiv.py); shapes: FS outline formulas vs d13 SDF sampled"
+}

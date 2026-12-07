@@ -21,17 +21,25 @@ Imports are written as `//@cm-import <module>` lines. `cmfs.py studio ids.json <
 
 | module | bytes (≤ 40 KB for put_featurescript) | holds |
 |---|---|---|
-| `cm_constants.fs` | 26.1 KB (generated; most of it is "why" comments) | 142 constants + `RAIL_PROF` + 7 derived. **Do not edit**: re-run `gen_constants.py` |
-| `cm_geom.fs` | 24.5 KB | Structural numbers (EPS, OVR, BIG …). Frames: `zBot`, `carFwd/Up/Back`, `noseD`, `rearY/rearPt/slotAxis`, `tiltIx/carIx`. Smooth outlines: `cornerData` / `skRoundPoly` (lines + tangent arcs + bulge arcs; radii that don't fit throw), `clipHalf`, `polyPrism`, `polyLoft`, `xzPrism/xzLoft`. Tools: `tdPrism` (teardrop with cap), `halfSpace`, `boxW/cylW/coneW/sphereW` (opSphere). Guarded booleans: `cutAway` (the target must stay ONE solid), `unite`, `overlapVol` (no evCollision). `roundTry` (lowered radius = visible warning, total failure = error). `engraveText`. Reports: `partLine`, `warn/warnings`, `stage` |
-| `cm_runner.fs` | 15.1 KB | `runnerProfile`, `railHead`, `runnerBody`, `lockTools`, `spoolTools`, `tackTools`, `windowPolys`, `zipTools`, **`buildRunner(ctx, id, tilt, car, side)`** |
-| `cm_spool.fs` | 3.8 KB | **`buildSpool(ctx, id, bossH)`**, `spoolPlace(tilt, side, y, bossH)` |
-| `cm_back.fs` | 13.7 KB | `stackFrame(tilt)`, `stackSeq(depth)`, lanes, taper tongue/groove, **`buildKey` / `buildLayer` / `buildFoot`** |
-| `cm_chairmods.fs` | 9.4 KB | `findBase`, `probeHoles`, `lipPts` (tooth = slot minus the rail grown by the clearance), `teethTools`, `tSlotTool`, **`chairMods(ctx, id, base)`** |
+| `cm_constants.fs` | 26.0 KB (generated; most of it is "why" comments) | 161 constants (104 from constants.json, 57 provisional) + `RAIL_PROF` + 7 derived. **Do not edit**: re-run `gen_constants.py` |
+| `cm_geom.fs` | 27.1 KB | Structural numbers (EPS, OVR, BIG, HEX_R_PER_AF …). Frames: `zBot`, `carFwd/Up/Back`, `noseD`, `rearY/rearPt/slotAxis`, `tiltIx/carIx`. Smooth outlines: `cornerData` / `skRoundPoly`, `clipHalf`, `polyPrism`, `polyLoft`, `xzPrism/xzLoft`, `pillTdPts` (pill with a teardrop end), `slotTentPts` (slot with a tent roof). Tools: `tdPrism` (TRUE teardrop, flanks `TD_BETA`, with cap), `halfSpace`, `boxW/cylW/coneW/sphereW`. Guarded booleans: `cutAway`, `unite`, `overlapVol`. `roundTry`, `bedChamfer(…, deg, …)` (OFFSET_ANGLE, no fallback). Errors: `guardFail` / `kitErr` (→ `gbgKitErr`), `warn` (→ `cmWarn` + `gbgSkipped`). `engraveText`, `partLine`, `stage` |
+| `cm_runner.fs` | 16.6 KB | `runnerProfile`, `railHead`, `runnerBody`, `tentPts`, `lockTools` (cap15), `spoolTools` (+ pill socket), `splitBays`, `windowPolys` (post + chin keep), `chinRelief`, `zipTools`, **`buildRunner(ctx, id, tilt, car, side)`** |
+| `cm_spool.fs` | 5.9 KB | `spoolAxis`, `hexPts`, `spoolKey`, **`buildSpool(ctx, id, bossH, tilt)`**, `spoolPlace(tilt, side, y, bossH)` |
+| `cm_back.fs` | 16.1 KB | `stackFrame(tilt)`, `stackSeq(depth)`, lanes (socket tents), `layerT`, taper tongue/groove, `ventTools`, `diamondPts`, **`buildKey` / `buildLayer` / `buildFoot`** |
+| `cm_chairmods.fs` | 10.2 KB | `findBase`, `probeHoles` (x ±45), `fillTools` (today's 4 holes + bore bands), `lipPts`, `teethTools`, `tSlotTool`, **`chairMods(ctx, id, base)`** |
 | `cm_labels.fs` | 4.9 KB | `runnerLabels` (0/25/DROP lines + text, angle + L/R, FRONT arrow), `spoolLabel`, `layerLabel`, `footLabel`, `keyLabel` |
-| `cm_checks.fs` | 10.8 KB | `staticChecks()` (about 40 rows, constants only), `checkText`, `clashText` (overlap volumes) |
-| `cm_features.fs` | 15.4 KB | Enums, `buildKit`, `buildBack`, `printLayout`, `railCoupon`, `reportAll`, and the two features |
+| `cm_checks.fs` | 12.2 KB | `staticChecks()` (constants only), `checkText`, `clashText` (overlap volumes) |
+| `cm_features.fs` | 15.8 KB | Enums, `buildKit`, `buildBack`, `printLayout`, `railCoupon`, `reportAll`, and the two features |
 
-The whole set is about 124 KB, and every module is well under 40 KB. A push changes only the module that was edited, plus its dependents if Onshape needs the version cascade (see CHECKLIST step 4).
+The whole set is about 135 KB (joined: `cmfs.py flat stubs/out/_flat_all.fs`, 134 KB), and every module is under 40 KB.
+
+### Round 13 (lane B, #25)
+Ported from `round13/work/d13.py` (the geometry the round-13 proofs ran on), numbers only through `constants.json` `CAD` (written by `constants13.py` from d13; `gen_constants.py` reads `CAD.<NAME>` first):
+- **Runner:** cap15 lock holes (`BORE_CAP` above `BORE_CAP_Z`, `FLARE_CAP` under a rail head, `FLARE_CAP_OPEN` at −58.4); washer / nut pocket ends as 50° tents; true teardrops (`TD_BETA` 40, 50° from the bed); bed chamfer at `BED_CHAMFER_DEG`; spool-key pill socket (`SOCKET`, drafted, teardrop +x end); window post `WIN_POST` and chin keep `CHIN_KEEP`; chin relief `CHIN_RELIEF`; no tack recess.
+- **Chair base:** today's 4 holes at x ±45 filled (`CHAIR_FILL`), the x-axis bore filled in the runner bands only (`BORE_FILL`, D-cm-054), before the cuts.
+- **Back:** domino socket roofs as tents; the 25 layer `25·cos(tilt)` thick (`layerT`); VENT25 vents with teardrop roofs and the DIAMOND44 window (mouths R3); layer bed chamfer `KIT_CHAMFER_DEG`; foot: the explicit membrane (`FOOT_MEMBRANE`: the bore is split, not cut through), the nut pocket `FOOT_NUT_AF` dropping in from the top, a blind hole `FOOT_BLIND_WALL`, zip slots `FOOT_ZIP_DEEPER` with tent roofs.
+- **Spool:** pill key on the boss (`SOCKET`, `SPOOL_KEY` bumps); bore + nut (`SPOOL_NUT_AF`) along the runner bore axis; boss heights per car × tilt × station (`SPOOL_BOSS_H`, ESTIMATE shells; undefined = no spool there).
+- **Equivalence:** `fsequiv.py` compares cm_constants.fs with d13 by an independent mapping, plus FS outline formulas against d13's SDFs (`EQUIV.json`; `RED=1` control). A push changes only the module that was edited, plus its dependents if Onshape needs the version cascade (see CHECKLIST step 4).
 
 ## 2. Features (what the Part Studio references)
 
@@ -60,8 +68,8 @@ The whole set is about 124 KB, and every module is well under 40 KB. A push chan
 | Report | static checks / clash vs the chair base |
 
 How it reports:
-- Errors are caught at the top, then reported as a warning `Kit failed at <stage>: …` and stored in the variable `cmErr`.
-- Lowered radii and skipped windows go into `cmWarn`, which becomes the feature warning.
+- Errors are caught at the top, reported as a warning `Kit failed at <stage>: …` and written to **`gbgKitErr`** (what `helpers.js postPush()` reads; any text there fails the push). Missing geometry (window corners, mouth edges, a chamfer, the hole probe, a membrane that cannot work) calls `guardFail`: recorded in `gbgKitErr` and thrown. No fallback geometry.
+- Lowered radii (`roundTry` below its first radius) and designed omissions (no spool at a station) go into `cmWarn` (the feature warning) and `gbgSkipped` (printed by `postPush`).
 - The report text (part lines and failed static checks) goes into `cmReport`.
 
 ## 3. Parts, numbers, print orientation

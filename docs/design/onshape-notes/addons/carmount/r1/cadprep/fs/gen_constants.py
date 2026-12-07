@@ -91,7 +91,7 @@ c('CHAIR_REAR_Y0', ['CHAIR.rear_y0'], 110.0, 'chair_mesh base max y at z<5 (110.
 c('CHAIR_REAR_LEAN', ['CHAIR.rear_lean'], 0.0875, 'round5 chairmod SHEAR (y = 110 + 0.0875 z)', '-', 'rear plane lean dy/dz (about 5 deg)')
 c('PAN_TOP_Z', ['CHAIR.pan_top'], 20.0, 'NOTES.md (seat pan 20 thick, z 0..20)', 'mm', 'seat pan top')
 c('CHAIR_FIND_PT', ['CHAIR.find_pt'], [0.0, 0.0, 10.0], 'NOTES.md (pan solid at x 0, z 10)', 'mm', 'a point inside the derived base body only (findBase)')
-c('CHAIR_HOLE_TODAY_Y', ['CHAIR.holes_y'], [-33.4, 54.5], 'kit8 chair_m6_y; NOTES.md says (+-45, -33) and (+-45, 54)', 'mm', 'today\'s chair M6 holes (probe the real B-rep; the new lock hole reuses -33.4)', 'NOTES.md (B-rep) says y -33 / 54, kit8 says -33.4 / 54.5. The probe in chair mods reports the real centre; confirm before the snug Ø20.4 pocket is cut (a 0.4 offset leaves a crescent unless the fill runs first).')
+c('CHAIR_HOLE_TODAY_Y', ['CHAIR_HOLES_TODAY_Y', 'CHAIR.holes_y'], [-33.4, 54.5], 'kit8 chair_m6_y; NOTES.md says (+-45, -33) and (+-45, 54)', 'mm', 'today\'s chair M6 holes at x +-CHAIR_HOLE_TODAY_X (round 13: all 4 filled; the chair mods probe reports the real centres)')
 c('CHAIR_HOLE_TODAY_D', ['CHAIR.hole_d'], 6.3, 'NOTES.md', 'mm', 'today\'s chair hole Ø')
 c('CHAIR_FILL', ['CHAIR.fill'], [21.6, 0.5, 19.9], D12 + ' chair12 (fill r 10.8, z 0.5..19.9)', 'mm', '[Ø, z0, z1] today\'s -33.4 hole + counterbore filled before the snug pocket is cut')
 c('M6_BORE', ['M6.bore'], 6.6, K8 + ' m6_bore', 'mm', 'M6 clearance')
@@ -114,12 +114,11 @@ c('BORE_BELOW_NUT', ['LOCK.bore_below'], 3.0, D12 + ' (zb_n - 3)', 'mm', 'cleara
 c('LOCK_BOLT_L', ['LOCK.bolt_l'], 25.0, 'BOM round11 says M6x30 "length to confirm in CAD"', 'mm', 'lock bolt length (ISO 7380 M6)', 'BOM lists M6 x 30: with the d12 pocket the tip ends 0.6 below the nut (rule: tip inside the nut). x25 ends inside. Pick.')
 c('ACCESS_D', ['ACCESS.d'], 13.0, 'D-cm-046 #4', 'mm', 'pan access hole Ø')
 c('TACK', ['TACK'], [4.5, 30.0, 9.0, 3.0], D12 + ' tack (d, L, head Ø, head h)', 'mm', 'one wood-screw type (pan head) for tacks and the foot')
-c('TACK_RECESS', ['TACK.recess'], [10.0, 6.0, 4.0, 5.0], D12 + ' tack_recess, tack_floor, Ø5 through', 'mm', '[Ø, depth, floor, through Ø] tilt runners: recess on top of the bottom strip under y -58.4, screw stood in through window W1', 'The recess is reached through W1: W1 must exist over -58.4 at 15 deg AND 30 deg (stub prints it).')
 c('SPOT_D', ['SPOOL_STATION.spot_d'], 21.0, K8 + ' spot_d', 'mm', 'spool-bolt spot face Ø (ISO 7380 + Ø20 washer flush)')
 c('SPOT_DEPTH', ['SPOOL_STATION.spot_depth'], 5.2, K8 + ' spot_depth', 'mm', 'spot-face depth (0 deg)')
 c('SPOOL_GRIP', ['SPOOL_STATION.grip'], 9.8, K8 + ' runner (well = max(spot, -zbot - 9.8))', 'mm', 'tilt runners: teardrop well so the spool bolt stays short')
 c('WELL_CAP', ['SPOOL_STATION.well_cap'], 12.0, K8 + ' teardrop cap', 'mm', 'teardrop peak flattened at this distance (short bridge)')
-c('SPOOL_AXIS_CAR', ['SPOOL_STATION.axis_car'], False, K8 + ' (bores along chair z; spools built car-vertical)', '-', 'false = spool bores along chair z (as d11/d12)', 'At 15/30 deg the runner spool bore is chair-vertical but the spool (kit8 spool()) is car-vertical: 15/30 deg mismatch. Which axis?')
+c('SPOOL_AXIS_CAR', ['SPOOL_STATION.axis_car'], False, K8 + ' (bores along chair z); round 13 d13 spool13_sdf: the spool bore + nut follow the runner bore', '-', 'false = spool bores along chair z; round 13 resolved the mismatch: the spool bore + nut run along it, the boss / plate / key stay car-vertical')
 c('WIN_BAND_Z', ['WINDOWS.band_z'], -20.0, 'D-cm-048/050 #7; ' + D12, 'mm', 'rail + nut band stays solid down to this z')
 c('WIN_FLANGE', ['WINDOWS.flange'], 10.0, D12, 'mm', 'solid bottom strip')
 c('WIN_SPOOL_KEEP', ['WINDOWS.spool_keep'], 15.0, D12, 'mm', 'solid +- around each spool well')
@@ -140,7 +139,10 @@ c('ENGRAVE_D', ['LABELS.depth'], 0.6, D12 + ' (emboss = 0.6 deep grooves)', 'mm'
 c('FONT', ['LABELS.font'], 'OpenSans-Regular.ttf', 'r5c engrave()', '-', 'Onshape font file')
 c('SPOOL_BOSS', ['SPOOL.boss'], [40.0, 0.25, 3.0, 2.0], K8 + ' boss_d, -0.25, cone_h, R2 top', 'mm', '[Ø, clearance per side, root cone h, top round]')
 c('SPOOL_PLATE', ['SPOOL.plate'], [60.0, 8.0, 12.0, 2.5], K8 + ' plate, plate_t, corner 12, top R2.5', 'mm', '[size, thickness, corner R, top edge R]')
-c('SPOOL_BOSS_H', ['SPOOL.boss_h'], [12.0, 12.0, 12.0], 'NEW (cadprep) per car S/M/L; kit8 spool() derived it from the ESTIMATE seat shell', 'mm', 'boss height above the plate (skin + proud)', 'Spool boss height per car / tilt / station (from the measured seat skin, not the ESTIMATE shell).')
+c('SPOOL_BOSS_H', ['SPOOL_BOSS_H', 'SPOOL.boss_h'], {'%s%d' % (k, t): [12.0, 12.0, 12.0, 12.0] for k in 'SML' for t in (0, 15, 30)},
+  'NEW (cadprep) placeholder; round 13 constants13 boss_heights() derives it from the ESTIMATE seat shells', 'mm',
+  'boss height above the plate per car + tilt ("M15"), stations [L front, L rear, R front, R rear]; undefined = no spool there (over air / the curl)',
+  'Boss heights come from the ESTIMATE car shells: re-derive from measured seats before printing.')
 c('HOLE_SAW', ['SPOOL.hole_saw'], 41.0, K8, 'mm', 'hole saw Ø (boss Ø40 - 2*0.25 fits)')
 c('TSLOT', ['BACK.tslot', 'TSLOT'], [20.0, 30.0, 3.0, 7.0], 'page10; ' + D11 + ' rail_toolT', 'mm', '[mouth, head, lip, depth] chair T-slot (open at the bottom, top lip cut)')
 c('TSLOT_Z', ['BACK.tslot_z'], [-2.0, 146.0], D11 + ' rail_toolT', 'mm', 'T-slot z range; 45 deg roof at the top')
@@ -159,12 +161,11 @@ c('LAYERS', ['LAYERS', 'BACK.layers'], [11.0, 25.0, 44.0], 'D-cm-050 #10 (supers
 c('LAYER_CODE', ['BACK.layer_code'], [[0, 1, 2], [[1, 2, 3], [2, 3], [3]]], K8 + ' STACK_CODE; ' + D12, '-', '[front tongue lane per layer 11/25/44, rear socket lanes per layer] (foot: tongue F = 3)')
 c('LAYER_R', ['BACK.layer_r'], 1.5, K8 + ' slab r', 'mm', 'layer edge round')
 c('STACK_SCREW', ['BACK.stack_screw'], [24.0, 11.2, 3.8], D12 + ' stack_screw_w, head pocket Ø11.2 x 3.8', 'mm', '[w, head pocket Ø, depth] M6 ISO 7380 stack screw (D-cm-050 #8)')
-c('LAYER_WIN', ['BACK.layer_win'], [[12.5, 2.5, -8.0, 15.5], [23.0, 14.0, -8.0, 6.0]], D12 + ' layer12_sdf', 'mm', '[u centre, r, w centre, half length] side windows of the 25 / 44 layers (25: 5 wide < 5.5; 44: 28 wide)')
 c('FOOT', ['BACK.foot'], [14.0, 90.0, 60.0, 30.0, 18.0], K8 + ' foot_t, foot_h, foot_lobe_x, lobe 30, waist inset 18', 'mm', '[t, h, lobe x, lobe w, waist inset]')
 c('FOOT_R', ['BACK.foot_r'], [10.0, 6.0], K8 + ' foot soften 10, front R_child*0.75', 'mm', '[outline soften R, front edge R]')
 c('FOOT_SCREW', ['BACK.foot_screw'], [[-30.0, 0.0, 30.0], [5.0, 10.0, 3.5]], D12 + ' foot12_sdf', 'mm', '[[w rows], [clearance Ø, pocket Ø, pocket depth]] 4 used + 2 spare pan-head points')
-c('FOOT_NUT_U', ['BACK.foot_nut_u'], [4.0, 9.4], D12, 'mm', 'M6 nut pocket u range (slides in from below)')
-c('FOOT_ZIP', ['BACK.foot_zip'], [47.0, 1.75, 2.25], K8, 'mm', '[v, half straight, r] vertical zip slots through the lobes, 45 deg roof')
+c('FOOT_NUT_U', ['BACK.foot_nut_u'], [4.0, 9.4], D12, 'mm', 'foot M6 nut pocket u range (round 13: the nut drops in from the top)')
+c('FOOT_ZIP', ['BACK.foot_zip'], [47.0, 1.75, 2.25], K8, 'mm', '[v, half straight, r] vertical zip slots through the lobes (round 13: tent roof, flanks TD_BETA; centre FOOT_ZIP_DEEPER behind mid-thickness)')
 c('CAR_KEYS', ['CARS.keys'], ['S', 'M', 'L'], PL, '-', 'car profiles: small Mercedes CLA45, Jeep Wrangler, Dune Racer')
 c('CAR_O', ['CARS.o'], [[32.7, 55.5, 65.2], [-119.7, -96.9, -87.2], [-119.7, -96.9, -87.2]], PL, 'mm', 'chair front past the seat edge per car x tilt (o > 0 -> chin)', 'Car numbers are ESTIMATE shells; replace with measured seats when available.')
 c('CHIN_DEPTH', ['CHIN_DEPTH'], [[52.0, 59.0, 62.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'round11 build logs (chin_depth(o + 25))', 'mm', 'chin section depth per car x tilt (sized for +25)')
@@ -190,6 +191,30 @@ c('PN', ['PART_NUMBERS'], {'runner': 'GBG-CM-RUN', 'spool': 'GBG-CM-SPL', 'key':
                           'base': 'GBG-CH-BASE-CR', 'coupon': 'GBG-CM-CPN'}, 'NEW (cadprep), side-pad style GBG-SP-*', '-',
   'part-number stems (+ tilt / size / side / car suffix)', 'Part numbers are proposals (owner OK needed, as for GBG-SP-*).')
 
+# --- round 13 (lane B, #25): read from constants.json CAD.<NAME> (constants13.py fills it from the d13 model the proofs ran on)
+D13 = 'round13/work/d13.py (lane A, proofs13_l)'
+c('BED_CHAMFER_DEG', ['PRINT.bed_chamfer_deg'], 35.0, D13 + ' BED_CH_FIX', 'deg', 'bed chamfer angle on runner + foot: its face 55 deg from the bed (print fix)')
+c('KIT_CHAMFER_DEG', ['PRINT.kit_chamfer_deg'], 40.0, D13 + ' layer12_sdf / spool13_sdf (kit8 bed_chamfer_deg)', 'deg', 'bed chamfer angle on the layers and the spool plate (the kit value; runner + foot use BED_CHAMFER_DEG)')
+c('SPOOL_KEY', ['SPOOL.key_kit'], [1.5, 1.6, 1.2], D13 + ' SPOOL_KEY_KIT (kit8.pill_key)', 'mm', '[edge round, click bump radius, bump centre inset from the flank] spool pill key on the boss top (SOCKET dims, no clearance)')
+c('SPOOL_NUT_AF', ['SPOOL.nut_af'], 10.3, D13 + ' spool13_sdf (nut_af + 2 x SPOOL_NUT_C)', 'mm', 'spool hidden-nut pocket across flats (square to the bore, bottom flush with the plate underside)')
+c('TD_BETA', ['LOCK_HOLES_RUNNER.teardrop_flank_from_peak_deg'], 40.0, D13 + ' TD_BETA', 'deg', 'teardrop / tent flank angle from the print-up axis (50 deg from the bed)')
+c('BORE_CAP', ['LOCK_HOLES_RUNNER.bore_cap_x'], 3.85, D13 + ' lock_cutters cap15', 'mm', 'lock-bore teardrop cap above BORE_CAP_Z at the stations under a rail head (wall to the 45 deg flank >= 1.5)')
+c('BORE_CAP_Z', ['LOCK_HOLES_RUNNER.bore_cap_from_z'], -1.5, D13 + ' lock_cutters cap15', 'mm', 'z from which the lock-bore teardrop is capped (below it: full teardrop, 1.73 to the rail root corner)')
+c('FLARE_CAP', ['LOCK_HOLES_RUNNER.flare_cap_x'], 6.6, D13 + ' lock_cutters cap15', 'mm', 'Ø13 flare teardrop cap at the stations under a rail head (wall to the flank 1.70, to the click dimple 1.60)')
+c('FLARE_CAP_OPEN', ['LOCK_HOLES_RUNNER.flare_cap_open'], 7.5, D13 + ' FLARE_CAP_OPEN', 'mm', 'flare teardrop cap at the station with no rail head (-58.4)')
+c('SOCKET', ['SPOOL_STATION.socket_dims'], [26.0, 10.0, 3.5, 0.2, 20.0, 3.0], D13 + ' pill socket (kit8 key_L, key_W, key_H, sock_c, key_draft; SOCK_DATUM)', 'mm/deg', '[length, width, depth, clearance, draft, datum] spool-key pill socket in the runner bottom, aligned to the bottom face; the draft runs from `datum` below that face (kit8.pill_key)')
+c('CHIN_RELIEF', ['RUNNER.chin_relief'], [0.5, 4.5, 2.5], D13 + ' CHIN_RELIEF', 'mm', '[y offset from the seat edge ye, half length, height] relief under small-car chin runners across the seat front corner')
+c('FOOT_MEMBRANE', ['FOOT_MEMBRANE.u_d'], [2.1, 2.5, 7.0], D13 + ' FOOT_MEMBRANE_U / _R', 'mm', '[u0, u1, Ø] sacrificial bridge between the front M6 hole and the nut pocket (pierced at assembly)')
+c('FOOT_NUT_AF', ['BACK.foot_nut_af'], 10.3, D13 + ' foot12_sdf hexr (5.15 flats)', 'mm', 'foot nut pocket across flats (nut drops in from the top)')
+c('FOOT_BLIND_WALL', ['BACK.foot_blind_wall'], 1.0, D13 + ' foot12_sdf (blind M6 hole to Tt - 1)', 'mm', 'wall left behind the blind stack-screw hole at the seat-back face')
+c('FOOT_ZIP_DEEPER', ['BACK.foot_zip_deeper'], 1.5, D13 + ' foot12_sdf (slot centre 1.5 deeper)', 'mm', 'zip-slot centre this far behind mid-thickness so its 50 deg roof keeps a 2.9 wall')
+c('BORE_FILL', ['CHAIR_FILL.x_axis_bore_box'], [-17.77, 8.0, 6.9, 15.9, 18.0], D13 + ' BORE_FILL_BOX + BORE_BAND_HW', 'mm', '[y, y size, z0, z1, band half-width about each runner axis] D-cm-054 x-axis bore fill (bands only)')
+c('CHAIR_HOLE_TODAY_X', ['CHAIR.holes_x'], 45.0, D13 + ' TODAY_HOLE_X', 'mm', 'today\'s chair M6 holes |x| (filled; the new lock holes are at RUN_X)')
+c('WIN_POST', ['WINDOWS.post_y'], [-39.4, -27.4], D13 + ' WIN_POST', 'mm', '[y0, y1] solid post under the -33.4 lock station')
+c('CHIN_KEEP', ['WINDOWS.chin_keep'], [25.0, 15.0], D13 + ' CHIN_KEEP', 'mm', '[ahead, behind] the seat edge ye: solid on small-car chin runners')
+c('VENT25', ['BACK.vents25'], [[13.5, 2.0, 2.5], [-20.0, -8.0, 4.0]], D13 + ' layer12_sdf', 'mm', '[[u centre, half straight, r], [w centres]] three 5 mm side vents through the 25 layer (teardrop roof)')
+c('DIAMOND44', ['BACK.diamond44'], [23.0, -8.0, 13.1, 11.0, 3.0], D13 + ' layer12_sdf', 'mm', '[u centre, w centre, half height u, half width w, corner round] 50 deg diamond window through the 44 layer')
+
 # derived (FS expressions over the constants above; no new numbers)
 DERIVED = [
     ('SLOT_HW', 'RAIL_TOP / 2 + RAIL_C', 'mm', 'chair channel half width where there is no tooth'),
@@ -204,7 +229,7 @@ DERIVED = [
 STALE = {   # round-11 value in constants.json superseded by a CLOSED decision -> decision value
     'ACCESS_Y': ([16.0, 44.0], [-58.4, 16.0], 'D-cm-050 #5: rear tack through the spare lock bore -58.4; the Ø4.5 hole at 44 is gone'),
 }
-REQUIRED_SHAPE = {'TILTS': 3, 'POSITIONS': 2, 'RAIL_HEADS_Y': 2, 'TEETH_Y': 2, 'SPOOL_Y': 2, 'LOCK_CHAIR_Y': 2, 'LOCK_RUNNER_Y': 3, 'ACCESS_Y': 2, 'CLICK_Y': 4}
+REQUIRED_SHAPE = {'TILTS': 3, 'POSITIONS': 2, 'RAIL_HEADS_Y': 2, 'TEETH_Y': 2, 'SPOOL_Y': 2, 'LOCK_CHAIR_Y': 2, 'LOCK_RUNNER_Y': 3, 'ACCESS_Y': 1, 'CLICK_Y': 4}   # round 13: one access hole (y 16)
 
 
 # ----------------------------------------------------------------------------------------------- resolution
@@ -241,6 +266,8 @@ def usable(v, prov):
 
 
 def fs_lit(v):
+    if v is None:                     # json null inside a value (e.g. a spool station over air) -> FS undefined
+        return 'undefined'
     if isinstance(v, bool):
         return 'true' if v else 'false'
     if isinstance(v, (int, float)):
@@ -259,7 +286,7 @@ def resolve(data):
     out, missing, stale, errors = [], [], [], []
     for e in R:
         got, where = None, None
-        for p in e['src']:
+        for p in ['CAD.' + e['name']] + e['src']:          # round 13: the CAD block (from d13) first, then the legacy alias paths
             v = walk(data, p)
             if usable(v, e['prov']):
                 got, where = v, 'constants.json:' + p
@@ -273,7 +300,8 @@ def resolve(data):
                 errors.append('%s: REQUIRED, none of %s in constants.json' % (e['name'], e['src'])); continue
             got, where = e['prov'], 'PROVISIONAL: ' + e['cite']
             missing.append(e)
-        if e['name'] in REQUIRED_SHAPE and (not isinstance(got, list) or len(got) != REQUIRED_SHAPE[e['name']]):
+        if e['name'] in REQUIRED_SHAPE and (not isinstance(got, list) or len(got) < REQUIRED_SHAPE[e['name']]
+                                            or (e['name'] != 'ACCESS_Y' and len(got) != REQUIRED_SHAPE[e['name']])):
             errors.append('%s: expected %d entries, got %r' % (e['name'], REQUIRED_SHAPE[e['name']], got))
         out.append((e, got, where))
     return out, missing, stale, errors

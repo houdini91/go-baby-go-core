@@ -19,6 +19,7 @@ export const MIN_TURN_DEG = 1;      // outline corners turning less than this ar
 export const TEXT_ASPECT = 0.62;    // text box width per character / height (r5c engrave)
 export const RIGHT_ANGLE = 90;      // deg (print-layout turns)
 export const MIN_POLY = 3;          // vertices of the smallest outline
+export const HEX_R_PER_AF = 0.5773502691896258;   // hexagon corner radius per across-flats (1 / sqrt 3)
 
 // ---------------- small helpers ----------------
 export function v3(x is number, y is number, z is number) returns Vector { return vector(x, y, z) * millimeter; }
@@ -36,12 +37,26 @@ export function one(context is Context, q is Query, what is string) returns Quer
     if (size(b) != 1) throw regenError(what ~ ": expected 1 solid, found " ~ size(b));
     return b[0];
 }
-// visible warning list (the feature reports it with reportFeatureWarning; stubs println it)
+// visible warning list (the feature reports it with reportFeatureWarning; stubs println it). Mirrored into gbgSkipped, which
+// helpers.js postPush() reads and prints: a degraded build (e.g. a smaller round) is never silent.
 export function warn(context is Context, what is string)
 {
     var prev = "";
     try silent { prev = getVariable(context, "cmWarn"); if (prev != "") prev = prev ~ "; "; }
     setVariable(context, "cmWarn", prev ~ what);
+    setVariable(context, "gbgSkipped", prev ~ what);
+}
+// kit failure (ONSHAPE_PLAN 2a): recorded in gbgKitErr (postPush fails on any text there), then thrown. No silent fallback.
+export function kitErr(context is Context, what is string)
+{
+    var prev = "";
+    try silent { prev = getVariable(context, "gbgKitErr"); if (prev != "") prev = prev ~ "; "; }
+    setVariable(context, "gbgKitErr", prev ~ what);
+}
+export function guardFail(context is Context, what is string)
+{
+    kitErr(context, what);
+    throw regenError(what);
 }
 export function warnings(context is Context) returns string { var w = "";  try silent { w = getVariable(context, "cmWarn"); }  return w; }
 export function stage(context is Context, st is string) { setVariable(context, "cmStage", st); }
@@ -308,7 +323,8 @@ export function sphereW(context is Context, id is Id, c is Vector, r is number) 
     return solids(context, id);
 }
 // TEARDROP prism p0 -> p1 (a horizontal hole in print), peak toward `up` (= up in the print orientation); cap > 0 flattens
-// the peak at that distance from the axis (a short bridge)
+// the peak at that distance from the axis (a short bridge). Round 13: TRUE teardrop (the hull of the circle and the apex) with
+// flanks TD_BETA from the peak axis (50 deg from the bed): tangent points (r sin b, +-r cos b), apex at r / sin b.
 export function tdPrism(context is Context, id is Id, p0 is Vector, p1 is Vector, r is number, up is Vector, cap is number) returns Query
 {
     const ax = normalize(p1 - p0);
@@ -316,25 +332,39 @@ export function tdPrism(context is Context, id is Id, p0 is Vector, p1 is Vector
     if (norm(u) < EPS) throw regenError("teardrop " ~ toString(id) ~ ": 'up' is parallel to the hole axis");
     u = normalize(u);
     const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(p0 * millimeter, ax, u) });
-    const c45 = r * sqrt(0.5);  const pk = r * sqrt(2);
-    skArc(sk, "c", { "start" : vector(c45, c45) * millimeter, "mid" : vector(-r, 0) * millimeter, "end" : vector(c45, -c45) * millimeter });
+    const tu = r * sinD(TD_BETA);  const tv = r * cosD(TD_BETA);  const pk = r / sinD(TD_BETA);
+    skArc(sk, "c", { "start" : vector(tu, tv) * millimeter, "mid" : vector(-r, 0) * millimeter, "end" : vector(tu, -tv) * millimeter });
     if (cap > 0 && cap < pk)
     {
         if (cap < r) throw regenError("teardrop " ~ toString(id) ~ ": cap " ~ cap ~ " < radius " ~ r);
-        const s = (cap - c45) / (pk - c45);  const v = c45 * (1 - s);
-        skLineSegment(sk, "a", { "start" : vector(c45, c45) * millimeter, "end" : vector(cap, v) * millimeter });
+        const s = (cap - tu) / (pk - tu);  const v = tv * (1 - s);
+        skLineSegment(sk, "a", { "start" : vector(tu, tv) * millimeter, "end" : vector(cap, v) * millimeter });
         skLineSegment(sk, "f", { "start" : vector(cap, v) * millimeter, "end" : vector(cap, -v) * millimeter });
-        skLineSegment(sk, "b", { "start" : vector(cap, -v) * millimeter, "end" : vector(c45, -c45) * millimeter });
+        skLineSegment(sk, "b", { "start" : vector(cap, -v) * millimeter, "end" : vector(tu, -tv) * millimeter });
     }
     else
     {
-        skLineSegment(sk, "a", { "start" : vector(c45, c45) * millimeter, "end" : vector(pk, 0) * millimeter });
-        skLineSegment(sk, "b", { "start" : vector(pk, 0) * millimeter, "end" : vector(c45, -c45) * millimeter });
+        skLineSegment(sk, "a", { "start" : vector(tu, tv) * millimeter, "end" : vector(pk, 0) * millimeter });
+        skLineSegment(sk, "b", { "start" : vector(pk, 0) * millimeter, "end" : vector(tu, -tv) * millimeter });
     }
     skSolve(sk);
     opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : ax, "endBound" : BoundingType.BLIND, "endDepth" : norm(p1 - p0) * millimeter });
     opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
     return solids(context, id + "ex");
+}
+// pill outline along u (half straight a, half-width hw) whose +u end is a TEARDROP (the hull of the end circle and the apex,
+// flanks TD_BETA from +u): round 13 print fix for pill holes whose +u side is up in print (spool socket, layer vents)
+export function pillTdPts(a is number, hw is number) returns array
+{
+    const tv = hw * tanD(TD_BETA / 2);
+    return [pt(-a - hw, -hw, hw, 0), pt(a + tv, -hw, hw, 0), pt(a + hw / sinD(TD_BETA), 0, 0, 0), pt(a + tv, hw, hw, 0), pt(-a - hw, hw, hw, 0)];
+}
+// slot outline ACROSS u (end circles r at v = +-a, centre 0) with a tent toward +u tangent to both ends (flanks TD_BETA from
+// +u): the foot zip slot roof (round 13: a flat cap read as 20 deg facets)
+export function slotTentPts(a is number, r is number) returns array
+{
+    const tv = r * tanD(TD_BETA / 2);
+    return [pt(-r, -a - r, r, 0), pt(tv, -a - r, r, 0), pt((r + a * cosD(TD_BETA)) / sinD(TD_BETA), 0, 0, 0), pt(tv, a + r, r, 0), pt(-r, a + r, r, 0)];
 }
 // box filling the half-space dot(p - o, n) >= 0 (size BIG)
 export function halfSpace(context is Context, id is Id, o is Vector, n is Vector) returns Query
@@ -398,6 +428,14 @@ export function roundTry(context is Context, id is Id, edges is Query, rs is arr
     throw regenError(what ~ ": no radius of " ~ toString(rs) ~ " worked (" ~ why ~ ")");
 }
 // planar face of `body` on the plane (o, n) and its edges
+// bed chamfer (round 13): BED_CHAMFER on the bed face, its face (90 - deg) from the bed (runner + foot: BED_CHAMFER_DEG, the
+// d13 BED_CH_FIX print fix; layers + spool plate: KIT_CHAMFER_DEG, the kit value). OFFSET_ANGLE measures the angle on the bed face side.
+// No 45 deg fallback: a failure is a kit error.
+export function bedChamfer(context is Context, id is Id, edges is Query, deg is number, what is string)
+{
+    try { opChamfer(context, id, { "entities" : edges, "chamferType" : ChamferType.OFFSET_ANGLE, "width" : BED_CHAMFER * millimeter, "angle" : deg * degree }); }
+    catch (e) { guardFail(context, what ~ ": bed chamfer (" ~ BED_CHAMFER ~ " at " ~ deg ~ " deg) failed: " ~ toString(e)); }
+}
 export function faceOn(context is Context, body is Query, o is Vector, n is Vector) returns Query
 {
     return qCoincidesWithPlane(qOwnedByBody(body, EntityType.FACE), plane(o * millimeter, normalize(n)));

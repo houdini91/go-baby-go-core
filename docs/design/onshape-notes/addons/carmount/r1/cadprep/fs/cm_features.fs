@@ -53,11 +53,18 @@ export function buildKit(context is Context, id is Id, cfg is map) returns array
         parts = append(parts, [runnerName(tilt, car, s), r.body, "runner"]);
         if (cfg.spools)
         {
-            const bh = SPOOL_BOSS_H[car];
+            const bhs = SPOOL_BOSS_H[CAR_KEYS[car] ~ round(tilt)];      // [L front, L rear, R front, R rear]
             var k = 0;
             for (var y in SPOOL_Y)
             {
-                const sp = buildSpool(context, sid + ("sp" ~ k), bh);
+                const bh = bhs[(s > 0 ? 0 : size(SPOOL_Y)) + k];
+                if (bh == undefined)    // designed: the station is over air / at the seat curl for this car + tilt
+                {
+                    warn(context, "no spool at " ~ sideCode(s) ~ " y " ~ y ~ " for car " ~ CAR_KEYS[car] ~ " at " ~ tilt ~ " deg (SPOOL_BOSS_H undefined)");
+                    k += 1;
+                    continue;
+                }
+                const sp = buildSpool(context, sid + ("sp" ~ k), bh, tilt);
                 if (cfg.labels) spoolLabel(context, sid + ("spl" ~ k), sp, PN.spool ~ "-" ~ CAR_KEYS[car]);
                 name(context, sp, PN.spool ~ "-" ~ CAR_KEYS[car] ~ " spool");
                 paint(context, sp, col("spool"));
@@ -96,7 +103,7 @@ export function buildBack(context is Context, id is Id, tilt is number, car is n
         paint(context, l, col("back"));
         opTransform(context, lid + "mv", { "bodies" : l, "transform" : carShift * tr * moveBy(vector(a, 0, 0)) });
         parts = append(parts, ["layer " ~ t, l]);
-        a += t;
+        a += layerT(t, tilt);
     }
     const f = buildFoot(context, id + "foot", tilt);
     if (cfg.labels) footLabel(context, id + "fl", f, tilt);
@@ -193,7 +200,7 @@ export const gbgCmChairBase = defineFeature(function(context is Context, id is I
         setVariable(context, "cmWarn", "");
         var out = {};
         try { out = chairMods(context, id + "cm", findBase(context)); }
-        catch (e) { reportFeatureWarning(context, id, "Chair base failed at " ~ stageOf(context) ~ ": " ~ toString(e));  setVariable(context, "cmErr", toString(e));  return; }
+        catch (e) { const em = "Chair base failed at " ~ stageOf(context) ~ ": " ~ toString(e);  kitErr(context, em);  reportFeatureWarning(context, id, em);  return; }
         name(context, out.base, PN.base ~ " chair base (car-ready)");
         reportAll(context, id, out.info, [["base", out.base]], definition.checks);
     });
@@ -245,7 +252,7 @@ export const gbgCmKit = defineFeature(function(context is Context, id is Id, def
                 {
                     var base = undefined;
                     try silent { base = findBase(context); }
-                    if (base == undefined) warn(context, "clash report: no chair base found");
+                    if (base == undefined) guardFail(context, "clash report asked for, but no chair base found");
                     else
                     {
                         var pairs = [];
@@ -258,7 +265,7 @@ export const gbgCmKit = defineFeature(function(context is Context, id is Id, def
         catch (e)
         {
             const em = "Kit failed at " ~ stageOf(context) ~ ": " ~ toString(e);
-            setVariable(context, "cmErr", em);
+            kitErr(context, em);                                   // postPush() fails on any gbgKitErr text (ONSHAPE_PLAN 2a)
             reportFeatureWarning(context, id, em);
             return;
         }

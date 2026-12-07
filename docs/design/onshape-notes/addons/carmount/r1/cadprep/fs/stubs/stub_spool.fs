@@ -15,15 +15,19 @@ export const cmStubSpool = defineFeature(function(context is Context, id is Id, 
                     var bad = false;
                 try
                 {
-                    const s = buildSpool(context, cid + "s", SPOOL_BOSS_H[car]);
+                    var bh = undefined;     // the first station with a spool for this car + tilt (L front, L rear, R front, R rear)
+                    for (var h in SPOOL_BOSS_H[CAR_KEYS[car] ~ round(tilt)]) if (bh == undefined && h != undefined) bh = h;
+                    if (bh == undefined) throw regenError("no spool station for car " ~ CAR_KEYS[car] ~ " at " ~ tilt);
+                    const s = buildSpool(context, cid + "s", bh, tilt);
                     spoolLabel(context, cid + "l", s, PN.spool ~ "-" ~ CAR_KEYS[car]);
-                    line = line ~ partLine(context, "spool local", s);
-                    opTransform(context, cid + "m", { "bodies" : s, "transform" : spoolPlace(tilt, 1, SPOOL_Y[0], SPOOL_BOSS_H[car]) });
+                    line = line ~ partLine(context, "spool local (boss " ~ bh ~ ")", s);
+                    opTransform(context, cid + "m", { "bodies" : s, "transform" : spoolPlace(tilt, 1, SPOOL_Y[0], bh) });
                     line = line ~ " | placed " ~ bboxStr(context, s) ~ " runner underside z " ~ r1(zBot(tilt, SPOOL_Y[0]));
                     opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() });
                 }
                 catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
-                println(line ~ " | warn [" ~ warnings(context) ~ "]");
+                var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
+                println(line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]");
                 sum = sum ~ k ~ (bad ? "X " : "ok ");
                 k += 1;
             }
