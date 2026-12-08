@@ -17,4 +17,7 @@ for i, car in enumerate(('S', 'M', 'L')):
     for j, th in enumerate((0, 15, 30)):
         o = d13.fwd0_for(car, th)[2]['o']
         r = d13.outer_round_min(th, o)
-        print('%s%-2d o %7.1f  d13 min round %.2f -> FS RUN_R_OUTER %s' % (car, th, o, r, lit.get('RUN_R_OUTER', [[None] * 3] * 3)[i][j]))
+        line = '%s%-2d o %7.1f  d13 min round all %.2f' % (car, th, o, r)
+        if o > 0:
+            line += ' | rest %.2f chin %.2f' % (d13.outer_round_min(th, o, 'rest'), d13.outer_round_min(th, o, 'chin'))
+        print(line + ' -> FS RUN_R_OUTER %s, chin R_PROF_CONVEX %s' % (lit.get('RUN_R_OUTER', [[None] * 3] * 3)[i][j], lit.get('R_PROF_CONVEX')))

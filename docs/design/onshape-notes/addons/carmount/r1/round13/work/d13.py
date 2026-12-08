@@ -158,10 +158,14 @@ def runner_window12(theta, prof, o=0):
     return unary_union(gs)
 
 
-def outer_round_min(theta, o):
+CHIN_SPLIT_DY = 1.5     # lane B (#27 smoke 2): the FS chin edge set = outer-loop edges ahead of (seat edge - chin gap + this)
+
+
+def outer_round_min(theta, o, part='all'):
     """lane B (#27 smoke, 8 Dec): the SMALLEST outboard-edge round runner_sdf applies along this runner's side profile:
     r = R_nose ahead of the seat edge + 7 (chin runners), else R_gen, clamped to max(1.5, 0.88 x the local thickness).
-    The FeatureScript rounds the whole outer loop with ONE radius, so it takes this (rounded down to 0.5): never larger than d13."""
+    part 'all' = the whole loop; on chin runners (o > 0) 'chin' = the points ahead of y = seat edge - 3 + CHIN_SPLIT_DY (the
+    FS chin edge set) and 'rest' = the others. The FeatureScript rounds each set with ONE radius, never larger than this."""
     o = max(0, int(math.ceil(o)))
     _cd = KT.chin_depth
     KT.chin_depth = (lambda o_: _cd(o_ + 25) if o_ > 0 else _cd(o_))
@@ -175,6 +179,9 @@ def outer_round_min(theta, o):
     pts = np.array([[ring.interpolate(v).x, ring.interpolate(v).y] for v in s])
     r = np.where(pts[:, 0] < ye - 3 + 10, K['R_nose'], K['R_gen']) if o > 0 else np.full(len(pts), K['R_gen'])
     r = np.minimum(r, np.maximum(1.5, 0.88 * fT(pts[:, 0], pts[:, 1])))
+    if o > 0 and part != 'all':
+        chin = pts[:, 0] < ye - 3 + CHIN_SPLIT_DY
+        r = r[chin] if part == 'chin' else r[~chin]
     return float(r.min())
 
 

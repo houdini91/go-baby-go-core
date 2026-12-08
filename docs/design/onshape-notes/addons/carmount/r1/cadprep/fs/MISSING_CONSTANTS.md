@@ -7,7 +7,7 @@ Every value below is in `cm_constants.fs` as **PROVISIONAL** with its source. To
 
 - **`PN`** = `{ "runner" : "GBG-CM-RUN", "spool" : "GBG-CM-SPL", "key" : "GBG-CM-KEY", "layer" : "GBG-CM-LAY", "foot" : "GBG-CM-FOOT", "base" : "GBG-CH-BASE-CR", "coupon" : "GBG-CM-CPN" }`: Part numbers are proposals (owner OK needed, as for GBG-SP-*).
 
-## All provisional constants (46 of 161)
+## All provisional constants (46 of 162)
 
 | name | provisional value | unit | from | read from (json paths) | why |
 |---|---|---|---|---|---|
