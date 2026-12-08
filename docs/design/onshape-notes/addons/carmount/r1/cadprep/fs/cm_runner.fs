@@ -47,6 +47,7 @@ export function runnerProfile(tilt is number, car is number) returns array
         P = append(P, pt(yc, zeb, rc, 0));
         P = append(P, pt(yc, -dep, rv, 0));
         P = append(P, pt(yc - CHIN_SHAPE[0] * (yc - yn), -dep, rv, 0));
+        P = append(P, pt(yn + CHIN_NOSE[0], -min(CHIN_NOSE[1], dep), rv, 0));    // kit8: the underside bends into the nose here
         P = append(P, pt(yn, -CHIN_SHAPE[1], rv, 0));
     }
     P = append(P, pt(yn, 0, rv, 0));
@@ -73,15 +74,59 @@ export function railHead(context is Context, id is Id, y0 is number, y1 is numbe
     return unite(context, id + "u", mid, qUnion([lin, lout]), "rail head " ~ y0);
 }
 
-// the solid runner: profile prism, outer rounds, bed chamfer, rail heads, click dimples
+// plan-view nose (d13 runner_plan, #27): seen from above, the outboard front corner is an R NOSE_PLAN_R bullet and the inboard
+// front a line tangent to it at TD_BETA from the print-up axis (+x), running to the bed face. Cutter (x, y) extruded through z.
+// (d13's 0.5 mm bed strip and R2 soften at the bed corner are left to the bed chamfer; d13's R15 plan tail is NOT modelled:
+// the "0" position mark sits on the flat outboard face at y 110.)
+export function nosePlanTan() returns Vector                 // tangent point of the inboard line on the bullet
+{
+    const R = NOSE_PLAN_R;  const b = TD_BETA * degree;
+    return vector(RUN_X - R * sin(b), RUN_NOSE_Y + R - R * cos(b));
+}
+export function noseCutter(context is Context, id is Id) returns Query
+{
+    const R = NOSE_PLAN_R;  const yn = RUN_NOSE_Y + NOSE_PLAN_SET;  const b = TD_BETA * degree;   // set back: never tangent to the nose face
+    const T = nosePlanTan() + vector(0, NOSE_PLAN_SET);
+    const xe = RUN_XB - OVR;
+    const ye = T[1] + (T[0] - xe) * tan(b);                  // the tangent line where it leaves past the bed face
+    const P = [pt(RUN_XO + OVR, yn - OVR, 0, 0), pt(RUN_XO + OVR, yn + R, 0, 0), pt(RUN_XO, yn + R, 0, 0), pt(RUN_XO, yn, R, 0),
+               pt(RUN_X - R * tan(b / 2), yn, R, 0), pt(xe, ye, 0, 0), pt(xe, yn - OVR, 0, 0)];
+    return polyPrism(context, id, vector(0, 0, -BIG), vector(1, 0, 0), vector(0, 1, 0), P, undefined, 2 * BIG);
+}
+// the outer-round edge set: every edge lying on the side walls (outboard face, nose bullet, inboard nose line), i.e. where a wall
+// meets a profile face. Not in it: the two vertical wall-to-wall tangency lines (outboard face / bullet, bullet / inboard line)
+// and anything on the bed face (the bed chamfer takes those).
+export function sideWallEdges(context is Context, body is Query) returns Query
+{
+    const R = NOSE_PLAN_R;  const b = TD_BETA * degree;  const T = nosePlanTan();
+    const c = vector(RUN_X, RUN_NOSE_Y + R + NOSE_PLAN_SET);  const nl = vector(sin(b), cos(b));
+    const T2 = vector(T[0], T[1] + NOSE_PLAN_SET);
+    var out = [];
+    for (var e in evaluateQuery(context, qOwnedByBody(body, EntityType.EDGE)))
+    {
+        const tl = evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 });
+        const p = tl.origin / millimeter;  const q = vector(p[0], p[1]);
+        if (abs(tl.direction[2]) > 1 - MERGE_TOL && (norm(q - vector(RUN_XO, c[1])) < MERGE_TOL || norm(q - T2) < MERGE_TOL)) continue;
+        const onOut = abs(p[0] - RUN_XO) < MERGE_TOL;
+        const onBullet = abs(norm(q - c) - R) < MERGE_TOL && p[1] <= c[1] + MERGE_TOL && p[0] >= T[0] - MERGE_TOL;
+        const onLine = abs(dot(nl, q - T2)) < MERGE_TOL && p[0] <= T[0] + MERGE_TOL && p[0] > RUN_XB + MERGE_TOL;
+        if (onOut || onBullet || onLine) out = append(out, e);
+    }
+    return qUnion(out);
+}
+
+// the solid runner: profile prism, plan nose, outer rounds, bed chamfer, rail heads, click dimples
 export function runnerBody(context is Context, id is Id, tilt is number, car is number) returns map
 {
     stage(context, "runner " ~ tilt ~ ": profile");
     const P = runnerProfile(tilt, car);
     var body = polyPrism(context, id + "pf", vector(RUN_XB, 0, 0), vector(0, 1, 0), vector(0, 0, 1), P, undefined, RUN_W);
+    stage(context, "runner " ~ tilt ~ ": plan nose");
+    cutAway(context, id + "np", body, noseCutter(context, id + "nc"), "runner " ~ tilt ~ " plan nose");
     stage(context, "runner " ~ tilt ~ ": outer rounds");
     const outer = faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0));
     if (nOf(context, outer) != 1) throw regenError("runner " ~ tilt ~ ": outboard face not found (" ~ nOf(context, outer) ~ ")");
+    const walls = sideWallEdges(context, body);
     // ONE radius for the whole outer loop (the loop is one tangent chain: Onshape will not fillet part of it, smoke 3), RUN_R_OUTER.
     // d13 clamps per location; RUN_R_OUTER is d13's smallest, and on chin runners also <= R_PROF_CONVEX (the chin's R4 profile arcs:
     // R6 / R5.5 failed in Onshape, R4 built in smoke 1). DEVIATION rows in fsequiv. Below it = a visible warning (R_MIN), except on
@@ -90,11 +135,11 @@ export function runnerBody(context is Context, id is Id, tilt is number, car is 
     var r = RUN_R_OUTER[car][tiltIx(tilt)];
     if (chin)
     {
-        try { roundTry(context, id + "ro", edgesOf(outer), [r], "runner " ~ tilt ~ " outer edges (chin runner)"); }
+        try { roundTry(context, id + "ro", walls, [r], "runner " ~ tilt ~ " outer edges (chin runner)"); }
         catch (e) { guardFail(context, "runner " ~ tilt ~ " outer edges (chin runner, leg band): R" ~ r ~ " failed: " ~ toString(e)); }
     }
     else
-        r = roundTry(context, id + "ro", edgesOf(outer), [r, R_MIN], "runner " ~ tilt ~ " outer edges");
+        r = roundTry(context, id + "ro", walls, [r, R_MIN], "runner " ~ tilt ~ " outer edges");
     stage(context, "runner " ~ tilt ~ ": bed chamfer");
     const bed = faceOn(context, body, vector(RUN_XB, 0, 0), vector(-1, 0, 0));
     bedChamfer(context, id + "bc", edgesOf(bed), BED_CHAMFER_DEG, "runner " ~ tilt);

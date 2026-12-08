@@ -7,7 +7,7 @@ Every value below is in `cm_constants.fs` as **PROVISIONAL** with its source. To
 
 - **`PN`** = `{ "runner" : "GBG-CM-RUN", "spool" : "GBG-CM-SPL", "key" : "GBG-CM-KEY", "layer" : "GBG-CM-LAY", "foot" : "GBG-CM-FOOT", "base" : "GBG-CH-BASE-CR", "coupon" : "GBG-CM-CPN" }`: Part numbers are proposals (owner OK needed, as for GBG-SP-*).
 
-## All provisional constants (46 of 161)
+## All provisional constants (48 of 164)
 
 | name | provisional value | unit | from | read from (json paths) | why |
 |---|---|---|---|---|---|
@@ -15,6 +15,8 @@ Every value below is in `cm_constants.fs` as **PROVISIONAL** with its source. To
 | `RAIL_TAPER_SCALE` | `[0.62, 0.6]` | - | round11/work/d11.py rail_heads b = a*[0.62, 0.6] | `RAIL_DOVETAIL.taper_scale` | end-section scale (x, z) of the lead-in / tail taper lofts |
 | `BELLY_FRONT` | `0.8` | mm | round8/work/kit8.py K runner_profile (0.8 x belly ahead of the front land) | `RUNNER.belly_front` | 0 deg front belly (only when nothing overhangs) |
 | `CHIN_SHAPE` | `[0.35, 6]` | -/mm | round8/work/kit8.py K runner_profile (flat third, nose at z -6) | `RUNNER.chin_shape` | [flat fraction of the chin underside, nose bottom depth] small-car chin |
+| `CHIN_NOSE` | `[6, 10]` | mm | round8/work/kit8.py K runner_profile chin (yn + 6, -min(10, dep)) | `RUNNER.chin_nose` | [y behind the nose, depth cap] the chin underside bends here into the nose (#27: the FS skipped this kit8 point; chin front was ~5 mm fuller) |
+| `NOSE_PLAN_SET` | `0.1` | mm | NEW (cadprep, #27): CAD robustness | `RUNNER.nose_plan_set` | the plan bullet sits this far behind the nose plane so the cut is never tangent to the profile nose face (d13: tangent; 0.1 deviation) |
 | `BELLY_LAND` | `24` | mm | round8/work/kit8.py K runner_profile (spool +-24) | `RUNNER.belly_land` | flat land each side of a spool station before the belly starts |
 | `NOSE_SKI` | `[30, 5, 8, 7]` | mm | round8/work/kit8.py K runner_profile (o <= 0) | `RUNNER.nose_ski` | [length, lift, tip inset, tip z offset]: ski tip over the seat when nothing overhangs |
 | `R_PROF_CONVEX` | `4` | mm | round8/work/kit8.py K runner_profile buffer(-4,+4) | `RUNNER.r_convex` | side-view convex corners |

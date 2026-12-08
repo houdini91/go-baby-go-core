@@ -81,6 +81,12 @@ export const BELLY = 1;
 export const BELLY_FRONT = 0.8;
 // [flat fraction of the chin underside, nose bottom depth] small-car chin  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K runner_profile (flat third, nose at z -6) (-/mm)
 export const CHIN_SHAPE = [0.35, 6];
+// [y behind the nose, depth cap] the chin underside bends here into the nose (#27: the FS skipped this kit8 point; chin front was ~5 mm fuller)  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K runner_profile chin (yn + 6, -min(10, dep)) (mm)
+export const CHIN_NOSE = [6, 10];
+// plan-view (from above) nose: outboard front corner R15 bullet, inboard a line tangent to it at TD_BETA from the print-up axis (#27) -- constants.json:CAD.NOSE_PLAN_R (mm)
+export const NOSE_PLAN_R = 15;
+// the plan bullet sits this far behind the nose plane so the cut is never tangent to the profile nose face (d13: tangent; 0.1 deviation)  [PROVISIONAL] -- PROVISIONAL: NEW (cadprep, #27): CAD robustness (mm)
+export const NOSE_PLAN_SET = 0.1;
 // flat land each side of a spool station before the belly starts  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K runner_profile (spool +-24) (mm)
 export const BELLY_LAND = 24;
 // [length, lift, tip inset, tip z offset]: ski tip over the seat when nothing overhangs  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K runner_profile (o <= 0) (mm)

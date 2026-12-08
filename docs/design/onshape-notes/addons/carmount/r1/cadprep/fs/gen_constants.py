@@ -80,6 +80,12 @@ c('RUN_H0', ['RUNNER.h0'], 16.0, K8 + ' run_h0 (D-cm-033 note: 16 fits washer + 
 c('BELLY', ['RUNNER.belly'], 1.0, K8 + ' belly', 'mm', '0 deg arched belly between the spool lands (rear), 0.8x ahead of the front land')
 c('BELLY_FRONT', ['RUNNER.belly_front'], 0.8, K8 + ' runner_profile (0.8 x belly ahead of the front land)', 'mm', '0 deg front belly (only when nothing overhangs)')
 c('CHIN_SHAPE', ['RUNNER.chin_shape'], [0.35, 6.0], K8 + ' runner_profile (flat third, nose at z -6)', '-/mm', '[flat fraction of the chin underside, nose bottom depth] small-car chin')
+c('CHIN_NOSE', ['RUNNER.chin_nose'], [6.0, 10.0], K8 + ' runner_profile chin (yn + 6, -min(10, dep))', 'mm',
+  '[y behind the nose, depth cap] the chin underside bends here into the nose (#27: the FS skipped this kit8 point; chin front was ~5 mm fuller)')
+c('NOSE_PLAN_R', ['RUNNER.nose_plan_r'], 15.0, 'round13/work/d13.py NOSE_PLAN_R (runner_plan)', 'mm',
+  'plan-view (from above) nose: outboard front corner R15 bullet, inboard a line tangent to it at TD_BETA from the print-up axis (#27)')
+c('NOSE_PLAN_SET', ['RUNNER.nose_plan_set'], 0.1, 'NEW (cadprep, #27): CAD robustness', 'mm',
+  'the plan bullet sits this far behind the nose plane so the cut is never tangent to the profile nose face (d13: tangent; 0.1 deviation)')
 c('BELLY_LAND', ['RUNNER.belly_land'], 24.0, K8 + ' runner_profile (spool +-24)', 'mm', 'flat land each side of a spool station before the belly starts')
 c('NOSE_SKI', ['RUNNER.nose_ski'], [30.0, 5.0, 8.0, 7.0], K8 + ' runner_profile (o <= 0)', 'mm', '[length, lift, tip inset, tip z offset]: ski tip over the seat when nothing overhangs')
 c('R_PROF_CONVEX', ['RUNNER.r_convex'], 4.0, K8 + ' runner_profile buffer(-4,+4)', 'mm', 'side-view convex corners')

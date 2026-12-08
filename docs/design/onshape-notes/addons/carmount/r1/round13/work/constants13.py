@@ -145,6 +145,7 @@ def cad_block():
         CAR_O=[list(C_['CARS']['value']['o'][k]) for k in ('S', 'M', 'L')],
         CHIN_DEPTH=[[float(KT.chin_depth(int(_m.ceil(o)) + 25)) if o > 0 else 0.0 for o in C_['CARS']['value']['o'][k]] for k in ('S', 'M', 'L')],
         # #27 smoke (8 Dec): the FS outer-loop round, ONE radius per runner = d13's smallest applied round, down to 0.5.
+        NOSE_PLAN_R=_d13.NOSE_PLAN_R,
         # Smokes 2-3: on chin runners also <= d13.CHIN_LOOP_R_FS (4, what Onshape builds); a DEVIATION, reported by fsequiv
         RUN_R_OUTER=[[_d13.fs_outer_round(t, o) for t, o in zip((0, 15, 30), C_['CARS']['value']['o'][k])] for k in ('S', 'M', 'L')],
     )

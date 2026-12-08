@@ -72,7 +72,7 @@ def expected():
         'TACK': [L['tack']['d'], L['tack']['L'], L['tack']['head_d'], L['tack']['head_h']],
         # #27 review: the formerly provisional constants that have a d13 source
         'NUT_HEX_END': d13.NUT_HEX_END, 'NUT_POCKET_OVERRUN': d13.NUT_POCKET_OVERRUN, 'BORE_BELOW_NUT': d13.BORE_BELOW_NUT,
-        'SPOOL_GRIP': d13.SPOOL_GRIP, 'WELL_CAP': d13.WELL_CAP, 'WIN_NOSE_KEEP': d13.WIN_NOSE_KEEP, 'WIN_R': d13.WIN_R,
+        'SPOOL_GRIP': d13.SPOOL_GRIP, 'WELL_CAP': d13.WELL_CAP, 'WIN_NOSE_KEEP': d13.WIN_NOSE_KEEP, 'WIN_R': d13.WIN_R, 'NOSE_PLAN_R': d13.NOSE_PLAN_R,
         'WIN_MIN_AREA': d13.WIN_MIN_AREA, 'ZIP_TAIL': list(d13.ZIP_TAIL), 'STACK_SCREW': [L['stack_screw_w']] + list(d13.STACK_HEAD),
         'FOOT_SCREW': [list(K['foot_screw_z']), list(d13.FOOT_SCREW_D)], 'FOOT_ZIP': list(d13.FOOT_ZIP13),
         'MARK_Y': [L['marks'][k] for k in ('0', '25', 'DROP')],
@@ -86,7 +86,8 @@ def expected():
 
 # red control: one constant per module perturbed in memory (each must FAIL its own row; most also fail a shape row)
 RED_PERTURB = {'TD_BETA': ('cm_geom', 1.0), 'SOCKET': ('cm_runner', (1, 0.5)), 'WIN_R': ('cm_runner', 1.0), 'DIAMOND44': ('cm_back', (2, 0.5)),
-               'SPOOL_KEY': ('cm_spool', (2, 0.2)), 'BORE_FILL': ('cm_chairmods', (4, 1.0)), 'CLICK_BUMP_H': ('cm_chairmods', 0.2)}
+               'SPOOL_KEY': ('cm_spool', (2, 0.2)), 'BORE_FILL': ('cm_chairmods', (4, 1.0)), 'CLICK_BUMP_H': ('cm_chairmods', 0.2),
+               'NOSE_PLAN_R': ('cm_runner', 2.0)}
 
 
 def perturb(lit):
@@ -275,6 +276,68 @@ def _window_rows_at(C, r, th):
     return rows
 
 
+def _fs_plan(C, cut=True):
+    """cm_runner plan outline (x, y) seen from above, side +1: the profile box minus noseCutter (port; cut=False = the old square
+    front, the red control)"""
+    from shapely.geometry import Polygon, box
+    xc = C['RUN_X']; xo = xc + C['RUN_W'] / 2; xb = xc - C['RUN_W'] / 2; yn = C['RUN_NOSE_Y']; yt = C['RUN_TAIL_Y']
+    body = box(xb, yn, xo, yt)
+    if not cut:
+        return body
+    R = C['NOSE_PLAN_R']; b = math.radians(C['TD_BETA']); s = C['NOSE_PLAN_SET']; y0 = yn + s
+    T = (xc - R * math.sin(b), y0 + R - R * math.cos(b))
+    xe = xb - 1.0; ye = T[1] + (T[0] - xe) * math.tan(b)
+    arc = [(xc + R * math.cos(a), y0 + R + R * math.sin(a)) for a in np.linspace(0, -math.pi / 2 - b, 200)]
+    cutter = Polygon([(xo + 1, y0 - 1), (xo + 1, y0 + R)] + arc + [(xe, ye), (xe, y0 - 1)]).buffer(0)
+    return body.difference(cutter)
+
+
+def _fs_chin_profile(C, car, j, nose_pt=True):
+    """cm_runner runnerProfile, tilt 0, chin branch (sharp vertices), then kit8's corner buffers (convex R4, concave R8)"""
+    from shapely.geometry import Polygon
+    yn, yt, h0 = C['RUN_NOSE_Y'], C['RUN_TAIL_Y'], C['RUN_H0']
+    o = C['CAR_O'][car][j]; ye = -90.0 + o; yc = ye - C['CHIN_GAP']
+    dep = max(C['CHIN_DEPTH'][car][j], h0 + C['R_GEN'])
+    P = [(yt, 0.0), (yt, -h0), (yc, -h0), (yc, -dep), (yc - C['CHIN_SHAPE'][0] * (yc - yn), -dep)]
+    if nose_pt:
+        P.append((yn + C['CHIN_NOSE'][0], -min(C['CHIN_NOSE'][1], dep)))
+    P += [(yn, -C['CHIN_SHAPE'][1]), (yn, 0.0)]
+    Q = Polygon(P).buffer(0)
+    return Q.buffer(-4.0, join_style=1).buffer(4.0, join_style=1).buffer(8.0, join_style=1).buffer(-8.0, join_style=1), yc
+
+
+def nose_rows(C):
+    """#27 (8 Dec): the leg-band front end. (a) the plan-view nose (R15 bullet + inboard tangent line) vs d13 runner_plan, in the
+    front window clear of d13's 0.5 bed strip; red control = the old square FS front. (b) the small-car chin profile vs kit8
+    runner_profile (chin sized for +25) in the chin window; red control = the FS profile without kit8's (nose + 6, -10) point."""
+    from shapely.geometry import box
+    rows = []
+    xc = C['RUN_X']; xo = xc + C['RUN_W'] / 2; xb = xc - C['RUN_W'] / 2; yn = C['RUN_NOSE_Y']; R = C['NOSE_PLAN_R']
+    W = box(xb + 3.0, yn - 2.0, xo + 1.0, yn + R + 5.0)
+    ref = d13.runner_plan().intersection(W).boundary
+    for cut, what in ((True, 'plan nose (from above): FS vs d13 runner_plan, Hausdorff'), (False, 'RED control: square FS front vs d13 runner_plan')):
+        h = _fs_plan(C, cut).intersection(W).boundary.hausdorff_distance(ref)
+        ok = h <= 0.15 if cut else h > 0.15
+        rows.append(dict(check=what, fs=round(h, 3), d13=0.0, tol=0.15, ok=ok, note='window x %.1f..%.1f, y %.1f..%.1f' % (xb + 3, xo, yn - 2, yn + R + 5)
+                         + ('' if cut else ' (must be > tol)')))
+    _cd = d13.KT.chin_depth
+    for j, th in enumerate((0,)):
+        o = C['CAR_O'][0][j]
+        d13.KT.chin_depth = (lambda o_: _cd(o_ + 25) if o_ > 0 else _cd(o_))
+        try:
+            kp = d13.KT.runner_profile(th, int(math.ceil(o)))
+        finally:
+            d13.KT.chin_depth = _cd
+        for np_, what in ((True, 'S%d chin profile: FS vs kit8 runner_profile, Hausdorff' % th), (False, 'RED control: S%d chin without the (nose + 6, -10) point' % th)):
+            fp, yc = _fs_chin_profile(C, 0, j, np_)
+            Wc = box(yn - 2.0, -70.0, yc - 1.0, 1.0)            # the chin ahead of its back face
+            h = fp.intersection(Wc).boundary.hausdorff_distance(kp.intersection(Wc).boundary)
+            ok = h <= 0.5 if np_ else h > 0.5
+            rows.append(dict(check=what, fs=round(h, 3), d13=0.0, tol=0.5, ok=ok,
+                             note='FS o %.1f vs d13 ceil(o) %d' % (o, int(math.ceil(o))) + ('' if np_ else ' (must be > tol)')))
+    return rows
+
+
 def chin_round_rows(C):
     """#27 smokes 1-3: on chin runners the FS rounds the WHOLE outer loop at RUN_R_OUTER = 4 (Onshape: one radius per tangent
     chain, a split set is refused; R6 / R5.5 failed, R4 built). DEVIATION from d13, which clamps per location: rest of the loop R6,
@@ -303,7 +366,7 @@ def main():
     for k, v in exp.items():
         got = lit.get(k, 'MISSING')
         rows.append(dict(name=k, fs=got, d13=v, ok=same(got, v)))
-    sh = shape_rows(lit) + window_rows(lit) + chin_round_rows(lit)
+    sh = shape_rows(lit) + window_rows(lit) + chin_round_rows(lit) + nose_rows(lit)
     nf = sum(not r['ok'] for r in rows) + sum(not r['ok'] for r in sh)
     for r in rows:
         print('%-4s %-20s fs %-40s d13 %s' % ('ok' if r['ok'] else 'FAIL', r['name'], json.dumps(r['fs'])[:40], json.dumps(r['d13'], default=float)[:60]))

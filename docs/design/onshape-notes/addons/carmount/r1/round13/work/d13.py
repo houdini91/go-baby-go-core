@@ -194,6 +194,33 @@ def outer_round_min(theta, o, part='all'):
     return float(r.min())
 
 
+NOSE_PLAN_R = 15.0      # plan-view nose bullet radius (outboard front corner, seen from above); lane B (#27): named for the FS
+
+
+def runner_plan():
+    """the runner's PLAN outline (x, y), side +1: outboard front = the R15 bullet, inboard front = a line tangent to it at 50 deg
+    from the bed, tail R15 outboard, a 0.5 bed strip, softened R2. Moved out of runner_sdf unchanged (lane B #27: fsequiv compares
+    the FeatureScript nose with it)."""
+    xc = K['run_x']; hw = K['run_w'] / 2; xb = xc - hw
+    yn, yt = K['run_nose'], K['run_tail']
+    R = NOSE_PLAN_R
+    if PRINT_FIX:   # lane A: plan nose = the R15 bullet + a line TANGENT to it at 50 deg from the bed (print up = +x). Round 13 had a
+        #             45 deg chamfer that met the bullet with a 3.5 mm step at x = xc - 4 (a flat ceiling) and a 0.5 bed strip to yn - 0.5.
+        sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
+        Tn = (xc - R * sb_, yn + R - R * cb_); y_at = lambda xx: Tn[1] + (Tn[0] - xx) * sb_ / cb_
+        nose = Point(xc, yn + R).buffer(R, 64).intersection(sbox(Tn[0] - 0.01, yn - 1, xc + hw + 1, yn + R))
+        fill = Polygon([(xb - 7, yn + R), (xb - 7, y_at(xb - 7)), Tn, (Tn[0], yn + R)])
+        y_strip0 = y_at(xb + 0.5)
+    else:
+        nose = Point(xc, yn + R).buffer(R, 64).intersection(sbox(xc - 4, yn - 1, xc + hw + 1, yn + R))
+        fill = Polygon([(xb, yn + R), (xc - 4, yn + R - (xc - 4 - xb)), (xc + 4, yn + 1.5), (xc + 4, yn + R)])
+        y_strip0 = yn - 0.5
+    pl = unary_union([sbox(xb, yn + R, xc + hw, yt - 15), nose, fill,
+                      Point(xc, yt - 15).buffer(15, 64).intersection(sbox(xb, yt - 15, xc + hw + 1, yt + 1)), sbox(xb, yt - 15, xc, yt)]).buffer(0)
+    pl = pl.union(sbox(xb - 7, y_strip0, xb + 0.5, yt + 0.5))
+    return KT.soften(pl, 2.0)
+
+
 def runner_sdf(theta, o):
     """kit8.runner with the round-12 changes. Keys (pills) gone, nut pockets on the INNER face (nut layer 10.2 in y), tack
     recess under -58.4 for tilt runners, round-12 windows. Side +1 only (x > 0, inboard face x 30 = print bed)."""
@@ -206,21 +233,7 @@ def runner_sdf(theta, o):
     finally:
         KT.chin_depth = _cd
     fP, fT = KT.sdf2(prof, 0.2, thick=True)
-    if PRINT_FIX:   # lane A: plan nose = the R15 bullet + a line TANGENT to it at 50 deg from the bed (print up = +x). Round 13 had a
-        #             45 deg chamfer that met the bullet with a 3.5 mm step at x = xc - 4 (a flat ceiling) and a 0.5 bed strip to yn - 0.5.
-        sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
-        Tn = (xc - 15 * sb_, yn + 15 - 15 * cb_); y_at = lambda xx: Tn[1] + (Tn[0] - xx) * sb_ / cb_
-        nose = Point(xc, yn + 15).buffer(15, 64).intersection(sbox(Tn[0] - 0.01, yn - 1, xc + hw + 1, yn + 15))
-        fill = Polygon([(xb - 7, yn + 15), (xb - 7, y_at(xb - 7)), Tn, (Tn[0], yn + 15)])
-        y_strip0 = y_at(xb + 0.5)
-    else:
-        nose = Point(xc, yn + 15).buffer(15, 64).intersection(sbox(xc - 4, yn - 1, xc + hw + 1, yn + 15))
-        fill = Polygon([(xb, yn + 15), (xc - 4, yn + 15 - (xc - 4 - xb)), (xc + 4, yn + 1.5), (xc + 4, yn + 15)])
-        y_strip0 = yn - 0.5
-    pl = unary_union([sbox(xb, yn + 15, xc + hw, yt - 15), nose, fill,
-                      Point(xc, yt - 15).buffer(15, 64).intersection(sbox(xb, yt - 15, xc + hw + 1, yt + 1)), sbox(xb, yt - 15, xc, yt)]).buffer(0)
-    pl = pl.union(sbox(xb - 7, y_strip0, xb + 0.5, yt + 0.5))
-    pl = KT.soften(pl, 2.0)
+    pl = runner_plan()
     fQ = KT.sdf2(pl, 0.2)
     win = runner_window12(theta, prof, o)
     fW = KT.sdf2(win, 0.2) if win is not None else None
