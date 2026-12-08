@@ -25,6 +25,7 @@ export const BELLY = 1;
 export const BELLY_FRONT = 0.8;
 export const CHIN_SHAPE = [0.35, 6];
 export const CHIN_NOSE = [6, 10];
+export const CHIN_NOSE_R = 3.5;
 export const NOSE_PLAN_R = 15;
 export const NOSE_PLAN_SET = 0.1;
 export const BELLY_LAND = 24;
@@ -460,7 +461,7 @@ P = append(P, pt(yc, zeb, rc, 0));
 P = append(P, pt(yc, -dep, rv, 0));
 P = append(P, pt(yc - CHIN_SHAPE[0] * (yc - yn), -dep, rv, 0));
 P = append(P, pt(yn + CHIN_NOSE[0], -min(CHIN_NOSE[1], dep), rv, 0));
-P = append(P, pt(yn, -CHIN_SHAPE[1], rv, 0));
+P = append(P, pt(yn, -CHIN_SHAPE[1], CHIN_NOSE_R, 0));
 }
 P = append(P, pt(yn, 0, rv, 0));
 const fw = carFwd(tilt);
