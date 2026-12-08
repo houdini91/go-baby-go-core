@@ -167,7 +167,8 @@ export function railCoupon(context is Context, id is Id) returns array
     {
         const P = sx > 0 ? lipPts(0) : mirrorPts(lipPts(0));
         teeth = append(teeth, xzPrism(context, id + ("t" ~ (sx + 1)), RUN_X, yc - tl / 2, P, tl));
-        teeth = append(teeth, sphereW(context, id + ("bp" ~ (sx + 1)), vector(RUN_X + sx * (SLOT_HW + DIMPLE_R - CLICK_BUMP_H), yc, DIMPLE_Z), DIMPLE_R));
+        const cb = clickBumpXZ(sx);          // the chair bump on the tooth's 45 deg face (as chairMods)
+        teeth = append(teeth, sphereW(context, id + ("bp" ~ (sx + 1)), vector(RUN_X + cb[0], yc, cb[1]), DIMPLE_R));
     }
     cutAway(context, id + "tc", ch, qUnion(teeth), "coupon channel minus tooth");
     cutAway(context, id + "cc", c, ch, "coupon chair slice");
@@ -189,7 +190,7 @@ export function reportAll(context is Context, id is Id, head is string, parts is
     else reportFeatureInfo(context, id, s);
 }
 
-annotation { "Feature Type Name" : "GbG CM chair base (car-ready)", "Feature Type Description" : "Car mount: channels + teeth, lock holes (detent, snug Ø20.4 counterbore), Ø13 access holes, back T-slot on the DERIVED chair base. Put a Derived feature (chair Main, base only) above it." }
+annotation { "Feature Type Name" : "GbG CM chair base (car-ready)", "Feature Type Description" : "Car mount: channels + teeth, today's holes + x-axis bore bands filled, lock holes (detent, snug Ø18.4 counterbore), Ø13 access hole, back T-slot on the DERIVED chair base. Put a Derived feature (chair Main, base only) above it." }
 export const gbgCmChairBase = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

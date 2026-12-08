@@ -6137,6 +6137,7 @@
   "rows": {
    "drafted": {
     "proud_mm": 0.384,
+    "engagement_mm": 0.184,
     "bump_interference_mm3": [
      0.07,
      0.07
@@ -6145,6 +6146,7 @@
    },
    "kit8": {
     "proud_mm": 1.456,
+    "engagement_mm": 1.256,
     "bump_interference_mm3": [
      6.71,
      6.7
@@ -6152,14 +6154,52 @@
     "ok": false
    }
   },
-  "rule": "proud 0.4 +- 0.1 (mesh h 0.05); bump interference with the socket (overlap with\n    bumps - plain, both stations, 15 deg runner) <= 2 mm3.",
+  "rule": "proud 0.4 +- 0.1 (mesh h 0.05); engagement = proud - sock_c >= 0.1 (lower\n    bound: it must click; the h 0.65 runner mesh can read 0.0 overlap at 0 deg, so the bound is taken from the fine key mesh); bump\n    interference with the socket (overlap with bumps - plain, both stations, 15 deg runner) <= 2 mm3.",
   "control": "KEY_BUMPS 'kit8' (must FAIL)",
   "flank_half_width_mid_mm": 3.271,
   "verdict": "PASS",
   "run": {
-   "commit": "910c1f4",
+   "commit": "5a4c0e4",
    "work_dirty": true,
-   "date": "2026-12-08 13:14",
+   "date": "2026-12-08 13:26",
+   "lock_holes": "cap15",
+   "cache": "m3",
+   "cars": "repo",
+   "chair_stl": true,
+   "require_chair_stl": ""
+  }
+ },
+ "click": {
+  "rows": {
+   "flank": {
+    "centre_xz": [
+     9.849,
+     2.151
+    ],
+    "pen_seated_mm": 0.0,
+    "pen_sliding_mm": 0.298,
+    "proud_mm3": 1.942,
+    "ok": true
+   },
+   "buried": {
+    "centre_xz": [
+     13.2,
+     2.364
+    ],
+    "pen_seated_mm": 0.0,
+    "pen_sliding_mm": 0.0,
+    "proud_mm3": 0.0,
+    "ok": false
+   }
+  },
+  "target_interference_mm": 0.3,
+  "rule": "(round-12 intent: bump 0.7, clearance 0.4):\n    sliding (dy 3..6 off the dimple, plain flank) the bump presses into the rail flank 0 < pen <= target + 0.05 (target\n    click_bump - rail_c = 0.3); seated (dy 0, in the 0.6 dimple) pen <= 0.05 (it clicks home, no preload); and the bump stands\n    proud of the tooth into the channel air (proud volume > 0). Mesh: d13.rail_heads (manifold, dimples in) vs manifold spheres.\n   ",
+  "control": "'buried' (old FS placement) must FAIL",
+  "verdict": "PASS",
+  "run": {
+   "commit": "5a4c0e4",
+   "work_dirty": true,
+   "date": "2026-12-08 13:26",
    "lock_holes": "cap15",
    "cache": "m3",
    "cars": "repo",

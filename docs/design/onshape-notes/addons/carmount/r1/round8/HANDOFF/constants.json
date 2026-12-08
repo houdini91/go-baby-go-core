@@ -11,7 +11,7 @@
  ],
  "frame": "chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-41.5 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis",
  "units": "mm, N, deg",
- "gate5": "READY pending CAD conditions (a)-(c) on #26 (D-cm-056: owner accepted DEV-1/2/3/5 and the fit table as recommended, 7 Dec; DEV-4 lead-accepted)",
+ "gate5": "READY pending CAD conditions (a)-(c) on #26 (D-cm-056: owner accepted DEV-1/2/3/5 and the fit table as recommended, 7 Dec, re-confirm asked 8 Dec; DEV-4 lead-accepted)",
  "constants": {
   "TILTS": {
    "value": [
@@ -106,9 +106,14 @@
     "dimple_on": "45 deg flank at z 3, along the flank normal",
     "bump_h": 0.7,
     "bump_r": 1.5,
-    "interference": 0.3
+    "interference": 0.3,
+    "bump_on": "chair tooth 45 deg face at the flank midpoint, apex bump_h proud of the tooth face (d13.click_bump_centres)",
+    "bump_centre_xz": [
+     9.8485,
+     2.1515
+    ]
    },
-   "why": "round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Click force: printed 50 mm coupon",
+   "why": "round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Round 13 (8 Dec, review #23 #2): the bump modelled on the tooth face; proofs13_l click: sliding 0.298, seated 0.0 (control: buried bump 0). Click force: printed 50 mm coupon C1",
    "source": "round13/work/d13.py L",
    "kind": "concept"
   },
@@ -969,6 +974,80 @@
      13.1,
      11.0,
      3.0
+    ],
+    "NUT_HEX_END": 5.9,
+    "NUT_POCKET_OVERRUN": 6.0,
+    "BORE_BELOW_NUT": 3.0,
+    "SPOOL_GRIP": 9.8,
+    "WELL_CAP": 12.0,
+    "WIN_NOSE_KEEP": 12.0,
+    "WIN_R": 7.0,
+    "WIN_MIN_AREA": 150.0,
+    "ZIP_TAIL": [
+     6.0,
+     12.0,
+     4.5
+    ],
+    "STACK_SCREW": [
+     24.0,
+     11.2,
+     3.8
+    ],
+    "FOOT_SCREW": [
+     [
+      -30.0,
+      0.0,
+      30.0
+     ],
+     [
+      5.0,
+      10.0,
+      3.5
+     ]
+    ],
+    "FOOT_ZIP": [
+     47.0,
+     1.75,
+     2.25
+    ],
+    "MARK_Y": [
+     110.0,
+     85.0,
+     60.0
+    ],
+    "CAR_O": [
+     [
+      32.7,
+      55.5,
+      65.2
+     ],
+     [
+      -119.7,
+      -96.9,
+      -87.2
+     ],
+     [
+      -119.7,
+      -96.9,
+      -87.2
+     ]
+    ],
+    "CHIN_DEPTH": [
+     [
+      52.0,
+      59.0,
+      63.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
     ]
    },
    "why": "lane B (#25): the numbers the FeatureScript reads, by FS name, from the d13 model the proofs ran on (not retyped)",

@@ -46,11 +46,11 @@ Ported from `round13/work/d13.py` (the geometry the round-13 proofs ran on), num
 **`GbG CM chair base (car-ready)`** (`gbgCmChairBase`).
 - Parameter: report static checks.
 - Finds the derived base, the one solid containing `CHAIR_FIND_PT`, and throws if it does not find exactly one.
-- Probes today's holes: it reports the measured centres against `CHAIR_HOLE_TODAY_Y`, and throws if a hole is missing.
-- Fills today's −33.4 hole and its counterbore, then cuts:
-  - per side, the channel minus the teeth, with lead-in lofts and click bumps;
-  - the detent Ø5.8 below z 7.4, the Ø6.6 bore and the snug Ø20.4 × 6.6 counterbore at `LOCK_CHAIR_Y`;
-  - the Ø13 access holes at `ACCESS_Y`;
+- Probes today's 4 holes at (±`CHAIR_HOLE_TODAY_X`, `CHAIR_HOLE_TODAY_Y`): it reports the measured centres, and a missing hole is a kit error (`gbgKitErr`).
+- Fills (round 13) today's 4 holes (`CHAIR_FILL`) and the x-axis bore inside the runner bands (`BORE_FILL`, D-cm-054), then cuts:
+  - per side, the channel minus the teeth, with lead-in lofts and the click bumps on the teeth's 45° faces (`clickBumpXZ`: 0.7 proud, 0.3 into the rail flank when sliding, free in the rail dimple at a position; proofs13_l `click`);
+  - the detent Ø5.8 below z 7.4, the Ø6.6 bore and the snug Ø18.4 × 6.6 counterbore (`CB_D`, `CB_DEPTH`) at `LOCK_CHAIR_Y` at x ±`RUN_X`;
+  - the Ø13 access hole at `ACCESS_Y` (round 13: y 16 only);
   - the back T-slot: lead-in at the bottom, 45° roof, no M5 slot.
 - Names the part `GBG-CH-BASE-CR`.
 
@@ -112,11 +112,10 @@ Rule from SKILL §7: never leave the review assembly broken. If a push breaks it
 
 ## 5. Constants pipeline
 
-- `gen_constants.py` reads `round8/HANDOFF/constants.json`, finds every FS constant by alias paths, and writes `cm_constants.fs` and `MISSING_CONSTANTS.md`.
-- Round-11 values that a closed decision superseded are replaced and reported (STALE: `ACCESS_Y` 16/44 → −58.4/16).
-- A missing REQUIRED key fails with exit 2 and nothing is written (tested).
-- `--strict` exits 1 while any constant is still PROVISIONAL (125 today).
-- After round 12 rewrites the JSON: re-run, `cmfs.py check`, `cmfs.py bundles`, then the `t_checks` stub. If round 12 uses new key names, add them to the alias list of that constant (one line each).
+- `round13/work/constants13.py` writes `round8/HANDOFF/constants.json` (frozen 8 Dec, D-cm-056) including a `CAD` block: every number the FS reads, by FS name, taken from the d13 model the proofs ran on.
+- `gen_constants.py` reads `CAD.<NAME>` first, then the legacy alias paths, and writes `cm_constants.fs` and `MISSING_CONSTANTS.md`: 161 constants, 115 from the json, 46 PROVISIONAL (kit8 profile shapes, labels, colours, review block, coupon, probe, part numbers).
+- A missing REQUIRED key fails with exit 2 and nothing is written. `--strict` exits 1 while any constant is still PROVISIONAL.
+- After a json change: re-run gen_constants, `cmfs.py check`, `fsequiv.py` (+ `RED=1`), `cmfs.py flat`, then `cmfs.py bundles` (the lead's session: it calls fs_modules.py).
 
 ## 6. Riskiest FS parts (expect the iterations here)
 
@@ -125,11 +124,11 @@ Rule from SKILL §7: never leave the review assembly broken. If a push breaks it
    - If R6 fails, the fallback is visible but the look changes.
    - Not built yet: the chin needs R_NOSE 10 (child legs).
 2. **`skRoundPoly` radius fit** on the clipped profiles (small-car chin at 0°: the chin is only ~28 long). A radius that does not fit throws with the vertex. Fix that by changing the radii in the constants, never by skipping.
-3. **The window clip + R6 + mouth rounds** (`windowPolys`, then `roundTry(R_MIN)` on the inner loops). Mouth edges are picked by point-in-polygon. Also, the tilt tack recess **must** sit under W1: the runner warns if not.
+3. **The window clip + R7 (`WIN_R`, d13's R7 opening since 8 Dec; was 6) + mouth rounds** (`windowPolys`, then `roundTry(R_MIN)` on the inner loops). Mouth edges are picked by point-in-polygon; a window whose R7 corners do not fit is a kit error (watch stub_runner_relief). No tack recess any more (round 13).
 4. **The key.**
    - It mixes the stack frame and the sheared slot frame (trim half-space, T extruded along `slotAxis`).
    - Its print orientation needs a flat bottom that isn't cut yet (TODO).
-   - The fillets on the trimmed front face are wrapped in try with a warning.
+   - The front-face rounds (`LAYER_R`, then `R_MIN`) are required: a failure is a kit error (the key is handled loose, child-reachable).
 5. **Foot soften**: concave edge selection (edges parallel to X and CONCAVE) and an R10 fillet across lobes, waist and spine.
 6. **Rail lead-in / tail lofts** (`xzLoft` of 8-point polygons), and the union with the outer-rounded runner top.
 7. **Chair T-slot tool**: an oblique extrude along `slotAxis`, a vertical lead-in loft at the open bottom, and a roof half-space.
@@ -144,11 +143,12 @@ Rule from SKILL §7: never leave the review assembly broken. If a push breaks it
 
 ## 7. Design findings from the prep (for the design lead; static checks reproduce them)
 
-- **Back gap at +25 when tilted.** The chair slides 25 along its OWN y, so the key moves only 25·cos(tilt) toward the seat back: 0 / −0.85 / −3.35 mm at 0 / 15 / 30° against the 25 layer. The chair stops short and the +25 bolt holes don't line up. The key also rises 6.5 / 12.5 mm against the stack. Round 11 moved the key horizontally, so it missed this.
-- **Click.** The bump (0.4) equals the slide clearance (0.4), so there's no interference and no click unless the chair is pushed to one side.
-- **Runner wall** between the −8.4 washer pocket (20.6 wide) and the front spool well (Ø21 at y 16): 3.6 mm along y, below the 4 mm rule. They are only 0.8 apart in z at 0°.
-- **Spool axis.** The runner spool bores run along chair z, but the spools sit car-vertical (kit8). At 15/30° the bolt axis is off by the tilt.
-- **Chair channel roof**: 18.8 bridge if the base prints pan-down (rule ≤ 11). This is ID idea 9, still open.
+Status 8 Dec (round 13, D-cm-055/056): the first five findings below are closed by round 13 as noted; the rest stand.
+- **Back gap at +25 when tilted.** CLOSED by the 25 layer at 25·cos(tilt) (`layerT`; D-cm-050 #10 + round-12 fix). Was: the key moves only 25·cos(tilt) toward the seat back, so a 25 mm layer left the chair short at 15/30°.
+- **Click.** CLOSED (8 Dec): the chair bump now stands 0.7 proud on the tooth's 45° face (0.3 into the rail flank when sliding, free in the 0.6 dimple at a position; proofs13_l `click`, control red). The click force is still coupon C1.
+- **Runner wall** −8.4 washer pocket vs the front spool well: round 13 washer layer 18.6 (Ø18 washers) and the true-teardrop well; covered by the round-13 layout ligaments (PASS).
+- **Spool axis.** CLOSED: the spool's bore and nut follow the runner bore (chair z); the boss, plate and key stay car-vertical.
+- **Chair channel roof**: now a 24.8 bridge if the base prints pan-down (rule ≤ 11): DEV-4, lead-accepted with coupon C5 (tree supports as the fallback).
 - **Domino lanes.** The socket is closed at the bottom and the tongue reaches w −28. Confirm which part slides down onto which; stub_back prints the stack, not the assembly motion.
 - **d12 key body** front is `yrp − 1.5`, inside the chair rear plane over v ±20, which would clash outside the slot mouth. Here `KEY_FRONT_GAP` = 0.
 - **d12 side label**: +x is "R" there; the chair convention makes +x LEFT.

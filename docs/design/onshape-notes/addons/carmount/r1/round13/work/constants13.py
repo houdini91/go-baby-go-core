@@ -48,8 +48,10 @@ C_ = {
                       'lead pick 1 (D-cm-053): 45 deg all the way to a 24 top. Lips 2.20x (teeth only), rear tooth 3.21x, rail coupon prints clean'),
     'RAIL_HEADS_Y': c(L['heads'], 'head B 31..84 (round 12)'),
     'TEETH_CHAIR_Y': c(L['teeth'], 'unchanged; held >= 1 at 0/+25, >= 2 clear at +50 (proofs12 layout PASS)'),
-    'CLICK': c(dict(dimples_y=list(L['dimples']), dimple_r=1.5, dimple_depth=L['dimple_d'], dimple_on='45 deg flank at z 3, along the flank normal', bump_h=L['click_bump'], bump_r=1.5, interference=round(L['click_bump'] - L['rail_c'], 2)),
-               'round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Click force: printed 50 mm coupon'),
+    'CLICK': c(dict(dimples_y=list(L['dimples']), dimple_r=1.5, dimple_depth=L['dimple_d'], dimple_on='45 deg flank at z 3, along the flank normal', bump_h=L['click_bump'], bump_r=CLICK_BUMP_R, interference=round(L['click_bump'] - L['rail_c'], 2),
+                    bump_on='chair tooth 45 deg face at the flank midpoint, apex bump_h proud of the tooth face (d13.click_bump_centres)',
+                    bump_centre_xz=[round(float(click_bump_centres(XR)[0][0] - XR), 4), round(float(click_bump_centres(XR)[0][1]), 4)]),
+               'round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Round 13 (8 Dec, review #23 #2): the bump modelled on the tooth face; proofs13_l click: sliding 0.298, seated 0.0 (control: buried bump 0). Click force: printed 50 mm coupon C1'),
     'TOOTH_LEADIN': c(L['tooth_leadin'], '1.5 x 45 deg at each tooth end'),
     'CHANNEL': c(dict(half_w=SLOT_HW, h=L['channel_h'], y=list(L['channel_y'])), 'chair channel 24.8 x 6.4, from y -51 (front closed: the rail never reaches ahead of chair y -47)'),
     'CHAIR_HOLES_TODAY_Y': c([-33.4, 54.5], 'MESH-measured on stl_l62 base: centres y -33.34..-33.39 and 54.49..54.54, Ø6.24-6.26 (proofs run 2026-12-05)', 'chair0_base section z 3 / 10', 'measured'),
@@ -133,6 +135,15 @@ def cad_block():
         WIN_POST=list(_d13.WIN_POST), CHIN_KEEP=list(_d13.CHIN_KEEP),
         FOOT_NUT_AF=_d13.FOOT_NUT_AF, FOOT_NUT_U=list(_d13.FOOT_NUT_U), FOOT_BLIND_WALL=_d13.FOOT_BLIND_WALL, FOOT_ZIP_DEEPER=_d13.FOOT_ZIP_DEEPER,
         VENT25=[list(_d13.VENT25[0]), list(_d13.VENT25[1])], DIAMOND44=list(_d13.DIAMOND44),
+        # #27 review (8 Dec): provisional FS constants that have a d13 source (named in d13, values unchanged)
+        NUT_HEX_END=_d13.NUT_HEX_END, NUT_POCKET_OVERRUN=_d13.NUT_POCKET_OVERRUN, BORE_BELOW_NUT=_d13.BORE_BELOW_NUT,
+        SPOOL_GRIP=_d13.SPOOL_GRIP, WELL_CAP=_d13.WELL_CAP, WIN_NOSE_KEEP=_d13.WIN_NOSE_KEEP, WIN_R=_d13.WIN_R, WIN_MIN_AREA=_d13.WIN_MIN_AREA,
+        ZIP_TAIL=list(_d13.ZIP_TAIL), STACK_SCREW=[L['stack_screw_w']] + list(_d13.STACK_HEAD),
+        FOOT_SCREW=[list(KK['foot_screw_z']), list(_d13.FOOT_SCREW_D)], FOOT_ZIP=list(_d13.FOOT_ZIP13),
+        MARK_Y=[L['marks'][k] for k in ('0', '25', 'DROP')],
+        # cars: CAR_O from the CARS dict (ESTIMATE shells), CHIN_DEPTH as d13 runner_sdf builds it (kit8 chin_depth(ceil(o) + 25), sized for +25)
+        CAR_O=[list(C_['CARS']['value']['o'][k]) for k in ('S', 'M', 'L')],
+        CHIN_DEPTH=[[float(KT.chin_depth(int(_m.ceil(o)) + 25)) if o > 0 else 0.0 for o in C_['CARS']['value']['o'][k]] for k in ('S', 'M', 'L')],
     )
 
 

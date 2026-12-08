@@ -52,9 +52,9 @@ export const RAIL_TAIL_TAPER = 3;
 export const RAIL_TAPER_SCALE = [0.62, 0.6];
 // click dimple sphere radius -- constants.json:CAD.DIMPLE_R (mm)
 export const DIMPLE_R = 1.5;
-// sphere centre outside the vertical top flank (depth = R - off = 0.4) -- constants.json:CAD.DIMPLE_X_OFF (mm)
+// rail dimple sphere centre x, from the rail top half-width (round 13: on the 45 deg flank normal at its midpoint, 0.6 deep) -- constants.json:CAD.DIMPLE_X_OFF (mm)
 export const DIMPLE_X_OFF = -2.3636;
-// dimple centre height on the vertical top flank -- constants.json:CAD.DIMPLE_Z (mm)
+// rail dimple sphere centre height (round 13: below the 45 deg flank midpoint along its normal) -- constants.json:CAD.DIMPLE_Z (mm)
 export const DIMPLE_Z = 2.3636;
 // bump on the chair tooth that drops into the dimple -- constants.json:CAD.CLICK_BUMP_H (mm)
 export const CLICK_BUMP_H = 0.7;
@@ -114,11 +114,11 @@ export const CHAIR_HOLE_TODAY_D = 6.3;
 export const CHAIR_FILL = [23, 0.3, 21];
 // M6 clearance -- constants.json:CAD.M6_BORE (mm)
 export const M6_BORE = 6.6;
-// snug chair counterbore: the 2 Ø20 washers bear on its wall -- constants.json:CAD.CB_D (mm)
+// snug chair counterbore: the 2 Ø18 washers bear on its wall (round 13: Ø18.4) -- constants.json:CAD.CB_D (mm)
 export const CB_D = 18.4;
 // 2 washers 3.2 + ISO 7380 head 3.3 + 0.1: head flush -- constants.json:CAD.CB_DEPTH (mm)
 export const CB_DEPTH = 6.6;
-// Ø20 washer thickness -- constants.json:CAD.WASHER_T (mm)
+// Ø18 washer thickness -- constants.json:CAD.WASHER_T (mm)
 export const WASHER_T = 1.6;
 // washers under each lock head -- constants.json:CAD.WASHERS (-)
 export const WASHERS = 2;
@@ -136,15 +136,15 @@ export const NUT_H = 5.2;
 export const NUT_AF = 10;
 // nut layer width in y: the flats bear (no spin, carries shear) -- constants.json:CAD.NUT_SLOT_Y (mm)
 export const NUT_SLOT_Y = 10.2;
-// washer layer width in y (Ø20 washer under the nut) -- constants.json:CAD.WASHER_SLOT_Y (mm)
+// washer layer width in y (Ø18 washer under the nut) -- constants.json:CAD.WASHER_SLOT_Y (mm)
 export const WASHER_SLOT_Y = 18.6;
-// pocket end past the bore axis (hex corner)  [PROVISIONAL] -- PROVISIONAL: round12/work/d12.py L (in progress, 2026-12-04) (corner at xc + 5.77) (mm)
+// pocket end past the bore axis (hex corner) -- constants.json:CAD.NUT_HEX_END (mm)
 export const NUT_HEX_END = 5.9;
-// tool runs this far outside the inner face  [PROVISIONAL] -- PROVISIONAL: round12/work/d12.py L (in progress, 2026-12-04) (xb - 6) (mm)
+// tool runs this far outside the inner face -- constants.json:CAD.NUT_POCKET_OVERRUN (mm)
 export const NUT_POCKET_OVERRUN = 6;
 // [rib r, interference] 2 crush ribs on the nut flats (nut stays when the runner is turned)  [PROVISIONAL] -- PROVISIONAL: FORM_LANGUAGE crush ribs; r5c NUT_RIB (mm)
 export const NUT_RIB = [0.3, 0.15];
-// clearance bore below the nut  [PROVISIONAL] -- PROVISIONAL: round12/work/d12.py L (in progress, 2026-12-04) (zb_n - 3) (mm)
+// clearance bore below the nut -- constants.json:CAD.BORE_BELOW_NUT (mm)
 export const BORE_BELOW_NUT = 3;
 // lock bolt length (ISO 7380 M6) -- constants.json:LOCK.bolt_l (mm)
 export const LOCK_BOLT_L = 30;
@@ -152,13 +152,13 @@ export const LOCK_BOLT_L = 30;
 export const ACCESS_D = 13;
 // one wood-screw type (pan head) for tacks and the foot -- constants.json:CAD.TACK (mm)
 export const TACK = [4.5, 45, 9, 3];
-// spool-bolt spot face Ø (ISO 7380 + Ø20 washer flush) -- constants.json:CAD.SPOT_D (mm)
+// spool-bolt spot face Ø (ISO 7380 + Ø18 washer flush) -- constants.json:CAD.SPOT_D (mm)
 export const SPOT_D = 21;
 // spot-face depth (0 deg) -- constants.json:CAD.SPOT_DEPTH (mm)
 export const SPOT_DEPTH = 5.2;
-// tilt runners: teardrop well so the spool bolt stays short -- constants.json:SPOOL_STATION.grip (mm)
+// tilt runners: teardrop well so the spool bolt stays short -- constants.json:CAD.SPOOL_GRIP (mm)
 export const SPOOL_GRIP = 9.8;
-// teardrop peak flattened at this distance (short bridge) -- constants.json:SPOOL_STATION.well_cap (mm)
+// teardrop peak flattened at this distance (short bridge) -- constants.json:CAD.WELL_CAP (mm)
 export const WELL_CAP = 12;
 // false = spool bores along chair z; round 13 resolved the mismatch: the spool bore + nut run along it, the boss / plate / key stay car-vertical  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K (bores along chair z); round 13 d13 spool13_sdf: the spool bore + nut follow the runner bore (-)
 export const SPOOL_AXIS_CAR = false;
@@ -168,19 +168,19 @@ export const WIN_BAND_Z = -20;
 export const WIN_FLANGE = 10;
 // solid +- around each spool well -- constants.json:WINDOWS.spool_keep (mm)
 export const WIN_SPOOL_KEEP = 15;
-// solid nose (from the nose plane)  [PROVISIONAL] -- PROVISIONAL: round12/work/d12.py L (in progress, 2026-12-04) (mm)
+// solid nose (from the nose plane) -- constants.json:CAD.WIN_NOSE_KEEP (mm)
 export const WIN_NOSE_KEEP = 12;
 // solid behind this y -- constants.json:WINDOWS.tail_y (mm)
 export const WIN_TAIL_Y = 81;
-// pill-corner radius -- constants.json:WINDOWS.r (mm)
-export const WIN_R = 6;
+// pill-corner radius (d13: every window point is covered by a 14 disc) -- constants.json:CAD.WIN_R (mm)
+export const WIN_R = 7;
 // every window >= this tall (30 deep): never a finger trap -- constants.json:WINDOWS.min_h (mm)
 export const WIN_MIN_H = 12;
-// smaller pieces are dropped (reported) -- constants.json:WINDOWS.min_area (mm2)
+// smaller pieces are dropped (reported) -- constants.json:CAD.WIN_MIN_AREA (mm2)
 export const WIN_MIN_AREA = 150;
-// [from tail, length x, width y] vertical zip slot (4.5 < 5.5: no trap)  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K tail pill zip slot (mm)
+// [from tail, length x, width y] vertical zip slot (4.5 < 5.5: no trap) -- constants.json:CAD.ZIP_TAIL (mm)
 export const ZIP_TAIL = [6, 12, 4.5];
-// position lines 0 / 25 / DROP: the chair rear-bottom edge (y 110 at z 0) lines up  [PROVISIONAL] -- PROVISIONAL: D-cm-050 #12; round12/work/d12.py L (in progress, 2026-12-04) marks (mm)
+// position lines 0 / 25 / DROP: the chair rear-bottom edge (y 110 at z 0) lines up -- constants.json:CAD.MARK_Y (mm)
 export const MARK_Y = [110, 85, 60];
 // texts of the position lines  [PROVISIONAL] -- PROVISIONAL: round12/work/d12.py L (in progress, 2026-12-04) (-)
 export const MARK_TXT = ["0", "25", "DROP"];
@@ -238,24 +238,24 @@ export const LAYERS = [11, 25, 44];
 export const LAYER_CODE = [[0, 1, 2], [[1, 2, 3], [2, 3], [3]]];
 // layer edge round  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K slab r (mm)
 export const LAYER_R = 1.5;
-// [w, head pocket Ø, depth] M6 ISO 7380 stack screw (D-cm-050 #8)  [PROVISIONAL] -- PROVISIONAL: round12/work/d12.py L (in progress, 2026-12-04) stack_screw_w, head pocket Ø11.2 x 3.8 (mm)
+// [w, head pocket Ø, depth] M6 ISO 7380 stack screw (D-cm-050 #8) -- constants.json:CAD.STACK_SCREW (mm)
 export const STACK_SCREW = [24, 11.2, 3.8];
 // [t, h, lobe x, lobe w, waist inset]  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K foot_t, foot_h, foot_lobe_x, lobe 30, waist inset 18 (mm)
 export const FOOT = [14, 90, 60, 30, 18];
 // [outline soften R, front edge R]  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K foot soften 10, front R_child*0.75 (mm)
 export const FOOT_R = [10, 6];
-// [[w rows], [clearance Ø, pocket Ø, pocket depth]] 4 used + 2 spare pan-head points  [PROVISIONAL] -- PROVISIONAL: round12/work/d12.py L (in progress, 2026-12-04) foot12_sdf (mm)
+// [[w rows], [clearance Ø, pocket Ø, pocket depth]] 4 used + 2 spare pan-head points -- constants.json:CAD.FOOT_SCREW (mm)
 export const FOOT_SCREW = [[-30, 0, 30], [5, 10, 3.5]];
 // foot M6 nut pocket u range (round 13: the nut drops in from the top) -- constants.json:CAD.FOOT_NUT_U (mm)
 export const FOOT_NUT_U = [2.5, 7.7];
-// [v, half straight, r] vertical zip slots through the lobes (round 13: tent roof, flanks TD_BETA; centre FOOT_ZIP_DEEPER behind mid-thickness)  [PROVISIONAL] -- PROVISIONAL: round8/work/kit8.py K (mm)
+// [v, half straight, r] vertical zip slots through the lobes (round 13: tent roof, flanks TD_BETA; centre FOOT_ZIP_DEEPER behind mid-thickness) -- constants.json:CAD.FOOT_ZIP (mm)
 export const FOOT_ZIP = [47, 1.75, 2.25];
 // car profiles: small Mercedes CLA45, Jeep Wrangler, Dune Racer -- constants.json:CARS.keys (-)
 export const CAR_KEYS = ["S", "M", "L"];
-// chair front past the seat edge per car x tilt (o > 0 -> chin)  [PROVISIONAL] -- PROVISIONAL: round8/work/build11.place() ESTIMATE car shells, run 2026-12-04 (mm)
+// chair front past the seat edge per car x tilt (o > 0 -> chin) -- constants.json:CAD.CAR_O (mm)
 export const CAR_O = [[32.7, 55.5, 65.2], [-119.7, -96.9, -87.2], [-119.7, -96.9, -87.2]];
-// chin section depth per car x tilt (sized for +25)  [PROVISIONAL] -- PROVISIONAL: round11 build logs (chin_depth(o + 25)) (mm)
-export const CHIN_DEPTH = [[52, 59, 62], [0, 0, 0], [0, 0, 0]];
+// chin section depth per car x tilt (sized for +25) -- constants.json:CAD.CHIN_DEPTH (mm)
+export const CHIN_DEPTH = [[52, 59, 63], [0, 0, 0], [0, 0, 0]];
 // seat depth (review seat block) -- constants.json:CARS.seat_d (mm)
 export const CAR_SEAT_D = [203.2, 355.6, 355.6];
 // runner bottom above the seat (spool boss = hard stop) -- constants.json:CARS.boss_proud (mm)
@@ -909,8 +909,11 @@ export function buildKey(context is Context, id is Id, tilt is number) returns Q
     // trim: keep y - LEAN z >= Y0 + gap (outside the chair rear plane)
     const hs = halfSpace(context, id + "hs", vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN));
     cutAway(context, id + "trim", body, hs, "key trim at the chair rear plane");
-    try { roundTry(context, id + "fr", edgesOf(faceOn(context, body, vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN))), [LAYER_R], "key front face edges"); }
-    catch (e) { warn(context, toString(e)); }
+    // the trimmed front face edges stand proud of the chair's rear plane only by KEY_FRONT_GAP, but the key is handled loose
+    // (child-reachable when off): R >= R_MIN is the owner rule, so a failed round is a kit error (#27 review), not a warning
+    const fe = edgesOf(faceOn(context, body, vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN)));
+    if (nOf(context, fe) == 0) guardFail(context, "key " ~ tilt ~ ": front face (trim plane) edges not found");
+    roundTry(context, id + "fr", fe, [LAYER_R, R_MIN], "key front face edges");
     stage(context, "key " ~ tilt ~ ": T tongue");
     // T in the slot, KEY_C clearance: neck through the lips, head behind them; swept along the (sheared) slot axis
     const s0 = SPINE[0] - SPINE[1] / 2;  const s1 = SPINE[0] + SPINE[1] / 2;
@@ -1134,6 +1137,17 @@ export function mirrorPts(P is array) returns array
     for (var p in P) o = append(o, [-p[0], p[1], p[2], p[3]]);
     return o;
 }
+// chair click bump centre [x, z] about the rail centre on flank side sx (round 13, d13 click_bump_centres): on the tooth's 45 deg
+// face at the flank midpoint (RAIL_PROF[2]..[3]), apex CLICK_BUMP_H proud of the tooth face (= the flank offset RAIL_C), so the
+// centre is (RAIL_C - CLICK_BUMP_H + DIMPLE_R) along the flank's outward normal. Sliding it presses CLICK_BUMP_H - RAIL_C into the
+// rail flank; at a position it sits free in the rail dimple (DIMPLE_R, same flank point).
+export function clickBumpXZ(sx is number) returns array
+{
+    const A = RAIL_PROF[2];  const B = RAIL_PROF[3];
+    const dx = B[0] - A[0];  const dz = B[1] - A[1];  const L = sqrt(dx * dx + dz * dz);
+    const k = RAIL_C - CLICK_BUMP_H + DIMPLE_R;
+    return [sx * ((A[0] + B[0]) / 2 + k * dz / L), (A[1] + B[1]) / 2 - k * dx / L];
+}
 // the teeth of one side (chair material kept inside the channel tool) with TOOTH_LEADIN lofts at both ends + click bumps
 export function teethTools(context is Context, id is Id, xc is number) returns Query
 {
@@ -1151,8 +1165,9 @@ export function teethTools(context is Context, id is Id, xc is number) returns Q
             const a = xzLoft(context, sid + "a", xc, y0, thin, y0 + TOOTH_LEADIN, full);
             const b = xzLoft(context, sid + "b", xc, y1 - TOOTH_LEADIN, full, y1, thin);
             tl = append(tl, unite(context, sid + "u", mid, qUnion([a, b]), "tooth " ~ y0));
-            // click bump: sphere on the slot wall at the tooth centre, CLICK_BUMP_H proud, at the rail dimple height
-            tl = append(tl, sphereW(context, sid + "bp", vector(xc + sx * (SLOT_HW + DIMPLE_R - CLICK_BUMP_H), (y0 + y1) / 2, DIMPLE_Z), DIMPLE_R));
+            // click bump at the tooth centre on the tooth's 45 deg face (review #27 #1: the old slot-wall bump was buried in solid)
+            const cb = clickBumpXZ(sx);
+            tl = append(tl, sphereW(context, sid + "bp", vector(xc + cb[0], (y0 + y1) / 2, cb[1]), DIMPLE_R));
             k += 1;
         }
     }
@@ -1986,7 +2001,8 @@ export function railCoupon(context is Context, id is Id) returns array
     {
         const P = sx > 0 ? lipPts(0) : mirrorPts(lipPts(0));
         teeth = append(teeth, xzPrism(context, id + ("t" ~ (sx + 1)), RUN_X, yc - tl / 2, P, tl));
-        teeth = append(teeth, sphereW(context, id + ("bp" ~ (sx + 1)), vector(RUN_X + sx * (SLOT_HW + DIMPLE_R - CLICK_BUMP_H), yc, DIMPLE_Z), DIMPLE_R));
+        const cb = clickBumpXZ(sx);          // the chair bump on the tooth's 45 deg face (as chairMods)
+        teeth = append(teeth, sphereW(context, id + ("bp" ~ (sx + 1)), vector(RUN_X + cb[0], yc, cb[1]), DIMPLE_R));
     }
     cutAway(context, id + "tc", ch, qUnion(teeth), "coupon channel minus tooth");
     cutAway(context, id + "cc", c, ch, "coupon chair slice");
@@ -2008,7 +2024,7 @@ export function reportAll(context is Context, id is Id, head is string, parts is
     else reportFeatureInfo(context, id, s);
 }
 
-annotation { "Feature Type Name" : "GbG CM chair base (car-ready)", "Feature Type Description" : "Car mount: channels + teeth, lock holes (detent, snug Ø20.4 counterbore), Ø13 access holes, back T-slot on the DERIVED chair base. Put a Derived feature (chair Main, base only) above it." }
+annotation { "Feature Type Name" : "GbG CM chair base (car-ready)", "Feature Type Description" : "Car mount: channels + teeth, today's holes + x-axis bore bands filled, lock holes (detent, snug Ø18.4 counterbore), Ø13 access hole, back T-slot on the DERIVED chair base. Put a Derived feature (chair Main, base only) above it." }
 export const gbgCmChairBase = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {

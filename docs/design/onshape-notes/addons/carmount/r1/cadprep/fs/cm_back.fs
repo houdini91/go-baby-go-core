@@ -100,8 +100,11 @@ export function buildKey(context is Context, id is Id, tilt is number) returns Q
     // trim: keep y - LEAN z >= Y0 + gap (outside the chair rear plane)
     const hs = halfSpace(context, id + "hs", vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN));
     cutAway(context, id + "trim", body, hs, "key trim at the chair rear plane");
-    try { roundTry(context, id + "fr", edgesOf(faceOn(context, body, vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN))), [LAYER_R], "key front face edges"); }
-    catch (e) { warn(context, toString(e)); }
+    // the trimmed front face edges stand proud of the chair's rear plane only by KEY_FRONT_GAP, but the key is handled loose
+    // (child-reachable when off): R >= R_MIN is the owner rule, so a failed round is a kit error (#27 review), not a warning
+    const fe = edgesOf(faceOn(context, body, vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN)));
+    if (nOf(context, fe) == 0) guardFail(context, "key " ~ tilt ~ ": front face (trim plane) edges not found");
+    roundTry(context, id + "fr", fe, [LAYER_R, R_MIN], "key front face edges");
     stage(context, "key " ~ tilt ~ ": T tongue");
     // T in the slot, KEY_C clearance: neck through the lips, head behind them; swept along the (sheared) slot axis
     const s0 = SPINE[0] - SPINE[1] / 2;  const s1 = SPINE[0] + SPINE[1] / 2;

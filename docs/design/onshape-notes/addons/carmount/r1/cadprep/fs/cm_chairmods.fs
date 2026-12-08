@@ -88,6 +88,17 @@ export function mirrorPts(P is array) returns array
     for (var p in P) o = append(o, [-p[0], p[1], p[2], p[3]]);
     return o;
 }
+// chair click bump centre [x, z] about the rail centre on flank side sx (round 13, d13 click_bump_centres): on the tooth's 45 deg
+// face at the flank midpoint (RAIL_PROF[2]..[3]), apex CLICK_BUMP_H proud of the tooth face (= the flank offset RAIL_C), so the
+// centre is (RAIL_C - CLICK_BUMP_H + DIMPLE_R) along the flank's outward normal. Sliding it presses CLICK_BUMP_H - RAIL_C into the
+// rail flank; at a position it sits free in the rail dimple (DIMPLE_R, same flank point).
+export function clickBumpXZ(sx is number) returns array
+{
+    const A = RAIL_PROF[2];  const B = RAIL_PROF[3];
+    const dx = B[0] - A[0];  const dz = B[1] - A[1];  const L = sqrt(dx * dx + dz * dz);
+    const k = RAIL_C - CLICK_BUMP_H + DIMPLE_R;
+    return [sx * ((A[0] + B[0]) / 2 + k * dz / L), (A[1] + B[1]) / 2 - k * dx / L];
+}
 // the teeth of one side (chair material kept inside the channel tool) with TOOTH_LEADIN lofts at both ends + click bumps
 export function teethTools(context is Context, id is Id, xc is number) returns Query
 {
@@ -105,8 +116,9 @@ export function teethTools(context is Context, id is Id, xc is number) returns Q
             const a = xzLoft(context, sid + "a", xc, y0, thin, y0 + TOOTH_LEADIN, full);
             const b = xzLoft(context, sid + "b", xc, y1 - TOOTH_LEADIN, full, y1, thin);
             tl = append(tl, unite(context, sid + "u", mid, qUnion([a, b]), "tooth " ~ y0));
-            // click bump: sphere on the slot wall at the tooth centre, CLICK_BUMP_H proud, at the rail dimple height
-            tl = append(tl, sphereW(context, sid + "bp", vector(xc + sx * (SLOT_HW + DIMPLE_R - CLICK_BUMP_H), (y0 + y1) / 2, DIMPLE_Z), DIMPLE_R));
+            // click bump at the tooth centre on the tooth's 45 deg face (review #27 #1: the old slot-wall bump was buried in solid)
+            const cb = clickBumpXZ(sx);
+            tl = append(tl, sphereW(context, sid + "bp", vector(xc + cb[0], (y0 + y1) / 2, cb[1]), DIMPLE_R));
             k += 1;
         }
     }

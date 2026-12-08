@@ -552,6 +552,226 @@
     3.0
    ],
    "ok": true
+  },
+  {
+   "name": "NUT_HEX_END",
+   "fs": 5.9,
+   "d13": 5.9,
+   "ok": true
+  },
+  {
+   "name": "NUT_POCKET_OVERRUN",
+   "fs": 6,
+   "d13": 6.0,
+   "ok": true
+  },
+  {
+   "name": "BORE_BELOW_NUT",
+   "fs": 3,
+   "d13": 3.0,
+   "ok": true
+  },
+  {
+   "name": "SPOOL_GRIP",
+   "fs": 9.8,
+   "d13": 9.8,
+   "ok": true
+  },
+  {
+   "name": "WELL_CAP",
+   "fs": 12,
+   "d13": 12.0,
+   "ok": true
+  },
+  {
+   "name": "WIN_NOSE_KEEP",
+   "fs": 12,
+   "d13": 12.0,
+   "ok": true
+  },
+  {
+   "name": "WIN_R",
+   "fs": 7,
+   "d13": 7.0,
+   "ok": true
+  },
+  {
+   "name": "WIN_MIN_AREA",
+   "fs": 150,
+   "d13": 150.0,
+   "ok": true
+  },
+  {
+   "name": "ZIP_TAIL",
+   "fs": [
+    6,
+    12,
+    4.5
+   ],
+   "d13": [
+    6.0,
+    12.0,
+    4.5
+   ],
+   "ok": true
+  },
+  {
+   "name": "STACK_SCREW",
+   "fs": [
+    24,
+    11.2,
+    3.8
+   ],
+   "d13": [
+    24.0,
+    11.2,
+    3.8
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_SCREW",
+   "fs": [
+    [
+     -30,
+     0,
+     30
+    ],
+    [
+     5,
+     10,
+     3.5
+    ]
+   ],
+   "d13": [
+    [
+     -30.0,
+     0.0,
+     30.0
+    ],
+    [
+     5.0,
+     10.0,
+     3.5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_ZIP",
+   "fs": [
+    47,
+    1.75,
+    2.25
+   ],
+   "d13": [
+    47.0,
+    1.75,
+    2.25
+   ],
+   "ok": true
+  },
+  {
+   "name": "MARK_Y",
+   "fs": [
+    110,
+    85,
+    60
+   ],
+   "d13": [
+    110.0,
+    85.0,
+    60.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "CLICK_BUMP_H",
+   "fs": 0.7,
+   "d13": 0.7,
+   "ok": true
+  },
+  {
+   "name": "DIMPLE_R",
+   "fs": 1.5,
+   "d13": 1.5,
+   "ok": true
+  },
+  {
+   "name": "CAR_O",
+   "fs": [
+    [
+     32.7,
+     55.5,
+     65.2
+    ],
+    [
+     -119.7,
+     -96.9,
+     -87.2
+    ],
+    [
+     -119.7,
+     -96.9,
+     -87.2
+    ]
+   ],
+   "d13": [
+    [
+     32.7,
+     55.5,
+     65.2
+    ],
+    [
+     -119.7,
+     -96.9,
+     -87.2
+    ],
+    [
+     -119.7,
+     -96.9,
+     -87.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "CHIN_DEPTH",
+   "fs": [
+    [
+     52,
+     59,
+     63
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "d13": [
+    [
+     52.0,
+     59.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "ok": true
   }
  ],
  "shapes": [
@@ -604,10 +824,10 @@
    "note": ""
   },
   {
-   "check": "foot zip roof ridge u (slotTentPts)",
+   "check": "foot zip roof ridge u (slotTentPts vs d13 foot12_sdf)",
    "fs": 2.9141,
    "d13": 2.9141,
-   "tol": 1e-06,
+   "tol": 0.02,
    "ok": true,
    "note": "d13 NOTE: ridge at u 2.9"
   },
@@ -684,28 +904,44 @@
    "note": ""
   },
   {
-   "check": "diamond u half-height (diamondPts)",
-   "fs": 13.1,
-   "d13": 13.1,
+   "check": "diamond edge distance (diamondPts vs d13 layer12_sdf 44)",
+   "fs": 8.424,
+   "d13": 8.424,
+   "tol": 0.02,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "vent teardrop apex u (pillTdPts vs d13 layer12_sdf 25)",
+   "fs": 7.6107,
+   "d13": 7.6107,
+   "tol": 0.02,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "spool socket half-width at h 2 (spoolTools vs d13 runner_sdf 15)",
+   "fs": 3.3801,
+   "d13": 3.3801,
+   "tol": 0.05,
+   "ok": true,
+   "note": "apex at the face 14.39 from the station (RUN_W/2 15.0)"
+  },
+  {
+   "check": "chair click bump centre x (clickBumpXZ vs d13)",
+   "fs": 9.8485,
+   "d13": 9.8485,
    "tol": 1e-06,
    "ok": true,
    "note": ""
   },
   {
-   "check": "diamond w half-width (diamondPts)",
-   "fs": 11,
-   "d13": 11.0,
+   "check": "chair click bump centre z (clickBumpXZ vs d13)",
+   "fs": 2.1515,
+   "d13": 2.1515,
    "tol": 1e-06,
    "ok": true,
-   "note": ""
-  },
-  {
-   "check": "spool socket half-width at the runner face",
-   "fs": 4.1081,
-   "d13": 4.1081,
-   "tol": 1e-09,
-   "ok": true,
-   "note": "apex 14.39 from the station (RUN_W/2 15.0)"
+   "note": "apex 0.70 proud of the tooth face, 0.30 into the flank"
   },
   {
    "check": "spool key bump outer y (spoolKey)",

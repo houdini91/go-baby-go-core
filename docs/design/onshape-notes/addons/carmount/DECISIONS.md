@@ -469,6 +469,7 @@ What PASSes:
 - the bore fill (D-cm-054);
 - layout and ligaments; stop gap at 0/+25; tilt code; ahead, clash and drop;
 - the rail wall at the lock stations (cap15 1.60); the spool socket; foot anti-spin and membrane;
+- (8 Dec) the click, now modelled: chair bump on the tooth face, mesh 0.298 into the flank sliding / 0.0 seated (proofs13_l `click`, control red); the spool-key bumps (0.184 engagement);
 - the tent wall: AT LIMIT 1.50, pre-existing;
 - the stack and layer traps; the chair Ø13 and window traps; the −33.4 / −8.4 lock bores with the nuts in (−58.4 nut-in: condition a);
 - tacks on every allowed car and tilt;
@@ -541,8 +542,15 @@ If DEV-1/2/3/5 are accepted as written, no constant changes.
 Status (6 Dec): DRAFT (builder@). Lead to confirm; owner for DEV-1/2/3/5; CAD (#26) for (a)–(c).
 **Status (8 Dec): the owner decided DEV-1/2/3/5 and the fit table (D-cm-056). Gate 5 = READY pending CAD conditions (a)–(c) on #26.** constants.json is FROZEN: freeze_blocked_by = [], deferred_to_cad = (a), (b), (c).
 
-## D-cm-056 (2026-12-08) Owner takes the recommended option on everything open for gate 5. CLOSED.
-Owner (Mikey, group, 7 Dec), quote: **"Go ahead with recommend"**. Relayed by lead@ 8 Dec. Each item is the recommendation in D-cm-055:
+## D-cm-056 (2026-12-08) Owner takes the recommended option on everything open for gate 5. Status: CONFIRMED, PENDING RE-CONFIRM (asked in the group 8 Dec, after the pictures).
+Owner (Mikey, group, 7 Dec), quote: **"Go ahead with recommend"**. Relayed by lead@ 8 Dec.
+Where each option came from: the lead's mail to Mikey of 6 Dec, one batch. DEV-1 = item 2, DEV-2 = item 4, DEV-5 = item 5, the fit table = item 6, DEV-3 = item 7 ("A (recommended): accept on the pivot model (12.4×), plus a print + load test of the base edge"). Each "A" below is the option marked recommended in that mail.
+Timing, as it happened:
+- 6 Dec: the options mail (items 2, 4–7).
+- Before the answer: homebase posted the DEV-1 picture in the group.
+- 7 Dec: Mikey: "Go ahead with recommend".
+- 8 Dec: the DEV-2, DEV-3, DEV-5 and fit-table pictures were posted (AFTER the answer). The lead asked Mikey in the group to re-confirm "recommend" now that he has seen them. Until he does, these items are confirmed on the text options only; his answer goes here.
+The items:
 - **DEV-1 A:** the hardware is always in whenever the part is reachable (the M6 stack screw, the lock bolts, the pocket nuts). The assembly sheet gets "store unused layers away from children" (r1/round13/ASSEMBLY.md, "Safety rules").
 - **DEV-2 A:** the small car at position 0 only (1.41× conservative / 10.7× pivot). In the assembly sheet.
 - **DEV-3 A:** accepted on the pivot model (12.4×; strict 1.64×). A print + load test of the base front edge is added to the coupons: C6 in cadprep/setup/OWNER_ACTIONS.md.
