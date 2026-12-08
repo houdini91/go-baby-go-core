@@ -57,9 +57,7 @@ c('LOCK_RUNNER_Y', ['LOCK_RUNNER_Y'], None, '', 'mm', 'runner lock stations: pos
 c('ACCESS_Y', ['ACCESS_Y'], None, '', 'mm', 'Ø13 pan access holes = tack points (rear tack through the spare lock bore -58.4, front through the spool bore 16)')
 c('R_GEN', ['R.general'], None, '', 'mm', 'general outer round on the runner')
 c('RUN_R_OUTER', ['RUNNER.r_outer'], [[6.0, 6.0, 6.0], [6.0, 6.0, 6.0], [6.0, 6.0, 6.0]], 'round13/work/d13.py outer_round_min (constants13 CAD)', 'mm',
-  'outer-loop round of the runner per car x tilt: d13 rounds R_GEN (R_NOSE on the chin), clamped by the local section thickness; the FS rounds the loop (on chin runners: the loop minus the chin set) with ONE radius = d13\'s smallest there, down to 0.5. The chin set is rounded first at R_PROF_CONVEX (#27 smoke 2)')
-c('CHIN_SPLIT_DY', ['RUNNER.chin_split_dy'], 1.5, 'round13/work/d13.py CHIN_SPLIT_DY (lane B smoke 2)', 'mm',
-  'chin edge set = outer-loop edges whose midpoint lies ahead of y = seat edge - CHIN_GAP + this (the vertical chin edge is in, the R8 concave arc behind it is out)')
+  'outer-loop round of the runner per car x tilt: d13 rounds R_GEN (R_NOSE on the chin), clamped by the local section thickness; the FS rounds the whole loop (one tangent chain) with ONE radius = d13\'s smallest, down to 0.5, and on chin runners <= 4 (d13.fs_outer_round: what Onshape builds, smokes 1-3; DEVIATION rows in fsequiv)')
 c('R_NOSE', ['R.nose_chin'], None, '', 'mm', 'nose / chin round (child-leg reach)')
 c('R_MIN', ['R.min'], None, '', 'mm', 'minimum round on any finger-reachable edge (owner rule)')
 

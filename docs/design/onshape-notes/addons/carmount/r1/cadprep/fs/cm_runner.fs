@@ -73,16 +73,6 @@ export function railHead(context is Context, id is Id, y0 is number, y1 is numbe
     return unite(context, id + "u", mid, qUnion([lin, lout]), "rail head " ~ y0);
 }
 
-// edges of `face` whose midpoint lies ahead of y = yj (ahead true: y < yj; false: the others). Evaluated now (transient), so call
-// it again after an op that changes the face.
-export function edgesAhead(context is Context, face is Query, yj is number, ahead is boolean) returns Query
-{
-    var out = [];
-    for (var e in evaluateQuery(context, edgesOf(face)))
-        if ((edgeMid(context, e)[1] < yj) == ahead) out = append(out, e);
-    return qUnion(out);
-}
-
 // the solid runner: profile prism, outer rounds, bed chamfer, rail heads, click dimples
 export function runnerBody(context is Context, id is Id, tilt is number, car is number) returns map
 {
@@ -92,21 +82,10 @@ export function runnerBody(context is Context, id is Id, tilt is number, car is 
     stage(context, "runner " ~ tilt ~ ": outer rounds");
     const outer = faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0));
     if (nOf(context, outer) != 1) throw regenError("runner " ~ tilt ~ ": outboard face not found (" ~ nOf(context, outer) ~ ")");
-    // #27 smoke 2: Onshape rounds an edge set at ONE radius, d13 clamps per location. On a chin runner the chin set (edges ahead of
-    // seat edge - CHIN_GAP + CHIN_SPLIT_DY: chin face, bottom, slant, nose) is rounded first at R_PROF_CONVEX: its profile corners
-    // are R_PROF_CONVEX arcs a few mm apart, and a larger round collapses them into each other (S0: R6 / R5.5 failed on the whole
-    // loop, R4 built; d13 is 5.68..10 there, so the FS is smaller, never larger). The rest = RUN_R_OUTER (d13's smallest there).
-    // Fallbacks are visible warnings: the rest steps down to the chin radius (matched at the junction), then R_MIN.
-    const o = CAR_O[car][tiltIx(tilt)];
-    var rChin = undefined;
-    var rest = edgesOf(outer);
-    if (o > 0)
-    {
-        const yj = CHAIR_FRONT_Y + o - CHIN_GAP + CHIN_SPLIT_DY;
-        rChin = roundTry(context, id + "rc", edgesAhead(context, outer, yj, true), [R_PROF_CONVEX, R_MIN], "runner " ~ tilt ~ " chin edges");
-        rest = edgesAhead(context, faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0)), yj, false);
-    }
-    const r = roundTry(context, id + "ro", rest, [RUN_R_OUTER[car][tiltIx(tilt)], R_PROF_CONVEX, R_MIN], "runner " ~ tilt ~ " outer edges");
+    // ONE radius for the whole outer loop (the loop is one tangent chain: Onshape will not fillet part of it, smoke 3), RUN_R_OUTER.
+    // d13 clamps per location; RUN_R_OUTER is d13's smallest, and on chin runners also <= R_PROF_CONVEX (the chin's R4 profile arcs:
+    // R6 / R5.5 failed in Onshape, R4 built in smoke 1). DEVIATION rows in fsequiv. Below it = a visible warning (R_MIN).
+    const r = roundTry(context, id + "ro", edgesOf(outer), [RUN_R_OUTER[car][tiltIx(tilt)], R_MIN], "runner " ~ tilt ~ " outer edges");
     stage(context, "runner " ~ tilt ~ ": bed chamfer");
     const bed = faceOn(context, body, vector(RUN_XB, 0, 0), vector(-1, 0, 0));
     bedChamfer(context, id + "bc", edgesOf(bed), BED_CHAMFER_DEG, "runner " ~ tilt);
@@ -125,7 +104,7 @@ export function runnerBody(context is Context, id is Id, tilt is number, car is 
             k += 1;
         }
     cutAway(context, id + "dmc", body, qUnion(dm), "click dimples");
-    return { "body" : body, "r" : r, "rChin" : rChin };
+    return { "body" : body, "r" : r };
 }
 
 // (x, z) section of a pocket layer z0..z1 open at the bed side x = xa, its outboard end at xe a TENT (peak +x = up in print,
@@ -280,7 +259,7 @@ export function buildRunner(context is Context, id is Id, tilt is number, car is
     const nw = reliefCuts(context, id, body, tilt, car);
     if (side < 0) opTransform(context, id + "mi", { "bodies" : body, "transform" : mirX() });
     return { "body" : body, "r" : rb.r, "windows" : nw,
-             "info" : "runner " ~ tilt ~ " deg side " ~ side ~ ": outer R" ~ rb.r ~ (rb.rChin == undefined ? "" : " (chin R" ~ rb.rChin ~ ")") ~ ", " ~ nw ~ " window(s)" };
+             "info" : "runner " ~ tilt ~ " deg side " ~ side ~ ": outer R" ~ rb.r ~ ", " ~ nw ~ " window(s)" };
 }
 // the lock + spool stations (split out of buildRunner so the MCP stubs stay <= 30 KB; same order and ids)
 export function stationCuts(context is Context, id is Id, body is Query, tilt is number)

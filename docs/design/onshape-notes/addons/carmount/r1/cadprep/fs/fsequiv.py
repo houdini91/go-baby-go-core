@@ -78,7 +78,7 @@ def expected():
         'MARK_Y': [L['marks'][k] for k in ('0', '25', 'DROP')],
         'CLICK_BUMP_H': L['click_bump'], 'RAIL_C': L['rail_c'], 'DIMPLE_R': d13.CLICK_BUMP_R,
         'CAR_O': [[d13.fwd0_for(k, t)[2]['o'] for t in (0, 15, 30)] for k in ('S', 'M', 'L')],
-        'RUN_R_OUTER': [[math.floor(d13.outer_round_min(t, d13.fwd0_for(k, t)[2]['o'], 'rest') * 2) / 2 for t in (0, 15, 30)] for k in ('S', 'M', 'L')],
+        'RUN_R_OUTER': [[d13.fs_outer_round(t, d13.fwd0_for(k, t)[2]['o']) for t in (0, 15, 30)] for k in ('S', 'M', 'L')],
         'CHIN_DEPTH': [[float(d13.KT.chin_depth(int(math.ceil(d13.fwd0_for(k, t)[2]['o'])) + 25)) if d13.fwd0_for(k, t)[2]['o'] > 0 else 0.0
                         for t in (0, 15, 30)] for k in ('S', 'M', 'L')],
     }
@@ -276,18 +276,20 @@ def _window_rows_at(C, r, th):
 
 
 def chin_round_rows(C):
-    """#27 smoke 2: on chin runners the FS rounds the chin edge set at R_PROF_CONVEX (Onshape: one radius per set; the chin's
-    R_PROF_CONVEX profile arcs collapse into each other above it). DEVIATION from d13 (which clamps per location, 5.68..10 on the
-    chin): recorded, and it must stay SMALLER than d13 everywhere on the chin (never a sharper-than-d13 promise the other way)."""
+    """#27 smokes 1-3: on chin runners the FS rounds the WHOLE outer loop at RUN_R_OUTER = 4 (Onshape: one radius per tangent
+    chain, a split set is refused; R6 / R5.5 failed, R4 built). DEVIATION from d13, which clamps per location: rest of the loop R6,
+    chin R10 clamped (min 5.68 on S0). Reported per part; it must stay SMALLER than d13 (rounder than d13 is never promised)."""
     rows = []
     for j, th in enumerate((0, 15, 30)):
         o = C['CAR_O'][0][j]
         if o <= 0:
             continue
-        ref = d13.outer_round_min(th, d13.fwd0_for('S', th)[2]['o'], 'chin')
-        fs = float(C['R_PROF_CONVEX'])
-        rows.append(dict(check='S%d chin edge round (DEVIATION: FS one radius <= d13 smallest)' % th, fs=round(fs, 4), d13=round(ref, 4), tol=0.0,
-                         ok=fs <= ref and fs >= C['R_MIN'], note='d13 R_NOSE %g clamped by 0.88 x half-thickness; FS R_PROF_CONVEX (built in smoke 1)' % C['R_NOSE']))
+        od = d13.fwd0_for('S', th)[2]['o']
+        fs = float(C['RUN_R_OUTER'][0][j])
+        for part, what in (('rest', 'rest of the loop (d13 R_GEN)'), ('chin', 'chin (d13 R_NOSE clamped)')):
+            ref = d13.outer_round_min(th, od, part)
+            rows.append(dict(check='S%d outer round, %s: DEVIATION, FS <= d13' % (th, what), fs=round(fs, 4), d13=round(ref, 4), tol=0.0,
+                             ok=C['R_MIN'] <= fs <= ref, note='FS one radius for the loop (Onshape smokes 1-3); FS smaller by %.2f' % (ref - fs)))
     return rows
 
 

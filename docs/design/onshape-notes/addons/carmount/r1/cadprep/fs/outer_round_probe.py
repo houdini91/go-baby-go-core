@@ -20,4 +20,4 @@ for i, car in enumerate(('S', 'M', 'L')):
         line = '%s%-2d o %7.1f  d13 min round all %.2f' % (car, th, o, r)
         if o > 0:
             line += ' | rest %.2f chin %.2f' % (d13.outer_round_min(th, o, 'rest'), d13.outer_round_min(th, o, 'chin'))
-        print(line + ' -> FS RUN_R_OUTER %s, chin R_PROF_CONVEX %s' % (lit.get('RUN_R_OUTER', [[None] * 3] * 3)[i][j], lit.get('R_PROF_CONVEX')))
+        print(line + ' -> FS RUN_R_OUTER %s (whole loop)' % lit.get('RUN_R_OUTER', [[None] * 3] * 3)[i][j])

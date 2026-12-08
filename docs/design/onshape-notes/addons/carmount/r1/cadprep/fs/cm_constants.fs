@@ -39,10 +39,8 @@ export const LOCK_RUNNER_Y = [-58.4, -33.4, -8.4];
 export const ACCESS_Y = [16];
 // general outer round on the runner -- constants.json:CAD.R_GEN (mm)
 export const R_GEN = 6;
-// outer-loop round of the runner per car x tilt: d13 rounds R_GEN (R_NOSE on the chin), clamped by the local section thickness; the FS rounds the loop (on chin runners: the loop minus the chin set) with ONE radius = d13's smallest there, down to 0.5. The chin set is rounded first at R_PROF_CONVEX (#27 smoke 2) -- constants.json:CAD.RUN_R_OUTER (mm)
-export const RUN_R_OUTER = [[6, 6, 6], [5, 6, 6], [5, 6, 6]];
-// chin edge set = outer-loop edges whose midpoint lies ahead of y = seat edge - CHIN_GAP + this (the vertical chin edge is in, the R8 concave arc behind it is out) -- constants.json:CAD.CHIN_SPLIT_DY (mm)
-export const CHIN_SPLIT_DY = 1.5;
+// outer-loop round of the runner per car x tilt: d13 rounds R_GEN (R_NOSE on the chin), clamped by the local section thickness; the FS rounds the whole loop (one tangent chain) with ONE radius = d13's smallest, down to 0.5, and on chin runners <= 4 (d13.fs_outer_round: what Onshape builds, smokes 1-3; DEVIATION rows in fsequiv) -- constants.json:CAD.RUN_R_OUTER (mm)
+export const RUN_R_OUTER = [[4, 4, 4], [5, 6, 6], [5, 6, 6]];
 // nose / chin round (child-leg reach) -- constants.json:CAD.R_NOSE (mm)
 export const R_NOSE = 10;
 // minimum round on any finger-reachable edge (owner rule) -- constants.json:CAD.R_MIN (mm)

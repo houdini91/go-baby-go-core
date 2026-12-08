@@ -158,7 +158,16 @@ def runner_window12(theta, prof, o=0):
     return unary_union(gs)
 
 
-CHIN_SPLIT_DY = 1.5     # lane B (#27 smoke 2): the FS chin edge set = outer-loop edges ahead of (seat edge - chin gap + this)
+CHIN_SPLIT_DY = 1.5     # reporting only: the chin = outer-loop points ahead of (seat edge - chin gap + this)
+CHIN_LOOP_R_FS = 4.0    # lane B (#27 smokes 1-3): Onshape builds a chin runner's ONE-radius outer loop at R4 (kit8 R_PROF_CONVEX
+                        # chin arcs); R6 / R5.5 failed, and a split set is refused (the loop is one tangent chain)
+
+
+def fs_outer_round(theta, o):
+    """the ONE outer-loop radius the FeatureScript builds (RUN_R_OUTER): d13's smallest applied round, down to 0.5, and on chin
+    runners (o > 0) also <= CHIN_LOOP_R_FS. A DEVIATION from d13 on chin runners (fsequiv reports rest and chin vs this)."""
+    r = math.floor(outer_round_min(theta, o) * 2) / 2
+    return min(r, CHIN_LOOP_R_FS) if o > 0 else r
 
 
 def outer_round_min(theta, o, part='all'):

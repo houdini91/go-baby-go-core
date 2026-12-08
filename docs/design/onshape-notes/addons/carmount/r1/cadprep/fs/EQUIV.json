@@ -739,9 +739,9 @@
    "name": "RUN_R_OUTER",
    "fs": [
     [
-     6,
-     6,
-     6
+     4,
+     4,
+     4
     ],
     [
      5,
@@ -756,9 +756,9 @@
    ],
    "d13": [
     [
-     6.0,
-     6.0,
-     6.0
+     4.0,
+     4.0,
+     4.0
     ],
     [
      5.0,
@@ -1087,28 +1087,52 @@
    "ok": true
   },
   {
-   "check": "S0 chin edge round (DEVIATION: FS one radius <= d13 smallest)",
+   "check": "S0 outer round, rest of the loop (d13 R_GEN): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 6.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.00"
+  },
+  {
+   "check": "S0 outer round, chin (d13 R_NOSE clamped): DEVIATION, FS <= d13",
    "fs": 4.0,
    "d13": 5.6813,
    "tol": 0.0,
    "ok": true,
-   "note": "d13 R_NOSE 10 clamped by 0.88 x half-thickness; FS R_PROF_CONVEX (built in smoke 1)"
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 1.68"
   },
   {
-   "check": "S15 chin edge round (DEVIATION: FS one radius <= d13 smallest)",
+   "check": "S15 outer round, rest of the loop (d13 R_GEN): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 6.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.00"
+  },
+  {
+   "check": "S15 outer round, chin (d13 R_NOSE clamped): DEVIATION, FS <= d13",
    "fs": 4.0,
    "d13": 6.16,
    "tol": 0.0,
    "ok": true,
-   "note": "d13 R_NOSE 10 clamped by 0.88 x half-thickness; FS R_PROF_CONVEX (built in smoke 1)"
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.16"
   },
   {
-   "check": "S30 chin edge round (DEVIATION: FS one radius <= d13 smallest)",
+   "check": "S30 outer round, rest of the loop (d13 R_GEN): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 6.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.00"
+  },
+  {
+   "check": "S30 outer round, chin (d13 R_NOSE clamped): DEVIATION, FS <= d13",
    "fs": 4.0,
    "d13": 6.3017,
    "tol": 0.0,
    "ok": true,
-   "note": "d13 R_NOSE 10 clamped by 0.88 x half-thickness; FS R_PROF_CONVEX (built in smoke 1)"
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.30"
   }
  ],
  "fs_derived_not_compared": [
