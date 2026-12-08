@@ -1,21 +1,21 @@
 FeatureScript 3112;
 import(path : "onshape/std/common.fs", version : "3112.0");
-export const RAIL_TOP = 18;
+export const RAIL_TOP = 24;
 export const RAIL_C = 0.4;
 export const RAIL_LEADIN = 4;
 export const TEETH_Y = [[-18, 0], [58, 76]];
 export const LOCK_CHAIR_Y = [-33.4, -8.4];
-export const ACCESS_Y = [-58.4, 16];
+export const ACCESS_Y = [16];
 export const RAIL_TAIL_TAPER = 3;
 export const RAIL_TAPER_SCALE = [0.62, 0.6];
 export const DIMPLE_R = 1.5;
-export const DIMPLE_X_OFF = 1.1;
-export const DIMPLE_Z = 4.5;
-export const CLICK_BUMP_H = 0.4;
+export const DIMPLE_X_OFF = -2.3636;
+export const DIMPLE_Z = 2.3636;
+export const CLICK_BUMP_H = 0.7;
 export const CHANNEL_H = 6.4;
-export const CHANNEL_Y = [-100, 125];
+export const CHANNEL_Y = [-51, 125];
 export const TOOTH_LEADIN = 1.5;
-export const RUN_X = 45;
+export const RUN_X = 41.5;
 export const RUN_W = 30;
 export const CHAIR_FRONT_Y = -90;
 export const CHAIR_REAR_Y0 = 110;
@@ -24,9 +24,9 @@ export const PAN_TOP_Z = 20;
 export const CHAIR_FIND_PT = [0, 0, 10];
 export const CHAIR_HOLE_TODAY_Y = [-33.4, 54.5];
 export const CHAIR_HOLE_TODAY_D = 6.3;
-export const CHAIR_FILL = [21.6, 0.5, 19.9];
+export const CHAIR_FILL = [23, 0.3, 21];
 export const M6_BORE = 6.6;
-export const CB_D = 20.4;
+export const CB_D = 18.4;
 export const CB_DEPTH = 6.6;
 export const PARK_DETENT = [6.4, 7.4, 5.8];
 export const ACCESS_D = 13;
@@ -37,7 +37,9 @@ export const COLORS = { "runner" : [0.2, 0.45, 0.8, 1], "spool" : [0.25, 0.25, 0
 export const COUPON = [50, 20, 40];
 export const PROBE = [0.3, 3];
 export const PN = { "runner" : "GBG-CM-RUN", "spool" : "GBG-CM-SPL", "key" : "GBG-CM-KEY", "layer" : "GBG-CM-LAY", "foot" : "GBG-CM-FOOT", "base" : "GBG-CH-BASE-CR", "coupon" : "GBG-CM-CPN" };
-export const RAIL_PROF = [[-6, -0.5], [6, -0.5], [6, 0], [9, 3], [9, 6], [-9, 6], [-9, 3], [-6, 0]];
+export const BORE_FILL = [-17.77, 8, 6.9, 15.9, 18];
+export const CHAIR_HOLE_TODAY_X = 45;
+export const RAIL_PROF = [[-6, -0.5], [6, -0.5], [6, 0], [12, 6], [12, 6], [-12, 6], [-12, 6], [-6, 0]];
 export const SLOT_HW = RAIL_TOP / 2 + RAIL_C;
 export const CB_FLOOR = PAN_TOP_Z - CB_DEPTH;
 export const RUN_XB = RUN_X - RUN_W / 2;
@@ -58,6 +60,17 @@ export function one(context is Context, q is Query, what is string) returns Quer
 const b = evaluateQuery(context, qBodyType(q, BodyType.SOLID));
 if (size(b) != 1) throw regenError(what ~ ": expected 1 solid, found " ~ size(b));
 return b[0];
+}
+export function kitErr(context is Context, what is string)
+{
+var prev = "";
+try silent { prev = getVariable(context, "gbgKitErr"); if (prev != "") prev = prev ~ "; "; }
+setVariable(context, "gbgKitErr", prev ~ what);
+}
+export function guardFail(context is Context, what is string)
+{
+kitErr(context, what);
+throw regenError(what);
 }
 export function warnings(context is Context) returns string { var w = ""; try silent { w = getVariable(context, "cmWarn"); } return w; }
 export function stage(context is Context, st is string) { setVariable(context, "cmStage", st); }
@@ -251,6 +264,7 @@ const cyls = evaluateQuery(context, qGeometry(qOwnedByBody(base, EntityType.FACE
 for (var s in [-1, 1])
 for (var y in CHAIR_HOLE_TODAY_Y)
 {
+const xh = s * CHAIR_HOLE_TODAY_X;
 var best = undefined; var bd = PROBE[1];
 for (var f in cyls)
 {
@@ -258,13 +272,30 @@ const sd = evSurfaceDefinition(context, { "face" : f });
 if (abs(sd.radius / millimeter - CHAIR_HOLE_TODAY_D / 2) > PROBE[0]) continue;
 if (abs(dot(sd.coordSystem.zAxis, vector(0, 0, 1))) < 1 - MERGE_TOL) continue;
 const o = sd.coordSystem.origin / millimeter;
-const d = norm(vector(o[0] - s * RUN_X, o[1] - y));
+const d = norm(vector(o[0] - xh, o[1] - y));
 if (d < bd) { bd = d; best = o; }
 }
-if (best == undefined) throw regenError("chair hole probe: no Ø" ~ CHAIR_HOLE_TODAY_D ~ " hole within " ~ PROBE[1] ~ " of (" ~ s * RUN_X ~ ", " ~ y ~ ")");
-rep = rep ~ "hole (" ~ s * RUN_X ~ ", " ~ y ~ ") at (" ~ roundToPrecision(best[0], 2) ~ ", " ~ roundToPrecision(best[1], 2) ~ ") d " ~ roundToPrecision(bd, 2) ~ "; ";
+if (best == undefined) guardFail(context, "chair hole probe: no Ø" ~ CHAIR_HOLE_TODAY_D ~ " hole within " ~ PROBE[1] ~ " of (" ~ xh ~ ", " ~ y ~ ")");
+rep = rep ~ "hole (" ~ xh ~ ", " ~ y ~ ") at (" ~ roundToPrecision(best[0], 2) ~ ", " ~ roundToPrecision(best[1], 2) ~ ") d " ~ roundToPrecision(bd, 2) ~ "; ";
 }
 return rep;
+}
+export function fillTools(context is Context, id is Id) returns Query
+{
+var fills = [];
+var k = 0;
+for (var s in [-1, 1])
+{
+for (var y in CHAIR_HOLE_TODAY_Y)
+{
+fills = append(fills, cylW(context, id + ("fi" ~ k), vector(s * CHAIR_HOLE_TODAY_X, y, CHAIR_FILL[1]), vector(s * CHAIR_HOLE_TODAY_X, y, CHAIR_FILL[2]), CHAIR_FILL[0] / 2));
+k += 1;
+}
+const xc = s * RUN_X;
+fills = append(fills, boxW(context, id + ("bf" ~ (s + 1)), vector(xc - BORE_FILL[4], BORE_FILL[0] - BORE_FILL[1] / 2, BORE_FILL[2]),
+vector(xc + BORE_FILL[4], BORE_FILL[0] + BORE_FILL[1] / 2, BORE_FILL[3])));
+}
+return qUnion(fills);
 }
 export function lipPts(inset is number) returns array
 {
@@ -324,20 +355,8 @@ export function chairMods(context is Context, id is Id, base is Query) returns m
 {
 stage(context, "chair: probe today's holes");
 const rep = probeHoles(context, base);
-stage(context, "chair: fill today's lock-hole counterbores");
-var fills = [];
-var k = 0;
-for (var s in [-1, 1])
-for (var y in CHAIR_HOLE_TODAY_Y)
-{
-var reused = false;
-for (var yl in LOCK_CHAIR_Y) if (abs(yl - y) < CB_D / 2) reused = true;
-if (!reused) continue;
-fills = append(fills, cylW(context, id + ("fi" ~ k), vector(s * RUN_X, y, CHAIR_FILL[1]), vector(s * RUN_X, y, CHAIR_FILL[2]), CHAIR_FILL[0] / 2));
-k += 1;
-}
-var b = base;
-if (size(fills) > 0) b = unite(context, id + "fu", base, qUnion(fills), "chair base + fills");
+stage(context, "chair: fill today's holes + the x-axis bore bands");
+const b = unite(context, id + "fu", base, fillTools(context, id + "fl"), "chair base + fills");
 var tools = [];
 for (var s in [-1, 1])
 {
