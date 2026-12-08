@@ -463,6 +463,12 @@ export function carIx(car is string) returns number
         if (CAR_KEYS[i] == car) return i;
     throw regenError("car profile '" ~ car ~ "' is not one of " ~ toString(CAR_KEYS));
 }
+// D-cm-056 fit table (owner): is car `car` built at `tilt`? (FIT_TILTS, CAR_KEYS order). cm_features fitGuard refuses the rest.
+export function inFitTable(tilt is number, car is number) returns boolean
+{
+    for (var t in FIT_TILTS[car]) if (abs(t - tilt) < EPS) return true;
+    return false;
+}
 // runner underside (= seat plane) at runner y, chair frame
 export function zBot(tilt is number, y is number) returns number { return -RUN_H0 - (RUN_TAIL_Y - y) * tanD(tilt); }
 // rail top z at runner y (RAIL_H under a rail head, 0 elsewhere)
@@ -1966,13 +1972,8 @@ export function runnerName(tilt is number, car is number, side is number) return
     return PN.runner ~ tilt2(tilt) ~ (CAR_O[car][tiltIx(tilt)] > 0 ? "C" : "") ~ "-" ~ sideCode(side) ~ " runner " ~ tiltCode(tilt) ~ " (" ~ CAR_KEYS[car] ~ ")";
 }
 
-// D-cm-056 fit table (owner): a car is built only at its listed tilts (S 0; M 0/15/30; L 0). Anything else is a kit error,
-// raised before any geometry is made.
-export function inFitTable(tilt is number, car is number) returns boolean
-{
-    for (var t in FIT_TILTS[car]) if (abs(t - tilt) < EPS) return true;
-    return false;
-}
+// D-cm-056 fit table (owner): a car is built only at its listed tilts (S 0; M 0/15/30; L 0; cm_geom inFitTable). Anything else
+// is a kit error, raised before any geometry is made.
 export function fitGuard(context is Context, tilt is number, car is number)
 {
     if (!inFitTable(tilt, car))

@@ -19,6 +19,11 @@ export const cmStubRunner = defineFeature(function(context is Context, id is Id,
                 for (var side in [1, -1])
                 {
                     if (definition.caseN >= 0 && definition.caseN != k) { k += 1;  continue; }
+                    if (!inFitTable(tilt, carIx(car)))                       // D-cm-056: nobody builds this runner
+                    {
+                        const skip = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " side " ~ side ~ " -> skipped: not in fit table";
+                        println(skip);  sum = sum ~ "\n-- " ~ skip;  k += 1;  continue;
+                    }
                     setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // per case (smoke 8 Dec)
                     const cid = id + ("c" ~ k);
                     var line = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " side " ~ side ~ " -> ";

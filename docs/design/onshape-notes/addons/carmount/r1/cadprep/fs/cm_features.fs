@@ -33,13 +33,8 @@ export function runnerName(tilt is number, car is number, side is number) return
     return PN.runner ~ tilt2(tilt) ~ (CAR_O[car][tiltIx(tilt)] > 0 ? "C" : "") ~ "-" ~ sideCode(side) ~ " runner " ~ tiltCode(tilt) ~ " (" ~ CAR_KEYS[car] ~ ")";
 }
 
-// D-cm-056 fit table (owner): a car is built only at its listed tilts (S 0; M 0/15/30; L 0). Anything else is a kit error,
-// raised before any geometry is made.
-export function inFitTable(tilt is number, car is number) returns boolean
-{
-    for (var t in FIT_TILTS[car]) if (abs(t - tilt) < EPS) return true;
-    return false;
-}
+// D-cm-056 fit table (owner): a car is built only at its listed tilts (S 0; M 0/15/30; L 0; cm_geom inFitTable). Anything else
+// is a kit error, raised before any geometry is made.
 export function fitGuard(context is Context, tilt is number, car is number)
 {
     if (!inFitTable(tilt, car))
