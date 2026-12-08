@@ -4238,16 +4238,16 @@
     "note": "forward pull-off is held by the 4 front M6 (lock check); uplift by the runners (teeth + bolts); the groove is open at the bottom and 2.5 mm above the tongue at 30/+25 so the key never pries a layer up. ESTIMATE."
    },
    "run": {
-    "commit": "f5691c4",
+    "commit": "10e4327",
     "work_dirty": false,
-    "date": "2026-12-06 17:50",
+    "date": "2026-12-08 13:53",
     "lock_holes": "cap15",
     "cache": "m3",
     "cars": "repo",
     "chair_stl": true,
     "require_chair_stl": "1",
     "fn": "back",
-    "s": 30.0,
+    "s": 30.6,
     "bore_fill": "bands"
    }
   },
@@ -5664,16 +5664,16 @@
    },
    "verdict": "PASS",
    "run": {
-    "commit": "f5691c4",
+    "commit": "10e4327",
     "work_dirty": false,
-    "date": "2026-12-06 17:50",
+    "date": "2026-12-08 13:53",
     "lock_holes": "cap15",
     "cache": "m3",
     "cars": "repo",
     "chair_stl": true,
     "require_chair_stl": "1",
     "fn": "ahead",
-    "s": 4.1,
+    "s": 4.3,
     "bore_fill": "bands"
    }
   },
@@ -5723,16 +5723,16 @@
    "verdict": "PASS",
    "note": "runners and the T key vs the chair base (Jeep). Section method (0.5 mm z slices).",
    "run": {
-    "commit": "f5691c4",
+    "commit": "10e4327",
     "work_dirty": false,
-    "date": "2026-12-06 17:50",
+    "date": "2026-12-08 13:52",
     "lock_holes": "cap15",
     "cache": "m3",
     "cars": "repo",
     "chair_stl": true,
     "require_chair_stl": "1",
     "fn": "clash",
-    "s": 21.1,
+    "s": 31.4,
     "bore_fill": "bands"
    }
   },
@@ -5741,11 +5741,39 @@
     {
      "theta": 0,
      "hits": [],
+     "click_contacts": [
+      [
+       12.5,
+       0,
+       1.55,
+       1.57
+      ],
+      [
+       12.5,
+       0,
+       1.55,
+       1.57
+      ]
+     ],
      "chair_rear_at_drop": 62.44
     },
     {
      "theta": 30,
      "hits": [],
+     "click_contacts": [
+      [
+       12.5,
+       0,
+       1.47,
+       1.59
+      ],
+      [
+       12.5,
+       0,
+       1.47,
+       1.59
+      ]
+     ],
      "chair_rear_at_drop": -19.78
     }
    ],
@@ -5754,19 +5782,29 @@
     "mm3": 67621.42,
     "red": true
    },
+   "click_allowance": {
+    "per_runner_mm3": 1.98,
+    "rule": "the chair without its click bumps <= 1.0 mm3 (unchanged); the bumps alone <= bumps per runner x the spherical cap at the design interference (bump - rail_c) x 1.25",
+    "design_at_slide_12_5_mm3": 1.57,
+    "control": {
+     "name": "bumps 1.0 proud (0.6 into the flank), 0 deg slide step 12.5",
+     "mm3": 5.97,
+     "red": true
+    }
+   },
    "verdict": "PASS",
-   "note": "chair + arm rests + mid back + the T key vs runners and stack along the path (Jeep). The last slide step stops 0.5 short of the stop (contact is the stop).",
+   "note": "chair + arm rests + mid back + the T key vs runners and stack along the path (Jeep). The last slide step stops 0.5 short of the stop (contact is the stop). Click contacts (bump on the rail flank, within the allowance) are listed, not counted as hits.",
    "run": {
-    "commit": "f5691c4",
+    "commit": "10e4327",
     "work_dirty": false,
-    "date": "2026-12-06 17:50",
+    "date": "2026-12-08 13:51",
     "lock_holes": "cap15",
     "cache": "m3",
     "cars": "repo",
     "chair_stl": true,
     "require_chair_stl": "1",
     "fn": "drop",
-    "s": 35.3,
+    "s": 50.9,
     "bore_fill": "bands"
    }
   },
@@ -5877,14 +5915,14 @@
   "0 drop: chair base onto the runners": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 371.1,
+   "s": 363.8,
    "rows": [
     {
      "rule": "PINCH-5",
-     "value": 3834.0,
+     "value": 3804.5,
      "limit": "<= 0.0 mm2",
      "verdict": "FAIL",
-     "note": "min seated gap 0.00; 5-12 band seated 4602 mm2"
+     "note": "min seated gap 0.00; 5-12 band seated 4652 mm2"
     }
    ],
    "controls": [
@@ -5893,13 +5931,15 @@
      "verdict": "FAIL",
      "expect": "FAIL",
      "ok": true,
-     "note": "closing area 3899 mm2"
+     "note": "closing area 3862 mm2"
     }
    ],
+   "n": 40000,
+   "runners_decimated": false,
    "run": {
-    "commit": "fa2a31f",
+    "commit": "10e4327",
     "work_dirty": false,
-    "date": "2026-12-06 17:18",
+    "date": "2026-12-08 13:54",
     "lock_holes": "cap15",
     "cache": "m3",
     "cars": "repo",
@@ -5934,14 +5974,14 @@
   "0 slide 50 to the stop: chair": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 139.3,
+   "s": 105.7,
    "rows": [
     {
      "rule": "PINCH-5",
-     "value": 516.0,
+     "value": 521.1,
      "limit": "<= 0.0 mm2",
      "verdict": "FAIL",
-     "note": "min seated gap 0.05; 5-12 band seated 1508 mm2"
+     "note": "min seated gap 0.05; 5-12 band seated 1506 mm2"
     }
    ],
    "controls": [
@@ -5950,13 +5990,13 @@
      "verdict": "FAIL",
      "expect": "FAIL",
      "ok": true,
-     "note": "closing area 516 mm2"
+     "note": "closing area 521 mm2"
     }
    ],
    "run": {
-    "commit": "fa2a31f",
+    "commit": "10e4327",
     "work_dirty": false,
-    "date": "2026-12-06 17:26",
+    "date": "2026-12-08 14:00",
     "lock_holes": "cap15",
     "cache": "m3",
     "cars": "repo",
@@ -6002,14 +6042,14 @@
   "30 slide 50 to the stop: chair": {
    "rc": 1,
    "verdict": "FAIL",
-   "s": 36.4,
+   "s": 91.6,
    "rows": [
     {
      "rule": "PINCH-5",
-     "value": 516.0,
+     "value": 521.1,
      "limit": "<= 0.0 mm2",
      "verdict": "FAIL",
-     "note": "min seated gap 0.20; 5-12 band seated 1501 mm2"
+     "note": "min seated gap 0.20; 5-12 band seated 1498 mm2"
     }
    ],
    "controls": [
@@ -6018,13 +6058,13 @@
      "verdict": "FAIL",
      "expect": "FAIL",
      "ok": true,
-     "note": "closing area 516 mm2"
+     "note": "closing area 521 mm2"
     }
    ],
    "run": {
-    "commit": "f5691c4",
+    "commit": "10e4327",
     "work_dirty": false,
-    "date": "2026-12-06 17:57",
+    "date": "2026-12-08 14:02",
     "lock_holes": "cap15",
     "cache": "m3",
     "cars": "repo",
@@ -6128,9 +6168,9 @@
   "flank_half_width_mid_mm": 3.271,
   "verdict": "PASS",
   "run": {
-   "commit": "5a4c0e4",
-   "work_dirty": true,
-   "date": "2026-12-08 13:26",
+   "commit": "10e4327",
+   "work_dirty": false,
+   "date": "2026-12-08 13:54",
    "lock_holes": "cap15",
    "cache": "m3",
    "cars": "repo",
@@ -6166,9 +6206,9 @@
   "control": "'buried' (old FS placement) must FAIL",
   "verdict": "PASS",
   "run": {
-   "commit": "5a4c0e4",
-   "work_dirty": true,
-   "date": "2026-12-08 13:26",
+   "commit": "10e4327",
+   "work_dirty": false,
+   "date": "2026-12-08 13:53",
    "lock_holes": "cap15",
    "cache": "m3",
    "cars": "repo",
