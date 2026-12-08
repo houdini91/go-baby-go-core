@@ -48,7 +48,7 @@ export function runnerProfile(tilt is number, car is number) returns array
         P = append(P, pt(yc, -dep, rv, 0));
         P = append(P, pt(yc - CHIN_SHAPE[0] * (yc - yn), -dep, rv, 0));
         P = append(P, pt(yn + CHIN_NOSE[0], -min(CHIN_NOSE[1], dep), rv, 0));    // kit8: the underside bends into the nose here
-        P = append(P, pt(yn, -CHIN_SHAPE[1], rv, 0));
+        P = append(P, pt(yn, -CHIN_SHAPE[1], CHIN_NOSE_R, 0));                   // R4 + R4 does not fit on the 6 mm nose face
     }
     P = append(P, pt(yn, 0, rv, 0));
     const fw = carFwd(tilt);

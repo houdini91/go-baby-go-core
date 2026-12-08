@@ -292,6 +292,134 @@ def _fs_plan(C, cut=True):
     return body.difference(cutter)
 
 
+def _dedupe(P, tol=0.01):
+    """cm_geom dedupe"""
+    out = []
+    for p in P:
+        if out and math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) < tol:
+            q = out[-1]; out[-1] = [q[0], q[1], max(q[2], p[2]), p[3]]; continue
+        out.append(list(p))
+    while len(out) > 2 and math.hypot(out[0][0] - out[-1][0], out[0][1] - out[-1][1]) < tol:
+        out.pop()
+    return out
+
+
+def _clip_r(P, a, b, d, rnew, eps=1e-6):
+    """cm_geom clipHalf with corner radii (new corners get rnew)"""
+    out, n = [], len(P)
+    for i in range(n):
+        p, q = P[i], P[(i + 1) % n]
+        fp = a * p[0] + b * p[1] - d; fq = a * q[0] + b * q[1] - d
+        if fp <= eps: out.append(list(p))
+        if (fp <= eps) != (fq <= eps):
+            if abs(p[3]) > eps: raise ValueError('clipHalf crosses a curved edge')
+            t = fp / (fp - fq); out.append([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, rnew, 0.0])
+    return _dedupe(out)
+
+
+def fs_runner_profile(C, tilt, car, nose_pt=True):
+    """cm_runner runnerProfile, ported line by line: [[y, z, r, bulge], ...] (nose_pt False = without CHIN_NOSE, the red control)"""
+    j = C['TILTS'].index(tilt)
+    o = C['CAR_O'][car][j]; yn, yt = C['RUN_NOSE_Y'], C['RUN_TAIL_Y']
+    rv, rc = C['R_PROF_CONVEX'], C['R_PROF_CONCAVE']; flat = abs(tilt) < 1e-6
+    zb = lambda y: -C['RUN_H0'] - (yt - y) * math.tan(math.radians(tilt))
+    P = [[yt, 0.0, rv, 0.0], [yt, zb(yt), rv, 0.0]]
+    if flat:
+        a = C['SPOOL_Y'][0] + C['BELLY_LAND']; b = C['SPOOL_Y'][1] - C['BELLY_LAND']
+        P += [[b, zb(b), 0.0, C['BELLY']], [a, zb(a), 0.0, 0.0]]
+    if o <= 0:
+        ns = C['NOSE_SKI']; ys = yn + ns[0]; zf = zb(ys)
+        if flat:
+            b2 = C['SPOOL_Y'][0] - C['BELLY_LAND']
+            P += [[b2, zb(b2), 0.0, C['BELLY_FRONT']], [ys + C['BELLY_LAND'], zb(ys + C['BELLY_LAND']), 0.0, 0.0]]
+        P += [[ys, zf, C['R_PROF_SKI'], 0.0], [yn + ns[2], zf + ns[1], rv, 0.0], [yn, min(-ns[1], zf + ns[3]), rv, 0.0]]
+    else:
+        ye = C['CHAIR_FRONT_Y'] + o; yc = ye - C['CHIN_GAP']; zeb = zb(ye)
+        dep = max(C['CHIN_DEPTH'][car][j], -zeb + (C['R_GEN'] if flat else 0))
+        P += [[yc, zeb, rc, 0.0], [yc, -dep, rv, 0.0], [yc - C['CHIN_SHAPE'][0] * (yc - yn), -dep, rv, 0.0]]
+        if nose_pt:
+            P.append([yn + C['CHIN_NOSE'][0], -min(C['CHIN_NOSE'][1], dep), rv, 0.0])
+        P.append([yn, -C['CHIN_SHAPE'][1], C.get('CHIN_NOSE_R', rv), 0.0])
+    P.append([yn, 0.0, rv, 0.0])
+    fw = (-math.cos(math.radians(tilt)), -math.sin(math.radians(tilt)))
+    nd = -C['CHAIR_FRONT_Y'] * math.cos(math.radians(tilt)) - C['NOSE_MARGIN']
+    return _clip_r(_dedupe(P), fw[0], fw[1], nd, rv)
+
+
+def corner_fit(P, tol=0.01, min_turn=1.0):
+    """cm_geom cornerData's fit test, ported: [] when every corner fits, else the messages the FS would throw"""
+    n = len(P); T = [0.0] * n; bad = []
+    for i in range(n):
+        pp, p, pn = P[i - 1], P[i], P[(i + 1) % n]
+        if p[2] <= 0: continue
+        if abs(pp[3]) > 1e-6 or abs(p[3]) > 1e-6: bad.append('rounded corner %d touches a bulged edge' % i); continue
+        A = (p[0] - pp[0], p[1] - pp[1]); Cv = (pn[0] - p[0], pn[1] - p[1])
+        la, lc = math.hypot(*A), math.hypot(*Cv)
+        if la < 1e-6 or lc < 1e-6: bad.append('zero-length edge at %d' % i); continue
+        ph = math.acos(max(-1.0, min(1.0, (A[0] * Cv[0] + A[1] * Cv[1]) / (la * lc))))
+        if ph < math.radians(min_turn): continue
+        T[i] = p[2] * math.tan(ph / 2)
+    for i in range(n):
+        j = (i + 1) % n; L = math.hypot(P[j][0] - P[i][0], P[j][1] - P[i][1])
+        if T[i] + T[j] > L + tol:
+            bad.append('radii R%g + R%g do not fit on edge %d (%.1f long) at (%.1f, %.1f)' % (P[i][2], P[j][2], i, L, P[i][0], P[i][1]))
+    return bad
+
+
+def profile_fit_rows(C):
+    """#27 smoke 5: every runnerProfile (S/M/L x 0/15/30) through cornerData's fit test, offline; red control = the S0 nose corner
+    at R_PROF_CONVEX (the smoke-5 failure)"""
+    rows = []
+    built = {'S': (0,), 'M': (0, 15, 30), 'L': (0,)}             # D-cm-056 fit table (owner): the runners that get built
+    for car, k in enumerate(C['CAR_KEYS']):
+        for th in C['TILTS']:
+            bad = corner_fit(fs_runner_profile(C, th, car))
+            inb = th in built[k]
+            rows.append(dict(check='profile corners fit (cornerData): %s%d%s' % (k, th, '' if inb else ' (INFO: not in the fit table)'),
+                             fs=float(len(bad)), d13=0.0, tol=0.0, ok=(not bad) or not inb,
+                             note=('; '.join(bad)[:90]) + (' -> would throw if built' if bad and not inb else '')))
+    C2 = dict(C); C2['CHIN_NOSE_R'] = C['R_PROF_CONVEX']
+    bad = corner_fit(fs_runner_profile(C2, 0, 0))
+    rows.append(dict(check='RED control: S0 nose corner at R%g (smoke 5)' % C['R_PROF_CONVEX'], fs=float(len(bad)), d13=0.0, tol=0.0, ok=bool(bad),
+                     note=('; '.join(bad)[:90] or 'NOT red') + ' (must not fit)'))
+    return rows
+
+
+def fs_outline(P, seg=24):
+    """the FS outline as drawn (skRoundPoly): tangent arcs at rounded corners, bulge arcs on edges -> shapely polygon"""
+    from shapely.geometry import Polygon
+    n = len(P); S, E, Cc = [None] * n, [None] * n, [None] * n
+    area = sum(P[i][0] * P[(i + 1) % n][1] - P[(i + 1) % n][0] * P[i][1] for i in range(n)); ori = 1 if area >= 0 else -1
+    for i in range(n):
+        pp, p, pn = P[i - 1], P[i], P[(i + 1) % n]
+        S[i] = E[i] = (p[0], p[1])
+        if p[2] <= 0: continue
+        A = np.array([p[0] - pp[0], p[1] - pp[1]], float); A /= np.linalg.norm(A)
+        Cv = np.array([pn[0] - p[0], pn[1] - p[1]], float); Cv /= np.linalg.norm(Cv)
+        ph = math.acos(max(-1.0, min(1.0, float(A @ Cv))))
+        if ph < math.radians(1.0): continue
+        t = p[2] * math.tan(ph / 2); cur = np.array(p[:2], float)
+        S[i] = tuple(cur - A * t); E[i] = tuple(cur + Cv * t)
+        bis = (Cv - A) / np.linalg.norm(Cv - A); Cc[i] = (cur + bis * (p[2] / math.cos(ph / 2)), p[2])
+    pts = []
+    for i in range(n):
+        if Cc[i] is not None:
+            c, r = np.array(Cc[i][0]), Cc[i][1]
+            a0 = math.atan2(S[i][1] - c[1], S[i][0] - c[0]); a1 = math.atan2(E[i][1] - c[1], E[i][0] - c[0])
+            da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+            pts += [(c[0] + r * math.cos(a0 + da * s), c[1] + r * math.sin(a0 + da * s)) for s in np.linspace(0, 1, seg)]
+        else:
+            pts.append(E[i])
+        j = (i + 1) % n
+        if abs(P[i][3]) > 1e-6:                                    # bulge arc from E[i] to S[j], sagitta INTO the polygon
+            a0, a1 = np.array(E[i], float), np.array(S[j], float); d = a1 - a0; L = np.linalg.norm(d); nrm = np.array([-d[1], d[0]]) / L * ori
+            h = P[i][3]; R = (L * L / 4 + h * h) / (2 * h); mid = (a0 + a1) / 2; c = mid + nrm * (h - R) * 1.0
+            th0 = math.atan2(a0[1] - c[1], a0[0] - c[0]); th1 = math.atan2(a1[1] - c[1], a1[0] - c[0])
+            da = (th1 - th0 + math.pi) % (2 * math.pi) - math.pi
+            pts += [(c[0] + R * math.cos(th0 + da * s), c[1] + R * math.sin(th0 + da * s)) for s in np.linspace(0, 1, seg)][1:-1]
+    return Polygon(pts).buffer(0)
+
+
 def _fs_chin_profile(C, car, j, nose_pt=True):
     """cm_runner runnerProfile, tilt 0, chin branch (sharp vertices), then kit8's corner buffers (convex R4, concave R8)"""
     from shapely.geometry import Polygon
@@ -328,8 +456,9 @@ def nose_rows(C):
             kp = d13.KT.runner_profile(th, int(math.ceil(o)))
         finally:
             d13.KT.chin_depth = _cd
-        for np_, what in ((True, 'S%d chin profile: FS vs kit8 runner_profile, Hausdorff' % th), (False, 'RED control: S%d chin without the (nose + 6, -10) point' % th)):
-            fp, yc = _fs_chin_profile(C, 0, j, np_)
+        yc = C['CHAIR_FRONT_Y'] + o - C['CHIN_GAP']
+        for np_, what in ((True, 'S%d chin profile: FS (as drawn) vs kit8 runner_profile, Hausdorff' % th), (False, 'RED control: S%d chin without the (nose + 6, -10) point' % th)):
+            fp = fs_outline(fs_runner_profile(C, th, 0, np_))
             Wc = box(yn - 2.0, -70.0, yc - 1.0, 1.0)            # the chin ahead of its back face
             h = fp.intersection(Wc).boundary.hausdorff_distance(kp.intersection(Wc).boundary)
             ok = h <= 0.5 if np_ else h > 0.5
@@ -366,7 +495,7 @@ def main():
     for k, v in exp.items():
         got = lit.get(k, 'MISSING')
         rows.append(dict(name=k, fs=got, d13=v, ok=same(got, v)))
-    sh = shape_rows(lit) + window_rows(lit) + chin_round_rows(lit) + nose_rows(lit)
+    sh = shape_rows(lit) + window_rows(lit) + chin_round_rows(lit) + nose_rows(lit) + profile_fit_rows(lit)
     nf = sum(not r['ok'] for r in rows) + sum(not r['ok'] for r in sh)
     for r in rows:
         print('%-4s %-20s fs %-40s d13 %s' % ('ok' if r['ok'] else 'FAIL', r['name'], json.dumps(r['fs'])[:40], json.dumps(r['d13'], default=float)[:60]))

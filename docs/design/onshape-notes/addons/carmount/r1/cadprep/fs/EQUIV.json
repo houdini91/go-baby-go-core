@@ -1157,8 +1157,8 @@
    "note": "window x 29.5..56.5, y -90.0..-68.0 (must be > tol)"
   },
   {
-   "check": "S0 chin profile: FS vs kit8 runner_profile, Hausdorff",
-   "fs": 0.212,
+   "check": "S0 chin profile: FS (as drawn) vs kit8 runner_profile, Hausdorff",
+   "fs": 0.265,
    "d13": 0.0,
    "tol": 0.5,
    "ok": true,
@@ -1171,6 +1171,86 @@
    "tol": 0.5,
    "ok": true,
    "note": "FS o 32.7 vs d13 ceil(o) 33 (must be > tol)"
+  },
+  {
+   "check": "profile corners fit (cornerData): S0",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): S15 (INFO: not in the fit table)",
+   "fs": 1.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "radii R8 + R4 do not fit on edge 2 (2.1 long) at (-37.5, -56.9) -> would throw if built"
+  },
+  {
+   "check": "profile corners fit (cornerData): S30 (INFO: not in the fit table)",
+   "fs": 1.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "radii R8 + R4 do not fit on edge 2 (3.1 long) at (-27.8, -98.4) -> would throw if built"
+  },
+  {
+   "check": "profile corners fit (cornerData): M0",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): M15",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): M30",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): L0",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): L15 (INFO: not in the fit table)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): L30 (INFO: not in the fit table)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "RED control: S0 nose corner at R4 (smoke 5)",
+   "fs": 1.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "radii R4 + R4 do not fit on edge 8 (6.0 long) at (-88.0, -6.0) (must not fit)"
   }
  ],
  "fs_derived_not_compared": [

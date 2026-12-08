@@ -82,6 +82,8 @@ c('BELLY_FRONT', ['RUNNER.belly_front'], 0.8, K8 + ' runner_profile (0.8 x belly
 c('CHIN_SHAPE', ['RUNNER.chin_shape'], [0.35, 6.0], K8 + ' runner_profile (flat third, nose at z -6)', '-/mm', '[flat fraction of the chin underside, nose bottom depth] small-car chin')
 c('CHIN_NOSE', ['RUNNER.chin_nose'], [6.0, 10.0], K8 + ' runner_profile chin (yn + 6, -min(10, dep))', 'mm',
   '[y behind the nose, depth cap] the chin underside bends here into the nose (#27: the FS skipped this kit8 point; chin front was ~5 mm fuller)')
+c('CHIN_NOSE_R', ['RUNNER.chin_nose_r'], 3.5, 'NEW (cadprep, #27 smoke 5): cornerData fit', 'mm',
+  'side-view corner at (nose, -6) on chin runners: the largest that fits on the 6 mm nose face next to R_PROF_CONVEX (R4 + R4 did not, smoke 5); kit8 opens it by 4, FS within 0.27 (fsequiv)')
 c('NOSE_PLAN_R', ['RUNNER.nose_plan_r'], 15.0, 'round13/work/d13.py NOSE_PLAN_R (runner_plan)', 'mm',
   'plan-view (from above) nose: outboard front corner R15 bullet, inboard a line tangent to it at TD_BETA from the print-up axis (#27)')
 c('NOSE_PLAN_SET', ['RUNNER.nose_plan_set'], 0.1, 'NEW (cadprep, #27): CAD robustness', 'mm',
