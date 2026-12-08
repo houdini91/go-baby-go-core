@@ -84,8 +84,17 @@ export function runnerBody(context is Context, id is Id, tilt is number, car is 
     if (nOf(context, outer) != 1) throw regenError("runner " ~ tilt ~ ": outboard face not found (" ~ nOf(context, outer) ~ ")");
     // ONE radius for the whole outer loop (the loop is one tangent chain: Onshape will not fillet part of it, smoke 3), RUN_R_OUTER.
     // d13 clamps per location; RUN_R_OUTER is d13's smallest, and on chin runners also <= R_PROF_CONVEX (the chin's R4 profile arcs:
-    // R6 / R5.5 failed in Onshape, R4 built in smoke 1). DEVIATION rows in fsequiv. Below it = a visible warning (R_MIN).
-    const r = roundTry(context, id + "ro", edgesOf(outer), [RUN_R_OUTER[car][tiltIx(tilt)], R_MIN], "runner " ~ tilt ~ " outer edges");
+    // R6 / R5.5 failed in Onshape, R4 built in smoke 1). DEVIATION rows in fsequiv. Below it = a visible warning (R_MIN), except on
+    // chin runners: the chin is in the child's leg band (owner rule R8-10, DEV-6), so a failed round there is a kit error (guardFail).
+    const chin = CAR_O[car][tiltIx(tilt)] > 0;
+    var r = RUN_R_OUTER[car][tiltIx(tilt)];
+    if (chin)
+    {
+        try { roundTry(context, id + "ro", edgesOf(outer), [r], "runner " ~ tilt ~ " outer edges (chin runner)"); }
+        catch (e) { guardFail(context, "runner " ~ tilt ~ " outer edges (chin runner, leg band): R" ~ r ~ " failed: " ~ toString(e)); }
+    }
+    else
+        r = roundTry(context, id + "ro", edgesOf(outer), [r, R_MIN], "runner " ~ tilt ~ " outer edges");
     stage(context, "runner " ~ tilt ~ ": bed chamfer");
     const bed = faceOn(context, body, vector(RUN_XB, 0, 0), vector(-1, 0, 0));
     bedChamfer(context, id + "bc", edgesOf(bed), BED_CHAMFER_DEG, "runner " ~ tilt);

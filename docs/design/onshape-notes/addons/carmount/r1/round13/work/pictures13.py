@@ -249,6 +249,56 @@ def seat_edge():
     return finish(fig, 'seat_edge.png')
 
 
+# ================================================================ 5. small-car chin round (DEV-6, #27 review 8 Dec)
+def s0_chin():
+    """side cut through the S0 runner (chair at 0, small car) with the leg band, and a cross-cut through the chin tip: d13's
+    round vs what the CAD (FeatureScript) builds (one R4 for the whole outer loop) vs the rule R8."""
+    f0, M0, info = fwd0_for('S', 0); o0 = info['o']; ye = -90.0 + o0
+    run = runner12_side(0, int(math.ceil(o0)), 1)
+    ch = chair12()['plain']
+    B.ctx('S'); seat = tf(P.MESHES['seat_S'], np.linalg.inv(M0))
+    lo, hi = run.bounds
+    xo, xb, zb = float(hi[0]), float(lo[0]), float(lo[2])                 # outboard face, inboard (bed) face, chin bottom
+    fig, axs = plt.subplots(1, 2, figsize=(12, 8), gridspec_kw={'width_ratios': [1.55, 1]})
+    ax = axs[0]
+    o, n, a1, a2 = ((xo + xb) / 2, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)
+    ax.add_patch(plt.Rectangle((-135, -95), ye + 135, 95, facecolor='#fde0dd', edgecolor='none', zorder=0))
+    ax.text(-132, -91, "child's legs hang here\n(in front of the car seat edge)", color=RED, fontsize=12, va='bottom')
+    fill(ax, sec(seat, o, n, a1, a2), facecolor='#e8e2d4', edgecolor='#b8ad94', lw=1)
+    fill(ax, sec(run, o, n, a1, a2), facecolor='#9ecae1', edgecolor=BLUE, lw=1)
+    fill(ax, sec(ch, o, n, a1, a2), facecolor='#d9d9d9', edgecolor=DARK, lw=1)
+    ax.axvline(ye, color=DARK, ls=':', lw=1.2); ax.text(ye + 2, -88, 'car seat\nfront edge', fontsize=12)
+    ycut = -65.0
+    ax.axvline(ycut, color=DARK, ls='--', lw=1); ax.text(ycut - 1, 8, 'cut ->', ha='right', fontsize=11)
+    for txt, xy, xyt in (('nose', (-88, -6), (-125, 10)), ('chin front', (-79, -30), (-125, -25)), ('chin tip', (-64, zb), (-110, -68))):
+        ax.annotate(txt, xy=xy, xytext=xyt, fontsize=12, arrowprops=dict(arrowstyle='->', lw=1.2))
+    ax.set_xlim(-135, 40); ax.set_ylim(-95, 60); ax.set_aspect('equal'); ax.set_xlabel('front  <-   mm   ->  back'); ax.set_ylabel('mm (up)')
+    ax.set_title('Small car, chair at position 0: side cut through the runner')
+    # cross-cut through the chin tip (looking from the front)
+    ax = axs[1]
+    fill(ax, sec(run, (0, ycut, 0), (0, 1, 0), (1, 0, 0), (0, 0, 1)), facecolor='#9ecae1', edgecolor=BLUE, lw=1, label='d13 model')
+    r_fs = 4.0; r_rule = 8.0
+    th = np.linspace(-math.pi / 2, 0, 30)
+    cx, cz = xo - r_fs, zb + r_fs
+    fs = [(xb + 1.0, zb), (cx, zb)] + [(cx + r_fs * math.cos(t), cz + r_fs * math.sin(t)) for t in th] + [(xo, zb + 30), (xb, zb + 30), (xb, zb + 1.0)]
+    ax.plot(*np.array(fs + [fs[0]]).T, color=DARK, lw=2, label='CAD builds (R4 round, 1 mm bed chamfer)')
+    rc = plt.Circle((xo - r_rule, zb + r_rule), r_rule, fill=False, color=RED, lw=2, ls='--')
+    ax.add_patch(rc)
+    ax.text(xo + 1, zb + r_rule + 1, 'rule: R8', color=RED, fontsize=13, fontweight='bold')
+    ax.text(xo + 1, zb - 4, 'CAD: R4', color=DARK, fontsize=13, fontweight='bold')
+    ax.text(xb + 2, zb - 3, 'inner side (print bed):\n1 mm chamfer', color=DARK, fontsize=11, ha='left', va='top')
+    ax.set_xlim(xb - 6, xo + 22); ax.set_ylim(zb - 16, zb + 32); ax.set_aspect('equal')
+    ax.set_xlabel('mm (across the runner)'); ax.set_title('Cut through the chin tip, from the front')
+    ax.legend(loc='upper left', fontsize=10, frameon=True)
+    fig.suptitle('DEV-6: small-car chin, round on the leg-facing edges (rule: R8 to R10)', fontsize=16)
+    fig.text(0.5, 0.06, 'Achievable: R4 in the CAD on every outer edge (the 3D model: 5.7 at the chin tip, 6.0 on the chin front, 6.4 at the nose).',
+             ha='center', fontsize=12)
+    fig.text(0.5, 0.02, 'Why not rounder: the chin tip is 13 mm thick and the nose 10 mm deep; R8 needs 16 mm. The inner face prints on the bed.',
+             ha='center', fontsize=12, color=RED)
+    fig.tight_layout(rect=(0, 0.08, 1, 0.95))
+    return finish(fig, 's0_chin.png')
+
+
 if __name__ == '__main__':
     for nm in (ARGS or ['small_car', 'tilt_fit', 'mount_pinch', 'seat_edge']):
-        {'small_car': small_car, 'tilt_fit': tilt_fit, 'mount_pinch': mount_pinch, 'seat_edge': seat_edge}[nm]()
+        {'small_car': small_car, 'tilt_fit': tilt_fit, 'mount_pinch': mount_pinch, 'seat_edge': seat_edge, 's0_chin': s0_chin}[nm]()

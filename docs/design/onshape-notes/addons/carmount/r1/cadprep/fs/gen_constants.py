@@ -56,7 +56,7 @@ c('LOCK_CHAIR_Y', ['LOCK_CHAIR_Y'], None, '', 'mm', 'chair M6 lock holes on the 
 c('LOCK_RUNNER_Y', ['LOCK_RUNNER_Y'], None, '', 'mm', 'runner lock stations: pos 0 uses -33.4/-8.4, +25 uses -58.4/-33.4')
 c('ACCESS_Y', ['ACCESS_Y'], None, '', 'mm', 'Ø13 pan access holes = tack points (rear tack through the spare lock bore -58.4, front through the spool bore 16)')
 c('R_GEN', ['R.general'], None, '', 'mm', 'general outer round on the runner')
-c('RUN_R_OUTER', ['RUNNER.r_outer'], [[6.0, 6.0, 6.0], [6.0, 6.0, 6.0], [6.0, 6.0, 6.0]], 'round13/work/d13.py outer_round_min (constants13 CAD)', 'mm',
+c('RUN_R_OUTER', ['RUNNER.r_outer'], [[4.0, 4.0, 4.0], [5.0, 6.0, 6.0], [5.0, 6.0, 6.0]], 'round13/work/d13.py outer_round_min (constants13 CAD)', 'mm',
   'outer-loop round of the runner per car x tilt: d13 rounds R_GEN (R_NOSE on the chin), clamped by the local section thickness; the FS rounds the whole loop (one tangent chain) with ONE radius = d13\'s smallest, down to 0.5, and on chin runners <= 4 (d13.fs_outer_round: what Onshape builds, smokes 1-3; DEVIATION rows in fsequiv)')
 c('R_NOSE', ['R.nose_chin'], None, '', 'mm', 'nose / chin round (child-leg reach)')
 c('R_MIN', ['R.min'], None, '', 'mm', 'minimum round on any finger-reachable edge (owner rule)')
