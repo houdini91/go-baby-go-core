@@ -251,10 +251,23 @@ export function buildRunner(context is Context, id is Id, tilt is number, car is
 {
     const rb = runnerBody(context, id + "bd", tilt, car);
     const body = rb.body;
+    stationCuts(context, id, body, tilt);
+    const nw = reliefCuts(context, id, body, tilt, car);
+    if (side < 0) opTransform(context, id + "mi", { "bodies" : body, "transform" : mirX() });
+    return { "body" : body, "r" : rb.r, "windows" : nw,
+             "info" : "runner " ~ tilt ~ " deg side " ~ side ~ ": outer R" ~ rb.r ~ ", " ~ nw ~ " window(s)" };
+}
+// the lock + spool stations (split out of buildRunner so the MCP stubs stay <= 30 KB; same order and ids)
+export function stationCuts(context is Context, id is Id, body is Query, tilt is number)
+{
     stage(context, "runner " ~ tilt ~ ": lock stations");
     cutAway(context, id + "lk", body, lockTools(context, id + "lt"), "runner lock stations");
     stage(context, "runner " ~ tilt ~ ": spool stations");
     cutAway(context, id + "sc", body, spoolTools(context, id + "st", tilt), "runner spool stations");
+}
+// chin relief, windows (+ mouth rounds) and the tail zip slot; returns the window count (split out of buildRunner, same logic)
+export function reliefCuts(context is Context, id is Id, body is Query, tilt is number, car is number) returns number
+{
     // round 13: no tack recess at -58.4 (the rear tack goes down the rear spool bore, chair off)
     if (CAR_O[car][tiltIx(tilt)] > 0)
     {
@@ -289,7 +302,5 @@ export function buildRunner(context is Context, id is Id, tilt is number, car is
     }
     stage(context, "runner " ~ tilt ~ ": tail zip slot");
     cutAway(context, id + "zc", body, zipTools(context, id + "zt", tilt), "runner tail zip slot");
-    if (side < 0) opTransform(context, id + "mi", { "bodies" : body, "transform" : mirX() });
-    return { "body" : body, "r" : rb.r, "windows" : size(used),
-             "info" : "runner " ~ tilt ~ " deg side " ~ side ~ ": outer R" ~ rb.r ~ ", " ~ size(used) ~ " window(s)" };
+    return size(used);
 }
