@@ -85,6 +85,8 @@ export const CHIN_SHAPE = [0.35, 6];
 export const CHIN_NOSE = [6, 10];
 // side-view corner at (nose, -6) on chin runners: the largest that fits on the 6 mm nose face next to R_PROF_CONVEX (R4 + R4 did not, smoke 5); kit8 opens it by 4, FS within 0.27 (fsequiv)  [PROVISIONAL] -- PROVISIONAL: NEW (cadprep, #27 smoke 5): cornerData fit (mm)
 export const CHIN_NOSE_R = 3.5;
+// per car (CAR_KEYS order) the tilts the kit may be built at; buildKit refuses any other runner with a kit error before building -- constants.json:CAD.FIT_TILTS (deg)
+export const FIT_TILTS = [[0], [0, 15, 30], [0]];
 // plan-view (from above) nose: outboard front corner R15 bullet, inboard a line tangent to it at TD_BETA from the print-up axis (#27) -- constants.json:CAD.NOSE_PLAN_R (mm)
 export const NOSE_PLAN_R = 15;
 // the plan bullet sits this far behind the nose plane so the cut is never tangent to the profile nose face (d13: tangent; 0.1 deviation)  [PROVISIONAL] -- PROVISIONAL: NEW (cadprep, #27): CAD robustness (mm)

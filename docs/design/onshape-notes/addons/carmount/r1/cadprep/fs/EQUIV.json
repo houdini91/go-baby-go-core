@@ -1251,6 +1251,86 @@
    "tol": 0.0,
    "ok": true,
    "note": "radii R4 + R4 do not fit on edge 8 (6.0 long) at (-88.0, -6.0) (must not fit)"
+  },
+  {
+   "check": "fit-table guard: S0 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table S [0]"
+  },
+  {
+   "check": "fit-table guard: S15 refused (kit error)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table S [0]"
+  },
+  {
+   "check": "fit-table guard: S30 refused (kit error)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table S [0]"
+  },
+  {
+   "check": "fit-table guard: M0 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table M [0, 15, 30]"
+  },
+  {
+   "check": "fit-table guard: M15 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table M [0, 15, 30]"
+  },
+  {
+   "check": "fit-table guard: M30 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table M [0, 15, 30]"
+  },
+  {
+   "check": "fit-table guard: L0 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table L [0]"
+  },
+  {
+   "check": "fit-table guard: L15 refused (kit error)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table L [0]"
+  },
+  {
+   "check": "fit-table guard: L30 refused (kit error)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table L [0]"
+  },
+  {
+   "check": "RED control: FIT_TILTS with S15 added",
+   "fs": 1.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "guard lets S15 through -> caught"
   }
  ],
  "fs_derived_not_compared": [

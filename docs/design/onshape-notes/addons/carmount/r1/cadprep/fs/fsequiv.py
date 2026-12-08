@@ -370,7 +370,7 @@ def profile_fit_rows(C):
     """#27 smoke 5: every runnerProfile (S/M/L x 0/15/30) through cornerData's fit test, offline; red control = the S0 nose corner
     at R_PROF_CONVEX (the smoke-5 failure)"""
     rows = []
-    built = {'S': (0,), 'M': (0, 15, 30), 'L': (0,)}             # D-cm-056 fit table (owner): the runners that get built
+    built = {k: tuple(C['FIT_TILTS'][i]) for i, k in enumerate(C['CAR_KEYS'])}   # D-cm-056 fit table: the runners that get built
     for car, k in enumerate(C['CAR_KEYS']):
         for th in C['TILTS']:
             bad = corner_fit(fs_runner_profile(C, th, car))
@@ -382,6 +382,31 @@ def profile_fit_rows(C):
     bad = corner_fit(fs_runner_profile(C2, 0, 0))
     rows.append(dict(check='RED control: S0 nose corner at R%g (smoke 5)' % C['R_PROF_CONVEX'], fs=float(len(bad)), d13=0.0, tol=0.0, ok=bool(bad),
                      note=('; '.join(bad)[:90] or 'NOT red') + ' (must not fit)'))
+    return rows
+
+
+def _fit_owner():
+    """the owner's fit table as recorded by the proofs (proofs13_l.json p13 fit_table, D-cm-056)"""
+    p = os.path.join(HERE, '..', '..', 'round13', 'proofs13_l.json')
+    return json.load(open(p))['p13']['fit_table']['allowed_tilts']
+
+
+def fit_guard_rows(C):
+    """cm_features fitGuard / inFitTable, ported: every car x tilt refused iff the owner's fit table leaves it out. Red control:
+    FIT_TILTS with S 15 added must make the S15 row fail (the guard would let a refused runner through)."""
+    own = _fit_owner()
+    def accepted(FT, car, th):
+        return any(abs(t - th) < 1e-6 for t in FT[car])
+    rows = []
+    for car, k in enumerate(C['CAR_KEYS']):
+        for th in C['TILTS']:
+            want = th in own[k]; got = accepted(C['FIT_TILTS'], car, th)
+            rows.append(dict(check='fit-table guard: %s%d %s' % (k, th, 'builds' if got else 'refused (kit error)'), fs=float(got), d13=float(want),
+                             tol=0.0, ok=got == want, note='owner fit table %s %s' % (k, own[k])))
+    FT = [list(v) for v in C['FIT_TILTS']]; FT[0] = FT[0] + [15]
+    leak = accepted(FT, 0, 15) != (15 in own['S'])
+    rows.append(dict(check='RED control: FIT_TILTS with S15 added', fs=1.0 if leak else 0.0, d13=0.0, tol=0.0, ok=leak,
+                     note='guard lets S15 through -> caught' if leak else 'NOT red'))
     return rows
 
 
@@ -495,7 +520,7 @@ def main():
     for k, v in exp.items():
         got = lit.get(k, 'MISSING')
         rows.append(dict(name=k, fs=got, d13=v, ok=same(got, v)))
-    sh = shape_rows(lit) + window_rows(lit) + chin_round_rows(lit) + nose_rows(lit) + profile_fit_rows(lit)
+    sh = shape_rows(lit) + window_rows(lit) + chin_round_rows(lit) + nose_rows(lit) + profile_fit_rows(lit) + fit_guard_rows(lit)
     nf = sum(not r['ok'] for r in rows) + sum(not r['ok'] for r in sh)
     for r in rows:
         print('%-4s %-20s fs %-40s d13 %s' % ('ok' if r['ok'] else 'FAIL', r['name'], json.dumps(r['fs'])[:40], json.dumps(r['d13'], default=float)[:60]))
