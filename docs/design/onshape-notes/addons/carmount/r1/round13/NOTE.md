@@ -1,10 +1,10 @@
 # Round 13, lane A (branch `carmount/r13-gate5-l`)
 
-**Status (fifth pass, 6 Dec):**
-- Every check has now run on the repo chair STLs.
-- **Gate 5 is NOT READY**: DEV-1/2/3/5 are with the owner, and READY conditions (a)–(c) wait on the CAD export (#26). Details: "Fifth pass" and "Sixth pass" below.
-- Constants: a candidate freeze in `round8/HANDOFF/constants.json`.
-- D-cm-055 is drafted in DECISIONS.md.
+**Status (8 Dec, D-cm-056):**
+- **Gate 5 is READY pending CAD conditions (a)–(c) on #26.** The owner took the recommended option on DEV-1/2/3/5 and the fit table ("Go ahead with recommend", 7 Dec).
+- Constants: **FROZEN** in `round8/HANDOFF/constants.json` (`freeze_blocked_by` = [], `deferred_to_cad` = (a), (b), (c)).
+- Lead decision 8 Dec: the spool-key click bumps sit on the drafted flank (see "Seventh pass").
+- History below: the 6 Dec status was NOT READY with DEV-1/2/3/5 open.
 
 The text below is the history of the earlier passes.
 
@@ -309,6 +309,14 @@ Setup:
 - HANDOFF `round8/HANDOFF/constants.json` is written from this run as a **candidate freeze**. `gate5` = NOT READY and `freeze_blocked_by` = DEV-1, DEV-2, DEV-3, DEV-5 and conditions (a)–(c).
 - It carries the review carry-overs: LOCK_HOLES_RUNNER (BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6), FOOT_MEMBRANE, CHAIR_FILL (bore bands ±18) and FIT_TABLE S[0] / M[0, 15, 30] / L[0].
 
+## Seventh pass (8 Dec): owner decisions, the key bumps, the freeze
+- **Owner (D-cm-056, Mikey 7 Dec: "Go ahead with recommend"):** DEV-1 A, DEV-2 A, DEV-3 A (pivot model; load coupon C6), DEV-5 A (mounting procedure), fit table A. ASSEMBLY.md has a new "Safety rules" section (hardware always in, store unused layers away from children, small car position 0 only, tilt Jeep only, the mounting procedure). OWNER_ACTIONS has C6 (seat-pan front edge print + load).
+- **Spool-key click bumps (lead, 8 Dec).** kit8.pill_key put the bump centres 1.2 inside the UNDRAFTED half-width (W/2 − H/2·tan 20). With the drafted flank (draft datum 3 below the boss top) they stood 1.49 proud, so they pressed ~1.3 into the socket's 0.2 clearance (the old socket note said 0.4 / 0.2). d13 now builds the key with `spool_key13` (KEY_BUMPS 'drafted'): bumps 1.2 inside the drafted flank at half height (3.27 half-width), 0.4 proud.
+  - `proofs13_l keybumps`: rule proud 0.4 ± 0.1 and socket interference ≤ 2 mm³ (15° runner, both stations). **drafted: 0.384 proud, 0.07 / 0.07 mm³ PASS.** Control 'kit8': 1.456 proud, 6.71 / 6.70 mm³ FAIL (red).
+  - `socket` re-run: PASS at 0/15/30 (depth 3.7, plain overlap 0.0, bumps 0.0–0.16 mm³); the no-socket control red.
+  - Not re-run: the spool print (the bumps only got smaller; 15.6 mm² PASS stands).
+- **Freeze:** `round8/HANDOFF/constants.json` gate5 = "READY pending CAD conditions (a)-(c) on #26", `freeze_blocked_by` = [], `deferred_to_cad` = (a), (b), (c).
+
 ## Privacy (PR #23 review, 6 Dec; the repo is public)
 - **What leaked.** The 30° drop pinch crash entry in `proofs13_l.json` held a Python traceback with the host's absolute paths. It was pushed from 3d617e1 to e736067.
 - **Fix.**
@@ -319,8 +327,9 @@ Setup:
 - **History.** Not rewritten: that is Mikey's call.
 
 ## Pending
-- Owner decisions: DEV-1, DEV-2, DEV-3, DEV-5 (D-cm-055 draft). DEV-4 is lead-accepted.
+- Owner decisions: none (D-cm-056 closed DEV-1/2/3/5 and the fit table; DEV-4 lead-accepted).
 - READY conditions (a)–(c): the CAD export (#26).
+- Coupons C1–C6 (OWNER_ACTIONS).
 - Not in this brief:
   - pinch13 ran in the sixth pass (DEV-5). The 30° drop is UNDETERMINED because the host ran out of memory;
   - the edge audit stays CAD-only.

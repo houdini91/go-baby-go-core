@@ -391,7 +391,7 @@ FOOT_BLIND_WALL, FOOT_ZIP_DEEPER = 1.0, 1.5             # wall behind the blind 
 VENT25 = ((13.5, 2.0, 2.5), (-20.0, -8.0, 4.0))         # 25 layer side vents: (u centre, half straight, r), w centres
 DIAMOND44 = (23.0, -8.0, 13.1, 11.0, 3.0)               # 44 layer diamond window: u centre, w centre, half height u, half width w, round
 SOCK_DATUM = 3.0                                        # kit8.pill_key: the drafted stadium starts 3 below its stand plane (socket width datum)
-SPOOL_KEY_KIT = (1.5, 1.6, 1.2)                         # kit8.pill_key literals (the spool key): edge round, click bump radius, bump centre inset (0.4 proud)
+SPOOL_KEY_KIT = (1.5, 1.6, 1.2)                         # kit8.pill_key literals (the spool key): edge round, click bump radius, bump centre inset from the DRAFTED flank (0.4 proud; D-cm-056, spool_key13)
 SPOOL_NUT_C = 0.15                                      # spool13_sdf: hex nut pocket clearance per flat
 CHIN_RELIEF = (0.5, 4.5, 2.5)                         # chin runners: relief under the runner across the seat corner: y offset from ye, half length, height
 # Why these numbers (rail flank x = 6 + z for z 0..6, runner top z 0, click dimple R1.5 centre (9.64, 2.36) at y station -0.6):
@@ -869,6 +869,26 @@ def tack_screw(L_=30.0):
 
 
 # ================================================================ round 13: spool with its bore along the runner bore axis
+KEY_BUMPS = 'drafted'    # lead decision (8 Dec, D-cm-056 note): the spool-key click bumps sit on the DRAFTED flank (0.4 proud).
+                         # 'kit8' = kit8.pill_key's own bumps (seated on the undrafted W/2: 1.49 proud, red control of proofs13_l.socket)
+KEY_BUMP_R, KEY_BUMP_IN, KEY_DATUM = SPOOL_KEY_KIT[1], SPOOL_KEY_KIT[2], SOCK_DATUM   # kit8.pill_key: bump radius, centre inside the flank, draft datum
+
+
+def spool_key13(q, c, z0, mode=None):
+    """the spool's pill key (kit8.pill_key without its bumps) + the click bumps seated on the drafted flank at half height:
+    flank half-width there = W/2 - (KEY_DATUM + H/2) tan(draft) (kit8 used W/2 - (H/2) tan(draft): its bumps stood 1.49 proud)"""
+    mode = KEY_BUMPS if mode is None else mode
+    if mode == 'kit8': return KT.pill_key(q, c, z0)
+    assert mode == 'drafted', mode
+    H = K['key_H']
+    d = KT.pill_key(q, c, z0, dimple=False)
+    yh = K['key_W'] / 2 - (KEY_DATUM + H / 2) * math.tan(math.radians(K['key_draft']))
+    for sgn in (1, -1):
+        b = np.linalg.norm(q - np.array([c[0], c[1] + sgn * (yh - KEY_BUMP_IN), z0 + H / 2]), axis=1) - KEY_BUMP_R
+        d = S.smin(d, b, 0.6)
+    return d
+
+
 def spool13_sdf(X, Y, z_skin_in, z_top, axis):
     """kit8.spool, but the M6 bore and the hidden nut pocket run along `axis` (car frame, the runner bore = chair-vertical), through
     (X, Y, z_top). The boss, cone, plate and pill key stay car-vertical."""
@@ -889,7 +909,7 @@ def spool13_sdf(X, Y, z_skin_in, z_top, axis):
         boss = S.cyl_z(Pp, (X, Y), rb, pz1 - 1, z_top)
         d = S.smin(S.smin(plate, cone * 0.7071, 1.0), boss, 1.5)
         d = np.maximum(d, np.where((rr > rb - 2.0) & (z > z_top - 2.0), np.hypot(rr - (rb - 2.0), z - (z_top - 2.0)) - 2.0, -1e9))
-        d = S.smin(d, KT.pill_key(Pp, (X, Y), z_top, long_axis='x'), 0.8)
+        d = S.smin(d, spool_key13(Pp, (X, Y), z_top), 0.8)          # long axis x (kit8 default)
         # bore along a
         rel = Pp - top; t = rel @ a; rad = np.linalg.norm(rel - np.outer(t, a), axis=1)
         d = _ss(d, np.maximum(rad - K['m6_bore'] / 2, np.maximum(t_bot - 5 - t, t - 10)), 0.5)

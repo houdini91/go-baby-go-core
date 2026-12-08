@@ -461,7 +461,7 @@ Status: the fill is NOT modelled and NOT proved. The ligament, channel-roof and 
   - remaining bore to every lock feature: 5.68 mm;
   - control (no fill): 0.95 / 0.0. PASS.
 
-## D-cm-055 (2026-12-06) DRAFT: gate 5 verdict for car mount r1, round 13. NOT READY: four deviations need the owner, and three checks are UNDETERMINED (READY conditions a–c below).
+## D-cm-055 (2026-12-06) Gate 5 verdict for car mount r1, round 13. **Update 8 Dec (D-cm-056): READY pending CAD conditions (a)–(c) on #26.** The owner accepted DEV-1/2/3/5 and the fit table as recommended; the three UNDETERMINED checks (a–c) are deferred to the CAD export. (Original 6 Dec text below: NOT READY, four deviations needed the owner.)
 Source: carmount/r13-gate5-l (PR #23, issue #24), r1/round13/NOTE.md "Fifth pass" and "Sixth pass", proofs13_l.json (`p13`, `baseref`, `carsdiff`, `borefill`, `pinch_l` and the third/fourth-pass checks). Chair meshes: r1/meshes/stl_l62 (d560ed5); baseref PASS against measured.json. Every gate run used REQUIRE_CHAIR_STL=1. Three checks are UNDETERMINED: their control did not come back red, or they could not run (conditions a–c). Onshape calls: 0.
 
 What PASSes:
@@ -538,4 +538,15 @@ Constants: round8/HANDOFF/constants.json is written as a CANDIDATE FREEZE, with 
 - the fit table.
 
 If DEV-1/2/3/5 are accepted as written, no constant changes.
-Status: DRAFT (builder@). Lead to confirm; owner for DEV-1/2/3/5; CAD (#26) for (a)–(c).
+Status (6 Dec): DRAFT (builder@). Lead to confirm; owner for DEV-1/2/3/5; CAD (#26) for (a)–(c).
+**Status (8 Dec): the owner decided DEV-1/2/3/5 and the fit table (D-cm-056). Gate 5 = READY pending CAD conditions (a)–(c) on #26.** constants.json is FROZEN: freeze_blocked_by = [], deferred_to_cad = (a), (b), (c).
+
+## D-cm-056 (2026-12-08) Owner takes the recommended option on everything open for gate 5. CLOSED.
+Owner (Mikey, group, 7 Dec), quote: **"Go ahead with recommend"**. Relayed by lead@ 8 Dec. Each item is the recommendation in D-cm-055:
+- **DEV-1 A:** the hardware is always in whenever the part is reachable (the M6 stack screw, the lock bolts, the pocket nuts). The assembly sheet gets "store unused layers away from children" (r1/round13/ASSEMBLY.md, "Safety rules").
+- **DEV-2 A:** the small car at position 0 only (1.41× conservative / 10.7× pivot). In the assembly sheet.
+- **DEV-3 A:** accepted on the pivot model (12.4×; strict 1.64×). A print + load test of the base front edge is added to the coupons: C6 in cadprep/setup/OWNER_ACTIONS.md.
+- **DEV-5 A:** a mounting procedure: the child out of the chair, hands on the "hold here" marks, the stack built first. In the assembly sheet.
+- **Fit table A:** S [0°], M [0, 15, 30°], L [0°]. Tilt is a Jeep feature for now.
+Lead decision (lead, 8 Dec, reversible): the **spool-key click bumps sit on the DRAFTED flank** (0.4 proud, as designed). kit8.pill_key seated them on the undrafted width (1.49 proud). Fixed in d13 (`spool_key13`, KEY_BUMPS 'drafted') and in the FS (lane B). proofs13_l `key_bumps`: proud 0.38, socket interference 0.07 mm³ PASS; control 'kit8' 1.46 / 6.7 mm³ FAIL (red). `spool_socket` re-run: PASS (control red).
+Result: gate 5 READY pending CAD conditions (a)–(c) on #26; constants.json frozen (above).

@@ -706,6 +706,14 @@
    "tol": 1e-09,
    "ok": true,
    "note": "apex 14.39 from the station (RUN_W/2 15.0)"
+  },
+  {
+   "check": "spool key bump outer y (spoolKey)",
+   "fs": 3.6711,
+   "d13": 3.6878,
+   "tol": 0.05,
+   "ok": true,
+   "note": "proud 0.40 of the drafted flank 3.27 (d13 blends R0.6)"
   }
  ],
  "fs_derived_not_compared": [

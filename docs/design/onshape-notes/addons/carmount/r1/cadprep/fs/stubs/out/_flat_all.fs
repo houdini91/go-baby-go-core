@@ -1670,7 +1670,7 @@ export function buildRunner(context is Context, id is Id, tilt is number, car is
 // ================================================================================================================
 // cm_spool: SPOOL (GBG-CM-SPL), clamps the car seat skin from below; the runner's M6 spool bolt goes into its hidden nut.
 // Round 13 (d13 spool13_sdf): kit8 spool (Ø40 boss for the Ø41 hole saw, 45 deg self-centring root cone, 60 x 60 plate under
-// the skin) + the PILL KEY back on the boss top (SOCKET dims, no clearance, kit8 click bumps), and the M6 bore + hidden nut
+// the skin) + the PILL KEY back on the boss top (SOCKET dims, no clearance, click bumps 0.4 proud of the drafted flank, D-cm-056), and the M6 bore + hidden nut
 // pocket along the RUNNER bore axis (chair-vertical): at 15/30 deg it leans by the tilt, the plate shifts to keep the nut
 // inside it. Local frame = car frame at the spool: plate bed face z 0 (PRINTS PLATE-DOWN), boss axis +z, boss top (the hard
 // stop under the runner) at z = SPOOL_PLATE[1] + bossH.
@@ -1690,7 +1690,7 @@ export function hexPts(u0 is number, v0 is number, af is number) returns array
 
 // the pill key on the boss top (kit8 pill_key, long axis x): drafted stadium SOCKET[0] x SOCKET[1] (draft from SOCKET[5] below
 // the boss top, like the socket: the clearance is SOCKET[3] per side at every height), top edges SPOOL_KEY[0], a click bump
-// (radius SPOOL_KEY[1], centre SPOOL_KEY[2] inside the flank) on each long flank at half height
+// (radius SPOOL_KEY[1], centre SPOOL_KEY[2] inside the DRAFTED flank: SPOOL_KEY[1] - SPOOL_KEY[2] proud) on each long flank at half height
 export function spoolKey(context is Context, id is Id, top is number) returns Query
 {
     const a = (SOCKET[0] - SOCKET[1]) / 2;  const H = SOCKET[2];
@@ -1698,7 +1698,7 @@ export function spoolKey(context is Context, id is Id, top is number) returns Qu
     const w1 = SOCKET[1] / 2 - (SOCKET[5] + H) * tanD(SOCKET[4]);
     var key = polyLoft(context, id + "k", vector(0, 0, top - OVR), rectPts(-a - w0, -w0, a + w0, w0, w0), vector(0, 0, top + H), rectPts(-a - w1, -w1, a + w1, w1, w1), vector(1, 0, 0), vector(0, 1, 0));
     roundTry(context, id + "kr", edgesOf(faceOn(context, key, vector(0, 0, top + H), vector(0, 0, 1))), [SPOOL_KEY[0], R_MIN], "spool key top edges");
-    const yh = SOCKET[1] / 2 - (H / 2) * tanD(SOCKET[4]);
+    const yh = SOCKET[1] / 2 - (SOCKET[5] + H / 2) * tanD(SOCKET[4]);   // the DRAFTED flank at half height (D-cm-056: bumps 0.4 proud)
     var bumps = [];
     for (var s in [-1, 1]) bumps = append(bumps, sphereW(context, id + ("bp" ~ (s + 1)), vector(0, s * (yh - SPOOL_KEY[2]), top + H / 2), SPOOL_KEY[1]));
     return unite(context, id + "ku", key, qUnion(bumps), "spool key + click bumps");

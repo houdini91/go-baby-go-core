@@ -123,6 +123,12 @@ def shape_rows(C):
     S = C['SOCKET']; hw_face = (S[1] + 2 * S[3]) / 2 - S[5] * math.tan(math.radians(S[4]))
     ref = (d13.KT.K['key_W'] + 2 * d13.KT.K['sock_c']) / 2 - (0 - (0 - d13.SOCK_DATUM)) * math.tan(math.radians(d13.KT.K['key_draft']))
     row('spool socket half-width at the runner face', hw_face, ref, 1e-9, 'apex %.2f from the station (RUN_W/2 %.1f)' % ((S[0] - S[1]) / 2 + hw_face / sb, C['RUN_W'] / 2))
+    # spool key click bumps (D-cm-056: on the DRAFTED flank): FS bump outer y = yh - inset + R, yh = W/2 - (datum + H/2) tan(draft);
+    # d13.spool_key13 sampled along +y at the bump centre (x 0, z H/2), stand plane z 0
+    K_ = C['SPOOL_KEY']; H = S[2]
+    yh = S[1] / 2 - (S[5] + H / 2) * math.tan(math.radians(S[4]))
+    key = lambda y: float(d13.spool_key13(np.array([[0.0, y, H / 2]]), (0.0, 0.0), 0.0)[0])
+    row('spool key bump outer y (spoolKey)', yh - K_[2] + K_[1], zero_along(key, 0.0, 8.0), 0.05, 'proud %.2f of the drafted flank %.2f (d13 blends R0.6)' % (K_[1] - K_[2], yh))
     return rows
 
 

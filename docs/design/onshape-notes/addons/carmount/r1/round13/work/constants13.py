@@ -141,10 +141,11 @@ C_['TACK']['value']['engagement'] =[(r['car'], r['theta'], r['tack'][:5], r['eng
 C_['FIT_TABLE'] = c(PJ.get('fit_table', {}).get('allowed_tilts'), 'D-cm-053-pre (car body = per-car fit-table rule): a tilt is allowed in a car only if both positions clear the body and the seat (ESTIMATE shells). '
                     'Lane A re-run on the repo chair STLs: S [0], M [0, 15, 30], L [0]', 'proofs13_l p13 carbody + fit13', 'ESTIMATE')
 doc = dict(concept='Runner + Spine, round 13 (D-cm-050 + D-cm-053): runner at x +-41.5 with a 12/24/6 45 deg rail (click), drop-and-slide, push back to the stack stop, 0/+25, 2 M6 per side with snug washer pockets and captive (parked) bolts, windows, T key + tilt-coded tongue, layers 11/25/44',
-           decision='D-cm-050 (owner), D-cm-053 (round-13 lead decisions), D-cm-054 (bore fill), D-cm-055 (gate 5 verdict, draft)',
+           decision='D-cm-050 (owner), D-cm-053 (round-13 lead decisions), D-cm-054 (bore fill), D-cm-055 (gate 5 verdict), D-cm-056 (owner: DEV-1/2/3/5 + fit table as recommended; spool-key bumps on the drafted flank)',
            proofs='carmount/r1/round13/NOTE.md + proofs13_l.json (lane A; p13 = the chair-dependent proofs re-run) + proofs13.json (laptop record)',
            export_proved_on='concept meshes round13/work (kit8 SDF runners + manifold) + chair r1/meshes/stl_l62 (repo, baseref PASS) + ESTIMATE car shells (repo, = shells13)',
            freeze_blocked_by=[x for x in os.environ.get('FREEZE_BLOCKED_BY', '').split(';') if x],
+           deferred_to_cad=[x for x in os.environ.get('DEFERRED_TO_CAD', '').split(';') if x],
            frame='chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-41.5 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis',
            units='mm, N, deg', gate5=os.environ.get('GATE5', 'OPEN'), constants=C_)
 json.dump(doc, open(OUT, 'w'), indent=1, default=float)
