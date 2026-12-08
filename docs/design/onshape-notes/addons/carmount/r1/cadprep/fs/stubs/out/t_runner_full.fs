@@ -663,10 +663,10 @@ annotation { "Name" : "Throw the summary" } definition.throwSummary is boolean;
 {
 var sum = "";
 var k = 0;
-const tilt = TILTS[size(TILTS) - 1];
-for (var car in ["M", "S"])
+for (var cs in [["M", TILTS[size(TILTS) - 1]], ["S", TILTS[0]]])
 for (var side in [1, -1])
 {
+const car = cs[0]; const tilt = cs[1];
 if (definition.caseN >= 0 && definition.caseN != k) { k += 1; continue; }
 setVariable(context, "cmWarn", "");
 const cid = id + ("c" ~ k);
