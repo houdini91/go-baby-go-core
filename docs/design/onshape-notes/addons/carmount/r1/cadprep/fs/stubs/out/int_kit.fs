@@ -35,6 +35,7 @@ export const BELLY_FRONT = 0.8;
 export const CHIN_SHAPE = [0.35, 6];
 export const CHIN_NOSE = [6, 10];
 export const CHIN_NOSE_R = 3.5;
+export const FIT_TILTS = [[0], [0, 15, 30], [0]];
 export const NOSE_PLAN_R = 15;
 export const NOSE_PLAN_SET = 0.1;
 export const BELLY_LAND = 24;
@@ -1337,8 +1338,19 @@ export function runnerName(tilt is number, car is number, side is number) return
 {
 return PN.runner ~ tilt2(tilt) ~ (CAR_O[car][tiltIx(tilt)] > 0 ? "C" : "") ~ "-" ~ sideCode(side) ~ " runner " ~ tiltCode(tilt) ~ " (" ~ CAR_KEYS[car] ~ ")";
 }
+export function inFitTable(tilt is number, car is number) returns boolean
+{
+for (var t in FIT_TILTS[car]) if (abs(t - tilt) < EPS) return true;
+return false;
+}
+export function fitGuard(context is Context, tilt is number, car is number)
+{
+if (!inFitTable(tilt, car))
+guardFail(context, "runner " ~ tiltCode(tilt) ~ " car " ~ CAR_KEYS[car] ~ ": not in the fit table (D-cm-056: " ~ CAR_KEYS[car] ~ " " ~ toString(FIT_TILTS[car]) ~ ")");
+}
 export function buildKit(context is Context, id is Id, cfg is map) returns array
 {
+fitGuard(context, cfg.tilt, cfg.car);
 const tilt = cfg.tilt; const car = cfg.car; const pos = cfg.pos;
 var parts = [];
 var sides = cfg.side == CmSide.LEFT ? [1] : (cfg.side == CmSide.RIGHT ? [-1] : [1, -1]);
