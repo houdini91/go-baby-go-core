@@ -265,25 +265,25 @@ Setup:
 - Rule: proofs13.KEEP_RULE (D-cm-053-pre). Designed contact is ignored only where it is enclosed: the channel interior under the rail, and the bolt-filled lock holes.
 - pinch.py's rule is "closes through 5": a gap that was ≥ 5 at some earlier pose and ends < 5. The lead's rule ignores openings below 5.5, so points that only ever opened to 5.0–5.5 are still counted here. That makes this conservative.
 - Red control in every row: pinch.py's overtravel sweep (seat pushed 0.25 mm past) must FAIL.
-  - These controls come back red but are weak: each equals the designed value (drop 0°: 3,899 vs 3,834; slides 516 / 2,470 / 2,209; stack 200).
+  - These controls come back red but are weak: each equals the designed value (drop 0°: 3,862 vs 3,805 with the bumps; slides 521 / 2,470 / 2,209; stack 200).
   - They show the instrument sees the closing area. They do not separate a design that passes from one that fails.
 - Driver: `proofs13_l.py pinch PINCH=<th>:<case>`, one case per run, because the whole pinch13 in one process was killed by the OS (exit 137).
 - Results: `proofs13_l.json['pinch_l']`.
 
 | case | round 12 | round 13 lane A | verdict | control |
 |---|---|---|---|---|
-| drop 0°: chair base lowered onto the runners | 8,794 mm² | **3,834 mm²** (5–12 band seated 4,602) | FAIL | overtravel 3,899, red |
+| drop 0°: chair base lowered onto the runners | 8,794 mm² | **3,805 mm²** with the click bumps (8 Dec; 3,834 before; 5–12 band seated 4,652) | FAIL | overtravel 3,862, red |
 | drop 30° | 9,406 | **could not run on this host**: pinch.py hit trimesh's proximity memory limit at n 40,000 and n 20,000 (47.8 M candidate faces). With decimated runners the process was killed by the OS (exit 137) | UNDETERMINED (instrument / memory) | — |
-| slide 0° to the stop: chair moving | 2,827 (chair + key) | **516** | FAIL | 516, red |
+| slide 0° to the stop: chair moving | 2,827 (chair + key) | **521** with the click bumps (8 Dec; 516 before) | FAIL | 521, red |
 | slide 0°: key moving | (in the 2,827) | **2,454** | FAIL | 2,470, red |
-| slide 30°: chair moving | 2,594 (chair + key) | **516** | FAIL | 516, red |
+| slide 30°: chair moving | 2,594 (chair + key) | **521** with the click bumps (8 Dec; 516 before) | FAIL | 521, red |
 | slide 30°: key moving | (in the 2,594) | **2,206** | FAIL | 2,209, red |
 | stack: layer 25 down 60 onto the foot | 228 | **200** | FAIL | 200, red |
 
 **DEV-5 (lead / owner): pinch while mounting.**
 - Every motion still closes finger-accessible area to below 5 mm:
-  - the drop (3,834 mm² at 0°; 30° could not be measured here);
-  - the slide to the stop (chair 516, key 2,206–2,454);
+  - the drop (3,805 mm² at 0° with the click bumps; 30° could not be measured here);
+  - the slide to the stop (chair 521 with the bumps, key 2,206–2,454);
   - the stack (200).
 - These are the designed landing and stop faces:
   - the chair underside onto the runner tops;
@@ -323,8 +323,20 @@ Setup:
   - d13 `CLICK_BUMP = 'flank'`: a chair bump (R1.5) on each tooth's 45° face at the flank midpoint (the same point as the rail dimple), apex 0.7 proud of the tooth face (`click_bump_centres`: centre (±9.849, 2.151) about the rail). It is kept chair material in the channel (part of `teeth_mf`).
   - `proofs13_l click` (mesh, manifold): **sliding 0.298 mm into the rail flank (target 0.3), seated 0.0 in the dimple, 1.94 mm³ proud into the channel air: PASS.** Control `'buried'` (the old FS placement on the vertical slot wall, x 13.2): 0.0 / 0.0 / 0.0 mm³, FAIL (red).
   - The paper click row in proofs13.layout stays as arithmetic only; the mesh row above is the proof. The click FORCE is still the C1 coupon.
-  - Not re-run: the chair-dependent p13 rows (clash/ahead/drop/ligaments). The bump is 0.3 free in the dimple at 0 / +25 (seated 0.0 above) and stays inside the 24.8 slot; the drop at +50 has the teeth (and bumps) over the rail gaps.
+  - (Superseded by the ninth pass: the chair-dependent path checks were re-run with the bumps.)
 - **keybumps:** a lower bound added (engagement = proud − sock_c ≥ 0.1, from the fine key mesh; the h 0.65 runner mesh can read 0.0 overlap at 0°): drafted 0.384 proud → **0.184 engagement, PASS**; control kit8 1.456 / 1.256, FAIL.
+
+## Ninth pass (8 Dec): the path checks re-run with the click bumps
+review@'s fresh `p13 drop` at d016e57 FAILed: at the 12.5 slide step the chair (now WITH the click bumps, chair12 / teeth_mf) overlapped the runners by 1.6 / 1.5 mm³ at 0 / 30°. That is the designed 0.3 sliding interference, counted as a collision; the committed drop PASS was from the pre-bump chair.
+- **Bounded click allowance** (proofs13 `click_parts` / `chair_hit`, used by `drop` and `clash`): a chair hit over 1.0 mm³ is split into the chair WITHOUT bumps (must stay ≤ 1.0 mm³, the old rule) and the bumps ALONE, which may overlap a runner by at most (bumps per runner 4) × (the spherical cap at the design interference 0.3, 0.396 mm³) × 1.25 = **1.98 mm³**. Anything else is still a hit.
+- **Red control:** the bumps 1.0 proud (0.6 into the flank) at the 0° slide step 12.5: **5.97 mm³ > 1.98, FAIL (red)**. The design bumps at the same step: 1.57 mm³.
+- Re-run with `CLICK_BUMP = 'flank'` and REQUIRE_CHAIR_STL=1 (proofs13_l.json p13, stamped 8 Dec):
+  - **drop: PASS.** No hits. Click contacts only at the 12.5 slide step: 0° total 1.55 (bumps 1.57), 30° total 1.47 (bumps 1.59), within 1.98. Controls: chair 25 behind 67,621 mm³ red; bumps 1.0 proud red.
+  - **clash: PASS** at 0/15/30 × 0/+25 (no hits; the bumps sit in the dimples at the positions). Controls red (5,657 / 642).
+  - **ahead: PASS** (M and S, 0/15/30 × 0/+25; min 2.0 behind). Control red.
+  - **back: PASS** (stop gap 0.0 in all 12 cases; tilt code min wrong stop 1.0; back-lock removal).
+  - **pinch** (chair scenes): drop 0° **3,805 mm²** (was 3,834), chair slide 0° / 30° **521** (was 516), FAIL as before (DEV-5, accepted by the owner), controls red. The key-slide (2,454 / 2,206) and stack (200) scenes contain no chair: unchanged, not re-run. The 30° drop stays condition (b).
+- D-cm-055 and the DEV-5 numbers now quote these bump runs.
 
 ## Privacy (PR #23 review, 6 Dec; the repo is public)
 - **What leaked.** The 30° drop pinch crash entry in `proofs13_l.json` held a Python traceback with the host's absolute paths. It was pushed from 3d617e1 to e736067.

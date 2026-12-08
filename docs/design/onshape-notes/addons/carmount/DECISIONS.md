@@ -467,7 +467,7 @@ Source: carmount/r13-gate5-l (PR #23, issue #24), r1/round13/NOTE.md "Fifth pass
 What PASSes:
 - baseref; car shells;
 - the bore fill (D-cm-054);
-- layout and ligaments; stop gap at 0/+25; tilt code; ahead, clash and drop;
+- layout and ligaments; stop gap at 0/+25; tilt code; ahead, clash and drop (re-run 8 Dec WITH the chair click bumps: drop and clash carry a bounded click allowance, see NOTE "Ninth pass");
 - the rail wall at the lock stations (cap15 1.60); the spool socket; foot anti-spin and membrane;
 - (8 Dec) the click, now modelled: chair bump on the tooth face, mesh 0.298 into the flank sliding / 0.0 seated (proofs13_l `click`, control red); the spool-key bumps (0.184 engagement);
 - the tent wall: AT LIMIT 1.50, pre-existing;
@@ -500,13 +500,13 @@ Deviations proposed, each needing a yes (numbers in NOTE.md):
 
 - **DEV-5 (pinch while mounting; pinch13 re-run 6 Dec, sixth pass in NOTE):**
   - Area closing to below 5 mm:
-    - drop 0°: 3,834 mm² (round 12: 8,794);
+    - drop 0°: 3,805 mm² with the click bumps (8 Dec re-run; 3,834 before the bumps; round 12: 8,794);
     - drop 30°: UNDETERMINED, the host ran out of memory (to the CAD export, #26);
-    - slide, chair moving: 516 at 0° and at 30°;
+    - slide, chair moving: 521 at 0° and at 30° with the click bumps (8 Dec re-run; 516 before);
     - slide, key moving: 2,454 at 0°, 2,206 at 30°;
     - stack: 200.
   - All are designed landing/stop faces that the D-cm-053-pre rule counts.
-  - The overtravel controls come back red, but they are weak: each is the designed value again (for example drop 0°: control 3,899 vs measured 3,834). They only show the instrument sees the same closing area.
+  - The overtravel controls come back red, but they are weak: each is the designed value again (for example drop 0°: control 3,862 vs measured 3,805, 8 Dec re-run). They only show the instrument sees the same closing area.
   - Recommendation: a procedure deviation. The child is out, the adult holds the arm-rest "hold here" marks, and the layers are stacked before the chair goes on.
   - Alternative: an owner-approved skirt study in round 14.
 
@@ -544,7 +544,7 @@ Status (6 Dec): DRAFT (builder@). Lead to confirm; owner for DEV-1/2/3/5; CAD (#
 
 ## D-cm-056 (2026-12-08) Owner takes the recommended option on everything open for gate 5. Status: CONFIRMED, PENDING RE-CONFIRM (asked in the group 8 Dec, after the pictures).
 Owner (Mikey, group, 7 Dec), quote: **"Go ahead with recommend"**. Relayed by lead@ 8 Dec.
-Where each option came from: the lead's mail to Mikey of 6 Dec, one batch. DEV-1 = item 2, DEV-2 = item 4, DEV-5 = item 5, the fit table = item 6, DEV-3 = item 7 ("A (recommended): accept on the pivot model (12.4×), plus a print + load test of the base edge"). Each "A" below is the option marked recommended in that mail.
+Where each option came from: the lead's mail to Mikey of 6 Dec, one batch. DEV-1 = item 2, DEV-2 = item 4, DEV-5 = item 5, the fit table = item 6, DEV-3 = item 7, exactly: "A (recommended): accept on the pivot model (12.4×), plus a print + load check of the base edge in the coupon/load tests." Each "A" below is the option marked recommended in that mail.
 Timing, as it happened:
 - 6 Dec: the options mail (items 2, 4–7).
 - Before the answer: homebase posted the DEV-1 picture in the group.
