@@ -1,8 +1,10 @@
 // NOT an MCP stub (composes to ~63 KB): the integration smoke for the Kit studio / scratch studio, or test_feature only if the studio route is blocked.
 // MCP stub: INTEGRATION smoke of the kit feature body on the stand-in base: car-ready base, then buildKit for each
 // tilt x position (car M, both sides, other side exploded), clash volumes of every kit part vs the base.
-// Expected: runners / spools / layers / foot 0 mm3 vs the base at 0 and +25; the key ~0 (clearance 0.4); at DROP the
-// fitted runner rail sits in the gaps. HEAVY: run one tilt per call (caseN 0..2) if the call times out.
+// Expected: runners / spools / layers / foot 0 mm3 vs the base at 0 and +25 (the chair click bumps sit free in the rail dimples
+// there: proofs13_l click, seated 0.0); the key ~0 (clearance 0.4); at DROP the fitted runner rail sits in the gaps.
+// Round 13: car M (Jeep) is the only car with every tilt in the fit table (D-cm-056); the stand-in has no x-axis bore, so the
+// bore-fill bands unite into solid. HEAVY: run one tilt per call (caseN 0..2) if the call times out.
 export function standInBase(context is Context, id is Id) returns Query
 {
     const pan = boxW(context, id + "pan", vector(-92, CHAIR_FRONT_Y, 0), vector(92, CHAIR_REAR_Y0, PAN_TOP_Z));
