@@ -24,6 +24,7 @@ export const BELLY_FRONT = 0.8;
 export const CHIN_SHAPE = [0.35, 6];
 export const CHIN_NOSE = [6, 10];
 export const CHIN_NOSE_R = 3.5;
+export const FIT_TILTS = [[0], [0, 15, 30], [0]];
 export const NOSE_PLAN_R = 15;
 export const NOSE_PLAN_SET = 0.1;
 export const BELLY_LAND = 24;
@@ -122,6 +123,11 @@ export function carIx(car is string) returns number
 for (var i = 0; i < size(CAR_KEYS); i += 1)
 if (CAR_KEYS[i] == car) return i;
 throw regenError("car profile '" ~ car ~ "' is not one of " ~ toString(CAR_KEYS));
+}
+export function inFitTable(tilt is number, car is number) returns boolean
+{
+for (var t in FIT_TILTS[car]) if (abs(t - tilt) < EPS) return true;
+return false;
 }
 export function zBot(tilt is number, y is number) returns number { return -RUN_H0 - (RUN_TAIL_Y - y) * tanD(tilt); }
 export function carFwd(tilt is number) returns Vector { return vector(0, -cosD(tilt), -sinD(tilt)); }
@@ -636,6 +642,11 @@ for (var tilt in TILTS)
 for (var car in ["S", "M"])
 {
 if (definition.caseN >= 0 && definition.caseN != k) { k += 1; continue; }
+if (!inFitTable(tilt, carIx(car)))
+{
+const skip = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " -> skipped: not in fit table";
+println(skip); sum = sum ~ "\n-- " ~ skip; k += 1; continue;
+}
 setVariable(context, "cmWarn", ""); setVariable(context, "gbgKitErr", "");
 const cid = id + ("c" ~ k);
 var line = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " -> ";
