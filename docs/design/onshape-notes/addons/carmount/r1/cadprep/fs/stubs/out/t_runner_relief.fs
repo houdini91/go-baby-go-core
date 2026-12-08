@@ -458,7 +458,15 @@ var body = polyPrism(context, id + "pf", vector(RUN_XB, 0, 0), vector(0, 1, 0), 
 stage(context, "runner " ~ tilt ~ ": outer rounds");
 const outer = faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0));
 if (nOf(context, outer) != 1) throw regenError("runner " ~ tilt ~ ": outboard face not found (" ~ nOf(context, outer) ~ ")");
-const r = roundTry(context, id + "ro", edgesOf(outer), [RUN_R_OUTER[car][tiltIx(tilt)], R_MIN], "runner " ~ tilt ~ " outer edges");
+const chin = CAR_O[car][tiltIx(tilt)] > 0;
+var r = RUN_R_OUTER[car][tiltIx(tilt)];
+if (chin)
+{
+try { roundTry(context, id + "ro", edgesOf(outer), [r], "runner " ~ tilt ~ " outer edges (chin runner)"); }
+catch (e) { guardFail(context, "runner " ~ tilt ~ " outer edges (chin runner, leg band): R" ~ r ~ " failed: " ~ toString(e)); }
+}
+else
+r = roundTry(context, id + "ro", edgesOf(outer), [r, R_MIN], "runner " ~ tilt ~ " outer edges");
 stage(context, "runner " ~ tilt ~ ": bed chamfer");
 const bed = faceOn(context, body, vector(RUN_XB, 0, 0), vector(-1, 0, 0));
 bedChamfer(context, id + "bc", edgesOf(bed), BED_CHAMFER_DEG, "runner " ~ tilt);
