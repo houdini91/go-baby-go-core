@@ -317,6 +317,15 @@ Setup:
   - Not re-run: the spool print (the bumps only got smaller; 15.6 mm² PASS stands).
 - **Freeze:** `round8/HANDOFF/constants.json` gate5 = "READY pending CAD conditions (a)-(c) on #26", `freeze_blocked_by` = [], `deferred_to_cad` = (a), (b), (c).
 
+## Eighth pass (8 Dec): #23 final review must-fixes
+- **D-cm-056 record:** each option is now tied to its item in the lead's 6 Dec mail (DEV-1 item 2, DEV-2 item 4, DEV-5 item 5, fit table item 6, DEV-3 item 7), with the timing as it happened: the DEV-2/3/5 and fit-table pictures came on 8 Dec, AFTER "Go ahead with recommend" (7 Dec). Status: confirmed, pending Mikey's re-confirm (asked 8 Dec).
+- **The click was not modelled (review #2).** The round-13 rail is 45° all the way. The earlier "click" PASS was the paper row in proofs13.layout (bump/clearance arithmetic), and d13 had no chair bump at all. Now:
+  - d13 `CLICK_BUMP = 'flank'`: a chair bump (R1.5) on each tooth's 45° face at the flank midpoint (the same point as the rail dimple), apex 0.7 proud of the tooth face (`click_bump_centres`: centre (±9.849, 2.151) about the rail). It is kept chair material in the channel (part of `teeth_mf`).
+  - `proofs13_l click` (mesh, manifold): **sliding 0.298 mm into the rail flank (target 0.3), seated 0.0 in the dimple, 1.94 mm³ proud into the channel air: PASS.** Control `'buried'` (the old FS placement on the vertical slot wall, x 13.2): 0.0 / 0.0 / 0.0 mm³, FAIL (red).
+  - The paper click row in proofs13.layout stays as arithmetic only; the mesh row above is the proof. The click FORCE is still the C1 coupon.
+  - Not re-run: the chair-dependent p13 rows (clash/ahead/drop/ligaments). The bump is 0.3 free in the dimple at 0 / +25 (seated 0.0 above) and stays inside the 24.8 slot; the drop at +50 has the teeth (and bumps) over the rail gaps.
+- **keybumps:** a lower bound added (engagement = proud − sock_c ≥ 0.1, from the fine key mesh; the h 0.65 runner mesh can read 0.0 overlap at 0°): drafted 0.384 proud → **0.184 engagement, PASS**; control kit8 1.456 / 1.256, FAIL.
+
 ## Privacy (PR #23 review, 6 Dec; the repo is public)
 - **What leaked.** The 30° drop pinch crash entry in `proofs13_l.json` held a Python traceback with the host's absolute paths. It was pushed from 3d617e1 to e736067.
 - **Fix.**

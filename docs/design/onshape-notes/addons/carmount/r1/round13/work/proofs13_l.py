@@ -315,8 +315,10 @@ def key_proud(mode, h=0.05):
 
 def keybumps():
     """lead decision (8 Dec): the spool-key click bumps stand 0.4 proud of the DRAFTED flank (d13.KEY_BUMPS 'drafted'), so they
-    press 0.2 into the socket's 0.2 clearance. Rule: proud 0.4 +- 0.1 (mesh h 0.05); bump interference with the socket (overlap with
-    bumps - plain, both stations, 15 deg runner) <= 2 mm3. Red control: kit8's own bumps (KEY_BUMPS 'kit8'): proud ~1.49, must FAIL."""
+    press 0.2 into the socket's 0.2 clearance. Rule: proud 0.4 +- 0.1 (mesh h 0.05); engagement = proud - sock_c >= 0.1 (lower
+    bound: it must click; the h 0.65 runner mesh can read 0.0 overlap at 0 deg, so the bound is taken from the fine key mesh); bump
+    interference with the socket (overlap with bumps - plain, both stations, 15 deg runner) <= 2 mm3. Red control: kit8's own bumps
+    (KEY_BUMPS 'kit8'): proud ~1.49, must FAIL."""
     flank = round(K['key_W'] / 2 - (d13.KEY_DATUM + K['key_H'] / 2) * math.tan(math.radians(K['key_draft'])), 3)
     rows = {}
     for mode in ('drafted', 'kit8'):
@@ -325,13 +327,55 @@ def keybumps():
         for yy in K['spool_y']:
             k0 = key_mesh(15, yy, False); k1 = key_mesh(15, yy, True, mode)
             ov.append(round((to_mf(r) ^ to_mf(k1)).volume() - (to_mf(r) ^ to_mf(k0)).volume(), 2))
-        ok = abs(proud - 0.4) <= 0.1 and max(ov) <= 2.0
-        rows[mode] = dict(proud_mm=proud, bump_interference_mm3=ov, ok=ok)
+        eng = round(proud - K['sock_c'], 3)
+        ok = abs(proud - 0.4) <= 0.1 and eng >= 0.1 and max(ov) <= 2.0
+        rows[mode] = dict(proud_mm=proud, engagement_mm=eng, bump_interference_mm3=ov, ok=ok)
         print('keybumps', mode, rows[mode], flush=True)
     red = not rows['kit8']['ok']
     RES['key_bumps'] = dict(rows=rows, rule=keybumps.__doc__.split('Rule: ')[1].split(' Red control')[0], control="KEY_BUMPS 'kit8' (must FAIL)",
                             flank_half_width_mid_mm=flank,verdict='UNDETERMINED' if not red else ('PASS' if rows['drafted']['ok'] else 'FAIL'),
                             run=_stamp())
+    save()
+
+
+def _pen(rail_mf, c, R, seg=96):
+    """mesh penetration of a sphere (centre c, radius R) into rail_mf: R - the largest radius with no overlap (bisection)"""
+    vol = lambda r: (rail_mf ^ mf.Manifold.sphere(r, seg).translate(tuple(c))).volume()
+    if vol(R) <= 1e-5: return 0.0
+    lo, hi = 0.0, R
+    for _ in range(30):
+        m = (lo + hi) / 2
+        if vol(m) <= 1e-5: lo = m
+        else: hi = m
+    return round(R - lo, 3)
+
+
+def click():
+    """review #23 #2 / #27 #1 (8 Dec): the chair click bump must be REAL. Rule (round-12 intent: bump 0.7, clearance 0.4):
+    sliding (dy 3..6 off the dimple, plain flank) the bump presses into the rail flank 0 < pen <= target + 0.05 (target
+    click_bump - rail_c = 0.3); seated (dy 0, in the 0.6 dimple) pen <= 0.05 (it clicks home, no preload); and the bump stands
+    proud of the tooth into the channel air (proud volume > 0). Mesh: d13.rail_heads (manifold, dimples in) vs manifold spheres.
+    Red control: 'buried' (the old FS placement, centre on the vertical slot wall): pen 0 and proud 0 -> must FAIL."""
+    rail = d13.rail_heads(XR)
+    target = L['click_bump'] - L['rail_c']
+    y0, y1 = L['teeth'][0]; yc = (y0 + y1) / 2                       # tooth TF centre = a dimple at position 0
+    assert any(abs(yc - y) < 1e-6 for y in L['dimples']), 'tooth centre is not a dimple station'
+    slot = to_mf(along_y(sbox(-SLOT_HW, -1.0, SLOT_HW, L['channel_h']), y0, y1, XR))
+    mode0 = d13.CLICK_BUMP
+    d13.CLICK_BUMP = 'none'; air = slot - d13.teeth_mf(XR); d13.CLICK_BUMP = mode0
+    rows = {}
+    for mode in ('flank', 'buried'):
+        cx, cz = d13.click_bump_centres(XR, mode)[0]                 # the +x flank bump
+        seat = _pen(rail, (cx, yc, cz), d13.CLICK_BUMP_R)
+        slide = max(_pen(rail, (cx, yc + dy, cz), d13.CLICK_BUMP_R) for dy in (3.0, 4.0, 5.0, 6.0))
+        proud = round((air ^ mf.Manifold.sphere(d13.CLICK_BUMP_R, 96).translate((cx, yc, cz))).volume(), 3)
+        ok = 0 < slide <= target + 0.05 and seat <= 0.05 and proud > 0
+        rows[mode] = dict(centre_xz=[round(cx - XR, 3), round(cz, 3)], pen_seated_mm=seat, pen_sliding_mm=slide, proud_mm3=proud, ok=ok)
+        print('click', mode, rows[mode], flush=True)
+    red = not rows['buried']['ok']
+    RES['click'] = dict(rows=rows, target_interference_mm=round(target, 3), rule=click.__doc__.split('Rule ')[1].split(' Red control')[0],
+                        control="'buried' (old FS placement) must FAIL", verdict='UNDETERMINED' if not red else ('PASS' if rows['flank']['ok'] else 'FAIL'),
+                        run=_stamp())
     save()
 
 
@@ -766,4 +810,4 @@ if __name__ == '__main__':
     import proofs13 as P13
     for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers', 'trap_m6']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
-         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l, 'scrub': scrub, 'keybumps': keybumps}[n]()
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l, 'scrub': scrub, 'keybumps': keybumps, 'click': click}[n]()

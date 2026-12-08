@@ -11,7 +11,7 @@
  ],
  "frame": "chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-41.5 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis",
  "units": "mm, N, deg",
- "gate5": "READY pending CAD conditions (a)-(c) on #26 (D-cm-056: owner accepted DEV-1/2/3/5 and the fit table as recommended, 7 Dec; DEV-4 lead-accepted)",
+ "gate5": "READY pending CAD conditions (a)-(c) on #26 (D-cm-056: owner accepted DEV-1/2/3/5 and the fit table as recommended, 7 Dec, re-confirm asked 8 Dec; DEV-4 lead-accepted)",
  "constants": {
   "TILTS": {
    "value": [
@@ -106,9 +106,14 @@
     "dimple_on": "45 deg flank at z 3, along the flank normal",
     "bump_h": 0.7,
     "bump_r": 1.5,
-    "interference": 0.3
+    "interference": 0.3,
+    "bump_on": "chair tooth 45 deg face at the flank midpoint, apex bump_h proud of the tooth face (d13.click_bump_centres)",
+    "bump_centre_xz": [
+     9.8485,
+     2.1515
+    ]
    },
-   "why": "round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Click force: printed 50 mm coupon",
+   "why": "round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Round 13 (8 Dec, review #23 #2): the bump modelled on the tooth face; proofs13_l click: sliding 0.298, seated 0.0 (control: buried bump 0). Click force: printed 50 mm coupon C1",
    "source": "round13/work/d13.py L",
    "kind": "concept"
   },

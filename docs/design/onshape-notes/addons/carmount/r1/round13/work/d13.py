@@ -474,6 +474,50 @@ def tooth_lip_pg(prof=None, slot_hw=SLOT_HW, ch=None):
     return max(gs, key=lambda g: g.area)
 
 
+CLICK_BUMP = 'flank'     # review #23 #2 / #27 #1 (8 Dec): the chair click bump on the tooth's 45 deg face, 0.7 proud (L click_bump)
+                         # -> 0.3 into the rail flank between positions, 0.3 free in the 0.6 dimple at a position (round-12 intent).
+                         # 'none' = round 13 as proved before (no chair bump: no click); 'buried' = the old FS placement (centre on
+                         # the vertical slot wall, x SLOT_HW + R - bump, z 2.36: wholly inside the tooth = a no-op), red control.
+CLICK_BUMP_R = 1.5       # chair bump radius (constants.json CLICK.bump_r; = the rail dimple radius)
+
+
+def flank_frame(sx):
+    """the rail's outboard flank on side sx (x about the rail centre): its midpoint (rail_prof[2] .. [3]) and outward normal
+    (toward the tooth: +x for sx 1, and down)"""
+    A, Bp = np.array(L['rail_prof'][2], float), np.array(L['rail_prof'][3], float)
+    mid = (A + Bp) / 2; d = (Bp - A) / np.linalg.norm(Bp - A)
+    n = np.array([d[1], -d[0]])                      # (dz, -dx): outward and down for the +x flank
+    return np.array([sx * mid[0], mid[1]]), np.array([sx * n[0], n[1]])
+
+
+def click_bump_centres(xc, mode=None):
+    """(x, z) centres of the chair click bumps on runner xc, both flanks. 'flank': the bump apex stands click_bump proud of the
+    tooth face (= the flank offset rail_c along its normal) at the flank midpoint, so its centre is (rail_c - click_bump + R) along
+    the normal from the flank midpoint."""
+    mode = CLICK_BUMP if mode is None else mode
+    out = []
+    for sx in (1, -1):
+        p, n = flank_frame(sx)
+        if mode == 'flank':
+            c = p + (L['rail_c'] - L['click_bump'] + CLICK_BUMP_R) * n
+        elif mode == 'buried':
+            c = np.array([sx * (SLOT_HW + CLICK_BUMP_R - L['click_bump']), p[1] - (CLICK_BUMP_R - L['dimple_d']) / math.sqrt(2)])
+        else:
+            continue
+        out.append((xc + c[0], c[1]))
+    return out
+
+
+def click_bumps_mf(xc, dy=0.0, mode=None):
+    """chair click bumps (spheres) at each tooth centre (chair y), both flanks of runner xc; None if mode 'none'"""
+    m = None
+    for y0, y1 in L['teeth']:
+        for cx, cz in click_bump_centres(xc, mode):
+            s = mf.Manifold.sphere(CLICK_BUMP_R, 48).translate((cx, (y0 + y1) / 2 + dy, cz))
+            m = s if m is None else m + s
+    return m
+
+
 def teeth_mf(xc, dy=0.0):
     m = None
     pg = tooth_lip_pg(); pgm = Polygon([(-x, z) for x, z in pg.exterior.coords])
@@ -482,7 +526,8 @@ def teeth_mf(xc, dy=0.0):
         for p in (pg, pgm):
             t = to_mf(along_y(p, y0 + dy, y1 + dy, xc))
             m = t if m is None else m + t
-    return m
+    b = click_bumps_mf(xc, dy)                      # the click bumps are chair material kept in the channel (like the teeth)
+    return m if b is None else m + b
 
 
 _CH = {}
