@@ -9,6 +9,7 @@ export const CLICK_Y = [-34, -9, 42, 67];
 export const SPOOL_Y = [16, 96];
 export const LOCK_RUNNER_Y = [-58.4, -33.4, -8.4];
 export const R_GEN = 6;
+export const RUN_R_OUTER = [[5.5, 6, 6], [5, 6, 6], [5, 6, 6]];
 export const R_MIN = 1.5;
 export const RAIL_TAIL_TAPER = 3;
 export const RAIL_TAPER_SCALE = [0.62, 0.6];
@@ -54,7 +55,6 @@ export const WIN_SPOOL_KEEP = 15;
 export const WIN_NOSE_KEEP = 12;
 export const WIN_TAIL_Y = 81;
 export const WIN_R = 7;
-export const WIN_MIN_H = 12;
 export const WIN_MIN_AREA = 150;
 export const ZIP_TAIL = [6, 12, 4.5];
 export const CAR_KEYS = ["S", "M", "L"];
@@ -182,6 +182,34 @@ out = append(out, [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, rNew, 0])
 }
 }
 return dedupe(out);
+}
+export function openConvex(P is array, r is number) returns array
+{
+const s = polySigned(P) >= 0 ? 1 : -1;
+const n = size(P);
+var Q = P;
+for (var i = 0; i < n; i += 1)
+{
+const a = vector(P[i][0], P[i][1]); const b = vector(P[(i + 1) % n][0], P[(i + 1) % n][1]);
+if (norm(b - a) < MERGE_TOL) continue;
+const d = normalize(b - a);
+const nin = vector(-d[1], d[0]) * s;
+Q = clipHalf(Q, -nin[0], -nin[1], -(dot(nin, a) + r), 0);
+if (size(Q) < MIN_POLY) return [];
+}
+Q = dedupe(Q);
+const m = size(Q);
+if (m < MIN_POLY || polyArea(Q) < MERGE_TOL) return [];
+var out = [];
+for (var i = 0; i < m; i += 1)
+{
+const p0 = vector(Q[(i + m - 1) % m][0], Q[(i + m - 1) % m][1]); const p1 = vector(Q[i][0], Q[i][1]); const p2 = vector(Q[(i + 1) % m][0], Q[(i + 1) % m][1]);
+const d1 = normalize(p1 - p0); const d2 = normalize(p2 - p1);
+const n1 = vector(d1[1], -d1[0]) * s; const n2 = vector(d2[1], -d2[0]) * s;
+const v = p1 + (n1 + n2) * (r / (1 + dot(n1, n2)));
+out = append(out, pt(v[0], v[1], r, 0));
+}
+return out;
 }
 export function cornerData(P is array, pre is string) returns map
 {
@@ -458,7 +486,7 @@ var body = polyPrism(context, id + "pf", vector(RUN_XB, 0, 0), vector(0, 1, 0), 
 stage(context, "runner " ~ tilt ~ ": outer rounds");
 const outer = faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0));
 if (nOf(context, outer) != 1) throw regenError("runner " ~ tilt ~ ": outboard face not found (" ~ nOf(context, outer) ~ ")");
-const r = roundTry(context, id + "ro", edgesOf(outer), [R_GEN, R_PROF_CONVEX, R_MIN], "runner " ~ tilt ~ " outer edges");
+const r = roundTry(context, id + "ro", edgesOf(outer), [RUN_R_OUTER[car][tiltIx(tilt)], R_MIN], "runner " ~ tilt ~ " outer edges");
 stage(context, "runner " ~ tilt ~ ": bed chamfer");
 const bed = faceOn(context, body, vector(RUN_XB, 0, 0), vector(-1, 0, 0));
 bedChamfer(context, id + "bc", edgesOf(bed), BED_CHAMFER_DEG, "runner " ~ tilt);
@@ -577,11 +605,10 @@ const y0 = c[0]; const y1 = min(c[1], WIN_TAIL_Y);
 if (y1 - y0 < 2 * WIN_R) continue;
 var P = rectPts(y0, -BIG, y1, WIN_BAND_Z, 0);
 P = clipHalf(P, t, -1, -(zb0 + WIN_FLANGE), 0);
-P = clipHalf(P, t, 0, WIN_BAND_Z - WIN_MIN_H - WIN_FLANGE - zb0, 0);
 P = clipHalf(P, fw[1], fw[2], noseD(tilt) - WIN_NOSE_KEEP, 0);
-if (size(P) < MIN_POLY || polyArea(P) < WIN_MIN_AREA) continue;
-var R = [];
-for (var p in P) R = append(R, pt(p[0], p[1], WIN_R, 0));
+if (size(P) < MIN_POLY) continue;
+const R = openConvex(P, WIN_R);
+if (size(R) < MIN_POLY || polyArea(R) < WIN_MIN_AREA) continue;
 out = append(out, R);
 }
 return out;
@@ -668,7 +695,7 @@ for (var side in [1, -1])
 {
 const car = cs[0]; const tilt = cs[1];
 if (definition.caseN >= 0 && definition.caseN != k) { k += 1; continue; }
-setVariable(context, "cmWarn", "");
+setVariable(context, "cmWarn", ""); setVariable(context, "gbgKitErr", "");
 const cid = id + ("c" ~ k);
 var line = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " side " ~ side ~ " -> ";
 var bad = false;
@@ -682,8 +709,9 @@ opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() })
 }
 catch (e) { bad = true; line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
 var ke = ""; try silent { ke = getVariable(context, "gbgKitErr"); }
-println(line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]");
-sum = sum ~ k ~ (bad ? "X " : "ok ");
+line = line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+println(line);
+sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;
 k += 1;
 }
 println("SUMMARY " ~ sum);

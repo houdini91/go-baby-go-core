@@ -298,7 +298,7 @@ var sum = "";
 var k = 0;
 for (var tilt in TILTS)
 {
-setVariable(context, "cmWarn", "");
+setVariable(context, "cmWarn", ""); setVariable(context, "gbgKitErr", "");
 const cid = id + ("c" ~ k);
 var line = "CASE key label " ~ tilt ~ " -> ";
 var bad = false;
@@ -310,8 +310,9 @@ opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() })
 }
 catch (e) { bad = true; line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
 var ke = ""; try silent { ke = getVariable(context, "gbgKitErr"); }
-println(line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]");
-sum = sum ~ k ~ (bad ? "X " : "ok ");
+line = line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+println(line);
+sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;
 k += 1;
 }
 println("SUMMARY " ~ sum);

@@ -9,6 +9,7 @@ export const CLICK_Y = [-34, -9, 42, 67];
 export const SPOOL_Y = [16, 96];
 export const LOCK_RUNNER_Y = [-58.4, -33.4, -8.4];
 export const R_GEN = 6;
+export const RUN_R_OUTER = [[5.5, 6, 6], [5, 6, 6], [5, 6, 6]];
 export const R_MIN = 1.5;
 export const RAIL_TAIL_TAPER = 3;
 export const RAIL_TAPER_SCALE = [0.62, 0.6];
@@ -433,7 +434,7 @@ var body = polyPrism(context, id + "pf", vector(RUN_XB, 0, 0), vector(0, 1, 0), 
 stage(context, "runner " ~ tilt ~ ": outer rounds");
 const outer = faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0));
 if (nOf(context, outer) != 1) throw regenError("runner " ~ tilt ~ ": outboard face not found (" ~ nOf(context, outer) ~ ")");
-const r = roundTry(context, id + "ro", edgesOf(outer), [R_GEN, R_PROF_CONVEX, R_MIN], "runner " ~ tilt ~ " outer edges");
+const r = roundTry(context, id + "ro", edgesOf(outer), [RUN_R_OUTER[car][tiltIx(tilt)], R_MIN], "runner " ~ tilt ~ " outer edges");
 stage(context, "runner " ~ tilt ~ ": bed chamfer");
 const bed = faceOn(context, body, vector(RUN_XB, 0, 0), vector(-1, 0, 0));
 bedChamfer(context, id + "bc", edgesOf(bed), BED_CHAMFER_DEG, "runner " ~ tilt);
@@ -538,7 +539,7 @@ for (var car in ["S", "M"])
 for (var side in [1, -1])
 {
 if (definition.caseN >= 0 && definition.caseN != k) { k += 1; continue; }
-setVariable(context, "cmWarn", "");
+setVariable(context, "cmWarn", ""); setVariable(context, "gbgKitErr", "");
 const cid = id + ("c" ~ k);
 var line = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " side " ~ side ~ " -> ";
 var bad = false;
@@ -551,10 +552,11 @@ var ke = ""; try silent { ke = getVariable(context, "gbgKitErr"); }
 line = line ~ partLine(context, "runner (body + stations)", rb.body) ~ " | outer R" ~ rb.r ~ " | kitErr [" ~ ke ~ "]";
 opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() });
 }
-catch (e) { bad = true; line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
+catch (e) { bad = true; var ke = ""; try silent { ke = getVariable(context, "gbgKitErr"); }
+line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e) ~ " | kitErr [" ~ ke ~ "]"; }
 line = line ~ " | warn [" ~ warnings(context) ~ "]";
 println(line);
-sum = sum ~ k ~ (bad ? "X " : "ok ");
+sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;
 k += 1;
 }
 println("SUMMARY " ~ sum);
