@@ -314,6 +314,13 @@ var o = [];
 for (var p in P) o = append(o, [-p[0], p[1], p[2], p[3]]);
 return o;
 }
+export function clickBumpXZ(sx is number) returns array
+{
+const A = RAIL_PROF[2]; const B = RAIL_PROF[3];
+const dx = B[0] - A[0]; const dz = B[1] - A[1]; const L = sqrt(dx * dx + dz * dz);
+const k = RAIL_C - CLICK_BUMP_H + DIMPLE_R;
+return [sx * ((A[0] + B[0]) / 2 + k * dz / L), (A[1] + B[1]) / 2 - k * dx / L];
+}
 export function teethTools(context is Context, id is Id, xc is number) returns Query
 {
 var tl = [];
@@ -330,7 +337,8 @@ const mid = xzPrism(context, sid + "m", xc, y0 + TOOTH_LEADIN, full, y1 - y0 - 2
 const a = xzLoft(context, sid + "a", xc, y0, thin, y0 + TOOTH_LEADIN, full);
 const b = xzLoft(context, sid + "b", xc, y1 - TOOTH_LEADIN, full, y1, thin);
 tl = append(tl, unite(context, sid + "u", mid, qUnion([a, b]), "tooth " ~ y0));
-tl = append(tl, sphereW(context, sid + "bp", vector(xc + sx * (SLOT_HW + DIMPLE_R - CLICK_BUMP_H), (y0 + y1) / 2, DIMPLE_Z), DIMPLE_R));
+const cb = clickBumpXZ(sx);
+tl = append(tl, sphereW(context, sid + "bp", vector(xc + cb[0], (y0 + y1) / 2, cb[1]), DIMPLE_R));
 k += 1;
 }
 }
@@ -419,7 +427,8 @@ for (var sx in [-1, 1])
 {
 const P = sx > 0 ? lipPts(0) : mirrorPts(lipPts(0));
 teeth = append(teeth, xzPrism(context, id + ("t" ~ (sx + 1)), RUN_X, yc - tl / 2, P, tl));
-teeth = append(teeth, sphereW(context, id + ("bp" ~ (sx + 1)), vector(RUN_X + sx * (SLOT_HW + DIMPLE_R - CLICK_BUMP_H), yc, DIMPLE_Z), DIMPLE_R));
+const cb = clickBumpXZ(sx);
+teeth = append(teeth, sphereW(context, id + ("bp" ~ (sx + 1)), vector(RUN_X + cb[0], yc, cb[1]), DIMPLE_R));
 }
 cutAway(context, id + "tc", ch, qUnion(teeth), "coupon channel minus tooth");
 cutAway(context, id + "cc", c, ch, "coupon chair slice");
@@ -440,8 +449,9 @@ var k = 0;
 for (var s in [-1, 1])
 for (var y in CHAIR_HOLE_TODAY_Y)
 {
-holes = append(holes, cylW(context, id + ("h" ~ k), vector(s * RUN_X, y, -1), vector(s * RUN_X, y, 21), CHAIR_HOLE_TODAY_D / 2));
-holes = append(holes, cylW(context, id + ("c" ~ k), vector(s * RUN_X, y, 15), vector(s * RUN_X, y, 21), 10));
+const xh = s * CHAIR_HOLE_TODAY_X;
+holes = append(holes, cylW(context, id + ("h" ~ k), vector(xh, y, -1), vector(xh, y, 21), CHAIR_HOLE_TODAY_D / 2));
+holes = append(holes, cylW(context, id + ("c" ~ k), vector(xh, y, 15), vector(xh, y, 21), 10));
 k += 1;
 }
 cutAway(context, id + "hc", b, qUnion(holes), "stand-in holes");

@@ -386,8 +386,9 @@ roundTry(context, id + "br", edgesOf(faceOn(context, body, vector(0, 0, 0), vect
 opTransform(context, id + "bt", { "bodies" : body, "transform" : tr });
 const hs = halfSpace(context, id + "hs", vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN));
 cutAway(context, id + "trim", body, hs, "key trim at the chair rear plane");
-try { roundTry(context, id + "fr", edgesOf(faceOn(context, body, vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN))), [LAYER_R], "key front face edges"); }
-catch (e) { warn(context, toString(e)); }
+const fe = edgesOf(faceOn(context, body, vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN)));
+if (nOf(context, fe) == 0) guardFail(context, "key " ~ tilt ~ ": front face (trim plane) edges not found");
+roundTry(context, id + "fr", fe, [LAYER_R, R_MIN], "key front face edges");
 stage(context, "key " ~ tilt ~ ": T tongue");
 const s0 = SPINE[0] - SPINE[1] / 2; const s1 = SPINE[0] + SPINE[1] / 2;
 const hn = TSLOT[0] / 2 - KEY_C; const hh = TSLOT[1] / 2 - KEY_C; const dl = TSLOT[2] + KEY_C; const dd = TSLOT[3] - KEY_C;
