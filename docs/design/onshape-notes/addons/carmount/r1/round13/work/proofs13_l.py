@@ -275,14 +275,14 @@ def _frame(theta, yy):
     return zb_, tv, nin
 
 
-def key_mesh(theta, yy, dimple):
-    """the spool's pill key (kit8.pill_key, as on spool13_sdf) standing on the runner bottom at station yy, in the runner frame"""
+def key_mesh(theta, yy, dimple, mode=None):
+    """the spool's pill key (d13.spool_key13, as on spool13_sdf; dimple False = no bumps) on the runner bottom at station yy, runner frame"""
     xc = K['run_x']; zb_, tv, nin = _frame(theta, yy); o = np.array([xc, yy, zb_])
 
     def f(Pp):
         rel = Pp - o
         qq = np.c_[Pp[:, 0], yy + rel @ tv, zb_ + rel @ nin]
-        d = KT.pill_key(qq, (xc, yy), zb_, dimple=dimple)
+        d = d13.spool_key13(qq, (xc, yy), zb_, mode) if dimple else KT.pill_key(qq, (xc, yy), zb_, dimple=False)
         return np.maximum(d, zb_ - qq[:, 2])                         # only the part above the bottom plane (the plate face)
     c = o + nin * 2.0
     b = (xc - 16, yy - 9, c[2] - 9, xc + 16, yy + 9, c[2] + 9)
@@ -299,6 +299,40 @@ def socket_depth(r, theta, yy):
         t = sorted(float((q - p0) @ nin) for q in loc)
         out.append(round(t[0] - 5.0, 2) if t else None)
     return out
+
+
+def key_proud(mode, h=0.05):
+    """how far the click bumps stand proud of the key's drafted flank: key at the origin (stand plane z 0), the max |y| of the
+    bumped key minus the plain key in the band |x| <= 1, z = H/2 +- 0.15 (mesh step h)"""
+    H = K['key_H']
+    def band(dimple):
+        f = (lambda P: d13.spool_key13(P, (0.0, 0.0), 0.0, mode)) if dimple else (lambda P: KT.pill_key(P, (0.0, 0.0), 0.0, dimple=False))
+        m = KT.build(lambda P: np.maximum(f(P), np.maximum(np.abs(P[:, 0]) - 1.0, np.abs(P[:, 2] - H / 2) - 0.15)),
+                     (-1.5, -8.0, H / 2 - 0.5, 1.5, 8.0, H / 2 + 0.5), h)
+        return float(np.abs(m.vertices[:, 1]).max())
+    return round(band(True) - band(False), 3)
+
+
+def keybumps():
+    """lead decision (8 Dec): the spool-key click bumps stand 0.4 proud of the DRAFTED flank (d13.KEY_BUMPS 'drafted'), so they
+    press 0.2 into the socket's 0.2 clearance. Rule: proud 0.4 +- 0.1 (mesh h 0.05); bump interference with the socket (overlap with
+    bumps - plain, both stations, 15 deg runner) <= 2 mm3. Red control: kit8's own bumps (KEY_BUMPS 'kit8'): proud ~1.49, must FAIL."""
+    flank = round(K['key_W'] / 2 - (d13.KEY_DATUM + K['key_H'] / 2) * math.tan(math.radians(K['key_draft'])), 3)
+    rows = {}
+    for mode in ('drafted', 'kit8'):
+        proud = key_proud(mode)
+        r = d13.runner12_local(15, 0); ov = []
+        for yy in K['spool_y']:
+            k0 = key_mesh(15, yy, False); k1 = key_mesh(15, yy, True, mode)
+            ov.append(round((to_mf(r) ^ to_mf(k1)).volume() - (to_mf(r) ^ to_mf(k0)).volume(), 2))
+        ok = abs(proud - 0.4) <= 0.1 and max(ov) <= 2.0
+        rows[mode] = dict(proud_mm=proud, bump_interference_mm3=ov, ok=ok)
+        print('keybumps', mode, rows[mode], flush=True)
+    red = not rows['kit8']['ok']
+    RES['key_bumps'] = dict(rows=rows, rule=keybumps.__doc__.split('Rule: ')[1].split(' Red control')[0], control="KEY_BUMPS 'kit8' (must FAIL)",
+                            flank_half_width_mid_mm=flank,verdict='UNDETERMINED' if not red else ('PASS' if rows['drafted']['ok'] else 'FAIL'),
+                            run=_stamp())
+    save()
 
 
 def socket():
@@ -324,7 +358,7 @@ def socket():
     RES['spool_socket'] = dict(rows=rows, rule=f"key (26 x 10 x {K['key_H']}, 20 deg draft) fits: socket depth >= {K['key_H']} at both lobes, plain-key overlap <= 1 mm3 (tessellation)",
                                control='same runner with SPOOL_SOCKET = False: overlap > 20 mm3 and depth < 1 (red)',
                                verdict='UNDETERMINED' if not red else ('PASS' if ok else 'FAIL'),
-                               note='runner mesh = d13.runner12_local (SDF h 0.65 + manifold rail heads); key = kit8.pill_key in the bottom-face frame (h 0.2). The click bumps (0.4 proud vs 0.2 clearance) overlap by design: see overlap_with_bumps_mm3.')
+                               note='runner mesh = d13.runner12_local (SDF h 0.65 + manifold rail heads); key = d13.spool_key13 in the bottom-face frame (h 0.2). The click bumps (0.4 proud of the drafted flank vs 0.2 clearance, lead 8 Dec) overlap by design: see overlap_with_bumps_mm3 and key_bumps.')
     save()
 
 
@@ -732,4 +766,4 @@ if __name__ == '__main__':
     import proofs13 as P13
     for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers', 'trap_m6']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
-         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l, 'scrub': scrub}[n]()
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l, 'scrub': scrub, 'keybumps': keybumps}[n]()

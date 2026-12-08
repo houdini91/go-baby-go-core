@@ -10,7 +10,7 @@
       3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 7.67,
+     "overlap_with_bumps_mm3": 0.0,
      "key_vol_mm3": 461.6
     },
     "control_no_socket": {
@@ -19,7 +19,7 @@
       0.1
      ],
      "overlap_plain_mm3": 310.96,
-     "overlap_with_bumps_mm3": 325.63,
+     "overlap_with_bumps_mm3": 312.88,
      "key_vol_mm3": 461.6
     },
     "ok": true,
@@ -34,7 +34,7 @@
       3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 7.67,
+     "overlap_with_bumps_mm3": 0.0,
      "key_vol_mm3": 461.6
     },
     "control_no_socket": {
@@ -43,7 +43,7 @@
       0.1
      ],
      "overlap_plain_mm3": 311.04,
-     "overlap_with_bumps_mm3": 325.71,
+     "overlap_with_bumps_mm3": 312.96,
      "key_vol_mm3": 461.6
     },
     "ok": true,
@@ -58,7 +58,7 @@
       3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 6.71,
+     "overlap_with_bumps_mm3": 0.07,
      "key_vol_mm3": 461.7
     },
     "control_no_socket": {
@@ -67,7 +67,7 @@
       0.0
      ],
      "overlap_plain_mm3": 323.05,
-     "overlap_with_bumps_mm3": 335.29,
+     "overlap_with_bumps_mm3": 324.85,
      "key_vol_mm3": 461.7
     },
     "ok": true,
@@ -82,7 +82,7 @@
       3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 6.7,
+     "overlap_with_bumps_mm3": 0.07,
      "key_vol_mm3": 461.7
     },
     "control_no_socket": {
@@ -91,7 +91,7 @@
       0.01
      ],
      "overlap_plain_mm3": 322.59,
-     "overlap_with_bumps_mm3": 334.8,
+     "overlap_with_bumps_mm3": 324.4,
      "key_vol_mm3": 461.7
     },
     "ok": true,
@@ -106,7 +106,7 @@
       3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 5.12,
+     "overlap_with_bumps_mm3": 0.16,
      "key_vol_mm3": 461.9
     },
     "control_no_socket": {
@@ -115,7 +115,7 @@
       0.01
      ],
      "overlap_plain_mm3": 322.22,
-     "overlap_with_bumps_mm3": 330.83,
+     "overlap_with_bumps_mm3": 324.33,
      "key_vol_mm3": 461.9
     },
     "ok": true,
@@ -130,7 +130,7 @@
       3.7
      ],
      "overlap_plain_mm3": 0.0,
-     "overlap_with_bumps_mm3": 5.11,
+     "overlap_with_bumps_mm3": 0.16,
      "key_vol_mm3": 461.9
     },
     "control_no_socket": {
@@ -139,7 +139,7 @@
       0.02
      ],
      "overlap_plain_mm3": 323.32,
-     "overlap_with_bumps_mm3": 331.94,
+     "overlap_with_bumps_mm3": 325.43,
      "key_vol_mm3": 461.9
     },
     "ok": true,
@@ -149,7 +149,7 @@
   "rule": "key (26 x 10 x 3.5, 20 deg draft) fits: socket depth >= 3.5 at both lobes, plain-key overlap <= 1 mm3 (tessellation)",
   "control": "same runner with SPOOL_SOCKET = False: overlap > 20 mm3 and depth < 1 (red)",
   "verdict": "PASS",
-  "note": "runner mesh = d13.runner12_local (SDF h 0.65 + manifold rail heads); key = kit8.pill_key in the bottom-face frame (h 0.2). The click bumps (0.4 proud vs 0.2 clearance) overlap by design: see overlap_with_bumps_mm3."
+  "note": "runner mesh = d13.runner12_local (SDF h 0.65 + manifold rail heads); key = d13.spool_key13 in the bottom-face frame (h 0.2). The click bumps (0.4 proud of the drafted flank vs 0.2 clearance, lead 8 Dec) overlap by design: see overlap_with_bumps_mm3 and key_bumps."
  },
  "print": {
   "runner_0_0": {
@@ -6100,6 +6100,40 @@
     "require_chair_stl": "1",
     "bore_fill": "bands"
    }
+  }
+ },
+ "key_bumps": {
+  "rows": {
+   "drafted": {
+    "proud_mm": 0.384,
+    "bump_interference_mm3": [
+     0.07,
+     0.07
+    ],
+    "ok": true
+   },
+   "kit8": {
+    "proud_mm": 1.456,
+    "bump_interference_mm3": [
+     6.71,
+     6.7
+    ],
+    "ok": false
+   }
+  },
+  "rule": "proud 0.4 +- 0.1 (mesh h 0.05); bump interference with the socket (overlap with\n    bumps - plain, both stations, 15 deg runner) <= 2 mm3.",
+  "control": "KEY_BUMPS 'kit8' (must FAIL)",
+  "flank_half_width_mid_mm": 3.271,
+  "verdict": "PASS",
+  "run": {
+   "commit": "910c1f4",
+   "work_dirty": true,
+   "date": "2026-12-08 13:14",
+   "lock_holes": "cap15",
+   "cache": "m3",
+   "cars": "repo",
+   "chair_stl": true,
+   "require_chair_stl": ""
   }
  }
 }
