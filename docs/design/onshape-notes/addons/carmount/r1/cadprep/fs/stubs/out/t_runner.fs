@@ -48,15 +48,6 @@ export const SPOT_DEPTH = 5.2;
 export const SPOOL_GRIP = 9.8;
 export const WELL_CAP = 12;
 export const SPOOL_AXIS_CAR = false;
-export const WIN_BAND_Z = -20;
-export const WIN_FLANGE = 10;
-export const WIN_SPOOL_KEEP = 15;
-export const WIN_NOSE_KEEP = 12;
-export const WIN_TAIL_Y = 81;
-export const WIN_R = 6;
-export const WIN_MIN_H = 12;
-export const WIN_MIN_AREA = 150;
-export const ZIP_TAIL = [6, 12, 4.5];
 export const CAR_KEYS = ["S", "M", "L"];
 export const CAR_O = [[32.7, 55.5, 65.2], [-119.7, -96.9, -87.2], [-119.7, -96.9, -87.2]];
 export const CHIN_DEPTH = [[52, 59, 62], [0, 0, 0], [0, 0, 0]];
@@ -67,9 +58,6 @@ export const BORE_CAP_Z = -1.5;
 export const FLARE_CAP = 6.6;
 export const FLARE_CAP_OPEN = 7.5;
 export const SOCKET = [26, 10, 3.5, 0.2, 20, 3];
-export const CHIN_RELIEF = [0.5, 4.5, 2.5];
-export const WIN_POST = [-39.4, -27.4];
-export const CHIN_KEEP = [25, 15];
 export const RAIL_PROF = [[-6, -0.5], [6, -0.5], [6, 0], [12, 6], [12, 6], [-12, 6], [-12, 6], [-6, 0]];
 export const NUT_BOT_Z = NUT_TOP_Z - WASHER_T - NUT_H;
 export const RUN_XB = RUN_X - RUN_W / 2;
@@ -77,7 +65,6 @@ export const RUN_XO = RUN_X + RUN_W / 2;
 export const EPS = 1e-6;
 export const MERGE_TOL = 0.01;
 export const OVR = 1;
-export const BIG = 1000;
 export const MIN_TURN_DEG = 1;
 export const RIGHT_ANGLE = 90;
 export const MIN_POLY = 3;
@@ -163,7 +150,6 @@ var a = 0;
 for (var i = 0; i < size(P); i += 1) { const p = P[i]; const q = P[(i + 1) % size(P)]; a += p[0] * q[1] - q[0] * p[1]; }
 return a / 2;
 }
-export function polyArea(P is array) returns number { return abs(polySigned(P)); }
 export function pt(u is number, v is number, r is number, b is number) returns array { return [u, v, r, b]; }
 export function dedupe(P is array) returns array
 {
@@ -257,21 +243,6 @@ else
 skLineSegment(sk, pre ~ "l" ~ i, { "start" : a0 * millimeter, "end" : a1 * millimeter });
 }
 }
-export function inOutline(P is array, u is number, v is number, tol is number) returns boolean
-{
-var inside = false;
-const n = size(P);
-for (var i = 0; i < n; i += 1)
-{
-const a = P[i]; const b = P[(i + 1) % n];
-const ab = vector(b[0] - a[0], b[1] - a[1]); const ap = vector(u - a[0], v - a[1]);
-const L2 = dot(ab, ab);
-const t = L2 < EPS ? 0 : clampN(dot(ap, ab) / L2, 0, 1);
-if (norm(ap - ab * t) <= tol) return true;
-if ((a[1] > v) != (b[1] > v) && u < a[0] + (v - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) inside = !inside;
-}
-return inside;
-}
 export function xzPrism(context is Context, id is Id, x0 is number, y0 is number, Pxz is array, len is number) returns Query
 {
 return polyPrism(context, id, vector(x0, y0, 0), vector(0, 0, 1), vector(1, 0, 0), swapUV(Pxz), undefined, len);
@@ -314,15 +285,6 @@ try { opLoft(context, id + "lf", { "profileSubqueries" : [qSketchRegion(id + "s0
 catch (e) { throw regenError("polyLoft " ~ toString(id) ~ " failed: " ~ toString(e)); }
 opDeleteBodies(context, id + "dsk", { "entities" : qUnion([qCreatedBy(id + "s0", EntityType.BODY), qCreatedBy(id + "s1", EntityType.BODY)]) });
 return solids(context, id + "lf");
-}
-export function rectPts(u0 is number, v0 is number, u1 is number, v1 is number, r is number) returns array
-{
-return [pt(u0, v0, r, 0), pt(u1, v0, r, 0), pt(u1, v1, r, 0), pt(u0, v1, r, 0)];
-}
-export function boxW(context is Context, id is Id, c0 is Vector, c1 is Vector) returns Query
-{
-fCuboid(context, id, { "corner1" : c0 * millimeter, "corner2" : c1 * millimeter });
-return solids(context, id);
 }
 export function cylW(context is Context, id is Id, p0 is Vector, p1 is Vector, r is number) returns Query
 {
@@ -406,10 +368,6 @@ export function faceOn(context is Context, body is Query, o is Vector, n is Vect
 return qCoincidesWithPlane(qOwnedByBody(body, EntityType.FACE), plane(o * millimeter, normalize(n)));
 }
 export function edgesOf(face is Query) returns Query { return qAdjacent(face, AdjacencyType.EDGE, EntityType.EDGE); }
-export function edgeMid(context is Context, e is Query) returns Vector
-{
-return evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
-}
 export function runnerProfile(tilt is number, car is number) returns array
 {
 const ti = tiltIx(tilt);
@@ -558,108 +516,12 @@ k += 1;
 }
 return qUnion(tl);
 }
-export function splitBays(bays is array, K is array) returns array
+export function stationCuts(context is Context, id is Id, body is Query, tilt is number)
 {
-var out = bays;
-for (var kk in K)
-{
-var nx = [];
-for (var b in out)
-{
-if (kk[1] <= b[0] || kk[0] >= b[1]) { nx = append(nx, b); continue; }
-if (kk[0] > b[0]) nx = append(nx, [b[0], kk[0]]);
-if (kk[1] < b[1]) nx = append(nx, [kk[1], b[1]]);
-}
-out = nx;
-}
-return out;
-}
-export function windowPolys(tilt is number, car is number) returns array
-{
-if (abs(tilt) < EPS) return [];
-const ti = tiltIx(tilt);
-const t = tanD(tilt);
-const zb0 = -RUN_H0 - RUN_TAIL_Y * t;
-const fw = carFwd(tilt);
-const o = CAR_O[car][ti];
-var bays = [[-BIG, SPOOL_Y[0] - WIN_SPOOL_KEEP]];
-for (var i = 0; i + 1 < size(SPOOL_Y); i += 1) bays = append(bays, [SPOOL_Y[i] + WIN_SPOOL_KEEP, SPOOL_Y[i + 1] - WIN_SPOOL_KEEP]);
-var keeps = [WIN_POST];
-if (o > 0) keeps = append(keeps, [CHAIR_FRONT_Y + o - CHIN_KEEP[0], CHAIR_FRONT_Y + o + CHIN_KEEP[1]]);
-bays = splitBays(bays, keeps);
-var out = [];
-for (var c in bays)
-{
-const y0 = c[0]; const y1 = min(c[1], WIN_TAIL_Y);
-if (y1 - y0 < 2 * WIN_R) continue;
-var P = rectPts(y0, -BIG, y1, WIN_BAND_Z, 0);
-P = clipHalf(P, t, -1, -(zb0 + WIN_FLANGE), 0);
-P = clipHalf(P, t, 0, WIN_BAND_Z - WIN_MIN_H - WIN_FLANGE - zb0, 0);
-P = clipHalf(P, fw[1], fw[2], noseD(tilt) - WIN_NOSE_KEEP, 0);
-if (size(P) < MIN_POLY || polyArea(P) < WIN_MIN_AREA) continue;
-var R = [];
-for (var p in P) R = append(R, pt(p[0], p[1], WIN_R, 0));
-out = append(out, R);
-}
-return out;
-}
-export function zipTools(context is Context, id is Id, tilt is number) returns Query
-{
-const y = RUN_TAIL_Y - ZIP_TAIL[0];
-const hl = ZIP_TAIL[1] / 2; const hw = ZIP_TAIL[2] / 2;
-const zlow = zBot(tilt, y - hw) - OVR;
-const slot = polyPrism(context, id + "s", vector(0, 0, zlow), vector(1, 0, 0), vector(0, 1, 0), rectPts(RUN_X - hl, y - hw, RUN_X + hl, y + hw, hw), undefined, OVR - zlow);
-const tip = tdPrism(context, id + "t", vector(RUN_X + hl - hw, y, zlow), vector(RUN_X + hl - hw, y, OVR), hw, vector(1, 0, 0), 0);
-return qUnion([slot, tip]);
-}
-export function chinRelief(context is Context, id is Id, tilt is number, car is number) returns Query
-{
-const ye = CHAIR_FRONT_Y + CAR_O[car][tiltIx(tilt)] + CHIN_RELIEF[0];
-return boxW(context, id, vector(RUN_XB - OVR, ye - CHIN_RELIEF[1], -BIG), vector(RUN_XO + OVR, ye + CHIN_RELIEF[1], zBot(tilt, ye - CHIN_RELIEF[0]) + CHIN_RELIEF[2]));
-}
-export function buildRunner(context is Context, id is Id, tilt is number, car is number, side is number) returns map
-{
-const rb = runnerBody(context, id + "bd", tilt, car);
-const body = rb.body;
 stage(context, "runner " ~ tilt ~ ": lock stations");
 cutAway(context, id + "lk", body, lockTools(context, id + "lt"), "runner lock stations");
 stage(context, "runner " ~ tilt ~ ": spool stations");
 cutAway(context, id + "sc", body, spoolTools(context, id + "st", tilt), "runner spool stations");
-if (CAR_O[car][tiltIx(tilt)] > 0)
-{
-stage(context, "runner " ~ tilt ~ ": chin relief");
-cutAway(context, id + "cr", body, chinRelief(context, id + "ct", tilt, car), "runner chin relief");
-}
-stage(context, "runner " ~ tilt ~ ": windows");
-const wins = windowPolys(tilt, car);
-var wt = [];
-var used = [];
-for (var i = 0; i < size(wins); i += 1)
-{
-try { cornerData(wins[i], "w" ~ i); }
-catch (e) { guardFail(context, "runner " ~ tilt ~ " window " ~ i ~ ": WIN_R corners do not fit (" ~ toString(e) ~ ")"); }
-wt = append(wt, polyPrism(context, id + ("wp" ~ i), vector(RUN_XB - OVR, 0, 0), vector(0, 1, 0), vector(0, 0, 1), wins[i], undefined, RUN_W + 2 * OVR));
-used = append(used, wins[i]);
-}
-if (size(wt) > 0)
-{
-cutAway(context, id + "wc", body, qUnion(wt), "runner windows");
-const outer = faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0));
-var we = [];
-for (var e in evaluateQuery(context, edgesOf(outer)))
-{
-const m = edgeMid(context, e);
-for (var W in used) if (inOutline(W, m[1], m[2], WIN_R)) { we = append(we, e); break; }
-}
-if (size(we) == 0) guardFail(context, "runner " ~ tilt ~ ": window mouth edges not found (mouths would be left sharp)");
-try { roundTry(context, id + "wr", qUnion(we), [R_MIN], "runner " ~ tilt ~ " window mouths"); }
-catch (e) { guardFail(context, "runner " ~ tilt ~ ": window mouths not rounded R" ~ R_MIN ~ " (" ~ toString(e) ~ ")"); }
-}
-stage(context, "runner " ~ tilt ~ ": tail zip slot");
-cutAway(context, id + "zc", body, zipTools(context, id + "zt", tilt), "runner tail zip slot");
-if (side < 0) opTransform(context, id + "mi", { "bodies" : body, "transform" : mirX() });
-return { "body" : body, "r" : rb.r, "windows" : size(used),
-"info" : "runner " ~ tilt ~ " deg side " ~ side ~ ": outer R" ~ rb.r ~ ", " ~ size(used) ~ " window(s)" };
 }
 annotation { "Feature Type Name" : "CM stub runner" }
 export const cmStubRunner = defineFeature(function(context is Context, id is Id, definition is map)
@@ -682,8 +544,11 @@ var line = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " side " ~ side ~ " -
 var bad = false;
 try
 {
-const r = buildRunner(context, cid + "r", tilt, carIx(car), side);
-line = line ~ partLine(context, "runner", r.body) ~ " | " ~ r.info;
+const rb = runnerBody(context, cid + "rbd", tilt, carIx(car));
+stationCuts(context, cid + "r", rb.body, tilt);
+if (side < 0) opTransform(context, cid + "mi", { "bodies" : rb.body, "transform" : mirX() });
+var ke = ""; try silent { ke = getVariable(context, "gbgKitErr"); }
+line = line ~ partLine(context, "runner (body + stations)", rb.body) ~ " | outer R" ~ rb.r ~ " | kitErr [" ~ ke ~ "]";
 opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() });
 }
 catch (e) { bad = true; line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
