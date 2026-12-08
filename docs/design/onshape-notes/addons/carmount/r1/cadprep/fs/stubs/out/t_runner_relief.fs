@@ -7,8 +7,7 @@ export const RAIL_HEADS_Y = [[-47, 4], [31, 84]];
 export const CLICK_Y = [-34, -9, 42, 67];
 export const SPOOL_Y = [16, 96];
 export const R_GEN = 6;
-export const RUN_R_OUTER = [[6, 6, 6], [5, 6, 6], [5, 6, 6]];
-export const CHIN_SPLIT_DY = 1.5;
+export const RUN_R_OUTER = [[4, 4, 4], [5, 6, 6], [5, 6, 6]];
 export const R_MIN = 1.5;
 export const RAIL_TAIL_TAPER = 3;
 export const RAIL_TAPER_SCALE = [0.62, 0.6];
@@ -451,13 +450,6 @@ const lin = xzLoft(context, id + "a", RUN_X, y0, small, ya, full);
 const lout = xzLoft(context, id + "b", RUN_X, yb, full, y1, small);
 return unite(context, id + "u", mid, qUnion([lin, lout]), "rail head " ~ y0);
 }
-export function edgesAhead(context is Context, face is Query, yj is number, ahead is boolean) returns Query
-{
-var out = [];
-for (var e in evaluateQuery(context, edgesOf(face)))
-if ((edgeMid(context, e)[1] < yj) == ahead) out = append(out, e);
-return qUnion(out);
-}
 export function runnerBody(context is Context, id is Id, tilt is number, car is number) returns map
 {
 stage(context, "runner " ~ tilt ~ ": profile");
@@ -466,16 +458,7 @@ var body = polyPrism(context, id + "pf", vector(RUN_XB, 0, 0), vector(0, 1, 0), 
 stage(context, "runner " ~ tilt ~ ": outer rounds");
 const outer = faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0));
 if (nOf(context, outer) != 1) throw regenError("runner " ~ tilt ~ ": outboard face not found (" ~ nOf(context, outer) ~ ")");
-const o = CAR_O[car][tiltIx(tilt)];
-var rChin = undefined;
-var rest = edgesOf(outer);
-if (o > 0)
-{
-const yj = CHAIR_FRONT_Y + o - CHIN_GAP + CHIN_SPLIT_DY;
-rChin = roundTry(context, id + "rc", edgesAhead(context, outer, yj, true), [R_PROF_CONVEX, R_MIN], "runner " ~ tilt ~ " chin edges");
-rest = edgesAhead(context, faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0)), yj, false);
-}
-const r = roundTry(context, id + "ro", rest, [RUN_R_OUTER[car][tiltIx(tilt)], R_PROF_CONVEX, R_MIN], "runner " ~ tilt ~ " outer edges");
+const r = roundTry(context, id + "ro", edgesOf(outer), [RUN_R_OUTER[car][tiltIx(tilt)], R_MIN], "runner " ~ tilt ~ " outer edges");
 stage(context, "runner " ~ tilt ~ ": bed chamfer");
 const bed = faceOn(context, body, vector(RUN_XB, 0, 0), vector(-1, 0, 0));
 bedChamfer(context, id + "bc", edgesOf(bed), BED_CHAMFER_DEG, "runner " ~ tilt);
@@ -494,7 +477,7 @@ dm = append(dm, sphereW(context, id + ("dm" ~ k), vector(RUN_X + sx * (RAIL_TOP 
 k += 1;
 }
 cutAway(context, id + "dmc", body, qUnion(dm), "click dimples");
-return { "body" : body, "r" : r, "rChin" : rChin };
+return { "body" : body, "r" : r };
 }
 export function splitBays(bays is array, K is array) returns array
 {
