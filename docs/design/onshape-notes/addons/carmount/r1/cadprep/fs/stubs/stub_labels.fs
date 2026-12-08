@@ -14,7 +14,7 @@ export const cmStubLabels = defineFeature(function(context is Context, id is Id,
         for (var tilt in TILTS)
             for (var side in [1, -1])
             {
-                setVariable(context, "cmWarn", "");
+                setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // per case (smoke 8 Dec)
                 const cid = id + ("c" ~ k);
                 var line = "CASE marks " ~ tilt ~ " side " ~ side ~ " -> ";
                 var bad = false;
@@ -28,8 +28,10 @@ export const cmStubLabels = defineFeature(function(context is Context, id is Id,
                     opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() });
                 }
                 catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
-                println(line ~ " | warn [" ~ warnings(context) ~ "]");
-                sum = sum ~ k ~ (bad ? "X " : "ok ");
+                var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
+                line = line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+                println(line);
+                sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;                // full lines: throwSummary is read back over REST
                 k += 1;
             }
         println("SUMMARY " ~ sum);

@@ -144,6 +144,8 @@ def cad_block():
         # cars: CAR_O from the CARS dict (ESTIMATE shells), CHIN_DEPTH as d13 runner_sdf builds it (kit8 chin_depth(ceil(o) + 25), sized for +25)
         CAR_O=[list(C_['CARS']['value']['o'][k]) for k in ('S', 'M', 'L')],
         CHIN_DEPTH=[[float(KT.chin_depth(int(_m.ceil(o)) + 25)) if o > 0 else 0.0 for o in C_['CARS']['value']['o'][k]] for k in ('S', 'M', 'L')],
+        # #27 smoke (8 Dec): the FS outer-loop round, ONE radius per runner = d13's smallest applied round, down to 0.5
+        RUN_R_OUTER=[[_m.floor(_d13.outer_round_min(t, o) * 2) / 2 for t, o in zip((0, 15, 30), C_['CARS']['value']['o'][k])] for k in ('S', 'M', 'L')],
     )
 
 

@@ -30,7 +30,7 @@ export const cmStubChair = defineFeature(function(context is Context, id is Id, 
         annotation { "Name" : "Throw the summary" } definition.throwSummary is boolean;
     }
     {
-        setVariable(context, "cmWarn", "");
+        setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // one case (smoke 8 Dec)
         var line = "";
         try
         {
@@ -45,6 +45,8 @@ export const cmStubChair = defineFeature(function(context is Context, id is Id, 
             try { for (var p in railCoupon(context, id + "cp")) line = line ~ "\n" ~ partLine(context, p[0], p[1]); }
             catch (e) { line = line ~ "\nCOUPON THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
         }
-        println(line ~ "\nwarn [" ~ warnings(context) ~ "]");
+        var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
+        line = line ~ "\nwarn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+        println(line);
         if (definition.throwSummary) throw regenError(line);
     }, { "coupon" : true, "throwSummary" : false });

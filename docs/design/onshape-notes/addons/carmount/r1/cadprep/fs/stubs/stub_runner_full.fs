@@ -19,7 +19,7 @@ export const cmStubRunnerFull = defineFeature(function(context is Context, id is
             {
                 const car = cs[0];  const tilt = cs[1];
                 if (definition.caseN >= 0 && definition.caseN != k) { k += 1;  continue; }
-                setVariable(context, "cmWarn", "");
+                setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // per case (smoke 8 Dec)
                 const cid = id + ("c" ~ k);
                 var line = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " side " ~ side ~ " -> ";
                 var bad = false;
@@ -34,8 +34,9 @@ export const cmStubRunnerFull = defineFeature(function(context is Context, id is
                 }
                 catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
                 var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
-                println(line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]");
-                sum = sum ~ k ~ (bad ? "X " : "ok ");
+                line = line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+                println(line);
+                sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;                // full lines: throwSummary is read back over REST
                 k += 1;
             }
         println("SUMMARY " ~ sum);

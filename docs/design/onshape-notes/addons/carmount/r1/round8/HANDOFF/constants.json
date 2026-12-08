@@ -1048,6 +1048,23 @@
       0.0,
       0.0
      ]
+    ],
+    "RUN_R_OUTER": [
+     [
+      5.5,
+      6.0,
+      6.0
+     ],
+     [
+      5.0,
+      6.0,
+      6.0
+     ],
+     [
+      5.0,
+      6.0,
+      6.0
+     ]
     ]
    },
    "why": "lane B (#25): the numbers the FeatureScript reads, by FS name, from the d13 model the proofs ran on (not retyped)",

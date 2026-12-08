@@ -82,7 +82,8 @@ export function runnerBody(context is Context, id is Id, tilt is number, car is 
     stage(context, "runner " ~ tilt ~ ": outer rounds");
     const outer = faceOn(context, body, vector(RUN_XO, 0, 0), vector(1, 0, 0));
     if (nOf(context, outer) != 1) throw regenError("runner " ~ tilt ~ ": outboard face not found (" ~ nOf(context, outer) ~ ")");
-    const r = roundTry(context, id + "ro", edgesOf(outer), [R_GEN, R_PROF_CONVEX, R_MIN], "runner " ~ tilt ~ " outer edges");
+    // ONE radius for the whole outer loop: RUN_R_OUTER (d13's smallest applied round on this runner, #27 smoke); below it = warning
+    const r = roundTry(context, id + "ro", edgesOf(outer), [RUN_R_OUTER[car][tiltIx(tilt)], R_MIN], "runner " ~ tilt ~ " outer edges");
     stage(context, "runner " ~ tilt ~ ": bed chamfer");
     const bed = faceOn(context, body, vector(RUN_XB, 0, 0), vector(-1, 0, 0));
     bedChamfer(context, id + "bc", edgesOf(bed), BED_CHAMFER_DEG, "runner " ~ tilt);
@@ -194,8 +195,8 @@ export function splitBays(bays is array, K is array) returns array
     return out;
 }
 
-// relief windows (15/30 deg; 0 deg has the belly): the profile minus the keep zones, pill corners WIN_R, never lower than
-// WIN_MIN_H (so never a finger trap through the 30 mm runner). Polygons in (y, z); [] at 0 deg. Round 12/13 keeps: a solid post
+// relief windows (15/30 deg; 0 deg has the belly): the profile minus the keep zones, OPENED by WIN_R (d13: every point covered by
+// a 2 WIN_R disc, so never a finger trap through the 30 mm runner). Polygons in (y, z); [] at 0 deg. Round 12/13 keeps: a solid post
 // WIN_POST under the -33.4 lock station; small-car chin runners keep the seat-edge zone ye - CHIN_KEEP[0] .. ye + CHIN_KEEP[1].
 export function windowPolys(tilt is number, car is number) returns array
 {
@@ -217,11 +218,12 @@ export function windowPolys(tilt is number, car is number) returns array
         if (y1 - y0 < 2 * WIN_R) continue;
         var P = rectPts(y0, -BIG, y1, WIN_BAND_Z, 0);
         P = clipHalf(P, t, -1, -(zb0 + WIN_FLANGE), 0);                           // solid bottom strip
-        P = clipHalf(P, t, 0, WIN_BAND_Z - WIN_MIN_H - WIN_FLANGE - zb0, 0);      // never lower than WIN_MIN_H
         P = clipHalf(P, fw[1], fw[2], noseD(tilt) - WIN_NOSE_KEEP, 0);            // solid nose
-        if (size(P) < MIN_POLY || polyArea(P) < WIN_MIN_AREA) continue;
-        var R = [];
-        for (var p in P) R = append(R, pt(p[0], p[1], WIN_R, 0));
+        if (size(P) < MIN_POLY) continue;
+        // d13 runner_window12: the window is the region OPENED by WIN_R (every point covered by a 2 WIN_R disc: no finger trap,
+        // corners R WIN_R; a part too thin for the disc, e.g. the 8.2 end against the WIN_POST keep, is dropped, not squeezed)
+        const R = openConvex(P, WIN_R);
+        if (size(R) < MIN_POLY || polyArea(R) < WIN_MIN_AREA) continue;
         out = append(out, R);
     }
     return out;

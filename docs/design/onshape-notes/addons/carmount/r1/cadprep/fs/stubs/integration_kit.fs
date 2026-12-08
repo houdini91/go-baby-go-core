@@ -38,7 +38,7 @@ export const cmStubKit = defineFeature(function(context is Context, id is Id, de
             if (definition.caseN >= 0 && definition.caseN != ti) continue;
             for (var pos in [POSITIONS[0], POSITIONS[1], POS_DROP])
             {
-                setVariable(context, "cmWarn", "");
+                setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // per case (smoke 8 Dec)
                 const cid = id + ("c" ~ ti ~ "_" ~ round(pos));
                 var line = "CASE tilt " ~ TILTS[ti] ~ " pos " ~ pos ~ " -> ";
                 var bad = false;
@@ -55,8 +55,9 @@ export const cmStubKit = defineFeature(function(context is Context, id is Id, de
                 }
                 catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
                 var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
-                println(line ~ "warn [" ~ warnings(context) ~ "] kitErr [" ~ ke ~ "]");
-                sum = sum ~ TILTS[ti] ~ "/" ~ pos ~ (bad ? " X; " : " ok; ");
+                line = line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+                println(line);
+                sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;                // full lines: throwSummary is read back over REST
             }
         }
         println("SUMMARY " ~ sum);

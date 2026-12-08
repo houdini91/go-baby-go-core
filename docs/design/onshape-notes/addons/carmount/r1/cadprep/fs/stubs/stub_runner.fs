@@ -19,7 +19,7 @@ export const cmStubRunner = defineFeature(function(context is Context, id is Id,
                 for (var side in [1, -1])
                 {
                     if (definition.caseN >= 0 && definition.caseN != k) { k += 1;  continue; }
-                    setVariable(context, "cmWarn", "");
+                    setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // per case (smoke 8 Dec)
                     const cid = id + ("c" ~ k);
                     var line = "CASE " ~ k ~ " tilt " ~ tilt ~ " car " ~ car ~ " side " ~ side ~ " -> ";
                     var bad = false;
@@ -32,10 +32,11 @@ export const cmStubRunner = defineFeature(function(context is Context, id is Id,
                         line = line ~ partLine(context, "runner (body + stations)", rb.body) ~ " | outer R" ~ rb.r ~ " | kitErr [" ~ ke ~ "]";
                         opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() });
                     }
-                    catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
+                    catch (e) { bad = true;  var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
+                                line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e) ~ " | kitErr [" ~ ke ~ "]"; }
                     line = line ~ " | warn [" ~ warnings(context) ~ "]";
                     println(line);
-                    sum = sum ~ k ~ (bad ? "X " : "ok ");
+                    sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;            // full lines: throwSummary is read back over REST
                     k += 1;
                 }
         println("SUMMARY " ~ sum);

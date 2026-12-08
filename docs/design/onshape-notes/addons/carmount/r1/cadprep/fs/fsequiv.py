@@ -78,6 +78,7 @@ def expected():
         'MARK_Y': [L['marks'][k] for k in ('0', '25', 'DROP')],
         'CLICK_BUMP_H': L['click_bump'], 'RAIL_C': L['rail_c'], 'DIMPLE_R': d13.CLICK_BUMP_R,
         'CAR_O': [[d13.fwd0_for(k, t)[2]['o'] for t in (0, 15, 30)] for k in ('S', 'M', 'L')],
+        'RUN_R_OUTER': [[math.floor(d13.outer_round_min(t, d13.fwd0_for(k, t)[2]['o']) * 2) / 2 for t in (0, 15, 30)] for k in ('S', 'M', 'L')],
         'CHIN_DEPTH': [[float(d13.KT.chin_depth(int(math.ceil(d13.fwd0_for(k, t)[2]['o'])) + 25)) if d13.fwd0_for(k, t)[2]['o'] > 0 else 0.0
                         for t in (0, 15, 30)] for k in ('S', 'M', 'L')],
     }
@@ -179,6 +180,101 @@ def shape_rows(C):
     return rows
 
 
+def _clip(P, a, b, d):
+    """cm_geom clipHalf (Sutherland-Hodgman, keep a u + b v <= d), sharp corners"""
+    out, n = [], len(P)
+    for i in range(n):
+        p, q = P[i], P[(i + 1) % n]
+        fp, fq = a * p[0] + b * p[1] - d, a * q[0] + b * q[1] - d
+        if fp <= 1e-6: out.append(p)
+        if (fp <= 1e-6) != (fq <= 1e-6):
+            t = fp / (fp - fq); out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+    ded = []
+    for p in out:
+        if not ded or math.hypot(p[0] - ded[-1][0], p[1] - ded[-1][1]) >= 0.01: ded.append(p)
+    while len(ded) > 2 and math.hypot(ded[0][0] - ded[-1][0], ded[0][1] - ded[-1][1]) < 0.01: ded.pop()
+    return ded
+
+
+def _open_inner(P, r):
+    """cm_geom openConvex, its inner offset Q (the FS outline = Q grown by r, every corner R r)"""
+    area = sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P))) / 2
+    s = 1 if area >= 0 else -1
+    Q = list(P)
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        if L < 0.01: continue
+        dx, dy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        nx, ny = -dy * s, dx * s
+        Q = _clip(Q, -nx, -ny, -(nx * a[0] + ny * a[1] + r))
+        if len(Q) < 3: return []
+    return Q
+
+
+def fs_windows(C, tilt, car):
+    """cm_runner windowPolys (before the opening), ported: [(y, z) convex polygon] per bay"""
+    t = math.tan(math.radians(tilt)); zb0 = -C['RUN_H0'] - C['RUN_TAIL_Y'] * t
+    fw = (0.0, -math.cos(math.radians(tilt)), -math.sin(math.radians(tilt)))
+    noseD = -C['CHAIR_FRONT_Y'] * math.cos(math.radians(tilt)) - C['NOSE_MARGIN']
+    o = C['CAR_O'][car][C['TILTS'].index(tilt)]
+    S, K_ = C['SPOOL_Y'], C['WIN_SPOOL_KEEP']
+    bays = [(-1000.0, S[0] - K_)] + [(S[i] + K_, S[i + 1] - K_) for i in range(len(S) - 1)]
+    keeps = [tuple(C['WIN_POST'])] + ([(C['CHAIR_FRONT_Y'] + o - C['CHIN_KEEP'][0], C['CHAIR_FRONT_Y'] + o + C['CHIN_KEEP'][1])] if o > 0 else [])
+    for k0, k1 in keeps:
+        nb = []
+        for b0, b1 in bays:
+            if k1 <= b0 or k0 >= b1: nb.append((b0, b1)); continue
+            if k0 > b0: nb.append((b0, k0))
+            if k1 < b1: nb.append((k1, b1))
+        bays = nb
+    out = []
+    for y0, y1 in bays:
+        y1 = min(y1, C['WIN_TAIL_Y'])
+        if y1 - y0 < 2 * C['WIN_R']: continue
+        P = [(y0, -1000.0), (y1, -1000.0), (y1, C['WIN_BAND_Z']), (y0, C['WIN_BAND_Z'])]
+        P = _clip(P, t, -1, -(zb0 + C['WIN_FLANGE']))
+        P = _clip(P, fw[1], fw[2], noseD - C['WIN_NOSE_KEEP'])
+        if len(P) >= 3: out.append(P)
+    return out
+
+
+def window_rows(C):
+    """review #27 smoke (8 Dec): the M30 window corner. (a) the FS openConvex vs shapely's opening of the same FS region (the algorithm);
+    (b) the FS window vs d13's OWN runner_window12 (Jeep, 30 deg): Hausdorff distance per window piece"""
+    from shapely.geometry import Polygon
+    rows = []
+    r = C['WIN_R']
+    for th in (15, 30):
+        rows += _window_rows_at(C, r, th)
+    return rows
+
+
+def _window_rows_at(C, r, th):
+    from shapely.geometry import Polygon
+    rows = []
+    prof = d13.KT.runner_profile(th, 0)
+    ref = d13.runner_window12(th, prof, 0)
+    refs = [ref] if ref is not None and ref.geom_type == 'Polygon' else list(getattr(ref, 'geoms', []))
+    kept = 0
+    for k, P in enumerate(fs_windows(C, th, C['CAR_KEYS'].index('M'))):
+        Q = _open_inner(P, r)
+        if not Q or Polygon(Q).area < 0.01:
+            rows.append(dict(check='window %d (M%d) dropped: no R%g disc fits' % (k, th, r), fs=0.0, d13=0.0, tol=0.0, ok=True, note='y %.1f..%.1f' % (min(p[0] for p in P), max(p[0] for p in P)))); continue
+        fsw = Polygon(Q).buffer(r, 64)
+        opened = Polygon(P).buffer(-r, 64).buffer(r, 64)
+        ha = fsw.hausdorff_distance(opened)
+        rows.append(dict(check='window %d (M%d): openConvex vs opening of the same region' % (k, th), fs=round(ha, 4), d13=0.0, tol=0.05, ok=ha <= 0.05))
+        best = max(refs, key=lambda g: g.intersection(fsw).area) if refs else None
+        hb = fsw.hausdorff_distance(best) if best is not None else 999.0
+        b = fsw.bounds; bd = best.bounds if best is not None else (0, 0, 0, 0)
+        kept += 1
+        rows.append(dict(check='window %d (M%d): FS vs d13 runner_window12, Hausdorff' % (k, th), fs=round(hb, 3), d13=0.0, tol=0.1, ok=hb <= 0.1,
+                         note='FS y %.1f..%.1f z %.1f..%.1f | d13 y %.1f..%.1f z %.1f..%.1f' % (b[0], b[2], b[1], b[3], bd[0], bd[2], bd[1], bd[3])))
+    rows.append(dict(check='window count (M%d): FS kept vs d13 pieces' % th, fs=float(kept), d13=float(len(refs)), tol=0.0, ok=kept == len(refs)))
+    return rows
+
+
 def main():
     lit, derived = fs_constants(os.path.join(HERE, 'cm_constants.fs'))
     red = ARGS.get('RED') == '1'
@@ -188,12 +284,12 @@ def main():
     for k, v in exp.items():
         got = lit.get(k, 'MISSING')
         rows.append(dict(name=k, fs=got, d13=v, ok=same(got, v)))
-    sh = shape_rows(lit)
+    sh = shape_rows(lit) + window_rows(lit)
     nf = sum(not r['ok'] for r in rows) + sum(not r['ok'] for r in sh)
     for r in rows:
         print('%-4s %-20s fs %-40s d13 %s' % ('ok' if r['ok'] else 'FAIL', r['name'], json.dumps(r['fs'])[:40], json.dumps(r['d13'], default=float)[:60]))
     for r in sh:
-        print('%-4s %-52s fs %9.4f  d13 %9.4f  %s' % ('ok' if r['ok'] else 'FAIL', r['check'], r['fs'], r['d13'], r['note']))
+        print('%-4s %-52s fs %9.4f  d13 %9.4f  %s' % ('ok' if r['ok'] else 'FAIL', r['check'], r['fs'], r['d13'], r.get('note', '')))
     verdict = 'PASS' if nf == 0 else 'FAIL'
     print('fsequiv: %d constants + %d shape checks, %d FAIL -> %s%s' % (len(rows), len(sh), nf, verdict, ' (RED control)' if red else ''))
     if red:

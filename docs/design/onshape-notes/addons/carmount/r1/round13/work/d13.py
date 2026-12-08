@@ -158,6 +158,26 @@ def runner_window12(theta, prof, o=0):
     return unary_union(gs)
 
 
+def outer_round_min(theta, o):
+    """lane B (#27 smoke, 8 Dec): the SMALLEST outboard-edge round runner_sdf applies along this runner's side profile:
+    r = R_nose ahead of the seat edge + 7 (chin runners), else R_gen, clamped to max(1.5, 0.88 x the local thickness).
+    The FeatureScript rounds the whole outer loop with ONE radius, so it takes this (rounded down to 0.5): never larger than d13."""
+    o = max(0, int(math.ceil(o)))
+    _cd = KT.chin_depth
+    KT.chin_depth = (lambda o_: _cd(o_ + 25) if o_ > 0 else _cd(o_))
+    try:
+        prof = KT.runner_profile(theta, o)
+    finally:
+        KT.chin_depth = _cd
+    fP, fT = KT.sdf2(prof, 0.2, thick=True)
+    ring = prof.exterior; ye = -90.0 + o
+    s = np.arange(0, ring.length, 0.5)
+    pts = np.array([[ring.interpolate(v).x, ring.interpolate(v).y] for v in s])
+    r = np.where(pts[:, 0] < ye - 3 + 10, K['R_nose'], K['R_gen']) if o > 0 else np.full(len(pts), K['R_gen'])
+    r = np.minimum(r, np.maximum(1.5, 0.88 * fT(pts[:, 0], pts[:, 1])))
+    return float(r.min())
+
+
 def runner_sdf(theta, o):
     """kit8.runner with the round-12 changes. Keys (pills) gone, nut pockets on the INNER face (nut layer 10.2 in y), tack
     recess under -58.4 for tilt runners, round-12 windows. Side +1 only (x > 0, inboard face x 30 = print bed)."""

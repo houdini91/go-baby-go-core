@@ -173,6 +173,37 @@ export function clipHalf(P is array, a is number, b is number, d is number, rNew
     }
     return dedupe(out);
 }
+// morphological OPENING of a CONVEX outline by a disc of radius r (= d13 shapely buffer(-r).buffer(r), exact for convex P):
+// the inner offset Q (every edge moved r inward; edges too short for the disc drop out) grown back by r, every corner rounded r.
+// Returns [] when no disc of radius r fits. Sharp corners only in P (r 0, no bulges).
+export function openConvex(P is array, r is number) returns array
+{
+    const s = polySigned(P) >= 0 ? 1 : -1;
+    const n = size(P);
+    var Q = P;
+    for (var i = 0; i < n; i += 1)
+    {
+        const a = vector(P[i][0], P[i][1]);  const b = vector(P[(i + 1) % n][0], P[(i + 1) % n][1]);
+        if (norm(b - a) < MERGE_TOL) continue;
+        const d = normalize(b - a);
+        const nin = vector(-d[1], d[0]) * s;                    // inward normal
+        Q = clipHalf(Q, -nin[0], -nin[1], -(dot(nin, a) + r), 0); // keep nin . x >= nin . a + r
+        if (size(Q) < MIN_POLY) return [];
+    }
+    Q = dedupe(Q);
+    const m = size(Q);
+    if (m < MIN_POLY || polyArea(Q) < MERGE_TOL) return [];
+    var out = [];
+    for (var i = 0; i < m; i += 1)
+    {
+        const p0 = vector(Q[(i + m - 1) % m][0], Q[(i + m - 1) % m][1]);  const p1 = vector(Q[i][0], Q[i][1]);  const p2 = vector(Q[(i + 1) % m][0], Q[(i + 1) % m][1]);
+        const d1 = normalize(p1 - p0);  const d2 = normalize(p2 - p1);
+        const n1 = vector(d1[1], -d1[0]) * s;  const n2 = vector(d2[1], -d2[0]) * s;   // outward normals
+        const v = p1 + (n1 + n2) * (r / (1 + dot(n1, n2)));    // the two edges shifted out by r meet here
+        out = append(out, pt(v[0], v[1], r, 0));
+    }
+    return out;
+}
 // corner geometry of an outline (pure: no sketch); throws a named error when a radius does not fit
 export function cornerData(P is array, pre is string) returns map
 {

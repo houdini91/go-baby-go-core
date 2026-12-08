@@ -16,7 +16,7 @@ export const cmStubBack = defineFeature(function(context is Context, id is Id, d
             const tilt = TILTS[k];
             for (var pos in POSITIONS)
             {
-                setVariable(context, "cmWarn", "");
+                setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // per case (smoke 8 Dec)
                 const cid = id + ("c" ~ k ~ "_" ~ round(pos));
                 var line = "CASE tilt " ~ tilt ~ " pos " ~ pos ~ " -> ";
                     var bad = false;
@@ -45,8 +45,10 @@ export const cmStubBack = defineFeature(function(context is Context, id is Id, d
                     opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() });
                 }
                 catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
-                println(line ~ "\n   warn [" ~ warnings(context) ~ "]");
-                sum = sum ~ tilt ~ "/" ~ pos ~ (bad ? " X; " : " ok; ");
+                var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
+                line = line ~ "\n   warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+                println(line);
+                sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;                // full lines: throwSummary is read back over REST
             }
         }
         // the three layers on their own (all sockets / windows), 15 deg groove
@@ -56,6 +58,7 @@ export const cmStubBack = defineFeature(function(context is Context, id is Id, d
             try { line = line ~ partLine(context, "layer", buildLayer(context, id + ("L" ~ round(t)), t, TILTS[1])); }
             catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
             println(line);
+            sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;
         }
         println("SUMMARY " ~ sum);
         if (definition.throwSummary) throw regenError("SUMMARY " ~ sum);

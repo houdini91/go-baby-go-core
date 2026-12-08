@@ -72,7 +72,7 @@ export function staticChecks() returns array
         const trap = M6_BORE >= TRAP[0] && M6_BORE <= TRAP[1] && d >= TRAP[2];
         R = append(R, row("trap lock bore y " ~ y, !trap, r1(d), "Ø" ~ M6_BORE ~ " deeper than " ~ TRAP[2] ~ " is a trap", ""));
     }
-    R = append(R, row("windows never trap", WIN_MIN_H >= TRAP[1] - EPS, WIN_MIN_H, ">= " ~ TRAP[1], "round12 d12 filters > 11"));
+    R = append(R, row("windows never trap", 2 * WIN_R >= TRAP[1] - EPS, 2 * WIN_R, ">= " ~ TRAP[1], "every window point is covered by a 2 WIN_R disc (the R WIN_R opening, d13 runner_window12)"));
     const vw = 2 * VENT25[0][2];
     R = append(R, row("layer 25 vents " ~ vw ~ " wide", vw < TRAP[0] || vw >= TRAP[1], vw, "< " ~ TRAP[0] ~ " or >= " ~ TRAP[1], "teardrop roof keeps the width (tangent)"));
     const dw = 2 * min(DIAMOND44[2], DIAMOND44[3]);

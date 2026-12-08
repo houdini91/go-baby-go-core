@@ -9,7 +9,7 @@ export const cmStubSpool = defineFeature(function(context is Context, id is Id, 
         for (var car = 0; car < size(CAR_KEYS); car += 1)
             for (var tilt in TILTS)
             {
-                setVariable(context, "cmWarn", "");
+                setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // per case (smoke 8 Dec)
                 const cid = id + ("c" ~ k);
                 var line = "CASE " ~ k ~ " car " ~ CAR_KEYS[car] ~ " tilt " ~ tilt ~ " -> ";
                     var bad = false;
@@ -27,8 +27,9 @@ export const cmStubSpool = defineFeature(function(context is Context, id is Id, 
                 }
                 catch (e) { bad = true;  line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
                 var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
-                println(line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]");
-                sum = sum ~ k ~ (bad ? "X " : "ok ");
+                line = line ~ " | warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+                println(line);
+                sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;                // full lines: throwSummary is read back over REST
                 k += 1;
             }
         println("SUMMARY " ~ sum);

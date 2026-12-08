@@ -39,6 +39,8 @@ export const LOCK_RUNNER_Y = [-58.4, -33.4, -8.4];
 export const ACCESS_Y = [16];
 // general outer round on the runner -- constants.json:CAD.R_GEN (mm)
 export const R_GEN = 6;
+// outer-loop round of the runner per car x tilt: d13 rounds R_GEN (R_NOSE on the chin), clamped by the local section thickness; the FS rounds the loop with ONE radius = d13's smallest, down to 0.5 (#27 smoke: S0 R6 did not fit) -- constants.json:CAD.RUN_R_OUTER (mm)
+export const RUN_R_OUTER = [[5.5, 6, 6], [5, 6, 6], [5, 6, 6]];
 // nose / chin round (child-leg reach) -- constants.json:CAD.R_NOSE (mm)
 export const R_NOSE = 10;
 // minimum round on any finger-reachable edge (owner rule) -- constants.json:CAD.R_MIN (mm)
@@ -173,8 +175,6 @@ export const WIN_NOSE_KEEP = 12;
 export const WIN_TAIL_Y = 81;
 // pill-corner radius (d13: every window point is covered by a 14 disc) -- constants.json:CAD.WIN_R (mm)
 export const WIN_R = 7;
-// every window >= this tall (30 deep): never a finger trap -- constants.json:WINDOWS.min_h (mm)
-export const WIN_MIN_H = 12;
 // smaller pieces are dropped (reported) -- constants.json:CAD.WIN_MIN_AREA (mm2)
 export const WIN_MIN_AREA = 150;
 // [from tail, length x, width y] vertical zip slot (4.5 < 5.5: no trap) -- constants.json:CAD.ZIP_TAIL (mm)

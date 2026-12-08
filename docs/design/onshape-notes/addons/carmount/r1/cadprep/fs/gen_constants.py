@@ -56,6 +56,8 @@ c('LOCK_CHAIR_Y', ['LOCK_CHAIR_Y'], None, '', 'mm', 'chair M6 lock holes on the 
 c('LOCK_RUNNER_Y', ['LOCK_RUNNER_Y'], None, '', 'mm', 'runner lock stations: pos 0 uses -33.4/-8.4, +25 uses -58.4/-33.4')
 c('ACCESS_Y', ['ACCESS_Y'], None, '', 'mm', 'Ø13 pan access holes = tack points (rear tack through the spare lock bore -58.4, front through the spool bore 16)')
 c('R_GEN', ['R.general'], None, '', 'mm', 'general outer round on the runner')
+c('RUN_R_OUTER', ['RUNNER.r_outer'], [[6.0, 6.0, 6.0], [6.0, 6.0, 6.0], [6.0, 6.0, 6.0]], 'round13/work/d13.py outer_round_min (constants13 CAD)', 'mm',
+  'outer-loop round of the runner per car x tilt: d13 rounds R_GEN (R_NOSE on the chin), clamped by the local section thickness; the FS rounds the loop with ONE radius = d13\'s smallest, down to 0.5 (#27 smoke: S0 R6 did not fit)')
 c('R_NOSE', ['R.nose_chin'], None, '', 'mm', 'nose / chin round (child-leg reach)')
 c('R_MIN', ['R.min'], None, '', 'mm', 'minimum round on any finger-reachable edge (owner rule)')
 
@@ -125,7 +127,6 @@ c('WIN_SPOOL_KEEP', ['WINDOWS.spool_keep'], 15.0, D12, 'mm', 'solid +- around ea
 c('WIN_NOSE_KEEP', ['WINDOWS.nose_keep'], 12.0, D12, 'mm', 'solid nose (from the nose plane)')
 c('WIN_TAIL_Y', ['WINDOWS.tail_y'], 81.0, D12 + ' keep sbox(81, ..)', 'mm', 'solid behind this y')
 c('WIN_R', ['WINDOWS.r'], 7.0, 'round13/work/d13.py WIN_R (R7 opening; d12 had soften 6)', 'mm', 'pill-corner radius (d13: every window point is covered by a 14 disc)')
-c('WIN_MIN_H', ['WINDOWS.min_h'], 12.0, 'owner trap rule (opening 5.5-12 wide AND >= 10 deep is a trap); d12 filters > 11', 'mm', 'every window >= this tall (30 deep): never a finger trap', 'd12 keeps windows > 11 tall; the trap band ends at 12. Use 12?')
 c('WIN_MIN_AREA', ['WINDOWS.min_area'], 150.0, D12, 'mm2', 'smaller pieces are dropped (reported)')
 c('ZIP_TAIL', ['RUNNER.zip_tail'], [6.0, 12.0, 4.5], K8 + ' tail pill zip slot', 'mm', '[from tail, length x, width y] vertical zip slot (4.5 < 5.5: no trap)')
 c('MARK_Y', ['MARKS'], [110.0, 85.0, 60.0], 'D-cm-050 #12; ' + D12 + ' marks', 'mm', 'position lines 0 / 25 / DROP: the chair rear-bottom edge (y 110 at z 0) lines up')

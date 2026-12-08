@@ -736,6 +736,44 @@
    "ok": true
   },
   {
+   "name": "RUN_R_OUTER",
+   "fs": [
+    [
+     5.5,
+     6,
+     6
+    ],
+    [
+     5,
+     6,
+     6
+    ],
+    [
+     5,
+     6,
+     6
+    ]
+   ],
+   "d13": [
+    [
+     5.5,
+     6.0,
+     6.0
+    ],
+    [
+     5.0,
+     6.0,
+     6.0
+    ],
+    [
+     5.0,
+     6.0,
+     6.0
+    ]
+   ],
+   "ok": true
+  },
+  {
    "name": "CHIN_DEPTH",
    "fs": [
     [
@@ -950,6 +988,103 @@
    "tol": 0.05,
    "ok": true,
    "note": "proud 0.40 of the drafted flank 3.27 (d13 blends R0.6)"
+  },
+  {
+   "check": "window 0 (M15): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 0 (M15): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y -68.0..-39.4 z -52.4..-20.0 | d13 y -68.0..-39.4 z -52.4..-20.0"
+  },
+  {
+   "check": "window 1 (M15): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 1 (M15): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y -27.4..1.0 z -42.8..-20.0 | d13 y -27.4..1.0 z -42.8..-20.0"
+  },
+  {
+   "check": "window 2 (M15) dropped: no R7 disc fits",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "y 31.0..65.8"
+  },
+  {
+   "check": "window count (M15): FS kept vs d13 pieces",
+   "fs": 2.0,
+   "d13": 2.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  {
+   "check": "window 0 (M30): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 0 (M30): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y -57.2..-39.4 z -40.5..-20.0 | d13 y -57.2..-39.4 z -40.5..-20.0"
+  },
+  {
+   "check": "window 1 (M30): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 1 (M30): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y -27.4..1.0 z -84.8..-20.0 | d13 y -27.4..1.0 z -84.8..-20.0"
+  },
+  {
+   "check": "window 2 (M30): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 2 (M30): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y 31.0..74.6 z -51.1..-20.0 | d13 y 31.0..74.6 z -51.1..-20.0"
+  },
+  {
+   "check": "window count (M30): FS kept vs d13 pieces",
+   "fs": 3.0,
+   "d13": 3.0,
+   "tol": 0.0,
+   "ok": true
   }
  ],
  "fs_derived_not_compared": [
