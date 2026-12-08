@@ -1,7 +1,8 @@
 // MCP stub: the FULL runner as the kit builds it (#27 review: stub_runner covers body + stations + mirror, stub_runner_relief
 // covers body + relief on side +1; neither runs the whole buildRunner). buildRunner = runnerBody + stationCuts (lock + spool
-// stations) + reliefCuts (chin relief, windows + R_MIN mouths, tail zip) + the mirror, on the heaviest cases: tilt 30, car M
-// (windows, 0 deg excluded) and car S (chin, windows), sides L (+x) and R (-x). caseN -1 = all 4; k = car index * 2 + side index.
+// stations) + reliefCuts (chin relief, windows + R_MIN mouths, tail zip) + the mirror, on runners the fit table builds
+// (D-cm-056): M at tilt 30 (the heaviest: windows) and S at tilt 0 (the only small-car runner: chin), sides L (+x) and R (-x).
+// caseN -1 = all 4; k = case index * 2 + side index.
 // println per case: bbox, volume, solids, outer round, window count, warnings, gbgKitErr.
 annotation { "Feature Type Name" : "CM stub runner full" }
 export const cmStubRunnerFull = defineFeature(function(context is Context, id is Id, definition is map)
@@ -13,10 +14,10 @@ export const cmStubRunnerFull = defineFeature(function(context is Context, id is
     {
         var sum = "";
         var k = 0;
-        const tilt = TILTS[size(TILTS) - 1];
-        for (var car in ["M", "S"])
+        for (var cs in [["M", TILTS[size(TILTS) - 1]], ["S", TILTS[0]]])
             for (var side in [1, -1])
             {
+                const car = cs[0];  const tilt = cs[1];
                 if (definition.caseN >= 0 && definition.caseN != k) { k += 1;  continue; }
                 setVariable(context, "cmWarn", "");
                 const cid = id + ("c" ~ k);
