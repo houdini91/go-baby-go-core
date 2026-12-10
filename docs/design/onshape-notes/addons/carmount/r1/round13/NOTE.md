@@ -348,9 +348,9 @@ review@'s fresh `p13 drop` at d016e57 FAILed: at the 12.5 slide step the chair (
 - **History.** Not rewritten: that is Mikey's call.
 
 ## Pending
-- Owner decisions: none (D-cm-056 closed DEV-1/2/3/5 and the fit table; DEV-4 lead-accepted).
+- Owner decisions: none. D-cm-056 closed DEV-1/2/3/5 and the fit table; DEV-4 is lead-accepted. **D-cm-057 (10 Dec, owner poll "C: soft sleeve over it (recommended)") closes DEV-6:** the small-car runner front (leg band) keeps the CAD R4, and a soft sleeve goes over it. That is a new ASSEMBLY safety rule, a BOM "to buy" line and coupon C7.
 - READY conditions (a)–(c): the CAD export (#26).
-- Coupons C1–C6 (OWNER_ACTIONS).
+- Coupons C1–C7 (OWNER_ACTIONS).
 - Not in this brief:
   - pinch13 ran in the sixth pass (DEV-5). The 30° drop is UNDETERMINED because the host ran out of memory;
   - the edge audit stays CAD-only.

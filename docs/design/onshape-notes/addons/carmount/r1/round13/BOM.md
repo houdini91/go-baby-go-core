@@ -22,6 +22,11 @@
 | zip ties 3.6 mm | 2–4 | foot slots, runner tail slots (optional) |
 | rubber 3 mm (cart, D-cm-037) | optional | strips under the runners and foot |
 
+## To buy (small car only, D-cm-057 / DEV-6)
+| item | qty | spec (proposed, ESTIMATE: **spec to confirm on the C7 coupon print**) |
+|---|---|---|
+| soft sleeve / pad for the runner front | 2 per car (one per runner) | Closed-cell EVA foam (adhesive-backed sheet, cut and wrapped) or a silicone boot, **about 5 mm wall**. Covers the leg band of each small-car runner: from the nose (y −88) back to the car-seat edge (y −57), the chin front, chin bottom and nose, and both side faces and their edges; the runner there is 30 wide × about 52 deep. Must not reach the chair channel or the rail heads (they start at y −51 / −47). Washable, no loose bits a child can pull off. |
+
 **Removed since round 11:**
 - the M5 back lock + slider washer and the M5 stack screw/nut (so no 3 mm key, no 8 mm spanner);
 - the 4 × 35 and 4.5 countersunk screws;
