@@ -10,7 +10,7 @@ Which tilts fit which car: see img/r13_fit_table.png (small car and Dune Racer: 
 - **Hardware always in.** Whenever a part can be reached, its hardware is in it: the M6 stack screw in the stack, the lock bolts in the chair (parked or tightened), the nuts in the runner pockets. An empty M6 hole or lock bore is a finger trap.
 - **Store unused layers away from children.** A loose layer has an open M6 hole through it.
 - **Small car (CLA45): position 0 only.** Never fit the "25" layer there (D-cm-056, DEV-2).
-- **Small car: fit the soft sleeve over each runner front before the child sits** (D-cm-057, DEV-6). The front of each small-car runner (the chin and nose, ahead of the car seat edge) is where the child's legs hang; its edges are rounder than the 1.5 mm minimum but not the 8 mm leg rule, and the sleeve covers them (BOM).
+- **Small car: fit the soft sleeve over each runner front before the child sits** (D-cm-057, DEV-6). The front of each small-car runner (the chin and nose, ahead of the car seat edge) is where the child's legs hang; its edges are rounder than the 1.5 mm minimum but not the 8 mm leg rule, and the sleeve covers them (BOM). The sleeve covers the front only. Never pad the chin's back face or the underside where the runner sits over the car-seat edge: that gap is only 3 mm, and padding there lifts the runner off its spools.
 - **Tilt is a Jeep feature for now:** 15° / 30° only in the Jeep; small car and Dune Racer at 0° only (fit table).
 - **Mounting procedure (every time the chair goes on or off):**
   1. The child is OUT of the chair.
