@@ -1106,7 +1106,7 @@
    "d13": 5.6813,
    "tol": 0.0,
    "ok": true,
-   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 1.68; LEG BAND, rule R8-10: DEV-6 (owner), chin_round_probe.py"
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 1.68; LEG BAND, rule R8-10: DEV-6 C (sleeve), D-cm-057"
   },
   {
    "check": "S15 outer round, rest of the loop (d13 R_GEN): DEVIATION, FS <= d13",
@@ -1122,7 +1122,7 @@
    "d13": 6.16,
    "tol": 0.0,
    "ok": true,
-   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.16; LEG BAND, rule R8-10: DEV-6 (owner), chin_round_probe.py"
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.16; LEG BAND, rule R8-10: DEV-6 C (sleeve), D-cm-057"
   },
   {
    "check": "S30 outer round, rest of the loop (d13 R_GEN): DEVIATION, FS <= d13",
@@ -1138,7 +1138,7 @@
    "d13": 6.3017,
    "tol": 0.0,
    "ok": true,
-   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.30; LEG BAND, rule R8-10: DEV-6 (owner), chin_round_probe.py"
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.30; LEG BAND, rule R8-10: DEV-6 C (sleeve), D-cm-057"
   },
   {
    "check": "plan nose (from above): FS vs d13 runner_plan, Hausdorff",

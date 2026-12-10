@@ -507,7 +507,7 @@ def chin_round_rows(C):
             ref = d13.outer_round_min(th, od, part)
             rows.append(dict(check='S%d outer round, %s: DEVIATION, FS <= d13' % (th, what), fs=round(fs, 4), d13=round(ref, 4), tol=0.0,
                              ok=C['R_MIN'] <= fs <= ref, note='FS one radius for the loop (Onshape smokes 1-3); FS smaller by %.2f%s' % (
-                                 ref - fs, '; LEG BAND, rule R8-10: DEV-6 (owner), chin_round_probe.py' if part == 'chin' else '')))
+                                 ref - fs, '; LEG BAND, rule R8-10: DEV-6 C (sleeve), D-cm-057' if part == 'chin' else '')))
     return rows
 
 
