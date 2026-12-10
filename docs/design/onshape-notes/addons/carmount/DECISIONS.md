@@ -558,3 +558,14 @@ The items:
 - **Fit table A:** S [0°], M [0, 15, 30°], L [0°]. Tilt is a Jeep feature for now.
 Lead decision (lead, 8 Dec, reversible): the **spool-key click bumps sit on the DRAFTED flank** (0.4 proud, as designed). kit8.pill_key seated them on the undrafted width (1.49 proud). Fixed in d13 (`spool_key13`, KEY_BUMPS 'drafted') and in the FS (lane B). proofs13_l `key_bumps`: proud 0.38, socket interference 0.07 mm³ PASS; control 'kit8' 1.46 / 6.7 mm³ FAIL (red). `spool_socket` re-run: PASS (control red).
 Result: gate 5 READY pending CAD conditions (a)–(c) on #26; constants.json frozen (above).
+
+## D-cm-057 (2026-12-10) DEV-6, small-car chin in the leg band: C, a soft sleeve over each runner front. Status: DECIDED (owner poll).
+Owner (Mikey, group poll, 9/10 Dec), chosen option, quoted: **"C: soft sleeve over it (recommended)"**. Relayed by lead@ 10 Dec.
+Picture first, this time: `pictures/s0_chin.png` (side + top view of the small-car runner front; each leg-reachable edge labelled CAD today / 3D model / best possible against the rule of 8; options A / B / C with one cost line each) was posted with the options before the vote.
+What it was about: the owner rule asks R8–10 on edges a child's legs touch. On the small car (S0) the runner front (chin and nose) sits in the leg band ahead of the car seat edge. The CAD builds R4 on every outer edge there (one radius for the tangent loop; R6 / R5.5 failed in Onshape), the 3D model reaches 5.7 / 6.0 / 6.4 (chin tip / chin front / nose), and the inner (print-bed) edge is a 1 mm chamfer in both. R8 would need a longer chin bottom (~17 mm), a deeper nose (~18 mm) and a new CAD construction, and would still leave the bed edge chamfered (lane B #27, `cadprep/fs/chin_round_probe.py`).
+The options were: A accept as built; B reshape the chin; C cover it with a soft sleeve or pad (no CAD, one shopping item). C was recommended because it is the only option that covers every edge a leg can touch, including the bed edge.
+Applied:
+- ASSEMBLY.md safety rules: "small car: fit the soft sleeve over each runner front before the child sits".
+- BOM.md: a soft sleeve / pad for the small-car runner front, 2 per car; proposed spec, marked "spec to confirm on the C7 coupon print".
+- OWNER_ACTIONS.md: coupon C7 (the sleeve on a printed S0 runner front).
+- The CAD stays as built (R4); lane B fsequiv DEV-6 rows read "DEV-6 C (sleeve), D-cm-057".
