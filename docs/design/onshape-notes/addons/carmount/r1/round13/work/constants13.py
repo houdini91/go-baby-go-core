@@ -103,7 +103,58 @@ C_ = {
                      "D-cm-054. The one-bolt fallback (c) stays documented only: it does NOT work (0.93 roof + 1.05-1.48x)", 'BR + mesh', 'measured'),
     'CHECKS': c(dict(ligament=4, trap=[5.5, 12, 10], bridge=11, back_gap=2, hold=[1, 2], tack_embed=8, margin=2, hot_petg=dict(bend=13.33, shear=6, bear=8.33)), 'rules'),
 }
-C_['TACK']['value']['engagement'] = [(r['car'], r['theta'], r['tack'][:5], r['engagement_below_seat_top']) for r in PJ.get('tacks', {}).get('rows', [])]
+def cad_block():
+    """lane B (#25): every number the FeatureScript (cadprep/fs/gen_constants.py) reads, by its FS name, taken from the d13 model
+    that the proofs ran on (L, K, d13 module constants) - never retyped. gen_constants.py reads CAD.<NAME> first."""
+    import math as _m
+    rp = L['rail_prof']; root = 2 * rp[1][0]; top = 2 * rp[3][0]; h = rp[3][1]
+    flank = round(_m.degrees(_m.atan2(h, (top - root) / 2)), 4)
+    zf = h / 2.0; xf = root / 2 + zf                         # d13 rail_heads: dimple seat on the 45 deg flank at (root/2 + h/2, h/2)
+    off = (1.5 - L['dimple_d']) / _m.sqrt(2)                  # d13: sphere R1.5 centre pushed (1.5 - dimple depth) along the flank normal
+    KK = KT.K
+    return dict(
+        RAIL_ROOT=root, RAIL_TOP=top, RAIL_H=h, RAIL_C=L['rail_c'], RAIL_FLANK_DEG=flank, RAIL_LEADIN=L['leadin'],
+        RAIL_HEADS_Y=[list(x) for x in L['heads']], TEETH_Y=[list(x) for x in L['teeth']], CLICK_Y=list(L['dimples']),
+        SPOOL_Y=list(K['spool_y']), LOCK_CHAIR_Y=list(L['lock_chair']), LOCK_RUNNER_Y=list(L['lock_runner']), ACCESS_Y=list(L['access']),
+        R_GEN=KK['R_gen'], R_NOSE=KK['R_nose'], R_MIN=KK['R_min'],
+        DIMPLE_R=1.5, DIMPLE_X_OFF=round(xf + off - top / 2, 4), DIMPLE_Z=round(zf - off, 4), CLICK_BUMP_H=L['click_bump'],
+        CHANNEL_H=L['channel_h'], CHANNEL_Y=list(L['channel_y']), TOOTH_LEADIN=L['tooth_leadin'],
+        RUN_X=XR, RUN_W=KK['run_w'], RUN_NOSE_Y=KK['run_nose'], RUN_TAIL_Y=KK['run_tail'], RUN_H0=KK['run_h0'], BELLY=KK['belly'],
+        BED_CHAMFER=KK['bed_chamfer'], BED_CHAMFER_DEG=_d13.BED_CH_FIX, KIT_CHAMFER_DEG=KK['bed_chamfer_deg'], CHIN_GAP=KK['chin_gap'],
+        PAN_TOP_Z=L['pan_top'], CB_D=L['cb_d'], CB_DEPTH=L['cb_depth'], WASHER_T=L['washer_t'], WASHERS=L['washers'],
+        PARK_LIFT=L['park_lift'], PARK_DETENT=list(L['detent']), FLARE=[L['flare_d'], L['flare_h']],
+        NUT_TOP_Z=L['zt_n'], NUT_H=KK['nut_h'], NUT_AF=KK['nut_af'], NUT_SLOT_Y=L['nut_slot_y'], WASHER_SLOT_Y=L['washer_slot_y'],
+        M6_BORE=KK['m6_bore'], TACK=[L['tack']['d'], L['tack']['L'], L['tack']['head_d'], L['tack']['head_h']],
+        SPOT_D=KK['spot_d'], SPOT_DEPTH=KK['spot_depth'], LAYERS=list(L['layers']), ACCESS_D=L['access_d'],
+        TD_BETA=TD_BETA, BORE_CAP=_d13.BORE_CAP, BORE_CAP_Z=_d13.BORE_CAP_Z, FLARE_CAP=_d13.FLARE_CAP, FLARE_CAP_OPEN=_d13.FLARE_CAP_OPEN,
+        SOCKET=[KK['key_L'], KK['key_W'], KK['key_H'], KK['sock_c'], KK['key_draft'], _d13.SOCK_DATUM],
+        CHIN_RELIEF=list(_d13.CHIN_RELIEF), SPOOL_KEY=list(_d13.SPOOL_KEY_KIT), SPOOL_NUT_AF=KK['nut_af'] + 2 * _d13.SPOOL_NUT_C,
+        FOOT_MEMBRANE=list(_d13.FOOT_MEMBRANE_U) + [2 * _d13.FOOT_MEMBRANE_R],
+        BORE_FILL=list(_d13.BORE_FILL_BOX) + [_d13.BORE_BAND_HW], CHAIR_HOLE_TODAY_X=_d13.TODAY_HOLE_X,
+        CHAIR_FILL=[2 * _d13.TODAY_FILL[0], _d13.TODAY_FILL[1], _d13.TODAY_FILL[2]],
+        WIN_POST=list(_d13.WIN_POST), CHIN_KEEP=list(_d13.CHIN_KEEP),
+        FOOT_NUT_AF=_d13.FOOT_NUT_AF, FOOT_NUT_U=list(_d13.FOOT_NUT_U), FOOT_BLIND_WALL=_d13.FOOT_BLIND_WALL, FOOT_ZIP_DEEPER=_d13.FOOT_ZIP_DEEPER,
+        VENT25=[list(_d13.VENT25[0]), list(_d13.VENT25[1])], DIAMOND44=list(_d13.DIAMOND44),
+        # #27 review (8 Dec): provisional FS constants that have a d13 source (named in d13, values unchanged)
+        NUT_HEX_END=_d13.NUT_HEX_END, NUT_POCKET_OVERRUN=_d13.NUT_POCKET_OVERRUN, BORE_BELOW_NUT=_d13.BORE_BELOW_NUT,
+        SPOOL_GRIP=_d13.SPOOL_GRIP, WELL_CAP=_d13.WELL_CAP, WIN_NOSE_KEEP=_d13.WIN_NOSE_KEEP, WIN_R=_d13.WIN_R, WIN_MIN_AREA=_d13.WIN_MIN_AREA,
+        ZIP_TAIL=list(_d13.ZIP_TAIL), STACK_SCREW=[L['stack_screw_w']] + list(_d13.STACK_HEAD),
+        FOOT_SCREW=[list(KK['foot_screw_z']), list(_d13.FOOT_SCREW_D)], FOOT_ZIP=list(_d13.FOOT_ZIP13),
+        MARK_Y=[L['marks'][k] for k in ('0', '25', 'DROP')],
+        # cars: CAR_O from the CARS dict (ESTIMATE shells), CHIN_DEPTH as d13 runner_sdf builds it (kit8 chin_depth(ceil(o) + 25), sized for +25)
+        CAR_O=[list(C_['CARS']['value']['o'][k]) for k in ('S', 'M', 'L')],
+        CHIN_DEPTH=[[float(KT.chin_depth(int(_m.ceil(o)) + 25)) if o > 0 else 0.0 for o in C_['CARS']['value']['o'][k]] for k in ('S', 'M', 'L')],
+        # #27 smoke (8 Dec): the FS outer-loop round, ONE radius per runner = d13's smallest applied round, down to 0.5.
+        NOSE_PLAN_R=_d13.NOSE_PLAN_R,
+        # D-cm-056 fit table (owner): the tilts each car may be built at, by CAR_KEYS order; the kit feature refuses the rest
+        FIT_TILTS=[list(PJ['fit_table']['allowed_tilts'][k]) for k in ('S', 'M', 'L')],
+        # Smokes 2-3: on chin runners also <= d13.CHIN_LOOP_R_FS (4, what Onshape builds); a DEVIATION, reported by fsequiv
+        RUN_R_OUTER=[[_d13.fs_outer_round(t, o) for t, o in zip((0, 15, 30), C_['CARS']['value']['o'][k])] for k in ('S', 'M', 'L')],
+    )
+
+
+C_['CAD'] = c(cad_block(), 'lane B (#25): the numbers the FeatureScript reads, by FS name, from the d13 model the proofs ran on (not retyped)', 'round13/work/d13.py L / K / module constants')
+C_['TACK']['value']['engagement'] =[(r['car'], r['theta'], r['tack'][:5], r['engagement_below_seat_top']) for r in PJ.get('tacks', {}).get('rows', [])]
 C_['FIT_TABLE'] = c(PJ.get('fit_table', {}).get('allowed_tilts'), 'D-cm-053-pre (car body = per-car fit-table rule): a tilt is allowed in a car only if both positions clear the body and the seat (ESTIMATE shells). '
                     'Lane A re-run on the repo chair STLs: S [0], M [0, 15, 30], L [0]', 'proofs13_l p13 carbody + fit13', 'ESTIMATE')
 doc = dict(concept='Runner + Spine, round 13 (D-cm-050 + D-cm-053): runner at x +-41.5 with a 12/24/6 45 deg rail (click), drop-and-slide, push back to the stack stop, 0/+25, 2 M6 per side with snug washer pockets and captive (parked) bolts, windows, T key + tilt-coded tongue, layers 11/25/44',

@@ -790,6 +790,300 @@
    "why": "rules",
    "source": "round13/work/d13.py L",
    "kind": "concept"
+  },
+  "CAD": {
+   "value": {
+    "RAIL_ROOT": 12.0,
+    "RAIL_TOP": 24.0,
+    "RAIL_H": 6.0,
+    "RAIL_C": 0.4,
+    "RAIL_FLANK_DEG": 45.0,
+    "RAIL_LEADIN": 4.0,
+    "RAIL_HEADS_Y": [
+     [
+      -47.0,
+      4.0
+     ],
+     [
+      31.0,
+      84.0
+     ]
+    ],
+    "TEETH_Y": [
+     [
+      -18.0,
+      0.0
+     ],
+     [
+      58.0,
+      76.0
+     ]
+    ],
+    "CLICK_Y": [
+     -34.0,
+     -9.0,
+     42.0,
+     67.0
+    ],
+    "SPOOL_Y": [
+     16.0,
+     96.0
+    ],
+    "LOCK_CHAIR_Y": [
+     -33.4,
+     -8.4
+    ],
+    "LOCK_RUNNER_Y": [
+     -58.4,
+     -33.4,
+     -8.4
+    ],
+    "ACCESS_Y": [
+     16.0
+    ],
+    "R_GEN": 6.0,
+    "R_NOSE": 10.0,
+    "R_MIN": 1.5,
+    "DIMPLE_R": 1.5,
+    "DIMPLE_X_OFF": -2.3636,
+    "DIMPLE_Z": 2.3636,
+    "CLICK_BUMP_H": 0.7,
+    "CHANNEL_H": 6.4,
+    "CHANNEL_Y": [
+     -51.0,
+     125.0
+    ],
+    "TOOTH_LEADIN": 1.5,
+    "RUN_X": 41.5,
+    "RUN_W": 30.0,
+    "RUN_NOSE_Y": -88.0,
+    "RUN_TAIL_Y": 118.0,
+    "RUN_H0": 16.0,
+    "BELLY": 1.0,
+    "BED_CHAMFER": 1.0,
+    "BED_CHAMFER_DEG": 35.0,
+    "KIT_CHAMFER_DEG": 40.0,
+    "CHIN_GAP": 3.0,
+    "PAN_TOP_Z": 20.0,
+    "CB_D": 18.4,
+    "CB_DEPTH": 6.6,
+    "WASHER_T": 1.6,
+    "WASHERS": 2,
+    "PARK_LIFT": 20.0,
+    "PARK_DETENT": [
+     6.4,
+     7.4,
+     5.8
+    ],
+    "FLARE": [
+     13.0,
+     3.0
+    ],
+    "NUT_TOP_Z": -6.0,
+    "NUT_H": 5.2,
+    "NUT_AF": 10.0,
+    "NUT_SLOT_Y": 10.2,
+    "WASHER_SLOT_Y": 18.6,
+    "M6_BORE": 6.6,
+    "TACK": [
+     4.5,
+     45.0,
+     9.0,
+     3.0
+    ],
+    "SPOT_D": 21.0,
+    "SPOT_DEPTH": 5.2,
+    "LAYERS": [
+     11.0,
+     25.0,
+     44.0
+    ],
+    "ACCESS_D": 13.0,
+    "TD_BETA": 40.0,
+    "BORE_CAP": 3.85,
+    "BORE_CAP_Z": -1.5,
+    "FLARE_CAP": 6.6,
+    "FLARE_CAP_OPEN": 7.5,
+    "SOCKET": [
+     26.0,
+     10.0,
+     3.5,
+     0.2,
+     20.0,
+     3.0
+    ],
+    "CHIN_RELIEF": [
+     0.5,
+     4.5,
+     2.5
+    ],
+    "SPOOL_KEY": [
+     1.5,
+     1.6,
+     1.2
+    ],
+    "SPOOL_NUT_AF": 10.3,
+    "FOOT_MEMBRANE": [
+     2.1,
+     2.5,
+     7.0
+    ],
+    "BORE_FILL": [
+     -17.77,
+     8.0,
+     6.9,
+     15.9,
+     18.0
+    ],
+    "CHAIR_HOLE_TODAY_X": 45.0,
+    "CHAIR_FILL": [
+     23.0,
+     0.3,
+     21.0
+    ],
+    "WIN_POST": [
+     -39.4,
+     -27.4
+    ],
+    "CHIN_KEEP": [
+     25.0,
+     15.0
+    ],
+    "FOOT_NUT_AF": 10.3,
+    "FOOT_NUT_U": [
+     2.5,
+     7.7
+    ],
+    "FOOT_BLIND_WALL": 1.0,
+    "FOOT_ZIP_DEEPER": 1.5,
+    "VENT25": [
+     [
+      13.5,
+      2.0,
+      2.5
+     ],
+     [
+      -20.0,
+      -8.0,
+      4.0
+     ]
+    ],
+    "DIAMOND44": [
+     23.0,
+     -8.0,
+     13.1,
+     11.0,
+     3.0
+    ],
+    "NUT_HEX_END": 5.9,
+    "NUT_POCKET_OVERRUN": 6.0,
+    "BORE_BELOW_NUT": 3.0,
+    "SPOOL_GRIP": 9.8,
+    "WELL_CAP": 12.0,
+    "WIN_NOSE_KEEP": 12.0,
+    "WIN_R": 7.0,
+    "WIN_MIN_AREA": 150.0,
+    "ZIP_TAIL": [
+     6.0,
+     12.0,
+     4.5
+    ],
+    "STACK_SCREW": [
+     24.0,
+     11.2,
+     3.8
+    ],
+    "FOOT_SCREW": [
+     [
+      -30.0,
+      0.0,
+      30.0
+     ],
+     [
+      5.0,
+      10.0,
+      3.5
+     ]
+    ],
+    "FOOT_ZIP": [
+     47.0,
+     1.75,
+     2.25
+    ],
+    "MARK_Y": [
+     110.0,
+     85.0,
+     60.0
+    ],
+    "CAR_O": [
+     [
+      32.7,
+      55.5,
+      65.2
+     ],
+     [
+      -119.7,
+      -96.9,
+      -87.2
+     ],
+     [
+      -119.7,
+      -96.9,
+      -87.2
+     ]
+    ],
+    "CHIN_DEPTH": [
+     [
+      52.0,
+      59.0,
+      63.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "NOSE_PLAN_R": 15.0,
+    "FIT_TILTS": [
+     [
+      0
+     ],
+     [
+      0,
+      15,
+      30
+     ],
+     [
+      0
+     ]
+    ],
+    "RUN_R_OUTER": [
+     [
+      4.0,
+      4.0,
+      4.0
+     ],
+     [
+      5.0,
+      6.0,
+      6.0
+     ],
+     [
+      5.0,
+      6.0,
+      6.0
+     ]
+    ]
+   },
+   "why": "lane B (#25): the numbers the FeatureScript reads, by FS name, from the d13 model the proofs ran on (not retyped)",
+   "source": "round13/work/d13.py L / K / module constants",
+   "kind": "concept"
   }
  }
 }

@@ -17,6 +17,7 @@ Frame contract (ONSHAPE_PLAN.md): chair frame, installed, chair at position 0. N
 
 usage: <venv>/python cm_mesh.py canon <stl dir> <out dir> [--roles roles.json] [--constants constants.json]
        python cm_mesh.py show <out dir>
+       python cm_mesh.py design [--roles roles.json] [--constants constants.json]   the design numbers a canon run would use
 Library: load(out) -> dict role -> trimesh (mm); design(out) -> the constants dict."""
 import os, sys, re, json, glob, hashlib, shutil
 import numpy as np, trimesh
@@ -59,6 +60,18 @@ def constants_override(D, path):
     rd = val('RAIL_DOVETAIL')
     if isinstance(rd, dict) and 'top' in rd:
         D['SLOT_HW'] = rd['top'] / 2 + rd.get('clearance', 0.4); D['RAIL_H'] = rd.get('h', D['RAIL_H']); used['SLOT_HW'] = 'RAIL_DOVETAIL'
+    # round 13 (lane B, #25): the CAD block (FS names, the numbers the FeatureScript is generated from) wins when present, so the
+    # export checks read the same numbers as the CAD. Pass it explicitly: --constants r1/round8/HANDOFF/constants.json
+    cad = val('CAD')
+    if isinstance(cad, dict):
+        for dst, src in (('XR', 'RUN_X'), ('CHANNEL_H', 'CHANNEL_H'), ('RAIL_H', 'RAIL_H'), ('TILTS', 'TILTS'), ('LOCK_RUNNER_Y', 'LOCK_RUNNER_Y'),
+                         ('LOCK_CHAIR_Y', 'LOCK_CHAIR_Y'), ('ACCESS_Y', 'ACCESS_Y'), ('ACCESS_D', 'ACCESS_D'), ('SPOOL_Y', 'SPOOL_Y'),
+                         ('SPOT_D', 'SPOT_D'), ('LAYERS', 'LAYERS')):
+            if src in cad:
+                v = cad[src]
+                D[dst] = [float(x) for x in v] if isinstance(v, list) else float(v); used[dst] = 'CAD.' + src
+        if 'RAIL_TOP' in cad and 'RAIL_C' in cad:
+            D['SLOT_HW'] = cad['RAIL_TOP'] / 2 + cad['RAIL_C']; used['SLOT_HW'] = 'CAD.RAIL_TOP/2 + CAD.RAIL_C'
     return D, used
 
 
@@ -218,4 +231,9 @@ if __name__ == '__main__':
     arg = lambda k: a[a.index(k) + 1] if k in a else None
     if a and a[0] == 'canon': canon(a[1], a[2], arg('--roles'), arg('--constants'))
     elif a and a[0] == 'show': print(json.dumps(manifest(a[1]), indent=1)[:6000])
+    elif a and a[0] == 'design':     # the design numbers a canon run would use (no meshes): roles.json + the constants override
+        cfg = json.load(open(arg('--roles') or os.path.join(HERE, 'roles.json')))
+        D = dict(cfg['design']); D.pop('note', None)
+        D, used = constants_override(D, arg('--constants') or (R12 if os.path.exists(R12) else None))
+        print(json.dumps(dict(design=D, constants_used=used or 'roles.json'), indent=1))
     else: print(__doc__); sys.exit(2)

@@ -246,6 +246,37 @@ def scrub():
     save(); print('scrubbed', OUTJ.split('/docs/', 1)[-1], flush=True)
 
 
+def fillside():
+    """D-cm-054 side effects: which OTHER air of today's base (besides the x-axis bore) the bore-fill boxes close. Volume of
+    (fill box ∩ hull − base) minus the bore teardrop, per band; > 1 mm3 = the fill also blocks another feature (e.g. a pommel
+    rod bore along y). Control: the 'full' fill (x +-88) must close more than the bore alone."""
+    from shapely.geometry import Point as SPt, Polygon as SPg
+    from shapely.ops import unary_union as su
+    from shapely.geometry.polygon import orient as _orient
+    B.chair_parts(); b0 = B.P.from_tm(P.MESHES['chair0_base']); hull = b0.hull()
+    BY, BZ, BR = -17.77, 10.41, 3.08
+    sec_ = _orient(su([SPt(BY, BZ).buffer(BR + 0.05, 64), SPg([(BY - BR * 0.7071, BZ + BR * 0.7071), (BY, 14.85), (BY + BR * 0.7071, BZ + BR * 0.7071), (BY, BZ)])]), 1.0)
+    bore = mf.Manifold.extrude(mf.CrossSection([np.asarray(sec_.exterior.coords)[:-1]]), 200.0).translate((0, 0, -100.0))
+    bore = bore.transform(np.array([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    air = hull - b0
+    def closed(x0, w):
+        box = mf.Manifold.cube((w, 8.0, 9.0)).translate((x0, -17.77 - 4.0, 6.9)) ^ hull
+        other = (box ^ air) - bore
+        v = other.volume()
+        bb = other.bounding_box() if v > 0 else None
+        return round(v, 2), ([round(float(c), 2) for c in bb] if bb else None)
+    rows = {}
+    for s in (1, -1):
+        rows[f'band {"+x" if s > 0 else "-x"}'] = closed(s * XR - d13.BORE_BAND_HW, 2 * d13.BORE_BAND_HW)
+    full = closed(-88.0, 176.0)
+    worst = max(v[0] for v in rows.values())
+    RES['fillside'] = dict(rows=rows, full_fill=full, rule='the fill closes no air of today\'s base except the x-axis bore (other air closed <= 1 mm3)',
+                           control=dict(name="laptop 'full' fill x +-88", other_mm3=full[0], red=full[0] > worst),
+                           verdict=('UNDETERMINED' if not full[0] > worst else ('PASS' if worst <= 1.0 else 'FAIL')),
+                           note='bbox = where the extra closed air sits (x, y, z min .. max)')
+    print('fillside', RES['fillside']['verdict'], json.dumps(RES['fillside']), flush=True); save()
+
+
 def carsdiff():
     """lead step 2: shells13.py output (SHELLS/stl, regenerated from estimates.json) vs the laptop's committed estimates/stl (d560ed5).
     Per file: symmetric max vertex-to-surface distance and volume difference. Red control: one committed shell moved 1 mm must read >= 1."""
@@ -810,4 +841,4 @@ if __name__ == '__main__':
     import proofs13 as P13
     for n in (ARGS or ['socket', 'print', 'foot_nut', 'stack', 'paper', 'railwall', 'tentwall', 'membrane', 'trap_layers', 'trap_m6']):
         {'socket': socket, 'print': printc, 'foot_nut': foot_nut, 'stack': stack_thickness, 'paper': paper, 'railwall': railwall,
-         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l, 'scrub': scrub, 'keybumps': keybumps, 'click': click}[n]()
+         'tentwall': tentwall, 'membrane': membrane, 'trap_layers': trap_layers, 'trap_m6': trap_m6, 'baseref': baseref, 'carsdiff': carsdiff, 'borefill': borefill, 'p13': p13, 'pinch': pinch_l, 'scrub': scrub, 'fillside': fillside, 'keybumps': keybumps, 'click': click}[n]()

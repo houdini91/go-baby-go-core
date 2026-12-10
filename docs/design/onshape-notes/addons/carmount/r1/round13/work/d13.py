@@ -142,20 +142,83 @@ def runner_window12(theta, prof, o=0):
     keep = [sbox(YN - 50, -20, YT + 5, 10),                                           # rail + nut band to z -20
             Polygon([(YN - 50, bot(YN - 50) + 10), (YT + 5, bot(YT + 5) + 10), (YT + 5, bot(YT + 5) - 60), (YN - 50, bot(YN - 50) - 60)]),   # bottom strip 10
             sbox(16 - 15, -400, 16 + 15, 10), sbox(96 - 15, -400, 96 + 15, 10),       # spool wells (teardrop)
-            sbox(YN - 50, -400, YN + 12, 10), sbox(81, -400, YT + 5, 10),             # nose >= 12, tail
-            sbox(-33.4 - 6, -400, -33.4 + 6, 10)]                                     # post under the -33.4 lock station
+            sbox(YN - 50, -400, YN + WIN_NOSE_KEEP, 10), sbox(81, -400, YT + 5, 10),             # nose >= 12, tail
+            sbox(WIN_POST[0], -400, WIN_POST[1], 10)]                                 # post under the -33.4 lock station
     for n, c in nose_lines(theta, o):                                                 # 12 mm from the real nose cut
         ny, nz = n[1], n[2]; k = math.hypot(ny, nz)
         # kept side n.p <= c; keep zone = c - 12 k <= n.p   (a band polygon in (y, z))
         zs = (-400.0, 50.0)
         line = lambda cc, z: (cc - nz * z) / ny
-        keep.append(Polygon([(line(c - 12 * k, zs[0]), zs[0]), (line(c - 12 * k, zs[1]), zs[1]), (-500, zs[1]), (-500, zs[0])]))
+        keep.append(Polygon([(line(c - WIN_NOSE_KEEP * k, zs[0]), zs[0]), (line(c - WIN_NOSE_KEEP * k, zs[1]), zs[1]), (-500, zs[1]), (-500, zs[0])]))
     if o > 0:
-        ye = -90.0 + o; keep.append(sbox(ye - 25, -400, ye + 15, 10))
-    w = prof.difference(unary_union(keep)).buffer(-7, join_style=1).buffer(7, join_style=1)      # R7 opening: every point covered by a 14 disc (12 finger + margin)
-    gs = [g for g in ([w] if w.geom_type == 'Polygon' else list(getattr(w, 'geoms', []))) if g.area > 150 and (g.bounds[3] - g.bounds[1]) > 14]
+        ye = -90.0 + o; keep.append(sbox(ye - CHIN_KEEP[0], -400, ye + CHIN_KEEP[1], 10))
+    w = prof.difference(unary_union(keep)).buffer(-WIN_R, join_style=1).buffer(WIN_R, join_style=1)      # R7 opening: every point covered by a 14 disc (12 finger + margin)
+    gs = [g for g in ([w] if w.geom_type == 'Polygon' else list(getattr(w, 'geoms', []))) if g.area > WIN_MIN_AREA and (g.bounds[3] - g.bounds[1]) > WIN_MIN_HEIGHT]
     if not gs: return None
     return unary_union(gs)
+
+
+CHIN_SPLIT_DY = 1.5     # reporting only: the chin = outer-loop points ahead of (seat edge - chin gap + this)
+CHIN_LOOP_R_FS = 4.0    # lane B (#27 smokes 1-3): Onshape builds a chin runner's ONE-radius outer loop at R4 (kit8 R_PROF_CONVEX
+                        # chin arcs); R6 / R5.5 failed, and a split set is refused (the loop is one tangent chain)
+
+
+def fs_outer_round(theta, o):
+    """the ONE outer-loop radius the FeatureScript builds (RUN_R_OUTER): d13's smallest applied round, down to 0.5, and on chin
+    runners (o > 0) also <= CHIN_LOOP_R_FS. A DEVIATION from d13 on chin runners (fsequiv reports rest and chin vs this)."""
+    r = math.floor(outer_round_min(theta, o) * 2) / 2
+    return min(r, CHIN_LOOP_R_FS) if o > 0 else r
+
+
+def outer_round_min(theta, o, part='all'):
+    """lane B (#27 smoke, 8 Dec): the SMALLEST outboard-edge round runner_sdf applies along this runner's side profile:
+    r = R_nose ahead of the seat edge + 7 (chin runners), else R_gen, clamped to max(1.5, 0.88 x the local thickness).
+    part 'all' = the whole loop; on chin runners (o > 0) 'chin' = the points ahead of y = seat edge - 3 + CHIN_SPLIT_DY (the
+    FS chin edge set) and 'rest' = the others. The FeatureScript rounds each set with ONE radius, never larger than this."""
+    o = max(0, int(math.ceil(o)))
+    _cd = KT.chin_depth
+    KT.chin_depth = (lambda o_: _cd(o_ + 25) if o_ > 0 else _cd(o_))
+    try:
+        prof = KT.runner_profile(theta, o)
+    finally:
+        KT.chin_depth = _cd
+    fP, fT = KT.sdf2(prof, 0.2, thick=True)
+    ring = prof.exterior; ye = -90.0 + o
+    s = np.arange(0, ring.length, 0.5)
+    pts = np.array([[ring.interpolate(v).x, ring.interpolate(v).y] for v in s])
+    r = np.where(pts[:, 0] < ye - 3 + 10, K['R_nose'], K['R_gen']) if o > 0 else np.full(len(pts), K['R_gen'])
+    r = np.minimum(r, np.maximum(1.5, 0.88 * fT(pts[:, 0], pts[:, 1])))
+    if o > 0 and part != 'all':
+        chin = pts[:, 0] < ye - 3 + CHIN_SPLIT_DY
+        r = r[chin] if part == 'chin' else r[~chin]
+    return float(r.min())
+
+
+NOSE_PLAN_R = 15.0      # plan-view nose bullet radius (outboard front corner, seen from above); lane B (#27): named for the FS
+
+
+def runner_plan():
+    """the runner's PLAN outline (x, y), side +1: outboard front = the R15 bullet, inboard front = a line tangent to it at 50 deg
+    from the bed, tail R15 outboard, a 0.5 bed strip, softened R2. Moved out of runner_sdf unchanged (lane B #27: fsequiv compares
+    the FeatureScript nose with it)."""
+    xc = K['run_x']; hw = K['run_w'] / 2; xb = xc - hw
+    yn, yt = K['run_nose'], K['run_tail']
+    R = NOSE_PLAN_R
+    if PRINT_FIX:   # lane A: plan nose = the R15 bullet + a line TANGENT to it at 50 deg from the bed (print up = +x). Round 13 had a
+        #             45 deg chamfer that met the bullet with a 3.5 mm step at x = xc - 4 (a flat ceiling) and a 0.5 bed strip to yn - 0.5.
+        sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
+        Tn = (xc - R * sb_, yn + R - R * cb_); y_at = lambda xx: Tn[1] + (Tn[0] - xx) * sb_ / cb_
+        nose = Point(xc, yn + R).buffer(R, 64).intersection(sbox(Tn[0] - 0.01, yn - 1, xc + hw + 1, yn + R))
+        fill = Polygon([(xb - 7, yn + R), (xb - 7, y_at(xb - 7)), Tn, (Tn[0], yn + R)])
+        y_strip0 = y_at(xb + 0.5)
+    else:
+        nose = Point(xc, yn + R).buffer(R, 64).intersection(sbox(xc - 4, yn - 1, xc + hw + 1, yn + R))
+        fill = Polygon([(xb, yn + R), (xc - 4, yn + R - (xc - 4 - xb)), (xc + 4, yn + 1.5), (xc + 4, yn + R)])
+        y_strip0 = yn - 0.5
+    pl = unary_union([sbox(xb, yn + R, xc + hw, yt - 15), nose, fill,
+                      Point(xc, yt - 15).buffer(15, 64).intersection(sbox(xb, yt - 15, xc + hw + 1, yt + 1)), sbox(xb, yt - 15, xc, yt)]).buffer(0)
+    pl = pl.union(sbox(xb - 7, y_strip0, xb + 0.5, yt + 0.5))
+    return KT.soften(pl, 2.0)
 
 
 def runner_sdf(theta, o):
@@ -170,21 +233,7 @@ def runner_sdf(theta, o):
     finally:
         KT.chin_depth = _cd
     fP, fT = KT.sdf2(prof, 0.2, thick=True)
-    if PRINT_FIX:   # lane A: plan nose = the R15 bullet + a line TANGENT to it at 50 deg from the bed (print up = +x). Round 13 had a
-        #             45 deg chamfer that met the bullet with a 3.5 mm step at x = xc - 4 (a flat ceiling) and a 0.5 bed strip to yn - 0.5.
-        sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
-        Tn = (xc - 15 * sb_, yn + 15 - 15 * cb_); y_at = lambda xx: Tn[1] + (Tn[0] - xx) * sb_ / cb_
-        nose = Point(xc, yn + 15).buffer(15, 64).intersection(sbox(Tn[0] - 0.01, yn - 1, xc + hw + 1, yn + 15))
-        fill = Polygon([(xb - 7, yn + 15), (xb - 7, y_at(xb - 7)), Tn, (Tn[0], yn + 15)])
-        y_strip0 = y_at(xb + 0.5)
-    else:
-        nose = Point(xc, yn + 15).buffer(15, 64).intersection(sbox(xc - 4, yn - 1, xc + hw + 1, yn + 15))
-        fill = Polygon([(xb, yn + 15), (xc - 4, yn + 15 - (xc - 4 - xb)), (xc + 4, yn + 1.5), (xc + 4, yn + 15)])
-        y_strip0 = yn - 0.5
-    pl = unary_union([sbox(xb, yn + 15, xc + hw, yt - 15), nose, fill,
-                      Point(xc, yt - 15).buffer(15, 64).intersection(sbox(xb, yt - 15, xc + hw + 1, yt + 1)), sbox(xb, yt - 15, xc, yt)]).buffer(0)
-    pl = pl.union(sbox(xb - 7, y_strip0, xb + 0.5, yt + 0.5))
-    pl = KT.soften(pl, 2.0)
+    pl = runner_plan()
     fQ = KT.sdf2(pl, 0.2)
     win = runner_window12(theta, prof, o)
     fW = KT.sdf2(win, 0.2) if win is not None else None
@@ -222,17 +271,17 @@ def runner_sdf(theta, o):
                 wl = np.where(x > xc, np.maximum(np.hypot(x - xc, y - yy) - L['washer_slot_y'] / 2, np.maximum(z - zt_n, (zt_n - 1.6) - z)), wl)
             if PRINT_FIX:
                 zm = (zt_n - 1.6 + zb_n) / 2; hh = (zt_n - 1.6 - zb_n) / 2
-                nl = np.maximum(nl, (x - (xc + 5.9) - (hh - np.abs(z - zm)) * math.tan(math.radians(50))) * math.cos(math.radians(50)))
+                nl = np.maximum(nl, (x - (xc + NUT_HEX_END) -(hh - np.abs(z - zm)) * math.tan(math.radians(50))) * math.cos(math.radians(50)))
             else:
-                nl = np.maximum(nl, x - (xc + 5.9))                                  # hex end (corner at xc + 5.77)
-            pocket = np.maximum(np.minimum(wl, nl), xb - 6 - x)
+                nl = np.maximum(nl, x - (xc + NUT_HEX_END))                                # hex end (corner at xc + 5.77)
+            pocket = np.maximum(np.minimum(wl, nl), xb - NUT_POCKET_OVERRUN - x)
             d = _ss(d, pocket, 0.5)
         # round 13: no tack recess / well at -58.4 any more (rear tack goes down the rear spool bore 96, chair off)
         # spool stations: spot face + teardrop well (kit8), bore, pill socket under it (round 13: restored; d12 had dropped it)
         for yy in K['spool_y']:
-            well = max(K['spot_depth'], -ztb(theta, yy) - 9.8)
+            well = max(K['spot_depth'], -ztb(theta, yy) - SPOOL_GRIP)
             TD = teardrop13 if PRINT_FIX else KT.teardrop_z
-            d = _ss(d, TD(q, xc, yy, K['spot_d'] / 2, -well, 6, cap=12.0), 1.5)       # cap 12 keeps a 3 mm outer wall (lane A: flat cap 7.3 = a bridge)
+            d = _ss(d, TD(q, xc, yy, K['spot_d'] / 2, -well, 6, cap=WELL_CAP), 1.5)       # cap 12 keeps a 3 mm outer wall (lane A: flat cap 7.3 = a bridge)
             d = _ss(d, TD(q, xc, yy, K['m6_bore'] / 2, -400, 6), 0.5)
             # round 13: pill socket back (forward hard-stop share into the spool key). Aligned to the runner bottom face, which is
             # car-horizontal at every tilt (the spool key is car-vertical)
@@ -244,20 +293,20 @@ def runner_sdf(theta, o):
                 sock = KT.pill_key(qq, (xc, yy), zb_, grow=K['sock_c'], dimple=False)
                 if PRINT_FIX:   # lane A: the +x (print-up) end of the socket gets a 40 deg wedge over its drafted end circle (clearance only:
                     #             the key bears on the long flanks, normal +-y); the round end read 8.6 mm2 of overhang per station
-                    rz = (K['key_W'] + 2 * K['sock_c']) / 2 - (qq[:, 2] - (zb_ - 3.0)) * math.tan(math.radians(K['key_draft']))
+                    rz = (K['key_W'] + 2 * K['sock_c']) / 2 - (qq[:, 2] - (zb_ - SOCK_DATUM)) * math.tan(math.radians(K['key_draft']))
                     uu = qq[:, 0] - (xc + (K['key_L'] - K['key_W']) / 2); vv = np.abs(qq[:, 1] - yy)
                     sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
                     wedge = np.maximum(np.maximum(uu * sb_ + vv * cb_ - rz, vv * sb_ - uu * cb_),
-                                       np.maximum((zb_ - 3.0) - qq[:, 2], qq[:, 2] - (zb_ + K['key_H'] + K['sock_c'])))
+                                       np.maximum((zb_ - SOCK_DATUM) - qq[:, 2],qq[:, 2] - (zb_ + K['key_H'] + K['sock_c'])))
                     sock = np.minimum(sock, wedge)
                 d = _ss(d, sock, 0.6)
         # round 13: chin runners (o > 0): 2.5 mm relief under the runner across the seat front corner (ye - 4 .. ye + 5)
         if o > 0:
-            d = _ss(d, np.maximum(np.maximum(np.abs(y - (ye + 0.5)) - 4.5, z - (ztb(theta, ye) + 2.5)), -400 - z), 1.0)
+            d = _ss(d, np.maximum(np.maximum(np.abs(y - (ye + CHIN_RELIEF[0])) - CHIN_RELIEF[1], z - (ztb(theta, ye) + CHIN_RELIEF[2])), -400 - z), 1.0)
         # tail zip slot (kit8 extra)
-        ytz = yt - 6.0
+        ytz = yt - ZIP_TAIL[0]
         zs = np.stack([x, y, z], -1)
-        d = _ss(d, np.minimum(S.stadium_z(zs, (xc, ytz), 12.0, 4.5, -400, 10), (teardrop13 if PRINT_FIX else KT.teardrop_z)(q, xc + 3.75, ytz, 2.25, -400, 10)), 1.2)
+        d = _ss(d, np.minimum(S.stadium_z(zs, (xc, ytz), ZIP_TAIL[1], ZIP_TAIL[2], -400, 10), (teardrop13 if PRINT_FIX else KT.teardrop_z)(q, xc + (ZIP_TAIL[1] - ZIP_TAIL[2]) / 2, ytz, ZIP_TAIL[2] / 2, -400, 10)), 1.2)
         return d
     zmin = min(prof.bounds[1], -K['run_h0']) - 2
     b = (xb - 2, yn - 2, zmin - 2, xc + hw + 2, yt + 2, 2.0)
@@ -378,6 +427,29 @@ LOCK_HOLES = 'cap15'     # review must-fix #1: lock-bore / flare shape at the st
                          # 'r13' = f59d2e4 (bore uncapped, apex 5.13; flare cap 7.5); 'round' = plain circles;
                          # 'open' = flare teardrop uncapped (apex 10.1, through the 45 deg flank): red control of proofs13_l.railwall.
 BORE_CAP, FLARE_CAP, BORE_CAP_Z = 3.85, 6.6, -1.5
+FLARE_CAP_OPEN = 7.5     # flare cap at the station NOT under a rail head (-58.4) and in the 'r13' / 'open' variants (f59d2e4 shape)
+# lane B (#25): named so constants13 -> constants.json CAD -> the FeatureScript reads them (values unchanged)
+FOOT_MEMBRANE_U, FOOT_MEMBRANE_R = (2.1, 2.5), 3.5     # foot sacrificial membrane u range and disc radius (overlaps the Ø6.6 hole by 0.2)
+TODAY_HOLE_X = 45.0                                     # today's chair M6 holes at x +-45 (filled; the new lock holes are at x +-XR)
+TODAY_FILL = (11.5, 0.3, 21.0)                          # their fill: radius, z0, z1
+BORE_FILL_BOX = (-17.77, 8.0, 6.9, 15.9)                # D-cm-054 x-axis bore fill box: y centre, y size, z0, z1 (band width: BORE_BAND_HW)
+WIN_POST = (-33.4 - 6.0, -33.4 + 6.0)                   # 12 mm solid post under the -33.4 lock station (Jeep band)
+CHIN_KEEP = (25.0, 15.0)                                # small-car chin runners keep ye - 25 .. ye + 15 solid
+FOOT_NUT_AF, FOOT_NUT_U = 10.3, (2.5, 7.7)              # foot M6 nut pocket: across flats, u range (nut drops in from the top)
+FOOT_BLIND_WALL, FOOT_ZIP_DEEPER = 1.0, 1.5             # wall behind the blind stack-screw hole; zip-slot centre offset behind mid-thickness
+VENT25 = ((13.5, 2.0, 2.5), (-20.0, -8.0, 4.0))         # 25 layer side vents: (u centre, half straight, r), w centres
+DIAMOND44 = (23.0, -8.0, 13.1, 11.0, 3.0)               # 44 layer diamond window: u centre, w centre, half height u, half width w, round
+NUT_HEX_END, NUT_POCKET_OVERRUN, BORE_BELOW_NUT = 5.9, 6.0, 3.0   # runner nut pocket end past the bore axis, pocket overrun past the bed face, bore below the nut
+SPOOL_GRIP, WELL_CAP = 9.8, 12.0                         # spool well: bolt grip kept below the well floor; well teardrop cap (3 mm outer wall)
+WIN_NOSE_KEEP, WIN_R, WIN_MIN_AREA, WIN_MIN_HEIGHT = 12.0, 7.0, 150.0, 14.0   # windows: nose keep, R7 opening (a 14 disc fits everywhere), min area, min height
+ZIP_TAIL = (6.0, 12.0, 4.5)                              # runner tail zip slot: from the tail, length (x), width (y)
+STACK_HEAD = (11.2, 3.8)                                 # M6 ISO 7380 stack-screw head pocket: Ø, depth (front face)
+FOOT_SCREW_D = (5.0, 10.0, 3.5)                          # foot pan-head points: clearance Ø, flush pocket Ø, pocket depth
+FOOT_ZIP13 = (47.0, 1.75, 2.25)                          # foot zip slots: |v|, half straight, end radius
+SOCK_DATUM = 3.0                                      # kit8.pill_key: the drafted stadium starts 3 below its stand plane (socket width datum)
+SPOOL_KEY_KIT = (1.5, 1.6, 1.2)                         # kit8.pill_key literals (the spool key): edge round, click bump radius, bump centre inset from the DRAFTED flank (0.4 proud; D-cm-056, spool_key13)
+SPOOL_NUT_C = 0.15                                      # spool13_sdf: hex nut pocket clearance per flat
+CHIN_RELIEF = (0.5, 4.5, 2.5)                         # chin runners: relief under the runner across the seat corner: y offset from ye, half length, height
 # Why these numbers (rail flank x = 6 + z for z 0..6, runner top z 0, click dimple R1.5 centre (9.64, 2.36) at y station -0.6):
 # - bore cap 3.85: the reviewer's normal-to-flank wall (6 - c) / sqrt 2 = 1.52; the true wall is to the root corner (6, 0): 2.15.
 #   Below z -1.5 the bore keeps its full teardrop (apex 5.13): sqrt(0.87^2 + 1.5^2) = 1.73 to that corner.
@@ -389,9 +461,9 @@ BORE_CAP, FLARE_CAP, BORE_CAP_Z = 3.85, 6.6, -1.5
 def lock_cutters(y, ztop, mode=None):
     """manifold cutters for the lock bore (Ø6.6) and flare (Ø13 x 3) at runner station y; ztop = 6 under a rail head, else 0"""
     mode = LOCK_HOLES if mode is None else mode
-    zb, r, R, fz = L['zb_n'] - 3.0, 3.3, L['flare_d'] / 2, ztop - L['flare_h']
+    zb, r, R, fz = L['zb_n'] - BORE_BELOW_NUT, 3.3, L['flare_d'] / 2, ztop - L['flare_h']
     if ztop == 0.0 or mode == 'r13':
-        return [mteardrop(r, zb, 10, XR, y), mteardrop(R, fz, ztop + 5, XR, y, cap=7.5)]
+        return [mteardrop(r, zb, 10, XR, y), mteardrop(R, fz, ztop + 5, XR, y, cap=FLARE_CAP_OPEN)]
     if mode == 'open':
         return [mteardrop(r, zb, 10, XR, y), mteardrop(R, fz, ztop + 5, XR, y)]
     if mode == 'round':
@@ -416,7 +488,7 @@ def runner12_local(theta, o):
             for c in lock_cutters(y, ztop):
                 m = m - c
         else:
-            m = m - mcyl(3.3, L['zb_n'] - 3.0, 10, XR, y, 32)                        # Ø6.6 bore (through the rail, to below the nut)
+            m = m - mcyl(3.3, L['zb_n'] - BORE_BELOW_NUT, 10, XR, y, 32)                        # Ø6.6 bore (through the rail, to below the nut)
             m = m - mcyl(L['flare_d'] / 2, ztop - L['flare_h'], ztop + 5, XR, y, 48) # Ø13 x 3 flare
     out = to_tm(m)
     assert out.volume > 0, 'runner volume must be positive'
@@ -552,9 +624,10 @@ def chair12():
     else:
         assert BORE_FILL == 'none', BORE_FILL
         xs = []
+    by, bsy, bz0, bz1 = BORE_FILL_BOX
     for x0, w in xs:
-        b = b + (mf.Manifold.cube((w, 8.0, 9.0)).translate((x0, -17.77 - 4.0, 6.9)) ^ hull)
-        env = env + (mf.Manifold.cube((w, 12.0, 12.0)).translate((x0, -17.77 - 6.0, 5.5)) ^ hull)
+        b = b + (mf.Manifold.cube((w, bsy, bz1 - bz0)).translate((x0, by - bsy / 2, bz0)) ^ hull)
+        env = env + (mf.Manifold.cube((w, 12.0, 12.0)).translate((x0, by - 6.0, 5.5)) ^ hull)
     # round 13: outboard downstand RIB under the pan (pan-over-nose at +25 and the small-car chin root), x xr+17..xr+27, y -88..RIB_Y1
     # (a downstand rib was tried and REJECTED in round 13: in hogging it pushes the extreme fibre down; Z 5231 -> 3467, proofs13 log)
     for xc in (XR, -XR):
@@ -563,8 +636,8 @@ def chair12():
         env = env + to_mf(along_y(sbox(-SLOT_HW - 2, -1, SLOT_HW + 2, 10.5), L['channel_y'][0] - 2, 112, xc))
         # today's holes at x +-45 (y -33.43 and 54.45: Ø6.3 + Ø20 cb + chamfer to Ø22.6) are filled; the new lock holes are at x +-41.5
         for yo in (-33.43, 54.45):
-            fill = mcyl(11.5, 0.3, 21.0, math.copysign(45.0, xc), yo, 48) ^ hull
-            b = b + fill; env = env + (mcyl(13.0, -1, 22.0, math.copysign(45.0, xc), yo, 48) ^ hull)
+            fill = mcyl(TODAY_FILL[0], TODAY_FILL[1], TODAY_FILL[2], math.copysign(TODAY_HOLE_X, xc), yo, 48) ^ hull
+            b = b + fill; env = env + (mcyl(13.0, -1, 22.0, math.copysign(TODAY_HOLE_X, xc), yo, 48) ^ hull)
         for y in L['lock_chair']:
             cut = cut + mcyl(L['detent'][2] / 2, -2, L['detent'][1], xc, y, 32)             # detent lip at the hole bottom (Ø5.8)
             cut = cut + mcyl(3.3, L['detent'][1], 40, xc, y, 32)                             # Ø6.6 hole
@@ -697,20 +770,21 @@ def layer12_sdf(t, theta, nominal=None):
         d = _ss(d, gw, 0.4)
         p = np.stack([v, w, u], -1)
         d = _ss(d, S.cyl_z(p, (0, ws), 3.3, -5, t + 5), 0.5)                  # M6 stack screw clearance
-        d = _ss(d, S.cyl_z(p, (0, ws), 5.6, -5, 3.8), 0.5)                     # head pocket (ISO 7380 M6 head 10.5 x 3.3)
+        d = _ss(d, S.cyl_z(p, (0, ws), STACK_HEAD[0] / 2, -5, STACK_HEAD[1]), 0.5)                     # head pocket (ISO 7380 M6 head 10.5 x 3.3)
         if nominal >= 25:                                                       # side relief through v (prints rear face down, up = -u)
             if nominal < 30:     # 25: three 5-wide vents (opening < 5.5, roof span 5 = a short bridge), u 9..18
-                for wc in (-20.0, -8.0, 4.0):
-                    vent = np.hypot(np.maximum(np.abs(u - 13.5) - 2.0, 0), w - wc) - 2.5
+                (vu, vh, vr), vws = VENT25
+                for wc in vws:
+                    vent = np.hypot(np.maximum(np.abs(u - vu) - vh, 0), w - wc) - vr
                     if PRINT_FIX:   # lane A: true teardrop roof (hull of the r 2.5 end), 50 deg flanks: the vent stays 5.0 wide (< 5.5)
-                        tri = teardrop13(np.stack([w, -u, u], -1), wc, -11.5, 2.5, -1e3, 1e3, peak=(0.0, 1.0))
+                        tri = teardrop13(np.stack([w, -u, u], -1), wc, -(vu - vh), vr, -1e3, 1e3, peak=(0.0, 1.0))
                     else:           # round 13: ((11.5-u)+|w|)/sqrt2 <= 2.5 is 7.1 wide at u 11.5 (not tangent)
                         tri = np.maximum(((11.5 - u) + np.abs(w - wc)) / math.sqrt(2) - 2.5, u - 11.5)
                     d = _ss(d, np.minimum(vent, tri), 0.8)
             else:          # 44: one 45 deg diamond window, 28 x 28 (sides at 45: no support; 90 deg corners: no 5.5-12 trap)
                 if PRINT_FIX:   # lane A: 50 deg flanks (Hu 13.1 x Hw 11): 45 deg flanks read 43-47 deg (24 mm2); 4.9 / 5.2 walls to the grooves
-                    Hu, Hw = 13.1, 11.0; nn = math.hypot(Hu, Hw)
-                    d = _ss(d, (np.abs(u - 23.0) * Hw + np.abs(w + 8.0) * Hu - Hu * Hw) / nn, 3.0)
+                    du, dw, Hu, Hw, dr = DIAMOND44; nn = math.hypot(Hu, Hw)
+                    d = _ss(d, (np.abs(u - du) * Hw + np.abs(w - dw) * Hu - Hu * Hw) / nn, dr)
                 else:
                     d = _ss(d, (np.abs(u - 23.0) + np.abs(w + 8.0)) / math.sqrt(2) - 14.0 / math.sqrt(2) + 0.0, 3.0)
         lab = None
@@ -738,35 +812,37 @@ def foot12_sdf(theta):
         gw = np.maximum(fG(v, u), np.maximum(L['groove_w'][0] - w, w - L['groove_w'][1]))
         d = _ss(d, gw, 0.4)
         if PRINT_FIX:   # lane A: 0.4 mm sacrificial membrane (u 2.1-2.5) over the nut pocket: its ceiling prints as one flat bridge
-            d = _ss(d, S.cyl_z(p, (0, ws), 3.3, -5, 2.1), 0.5)                 # front mouth rounded (faces up in print)
-            d = _ssub(d, S.cyl_z(p, (0, ws), 3.3, 2.5, Tt - 1.0), 0.1)
+            d = _ss(d, S.cyl_z(p, (0, ws), 3.3, -5, FOOT_MEMBRANE_U[0]), 0.5)   # front mouth rounded (faces up in print)
+            d = _ssub(d, S.cyl_z(p, (0, ws), 3.3, FOOT_MEMBRANE_U[1], Tt - FOOT_BLIND_WALL), 0.1)
         else:
-            d = _ss(d, S.cyl_z(p, (0, ws), 3.3, -5, Tt - 1.0), 0.5)             # blind M6 hole to u 13 (1 mm wall)
+            d = _ss(d, S.cyl_z(p, (0, ws), 3.3, -5, Tt - FOOT_BLIND_WALL), 0.5)  # blind M6 hole to u 13 (1 mm wall)
         rr = np.hypot(p[:, 0], p[:, 1] - ws); a = np.arctan2(p[:, 1] - ws, p[:, 0])
-        hexr = (5.0 + 0.15) / np.cos(((a + np.pi / 6) % (np.pi / 3)) - np.pi / 6)
+        hexr = (FOOT_NUT_AF / 2) / np.cos(((a + np.pi / 6) % (np.pi / 3)) - np.pi / 6)
         hexr = np.full_like(hexr, 5.8) if ROUND_NUT_POCKET else hexr        # red control of the anti-spin check only
         kk = 0.1          # lane A: crisp pocket/slot edges (_ss forces k >= 1.5: it rounded the membrane away)
-        cutp = np.maximum(rr - hexr, np.maximum(2.5 - p[:, 2], p[:, 2] - 7.7))
+        nu0, nu1 = FOOT_NUT_U
+        cutp = np.maximum(rr - hexr, np.maximum(nu0 - p[:, 2], p[:, 2] - nu1))
         d = _ssub(d, cutp, kk) if PRINT_FIX else _ss(d, cutp, 0.3)    # M6 nut (AF10 x 5.2) pocket u 2.5..7.7
-        cuts = np.maximum(np.maximum(np.abs(p[:, 0]) - 5.15, ws - p[:, 1]), np.maximum(2.5 - p[:, 2], p[:, 2] - 7.7))
+        cuts = np.maximum(np.maximum(np.abs(p[:, 0]) - FOOT_NUT_AF / 2, ws - p[:, 1]), np.maximum(nu0 - p[:, 2], p[:, 2] - nu1))
         d = _ssub(d, cuts, kk) if PRINT_FIX else _ss(d, cuts, 0.3)    # nut drops in from the top
         for x in (-K['foot_lobe_x'], K['foot_lobe_x']):
             for zz in K['foot_screw_z']:
                 if PRINT_FIX:   # lane A: crisp at the bed (the forced 1.5 round flared the hole at the bed = 6 x 2.4-4.8 mm2 undercut)
-                    d = _ssub(d, S.cyl_z(p, (x, zz), 2.5, -5, Tt + 5), 0.1)
+                    d = _ssub(d, S.cyl_z(p, (x, zz), FOOT_SCREW_D[0] / 2, -5, Tt + 5), 0.1)
                 else:
-                    d = _ss(d, S.cyl_z(p, (x, zz), 2.5, -5, Tt + 5), 0.4)             # Ø5 clearance (4.5 pan head)
-                d = _ss(d, S.cyl_z(p, (x, zz), 5.0, -5, 3.5), 0.6)                    # Ø10 x 3.5 flush pocket
-        for x in (-47.0, 47.0):
-            uz = Tt / 2 + (1.5 if PRINT_FIX else 0.0)     # lane A: slot centre 1.5 deeper (u 8.5) so the 50 deg ridge keeps a 2.9 top wall
-            zslot = np.hypot(np.maximum(np.abs(v - x) - 1.75, 0), u - uz) - 2.25
+                    d = _ss(d, S.cyl_z(p, (x, zz), FOOT_SCREW_D[0] / 2, -5, Tt + 5), 0.4)            # Ø5 clearance (4.5 pan head)
+                d = _ss(d, S.cyl_z(p, (x, zz), FOOT_SCREW_D[1] / 2, -5, FOOT_SCREW_D[2]), 0.6)                   # Ø10 x 3.5 flush pocket
+        za, zr = FOOT_ZIP13[1], FOOT_ZIP13[2]
+        for x in (-FOOT_ZIP13[0], FOOT_ZIP13[0]):
+            uz = Tt / 2 + (FOOT_ZIP_DEEPER if PRINT_FIX else 0.0)   # lane A: slot centre 1.5 deeper (u 8.5) so the 50 deg ridge keeps a 2.9 top wall
+            zslot = np.hypot(np.maximum(np.abs(v - x) - za, 0), u - uz) - zr
             if PRINT_FIX:   # lane A: roof flanks 50 deg from the bed, tangent to the R2.25 ends, ridge at u 2.9 (a flat cap read as
                 #             20 deg facets on the mesh: 158 mm2); bottom wall to the bed 3.25
                 sb_, cb_ = math.sin(math.radians(TD_BETA)), math.cos(math.radians(TD_BETA))
-                roof = np.maximum((uz - u) * sb_ + (np.abs(v - x) - 1.75) * cb_ - 2.25, u - uz)
+                roof = np.maximum((uz - u) * sb_ + (np.abs(v - x) - za) * cb_ - zr, u - uz)
             else:
-                roof = np.maximum((Tt / 2 - u) * 0.7071 + (np.abs(v - x) - 1.75) * 0.7071 - 2.25, u - Tt / 2)
-            zslot = np.minimum(zslot, np.maximum(roof, np.abs(v - x) - 4.0))
+                roof = np.maximum((Tt / 2 - u) * 0.7071 + (np.abs(v - x) - za) * 0.7071 - zr, u - Tt / 2)
+            zslot = np.minimum(zslot, np.maximum(roof, np.abs(v - x) - (za + zr)))
             d = _ss(d, zslot, 1.2)
         return d
     hw = K['foot_lobe_x'] + 15 + 2
@@ -801,7 +877,8 @@ def stack_part(name, theta):
         if c is not None: mm = mm - c
         if PRINT_FIX:   # review #7: the 0.4 membrane (u 2.1-2.5) is thinner than the SDF step (h 0.5) and the mesh lost it
             #             (proofs13_l.membrane, 6 Dec): add it as an explicit manifold disc, Ø7.0 so it overlaps the Ø6.6 hole wall by 0.2
-            mm = mm + mf.Manifold.cylinder(0.4, 3.5, circular_segments=64).rotate((0.0, 90.0, 0.0)).translate((2.1, 0.0, L['stack_screw_w']))
+            u0, u1 = FOOT_MEMBRANE_U
+            mm = mm + mf.Manifold.cylinder(u1 - u0, FOOT_MEMBRANE_R, circular_segments=64).rotate((0.0, 90.0, 0.0)).translate((u0, 0.0, L['stack_screw_w']))
     m = to_tm(mm); assert m.volume > 0
     m.export(p); return m
 
@@ -896,7 +973,7 @@ def tack_screw(L_=30.0):
 # ================================================================ round 13: spool with its bore along the runner bore axis
 KEY_BUMPS = 'drafted'    # lead decision (8 Dec, D-cm-056 note): the spool-key click bumps sit on the DRAFTED flank (0.4 proud).
                          # 'kit8' = kit8.pill_key's own bumps (seated on the undrafted W/2: 1.49 proud, red control of proofs13_l.socket)
-KEY_BUMP_R, KEY_BUMP_IN, KEY_DATUM = 1.6, 1.2, 3.0   # kit8.pill_key: bump radius, centre inside the flank (0.4 proud), draft datum below the stand plane
+KEY_BUMP_R, KEY_BUMP_IN, KEY_DATUM = SPOOL_KEY_KIT[1], SPOOL_KEY_KIT[2], SOCK_DATUM   # kit8.pill_key: bump radius, centre inside the flank, draft datum
 
 
 def spool_key13(q, c, z0, mode=None):
@@ -942,7 +1019,7 @@ def spool13_sdf(X, Y, z_skin_in, z_top, axis):
         relb = Pp - pbot; tb = relb @ a
         u_ = np.cross(a, [1.0, 0, 0]); u_ /= np.linalg.norm(u_); v_ = np.cross(a, u_)
         pu, pv = relb @ u_, relb @ v_
-        ang = np.arctan2(pv, pu); hexr = (K['nut_af'] / 2 + 0.15) / np.cos(((ang + np.pi / 6) % (np.pi / 3)) - np.pi / 6)
+        ang = np.arctan2(pv, pu); hexr = (K['nut_af'] / 2 + SPOOL_NUT_C) /np.cos(((ang + np.pi / 6) % (np.pi / 3)) - np.pi / 6)
         d = _ssub(d, np.maximum(np.hypot(pu, pv) - hexr, np.maximum(-1 - tb, tb - K['nut_h'] / max(a[2], 0.5))), 0.3)
         return d
     b = (X - 34, Y - 34 + min(0, pbot[1] - Y), pz0 - 2, X + 34, Y + 34 + max(0, pbot[1] - Y), z_top + K['key_H'] + 1)

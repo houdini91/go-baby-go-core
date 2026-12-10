@@ -33,9 +33,18 @@ export function runnerName(tilt is number, car is number, side is number) return
     return PN.runner ~ tilt2(tilt) ~ (CAR_O[car][tiltIx(tilt)] > 0 ? "C" : "") ~ "-" ~ sideCode(side) ~ " runner " ~ tiltCode(tilt) ~ " (" ~ CAR_KEYS[car] ~ ")";
 }
 
+// D-cm-056 fit table (owner): a car is built only at its listed tilts (S 0; M 0/15/30; L 0; cm_geom inFitTable). Anything else
+// is a kit error, raised before any geometry is made.
+export function fitGuard(context is Context, tilt is number, car is number)
+{
+    if (!inFitTable(tilt, car))
+        guardFail(context, "runner " ~ tiltCode(tilt) ~ " car " ~ CAR_KEYS[car] ~ ": not in the fit table (D-cm-056: " ~ CAR_KEYS[car] ~ " " ~ toString(FIT_TILTS[car]) ~ ")");
+}
+
 // ---------------- the kit: every part as [label, query] in the chair frame (layout applied)
 export function buildKit(context is Context, id is Id, cfg is map) returns array
 {
+    fitGuard(context, cfg.tilt, cfg.car);
     const tilt = cfg.tilt;  const car = cfg.car;  const pos = cfg.pos;
     var parts = [];
     var sides = cfg.side == CmSide.LEFT ? [1] : (cfg.side == CmSide.RIGHT ? [-1] : [1, -1]);
@@ -53,11 +62,18 @@ export function buildKit(context is Context, id is Id, cfg is map) returns array
         parts = append(parts, [runnerName(tilt, car, s), r.body, "runner"]);
         if (cfg.spools)
         {
-            const bh = SPOOL_BOSS_H[car];
+            const bhs = SPOOL_BOSS_H[CAR_KEYS[car] ~ round(tilt)];      // [L front, L rear, R front, R rear]
             var k = 0;
             for (var y in SPOOL_Y)
             {
-                const sp = buildSpool(context, sid + ("sp" ~ k), bh);
+                const bh = bhs[(s > 0 ? 0 : size(SPOOL_Y)) + k];
+                if (bh == undefined)    // designed: the station is over air / at the seat curl for this car + tilt
+                {
+                    warn(context, "no spool at " ~ sideCode(s) ~ " y " ~ y ~ " for car " ~ CAR_KEYS[car] ~ " at " ~ tilt ~ " deg (SPOOL_BOSS_H undefined)");
+                    k += 1;
+                    continue;
+                }
+                const sp = buildSpool(context, sid + ("sp" ~ k), bh, tilt);
                 if (cfg.labels) spoolLabel(context, sid + ("spl" ~ k), sp, PN.spool ~ "-" ~ CAR_KEYS[car]);
                 name(context, sp, PN.spool ~ "-" ~ CAR_KEYS[car] ~ " spool");
                 paint(context, sp, col("spool"));
@@ -96,7 +112,7 @@ export function buildBack(context is Context, id is Id, tilt is number, car is n
         paint(context, l, col("back"));
         opTransform(context, lid + "mv", { "bodies" : l, "transform" : carShift * tr * moveBy(vector(a, 0, 0)) });
         parts = append(parts, ["layer " ~ t, l]);
-        a += t;
+        a += layerT(t, tilt);
     }
     const f = buildFoot(context, id + "foot", tilt);
     if (cfg.labels) footLabel(context, id + "fl", f, tilt);
@@ -160,7 +176,8 @@ export function railCoupon(context is Context, id is Id) returns array
     {
         const P = sx > 0 ? lipPts(0) : mirrorPts(lipPts(0));
         teeth = append(teeth, xzPrism(context, id + ("t" ~ (sx + 1)), RUN_X, yc - tl / 2, P, tl));
-        teeth = append(teeth, sphereW(context, id + ("bp" ~ (sx + 1)), vector(RUN_X + sx * (SLOT_HW + DIMPLE_R - CLICK_BUMP_H), yc, DIMPLE_Z), DIMPLE_R));
+        const cb = clickBumpXZ(sx);          // the chair bump on the tooth's 45 deg face (as chairMods)
+        teeth = append(teeth, sphereW(context, id + ("bp" ~ (sx + 1)), vector(RUN_X + cb[0], yc, cb[1]), DIMPLE_R));
     }
     cutAway(context, id + "tc", ch, qUnion(teeth), "coupon channel minus tooth");
     cutAway(context, id + "cc", c, ch, "coupon chair slice");
@@ -182,7 +199,7 @@ export function reportAll(context is Context, id is Id, head is string, parts is
     else reportFeatureInfo(context, id, s);
 }
 
-annotation { "Feature Type Name" : "GbG CM chair base (car-ready)", "Feature Type Description" : "Car mount: channels + teeth, lock holes (detent, snug Ø20.4 counterbore), Ø13 access holes, back T-slot on the DERIVED chair base. Put a Derived feature (chair Main, base only) above it." }
+annotation { "Feature Type Name" : "GbG CM chair base (car-ready)", "Feature Type Description" : "Car mount: channels + teeth, today's holes + x-axis bore bands filled, lock holes (detent, snug Ø18.4 counterbore), Ø13 access hole, back T-slot on the DERIVED chair base. Put a Derived feature (chair Main, base only) above it." }
 export const gbgCmChairBase = defineFeature(function(context is Context, id is Id, definition is map)
     precondition
     {
@@ -193,7 +210,7 @@ export const gbgCmChairBase = defineFeature(function(context is Context, id is I
         setVariable(context, "cmWarn", "");
         var out = {};
         try { out = chairMods(context, id + "cm", findBase(context)); }
-        catch (e) { reportFeatureWarning(context, id, "Chair base failed at " ~ stageOf(context) ~ ": " ~ toString(e));  setVariable(context, "cmErr", toString(e));  return; }
+        catch (e) { const em = "Chair base failed at " ~ stageOf(context) ~ ": " ~ toString(e);  kitErr(context, em);  reportFeatureWarning(context, id, em);  return; }
         name(context, out.base, PN.base ~ " chair base (car-ready)");
         reportAll(context, id, out.info, [["base", out.base]], definition.checks);
     });
@@ -245,7 +262,7 @@ export const gbgCmKit = defineFeature(function(context is Context, id is Id, def
                 {
                     var base = undefined;
                     try silent { base = findBase(context); }
-                    if (base == undefined) warn(context, "clash report: no chair base found");
+                    if (base == undefined) guardFail(context, "clash report asked for, but no chair base found");
                     else
                     {
                         var pairs = [];
@@ -258,7 +275,7 @@ export const gbgCmKit = defineFeature(function(context is Context, id is Id, def
         catch (e)
         {
             const em = "Kit failed at " ~ stageOf(context) ~ ": " ~ toString(e);
-            setVariable(context, "cmErr", em);
+            kitErr(context, em);                                   // postPush() fails on any gbgKitErr text (ONSHAPE_PLAN 2a)
             reportFeatureWarning(context, id, em);
             return;
         }

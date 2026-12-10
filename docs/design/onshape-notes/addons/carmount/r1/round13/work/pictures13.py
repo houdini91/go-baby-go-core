@@ -249,6 +249,61 @@ def seat_edge():
     return finish(fig, 'seat_edge.png')
 
 
+# ================================================================ 5. small-car chin round (DEV-6, #27 review 8 Dec)
+def s0_chin():
+    """side cut through the S0 runner (chair at 0, small car) with the leg band, and a cross-cut through the chin tip: d13's
+    round vs what the CAD (FeatureScript) builds (one R4 for the whole outer loop) vs the rule R8."""
+    f0, M0, info = fwd0_for('S', 0); o0 = info['o']; ye = -90.0 + o0
+    run = runner12_side(0, int(math.ceil(o0)), 1)
+    ch = chair12()['plain']
+    B.ctx('S'); seat = tf(P.MESHES['seat_S'], np.linalg.inv(M0))
+    lo, hi = run.bounds
+    xo, xb, zb = float(hi[0]), float(lo[0]), float(lo[2])                 # outboard face, inboard (bed) face, chin bottom
+    fig = plt.figure(figsize=(12, 8))
+    fig.suptitle('Small car: how round are the edges a child\'s legs can touch? (rule: 8 mm)', fontsize=16, y=0.985)
+    lab = dict(fontsize=10.5, bbox=dict(facecolor='white', edgecolor=DARK, lw=0.8, pad=2))
+    # ---- side view
+    ax = fig.add_axes((0.07, 0.34, 0.53, 0.56))
+    o, n, a1, a2 = ((xo + xb) / 2, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)
+    ax.add_patch(plt.Rectangle((-150, -95), ye + 150, 95, facecolor='#fde0dd', edgecolor='none', zorder=0))
+    ax.text(-147, -92, "legs hang here\n(in front of the car seat)", color=RED, fontsize=11, va='bottom')
+    fill(ax, sec(seat, o, n, a1, a2), facecolor='#e8e2d4', edgecolor='#b8ad94', lw=1)
+    fill(ax, sec(run, o, n, a1, a2), facecolor='#9ecae1', edgecolor=BLUE, lw=1)
+    fill(ax, sec(ch, o, n, a1, a2), facecolor='#d9d9d9', edgecolor=DARK, lw=1)
+    ax.axvline(ye, color=DARK, ls=':', lw=1.2); ax.text(ye + 2, -90, 'car seat\nfront edge', fontsize=11)
+    for txt, xy, xyt in (('nose: 4 / 6.4 / 6.6', (-87, -5), (-148, 12)),
+                         ('chin front: 4 / 6.0 / 8', (-79, -30), (-148, -30)),
+                         ('chin tip: 4 / 5.7 / 8', (-64, zb), (-140, -70))):
+        ax.annotate(txt, xy=xy, xytext=xyt, arrowprops=dict(arrowstyle='->', lw=1.2), **lab)
+    ax.set_xlim(-150, 40); ax.set_ylim(-95, 45); ax.set_aspect('equal'); ax.set_xlabel('front  <-   mm   ->  back'); ax.set_ylabel('mm (up)')
+    ax.set_title('Side view (cut through the runner), chair at position 0', fontsize=13)
+    # ---- top view (cut at the chin's mid height)
+    ax = fig.add_axes((0.64, 0.34, 0.34, 0.52))
+    zc = -25.0
+    ax.add_patch(plt.Rectangle((-110, xb - 15), ye + 110, (xo - xb) + 30, facecolor='#fde0dd', edgecolor='none', zorder=0))
+    fill(ax, sec(run, (0, 0, zc), (0, 0, 1), (0, 1, 0), (1, 0, 0)), facecolor='#9ecae1', edgecolor=BLUE, lw=1)
+    t = (zc + 52.0) / 46.0; yf = -70.0 - 18.0 * t                    # where today's CAD chin front crosses this height
+    r4 = 4.0; th = np.linspace(math.pi / 2, math.pi, 20)
+    fsp = [(ye, xo), (yf + r4, xo)] + [(yf + r4 + r4 * math.cos(a), xo - r4 + r4 * math.sin(a)) for a in th] + [(yf, xb + 1), (yf + 1, xb), (ye, xb)]
+    ax.plot(*np.array(fsp).T, color=DARK, lw=2)
+    ax.annotate('outer front corner:\n4 / 15 / 15', xy=(yf + 1.5, xo - 1.5), xytext=(-108, xo + 6), arrowprops=dict(arrowstyle='->', lw=1.2), **lab)
+    ax.annotate('inner edge (print bed):\n1 / 1 / 1 (chamfer)', xy=(yf + 4, xb), xytext=(-108, xb - 13), arrowprops=dict(arrowstyle='->', lw=1.2), **lab)
+    ax.text(ye - 1, xo + 12, 'outer side', ha='right', fontsize=10); ax.text(ye - 1, xb - 12, 'inner side', ha='right', fontsize=10)
+    ax.set_xlim(-110, ye + 2); ax.set_ylim(xb - 17, xo + 17); ax.set_aspect('equal')
+    ax.set_xlabel('front  <-   mm'); ax.set_title('Top view of the front end\n(blue = 3D model, black line = CAD today)', fontsize=12)
+    # ---- key and options
+    fig.text(0.04, 0.2, 'Labels: edge round in mm = CAD today / 3D model / best possible. Rule: 8 mm where legs touch.\n'
+             'Why not 8 everywhere: the nose is only 10 mm deep, and the inner face prints flat on the bed.', fontsize=11, color=RED)
+    opts = [('A. Accept as built.', 'CAD 4 mm, bed edge 1 mm. Cost: nothing (small car is position 0 only).'),
+            ('B. Reshape the chin.', '8 mm on chin tip + front; nose stays 6.5, bed edge 1 mm. Cost: new CAD method, fit check, 1-2 tests.'),
+            ('C. Cover it.', 'Soft sleeve or pad over the chin for the small car. Cost: no CAD, one shopping-list item.')]
+    for i, (h, d) in enumerate(opts):
+        fig.text(0.04, 0.155 - i * 0.04, h, fontsize=12, fontweight='bold'); fig.text(0.255, 0.155 - i * 0.04, d, fontsize=11)
+    fig.text(0.04, 0.008,'Recommended: C, with the CAD as built. Only C covers every edge a leg can touch,\n'
+             'including the bed edge that no reshape can round.', fontsize=12, fontweight='bold', color=GREEN)
+    return finish(fig, 's0_chin.png')
+
+
 if __name__ == '__main__':
     for nm in (ARGS or ['small_car', 'tilt_fit', 'mount_pinch', 'seat_edge']):
-        {'small_car': small_car, 'tilt_fit': tilt_fit, 'mount_pinch': mount_pinch, 'seat_edge': seat_edge}[nm]()
+        {'small_car': small_car, 'tilt_fit': tilt_fit, 'mount_pinch': mount_pinch, 'seat_edge': seat_edge, 's0_chin': s0_chin}[nm]()

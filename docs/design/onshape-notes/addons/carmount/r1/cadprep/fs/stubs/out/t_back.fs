@@ -9,38 +9,46 @@ export const BED_CHAMFER = 1;
 export const CHAIR_REAR_Y0 = 110;
 export const CHAIR_REAR_LEAN = 0.0875;
 export const M6_BORE = 6.6;
-export const NUT_SLOT_Y = 10.2;
-export const NUT_HEX_END = 5.9;
 export const TSLOT = [20, 30, 3, 7];
 export const KEY_C = 0.4;
 export const SPINE = [80, 66, 40];
 export const KEY_T_TOP = 12;
-export const KEY_FRONT_GAP = 0;
+export const KEY_FRONT_GAP = 0.4;
 export const TONGUE_TILT = [[8.4, 1.8], [6.8, 3.2], [5.2, 4.6]];
 export const TAPER_DEG = 20;
-export const TONGUE_WR = [-29, 3];
+export const TONGUE_WR = [-45, 3];
 export const GROOVE_C = 0.4;
-export const GROOVE_WR = [-34, 16];
+export const GROOVE_WR = [-40, 17];
 export const LANE = [[-15, -7.5, 7.5, 15], [3, 5, 2.5, -28, 0.2, 0.4]];
 export const LAYERS = [11, 25, 44];
 export const LAYER_CODE = [[0, 1, 2], [[1, 2, 3], [2, 3], [3]]];
 export const LAYER_R = 1.5;
 export const STACK_SCREW = [24, 11.2, 3.8];
-export const LAYER_WIN = [[12.5, 2.5, -8, 15.5], [23, 14, -8, 6]];
 export const FOOT = [14, 90, 60, 30, 18];
 export const FOOT_R = [10, 6];
 export const FOOT_SCREW = [[-30, 0, 30], [5, 10, 3.5]];
-export const FOOT_NUT_U = [4, 9.4];
+export const FOOT_NUT_U = [2.5, 7.7];
 export const FOOT_ZIP = [47, 1.75, 2.25];
 export const CAR_KEYS = ["S", "M", "L"];
 export const CAR_STACK = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+export const BED_CHAMFER_DEG = 35;
+export const KIT_CHAMFER_DEG = 40;
+export const TD_BETA = 40;
+export const FOOT_MEMBRANE = [2.1, 2.5, 7];
+export const FOOT_NUT_AF = 10.3;
+export const FOOT_BLIND_WALL = 1;
+export const FOOT_ZIP_DEEPER = 1.5;
+export const VENT25 = [[13.5, 2, 2.5], [-20, -8, 4]];
+export const DIAMOND44 = [23, -8, 13.1, 11, 3];
 export const KEY_TOP_S = SPINE[0] + SPINE[1] / 2;
 export const EPS = 1e-6;
 export const MERGE_TOL = 0.01;
 export const OVR = 1;
 export const BIG = 1000;
 export const MIN_TURN_DEG = 1;
+export const RIGHT_ANGLE = 90;
 export const MIN_POLY = 3;
+export const HEX_R_PER_AF = 0.5773502691896258;
 export function v3(x is number, y is number, z is number) returns Vector { return vector(x, y, z) * millimeter; }
 export function clampN(x is number, a is number, b is number) returns number { return min(max(x, a), b); }
 export function r1(x) returns number { return roundToPrecision(x, 1); }
@@ -60,6 +68,18 @@ export function warn(context is Context, what is string)
 var prev = "";
 try silent { prev = getVariable(context, "cmWarn"); if (prev != "") prev = prev ~ "; "; }
 setVariable(context, "cmWarn", prev ~ what);
+setVariable(context, "gbgSkipped", prev ~ what);
+}
+export function kitErr(context is Context, what is string)
+{
+var prev = "";
+try silent { prev = getVariable(context, "gbgKitErr"); if (prev != "") prev = prev ~ "; "; }
+setVariable(context, "gbgKitErr", prev ~ what);
+}
+export function guardFail(context is Context, what is string)
+{
+kitErr(context, what);
+throw regenError(what);
 }
 export function warnings(context is Context) returns string { var w = ""; try silent { w = getVariable(context, "cmWarn"); } return w; }
 export function stage(context is Context, st is string) { setVariable(context, "cmStage", st); }
@@ -164,6 +184,27 @@ else
 skLineSegment(sk, pre ~ "l" ~ i, { "start" : a0 * millimeter, "end" : a1 * millimeter });
 }
 }
+export function inOutline(P is array, u is number, v is number, tol is number) returns boolean
+{
+var inside = false;
+const n = size(P);
+for (var i = 0; i < n; i += 1)
+{
+const a = P[i]; const b = P[(i + 1) % n];
+const ab = vector(b[0] - a[0], b[1] - a[1]); const ap = vector(u - a[0], v - a[1]);
+const L2 = dot(ab, ab);
+const t = L2 < EPS ? 0 : clampN(dot(ap, ab) / L2, 0, 1);
+if (norm(ap - ab * t) <= tol) return true;
+if ((a[1] > v) != (b[1] > v) && u < a[0] + (v - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) inside = !inside;
+}
+return inside;
+}
+export function swapUV(P is array) returns array
+{
+var o = [];
+for (var p in P) o = append(o, [p[1], p[0], p[2], p[3]]);
+return o;
+}
 export function planeFrame(o is Vector, xd is Vector, yd is Vector) returns Plane
 {
 const x = normalize(xd);
@@ -196,32 +237,15 @@ export function cylW(context is Context, id is Id, p0 is Vector, p1 is Vector, r
 fCylinder(context, id, { "bottomCenter" : p0 * millimeter, "topCenter" : p1 * millimeter, "radius" : r * millimeter });
 return solids(context, id);
 }
-export function tdPrism(context is Context, id is Id, p0 is Vector, p1 is Vector, r is number, up is Vector, cap is number) returns Query
+export function pillTdPts(a is number, hw is number) returns array
 {
-const ax = normalize(p1 - p0);
-var u = up - ax * dot(up, ax);
-if (norm(u) < EPS) throw regenError("teardrop " ~ toString(id) ~ ": 'up' is parallel to the hole axis");
-u = normalize(u);
-const sk = newSketchOnPlane(context, id + "sk", { "sketchPlane" : plane(p0 * millimeter, ax, u) });
-const c45 = r * sqrt(0.5); const pk = r * sqrt(2);
-skArc(sk, "c", { "start" : vector(c45, c45) * millimeter, "mid" : vector(-r, 0) * millimeter, "end" : vector(c45, -c45) * millimeter });
-if (cap > 0 && cap < pk)
-{
-if (cap < r) throw regenError("teardrop " ~ toString(id) ~ ": cap " ~ cap ~ " < radius " ~ r);
-const s = (cap - c45) / (pk - c45); const v = c45 * (1 - s);
-skLineSegment(sk, "a", { "start" : vector(c45, c45) * millimeter, "end" : vector(cap, v) * millimeter });
-skLineSegment(sk, "f", { "start" : vector(cap, v) * millimeter, "end" : vector(cap, -v) * millimeter });
-skLineSegment(sk, "b", { "start" : vector(cap, -v) * millimeter, "end" : vector(c45, -c45) * millimeter });
+const tv = hw * tanD(TD_BETA / 2);
+return [pt(-a - hw, -hw, hw, 0), pt(a + tv, -hw, hw, 0), pt(a + hw / sinD(TD_BETA), 0, 0, 0), pt(a + tv, hw, hw, 0), pt(-a - hw, hw, hw, 0)];
 }
-else
+export function slotTentPts(a is number, r is number) returns array
 {
-skLineSegment(sk, "a", { "start" : vector(c45, c45) * millimeter, "end" : vector(pk, 0) * millimeter });
-skLineSegment(sk, "b", { "start" : vector(pk, 0) * millimeter, "end" : vector(c45, -c45) * millimeter });
-}
-skSolve(sk);
-opExtrude(context, id + "ex", { "entities" : qSketchRegion(id + "sk"), "direction" : ax, "endBound" : BoundingType.BLIND, "endDepth" : norm(p1 - p0) * millimeter });
-opDeleteBodies(context, id + "dsk", { "entities" : qCreatedBy(id + "sk", EntityType.BODY) });
-return solids(context, id + "ex");
+const tv = r * tanD(TD_BETA / 2);
+return [pt(-r, -a - r, r, 0), pt(tv, -a - r, r, 0), pt((r + a * cosD(TD_BETA)) / sinD(TD_BETA), 0, 0, 0), pt(tv, a + r, r, 0), pt(-r, a + r, r, 0)];
 }
 export function halfSpace(context is Context, id is Id, o is Vector, n is Vector) returns Query
 {
@@ -276,11 +300,20 @@ abortFeature(context, sid);
 }
 throw regenError(what ~ ": no radius of " ~ toString(rs) ~ " worked (" ~ why ~ ")");
 }
+export function bedChamfer(context is Context, id is Id, edges is Query, deg is number, what is string)
+{
+try { opChamfer(context, id, { "entities" : edges, "chamferType" : ChamferType.OFFSET_ANGLE, "width" : BED_CHAMFER * millimeter, "angle" : deg * degree }); }
+catch (e) { guardFail(context, what ~ ": bed chamfer (" ~ BED_CHAMFER ~ " at " ~ deg ~ " deg) failed: " ~ toString(e)); }
+}
 export function faceOn(context is Context, body is Query, o is Vector, n is Vector) returns Query
 {
 return qCoincidesWithPlane(qOwnedByBody(body, EntityType.FACE), plane(o * millimeter, normalize(n)));
 }
 export function edgesOf(face is Query) returns Query { return qAdjacent(face, AdjacencyType.EDGE, EntityType.EDGE); }
+export function edgeMid(context is Context, e is Query) returns Vector
+{
+return evEdgeTangentLine(context, { "edge" : e, "parameter" : 0.5 }).origin / millimeter;
+}
 export function stackFrame(tilt is number) returns Transform
 {
 const u = carBack(tilt);
@@ -330,7 +363,12 @@ export function laneSocket(context is Context, id is Id, i is number, t is numbe
 const v = LANE[0][i]; const c = LANE[1][4];
 const nk = LANE[1][0] / 2 + c; const hd = LANE[1][1] / 2 + c; const lh = LANE[1][2] + c;
 const z0 = LANE[1][3] - c;
-return xyPrismZ(context, id, z0, [pt(t + OVR, v - nk, 0, 0), pt(t + OVR, v + nk, 0, 0), pt(t - lh, v + hd, 0, 0), pt(t - lh, v - hd, 0, 0)], SPINE[1] / 2 + OVR - z0);
+return xyPrismZ(context, id, z0, [pt(t + OVR, v - nk, 0, 0), pt(t + OVR, v + nk, 0, 0), pt(t - lh, v + hd, 0, 0),
+pt(t - lh - hd * tanD(RIGHT_ANGLE - TD_BETA), v, 0, 0), pt(t - lh, v - hd, 0, 0)], SPINE[1] / 2 + OVR - z0);
+}
+export function layerT(t is number, tilt is number) returns number
+{
+return abs(t - POSITIONS[size(POSITIONS) - 1]) < EPS ? t * cosD(tilt) : t;
 }
 export function taperSection(tilt is number, grow is number) returns array
 {
@@ -348,8 +386,9 @@ roundTry(context, id + "br", edgesOf(faceOn(context, body, vector(0, 0, 0), vect
 opTransform(context, id + "bt", { "bodies" : body, "transform" : tr });
 const hs = halfSpace(context, id + "hs", vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN));
 cutAway(context, id + "trim", body, hs, "key trim at the chair rear plane");
-try { roundTry(context, id + "fr", edgesOf(faceOn(context, body, vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN))), [LAYER_R], "key front face edges"); }
-catch (e) { warn(context, toString(e)); }
+const fe = edgesOf(faceOn(context, body, vector(0, CHAIR_REAR_Y0 + KEY_FRONT_GAP, 0), vector(0, -1, CHAIR_REAR_LEAN)));
+if (nOf(context, fe) == 0) guardFail(context, "key " ~ tilt ~ ": front face (trim plane) edges not found");
+roundTry(context, id + "fr", fe, [LAYER_R, R_MIN], "key front face edges");
 stage(context, "key " ~ tilt ~ ": T tongue");
 const s0 = SPINE[0] - SPINE[1] / 2; const s1 = SPINE[0] + SPINE[1] / 2;
 const hn = TSLOT[0] / 2 - KEY_C; const hh = TSLOT[1] / 2 - KEY_C; const dl = TSLOT[2] + KEY_C; const dd = TSLOT[3] - KEY_C;
@@ -369,28 +408,54 @@ opTransform(context, id + "rlt", { "bodies" : qUnion(rl), "transform" : tr });
 cutAway(context, id + "rlc", body, qUnion(rl), "key lane relief");
 return body;
 }
+export function ventTools(context is Context, id is Id) returns Query
+{
+const hw = SPINE[2] / 2 + OVR;
+var tl = [];
+var k = 0;
+for (var wc in VENT25[1])
+{
+tl = append(tl, polyPrism(context, id + ("v" ~ k), vector(VENT25[0][0], -hw, wc), vector(-1, 0, 0), vector(0, 0, 1), pillTdPts(VENT25[0][1], VENT25[0][2]), undefined, 2 * hw));
+k += 1;
+}
+return qUnion(tl);
+}
+export function diamondPts() returns array
+{
+const du = DIAMOND44[0]; const dw = DIAMOND44[1]; const hu = DIAMOND44[2]; const hw = DIAMOND44[3];
+return [pt(du - hu, dw, 0, 0), pt(du, dw - hw, 0, 0), pt(du + hu, dw, 0, 0), pt(du, dw + hw, 0, 0)];
+}
 export function buildLayer(context is Context, id is Id, t is number, tilt is number) returns Query
 {
 const li = layerIx(t);
+const tt = layerT(t, tilt);
 stage(context, "layer " ~ t ~ ": body");
-var body = spinePrism(context, id + "b", 0, t);
+var body = spinePrism(context, id + "b", 0, tt);
 roundTry(context, id + "rf", edgesOf(faceOn(context, body, vector(0, 0, 0), vector(-1, 0, 0))), [LAYER_R], "layer front edges");
-roundTry(context, id + "rr", edgesOf(faceOn(context, body, vector(t, 0, 0), vector(1, 0, 0))), [LAYER_R], "layer rear edges");
+bedChamfer(context, id + "rr", edgesOf(faceOn(context, body, vector(tt, 0, 0), vector(1, 0, 0))), KIT_CHAMFER_DEG, "layer " ~ t ~ " rear (bed) edges");
 body = unite(context, id + "tu", body, laneTongue(context, id + "tg", LAYER_CODE[0][li]), "layer + lane tongue");
-stage(context, "layer " ~ t ~ ": sockets, groove, screw, window");
+stage(context, "layer " ~ t ~ ": sockets, groove, screw, relief");
 var tl = [];
 var k = 0;
-for (var lane in LAYER_CODE[1][li]) { tl = append(tl, laneSocket(context, id + ("so" ~ k), lane, t)); k += 1; }
+for (var lane in LAYER_CODE[1][li]) { tl = append(tl, laneSocket(context, id + ("so" ~ k), lane, tt)); k += 1; }
 tl = append(tl, xyPrismZ(context, id + "gr", GROOVE_WR[0], taperSection(tilt, GROOVE_C), GROOVE_WR[1] - GROOVE_WR[0]));
-tl = append(tl, stackScrewTools(context, id + "ss", t + OVR));
-if (li > 0)
-{
-const W = LAYER_WIN[li - 1];
+tl = append(tl, stackScrewTools(context, id + "ss", tt + OVR));
 const hw = SPINE[2] / 2 + OVR;
-tl = append(tl, polyPrism(context, id + "wn", vector(0, -hw, 0), vector(0, 0, 1), vector(1, 0, 0),
-rectPts(W[2] - W[3] - W[1], W[0] - W[1], W[2] + W[3] + W[1], W[0] + W[1], W[1]), undefined, 2 * hw));
-}
+if (li == 1) tl = append(tl, ventTools(context, id + "vt"));
+if (li == 2) tl = append(tl, polyPrism(context, id + "dm", vector(0, -hw, 0), vector(0, 0, 1), vector(1, 0, 0), swapUV(diamondPts()), undefined, 2 * hw));
 cutAway(context, id + "c", body, qUnion(tl), "layer " ~ t ~ " cuts");
+if (li == 2)
+{
+var me = [];
+for (var s in [-1, 1])
+for (var e in evaluateQuery(context, edgesOf(faceOn(context, body, vector(0, s * SPINE[2] / 2, 0), vector(0, s, 0)))))
+{
+const m = edgeMid(context, e);
+if (inOutline(diamondPts(), m[0], m[2], MERGE_TOL)) me = append(me, e);
+}
+if (size(me) == 0) guardFail(context, "layer " ~ t ~ ": diamond window mouth edges not found");
+roundTry(context, id + "dr", qUnion(me), [DIAMOND44[4], R_MIN], "layer " ~ t ~ " diamond mouths");
+}
 return body;
 }
 export function stackScrewTools(context is Context, id is Id, xEnd is number) returns Query
@@ -419,16 +484,17 @@ if (evEdgeConvexity(context, { "edge" : e }) == EdgeConvexityType.CONCAVE) soft 
 if (size(soft) == 0) throw regenError("foot: no concave outline corners found to soften");
 roundTry(context, id + "so", qUnion(soft), [FOOT_R[0], R_GEN, R_PROF_CONVEX], "foot outline corners");
 roundTry(context, id + "fr", edgesOf(faceOn(context, body, vector(0, 0, 0), vector(-1, 0, 0))), [FOOT_R[1], R_PROF_CONVEX, R_MIN], "foot front edges");
-try { opChamfer(context, id + "bc", { "entities" : edgesOf(faceOn(context, body, vector(T, 0, 0), vector(1, 0, 0))), "chamferType" : ChamferType.EQUAL_OFFSETS, "width" : BED_CHAMFER * millimeter }); }
-catch (e) { throw regenError("foot bed chamfer failed: " ~ toString(e)); }
+bedChamfer(context, id + "bc", edgesOf(faceOn(context, body, vector(T, 0, 0), vector(1, 0, 0))), BED_CHAMFER_DEG, "foot");
 body = unite(context, id + "tu", body, laneTongue(context, id + "tg", size(LANE[0]) - 1), "foot + lane tongue F");
 stage(context, "foot: groove, stack nut, screws, zip slots");
 var tl = [xyPrismZ(context, id + "gr", GROOVE_WR[0], taperSection(tilt, GROOVE_C), GROOVE_WR[1] - GROOVE_WR[0])];
 const zs = STACK_SCREW[0];
-tl = append(tl, cylW(context, id + "sb", vector(-OVR, 0, zs), vector(T - FOOT_NUT_U[0] / 2, 0, zs), M6_BORE / 2));
-const h = NUT_SLOT_Y / 2; const he = NUT_HEX_END;
+if (FOOT_MEMBRANE[2] < M6_BORE || FOOT_MEMBRANE[1] > FOOT_NUT_U[0] + EPS) guardFail(context, "foot membrane " ~ toString(FOOT_MEMBRANE) ~ " does not cover the bore / meet the nut pocket");
+tl = append(tl, cylW(context, id + "sb", vector(-OVR, 0, zs), vector(FOOT_MEMBRANE[0], 0, zs), M6_BORE / 2));
+tl = append(tl, cylW(context, id + "sb2", vector(FOOT_MEMBRANE[1], 0, zs), vector(T - FOOT_BLIND_WALL, 0, zs), M6_BORE / 2));
+const h = FOOT_NUT_AF / 2; const rc = FOOT_NUT_AF * HEX_R_PER_AF;
 tl = append(tl, polyPrism(context, id + "nu", vector(FOOT_NUT_U[0], 0, 0), vector(0, 1, 0), vector(0, 0, 1),
-[pt(-h, -H / 2 - OVR, 0, 0), pt(h, -H / 2 - OVR, 0, 0), pt(h, zs + he / 2, 0, 0), pt(0, zs + he, 0, 0), pt(-h, zs + he / 2, 0, 0)], undefined, FOOT_NUT_U[1] - FOOT_NUT_U[0]));
+[pt(-h, H / 2 + OVR, 0, 0), pt(-h, zs - rc / 2, 0, 0), pt(0, zs - rc, 0, 0), pt(h, zs - rc / 2, 0, 0), pt(h, H / 2 + OVR, 0, 0)], undefined, FOOT_NUT_U[1] - FOOT_NUT_U[0]));
 var k = 0;
 for (var s in [-1, 1])
 for (var z in FOOT_SCREW[0])
@@ -439,13 +505,8 @@ k += 1;
 }
 const zr = FOOT_ZIP[2]; const zh = FOOT_ZIP[1];
 for (var s in [-1, 1])
-{
-const y = s * FOOT_ZIP[0];
-const sid = id + ("z" ~ (s + 1));
-tl = append(tl, xyPrismZ(context, sid + "s", -H / 2 - OVR, rectPts(T / 2 - zr, y - zh - zr, T / 2 + zr, y + zh + zr, zr), H + 2 * OVR));
-for (var j in [-1, 1])
-tl = append(tl, tdPrism(context, sid + ("t" ~ (j + 1)), vector(T / 2, y + j * zh, -H / 2 - OVR), vector(T / 2, y + j * zh, H / 2 + OVR), zr, vector(-1, 0, 0), 0));
-}
+tl = append(tl, polyPrism(context, id + ("z" ~ (s + 1)), vector(T / 2 + FOOT_ZIP_DEEPER, s * FOOT_ZIP[0], -H / 2 - OVR), vector(-1, 0, 0), vector(0, 1, 0),
+slotTentPts(zh, zr), vector(0, 0, 1), H + 2 * OVR));
 cutAway(context, id + "c", body, qUnion(tl), "foot cuts");
 return body;
 }
@@ -464,7 +525,7 @@ if (definition.caseN >= 0 && definition.caseN != k) continue;
 const tilt = TILTS[k];
 for (var pos in POSITIONS)
 {
-setVariable(context, "cmWarn", "");
+setVariable(context, "cmWarn", ""); setVariable(context, "gbgKitErr", "");
 const cid = id + ("c" ~ k ~ "_" ~ round(pos));
 var line = "CASE tilt " ~ tilt ~ " pos " ~ pos ~ " -> ";
 var bad = false;
@@ -492,8 +553,10 @@ line = line ~ "\n overlap key x first stack part: " ~ roundToPrecision(overlapVo
 opDeleteBodies(context, cid + "d", { "entities" : qAllModifiableSolidBodies() });
 }
 catch (e) { bad = true; line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
-println(line ~ "\n warn [" ~ warnings(context) ~ "]");
-sum = sum ~ tilt ~ "/" ~ pos ~ (bad ? " X; " : " ok; ");
+var ke = ""; try silent { ke = getVariable(context, "gbgKitErr"); }
+line = line ~ "\n warn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+println(line);
+sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;
 }
 }
 for (var t in LAYERS)
@@ -502,6 +565,7 @@ var line = "LAYER " ~ t ~ " -> "; var bad = false;
 try { line = line ~ partLine(context, "layer", buildLayer(context, id + ("L" ~ round(t)), t, TILTS[1])); }
 catch (e) { bad = true; line = line ~ "THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
 println(line);
+sum = sum ~ "\n" ~ (bad ? "X " : "ok ") ~ line;
 }
 println("SUMMARY " ~ sum);
 if (definition.throwSummary) throw regenError("SUMMARY " ~ sum);

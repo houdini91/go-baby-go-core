@@ -1,0 +1,1347 @@
+{
+ "verdict": "PASS",
+ "constants": [
+  {
+   "name": "RUN_X",
+   "fs": 41.5,
+   "d13": 41.5,
+   "ok": true
+  },
+  {
+   "name": "RUN_W",
+   "fs": 30,
+   "d13": 30.0,
+   "ok": true
+  },
+  {
+   "name": "RUN_H0",
+   "fs": 16,
+   "d13": 16.0,
+   "ok": true
+  },
+  {
+   "name": "RUN_NOSE_Y",
+   "fs": -88,
+   "d13": -88.0,
+   "ok": true
+  },
+  {
+   "name": "RUN_TAIL_Y",
+   "fs": 118,
+   "d13": 118.0,
+   "ok": true
+  },
+  {
+   "name": "RAIL_HEADS_Y",
+   "fs": [
+    [
+     -47,
+     4
+    ],
+    [
+     31,
+     84
+    ]
+   ],
+   "d13": [
+    [
+     -47.0,
+     4.0
+    ],
+    [
+     31.0,
+     84.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "TEETH_Y",
+   "fs": [
+    [
+     -18,
+     0
+    ],
+    [
+     58,
+     76
+    ]
+   ],
+   "d13": [
+    [
+     -18.0,
+     0.0
+    ],
+    [
+     58.0,
+     76.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "CLICK_Y",
+   "fs": [
+    -34,
+    -9,
+    42,
+    67
+   ],
+   "d13": [
+    -34.0,
+    -9.0,
+    42.0,
+    67.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "RAIL_LEADIN",
+   "fs": 4,
+   "d13": 4.0,
+   "ok": true
+  },
+  {
+   "name": "RAIL_C",
+   "fs": 0.4,
+   "d13": 0.4,
+   "ok": true
+  },
+  {
+   "name": "CHANNEL_H",
+   "fs": 6.4,
+   "d13": 6.4,
+   "ok": true
+  },
+  {
+   "name": "CHANNEL_Y",
+   "fs": [
+    -51,
+    125
+   ],
+   "d13": [
+    -51.0,
+    125.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "SPOOL_Y",
+   "fs": [
+    16,
+    96
+   ],
+   "d13": [
+    16.0,
+    96.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "LOCK_CHAIR_Y",
+   "fs": [
+    -33.4,
+    -8.4
+   ],
+   "d13": [
+    -33.4,
+    -8.4
+   ],
+   "ok": true
+  },
+  {
+   "name": "LOCK_RUNNER_Y",
+   "fs": [
+    -58.4,
+    -33.4,
+    -8.4
+   ],
+   "d13": [
+    -58.4,
+    -33.4,
+    -8.4
+   ],
+   "ok": true
+  },
+  {
+   "name": "ACCESS_Y",
+   "fs": [
+    16
+   ],
+   "d13": [
+    16.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "PAN_TOP_Z",
+   "fs": 20,
+   "d13": 20.0,
+   "ok": true
+  },
+  {
+   "name": "CB_D",
+   "fs": 18.4,
+   "d13": 18.4,
+   "ok": true
+  },
+  {
+   "name": "CB_DEPTH",
+   "fs": 6.6,
+   "d13": 6.6,
+   "ok": true
+  },
+  {
+   "name": "WASHER_T",
+   "fs": 1.6,
+   "d13": 1.6,
+   "ok": true
+  },
+  {
+   "name": "WASHERS",
+   "fs": 2,
+   "d13": 2,
+   "ok": true
+  },
+  {
+   "name": "FLARE",
+   "fs": [
+    13,
+    3
+   ],
+   "d13": [
+    13.0,
+    3.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "NUT_TOP_Z",
+   "fs": -6,
+   "d13": -6.0,
+   "ok": true
+  },
+  {
+   "name": "NUT_SLOT_Y",
+   "fs": 10.2,
+   "d13": 10.2,
+   "ok": true
+  },
+  {
+   "name": "WASHER_SLOT_Y",
+   "fs": 18.6,
+   "d13": 18.6,
+   "ok": true
+  },
+  {
+   "name": "NUT_H",
+   "fs": 5.2,
+   "d13": 5.2,
+   "ok": true
+  },
+  {
+   "name": "NUT_AF",
+   "fs": 10,
+   "d13": 10.0,
+   "ok": true
+  },
+  {
+   "name": "M6_BORE",
+   "fs": 6.6,
+   "d13": 6.6,
+   "ok": true
+  },
+  {
+   "name": "SPOT_D",
+   "fs": 21,
+   "d13": 21.0,
+   "ok": true
+  },
+  {
+   "name": "SPOT_DEPTH",
+   "fs": 5.2,
+   "d13": 5.2,
+   "ok": true
+  },
+  {
+   "name": "ACCESS_D",
+   "fs": 13,
+   "d13": 13.0,
+   "ok": true
+  },
+  {
+   "name": "LAYERS",
+   "fs": [
+    11,
+    25,
+    44
+   ],
+   "d13": [
+    11.0,
+    25.0,
+    44.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "BED_CHAMFER",
+   "fs": 1,
+   "d13": 1.0,
+   "ok": true
+  },
+  {
+   "name": "TD_BETA",
+   "fs": 40,
+   "d13": 40.0,
+   "ok": true
+  },
+  {
+   "name": "BED_CHAMFER_DEG",
+   "fs": 35,
+   "d13": 35.0,
+   "ok": true
+  },
+  {
+   "name": "KIT_CHAMFER_DEG",
+   "fs": 40,
+   "d13": 40.0,
+   "ok": true
+  },
+  {
+   "name": "BORE_CAP",
+   "fs": 3.85,
+   "d13": 3.85,
+   "ok": true
+  },
+  {
+   "name": "BORE_CAP_Z",
+   "fs": -1.5,
+   "d13": -1.5,
+   "ok": true
+  },
+  {
+   "name": "FLARE_CAP",
+   "fs": 6.6,
+   "d13": 6.6,
+   "ok": true
+  },
+  {
+   "name": "FLARE_CAP_OPEN",
+   "fs": 7.5,
+   "d13": 7.5,
+   "ok": true
+  },
+  {
+   "name": "SOCKET",
+   "fs": [
+    26,
+    10,
+    3.5,
+    0.2,
+    20,
+    3
+   ],
+   "d13": [
+    26.0,
+    10.0,
+    3.5,
+    0.2,
+    20.0,
+    3.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "SPOOL_KEY",
+   "fs": [
+    1.5,
+    1.6,
+    1.2
+   ],
+   "d13": [
+    1.5,
+    1.6,
+    1.2
+   ],
+   "ok": true
+  },
+  {
+   "name": "SPOOL_NUT_AF",
+   "fs": 10.3,
+   "d13": 10.3,
+   "ok": true
+  },
+  {
+   "name": "CHIN_RELIEF",
+   "fs": [
+    0.5,
+    4.5,
+    2.5
+   ],
+   "d13": [
+    0.5,
+    4.5,
+    2.5
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_MEMBRANE",
+   "fs": [
+    2.1,
+    2.5,
+    7
+   ],
+   "d13": [
+    2.1,
+    2.5,
+    7.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_NUT_AF",
+   "fs": 10.3,
+   "d13": 10.3,
+   "ok": true
+  },
+  {
+   "name": "FOOT_NUT_U",
+   "fs": [
+    2.5,
+    7.7
+   ],
+   "d13": [
+    2.5,
+    7.7
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_BLIND_WALL",
+   "fs": 1,
+   "d13": 1.0,
+   "ok": true
+  },
+  {
+   "name": "FOOT_ZIP_DEEPER",
+   "fs": 1.5,
+   "d13": 1.5,
+   "ok": true
+  },
+  {
+   "name": "BORE_FILL",
+   "fs": [
+    -17.77,
+    8,
+    6.9,
+    15.9,
+    18
+   ],
+   "d13": [
+    -17.77,
+    8.0,
+    6.9,
+    15.9,
+    18.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "CHAIR_HOLE_TODAY_X",
+   "fs": 45,
+   "d13": 45.0,
+   "ok": true
+  },
+  {
+   "name": "CHAIR_FILL",
+   "fs": [
+    23,
+    0.3,
+    21
+   ],
+   "d13": [
+    23.0,
+    0.3,
+    21.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "WIN_POST",
+   "fs": [
+    -39.4,
+    -27.4
+   ],
+   "d13": [
+    -39.4,
+    -27.4
+   ],
+   "ok": true
+  },
+  {
+   "name": "CHIN_KEEP",
+   "fs": [
+    25,
+    15
+   ],
+   "d13": [
+    25.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "VENT25",
+   "fs": [
+    [
+     13.5,
+     2,
+     2.5
+    ],
+    [
+     -20,
+     -8,
+     4
+    ]
+   ],
+   "d13": [
+    [
+     13.5,
+     2.0,
+     2.5
+    ],
+    [
+     -20.0,
+     -8.0,
+     4.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "DIAMOND44",
+   "fs": [
+    23,
+    -8,
+    13.1,
+    11,
+    3
+   ],
+   "d13": [
+    23.0,
+    -8.0,
+    13.1,
+    11.0,
+    3.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "TACK",
+   "fs": [
+    4.5,
+    45,
+    9,
+    3
+   ],
+   "d13": [
+    4.5,
+    45.0,
+    9.0,
+    3.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "NUT_HEX_END",
+   "fs": 5.9,
+   "d13": 5.9,
+   "ok": true
+  },
+  {
+   "name": "NUT_POCKET_OVERRUN",
+   "fs": 6,
+   "d13": 6.0,
+   "ok": true
+  },
+  {
+   "name": "BORE_BELOW_NUT",
+   "fs": 3,
+   "d13": 3.0,
+   "ok": true
+  },
+  {
+   "name": "SPOOL_GRIP",
+   "fs": 9.8,
+   "d13": 9.8,
+   "ok": true
+  },
+  {
+   "name": "WELL_CAP",
+   "fs": 12,
+   "d13": 12.0,
+   "ok": true
+  },
+  {
+   "name": "WIN_NOSE_KEEP",
+   "fs": 12,
+   "d13": 12.0,
+   "ok": true
+  },
+  {
+   "name": "WIN_R",
+   "fs": 7,
+   "d13": 7.0,
+   "ok": true
+  },
+  {
+   "name": "NOSE_PLAN_R",
+   "fs": 15,
+   "d13": 15.0,
+   "ok": true
+  },
+  {
+   "name": "WIN_MIN_AREA",
+   "fs": 150,
+   "d13": 150.0,
+   "ok": true
+  },
+  {
+   "name": "ZIP_TAIL",
+   "fs": [
+    6,
+    12,
+    4.5
+   ],
+   "d13": [
+    6.0,
+    12.0,
+    4.5
+   ],
+   "ok": true
+  },
+  {
+   "name": "STACK_SCREW",
+   "fs": [
+    24,
+    11.2,
+    3.8
+   ],
+   "d13": [
+    24.0,
+    11.2,
+    3.8
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_SCREW",
+   "fs": [
+    [
+     -30,
+     0,
+     30
+    ],
+    [
+     5,
+     10,
+     3.5
+    ]
+   ],
+   "d13": [
+    [
+     -30.0,
+     0.0,
+     30.0
+    ],
+    [
+     5.0,
+     10.0,
+     3.5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "FOOT_ZIP",
+   "fs": [
+    47,
+    1.75,
+    2.25
+   ],
+   "d13": [
+    47.0,
+    1.75,
+    2.25
+   ],
+   "ok": true
+  },
+  {
+   "name": "MARK_Y",
+   "fs": [
+    110,
+    85,
+    60
+   ],
+   "d13": [
+    110.0,
+    85.0,
+    60.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "CLICK_BUMP_H",
+   "fs": 0.7,
+   "d13": 0.7,
+   "ok": true
+  },
+  {
+   "name": "DIMPLE_R",
+   "fs": 1.5,
+   "d13": 1.5,
+   "ok": true
+  },
+  {
+   "name": "CAR_O",
+   "fs": [
+    [
+     32.7,
+     55.5,
+     65.2
+    ],
+    [
+     -119.7,
+     -96.9,
+     -87.2
+    ],
+    [
+     -119.7,
+     -96.9,
+     -87.2
+    ]
+   ],
+   "d13": [
+    [
+     32.7,
+     55.5,
+     65.2
+    ],
+    [
+     -119.7,
+     -96.9,
+     -87.2
+    ],
+    [
+     -119.7,
+     -96.9,
+     -87.2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "RUN_R_OUTER",
+   "fs": [
+    [
+     4,
+     4,
+     4
+    ],
+    [
+     5,
+     6,
+     6
+    ],
+    [
+     5,
+     6,
+     6
+    ]
+   ],
+   "d13": [
+    [
+     4.0,
+     4.0,
+     4.0
+    ],
+    [
+     5.0,
+     6.0,
+     6.0
+    ],
+    [
+     5.0,
+     6.0,
+     6.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "CHIN_DEPTH",
+   "fs": [
+    [
+     52,
+     59,
+     63
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "d13": [
+    [
+     52.0,
+     59.0,
+     63.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "shapes": [
+  {
+   "check": "lock bore teardrop apex (tdPrism)",
+   "fs": 5.1339,
+   "d13": 5.1339,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "bore cap 3.85: flat half-width (tdPrism)",
+   "fs": 1.0773,
+   "d13": 1.0773,
+   "tol": 1e-06,
+   "ok": true,
+   "note": "bridge 2.15 wide"
+  },
+  {
+   "check": "flare cap 6.60: flat half-width (tdPrism)",
+   "fs": 2.9471,
+   "d13": 2.9471,
+   "tol": 1e-06,
+   "ok": true,
+   "note": "bridge 5.89 wide"
+  },
+  {
+   "check": "flare open cap 7.50: flat half-width (tdPrism)",
+   "fs": 2.1919,
+   "d13": 2.1919,
+   "tol": 1e-06,
+   "ok": true,
+   "note": "bridge 4.38 wide"
+  },
+  {
+   "check": "vent teardrop apex from the end centre (pillTdPts)",
+   "fs": 3.8893,
+   "d13": 3.8893,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "vent width (pillTdPts, tangent roof)",
+   "fs": 5.0,
+   "d13": 5.0,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "foot zip roof ridge u (slotTentPts vs d13 foot12_sdf)",
+   "fs": 2.9141,
+   "d13": 2.9141,
+   "tol": 0.02,
+   "ok": true,
+   "note": "d13 NOTE: ridge at u 2.9"
+  },
+  {
+   "check": "layer 11 at 0 deg thickness (layerT)",
+   "fs": 11,
+   "d13": 11.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 25 at 0 deg thickness (layerT)",
+   "fs": 25.0,
+   "d13": 25.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 44 at 0 deg thickness (layerT)",
+   "fs": 44,
+   "d13": 44.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 11 at 15 deg thickness (layerT)",
+   "fs": 11,
+   "d13": 11.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 25 at 15 deg thickness (layerT)",
+   "fs": 24.1481,
+   "d13": 24.1481,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 44 at 15 deg thickness (layerT)",
+   "fs": 44,
+   "d13": 44.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 11 at 30 deg thickness (layerT)",
+   "fs": 11,
+   "d13": 11.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 25 at 30 deg thickness (layerT)",
+   "fs": 21.6506,
+   "d13": 21.6506,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "layer 44 at 30 deg thickness (layerT)",
+   "fs": 44,
+   "d13": 44.0,
+   "tol": 1e-09,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "diamond edge distance (diamondPts vs d13 layer12_sdf 44)",
+   "fs": 8.424,
+   "d13": 8.424,
+   "tol": 0.02,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "vent teardrop apex u (pillTdPts vs d13 layer12_sdf 25)",
+   "fs": 7.6107,
+   "d13": 7.6107,
+   "tol": 0.02,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "spool socket half-width at h 2 (spoolTools vs d13 runner_sdf 15)",
+   "fs": 3.3801,
+   "d13": 3.3801,
+   "tol": 0.05,
+   "ok": true,
+   "note": "apex at the face 14.39 from the station (RUN_W/2 15.0)"
+  },
+  {
+   "check": "chair click bump centre x (clickBumpXZ vs d13)",
+   "fs": 9.8485,
+   "d13": 9.8485,
+   "tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "chair click bump centre z (clickBumpXZ vs d13)",
+   "fs": 2.1515,
+   "d13": 2.1515,
+   "tol": 1e-06,
+   "ok": true,
+   "note": "apex 0.70 proud of the tooth face, 0.30 into the flank"
+  },
+  {
+   "check": "spool key bump outer y (spoolKey)",
+   "fs": 3.6711,
+   "d13": 3.6878,
+   "tol": 0.05,
+   "ok": true,
+   "note": "proud 0.40 of the drafted flank 3.27 (d13 blends R0.6)"
+  },
+  {
+   "check": "window 0 (M15): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 0 (M15): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y -68.0..-39.4 z -52.4..-20.0 | d13 y -68.0..-39.4 z -52.4..-20.0"
+  },
+  {
+   "check": "window 1 (M15): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 1 (M15): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y -27.4..1.0 z -42.8..-20.0 | d13 y -27.4..1.0 z -42.8..-20.0"
+  },
+  {
+   "check": "window 2 (M15) dropped: no R7 disc fits",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "y 31.0..65.8"
+  },
+  {
+   "check": "window count (M15): FS kept vs d13 pieces",
+   "fs": 2.0,
+   "d13": 2.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  {
+   "check": "window 0 (M30): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 0 (M30): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y -57.2..-39.4 z -40.5..-20.0 | d13 y -57.2..-39.4 z -40.5..-20.0"
+  },
+  {
+   "check": "window 1 (M30): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 1 (M30): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y -27.4..1.0 z -84.8..-20.0 | d13 y -27.4..1.0 z -84.8..-20.0"
+  },
+  {
+   "check": "window 2 (M30): openConvex vs opening of the same region",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.05,
+   "ok": true
+  },
+  {
+   "check": "window 2 (M30): FS vs d13 runner_window12, Hausdorff",
+   "fs": 0.009,
+   "d13": 0.0,
+   "tol": 0.1,
+   "ok": true,
+   "note": "FS y 31.0..74.6 z -51.1..-20.0 | d13 y 31.0..74.6 z -51.1..-20.0"
+  },
+  {
+   "check": "window count (M30): FS kept vs d13 pieces",
+   "fs": 3.0,
+   "d13": 3.0,
+   "tol": 0.0,
+   "ok": true
+  },
+  {
+   "check": "S0 outer round, rest of the loop (d13 R_GEN): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 6.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.00"
+  },
+  {
+   "check": "S0 outer round, chin (d13 R_NOSE clamped): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 5.6813,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 1.68; LEG BAND, rule R8-10: DEV-6 C (sleeve), D-cm-057"
+  },
+  {
+   "check": "S15 outer round, rest of the loop (d13 R_GEN): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 6.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.00"
+  },
+  {
+   "check": "S15 outer round, chin (d13 R_NOSE clamped): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 6.16,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.16; LEG BAND, rule R8-10: DEV-6 C (sleeve), D-cm-057"
+  },
+  {
+   "check": "S30 outer round, rest of the loop (d13 R_GEN): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 6.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.00"
+  },
+  {
+   "check": "S30 outer round, chin (d13 R_NOSE clamped): DEVIATION, FS <= d13",
+   "fs": 4.0,
+   "d13": 6.3017,
+   "tol": 0.0,
+   "ok": true,
+   "note": "FS one radius for the loop (Onshape smokes 1-3); FS smaller by 2.30; LEG BAND, rule R8-10: DEV-6 C (sleeve), D-cm-057"
+  },
+  {
+   "check": "plan nose (from above): FS vs d13 runner_plan, Hausdorff",
+   "fs": 0.1,
+   "d13": 0.0,
+   "tol": 0.15,
+   "ok": true,
+   "note": "window x 29.5..56.5, y -90.0..-68.0"
+  },
+  {
+   "check": "RED control: square FS front vs d13 runner_plan",
+   "fs": 6.214,
+   "d13": 0.0,
+   "tol": 0.15,
+   "ok": true,
+   "note": "window x 29.5..56.5, y -90.0..-68.0 (must be > tol)"
+  },
+  {
+   "check": "S0 chin profile: FS (as drawn) vs kit8 runner_profile, Hausdorff",
+   "fs": 0.265,
+   "d13": 0.0,
+   "tol": 0.5,
+   "ok": true,
+   "note": "FS o 32.7 vs d13 ceil(o) 33"
+  },
+  {
+   "check": "RED control: S0 chin without the (nose + 6, -10) point",
+   "fs": 3.898,
+   "d13": 0.0,
+   "tol": 0.5,
+   "ok": true,
+   "note": "FS o 32.7 vs d13 ceil(o) 33 (must be > tol)"
+  },
+  {
+   "check": "profile corners fit (cornerData): S0",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): S15 (INFO: not in the fit table)",
+   "fs": 1.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "radii R8 + R4 do not fit on edge 2 (2.1 long) at (-37.5, -56.9) -> would throw if built"
+  },
+  {
+   "check": "profile corners fit (cornerData): S30 (INFO: not in the fit table)",
+   "fs": 1.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "radii R8 + R4 do not fit on edge 2 (3.1 long) at (-27.8, -98.4) -> would throw if built"
+  },
+  {
+   "check": "profile corners fit (cornerData): M0",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): M15",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): M30",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): L0",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): L15 (INFO: not in the fit table)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "profile corners fit (cornerData): L30 (INFO: not in the fit table)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "RED control: S0 nose corner at R4 (smoke 5)",
+   "fs": 1.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "radii R4 + R4 do not fit on edge 8 (6.0 long) at (-88.0, -6.0) (must not fit)"
+  },
+  {
+   "check": "fit-table guard: S0 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table S [0]"
+  },
+  {
+   "check": "fit-table guard: S15 refused (kit error)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table S [0]"
+  },
+  {
+   "check": "fit-table guard: S30 refused (kit error)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table S [0]"
+  },
+  {
+   "check": "fit-table guard: M0 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table M [0, 15, 30]"
+  },
+  {
+   "check": "fit-table guard: M15 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table M [0, 15, 30]"
+  },
+  {
+   "check": "fit-table guard: M30 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table M [0, 15, 30]"
+  },
+  {
+   "check": "fit-table guard: L0 builds",
+   "fs": 1.0,
+   "d13": 1.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table L [0]"
+  },
+  {
+   "check": "fit-table guard: L15 refused (kit error)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table L [0]"
+  },
+  {
+   "check": "fit-table guard: L30 refused (kit error)",
+   "fs": 0.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "owner fit table L [0]"
+  },
+  {
+   "check": "RED control: FIT_TILTS with S15 added",
+   "fs": 1.0,
+   "d13": 0.0,
+   "tol": 0.0,
+   "ok": true,
+   "note": "guard lets S15 through -> caught"
+  }
+ ],
+ "fs_derived_not_compared": [
+  "SPOOL_BOSS_H",
+  "SLOT_HW",
+  "CB_FLOOR",
+  "UNDER_HEAD",
+  "NUT_BOT_Z",
+  "RUN_XB",
+  "RUN_XO",
+  "KEY_TOP_S"
+ ],
+ "note": "FS cm_constants.fs vs d13 by an independent mapping (fsequiv.py); shapes: FS outline formulas vs d13 SDF sampled"
+}

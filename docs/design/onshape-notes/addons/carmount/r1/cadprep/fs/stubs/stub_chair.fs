@@ -1,5 +1,6 @@
 // MCP stub: CAR-READY BASE on a chair-base STAND-IN (the scratch has no chair): pan x +-92, y -90..rear plane, z 0..20 + a
-// back wall to z 166 on the sheared rear plane, today's Ø6.3 holes with Ø20 x 5 counterbores at (+-RUN_X, CHAIR_HOLE_TODAY_Y).
+// back wall to z 166 on the sheared rear plane, today's Ø6.3 holes with Ø20 counterbores at (+-CHAIR_HOLE_TODAY_X, CHAIR_HOLE_TODAY_Y)
+// (round 13: today's holes are at x +-45, the new lock holes at +-RUN_X; the probe looks at +-45).
 // Then chairMods + the rail/tooth coupon. println: probe report, base bbox / volume, coupon parts.
 // Proves the code runs and the tool sizes; the FIT on the real base is the integration step (Derived base) + local checks.
 export function standInBase(context is Context, id is Id) returns Query
@@ -13,8 +14,9 @@ export function standInBase(context is Context, id is Id) returns Query
     for (var s in [-1, 1])
         for (var y in CHAIR_HOLE_TODAY_Y)
         {
-            holes = append(holes, cylW(context, id + ("h" ~ k), vector(s * RUN_X, y, -1), vector(s * RUN_X, y, 21), CHAIR_HOLE_TODAY_D / 2));
-            holes = append(holes, cylW(context, id + ("c" ~ k), vector(s * RUN_X, y, 15), vector(s * RUN_X, y, 21), 10));
+            const xh = s * CHAIR_HOLE_TODAY_X;
+            holes = append(holes, cylW(context, id + ("h" ~ k), vector(xh, y, -1), vector(xh, y, 21), CHAIR_HOLE_TODAY_D / 2));
+            holes = append(holes, cylW(context, id + ("c" ~ k), vector(xh, y, 15), vector(xh, y, 21), 10));
             k += 1;
         }
     cutAway(context, id + "hc", b, qUnion(holes), "stand-in holes");
@@ -28,7 +30,7 @@ export const cmStubChair = defineFeature(function(context is Context, id is Id, 
         annotation { "Name" : "Throw the summary" } definition.throwSummary is boolean;
     }
     {
-        setVariable(context, "cmWarn", "");
+        setVariable(context, "cmWarn", "");  setVariable(context, "gbgKitErr", "");   // one case (smoke 8 Dec)
         var line = "";
         try
         {
@@ -43,6 +45,8 @@ export const cmStubChair = defineFeature(function(context is Context, id is Id, 
             try { for (var p in railCoupon(context, id + "cp")) line = line ~ "\n" ~ partLine(context, p[0], p[1]); }
             catch (e) { line = line ~ "\nCOUPON THROW at " ~ stageOf(context) ~ ": " ~ toString(e); }
         }
-        println(line ~ "\nwarn [" ~ warnings(context) ~ "]");
+        var ke = "";  try silent { ke = getVariable(context, "gbgKitErr"); }
+        line = line ~ "\nwarn [" ~ warnings(context) ~ "] | kitErr [" ~ ke ~ "]";
+        println(line);
         if (definition.throwSummary) throw regenError(line);
     }, { "coupon" : true, "throwSummary" : false });
