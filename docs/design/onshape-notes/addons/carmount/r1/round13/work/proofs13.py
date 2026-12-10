@@ -240,6 +240,9 @@ def strength():
 
 
 # ================================================================ 3 new: chair pan bending over the runner nose at +25 (real chair STL)
+PAN_LABEL = 'round13 car-ready base (chair12 plain: lock cuts + D-cm-054 fill)'   # lane A (#23 review): was the stale 'round12 chair (Ø13 access at -58.4)'
+
+
 def pan():
     ch = chair12()['plain']; base_raw = P.MESHES['chair0_base']
     rows = []
@@ -253,7 +256,7 @@ def pan():
             y_sup = nose + 25.0 + 3.0                                       # chair y over the nose at +25 (3 mm in from the nose round)
             a = y_sup - (-90.0)
             res = {}
-            for nm, mesh in (('round12 chair (Ø13 access at -58.4)', ch), ('today\'s chair base (raw STL)', base_raw)):
+            for nm, mesh in ((PAN_LABEL, ch), ('today\'s chair base (raw STL)', base_raw)):
                 pg = mesh_section_xz(mesh, y_sup)
                 half = pg.intersection(sbox(0, -50, 400, 400))
                 strip = pg.intersection(sbox(15, -50, 75, 400))
@@ -269,9 +272,9 @@ def pan():
             rows.append(dict(car=key, theta=th, runner_nose_y=r2(nose), section_y=r2(y_sup), overhang_a=r2(a), **res))
             print(rows[-1], flush=True)
     a = 30.0; Zc = 60 * 3 ** 2 / 6; ctl = r2(BEND / (FF * a / Zc))
-    worst = min(r['round12 chair (Ø13 access at -58.4)']['half']['margin'] for r in rows)
-    worst_strip = min(r['round12 chair (Ø13 access at -58.4)']['strip_x15_75']['margin'] for r in rows)
-    pv = min(r['round12 chair (Ø13 access at -58.4)']['pivot_model_margin'] for r in rows)
+    worst = min(r[PAN_LABEL]['half']['margin'] for r in rows)
+    worst_strip = min(r[PAN_LABEL]['strip_x15_75']['margin'] for r in rows)
+    pv = min(r[PAN_LABEL]['pivot_model_margin'] for r in rows)
     RES['pan_overhang'] = dict(rows=rows, worst_half=worst, worst_strip=worst_strip, worst_pivot_model=pv,
                                options_scan='logs/pan_options.log: no hole 1.77, Ø13 1.49, stepped Ø13/Ø8 1.52, + 5 mm top deck 1.73-1.92: nothing inside the rules reaches 2x under the mech model; today\'s chair is 1.77',
                                control=dict(name='60 x 3 strip, a 30', value=ctl, red=ctl < 2), verdict=verdict(worst >= 2, ctl < 2),
@@ -513,6 +516,7 @@ def ahead():
 def clash():
     out = []
     ch = chair12()['plain']
+    ch_nb, bumps, allow = click_parts()
     for th in (0, 15, 30):
         for p in (0, 25):
             info, items = scene12('M', th, p, hardware=False)
@@ -523,6 +527,9 @@ def clash():
                 if g == 'runner': mm.apply_translation(Rm @ np.array([0, 0, -0.3]))
                 if g in ('runner', 'key'):
                     v = vol(mm, base)
+                    if v > 1.0 and g == 'runner':      # split off the click bumps (bounded allowance, as drop)
+                        hit, vn, vb = chair_hit(tf(ch_nb, Mc), tf(bumps, Mc), mm, allow)
+                        if not hit: continue
                     if v > 1.0: hits.append((n, 'chair', round(v, 1)))
             out.append(dict(theta=th, pos=p, hits=hits)); print('clash', th, p, hits, flush=True)
     info, items = scene12('M', 0, 0, hardware=False, spools=False, back=False)
@@ -538,9 +545,44 @@ def clash():
     save(); print('clash', RES['clash']['verdict'], cv, ck)
 
 
+CLICK_TOL = 1.25    # mesh / section slack on the analytic click-cap volume
+
+
+def click_parts(bump=None):
+    """review #23 (8 Dec): the chair click bumps (d13 CLICK_BUMP 'flank') press `bump - rail_c` (0.3) into the rail flank while the
+    chair slides between positions: designed interference, not a collision. Returns (chair without bumps, the bumps alone, the
+    allowance per runner = bumps per runner x the spherical-cap volume at the design interference x CLICK_TOL). `bump` overrides
+    L['click_bump'] for the bump mesh only (red control: 1.0 proud)."""
+    import d13 as D13
+    mode0, b0 = D13.CLICK_BUMP, L['click_bump']
+    D13.CLICK_BUMP = 'none'; D13._CH.clear(); plain_nb = chair12()['plain']
+    D13.CLICK_BUMP = mode0; D13._CH.clear(); chair12()
+    try:
+        if bump is not None: L['click_bump'] = bump
+        bm = None
+        for xc in (D13.XR, -D13.XR):
+            b = D13.click_bumps_mf(xc, mode='flank')
+            bm = b if bm is None else bm + b
+    finally:
+        L['click_bump'] = b0
+    h = b0 - L['rail_c']; R = D13.CLICK_BUMP_R
+    cap = math.pi * h * h * (3 * R - h) / 3
+    per_runner = 2 * len(L['teeth'])                 # both flanks x each tooth on one runner
+    return plain_nb, to_tm(bm), per_runner * cap * CLICK_TOL
+
+
+def chair_hit(cm_nb, cm_b, fm, allow):
+    """a chair-vs-fixed hit with the click allowance: the chair WITHOUT bumps must stay <= 1.0 mm3 (the old rule) and the bumps
+    alone <= allow (bounded: only the designed bump/flank contact is excused). Returns (hit, v_without_bumps, v_bumps)."""
+    vb = vol(cm_b, fm); vn = vol(cm_nb, fm)
+    return (vn > 1.0 or vb > allow), vn, vb
+
+
 def drop():
     rows = []
     ch = chair12()['plain']
+    ch_nb, bumps, allow = click_parts()
+    clicks = []
     for th in (0, 30):
         info, items = scene12('M', th, 0, hardware=False, spools=False)
         M0 = info['M0']
@@ -552,20 +594,36 @@ def drop():
         for p, h in path:
             Mc = B.T(0, 0, h) @ M0 @ B.T(0, -p, 0)
             parts = [tf(ch, Mc)] + [tf(m, Mc) for m in rest] + [tf(km, Mc @ np.linalg.inv(info['Mc']))]
-            for cm in parts:
+            for i, cm in enumerate(parts):
                 for fm in fixed:
                     v = vol(cm, fm)
-                    if v > 1.0: where.append((p, h, round(v, 1)))
+                    if v <= 1.0: continue
+                    if i == 0:      # the chair: split off the click bumps (bounded allowance)
+                        hit, vn, vb = chair_hit(tf(ch_nb, Mc), tf(bumps, Mc), fm, allow)
+                        if not hit: clicks.append((p, h, round(v, 2), round(vb, 2))); continue
+                    where.append((p, h, round(v, 1)))
         Mc = M0 @ B.T(0, -L['drop'], 0)
         rear = min(float(tf(m, Mc).vertices[:, 1].min()) for m in [ch] + rest)
-        rows.append(dict(theta=th, hits=where, chair_rear_at_drop=r2(rear))); print('drop', th, where[:5], flush=True)
+        rows.append(dict(theta=th, hits=where, click_contacts=[c for c in clicks if True], chair_rear_at_drop=r2(rear))); clicks = []
+        print('drop', th, where[:5], rows[-1]['click_contacts'][:5], flush=True)
     info, items = scene12('M', 0, 0, hardware=False, spools=False)
     fixed = [m for n, m, k, g in items if g == 'spine']
     Mc = info['M0'] @ B.T(0, 25, 0)
     cv = max(vol(tf(m, Mc), f) for m in [ch, P.MESHES['chair_mid_back']] for f in fixed)
+    # click-allowance red control: the bumps 1.0 proud (0.6 into the flank) at the 0 deg slide step 12.5 must exceed the allowance
+    _, bumps_hi, _ = click_parts(bump=1.0)
+    info0, items0 = scene12('M', 0, 0, hardware=False, spools=False)
+    run0 = [m for n, m, k, g in items0 if g == 'runner']
+    Mc0 = info0['M0'] @ B.T(0, -12.5, 0)
+    vb_hi = max(vol(tf(bumps_hi, Mc0), f) for f in run0)
+    vb_ok = max(vol(tf(bumps, Mc0), f) for f in run0)
     RES['drop'] = dict(rows=rows, control=dict(name='chair 25 mm behind position 0', mm3=r2(cv), red=cv > 1.0),
-                       verdict=verdict(all(not r['hits'] for r in rows), cv > 1.0), note='chair + arm rests + mid back + the T key vs runners and stack along the path (Jeep). The last slide step stops 0.5 short of the stop (contact is the stop).')
-    save(); print('drop', RES['drop']['verdict'], cv)
+                       click_allowance=dict(per_runner_mm3=r2(allow), rule='the chair without its click bumps <= 1.0 mm3 (unchanged); the bumps alone <= bumps per runner x the spherical cap at the design interference (bump - rail_c) x %.2f' % CLICK_TOL,
+                                            design_at_slide_12_5_mm3=r2(vb_ok),
+                                            control=dict(name='bumps 1.0 proud (0.6 into the flank), 0 deg slide step 12.5', mm3=r2(vb_hi), red=vb_hi > allow)),
+                       verdict=verdict(all(not r['hits'] for r in rows), cv > 1.0 and vb_hi > allow),
+                       note='chair + arm rests + mid back + the T key vs runners and stack along the path (Jeep). The last slide step stops 0.5 short of the stop (contact is the stop). Click contacts (bump on the rail flank, within the allowance) are listed, not counted as hits.')
+    save(); print('drop', RES['drop']['verdict'], cv, vb_ok, vb_hi, allow)
 
 
 # ================================================================ car body / seat clearance (watertight ESTIMATE shells)

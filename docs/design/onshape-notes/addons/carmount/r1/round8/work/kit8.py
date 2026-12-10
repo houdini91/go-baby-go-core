@@ -128,7 +128,8 @@ def pill_key(q, c, z0, H=None, grow=0.0, long_axis='x', dimple=True):
 
 
 def teardrop_z(p, cx, cy, r, z0, z1, peak=(1.0, 0.0), cap=None):
-    """vertical (z) hole with a 45 deg teardrop peak toward `peak` (xy unit), for parts printed with that direction up"""
+    """vertical (z) hole with a 45 deg teardrop peak toward `peak` (xy unit), for parts printed with that direction up
+    DEPRECATED, wrong: not tangent (4r wide at the centre line). Use round13 d13.teardrop13."""
     d = S.cyl_z(p, (cx, cy), r, z0, z1)
     u = (p[:, 0] - cx) * peak[0] + (p[:, 1] - cy) * peak[1]; v = -(p[:, 0] - cx) * peak[1] + (p[:, 1] - cy) * peak[0]
     tri = np.maximum(np.maximum((u + np.abs(v)) / math.sqrt(2) - r * math.sqrt(2) * 0.999, -u), np.maximum(z0 - p[:, 2], p[:, 2] - z1))

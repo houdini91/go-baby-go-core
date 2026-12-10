@@ -1,0 +1,9 @@
+# Lane A run scratch (PR #23 review: the repo is public and these logs carry host paths). Never commit them.
+logs/
+trap12/
+print12/
+pinch12_*/
+pinch13_*/
+edge12/
+cache12/
+__pycache__/

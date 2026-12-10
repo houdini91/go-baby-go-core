@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
 """writes round8/HANDOFF/constants.json for the round-13 design (values from d13.L + proofs13.json). Every value carries its source."""
-import json
+import json, os, sys, types
+try:
+    import gl12                              # EGL renderer (Linux); not needed here
+except Exception:
+    sys.modules['gl12'] = types.ModuleType('gl12')
+for _a in sys.argv[1:]:                     # KEY=VALUE arguments (GATE5=...), as proofs13_l.py (env prefixes are refused in agent sessions)
+    if '=' in _a: os.environ[_a.split('=', 1)[0]] = _a.split('=', 1)[1]
 from d13 import *
+import d13 as _d13
 from place12 import depth
 PJ = json.load(open(os.path.join(HERE, '..', 'proofs13.json')))
+# lane A (carmount/r13-gate5-l): the chair-dependent proofs were re-run on the lane-A geometry with the repo chair STLs
+# (proofs13_l.json['p13']); those results replace the laptop keys. Lane-A's own checks are read from proofs13_l.json directly.
+PL = json.load(open(os.path.join(HERE, '..', 'proofs13_l.json')))
+PJ.update(PL.get('p13', {}))
 OUT = os.path.join(R1, 'round8', 'HANDOFF', 'constants.json')
 
 
@@ -37,13 +48,23 @@ C_ = {
                       'lead pick 1 (D-cm-053): 45 deg all the way to a 24 top. Lips 2.20x (teeth only), rear tooth 3.21x, rail coupon prints clean'),
     'RAIL_HEADS_Y': c(L['heads'], 'head B 31..84 (round 12)'),
     'TEETH_CHAIR_Y': c(L['teeth'], 'unchanged; held >= 1 at 0/+25, >= 2 clear at +50 (proofs12 layout PASS)'),
-    'CLICK': c(dict(dimples_y=list(L['dimples']), dimple_r=1.5, dimple_depth=L['dimple_d'], dimple_on='45 deg flank at z 3, along the flank normal', bump_h=L['click_bump'], bump_r=1.5, interference=round(L['click_bump'] - L['rail_c'], 2)),
-               'round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Click force: printed 50 mm coupon'),
+    'CLICK': c(dict(dimples_y=list(L['dimples']), dimple_r=1.5, dimple_depth=L['dimple_d'], dimple_on='45 deg flank at z 3, along the flank normal', bump_h=L['click_bump'], bump_r=CLICK_BUMP_R, interference=round(L['click_bump'] - L['rail_c'], 2),
+                    bump_on='chair tooth 45 deg face at the flank midpoint, apex bump_h proud of the tooth face (d13.click_bump_centres)',
+                    bump_centre_xz=[round(float(click_bump_centres(XR)[0][0] - XR), 4), round(float(click_bump_centres(XR)[0][1]), 4)]),
+               'round-12 fix (cadprep #2): bump 0.7 vs clearance 0.4 = 0.3 interference; dimple 0.6 deep. Round 13 (8 Dec, review #23 #2): the bump modelled on the tooth face; proofs13_l click: sliding 0.298, seated 0.0 (control: buried bump 0). Click force: printed 50 mm coupon C1'),
     'TOOTH_LEADIN': c(L['tooth_leadin'], '1.5 x 45 deg at each tooth end'),
     'CHANNEL': c(dict(half_w=SLOT_HW, h=L['channel_h'], y=list(L['channel_y'])), 'chair channel 24.8 x 6.4, from y -51 (front closed: the rail never reaches ahead of chair y -47)'),
     'CHAIR_HOLES_TODAY_Y': c([-33.4, 54.5], 'MESH-measured on stl_l62 base: centres y -33.34..-33.39 and 54.49..54.54, Ø6.24-6.26 (proofs run 2026-12-05)', 'chair0_base section z 3 / 10', 'measured'),
-    'CHAIR_FILL': c(dict(holes_x45=dict(y=[-33.43, 54.45], d=23.0, z=[0.3, 21.0]), x_axis_bore=dict(y=-17.77, box_y=8.0, z=[6.9, 15.9], x='full width')),
-                    "round 13: today's 4 holes at x +-45 filled (new lock holes at x +-41.5); the x-axis bore FILLED (lead decision (a'), provisional: purpose unknown, not the pommel - pommel rods run along y at x +-12/+-22 and end y -33)"),
+    'CHAIR_FILL': c(dict(holes_x45=dict(y=[-33.43, 54.45], d=23.0, z=[0.3, 21.0]),
+                         x_axis_bore=dict(y=-17.77, box_y=8.0, z=[6.9, 15.9], mode=_d13.BORE_FILL, x_bands=[[round(s * XR - _d13.BORE_BAND_HW, 1), round(s * XR + _d13.BORE_BAND_HW, 1)] for s in (-1, 1)])),
+                    "round 13: today's 4 holes at x +-45 filled (new lock holes at x +-41.5). D-cm-054 (owner: 'fill it its fine'): the x-axis bore filled inside the runner bands "
+                    "x +-(41.5 -+ 18); the bore stays open outboard / at the centre (stub 5.68 from every lock feature; channel-roof skin to the bore level 7.0; proofs13_l borefill PASS)"),
+    'LOCK_HOLES_RUNNER': c(dict(mode=_d13.LOCK_HOLES, bore_cap_x=_d13.BORE_CAP, bore_cap_from_z=_d13.BORE_CAP_Z, flare_cap_x=_d13.FLARE_CAP, teardrop_flank_from_peak_deg=TD_BETA,
+                                applies='stations under a rail head (y -33.4 / -8.4); -58.4 keeps the teardrop bore and the 7.5-capped flare', print_peak='+x (outboard, print up)'),
+                           'review must-fix #1 (PR #23): 3D wall to the 45 deg flank / click dimple 1.60 (>= 1.5), uncapped control 0.0; print cost 0 (caps are bridges). proofs13_l railwall',
+                           'round13/work/d13.py lock_cutters'),
+    'FOOT_MEMBRANE': c(dict(u=[2.1, 2.5], d=7.0, modelled='explicit solid disc (the SDF step 0.5 lost it)', assembly='pierce with the M6 screw or a Ø6 drill'),
+                       'review #7: rays along the M6 axis hit 2.1 / 2.5 on the production mesh; foot print 16.0 mm2 PASS. proofs13_l membrane', 'round13/work/d13.py stack_part'),
     'LOCK': c(dict(chair_y=list(L['lock_chair']), runner_y=list(L['lock_runner']), cb_d=L['cb_d'], cb_depth=L['cb_depth'], washers=2, washer=f"M6 DIN 9021 6.4 x {L['washer_d']} x 1.6 (one washer type everywhere)",
                    bolt='M6 x 30 ISO 7380 (4 mm key)', bolt_l=30, tip_z=round(UNDER_HEAD - 30, 1), nut_top_z=L['zt_n'], nut_z=[round(L['zt_n'] - 1.6, 1), round(L['zb_n'], 1)],
                    nut_slot_y=L['nut_slot_y'], washer_slot_y=L['washer_slot_y'], pocket='inner face', bore=6.6, bore_below_nut=3),
@@ -78,13 +99,19 @@ C_ = {
     'CUSHION_T': c(25, 'lead pick 12: assumed (no value in the chair files). Parked bolt head stands 19.9 above the pan: 5.1 of foam left over it = a visible lump (the tell)', 'assumed', 'ESTIMATE'),
     'CARS': c(dict(keys=['S', 'M', 'L'], o={k: [fwd0_for(k, t)[2]['o'] for t in (0, 15, 30)] for k in ('S', 'M', 'L')}, seat_d=[203.2, 355.6, 355.6], boss_proud=2.5),
               'ESTIMATE shells (place12)', 'place12', 'ESTIMATE'),
-    'X_AXIS_BORE': c(dict(y=-17.77, z=[7.33, 14.8], d=6.16, status='FILLED in the car-ready base (provisional, owner to confirm)', fallback_c=PJ.get('fallback_c')),
-                     "lead decision (a'). If the owner says it is in use, (c) one bolt per side does NOT work (0.93 roof + 1.05-1.48x); the bore must be re-routed", 'BR + mesh', 'measured'),
+    'X_AXIS_BORE': c(dict(y=-17.77, z=[7.33, 14.8], d=6.16, status='FILLED inside the runner bands (D-cm-054, owner closed U3 6 Dec)', fallback_c=PJ.get('fallback_c')),
+                     "D-cm-054. The one-bolt fallback (c) stays documented only: it does NOT work (0.93 roof + 1.05-1.48x)", 'BR + mesh', 'measured'),
     'CHECKS': c(dict(ligament=4, trap=[5.5, 12, 10], bridge=11, back_gap=2, hold=[1, 2], tack_embed=8, margin=2, hot_petg=dict(bend=13.33, shear=6, bear=8.33)), 'rules'),
 }
+C_['TACK']['value']['engagement'] = [(r['car'], r['theta'], r['tack'][:5], r['engagement_below_seat_top']) for r in PJ.get('tacks', {}).get('rows', [])]
+C_['FIT_TABLE'] = c(PJ.get('fit_table', {}).get('allowed_tilts'), 'D-cm-053-pre (car body = per-car fit-table rule): a tilt is allowed in a car only if both positions clear the body and the seat (ESTIMATE shells). '
+                    'Lane A re-run on the repo chair STLs: S [0], M [0, 15, 30], L [0]', 'proofs13_l p13 carbody + fit13', 'ESTIMATE')
 doc = dict(concept='Runner + Spine, round 13 (D-cm-050 + D-cm-053): runner at x +-41.5 with a 12/24/6 45 deg rail (click), drop-and-slide, push back to the stack stop, 0/+25, 2 M6 per side with snug washer pockets and captive (parked) bolts, windows, T key + tilt-coded tongue, layers 11/25/44',
-           decision='D-cm-050 (owner), D-cm-053 (round-13 lead decisions + results)', proofs='carmount/r1/round13/NOTE.md + proofs13.json',
-           export_proved_on='concept meshes round13/work (kit8 SDF runners + manifold) + chair stl_l62 + ESTIMATE car shells',
+           decision='D-cm-050 (owner), D-cm-053 (round-13 lead decisions), D-cm-054 (bore fill), D-cm-055 (gate 5 verdict), D-cm-056 (owner: DEV-1/2/3/5 + fit table as recommended; spool-key bumps on the drafted flank)',
+           proofs='carmount/r1/round13/NOTE.md + proofs13_l.json (lane A; p13 = the chair-dependent proofs re-run) + proofs13.json (laptop record)',
+           export_proved_on='concept meshes round13/work (kit8 SDF runners + manifold) + chair r1/meshes/stl_l62 (repo, baseref PASS) + ESTIMATE car shells (repo, = shells13)',
+           freeze_blocked_by=[x for x in os.environ.get('FREEZE_BLOCKED_BY', '').split(';') if x],
+           deferred_to_cad=[x for x in os.environ.get('DEFERRED_TO_CAD', '').split(';') if x],
            frame='chair frame: mm, z up, -y front, underside z 0 = runner top, runner x +-41.5 (+x = child LEFT). Runner y = chair y at position 0; +25 = chair 25 forward along its own axis',
            units='mm, N, deg', gate5=os.environ.get('GATE5', 'OPEN'), constants=C_)
 json.dump(doc, open(OUT, 'w'), indent=1, default=float)

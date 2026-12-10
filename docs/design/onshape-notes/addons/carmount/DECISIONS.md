@@ -441,3 +441,131 @@ Owner, quoted: "ok issue the modeling session iwth onshape , greenlight. (in bra
   - the car-body clash becomes a per-car fit-table rule;
   - pinch rule: designed-contact faces are ignored only where the gap is < 5.5 mm or enclosed.
 - The Onshape session (D-cm-052) waits for gate 5 READY.
+
+## D-cm-054 (2026-12-06) Owner closes U3: fill the x-axis Ø6.16 bore at y −17.77 in the car-ready base. CLOSED.
+Question (D-cm-051 blocker, D-cm-053-pre provisional default): what is the Ø6.16 x-axis bore at y −17.77, z 7.33–14.8 in the seat pan for, and may the car-ready base fill it?
+Owner (Mikey, 6 Dec 2026), quoted: "fill it its fine".
+
+The bore's numbers differ between the two sources; both are kept:
+- **D-cm-051 / round12/NOTE.md** (setup lane, measured on the l62 mesh): Ø6.16, y −17.77, z 7.33–14.8.
+- **research/chair/chair_facts.json** (`holes_side.cross_channel`): Ø6.15, y −17.8, z 10.4 (axis height). It also says "unused in CAD".
+
+Lead reading:
+- The car-ready base fills the bore. The rail channel roof and the −8.4 lock pocket no longer have to clear it, so the two-bolt lock layout (−33.4 / −8.4 / −58.4 stations) stands as built in round 12/13.
+- The one-bolt-per-side fallback (option c) stays documented only; it is not built (proofs13 `fallback_c`: 1.05–1.48× one-bolt bearing, below 2×).
+- Rules out: re-routing the bore, lowering the rail, the one-bolt lock, a sub-4 mm skin over the bore.
+
+Status: the fill is NOT modelled and NOT proved. The ligament, channel-roof and pocket checks against the filled base are pending the chair STLs (`stl_l62`, laptop-only).
+- Update (2026-12-06, lane A fifth pass): the fill is now modelled and proved. In `d13.BORE_FILL = 'bands'` it is filled only inside the runner bands, x ±(41.5 ∓ 18); a band of ±16 left the stub 3.72 mm from the channel side, so it was widened to ±18. Results (proofs13_l `borefill`, repo chair STLs):
+  - channel-roof skin to the bore level: 7.0 mm (was 0.95);
+  - remaining bore to every lock feature: 5.68 mm;
+  - control (no fill): 0.95 / 0.0. PASS.
+
+## D-cm-055 (2026-12-06) Gate 5 verdict for car mount r1, round 13. **Update 8 Dec (D-cm-056): READY pending CAD conditions (a)–(c) on #26.** The owner accepted DEV-1/2/3/5 and the fit table as recommended; the three UNDETERMINED checks (a–c) are deferred to the CAD export. (Original 6 Dec text below: NOT READY, four deviations needed the owner.)
+Source: carmount/r13-gate5-l (PR #23, issue #24), r1/round13/NOTE.md "Fifth pass" and "Sixth pass", proofs13_l.json (`p13`, `baseref`, `carsdiff`, `borefill`, `pinch_l` and the third/fourth-pass checks). Chair meshes: r1/meshes/stl_l62 (d560ed5); baseref PASS against measured.json. Every gate run used REQUIRE_CHAIR_STL=1. Three checks are UNDETERMINED: their control did not come back red, or they could not run (conditions a–c). Onshape calls: 0.
+
+What PASSes:
+- baseref; car shells;
+- the bore fill (D-cm-054);
+- layout and ligaments; stop gap at 0/+25; tilt code; ahead, clash and drop (re-run 8 Dec WITH the chair click bumps: drop and clash carry a bounded click allowance, see NOTE "Ninth pass");
+- the rail wall at the lock stations (cap15 1.60); the spool socket; foot anti-spin and membrane;
+- (8 Dec) the click, now modelled: chair bump on the tooth face, mesh 0.298 into the flank sliding / 0.0 seated (proofs13_l `click`, control red); the spool-key bumps (0.184 engagement);
+- the tent wall: AT LIMIT 1.50, pre-existing;
+- the stack and layer traps; the chair Ø13 and window traps; the −33.4 / −8.4 lock bores with the nuts in (−58.4 nut-in: condition a);
+- tacks on every allowed car and tilt;
+- print of the spool, keys, layers and foot.
+
+Fit table (D-cm-053-pre rule, ESTIMATE shells): S [0°], M [0, 15, 30°], L [0°]. At S 15/30 and L 15/30 the chair enters the body shell.
+
+Deviations proposed, each needing a yes (numbers in NOTE.md):
+- **DEV-1 (owner): finger traps with the hardware out.**
+  - The M6 stack-screw hole through layers 11/25/44, as deep as the layer is thick.
+  - The empty runner lock bores at −33.4/−8.4: 15–18 mm with the chair off and no nut.
+  - Both pass with the hardware in.
+  - Recommendation: accept "hardware always in whenever the part is reachable" (captive bolts, nuts pressed in at assembly, stack screw in at install).
+  - Alternative: sacrificial plugs.
+- **DEV-2 (lead/owner): small car S0 chin root.**
+  - 1.41× at position 0 and 0.67× at +25 on the conservative model; the pivot model gives 10.7× / 5.1×.
+  - Recommendation: small car at position 0 only (a fit-table rule), and accept 1.41× on the conservative model.
+- **DEV-3 (owner): pan over the runner nose at +25.**
+  - Section unchanged; load case new.
+  - pan() applies the hard-stop load at the front edge over the runner nose at +25. That is a load case the car mount introduces.
+  - It reads the same on today's base only because the section there is unchanged. That does not show the strength existed before.
+  - Numbers: 1.64× conservative / 12.4× pivot.
+  - Owner decision.
+- **DEV-4 (print):**
+  - The car-ready base channel roof is a 24.8 mm bridge (limit 11). Recommendation: a bridge coupon; tree supports if it sags.
+  - Runner overhang 118–471 mm²: the CAD-export path (#26).
+  - Today's base already fails the 50 mm² overhang rule (187 mm²).
+
+- **DEV-5 (pinch while mounting; pinch13 re-run 6 Dec, sixth pass in NOTE):**
+  - Area closing to below 5 mm:
+    - drop 0°: 3,805 mm² with the click bumps (8 Dec re-run; 3,834 before the bumps; round 12: 8,794);
+    - drop 30°: UNDETERMINED, the host ran out of memory (to the CAD export, #26);
+    - slide, chair moving: 521 at 0° and at 30° with the click bumps (8 Dec re-run; 516 before);
+    - slide, key moving: 2,454 at 0°, 2,206 at 30°;
+    - stack: 200.
+  - All are designed landing/stop faces that the D-cm-053-pre rule counts.
+  - The overtravel controls come back red, but they are weak: each is the designed value again (for example drop 0°: control 3,862 vs measured 3,805, 8 Dec re-run). They only show the instrument sees the same closing area.
+  - Recommendation: a procedure deviation. The child is out, the adult holds the arm-rest "hold here" marks, and the layers are stacked before the chair goes on.
+  - Alternative: an owner-approved skirt study in round 14.
+
+Lead decisions (lead, 6 Dec, reversible):
+- **DEV-4 ACCEPTED as written**:
+  - the 25 × 60 channel-roof bridge coupon, added to cadprep/setup/OWNER_ACTIONS.md as C5;
+  - tree supports as the fallback;
+  - the runner overhang goes to the CAD export (#26).
+- DEV-3: the lead's acceptance (15:16) is WITHDRAWN after the #23 review at 3d617e1 (not like-for-like: new load case). Now with the owner.
+
+Going to the owner (Mikey), not decided here:
+- DEV-1, which includes the M6 stack-hole question;
+- DEV-2;
+- DEV-3;
+- DEV-5;
+- the fit-table outcome: tilt only in the M car; S and L at 0° only.
+No constants change for these.
+
+READY conditions (each signed off on the CAD export #26, or still open):
+- **(a)** the −58.4 lock bore with its nut in, at 0° and 15°: UNDETERMINED (the probe's slot control did not come back red). Kit-off it passes at 9.0.
+- **(b)** the pinch drop at 30°: UNDETERMINED (out of memory on this host at n 40k / 20k and with decimated runners).
+- **(c)** the borefill 0.97 rays: a coplanar seam at the channel-roof plane (hits 5.43 / 6.4 / 20, the same in every fill mode). Confirm on CAD.
+
+**Gate 5 is READY when DEV-1/2/3/5 are decided by the owner and conditions (a)–(c) are signed off on the CAD export (#26).**
+
+Constants: round8/HANDOFF/constants.json is written as a CANDIDATE FREEZE, with gate5 = NOT READY and freeze_blocked_by = DEV-1, DEV-2, DEV-3, DEV-5 and conditions (a)–(c). DEV-4 is lead-accepted. It includes the review carry-overs:
+- BORE_CAP 3.85, BORE_CAP_Z −1.5, FLARE_CAP 6.6;
+- the explicit foot membrane;
+- the bore-fill bands ±18;
+- the fit table.
+
+If DEV-1/2/3/5 are accepted as written, no constant changes.
+Status (6 Dec): DRAFT (builder@). Lead to confirm; owner for DEV-1/2/3/5; CAD (#26) for (a)–(c).
+**Status (8 Dec): the owner decided DEV-1/2/3/5 and the fit table (D-cm-056). Gate 5 = READY pending CAD conditions (a)–(c) on #26.** constants.json is FROZEN: freeze_blocked_by = [], deferred_to_cad = (a), (b), (c).
+
+## D-cm-056 (2026-12-08) Owner takes the recommended option on everything open for gate 5. Status: CONFIRMED, PENDING RE-CONFIRM (asked in the group 8 Dec, after the pictures).
+Owner (Mikey, group, 7 Dec), quote: **"Go ahead with recommend"**. Relayed by lead@ 8 Dec.
+Where each option came from: the lead's mail to Mikey of 6 Dec, one batch. DEV-1 = item 2, DEV-2 = item 4, DEV-5 = item 5, the fit table = item 6, DEV-3 = item 7, exactly: "A (recommended): accept on the pivot model (12.4×), plus a print + load check of the base edge in the coupon/load tests." Each "A" below is the option marked recommended in that mail.
+Timing, as it happened:
+- 6 Dec: the options mail (items 2, 4–7).
+- Before the answer: homebase posted the DEV-1 picture in the group.
+- 7 Dec: Mikey: "Go ahead with recommend".
+- 8 Dec: the DEV-2, DEV-3, DEV-5 and fit-table pictures were posted (AFTER the answer). The lead asked Mikey in the group to re-confirm "recommend" now that he has seen them. Until he does, these items are confirmed on the text options only; his answer goes here.
+The items:
+- **DEV-1 A:** the hardware is always in whenever the part is reachable (the M6 stack screw, the lock bolts, the pocket nuts). The assembly sheet gets "store unused layers away from children" (r1/round13/ASSEMBLY.md, "Safety rules").
+- **DEV-2 A:** the small car at position 0 only (1.41× conservative / 10.7× pivot). In the assembly sheet.
+- **DEV-3 A:** accepted on the pivot model (12.4×; strict 1.64×). A print + load test of the base front edge is added to the coupons: C6 in cadprep/setup/OWNER_ACTIONS.md.
+- **DEV-5 A:** a mounting procedure: the child out of the chair, hands on the "hold here" marks, the stack built first. In the assembly sheet.
+- **Fit table A:** S [0°], M [0, 15, 30°], L [0°]. Tilt is a Jeep feature for now.
+Lead decision (lead, 8 Dec, reversible): the **spool-key click bumps sit on the DRAFTED flank** (0.4 proud, as designed). kit8.pill_key seated them on the undrafted width (1.49 proud). Fixed in d13 (`spool_key13`, KEY_BUMPS 'drafted') and in the FS (lane B). proofs13_l `key_bumps`: proud 0.38, socket interference 0.07 mm³ PASS; control 'kit8' 1.46 / 6.7 mm³ FAIL (red). `spool_socket` re-run: PASS (control red).
+Result: gate 5 READY pending CAD conditions (a)–(c) on #26; constants.json frozen (above).
+
+## D-cm-057 (2026-12-10) DEV-6, small-car chin in the leg band: C, a soft sleeve over each runner front. Status: DECIDED (owner poll).
+Owner (Mikey, group poll, 9/10 Dec), chosen option, quoted: **"C: soft sleeve over it (recommended)"**. Relayed by lead@ 10 Dec.
+Picture first, this time: `pictures/s0_chin.png` (side + top view of the small-car runner front; each leg-reachable edge labelled CAD today / 3D model / best possible against the rule of 8; options A / B / C with one cost line each) was posted with the options before the vote.
+What it was about: the owner rule asks R8–10 on edges a child's legs touch. On the small car (S0) the runner front (chin and nose) sits in the leg band ahead of the car seat edge. The CAD builds R4 on every outer edge there (one radius for the tangent loop; R6 / R5.5 failed in Onshape), with the side-view nose corner at R3.5, the 3D model reaches 5.7 / 6.0 / 6.4 (chin tip / chin front / nose), and the inner (print-bed) edge is a 1 mm chamfer in both. R8 would need a longer chin bottom (~17 mm), a deeper nose (~18 mm) and a new CAD construction, and would still leave the bed edge chamfered (lane B #27, `cadprep/fs/chin_round_probe.py`).
+The options were: A accept as built; B reshape the chin; C cover it with a soft sleeve or pad (no CAD, one shopping item). C was recommended because it is the only option that covers every edge a leg can touch, including the bed edge.
+Applied:
+- ASSEMBLY.md safety rules: "small car: fit the soft sleeve over each runner front before the child sits".
+- BOM.md: a soft sleeve / pad for the small-car runner front, 2 per car; proposed spec, marked "spec to confirm on the C7 coupon print". It covers the nose, chin front, chin bottom and sides back to y −62 only. The chin back face (3 mm from the seat edge) and the underside over the seat corner (2.5 mm chin relief) stay bare, so the sleeve can't lift the runner off its spools (review 10 Dec).
+- OWNER_ACTIONS.md: coupon C7 (the sleeve on a printed S0 runner front).
+- The CAD stays as built (R4); lane B fsequiv DEV-6 rows read "DEV-6 C (sleeve), D-cm-057".
